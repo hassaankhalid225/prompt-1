@@ -1,0 +1,2064 @@
+{
+ "themes": [
+  {
+   "theme": "A human who helps them set up and answers fast (onboarding, filter tuning, real support)",
+   "kind": "want",
+   "distinct_sources_count": 44,
+   "summary": "Across reviews of lead/proposal tools (GigRadar, Vollna) and freelancer business suites (Bonsai, Plutio, Moxie), the most-praised thing is not a feature but responsive human help: onboarding calls, staff re-tuning filters or 'scanners', founders fixing bugs in days. Several GigRadar reviewers say results only arrived after staff reconfigured their setup. CAVEAT: these are vendor review pages (often vendor-invited) and support is what prompts people to write reviews, so read this as 'table stakes that reviewers reward', not a feature request. Count = individual reviews.",
+   "sources": [
+    {
+     "url": "https://www.trustpilot.com/review/gigradar.io",
+     "source_name": "Trustpilot: GigRadar (page 1)",
+     "source_date": "Sep-Dec 2026",
+     "how_seen": "page-read",
+     "paraphrase": "4 five-star reviews (UA, UA, UY, CA) praise helpful or fast support, flexible filters and the onboarding team; one says setup takes effort."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/gigradar.io?page=2",
+     "source_name": "Trustpilot: GigRadar (page 2)",
+     "source_date": "Mar-Aug 2026",
+     "how_seen": "page-read",
+     "paraphrase": "8 reviews (AU, UK, PA, US, UK, UA, UA, EG) credit onboarding and named support staff; a Panama freelancer had months of weak ROI until support fixed their settings."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/gigradar.io?page=3",
+     "source_name": "Trustpilot: GigRadar (page 3)",
+     "source_date": "Nov 2025-Mar 2026",
+     "how_seen": "page-read",
+     "paraphrase": "6 reviews (CA, US, CA, CA, TR, IN) are mainly about smooth onboarding, tutorials and ongoing staff help rather than software features."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/vollna.com",
+     "source_name": "Trustpilot: Vollna",
+     "source_date": "Dec 2025-Nov 2026",
+     "how_seen": "page-read",
+     "paraphrase": "7 reviews (US, US, AZ, UA, IL, GB, GR) praise prompt support and features shipped within days of being requested."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/hellobonsai.com?sort=recency",
+     "source_name": "Trustpilot: Bonsai",
+     "source_date": "Jun-Nov 2026",
+     "how_seen": "page-read",
+     "paraphrase": "9 reviews are mostly about quick, patient human support and a team that builds suggested features."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/plutio.com?sort=recency",
+     "source_name": "Trustpilot: Plutio",
+     "source_date": "Oct-Nov 2026",
+     "how_seen": "page-read",
+     "paraphrase": "8 reviews (US, ES, SG, PH, PH, IN, GB, US) praise fast bug fixes and direct access to the founder/developer."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/withmoxie.com?sort=recency",
+     "source_name": "Trustpilot: Moxie",
+     "source_date": "Aug-Dec 2026",
+     "how_seen": "page-read",
+     "paraphrase": "2 reviews praise quick support that points users in the right direction."
+    }
+   ]
+  },
+  {
+   "theme": "See what converts: track proposals and pipeline, reply rate, and follow up at the right time",
+   "kind": "want",
+   "distinct_sources_count": 19,
+   "summary": "People want a simple record of every proposal/lead and what happened to it, so they can see reply/win rates and cost per lead, and follow up. Today this is a spreadsheet for solos and tool dashboards/Pipedrive sync for agencies. A Vollna reviewer says analytics took their reply rate from 5.3% to over 11% (self-reported). Experienced HN freelancers add that responsiveness and a personal follow-up matter more than signals.",
+   "sources": [
+    {
+     "url": "https://dev.to/itsmstfbysl/my-6-month-upwork-journey-what-i-learned-becoming-top-rated-g8j",
+     "source_name": "DEV: 6-month Upwork journey (author uses affiliate links for two AI tools)",
+     "source_date": "2025-11-10",
+     "how_seen": "page-read",
+     "paraphrase": "Tracks every proposal by hand in a spreadsheet to measure which jobs convert and the return on Connects; says this cut costs and raised conversions."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/vollna.com",
+     "source_name": "Trustpilot: Vollna",
+     "source_date": "Apr-Oct 2026",
+     "how_seen": "page-read",
+     "paraphrase": "5 reviews (GB, UA, IL, UA, DZ) value analytics, dashboard and reply tracking; the GB reviewer reports reply rate rising from 5.3% to over 11% after analysing their data."
+    },
+    {
+     "url": "https://chromewebstore.google.com/detail/ogkpippnjeanpefmaahcmokejkaeipjo/reviews?hl=en",
+     "source_name": "Chrome Web Store: Upwork Copilot by Vollna",
+     "source_date": "Jul 2025-Aug 2026",
+     "how_seen": "page-read",
+     "paraphrase": "4 reviews value proposal/application tracking, market insights, Pipedrive integration and shared manager analytics for a team."
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=47822940",
+     "source_name": "HN: How did you land your first projects as a solo engineer/consultant?",
+     "source_date": "2026-04-19",
+     "how_seen": "page-read",
+     "paraphrase": "One commenter asks whether others track where leads drop off; others stress regular communication with clients."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/honeybook.com?stars=1&stars=2&stars=3&sort=recency",
+     "source_name": "Trustpilot: HoneyBook",
+     "source_date": "Sep-Oct 2026",
+     "how_seen": "page-read",
+     "paraphrase": "One reviewer likes the pipeline; another finds it weak as a sales tool with poor communication tracking and no outstanding-balance report."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/gigradar.io?page=3",
+     "source_name": "Trustpilot: GigRadar (page 3)",
+     "source_date": "Dec 2025-Feb 2026",
+     "how_seen": "page-read",
+     "paraphrase": "A Turkish subscriber says the tool works best as a funnel that needs consistent tracking; an Indonesian agency founder values the CRM-like workflow."
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=49110248",
+     "source_name": "Show HN: ApeiroCraft - see when clients open your proposals",
+     "source_date": "2026-07-30",
+     "how_seen": "page-read",
+     "paraphrase": "A commenter says the useful action is a direct person-to-person follow-up when there is no reply; silence after a follow-up is itself the answer."
+    },
+    {
+     "url": "https://www.vincentschmalbach.com/why-no-one-reads-your-upwork-proposals-anymore/",
+     "source_name": "Blog: Why no one reads your Upwork proposals anymore",
+     "source_date": "2026-05-07",
+     "how_seen": "page-read",
+     "paraphrase": "Recommends follow-ups with past leads as one of several non-Upwork channels."
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=43104884",
+     "source_name": "HN: In 2025, how are you finding jobs outside of LinkedIn as a freelancer?",
+     "source_date": "2025-02-19",
+     "how_seen": "page-read",
+     "paraphrase": "A long-time freelancer says the most common client complaint is slow or missing communication; replying promptly puts you in the top few percent."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/hellobonsai.com?sort=recency",
+     "source_name": "Trustpilot: Bonsai",
+     "source_date": "2026-12-11",
+     "how_seen": "page-read",
+     "paraphrase": "A US reviewer likes the CRM together with estimate and contract templates."
+    }
+   ]
+  },
+  {
+   "theme": "Fast, well-filtered job alerts pushed to phone/chat so they can apply early without refreshing",
+   "kind": "want",
+   "distinct_sources_count": 18,
+   "summary": "The most concretely praised capability of Upwork helper tools is granular filtering plus instant alerts (Telegram, Slack), saving hours of manual searching. One user switched to a tool after Upwork dropped RSS; others complain when alerts arrive hours late or only work while the PC is on. CAVEAT: all from vendor review pages (customers), and these tools obtain jobs in ways this product must not copy (scraping/automation); the want itself (fresh, relevant leads on my phone) is what matters.",
+   "sources": [
+    {
+     "url": "https://www.trustpilot.com/review/vollna.com",
+     "source_name": "Trustpilot: Vollna",
+     "source_date": "Dec 2025-Sep 2026",
+     "how_seen": "page-read",
+     "paraphrase": "6 reviews (NG, AZ, UA, UA, UA, GR) value granular filters, instant/Telegram alerts while jobs are fresh, and hours saved on job searching."
+    },
+    {
+     "url": "https://chromewebstore.google.com/detail/ogkpippnjeanpefmaahcmokejkaeipjo/reviews?hl=en",
+     "source_name": "Chrome Web Store: Upwork Copilot by Vollna (4.8 from 44 ratings, 6K users as shown)",
+     "source_date": "Dec 2024-Oct 2025",
+     "how_seen": "page-read",
+     "paraphrase": "5 reviews value Telegram/Slack alerts, auto-filtering, seeing postings from several platforms at once; one switched from an RSS reader after Upwork dropped RSS; one claims 70% less search time (self-reported)."
+    },
+    {
+     "url": "https://chromewebstore.google.com/detail/gcjmekbfkkmaccloaoccfiohjnmgkddm/reviews?hl=en",
+     "source_name": "Chrome Web Store: Upwork toolkit",
+     "source_date": "Mar-Aug 2025",
+     "how_seen": "page-read",
+     "paraphrase": "One user gets notifications 2-10 hours late and wants them on time; another wants email delivery because alerts only work while the PC is on."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/gigradar.io",
+     "source_name": "Trustpilot: GigRadar (pages 1 and 3)",
+     "source_date": "Dec 2025-Dec 2026",
+     "how_seen": "page-read",
+     "paraphrase": "5 reviews (UA x3, ID agency founder, US) value flexible scanners/filters and less manual job hunting; the agency founder says job search and sorting time fell roughly 30-40% (self-reported)."
+    }
+   ]
+  },
+  {
+   "theme": "One light place for the post-win workflow: proposal, contract with e-signature, invoice, payment",
+   "kind": "want",
+   "distinct_sources_count": 17,
+   "summary": "Reviewers of Bonsai, Moxie and Plutio repeatedly praise having clients, proposals, contracts, invoices, time tracking and scheduling in one tool that replaces several subscriptions at a lower price. E-signature and contract templates are mentioned as part of the flow, not as a reason to buy on their own. Counter-voice: established consultants on Hacker News say a spreadsheet and a PDF invoice are enough (see the 'do not care' list).",
+   "sources": [
+    {
+     "url": "https://www.trustpilot.com/review/hellobonsai.com?sort=recency",
+     "source_name": "Trustpilot: Bonsai",
+     "source_date": "Jun-Dec 2026",
+     "how_seen": "page-read",
+     "paraphrase": "5 reviews (US, US, ZA, US, US) like having project management, proposals, contracts, invoicing, bookkeeping and a client portal in one platform."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/withmoxie.com?sort=recency",
+     "source_name": "Trustpilot: Moxie",
+     "source_date": "Aug-Dec 2026",
+     "how_seen": "page-read",
+     "paraphrase": "5 reviews say everything is in one place, it replaces multiple tools for solo operators, the cheapest tier feels complete, and white-label contracts and invoices are practical."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/plutio.com?sort=recency",
+     "source_name": "Trustpilot: Plutio",
+     "source_date": "Oct 2026",
+     "how_seen": "page-read",
+     "paraphrase": "5 reviews praise all-in-one time tracking, contracts, proposals, invoices and scheduling that replaced several tools at lower cost."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/honeybook.com?stars=1&stars=2&stars=3&sort=recency",
+     "source_name": "Trustpilot: HoneyBook",
+     "source_date": "2026-07-18",
+     "how_seen": "page-read",
+     "paraphrase": "A 5-star reviewer says contracts, paperwork, e-signatures and payment collection are faster and worth the cost."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/contra.com?sort=recency",
+     "source_name": "Trustpilot: Contra",
+     "source_date": "2026-12-10",
+     "how_seen": "page-read",
+     "paraphrase": "A reviewer in Turkey likes all-in-one contracts, invoicing and milestones with easier international payments."
+    }
+   ]
+  },
+  {
+   "theme": "Protection from late and non-paying clients: deposits, milestones, a clear contract, reminders",
+   "kind": "want",
+   "distinct_sources_count": 16,
+   "summary": "Getting paid is described as harder than finding work by some. Tactics people actually use: 50% or half-milestone upfront, small milestones with early demos, kill fees, 'accepted unless rejected in N days' clauses, and polite reminders. Cross-border contracts are seen as hard to enforce, so prevention (deposit, milestones) matters more than legal recourse. A Dutch survey by the bank Knab (600 freelancers) found 48% experience late payment, on average 18 days late.",
+   "sources": [
+    {
+     "url": "https://news.ycombinator.com/item?id=48038988",
+     "source_name": "HN: How do I get freelance developer jobs?",
+     "source_date": "2026-05-06",
+     "how_seen": "page-read",
+     "paraphrase": "Advice to ask up to half of the first milestone upfront, bill for everything and charge for client-caused delays; the poster replies that getting paid is the hard part."
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=45330198",
+     "source_name": "Show HN: Software Freelancers Contract Template",
+     "source_date": "2025-09-22",
+     "how_seen": "page-read",
+     "paraphrase": "One freelancer uses 50% upfront; another says cross-border contracts are mostly good intentions because enforcement costs more than the dispute; clients dispute the definition of done."
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=47822940",
+     "source_name": "HN: How did you land your first projects as a solo engineer/consultant?",
+     "source_date": "2026-04-19",
+     "how_seen": "page-read",
+     "paraphrase": "Commenters recommend a kill fee, a reverse sign-off clause and small milestones with an early demo; one lists non-paying clients as part of freelancing."
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=43755200",
+     "source_name": "Show HN: a backdoor for web freelancers to avoid unpaid bills",
+     "source_date": "2025-04-21",
+     "how_seen": "page-read",
+     "paraphrase": "The maker says clients vanish when payment is due and that in France recovery is slow and costly even with a signed contract; a commenter insists on always having a signed contract."
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=48707633",
+     "source_name": "HN comment in: Is there a bad employers (record of not paying) list?",
+     "source_date": "2026-06-28",
+     "how_seen": "page-read",
+     "paraphrase": "Commenter knows no list of clients who miss payments and may build one; people warn about unpaid freelance invoices on review sites."
+    },
+    {
+     "url": "https://nltimes.nl/2025/10/26/nearly-fifth-freelancers-face-financial-problems-due-late-payments",
+     "source_name": "NL Times reporting a Knab survey of 600 freelancers (bank-run survey)",
+     "source_date": "2025-10-26",
+     "how_seen": "page-read",
+     "paraphrase": "48% experience late payments, on average 18 days past term; 19% sometimes have financial problems because of it; a coach quoted says sending reminders is standard."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/www.upwork.com?stars=1&stars=2&stars=3&sort=recency&page=5",
+     "source_name": "Trustpilot: Upwork (pages 1, 4, 5)",
+     "source_date": "Nov-Dec 2026",
+     "how_seen": "page-read",
+     "paraphrase": "4 freelancer reviews (DE, PH, PH, US) report completed work that was never paid, a refund to the client over a missing memo, or a large payment stuck pending."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/onlinejobs.ph?sort=recency",
+     "source_name": "Trustpilot: OnlineJobs.ph",
+     "source_date": "Jan-Jul 2026",
+     "how_seen": "page-read",
+     "paraphrase": "2 worker reviews: a client delayed salary; another alleges wage abuse and no freelancer protections."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/hellobonsai.com?sort=recency",
+     "source_name": "Trustpilot: Bonsai",
+     "source_date": "Jun-Aug 2026",
+     "how_seen": "page-read",
+     "paraphrase": "2 reviews: contracts and payments are seamless; a problem where clients could not pay was fixed quickly."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/honeybook.com?stars=1&stars=2&stars=3&sort=recency",
+     "source_name": "Trustpilot: HoneyBook",
+     "source_date": "2026-07-18",
+     "how_seen": "page-read",
+     "paraphrase": "Payment collection tied to the signed contract is the stated value."
+    },
+    {
+     "url": "https://snipework.com/news",
+     "source_name": "SnipeWork news index (vendor) summarising an r/Upwork post",
+     "source_date": "2026-07-20",
+     "how_seen": "search-snippet only",
+     "paraphrase": "Index line only (article not opened): a freelancer says a client often forgets to fund and approve weekly milestones."
+    }
+   ]
+  },
+  {
+   "theme": "A client pipeline they own: referrals, past clients and direct channels instead of one marketplace",
+   "kind": "want",
+   "distinct_sources_count": 15,
+   "summary": "The dominant answer to 'how do you find clients' from established freelancers is referrals, former colleagues, long-term clients and being visibly helpful in niche communities; marketplaces are used as one channel or just to discover leads. Even Upwork veterans advise diversifying. Second-hand survey data (Freelancer-Kompass 2026, n=5,412, cited by a vendor blog) says 62% name client acquisition as their biggest obstacle. Job to be done: keep the pipeline full without depending on a platform that can change fees or suspend the account.",
+   "sources": [
+    {
+     "url": "https://news.ycombinator.com/item?id=49856000",
+     "source_name": "HN: How to Freelance Now?",
+     "source_date": "2026-09-26",
+     "how_seen": "page-read",
+     "paraphrase": "A senior ML developer with strong platform accounts cannot land gigs amid automated noise; replies say the best gigs come from referrals and word of mouth and to use platforms only to find leads."
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=47822940",
+     "source_name": "HN: How did you land your first projects as a solo engineer/consultant? (302 points)",
+     "source_date": "2026-04-19",
+     "how_seen": "page-read",
+     "paraphrase": "Most answers: former colleagues and referrals; then niche communities (Slack groups, forums), writing, open source; a few got early clients from r/forhire and the monthly HN freelancer thread."
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=43354115",
+     "source_name": "HN: Where do seasoned devs look for short-term work?",
+     "source_date": "2025-03-13",
+     "how_seen": "page-read",
+     "paraphrase": "About 15 commenters say personal network and former colleagues; recruiters and fractional job boards come next."
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=43451205",
+     "source_name": "HN: It is practically impossible to find a freelance project these days",
+     "source_date": "2025-03-23",
+     "how_seen": "page-read",
+     "paraphrase": "A 15-year freelancer says successful freelancers rely on experience, domain knowledge and networks, not Upwork."
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=43104884",
+     "source_name": "HN: Finding jobs outside LinkedIn as a freelancer",
+     "source_date": "2025-02-19",
+     "how_seen": "page-read",
+     "paraphrase": "Referrals and word of mouth work best; cold outreach worked when aimed at agencies and consultancies that already have clients."
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=43534185",
+     "source_name": "HN: Finding remote enterprise consulting leads, non-US resident edition",
+     "source_date": "2025-03-31",
+     "how_seen": "page-read",
+     "paraphrase": "An India-based consultant with 15+ years finds platforms closed by residency rules; commenters say most gigs came from trusted contacts and suggest LinkedIn outreach to mid-sized consultancies."
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=43968224",
+     "source_name": "HN: Advice on moving to freelance/consulting",
+     "source_date": "2025-05-12",
+     "how_seen": "page-read",
+     "paraphrase": "Start in your existing network; early gigs on Craigslist and Upwork are harder to find now."
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=48038988",
+     "source_name": "HN: How do I get freelance developer jobs?",
+     "source_date": "2026-05-06",
+     "how_seen": "page-read",
+     "paraphrase": "Share work on LinkedIn/X, keep profiles on several platforms, join Discord communities; fix a real problem for a specific company and email them."
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=45931298",
+     "source_name": "HN: Upwork warned me to stop using browser extensions",
+     "source_date": "2025-11-14",
+     "how_seen": "page-read",
+     "paraphrase": "After an account restriction the poster is building a tool to reduce reliance on Upwork; a commenter advises putting effort into another platform."
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=43746782",
+     "source_name": "HN: What should third world dev do in this economy?",
+     "source_date": "2025-04-20",
+     "how_seen": "page-read",
+     "paraphrase": "A 19-year-old Bangladeshi developer finds little work on Fiverr/Upwork; advice is to treat freelancing as a sales job and use slow periods for outreach and networking."
+    },
+    {
+     "url": "https://dev.to/otavio99/why-upwork-isnt-enough-anymore-and-thats-okay-361b",
+     "source_name": "DEV: Why Upwork isn't enough anymore",
+     "source_date": "2025-05-08",
+     "how_seen": "page-read",
+     "paraphrase": "A PHP developer now treats Upwork as one channel among several and tries a landing page, Google Maps prospecting and cold email."
+    },
+    {
+     "url": "https://www.vincentschmalbach.com/why-no-one-reads-your-upwork-proposals-anymore/",
+     "source_name": "Blog: Why no one reads your Upwork proposals anymore",
+     "source_date": "2026-05-07",
+     "how_seen": "page-read",
+     "paraphrase": "Do not rely on Upwork alone: referrals, LinkedIn outreach, niche landing pages, agency partnerships, communities."
+    },
+    {
+     "url": "https://elnacain.com/blog/writing-jobs-client-work/",
+     "source_name": "Blog: How freelance writers are landing work in 2026 (author sells courses)",
+     "source_date": "2026-01-20",
+     "how_seen": "page-read",
+     "paraphrase": "Writers quoted credit LinkedIn, referrals, their own website and a mix of channels; job sites are quieter and more crowded."
+    },
+    {
+     "url": "https://www.9am.works/freelancer-academy/blog/platforms-number-one-client-channel-freelancers",
+     "source_name": "9am.works blog (a freelancer platform) citing third-party surveys",
+     "source_date": "2026-09-04",
+     "how_seen": "page-read",
+     "paraphrase": "Cites Freelancer-Kompass 2026 (n=5,412): 62% name client acquisition as biggest obstacle; cites YunoJuno: over 80% of contractor bookings come through direct networks. Original reports not opened."
+    },
+    {
+     "url": "https://snipework.com/news/upwork-connects-cost-freelancer-concerns",
+     "source_name": "SnipeWork news (vendor) summarising an r/Upwork post",
+     "source_date": "2026-08-01",
+     "how_seen": "page-read",
+     "paraphrase": "Second-hand: the Reddit poster calls on freelancers to diversify away from the platform."
+    }
+   ]
+  },
+  {
+   "theme": "Know which jobs and clients are worth pursuing before spending money or time (hire rate, spend, payment verified, clarity)",
+   "kind": "want",
+   "distinct_sources_count": 14,
+   "summary": "A recurring insight from freelancers and tool makers is that choosing the job matters more than writing the proposal. People value AI or rule-based qualification that filters weak posts and want client signals (hire rate, total spend, proposal count, payment verification, applicant counts) up front. A maker who interviewed freelancers reports they feared wasting Connects more than writing (snippet only). Opaque scores get pushback (see 'do not care').",
+   "sources": [
+    {
+     "url": "https://dev.to/mdrakibur179/i-tried-ai-tools-for-freelancing-heres-what-actually-helped-me-win-clients-2817",
+     "source_name": "DEV: I tried AI tools for freelancing (author is building a job-scoring tool)",
+     "source_date": "2026-04-23",
+     "how_seen": "page-read",
+     "paraphrase": "Job-analysis tools were the most useful category; went from about 20 applications a day to 5-7 by filtering vague posts and low budgets; the question became whether to apply at all."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/vollna.com",
+     "source_name": "Trustpilot: Vollna",
+     "source_date": "May-Oct 2026",
+     "how_seen": "page-read",
+     "paraphrase": "4 reviews (UA, AR, AZ, CA) single out AI validation/qualification and custom disqualification prompts that filter weak job posts."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/gigradar.io?page=2",
+     "source_name": "Trustpilot: GigRadar",
+     "source_date": "Mar 2026 and Jun 2024",
+     "how_seen": "page-read",
+     "paraphrase": "A 3-year user in Portugal says the AI job-fit filter cuts unqualified leads 'in most cases'; an older 1-star review from Finland says filters failed to exclude irrelevant jobs so Connects were wasted."
+    },
+    {
+     "url": "https://chromewebstore.google.com/detail/ogkpippnjeanpefmaahcmokejkaeipjo/reviews?hl=en",
+     "source_name": "Chrome Web Store: Upwork Copilot by Vollna",
+     "source_date": "2026-07-05",
+     "how_seen": "page-read",
+     "paraphrase": "Bids only on qualified jobs, which cut their cost per lead."
+    },
+    {
+     "url": "https://appsumo.com/products/vollna/reviews/",
+     "source_name": "AppSumo: Vollna reviews",
+     "source_date": "2022-05-01",
+     "how_seen": "page-read",
+     "paraphrase": "An India-based freelancer asks for client filters (hire rate, total spend, spend per hire, proposal and interview counts) and handling of US-only posts. Old (2022)."
+    },
+    {
+     "url": "https://www.vincentschmalbach.com/why-no-one-reads-your-upwork-proposals-anymore/",
+     "source_name": "Blog: Why no one reads your Upwork proposals anymore",
+     "source_date": "2026-05-07",
+     "how_seen": "page-read",
+     "paraphrase": "Apply selectively; skip vague, unrealistic or heavily competed jobs."
+    },
+    {
+     "url": "https://chromewebstore.google.com/detail/upwork-job-scorer-spam-de/fijfnmejolpffhlacgonlnmhdbpnndjk/reviews",
+     "source_name": "Chrome Web Store: Upwork Job Scorer & Spam Detector (about 3,000 users)",
+     "source_date": "2024-04-28",
+     "how_seen": "page-read",
+     "paraphrase": "A reviewer likes that it highlights the best jobs above a threshold with clear icons."
+    },
+    {
+     "url": "https://www.indiehackers.com/post/scaling-ailancerx-why-i-stopped-focusing-on-ai-writing-and-started-focusing-on-connect-conservation-826b1a2991",
+     "source_name": "Indie Hackers: maker post (AiLancerX)",
+     "source_date": "not confirmed",
+     "how_seen": "search-snippet only",
+     "paraphrase": "Maker says freelancers they spoke to were less worried about writing and more afraid of wasting Connects, so they pivoted to 'connect conservation'. Page returned 403; maker claim."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/contra.com?sort=recency",
+     "source_name": "Trustpilot: Contra",
+     "source_date": "2026-01-13",
+     "how_seen": "page-read",
+     "paraphrase": "Complains that no applicant counts are shown before applying and there is no feedback on applications."
+    },
+    {
+     "url": "https://chromewebstore.google.com/detail/upwork-search-enhancement/pgpkjpoepjjbamidgffmedelnpiiinkk/reviews",
+     "source_name": "Chrome Web Store: Upwork Search Enhancements",
+     "source_date": "2024-09-26",
+     "how_seen": "page-read",
+     "paraphrase": "Reviewer wants more job-page data surfaced in search results and made easier to read."
+    }
+   ]
+  },
+  {
+   "theme": "Hands-off auto-bidding (a real want among agencies and heavy bidders; off-limits for this product)",
+   "kind": "want",
+   "distinct_sources_count": 13,
+   "summary": "A paying segment, mostly agencies and lead-generation managers on Upwork, explicitly praises automated bidding because it removes 1-2 hours of daily applying and costs less than hiring a human bidder. This is the main thing GigRadar and Vollna sell. It conflicts with this product's rules and carries account risk (see hate list), so it is listed for honesty: the product will knowingly not serve this want and should position on qualification, voice and safety instead.",
+   "sources": [
+    {
+     "url": "https://www.trustpilot.com/review/vollna.com",
+     "source_name": "Trustpilot: Vollna",
+     "source_date": "Apr-Oct 2026",
+     "how_seen": "page-read",
+     "paraphrase": "4 reviews (PL, IL, BG, US) praise auto-bidding/automation; the PL reviewer says it produced closed deals."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/gigradar.io?page=2",
+     "source_name": "Trustpilot: GigRadar (pages 1-3 and low-star filter)",
+     "source_date": "Jul 2025-Nov 2026",
+     "how_seen": "page-read",
+     "paraphrase": "8 reviews (GB, AR, IL, EG, US, QA, AU, HR) value automated bidding: saves 1-2 hours a day, cheaper than hiring a bidder, brought a retainer client. Several add it needs effort and tuning."
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=47260146",
+     "source_name": "HN comment in Who wants to be hired? (March 2026)",
+     "source_date": "2026-03-05",
+     "how_seen": "page-read",
+     "paraphrase": "An AI-automation developer says they run their own autonomous Upwork job scanner and proposal drafter."
+    }
+   ]
+  },
+  {
+   "theme": "Pricing a solo freelancer can afford: free tier or trial, pay-as-you-go, cheap solo plan",
+   "kind": "want",
+   "distinct_sources_count": 13,
+   "summary": "Freelance income is bursty, so people react well to pay-as-you-go, a free tier or trial and low solo pricing, and badly to monthly fees that exceed what the tool earns them. Tools at roughly 15-35 USD a month are described as reasonable by their users; agency lead-gen tools costing hundreds are called pricey even by fans. Any percentage cut of payments is a dealbreaker for some.",
+   "sources": [
+    {
+     "url": "https://chromewebstore.google.com/detail/ogkpippnjeanpefmaahcmokejkaeipjo/reviews?hl=en",
+     "source_name": "Chrome Web Store: Upwork Copilot by Vollna",
+     "source_date": "Jan 2025 and Aug 2026",
+     "how_seen": "page-read",
+     "paraphrase": "One user leaves for free alternatives because there is no free version; another says it is not worth the price and hard to understand."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/gigradar.io?page=3",
+     "source_name": "Trustpilot: GigRadar",
+     "source_date": "Dec 2025 and Nov 2026",
+     "how_seen": "page-read",
+     "paraphrase": "A Ukrainian reviewer wants cheaper tiers for solo freelancers; a Lithuanian reviewer calls it pricey but worthwhile only if Upwork is the main channel."
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=43386745",
+     "source_name": "Show HN: EnkiTask, lightweight project management for freelancers",
+     "source_date": "2025-03-17",
+     "how_seen": "page-read",
+     "paraphrase": "Several commenters praise pay-as-you-go top-ups because freelance income is bursty and there is no subscription pressure; others dislike per-task pricing."
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=42607269",
+     "source_name": "Ask HN: An invoicing platform specifically for freelancers",
+     "source_date": "2025-01-06",
+     "how_seen": "page-read",
+     "paraphrase": "A 1% payment fee per invoice is a dealbreaker; one commenter would not pay at all; advice is a paid product with a trial rather than a free plan."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/withmoxie.com?sort=recency",
+     "source_name": "Trustpilot: Moxie",
+     "source_date": "Oct-Nov 2026",
+     "how_seen": "page-read",
+     "paraphrase": "3 reviews call the price reasonable/affordable with a yearly discount."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/plutio.com?sort=recency",
+     "source_name": "Trustpilot: Plutio",
+     "source_date": "Oct 2026",
+     "how_seen": "page-read",
+     "paraphrase": "2 reviews say it replaced several tools at lower cost than ClickUp or Monday."
+    },
+    {
+     "url": "https://www.producthunt.com/p/bidpilot-2/bidpilot-2",
+     "source_name": "Product Hunt: BidPilot maker post (maker claim, no replies)",
+     "source_date": "2026 (relative date only)",
+     "how_seen": "page-read",
+     "paraphrase": "Maker says existing AI proposal tools cost more than many freelancers earn in a month; offers free 3 proposals/day and a 14.99 USD/month plan."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/www.upwork.com?stars=1&stars=2&stars=3&sort=recency&page=4",
+     "source_name": "Trustpilot: Upwork",
+     "source_date": "2026-11-23",
+     "how_seen": "page-read",
+     "paraphrase": "A US beginner says monthly and Connect fees make it hard to profit; needs about 35 USD per job just to break even."
+    }
+   ]
+  },
+  {
+   "theme": "Proposal help that sounds like them and is specific to the job; AI as assistant, with a strong first two lines",
+   "kind": "want",
+   "distinct_sources_count": 13,
+   "summary": "People do want help writing faster (dictation, saved answers, custom prompts, drafts), but the winning pattern described is a short, specific opening that restates the client's problem, written or edited by the freelancer. Clients only see the first lines in the preview. Some hiring clients say short face-on-camera videos stood out; others prefer text. AI is accepted as a drafting aid once volume grows, not as an autopilot.",
+   "sources": [
+    {
+     "url": "https://news.ycombinator.com/item?id=49856000",
+     "source_name": "HN: How to Freelance Now?",
+     "source_date": "2026-09-26",
+     "how_seen": "page-read",
+     "paraphrase": "An agency owner who hires on Upwork says short Loom walkthroughs made it easy to see who understood the work; another commenter notes some clients prefer written proof."
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=47822940",
+     "source_name": "HN: How did you land your first projects?",
+     "source_date": "2026-04-19",
+     "how_seen": "page-read",
+     "paraphrase": "A consultant wrote Upwork proposals as free mini-consultations restating the client's problem and got five reviews in six weeks; another says generic 'available for work' messages were ignored while a message about the prospect's specific problem worked."
+    },
+    {
+     "url": "https://dev.to/itsmstfbysl/my-6-month-upwork-journey-what-i-learned-becoming-top-rated-g8j",
+     "source_name": "DEV: 6-month Upwork journey (affiliate links present)",
+     "source_date": "2025-11-10",
+     "how_seen": "page-read",
+     "paraphrase": "Write early cover letters by hand to learn how clients think, then use AI for volume; clients see only the first 1-2 sentences; a tool's Unicode bold text looks AI-generated."
+    },
+    {
+     "url": "https://dev.to/mdrakibur179/i-tried-ai-tools-for-freelancing-heres-what-actually-helped-me-win-clients-2817",
+     "source_name": "DEV: I tried AI tools for freelancing",
+     "source_date": "2026-04-23",
+     "how_seen": "page-read",
+     "paraphrase": "Proposal generators save time and beat a blank page, but everything is reviewed and edited by hand."
+    },
+    {
+     "url": "https://www.vincentschmalbach.com/why-no-one-reads-your-upwork-proposals-anymore/",
+     "source_name": "Blog: Why no one reads your Upwork proposals anymore",
+     "source_date": "2026-05-07",
+     "how_seen": "page-read",
+     "paraphrase": "Lead with a diagnosis or relevant result because the preview shows only the opening; position narrowly."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/vollna.com",
+     "source_name": "Trustpilot: Vollna",
+     "source_date": "May-Sep 2026",
+     "how_seen": "page-read",
+     "paraphrase": "3 reviews (UA, AR, NG) value the AI cover-letter generator, especially with custom prompts."
+    },
+    {
+     "url": "https://chromewebstore.google.com/detail/ogkpippnjeanpefmaahcmokejkaeipjo/reviews?hl=en",
+     "source_name": "Chrome Web Store: Upwork Copilot by Vollna",
+     "source_date": "2025-08-28",
+     "how_seen": "page-read",
+     "paraphrase": "Says AI cover letters have recently improved."
+    },
+    {
+     "url": "https://chromewebstore.google.com/detail/pegclbgggajipbeekkdgmpccojjcjedd/reviews?hl=en",
+     "source_name": "Chrome Web Store: Copalat AI Upwork proposal writer (1K users)",
+     "source_date": "2023-2024",
+     "how_seen": "page-read",
+     "paraphrase": "Short positive reviews value the time saved writing bids. Older reviews; several are very brief."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/gigradar.io?page=2",
+     "source_name": "Trustpilot: GigRadar",
+     "source_date": "Mar 2026",
+     "how_seen": "page-read",
+     "paraphrase": "2 agency reviewers (IL, US): fast personalised proposals raised reply rates, but proposal structure needs thought and a strong offer."
+    },
+    {
+     "url": "https://tylerewillis.com/blog/ai-proposals-upwork-spam-filter-reply-rate",
+     "source_name": "Consultant blog (author sells a proposal service; claims not independently verified)",
+     "source_date": "2026-06-24",
+     "how_seen": "page-read",
+     "paraphrase": "Argues AI should edit after the freelancer has researched the prospect, not generate the whole proposal."
+    }
+   ]
+  },
+  {
+   "theme": "Getting paid across borders without PayPal or Stripe (bank transfer, Payoneer, Wise) with low fees",
+   "kind": "want",
+   "distinct_sources_count": 10,
+   "summary": "For freelancers in Pakistan and similar markets, the binding constraint after winning work is receiving the money: no direct PayPal/Stripe, bank holds for documents, intermediaries and fees. Independent freelancers who find clients outside marketplaces have the hardest time collecting. Western consultants also note that larger clients pay by bank transfer through their own payables process. Implication: invoices must carry flexible payout details rather than assume a card link.",
+   "sources": [
+    {
+     "url": "https://www.arabnews.pk/pakistan/pakistani-freelancers-small-tech-firms-lose-clients-over-payment-gateway-restrictions-3007653",
+     "source_name": "Arab News Pakistan",
+     "source_date": "2026-11-21",
+     "how_seen": "page-read",
+     "paraphrase": "Software-firm staff say they lose high-value Western clients who expect PayPal/Stripe; local banks hold incoming payments for days; the P@SHA chairman says independent freelancers who find clients via social media have the hardest time collecting."
+    },
+    {
+     "url": "https://www.arabnews.pk/node/2623262/pakistan",
+     "source_name": "Arab News Pakistan",
+     "source_date": "2025-11-20",
+     "how_seen": "page-read",
+     "paraphrase": "A freelancers' union president says the main difficulty is bringing earnings home and that cuts and margins erode income; a start-up CEO says money sometimes gets stuck."
+    },
+    {
+     "url": "https://nukta.com/pakistan-freelancers-payment-hurdles-paypal",
+     "source_name": "Nukta (citing a State Bank of Pakistan report)",
+     "source_date": "2026-05-13",
+     "how_seen": "page-read",
+     "paraphrase": "Without PayPal, freelancers have fewer reliable channels and higher costs; tax treatment is unclear. Reports 985 million USD freelancer earnings in FY25 attributed to the SBP report."
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=42607269",
+     "source_name": "Ask HN: An invoicing platform specifically for freelancers",
+     "source_date": "2025-01-06",
+     "how_seen": "page-read",
+     "paraphrase": "A former freelancer in Europe already uses PayPal, Payoneer and Wise and wants a tool that fits those; another gets paid by bank transfer."
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=42897336",
+     "source_name": "Show HN: Momentum, project management and invoicing for freelancers",
+     "source_date": "2025-02-01",
+     "how_seen": "page-read",
+     "paraphrase": "Larger companies seldom pay by card; they use bank transfers, cheques or their own payables systems."
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=43534185",
+     "source_name": "HN: Remote consulting leads, non-US resident edition",
+     "source_date": "2025-03-31",
+     "how_seen": "page-read",
+     "paraphrase": "Clients prefer a local legal party to avoid international payments; the harder friction is tax handling of foreign income at home."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/onlinejobs.ph?sort=recency",
+     "source_name": "Trustpilot: OnlineJobs.ph",
+     "source_date": "2026-10-12",
+     "how_seen": "page-read",
+     "paraphrase": "A Filipino worker raises a payment issue and suggests partnering with Wise."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/contra.com?sort=recency",
+     "source_name": "Trustpilot: Contra",
+     "source_date": "Dec 2026",
+     "how_seen": "page-read",
+     "paraphrase": "3 positive reviews (MK, MK, TR) value several payout options and reliable non-local payouts."
+    }
+   ]
+  },
+  {
+   "theme": "Works properly on the phone: alerts and core flows with mobile and desktop parity",
+   "kind": "want",
+   "distinct_sources_count": 10,
+   "summary": "Evidence is indirect but consistent: people praise alerts that reach the phone (Telegram), and complain when they must bounce between mobile app, phone browser and desktop, when an Android app fails, or when missed mobile notifications cause late replies. Relevant to a Flutter mobile-first product.",
+   "sources": [
+    {
+     "url": "https://www.trustpilot.com/review/honeybook.com?stars=1&stars=2&stars=3&sort=recency",
+     "source_name": "Trustpilot: HoneyBook",
+     "source_date": "Sep-Dec 2026",
+     "how_seen": "page-read",
+     "paraphrase": "3 reviews: invoice template work forced bouncing between phone browser, mobile app and desktop; device limitations; desktop/mobile gaps."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/withmoxie.com?sort=recency",
+     "source_name": "Trustpilot: Moxie",
+     "source_date": "2026-09-17",
+     "how_seen": "page-read",
+     "paraphrase": "The paid app did not work on an older Android app version; refunded."
+    },
+    {
+     "url": "https://apps.apple.com/us/app/upwork-for-freelancers/id1446736499?see-all=reviews",
+     "source_name": "Apple App Store: Upwork for Freelancers",
+     "source_date": "2020-04-27",
+     "how_seen": "page-read",
+     "paraphrase": "Missing lock-screen alerts for new messages caused late replies and hurt their score. Old (2020)."
+    },
+    {
+     "url": "https://chromewebstore.google.com/detail/gcjmekbfkkmaccloaoccfiohjnmgkddm/reviews?hl=en",
+     "source_name": "Chrome Web Store: Upwork toolkit",
+     "source_date": "2025-03-31",
+     "how_seen": "page-read",
+     "paraphrase": "Notifications only work while the PC is on; asks for email delivery."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/vollna.com",
+     "source_name": "Trustpilot: Vollna and its Chrome Web Store page",
+     "source_date": "Aug 2025-Jul 2026",
+     "how_seen": "page-read",
+     "paraphrase": "3 reviews single out Telegram alerts as the valued delivery channel."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/www.upwork.com?stars=1&stars=2&stars=3&sort=recency&page=2",
+     "source_name": "Trustpilot: Upwork",
+     "source_date": "2026-12-10",
+     "how_seen": "page-read",
+     "paraphrase": "A reviewer in Japan calls the app buggy."
+    }
+   ]
+  },
+  {
+   "theme": "Control of their data and account: export, delete, minimal permissions",
+   "kind": "want",
+   "distinct_sources_count": 8,
+   "summary": "A smaller but pointed theme: fear of lock-in and of handing a third party access to the marketplace account, card or documents. Reviewers mention lost documents after an account shutdown, logged hours at risk when a feature was removed, card details that could not be deleted, and reluctance to grant account access before a demo.",
+   "sources": [
+    {
+     "url": "https://www.trustpilot.com/review/honeybook.com?stars=1&stars=2&stars=3&sort=recency",
+     "source_name": "Trustpilot: HoneyBook",
+     "source_date": "Sep-Dec 2026",
+     "how_seen": "page-read",
+     "paraphrase": "3 reviews: data lock-in concerns; documents lost after an account shutdown; logged hours at risk when time tracking was removed (company says data stays accessible)."
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=42607269",
+     "source_name": "Ask HN: An invoicing platform specifically for freelancers",
+     "source_date": "2025-01-06",
+     "how_seen": "page-read",
+     "paraphrase": "A commenter questions third-party risk and would never route payments or client data through an invoicing platform."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/gigradar.io?stars=1&stars=2&stars=3&stars=4",
+     "source_name": "Trustpilot: GigRadar",
+     "source_date": "May 2025",
+     "how_seen": "page-read",
+     "paraphrase": "2 reviews: card details stored with no way to remove them (company says removed on request); objection to granting agency access to the Upwork account before seeing a demo."
+    },
+    {
+     "url": "https://chromewebstore.google.com/detail/gcjmekbfkkmaccloaoccfiohjnmgkddm/reviews?hl=en",
+     "source_name": "Chrome Web Store: Upwork toolkit",
+     "source_date": "2026-10-07",
+     "how_seen": "page-read",
+     "paraphrase": "A user alleges five jobs were posted from their Upwork account the day after installing the extension and calls it fraud. Unverified user claim."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/contra.com?sort=recency",
+     "source_name": "Trustpilot: Contra",
+     "source_date": "2026-12-21",
+     "how_seen": "page-read",
+     "paraphrase": "Dislikes an AI-driven interview that collects personal data but gives no human feedback."
+    }
+   ]
+  },
+  {
+   "theme": "Bot-like, slow or unreachable support when money or the account is at stake",
+   "kind": "hate",
+   "distinct_sources_count": 54,
+   "summary": "The most frequent single complaint in low-star reviews of marketplaces and tools: template replies, AI chatbots, tickets closed without resolution, no live human, escalation behind a paywall. It compounds every other problem (suspensions, stuck withdrawals, billing errors). Count = individual reviews; low-star filters were applied for the marketplaces, so this is a sample of unhappy users.",
+   "sources": [
+    {
+     "url": "https://www.trustpilot.com/review/www.fiverr.com?stars=1&stars=2&stars=3&sort=recency",
+     "source_name": "Trustpilot: Fiverr (pages 1-2, seller reviews)",
+     "source_date": "Nov-Dec 2026",
+     "how_seen": "page-read",
+     "paraphrase": "15 seller reviews (GB, CZ, US, FR, PK, NL, BR, BR, US, PK, MD, UK, PL, PK, VN) describe AI-style or template support, tickets closed without a fix and no timelines."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/www.upwork.com?stars=1&stars=2&stars=3&sort=recency&page=3",
+     "source_name": "Trustpilot: Upwork (pages 1-5)",
+     "source_date": "Nov-Dec 2026",
+     "how_seen": "page-read",
+     "paraphrase": "10 reviews: support channels removed, the support bot is useless, no live chat, refused escalation, escalation requires a paid premium account."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/contra.com?sort=recency",
+     "source_name": "Trustpilot: Contra",
+     "source_date": "Sep-Dec 2026",
+     "how_seen": "page-read",
+     "paraphrase": "9 reviews mention templated replies, AI support that could not resolve the issue, or support that is slow or unreachable."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/honeybook.com?stars=1&stars=2&stars=3&sort=recency",
+     "source_name": "Trustpilot: HoneyBook",
+     "source_date": "Aug-Nov 2026",
+     "how_seen": "page-read",
+     "paraphrase": "5 reviews: AI bot unhelpful (human support good), scripted service, no phone option, poor support."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/www.freelancer.com?stars=1&stars=2&sort=recency",
+     "source_name": "Trustpilot: Freelancer.com",
+     "source_date": "Dec 2026",
+     "how_seen": "page-read",
+     "paraphrase": "4 reviews: generic answers, support requires a paid plan before helping, support stops responding."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/gigradar.io?stars=1&stars=2&stars=3&stars=4",
+     "source_name": "Trustpilot: GigRadar (low-star filter)",
+     "source_date": "Apr 2025-Dec 2026",
+     "how_seen": "page-read",
+     "paraphrase": "4 reviews: unresponsive account manager, poor customer service, support ignored them until a public review was posted."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/onlinejobs.ph?sort=recency",
+     "source_name": "Trustpilot: OnlineJobs.ph",
+     "source_date": "Sep-Oct 2026",
+     "how_seen": "page-read",
+     "paraphrase": "3 reviews: slow and unhelpful support, copy-paste replies that feel like a chatbot."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/withmoxie.com?sort=recency",
+     "source_name": "Trustpilot: Moxie",
+     "source_date": "Nov-Dec 2026",
+     "how_seen": "page-read",
+     "paraphrase": "2 reviews: support emails unanswered (company says it has no email support and points to live chat or its AI bot); long support exchanges."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/vollna.com",
+     "source_name": "Trustpilot: Vollna and AppSumo Vollna reviews",
+     "source_date": "Apr 2026 and Feb 2022",
+     "how_seen": "page-read",
+     "paraphrase": "2 reviews mention slow or absent support."
+    }
+   ]
+  },
+  {
+   "theme": "Paying to apply (Connects, bids, credits) and hearing nothing: proposals never viewed, no refunds",
+   "kind": "hate",
+   "distinct_sources_count": 48,
+   "summary": "The loudest domain-specific complaint. Freelancers from Pakistan, Bangladesh, the Philippines, Nigeria, Turkey, Brazil, Ukraine, the US and Europe say they buy Connects, spend them, and get no views or replies; Connects are not returned when a job expires without a hire. Individual reports: over 400 Connects for one job (PK), 100 proposals with no job (Top Rated Plus, PA), 130+ Connects for one job (US). Second-hand r/Upwork posts (via a vendor news site) report 102 proposals and about 1,000 Connects with no client, and 66 proposals with 5 views. Job to be done: stop wasting money and hours on applications that are never read.",
+   "sources": [
+    {
+     "url": "https://www.trustpilot.com/review/www.upwork.com?stars=1&stars=2&sort=recency",
+     "source_name": "Trustpilot: Upwork (page 1)",
+     "source_date": "Dec 2026",
+     "how_seen": "page-read",
+     "paraphrase": "4 reviews (BR, TR, VN and one 4-star): Connects spent on proposals with no reply, unused Connects removed without warning, high Connects per job."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/www.upwork.com?stars=1&stars=2&stars=3&sort=recency&page=2",
+     "source_name": "Trustpilot: Upwork (page 2)",
+     "source_date": "Dec 2026",
+     "how_seen": "page-read",
+     "paraphrase": "4 reviews (NG, YE, ES, PK): must buy Connects for every bid; paid and got no responses or refunds; 'waste of tokens'."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/www.upwork.com?stars=1&stars=2&stars=3&sort=recency&page=3",
+     "source_name": "Trustpilot: Upwork (page 3)",
+     "source_date": "Dec 2026",
+     "how_seen": "page-read",
+     "paraphrase": "8 reviews (DE, PH, MA, CM, CO, BD, PK, NG): Connect prices too high; bought Connects with little or no response; a Pakistani reviewer spent over 400 Connects for one job and notes Connects are lost even if the client never opens the proposal."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/www.upwork.com?stars=1&stars=2&stars=3&sort=recency&page=4",
+     "source_name": "Trustpilot: Upwork (page 4)",
+     "source_date": "Nov 2026",
+     "how_seen": "page-read",
+     "paraphrase": "5 reviews (BR, US, US, US, TR): freelancers pay for Connects while clients face no accountability for unanswered proposals; a new profile got no visibility in a year."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/www.upwork.com?stars=1&stars=2&stars=3&sort=recency&page=5",
+     "source_name": "Trustpilot: Upwork (page 5)",
+     "source_date": "Nov 2026",
+     "how_seen": "page-read",
+     "paraphrase": "7 reviews (PA, US, UA, MX, PK, US, CL): a Top Rated Plus freelancer sent 100 proposals with no job and quit; up to 130+ Connects per job called a rip-off; paying to submit applications called fraud."
+    },
+    {
+     "url": "https://apps.apple.com/us/app/upwork-for-freelancers/id1446736499?see-all=reviews",
+     "source_name": "Apple App Store: Upwork for Freelancers",
+     "source_date": "2019-2024",
+     "how_seen": "page-read",
+     "paraphrase": "4 reviews object to paying per Connect with no guarantee of a reply ('gambling for peanuts'). Older reviews."
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=45307270",
+     "source_name": "HN comment in: Has anyone else been unemployed for over two years?",
+     "source_date": "2025-09-19",
+     "how_seen": "page-read",
+     "paraphrase": "Finds paid Connects not worth it because bids with cover letters rarely win."
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=43451205",
+     "source_name": "HN: It is practically impossible to find a freelance project these days",
+     "source_date": "2025-03-23",
+     "how_seen": "page-read",
+     "paraphrase": "The poster names Upwork's paid Connects as a barrier."
+    },
+    {
+     "url": "https://snipework.com/news/upwork-proposal-views-decline",
+     "source_name": "SnipeWork news (vendor) summarising an r/Upwork post",
+     "source_date": "2026-07-29",
+     "how_seen": "page-read",
+     "paraphrase": "Second-hand: 102 proposals and about 1,000 Connects over six months, near-zero views, no genuine client."
+    },
+    {
+     "url": "https://snipework.com/news/upwork-visibility-concerns-2026",
+     "source_name": "SnipeWork news (vendor) summarising an r/Upwork post",
+     "source_date": "2026-07-17",
+     "how_seen": "page-read",
+     "paraphrase": "Second-hand: a top-rated Shopify specialist (97% score, 70K+ USD earned) sent 66 customised proposals, 5 were viewed, 1 interview, despite boosting and applying early."
+    },
+    {
+     "url": "https://snipework.com/news/upwork-connects-cost-freelancer-concerns",
+     "source_name": "SnipeWork news (vendor) summarising an r/Upwork post",
+     "source_date": "2026-08-01",
+     "how_seen": "page-read",
+     "paraphrase": "Second-hand: poster estimates freelancers collectively spend about 187.50 USD in Connects on one job (illustrative arithmetic: 50 proposals x 25 Connects x 0.15 USD), with no refund if nobody is hired."
+    },
+    {
+     "url": "https://snipework.com/news/upwork-plus-reviews-competition-intensifies",
+     "source_name": "SnipeWork news (vendor) summarising an r/Upwork post",
+     "source_date": "2026-07-15",
+     "how_seen": "page-read",
+     "paraphrase": "Second-hand: a long-time freelancer says proposals are often boosted with 50-100 Connects and winning takes luck plus Connects."
+    },
+    {
+     "url": "https://dev.to/mxomasuku/the-people-on-the-other-side-of-your-upwork-proposal-4pno",
+     "source_name": "DEV: The people on the other side of your Upwork proposal",
+     "source_date": "2026-03-30",
+     "how_seen": "page-read",
+     "paraphrase": "Cites a Reddit user's 90-day stats: 49 proposals, 7 viewed, 3 interviews, 2 hires (second-hand)."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/www.freelancer.com?stars=1&stars=2&sort=recency",
+     "source_name": "Trustpilot: Freelancer.com",
+     "source_date": "Dec 2026",
+     "how_seen": "page-read",
+     "paraphrase": "3 reviews (GR, NO, BG): bidding on larger projects requires a paid upgrade or deposit; most bid projects never hire anyone."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/contra.com?sort=recency",
+     "source_name": "Trustpilot: Contra",
+     "source_date": "Jan and Nov 2026",
+     "how_seen": "page-read",
+     "paraphrase": "2 reviews: no responses from clients and wasted subscription costs; no feedback on applications."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/gigradar.io?stars=1&stars=2&stars=3&stars=4",
+     "source_name": "Trustpilot: GigRadar (low-star filter)",
+     "source_date": "May 2025 and Sep 2026",
+     "how_seen": "page-read",
+     "paraphrase": "2 reviews: about 1,000 Connects produced one reply (BD); about 600 Connects used in four days with poor results (US; company says 654 Connects across 44 proposals)."
+    },
+    {
+     "url": "https://www.vincentschmalbach.com/why-no-one-reads-your-upwork-proposals-anymore/",
+     "source_name": "Blog: Why no one reads your Upwork proposals anymore",
+     "source_date": "2026-05-07",
+     "how_seen": "page-read",
+     "paraphrase": "Argues most proposals are never opened because clients rely on ranking, previews and AI shortlists."
+    },
+    {
+     "url": "https://pk.linkedin.com/in/osama-zubair",
+     "source_name": "LinkedIn post by a Pakistan-based profile (seen in search results)",
+     "source_date": "not confirmed",
+     "how_seen": "search-snippet only",
+     "paraphrase": "Says when a job expires without a hire the Connects are not returned; freelancers complain of being charged without getting hired."
+    }
+   ]
+  },
+  {
+   "theme": "Platform risk: suspensions, verification lockouts and money held with no explanation",
+   "kind": "hate",
+   "distinct_sources_count": 44,
+   "summary": "Sellers describe accounts disabled or restricted with funds inaccessible (Fiverr, Upwork, Freelancer.com, Contra), repeated ID checks at withdrawal, and payouts stuck for weeks. Pakistani, Nigerian, Vietnamese and Ukrainian reviewers are prominent. In 2024 Fiverr marked some Pakistani freelancers 'unavailable' during internet disruption. This fuels the wish to own client relationships outside a single platform.",
+   "sources": [
+    {
+     "url": "https://www.trustpilot.com/review/www.fiverr.com?stars=1&stars=2&stars=3&sort=recency",
+     "source_name": "Trustpilot: Fiverr (pages 1-2)",
+     "source_date": "Nov-Dec 2026",
+     "how_seen": "page-read",
+     "paraphrase": "13 seller reviews: accounts permanently disabled (GB, CZ, FR, TR, VN, VN, NG), balances that cannot be withdrawn (PK 318.62 USD after the stated 90 days; PL 4,000 USD withheld; PK, UK, BR withdrawals stuck)."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/www.upwork.com?stars=1&stars=2&stars=3&sort=recency&page=5",
+     "source_name": "Trustpilot: Upwork (pages 1-5)",
+     "source_date": "Nov-Dec 2026",
+     "how_seen": "page-read",
+     "paraphrase": "10 reviews: banned after one completed job with no reason (US); blocked over slow ID verification after earning over 40K USD (NG); verification reset; location lockouts (FR, RS, TH); 4,718 USD pending with a shifting withdrawal date (PH)."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/www.freelancer.com?stars=1&stars=2&sort=recency",
+     "source_name": "Trustpilot: Freelancer.com",
+     "source_date": "Sep-Dec 2026",
+     "how_seen": "page-read",
+     "paraphrase": "8 reviews: video verification for every withdrawal, frozen funds, suspended accounts, a 67 USD payout taking 17-18 days."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/contra.com?sort=recency",
+     "source_name": "Trustpilot: Contra",
+     "source_date": "Sep-Dec 2026",
+     "how_seen": "page-read",
+     "paraphrase": "7 reviews: payments cancelled or reversed after completed work, funds held for manual review, accounts stuck in verification or suspended."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/onlinejobs.ph?sort=recency",
+     "source_name": "Trustpilot: OnlineJobs.ph",
+     "source_date": "2026-10-28",
+     "how_seen": "page-read",
+     "paraphrase": "A Filipino worker says PayPal held their first client payment for 180 days and restricted the account."
+    },
+    {
+     "url": "https://apps.apple.com/us/app/upwork-for-freelancers/id1446736499?see-all=reviews",
+     "source_name": "Apple App Store: Upwork for Freelancers",
+     "source_date": "2024-2025",
+     "how_seen": "page-read",
+     "paraphrase": "2 reviews describe permanent suspensions around age or identity verification with no clear next steps."
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=43746782",
+     "source_name": "HN: What should third world dev do in this economy?",
+     "source_date": "2025-04-20",
+     "how_seen": "page-read",
+     "paraphrase": "A Bangladeshi developer's Fiverr account has been suspended for months."
+    },
+    {
+     "url": "https://tribune.com.pk/story/2488471/pak-e-lancers-in-a-quandary",
+     "source_name": "Express Tribune (Pakistan)",
+     "source_date": "2024-08-16",
+     "how_seen": "page-read",
+     "paraphrase": "Fiverr set some Pakistani freelancers to 'unavailable' during internet disruption; one freelancer says she missed deadlines and lost new orders. Old (2024)."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/honeybook.com?stars=1&stars=2&stars=3&sort=recency",
+     "source_name": "Trustpilot: HoneyBook",
+     "source_date": "2026-12-22",
+     "how_seen": "page-read",
+     "paraphrase": "A payment flag led to account shutdown and lost documents with no option to add another payment method."
+    }
+   ]
+  },
+  {
+   "theme": "Fake, ghost and scam job posts; clients who post and never hire",
+   "kind": "hate",
+   "distinct_sources_count": 29,
+   "summary": "Freelancers believe many listings have no real intent to hire, are reposted, or are outright scams (free test work, malware attachments, chargebacks), and that these burn paid applications. One reviewer notes fake posts carrying an 'Actively Hiring' badge. A competitor vendor (UpHunt) claims 60% of 44,863 sampled closed Upwork postings had no hire, while cautioning not all are ghost jobs; this is vendor data, not independently verified. Upwork's own guidance (per search results) says scams are not common.",
+   "sources": [
+    {
+     "url": "https://www.trustpilot.com/review/www.upwork.com?stars=1&stars=2&stars=3&sort=recency&page=5",
+     "source_name": "Trustpilot: Upwork (pages 1-5)",
+     "source_date": "Nov-Dec 2026",
+     "how_seen": "page-read",
+     "paraphrase": "13 reviews (ES, BD, US, UA, MX, GR, US, YE, TH, TH, NG, BR, SK): many listings fake or ghost jobs; many clients never hire; posts without details or budget; requests for free test work; selected but never given work."
+    },
+    {
+     "url": "https://apps.apple.com/us/app/upwork-for-freelancers/id1446736499?see-all=reviews",
+     "source_name": "Apple App Store: Upwork for Freelancers",
+     "source_date": "2021 and 2023",
+     "how_seen": "page-read",
+     "paraphrase": "2 reviews: fake job postings 'out of control'; a fake client reversed a 1,000 USD payment as a chargeback. Older."
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=45386604",
+     "source_name": "HN: Winfast - Upwork Copilot (single comment)",
+     "source_date": "2025-09-26",
+     "how_seen": "page-read",
+     "paraphrase": "Commenter finds about one good project a year on Upwork; most listings are scams, low-ball offers or fake businesses collecting freelancer information."
+    },
+    {
+     "url": "https://snipework.com/news/veteran-freelancer-quits-upwork-fees-scams",
+     "source_name": "SnipeWork news (vendor) summarising an r/Upwork post",
+     "source_date": "2026-08-04",
+     "how_seen": "page-read",
+     "paraphrase": "Second-hand: a 7-year freelancer with over 500K USD earned left, citing fake job posts that use up Connects and scam reports that led to no action."
+    },
+    {
+     "url": "https://snipework.com/news",
+     "source_name": "SnipeWork news index (vendor), r/Upwork items",
+     "source_date": "Jul 2026",
+     "how_seen": "search-snippet only",
+     "paraphrase": "Index lines only: a job post whose attachment delivered malware; a new freelancer flagging a delayed-payment/manual-time scam pattern."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/www.freelancer.com?stars=1&stars=2&sort=recency",
+     "source_name": "Trustpilot: Freelancer.com",
+     "source_date": "Nov-Dec 2026",
+     "how_seen": "page-read",
+     "paraphrase": "4 reviews: most bid projects never hire; scam-like postings; no protection from scams."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/onlinejobs.ph?sort=recency",
+     "source_name": "Trustpilot: OnlineJobs.ph",
+     "source_date": "Oct 2026",
+     "how_seen": "page-read",
+     "paraphrase": "2 Filipino workers otherwise positive say scam job postings need monitoring and note duplicate job posts."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/contra.com?sort=recency",
+     "source_name": "Trustpilot: Contra",
+     "source_date": "2026-11-21",
+     "how_seen": "page-read",
+     "paraphrase": "An Indian freelancer suspects fake listings after no responses."
+    },
+    {
+     "url": "https://dev.to/otavio99/why-upwork-isnt-enough-anymore-and-thats-okay-361b",
+     "source_name": "DEV: Why Upwork isn't enough anymore",
+     "source_date": "2025-05-08",
+     "how_seen": "page-read",
+     "paraphrase": "Job posts look plentiful but are mostly low-paying, low-quality or spammy."
+    },
+    {
+     "url": "https://dev.to/mxomasuku/the-people-on-the-other-side-of-your-upwork-proposal-4pno",
+     "source_name": "DEV: The people on the other side of your Upwork proposal",
+     "source_date": "2026-03-30",
+     "how_seen": "page-read",
+     "paraphrase": "A Top Rated Plus freelancer lists scammers and exploitative clients as two of four client types to screen for."
+    },
+    {
+     "url": "https://uphunt.io/blog/upwork-ghost-jobs-2026",
+     "source_name": "UpHunt blog (VENDOR data and summary of Upwork policy)",
+     "source_date": "2026 (relative date only)",
+     "how_seen": "page-read",
+     "paraphrase": "Vendor claims 60% of 44,863 sampled closed postings had no hire and that 25.9% of clients with 5+ posts and no hire later hired; says Upwork does not refund Connects for jobs that expire without a hire. Not independently verified."
+    },
+    {
+     "url": "https://community.upwork.com/t5/Freelancers/Are-there-fake-job-proposals/td-p/1540802/page/2",
+     "source_name": "Upwork Community threads (2022-2024) seen in search results; forum URLs now redirect to support.upwork.com",
+     "source_date": "2022-2024",
+     "how_seen": "search-snippet only",
+     "paraphrase": "Members report fake jobs; some say reported posts were removed and Connects returned, others ask for refunds on posts that expired without a hire."
+    }
+   ]
+  },
+  {
+   "theme": "Rising platform fees and pay-to-play visibility (boosts, paid tiers, withdrawal fees)",
+   "kind": "hate",
+   "distinct_sources_count": 28,
+   "summary": "Freelancers resent stacked costs: commission (reported as 10-15% on Upwork, 20% on Fiverr), Connects, boosts, a paid 'Plus' tier, GST and withdrawal fees, with a sense that merit matters less than spend. Fee percentages are as reported by reviewers and not verified against official fee schedules.",
+   "sources": [
+    {
+     "url": "https://www.trustpilot.com/review/www.upwork.com?stars=1&stars=2&stars=3&sort=recency&page=3",
+     "source_name": "Trustpilot: Upwork (pages 1-5)",
+     "source_date": "Nov-Dec 2026",
+     "how_seen": "page-read",
+     "paraphrase": "21 reviews (incl. IN, DE, ES, US, JP, CO, PH, NG, CM, BR, PK, MX): fees keep rising; about 12% including GST; 15% deducted plus a withdrawal charge; bidding and boosts feel like pay-to-play; harder to get hired without Plus; a Pakistani reviewer says the fee rose from 10% to 15%."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/www.fiverr.com?stars=1&stars=2&stars=3&sort=recency&page=2",
+     "source_name": "Trustpilot: Fiverr",
+     "source_date": "Dec 2026",
+     "how_seen": "page-read",
+     "paraphrase": "2 seller reviews: ad spend and the 20% commission feel unjustified; the platform takes 20% of tips."
+    },
+    {
+     "url": "https://snipework.com/news/veteran-freelancer-quits-upwork-fees-scams",
+     "source_name": "SnipeWork news (vendor) summarising an r/Upwork post",
+     "source_date": "2026-08-04",
+     "how_seen": "page-read",
+     "paraphrase": "Second-hand: client fees on long-term contracts reportedly rose from 5% to 10-15%."
+    },
+    {
+     "url": "https://snipework.com/news",
+     "source_name": "SnipeWork news index (vendor)",
+     "source_date": "2026-08-03",
+     "how_seen": "search-snippet only",
+     "paraphrase": "Index line only: a 2.99 USD fee for direct-to-US-bank withdrawals for freelancers with non-US tax addresses from Sept 1. Not confirmed on Upwork's site."
+    },
+    {
+     "url": "https://dev.to/otavio99/why-upwork-isnt-enough-anymore-and-thats-okay-361b",
+     "source_name": "DEV: Why Upwork isn't enough anymore",
+     "source_date": "2025-05-08",
+     "how_seen": "page-read",
+     "paraphrase": "Platforms take a cut (author cites 15%) and impose rules; off-platform clients are theirs directly."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/www.freelancer.com?stars=1&stars=2&sort=recency",
+     "source_name": "Trustpilot: Freelancer.com",
+     "source_date": "Dec 2026",
+     "how_seen": "page-read",
+     "paraphrase": "2 reviews: too many paid upsells; paid upgrade needed to bid on larger projects."
+    }
+   ]
+  },
+  {
+   "theme": "The AI-proposal flood, bots and the race to the bottom",
+   "kind": "hate",
+   "distinct_sources_count": 23,
+   "summary": "Both sides complain. Freelancers say automated bidding buries real applicants and pushes rates down; clients say they get dozens of near-identical AI replies within minutes and cannot find real workers. Second-hand r/Upwork posts quoted by a vendor: one client estimates 80-90% of proposals are AI-generated and planted a trap word in the job post; an agency owner gets 50+ responses in 30 minutes that ignore the brief. Several say AI has already replaced low-end tasks.",
+   "sources": [
+    {
+     "url": "https://news.ycombinator.com/item?id=49856000",
+     "source_name": "HN: How to Freelance Now?",
+     "source_date": "2026-09-26",
+     "how_seen": "page-read",
+     "paraphrase": "Automated platforms flooded client attention; a client felt flooded and says the old marketplace model is broken and the answer is less noise, not more automation; another quit over very low rates."
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=43451205",
+     "source_name": "HN: It is practically impossible to find a freelance project these days",
+     "source_date": "2025-03-23",
+     "how_seen": "page-read",
+     "paraphrase": "The Upwork-style market became a race to the bottom; AI now handles the low-stakes tasks one commenter used to outsource."
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=43354115",
+     "source_name": "HN: Where do seasoned devs look for short-term work?",
+     "source_date": "2025-03-13",
+     "how_seen": "page-read",
+     "paraphrase": "About 3 commenters call Upwork and similar sites a race to the bottom with low rates and crowded applicant pools."
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=45386604",
+     "source_name": "HN: Winfast - Upwork Copilot",
+     "source_date": "2025-09-26",
+     "how_seen": "page-read",
+     "paraphrase": "Calls AI auto-proposal tools 'AI slopware' and argues the per-proposal cost is the only thing preventing even more spam."
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=43968224",
+     "source_name": "HN: Advice on moving to freelance/consulting",
+     "source_date": "2025-05-12",
+     "how_seen": "page-read",
+     "paraphrase": "Poster notes AI seems to have increased competition and spam on platforms like Upwork."
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=43746782",
+     "source_name": "HN: What should third world dev do in this economy?",
+     "source_date": "2025-04-20",
+     "how_seen": "page-read",
+     "paraphrase": "Much harder to start than 15 years ago, with many agencies and individuals underbidding."
+    },
+    {
+     "url": "https://gigradar.io/blog/ai-proposals-upwork",
+     "source_name": "GigRadar blog (VENDOR) quoting two r/Upwork threads",
+     "source_date": "2026-05-17",
+     "how_seen": "page-read",
+     "paraphrase": "Second-hand, 2 threads: a client says 80-90% of proposals are AI-generated and added a hidden 'start with the word banana' instruction to catch them; an agency owner with 10 years of hiring gets 50+ responses within 30 minutes, mostly templates ignoring the brief."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/www.upwork.com?stars=1&stars=2&sort=recency",
+     "source_name": "Trustpilot: Upwork (pages 1, 4, 5)",
+     "source_date": "Nov-Dec 2026",
+     "how_seen": "page-read",
+     "paraphrase": "4 reviews: a client says the platform is flooded with people using AI to appear expert; freelancers say AI and profile ranking made things worse and competition with low pay is heavy."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/www.fiverr.com?stars=1&stars=2&stars=3&sort=recency&page=2",
+     "source_name": "Trustpilot: Fiverr",
+     "source_date": "Dec 2026",
+     "how_seen": "page-read",
+     "paraphrase": "2 seller reviews: new systems and AI make it very hard to get orders; AI accounts go unchecked."
+    },
+    {
+     "url": "https://elnacain.com/blog/writing-jobs-client-work/",
+     "source_name": "Blog: How freelance writers are landing work in 2026",
+     "source_date": "2026-01-20",
+     "how_seen": "page-read",
+     "paraphrase": "Job sites are more crowded with applications; one contributor says AI-generated spam has hurt LinkedIn as a channel."
+    },
+    {
+     "url": "https://dev.to/otavio99/why-upwork-isnt-enough-anymore-and-thats-okay-361b",
+     "source_name": "DEV: Why Upwork isn't enough anymore",
+     "source_date": "2025-05-08",
+     "how_seen": "page-read",
+     "paraphrase": "Too many freelancers and not enough good, serious clients, on Upwork and in Discord/Facebook groups alike."
+    },
+    {
+     "url": "https://www.vincentschmalbach.com/why-no-one-reads-your-upwork-proposals-anymore/",
+     "source_name": "Blog: Why no one reads your Upwork proposals anymore",
+     "source_date": "2026-05-07",
+     "how_seen": "page-read",
+     "paraphrase": "AI-generated volume makes more applicants look roughly qualified, so clients lean on filters and shortlists; cites Upwork active clients falling from about 872,000 to about 785,000."
+    },
+    {
+     "url": "https://snipework.com/news/upwork-plus-reviews-competition-intensifies",
+     "source_name": "SnipeWork news (vendor) summarising an r/Upwork post",
+     "source_date": "2026-07-15",
+     "how_seen": "page-read",
+     "paraphrase": "Second-hand: companies reportedly run multiple freelancer profiles and some spend over 3,000 Connects a week."
+    },
+    {
+     "url": "https://tylerewillis.com/blog/ai-proposals-upwork-spam-filter-reply-rate",
+     "source_name": "Consultant blog (commercial interest)",
+     "source_date": "2026-06-24",
+     "how_seen": "page-read",
+     "paraphrase": "Claims AI tools make different freelancers send near-identical proposals; its spam-filter claim is unverified."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/onlinejobs.ph?sort=recency",
+     "source_name": "Trustpilot: OnlineJobs.ph",
+     "source_date": "Jul 2026",
+     "how_seen": "page-read",
+     "paraphrase": "2 Filipino workers complain of lowball rates, as low as 2 USD an hour."
+    },
+    {
+     "url": "https://apps.apple.com/us/app/upwork-for-freelancers/id1446736499?see-all=reviews",
+     "source_name": "Apple App Store: Upwork for Freelancers",
+     "source_date": "2023-2024",
+     "how_seen": "page-read",
+     "paraphrase": "2 reviews: bidding favours the lowest rates; most jobs pay very little."
+    }
+   ]
+  },
+  {
+   "theme": "Bloated, glitchy business tools: steep learning curve and bugs in client-facing flows",
+   "kind": "hate",
+   "distinct_sources_count": 23,
+   "summary": "Low-star reviews of all-in-one suites centre on being hard to learn, buggy automations, broken agreement emails or client portals, and scheduling errors, which embarrass the freelancer in front of clients. Experienced Hacker News freelancers say they tried many invoicing tools and low-end CRMs and found none worth the trouble; Jira-style tools are called overcomplicated.",
+   "sources": [
+    {
+     "url": "https://www.trustpilot.com/review/honeybook.com?stars=1&stars=2&stars=3&sort=recency",
+     "source_name": "Trustpilot: HoneyBook",
+     "source_date": "Aug-Dec 2026",
+     "how_seen": "page-read",
+     "paraphrase": "11 reviews: not user-friendly even after years, hard to learn, broken integrations and automations, client-facing glitches and misattached files, workflow links that do not advance, scheduling that ignores availability, app glitches."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/withmoxie.com?sort=recency",
+     "source_name": "Trustpilot: Moxie",
+     "source_date": "Sep-Dec 2026",
+     "how_seen": "page-read",
+     "paraphrase": "4 reviews: slow, unreliable client portal and agreement signing errors for clients; agreement emails failing to send; new UI feels unpolished; Android app issue."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/plutio.com?sort=recency",
+     "source_name": "Trustpilot: Plutio",
+     "source_date": "2026-10-22",
+     "how_seen": "page-read",
+     "paraphrase": "A 4-star reviewer likes the value but calls the UI clunky."
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=42607269",
+     "source_name": "Ask HN: An invoicing platform specifically for freelancers",
+     "source_date": "2025-01-06",
+     "how_seen": "page-read",
+     "paraphrase": "A veteran tried many invoicing tools and low-end CRMs and found none worth the trouble; another is leaving FreshBooks as overkill; another finds the concept overwhelming."
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=42897336",
+     "source_name": "Show HN: Momentum",
+     "source_date": "2025-02-01",
+     "how_seen": "page-read",
+     "paraphrase": "Extra tools and business overhead are non-billable friction for an established solo freelancer."
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=43386745",
+     "source_name": "Show HN: EnkiTask",
+     "source_date": "2025-03-17",
+     "how_seen": "page-read",
+     "paraphrase": "Commenters call Jira overcomplicated and question whether freelancers want Jira-style tools at all."
+    },
+    {
+     "url": "https://chromewebstore.google.com/detail/ogkpippnjeanpefmaahcmokejkaeipjo/reviews?hl=en",
+     "source_name": "Chrome Web Store: Upwork Copilot by Vollna",
+     "source_date": "2026-08-12",
+     "how_seen": "page-read",
+     "paraphrase": "Hard to understand and features not useful enough for the price."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/gigradar.io",
+     "source_name": "Trustpilot: GigRadar",
+     "source_date": "Sep-Dec 2026",
+     "how_seen": "page-read",
+     "paraphrase": "2 otherwise positive reviews say the query syntax takes time to learn and setup takes effort."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/www.upwork.com?stars=1&stars=2&sort=recency",
+     "source_name": "Trustpilot: Upwork",
+     "source_date": "2026-12-07",
+     "how_seen": "page-read",
+     "paraphrase": "A 4-star reviewer says the tools and website feel dated and clunky."
+    }
+   ]
+  },
+  {
+   "theme": "Billing traps, price hikes, no refunds and features removed without notice",
+   "kind": "hate",
+   "distinct_sources_count": 18,
+   "summary": "Trust in tool vendors is damaged by charges after cancellation, auto-renewals that were supposed to be off, non-refundable credits, large price jumps for existing customers and features that vanish. Reported examples: a 399 USD renewal after a request to disable it (later refunded), a HoneyBook price moving from about 200 to over 600 USD, and from 35 to 129 USD. Figures are as stated by reviewers.",
+   "sources": [
+    {
+     "url": "https://www.trustpilot.com/review/gigradar.io?stars=1&stars=2&stars=3&stars=4",
+     "source_name": "Trustpilot: GigRadar (low-star filter)",
+     "source_date": "Apr 2025-Dec 2026",
+     "how_seen": "page-read",
+     "paraphrase": "6 reviews: charged after believing they cancelled; auto-renewal charged 399 USD despite asking to disable it (founder later refunded); small 'activation' charges; partial refund (680 of 790 USD); unused credits non-refundable; asked to commit about 2,000 USD before a demo."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/honeybook.com?stars=1&stars=2&stars=3&sort=recency",
+     "source_name": "Trustpilot: HoneyBook",
+     "source_date": "Aug-Oct 2026",
+     "how_seen": "page-read",
+     "paraphrase": "6 reviews: price rose from about 200 to over 600 USD and from 35 to 129 USD with no grandfathering; time tracking and other features removed without warning; forced to pay for unused features."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/contra.com?sort=recency",
+     "source_name": "Trustpilot: Contra",
+     "source_date": "Sep-Dec 2026",
+     "how_seen": "page-read",
+     "paraphrase": "2 reviews: charged after cancelling a free trial the same day; paid for a subscription then got stuck in verification."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/www.freelancer.com?stars=1&stars=2&sort=recency",
+     "source_name": "Trustpilot: Freelancer.com",
+     "source_date": "Nov-Dec 2026",
+     "how_seen": "page-read",
+     "paraphrase": "2 reviews: an unexpected charge refused as non-refundable although auto-renewal was off; fees to verify and to see full project details."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/hellobonsai.com?sort=recency",
+     "source_name": "Trustpilot: Bonsai",
+     "source_date": "2026-09-21",
+     "how_seen": "page-read",
+     "paraphrase": "Charged for months on an unused test account with no notification emails; only four months refunded."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/vollna.com",
+     "source_name": "Trustpilot: Vollna",
+     "source_date": "2026-09-28",
+     "how_seen": "page-read",
+     "paraphrase": "Says they were charged twice for a plan that never activated; the company replies these were temporary holds on declined payments."
+    }
+   ]
+  },
+  {
+   "theme": "Auto-bidders and done-for-you lead-gen that burn Connects, write generic proposals and still need babysitting",
+   "kind": "hate",
+   "distinct_sources_count": 15,
+   "summary": "The negative side of automation: hundreds of Connects spent in days, weak or jumbled AI cover letters, irrelevant jobs slipping through filters, expectations set in sales calls not met, and thousands of dollars lost in a few cases (reviewer claims; the vendor disputes some). Even satisfied users say it is not set-and-forget. The vendor's own reply agrees 'set and forget' does not suit lead generation.",
+   "sources": [
+    {
+     "url": "https://www.trustpilot.com/review/gigradar.io?stars=1&stars=2&stars=3&stars=4",
+     "source_name": "Trustpilot: GigRadar (low-star filter)",
+     "source_date": "Jun 2024-Dec 2026",
+     "how_seen": "page-read",
+     "paraphrase": "10 reviews: about 600 Connects in four days with poor results (US); about 1,100 then 2,810 USD lost with no jobs won (IN; company disputes); one project in three months for a Top Rated Plus profile (US); about 100 proposals gave two clients and AI proposals felt generic (GB, 4 stars); 1,000 Connects for one reply and 'manual bidding works better' (BD); jumbled AI proposals and failed filters (FI); needs close monitoring (UA); weak automated responses (GB); 'smoke and mirrors' (US); four-week delivery of a paid service (GE)."
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=45386604",
+     "source_name": "HN: Winfast - Upwork Copilot",
+     "source_date": "2025-09-26",
+     "how_seen": "page-read",
+     "paraphrase": "The only commenter opposes AI tools that auto-generate proposals."
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=49856000",
+     "source_name": "HN: How to Freelance Now?",
+     "source_date": "2026-09-26",
+     "how_seen": "page-read",
+     "paraphrase": "A client says the answer is less noise, not more automation."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/vollna.com",
+     "source_name": "Trustpilot: Vollna",
+     "source_date": "2026-04-01",
+     "how_seen": "page-read",
+     "paraphrase": "A 5-star reviewer still notes filters sometimes apply to off-target jobs and some features are unclear."
+    },
+    {
+     "url": "https://appsumo.com/products/vollna/reviews/",
+     "source_name": "AppSumo: Vollna reviews",
+     "source_date": "2022-2023",
+     "how_seen": "page-read",
+     "paraphrase": "2 one-star reviews: could not find matching jobs even after adding filters; a filter worked then suddenly stopped. Old."
+    }
+   ]
+  },
+  {
+   "theme": "Third-party marketplace tools that get the account restricted",
+   "kind": "hate",
+   "distinct_sources_count": 10,
+   "summary": "Multiple users of Upwork browser extensions report Trust & Safety restrictions citing bots/scrapers or unauthorised automation; one posted Upwork's notice telling them to deactivate automated tools including Chrome extensions, even for a small search-enhancement extension. A long-standing account was restricted weeks after starting an auto-bidding service (the vendor says Upwork made the decision and denies causation). Causation is unproven in each case, but the fear is real and makers now advertise 'official API, no account risk'.",
+   "sources": [
+    {
+     "url": "https://chromewebstore.google.com/detail/gcjmekbfkkmaccloaoccfiohjnmgkddm/reviews?hl=en",
+     "source_name": "Chrome Web Store: Upwork toolkit (4.1 from 502 ratings, 10K users as shown)",
+     "source_date": "Sep 2025-Oct 2026",
+     "how_seen": "page-read",
+     "paraphrase": "6 reviews: five users say Upwork restricted or banned them for suspected automation/scrapers after using the extension (one after a single day); one alleges jobs were posted from their account. The developer replies there is no evidence linking the extension to bans."
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=45931298",
+     "source_name": "HN: Upwork warned me to stop using browser extensions",
+     "source_date": "2025-11-14",
+     "how_seen": "page-read",
+     "paraphrase": "After months using a search-enhancement extension the poster's account was flagged by an automated review citing bots or scrapers and told to deactivate extensions, ad-blockers and auto-refresh tools or risk a permanent block."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/gigradar.io?stars=1&stars=2&stars=3&stars=4",
+     "source_name": "Trustpilot: GigRadar",
+     "source_date": "Jun and Oct 2026",
+     "how_seen": "page-read",
+     "paraphrase": "2 reviews: a roughly 10-year-old Upwork account was restricted a few weeks after starting (company: Upwork's decision, no sign the product caused it); another warns automated bidding may lead to suspension."
+    },
+    {
+     "url": "https://chromewebstore.google.com/detail/upwork-job-scorer-spam-de/fijfnmejolpffhlacgonlnmhdbpnndjk/reviews",
+     "source_name": "Chrome Web Store: Upwork Job Scorer & Spam Detector",
+     "source_date": "2023-04-17",
+     "how_seen": "page-read",
+     "paraphrase": "A reviewer checked with the developer first, who claimed Upwork approved the tool and it is safe. Shows users ask about safety before installing. Old (2023)."
+    }
+   ]
+  },
+  {
+   "theme": "Selling yourself and cold outreach: feels slimy, and gets ignored",
+   "kind": "hate",
+   "distinct_sources_count": 10,
+   "summary": "Many skilled freelancers dislike self-promotion and say generic cold messages go unanswered, even to first-degree contacts. On the receiving side, two people left 1-star reviews for a tool vendor purely for sending them unsolicited marketing email. Supports the product rule of never sending bulk unsolicited messages, and suggests help with warm, specific, low-volume outreach instead.",
+   "sources": [
+    {
+     "url": "https://news.ycombinator.com/item?id=43354115",
+     "source_name": "HN: Where do seasoned devs look for short-term work?",
+     "source_date": "2025-03-13",
+     "how_seen": "page-read",
+     "paraphrase": "About 12 commenters say selling yourself feels awkward, demeaning or slimy; one posted availability on LinkedIn, got 3-4 offers, felt embarrassed and deleted it."
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=47822940",
+     "source_name": "HN: How did you land your first projects?",
+     "source_date": "2026-04-19",
+     "how_seen": "page-read",
+     "paraphrase": "Cold outreach is rarely effective because inboxes are flooded; generic availability messages were ignored; one tried the solo approach and never got a customer."
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=43534185",
+     "source_name": "HN: Remote consulting leads, non-US resident edition",
+     "source_date": "2025-03-31",
+     "how_seen": "page-read",
+     "paraphrase": "Cold messages to first-degree contacts went unanswered; the poster stopped after four or five to avoid burning relationships."
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=43104884",
+     "source_name": "HN: Finding jobs outside LinkedIn as a freelancer",
+     "source_date": "2025-02-19",
+     "how_seen": "page-read",
+     "paraphrase": "LinkedIn is crowded with unresponsive recruiters; job boards and cold emails are hard to make work."
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=49856000",
+     "source_name": "HN: How to Freelance Now?",
+     "source_date": "2026-09-26",
+     "how_seen": "page-read",
+     "paraphrase": "A commenter hears of people winning work through X and TikTok but is not a natural content creator."
+    },
+    {
+     "url": "https://dev.to/otavio99/why-upwork-isnt-enough-anymore-and-thats-okay-361b",
+     "source_name": "DEV: Why Upwork isn't enough anymore",
+     "source_date": "2025-05-08",
+     "how_seen": "page-read",
+     "paraphrase": "Unsolicited audits sent by email rarely get replies."
+    },
+    {
+     "url": "https://elnacain.com/blog/writing-jobs-client-work/",
+     "source_name": "Blog: How freelance writers are landing work in 2026",
+     "source_date": "2026-01-20",
+     "how_seen": "page-read",
+     "paraphrase": "Cold email worked for some contributors and not others."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/gigradar.io?stars=1&stars=2&stars=3&stars=4",
+     "source_name": "Trustpilot: GigRadar",
+     "source_date": "Mar 2024 and Nov 2026",
+     "how_seen": "page-read",
+     "paraphrase": "2 one-star reviews are solely about receiving unsolicited marketing emails from the vendor; one suspects their address was scraped."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/www.upwork.com?stars=1&stars=2&sort=recency",
+     "source_name": "Trustpilot: Upwork",
+     "source_date": "2026-12-16",
+     "how_seen": "page-read",
+     "paraphrase": "A US reviewer complains of spam emails after visiting the site."
+    }
+   ]
+  },
+  {
+   "theme": "Scope creep, 'definition of done' disputes and requests for free test work",
+   "kind": "hate",
+   "distinct_sources_count": 6,
+   "summary": "Thinly evidenced here because the main venues for this topic (Reddit communities) could not be opened. What was seen: clients dispute the definition of done, send 'quick' extra requests, set unrealistic deadlines and ask for free tests; the defences people name are a written scope, small milestones, charging for client-caused delays and padding estimates for meetings (one adds about 25%). Many vendor how-to guides exist on this topic (search results only), which suggests demand but is not user evidence.",
+   "sources": [
+    {
+     "url": "https://news.ycombinator.com/item?id=45330198",
+     "source_name": "Show HN: Software Freelancers Contract Template",
+     "source_date": "2025-09-22",
+     "how_seen": "page-read",
+     "paraphrase": "Clients often dispute the definition of done and pull support; contract terms signal how a client will behave."
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=47822940",
+     "source_name": "HN: How did you land your first projects?",
+     "source_date": "2026-04-19",
+     "how_seen": "page-read",
+     "paraphrase": "Break projects into small milestones with an early demo; set boundaries because clients want more than agreed."
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=48038988",
+     "source_name": "HN: How do I get freelance developer jobs?",
+     "source_date": "2026-05-06",
+     "how_seen": "page-read",
+     "paraphrase": "Add about 25% to project hours for meetings and communication and charge clients for delays they cause."
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=43968224",
+     "source_name": "HN: Advice on moving to freelance/consulting",
+     "source_date": "2025-05-12",
+     "how_seen": "page-read",
+     "paraphrase": "Long-time contractors say client deadlines are often unrealistic."
+    },
+    {
+     "url": "https://digiday.com/marketing/it-can-easily-spin-out-of-control-confessions-of-a-freelance-creative-on-the-rise-of-scope-creep",
+     "source_name": "Digiday: Confessions of a freelance creative",
+     "source_date": "2021-06-10",
+     "how_seen": "page-read",
+     "paraphrase": "A retainer client keeps sending 'quick' extra requests; the contract and agreed scope are the only safeguard. Old (2021)."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/www.upwork.com?stars=1&stars=2&sort=recency",
+     "source_name": "Trustpilot: Upwork",
+     "source_date": "2026-12-19",
+     "how_seen": "page-read",
+     "paraphrase": "A Brazilian freelancer says clients ask for free test work and job posts lack details and budgets."
+    }
+   ]
+  },
+  {
+   "theme": "Pay-for-visibility add-ons: boosted proposals, 'Plus' tiers and badges",
+   "kind": "do not care",
+   "distinct_sources_count": 11,
+   "summary": "Platforms push boosts, premium memberships and badges; users mostly see them as a tax rather than a benefit. Reports say boosting did not get proposals viewed, a 20 USD/month Plus plan is questioned, and badges go missing or are gated behind paid plans. Lesson for the product: do not sell 'visibility'; sell fewer wasted applications.",
+   "sources": [
+    {
+     "url": "https://snipework.com/news/upwork-visibility-concerns-2026",
+     "source_name": "SnipeWork news (vendor) summarising an r/Upwork post",
+     "source_date": "2026-07-17",
+     "how_seen": "page-read",
+     "paraphrase": "Second-hand: boosting and applying early did not help; 5 of 66 proposals were viewed."
+    },
+    {
+     "url": "https://snipework.com/news/upwork-plus-reviews-competition-intensifies",
+     "source_name": "SnipeWork news (vendor) summarising an r/Upwork post",
+     "source_date": "2026-07-15",
+     "how_seen": "page-read",
+     "paraphrase": "Second-hand: boosted proposals cost 50-100 Connects and winning still takes luck."
+    },
+    {
+     "url": "https://snipework.com/news",
+     "source_name": "SnipeWork news index (vendor)",
+     "source_date": "2026-07-15",
+     "how_seen": "search-snippet only",
+     "paraphrase": "Index line only: a freelancer questions whether the 20 USD/month Freelancer Plus subscription pays off."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/www.upwork.com?stars=1&stars=2&stars=3&sort=recency&page=5",
+     "source_name": "Trustpilot: Upwork (pages 1-5)",
+     "source_date": "Nov-Dec 2026",
+     "how_seen": "page-read",
+     "paraphrase": "5 reviews: boosting makes applying awkward; bidding puts ordinary proposals last; quality dropped due to boosting; the platform charges for basic visibility features; harder to get hired without Plus."
+    },
+    {
+     "url": "https://www.vincentschmalbach.com/why-no-one-reads-your-upwork-proposals-anymore/",
+     "source_name": "Blog: Why no one reads your Upwork proposals anymore",
+     "source_date": "2026-05-07",
+     "how_seen": "page-read",
+     "paraphrase": "Boosts buy placement, not a read or a match, and can be lost to outbidding."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/www.fiverr.com?stars=1&stars=2&stars=3&sort=recency",
+     "source_name": "Trustpilot: Fiverr",
+     "source_date": "2026-12-21",
+     "how_seen": "page-read",
+     "paraphrase": "A Pakistani seller's Pro badge went missing despite confirmation it is active."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/www.freelancer.com?stars=1&stars=2&sort=recency",
+     "source_name": "Trustpilot: Freelancer.com",
+     "source_date": "2026-12-04",
+     "how_seen": "page-read",
+     "paraphrase": "Too many paid upsells; a verification badge was removed and re-verification requires a paid plan."
+    }
+   ]
+  },
+  {
+   "theme": "'AI-powered' as the headline: AI chatbots, AI matching, AI-generated UI and generic AI writers",
+   "kind": "do not care",
+   "distinct_sources_count": 8,
+   "summary": "Users shrug at or resent AI when it is the pitch rather than the outcome: an AI seller-matching feature 'disappoints', a long-time customer leaves a suite partly over its AI focus, an AI support bot is unhelpful, an AI interview gives no human feedback, AI workflow automation is 'nice to have'. A maker reports freelancers 'are not looking for another ChatGPT wrapper' (snippet only). Mixed: two Moxie reviewers do like an AI assistant for building forms. People judge by saved time and won clients.",
+   "sources": [
+    {
+     "url": "https://www.trustpilot.com/review/honeybook.com?stars=1&stars=2&stars=3&sort=recency",
+     "source_name": "Trustpilot: HoneyBook",
+     "source_date": "Oct-Nov 2026",
+     "how_seen": "page-read",
+     "paraphrase": "2 reviews: leaving after years due to glitches, removed features and the AI focus; the AI bot is unhelpful while human support is good."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/www.fiverr.com?stars=1&stars=2&stars=3&sort=recency&page=2",
+     "source_name": "Trustpilot: Fiverr",
+     "source_date": "2026-12-06",
+     "how_seen": "page-read",
+     "paraphrase": "A Pakistani seller says the new AI seller-matching feature disappoints."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/withmoxie.com?sort=recency",
+     "source_name": "Trustpilot: Moxie",
+     "source_date": "2026-11-16",
+     "how_seen": "page-read",
+     "paraphrase": "A 3-year customer left saying the new UI looks unpolished and AI-generated. (Two other reviewers like the AI assistant.)"
+    },
+    {
+     "url": "https://www.trustpilot.com/review/contra.com?sort=recency",
+     "source_name": "Trustpilot: Contra",
+     "source_date": "2026-12-21",
+     "how_seen": "page-read",
+     "paraphrase": "Dislikes an AI-driven interview with no human feedback."
+    },
+    {
+     "url": "https://dev.to/mdrakibur179/i-tried-ai-tools-for-freelancing-heres-what-actually-helped-me-win-clients-2817",
+     "source_name": "DEV: I tried AI tools for freelancing",
+     "source_date": "2026-04-23",
+     "how_seen": "page-read",
+     "paraphrase": "AI workflow automation (message replies, LinkedIn content) is nice to have but not game-changing; proposal generators cannot rescue a bad job."
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=45386604",
+     "source_name": "HN: Winfast - Upwork Copilot",
+     "source_date": "2025-09-26",
+     "how_seen": "page-read",
+     "paraphrase": "An Upwork copilot launch drew a single comment, calling such tools 'AI slopware'."
+    },
+    {
+     "url": "https://www.indiehackers.com/post/scaling-ailancerx-why-i-stopped-focusing-on-ai-writing-and-started-focusing-on-connect-conservation-826b1a2991",
+     "source_name": "Indie Hackers: maker post (AiLancerX)",
+     "source_date": "not confirmed",
+     "how_seen": "search-snippet only",
+     "paraphrase": "Maker hypothesises freelancers are not looking for another ChatGPT wrapper; a commenter says the product is closer to a decision tool than a proposal writer. Page returned 403."
+    }
+   ]
+  },
+  {
+   "theme": "More and faster proposals as the pitch (volume)",
+   "kind": "do not care",
+   "distinct_sources_count": 7,
+   "summary": "'Write a proposal in 4 seconds' and 'apply to more jobs' miss the point for the people actually winning: they report better results from fewer, better-chosen applications. A vendor's own data (GigRadar, 59,339 proposals, Jan-Feb 2026, unverified) shows hand-written templates out-replying GPT-4o auto-bidders 8.13% to 7.13%.",
+   "sources": [
+    {
+     "url": "https://dev.to/mdrakibur179/i-tried-ai-tools-for-freelancing-heres-what-actually-helped-me-win-clients-2817",
+     "source_name": "DEV: I tried AI tools for freelancing",
+     "source_date": "2026-04-23",
+     "how_seen": "page-read",
+     "paraphrase": "Rewriting and improving proposals made little difference; applying to fewer, filtered jobs did."
+    },
+    {
+     "url": "https://www.vincentschmalbach.com/why-no-one-reads-your-upwork-proposals-anymore/",
+     "source_name": "Blog: Why no one reads your Upwork proposals anymore",
+     "source_date": "2026-05-07",
+     "how_seen": "page-read",
+     "paraphrase": "Better proposal writing alone will not fix it because many proposals never reach the shortlist."
+    },
+    {
+     "url": "https://tylerewillis.com/blog/ai-proposals-upwork-spam-filter-reply-rate",
+     "source_name": "Consultant blog (commercial interest)",
+     "source_date": "2026-06-24",
+     "how_seen": "page-read",
+     "paraphrase": "Freelancers misread falling reply rates as a need for more volume; higher performers send fewer, specific proposals."
+    },
+    {
+     "url": "https://gigradar.io/blog/ai-proposals-upwork",
+     "source_name": "GigRadar blog (VENDOR data, unverified)",
+     "source_date": "2026-05-17",
+     "how_seen": "page-read",
+     "paraphrase": "Vendor's own numbers: template bidder 8.13% reply rate vs 7.13% and 6.91% for two LLM engines; proposals opening with a 'not ChatGPT' disclaimer replied at 5.9% vs a 7.45% mean."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/gigradar.io?stars=1&stars=2&stars=3&stars=4",
+     "source_name": "Trustpilot: GigRadar",
+     "source_date": "May 2025",
+     "how_seen": "page-read",
+     "paraphrase": "A Bangladeshi reviewer concludes manual bidding works better after about 1,000 Connects produced one reply."
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=49856000",
+     "source_name": "HN: How to Freelance Now?",
+     "source_date": "2026-09-26",
+     "how_seen": "page-read",
+     "paraphrase": "A client: the answer is less noise, not more automation."
+    },
+    {
+     "url": "https://www.indiehackers.com/post/stop-treating-upwork-like-a-volume-game-i-analyzed-20-jobs-to-prove-why-4846b49d0e",
+     "source_name": "Indie Hackers post (title only seen)",
+     "source_date": "not confirmed",
+     "how_seen": "search-snippet only",
+     "paraphrase": "Post title argues against treating Upwork as a volume game, based on the author's analysis of 20 jobs. Page returned 403."
+    }
+   ]
+  },
+  {
+   "theme": "Built-in payment processing and pay links, especially with a percentage fee",
+   "kind": "do not care",
+   "distinct_sources_count": 6,
+   "summary": "Vendors love embedded payments; many freelancers and their clients do not use them. Clients email PDFs to accounts payable and pay by bank transfer; a percentage fee is a dealbreaker; some will not route money through a third party. A launch of automated invoice chasing with a 5% success fee drew no replies at all. Better: put the freelancer's own payout details on the invoice and make reminders free.",
+   "sources": [
+    {
+     "url": "https://news.ycombinator.com/item?id=42607269",
+     "source_name": "Ask HN: An invoicing platform specifically for freelancers",
+     "source_date": "2025-01-06",
+     "how_seen": "page-read",
+     "paraphrase": "Clients rarely use payment links and end up being emailed PDFs for accounts payable; a 1% fee is a dealbreaker; one would never route payments through an invoicing platform."
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=42897336",
+     "source_name": "Show HN: Momentum",
+     "source_date": "2025-02-01",
+     "how_seen": "page-read",
+     "paraphrase": "Larger companies seldom pay by card and prefer bank transfers, cheques or their own payables systems. The maker counters that their small-business clients used Stripe without issue."
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=46677549",
+     "source_name": "Show HN: Kacet, freelancer marketplace with crypto-native payments",
+     "source_date": "2026-01-19",
+     "how_seen": "page-read",
+     "paraphrase": "Commenters say payments were never the problem on existing platforms and that they prefer to be paid in 'real money'; what is needed is vetting, escrow and dispute resolution."
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=47238508",
+     "source_name": "Show HN: Chase, automated invoice follow-up emails for freelancers",
+     "source_date": "2026-03-03",
+     "how_seen": "page-read",
+     "paraphrase": "Pitch: reminders on days 3, 7 and 14 with a Stripe link; free, 19 USD/month or 5% success fee. One point and no replies from anyone but the founder."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/honeybook.com?stars=1&stars=2&stars=3&sort=recency",
+     "source_name": "Trustpilot: HoneyBook",
+     "source_date": "2026-10-08",
+     "how_seen": "page-read",
+     "paraphrase": "Concerns about payment fees and data lock-in."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/contra.com?sort=recency",
+     "source_name": "Trustpilot: Contra",
+     "source_date": "2026-10-14",
+     "how_seen": "page-read",
+     "paraphrase": "After payments were held for manual review, advises using other payment tools for your own clients."
+    }
+   ]
+  },
+  {
+   "theme": "Opaque scores and vanity metrics (client 'health scores', unexplained job ratings)",
+   "kind": "do not care",
+   "distinct_sources_count": 5,
+   "summary": "Scores without reasons are dismissed. Three reviewers of an Upwork job-scoring extension could not tell how it works or called the rating arbitrary; freelancers asked about invoicing tools said they need no metrics or client health scores. Direct implication for the product's 0-100 lead score: it only earns trust if each score shows plain reasons and the user can see the underlying facts.",
+   "sources": [
+    {
+     "url": "https://chromewebstore.google.com/detail/upwork-job-scorer-spam-de/fijfnmejolpffhlacgonlnmhdbpnndjk/reviews",
+     "source_name": "Chrome Web Store: Upwork Job Scorer & Spam Detector (4.0 from 10 ratings)",
+     "source_date": "Jan 2024-Apr 2025",
+     "how_seen": "page-read",
+     "paraphrase": "3 reviews: 'useless', the rating system seems arbitrary; two others cannot tell how the extension works or saw no visible change."
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=42607269",
+     "source_name": "Ask HN: An invoicing platform specifically for freelancers",
+     "source_date": "2025-01-06",
+     "how_seen": "page-read",
+     "paraphrase": "A solo freelancer needs a simple PDF with a few fields and no metrics, tracking or client management; another doubts client health scores if they need manual entry."
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=42897336",
+     "source_name": "Show HN: Momentum",
+     "source_date": "2025-02-01",
+     "how_seen": "page-read",
+     "paraphrase": "A veteran with few long-term clients asks what freelancers need such tools for; a spreadsheet is enough."
+    }
+   ]
+  },
+  {
+   "theme": "Client portal as a headline feature (mixed: clients often do not log in, and it hurts when it breaks)",
+   "kind": "do not care",
+   "distinct_sources_count": 5,
+   "summary": "Mixed evidence. Against: clients rarely use portals; a slow portal with login and signing errors made a freelancer look bad; clients want simple receipts and to see email history. For: one Bonsai reviewer likes the portal for onboarding and file uploads, a Plutio user runs a coaching portal, and one maker's small-business clients asked for progress tracking. Treat as secondary: a no-login link that reliably shows proposal, contract, invoice and status is safer than a full portal.",
+   "sources": [
+    {
+     "url": "https://news.ycombinator.com/item?id=42897336",
+     "source_name": "Show HN: Momentum",
+     "source_date": "2025-02-01",
+     "how_seen": "page-read",
+     "paraphrase": "A 15-year freelancer has found that clients rarely use portals or GitHub."
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=42607269",
+     "source_name": "Ask HN: An invoicing platform specifically for freelancers",
+     "source_date": "2025-01-06",
+     "how_seen": "page-read",
+     "paraphrase": "Clients rarely use the tool's payment links; the freelancer ends up emailing PDFs."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/withmoxie.com?sort=recency",
+     "source_name": "Trustpilot: Moxie",
+     "source_date": "2026-12-10",
+     "how_seen": "page-read",
+     "paraphrase": "Slow, unreliable client portal; clients hit login, document and invoice errors and agreement-signing problems."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/honeybook.com?stars=1&stars=2&stars=3&sort=recency",
+     "source_name": "Trustpilot: HoneyBook",
+     "source_date": "Aug-Oct 2026",
+     "how_seen": "page-read",
+     "paraphrase": "2 reviews: clients cannot see their full email history with the business; an end client disliked the receipt format and wants simplicity."
+    }
+   ]
+  },
+  {
+   "theme": "Yet another marketplace (zero-fee, crypto-native, AI-agent)",
+   "kind": "do not care",
+   "distinct_sources_count": 4,
+   "summary": "New marketplaces pitched on lower fees or new payment rails get scepticism: the chicken-and-egg problem, small audience and 'payments were never the problem'. Contra, once praised for no commission, now sits at 2.1 on Trustpilot (80 reviews) with a reviewer saying it has declined. Freelancers want clients, not another profile to maintain.",
+   "sources": [
+    {
+     "url": "https://news.ycombinator.com/item?id=46677549",
+     "source_name": "Show HN: Kacet, freelancer marketplace with crypto-native payments",
+     "source_date": "2026-01-19",
+     "how_seen": "page-read",
+     "paraphrase": "Commenters call it several years too late with a saturated niche; companies have little reason to switch."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/contra.com?sort=recency",
+     "source_name": "Trustpilot: Contra (TrustScore 2.1 from 80 reviews as shown)",
+     "source_date": "2026-04-21",
+     "how_seen": "page-read",
+     "paraphrase": "A reviewer liked the early no-fee, no-commission model but says the platform has declined since."
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=49856000",
+     "source_name": "HN: How to Freelance Now?",
+     "source_date": "2026-09-26",
+     "how_seen": "page-read",
+     "paraphrase": "A client says the old marketplace model is broken and there is no easy fix."
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=43204291",
+     "source_name": "Show HN: Apex, zero-fee marketplace for freelancers (listing metadata only)",
+     "source_date": "2025-02-28",
+     "how_seen": "search-snippet only",
+     "paraphrase": "Seen only in an HN search listing: 1 point and 1 comment, i.e. almost no interest. Thread not opened."
+    }
+   ]
+  },
+  {
+   "theme": "Jira-grade project management and team features for solo freelancers",
+   "kind": "do not care",
+   "distinct_sources_count": 4,
+   "summary": "Solo freelancers do not ask for heavyweight PM. A 'just another PM tool' reaction, suggestions to use GitHub Projects or a forum, and one maker explicitly marketing 'no team features or CRM' at 20 USD a year. One suite user says they mainly use it for invoicing. Agencies are different (team seats and per-user searches are praised in Vollna reviews), so keep team features out of the solo path.",
+   "sources": [
+    {
+     "url": "https://news.ycombinator.com/item?id=43386745",
+     "source_name": "Show HN: EnkiTask",
+     "source_date": "2025-03-17",
+     "how_seen": "page-read",
+     "paraphrase": "Commenters question whether freelancers want Jira-style tools, call it just another PM tool, and suggest GitHub Projects or forum software."
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=46135247",
+     "source_name": "Show HN: A 20 USD/year invoicing tool for solo developers",
+     "source_date": "2025-12-03",
+     "how_seen": "page-read",
+     "paraphrase": "Maker positions against bloat: no team features, no CRM, data export, no upsells. 13 points, no comments."
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=42607269",
+     "source_name": "Ask HN: An invoicing platform specifically for freelancers",
+     "source_date": "2025-01-06",
+     "how_seen": "page-read",
+     "paraphrase": "Solo freelancers have few clients and need little beyond a spreadsheet; tools matter more for high-volume freelancers and those who hire others."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/honeybook.com?stars=1&stars=2&stars=3&sort=recency",
+     "source_name": "Trustpilot: HoneyBook",
+     "source_date": "2026-12-14",
+     "how_seen": "page-read",
+     "paraphrase": "Hard to learn; used mainly for invoicing, which was enough."
+    }
+   ]
+  },
+  {
+   "theme": "Proposal read receipts and 'client opened it' tracking",
+   "kind": "do not care",
+   "distinct_sources_count": 2,
+   "summary": "Low evidence but clear direction: a launch built around 'see when clients open your proposals' drew no enthusiasm, with one commenter calling the signal noise that does not change what you do; invoice-opened notifications were likewise not picked up by freelancers asked about invoicing features. A follow-up reminder is more useful than an open alert.",
+   "sources": [
+    {
+     "url": "https://news.ycombinator.com/item?id=49110248",
+     "source_name": "Show HN: ApeiroCraft - see when clients open your proposals",
+     "source_date": "2026-07-30",
+     "how_seen": "page-read",
+     "paraphrase": "A commenter questions whether knowing a proposal was opened changes any decision; no one expressed enthusiasm for the feature."
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=42607269",
+     "source_name": "Ask HN: An invoicing platform specifically for freelancers",
+     "source_date": "2025-01-06",
+     "how_seen": "page-read",
+     "paraphrase": "The founder lists invoice-opened notifications as a validated idea; respondents instead ask for simplicity and no tracking."
+    }
+   ]
+  }
+ ],
+ "persona_observations": "Five groups were speaking, each with a different job to be done.\n\n1. **Marketplace bidders, mostly beginner to mid-level (the largest and angriest group).** Low-star Trustpilot reviewers of Upwork, Fiverr, Freelancer.com and Contra, plus second-hand r/Upwork posts.\n   - Regions seen: Pakistan, Bangladesh, India, Philippines, Nigeria, Turkey, Brazil, Ukraine, Vietnam, also the US and Europe.\n   - Job: win a first or next client without burning money on applications nobody reads, and not lose the account or the payout.\n   - Connects are priced in USD, so the pain is sharpest in low-income markets. One Pakistani reviewer reports over 400 Connects for one job.\n\n2. **Established marketplace veterans.** Top Rated or Top Rated Plus, 7 to 10+ years, some with 70K to 500K+ USD earned.\n   - They report falling proposal views, rising fees and fake posts, and several say they are leaving.\n   - Job: replace a decaying channel with a pipeline they own.\n\n3. **Small agencies and lead-generation managers on Upwork.** These are the GigRadar and Vollna reviewers, who write as \"we\", \"our agency\" or \"manager\".\n   - Regions seen: Ukraine, US, Canada, UK, Israel, plus Pakistan, India, Bangladesh, Egypt and Indonesia.\n   - Job: a steady, measurable flow of qualified leads across several profiles with less manual searching.\n   - They pay hundreds of dollars a month (reviewers mention 399, 550 and 790 USD) and value filters, alerts, team analytics, CRM sync and hands-on onboarding.\n   - Many of them want auto-bidding, which this product will not offer.\n\n4. **Senior independent consultants and developers (Hacker News).** Mostly US and Europe, a few from India and Bangladesh.\n   - They get work through referrals, former colleagues and niche communities, dislike selling, and are sceptical of tooling (\"a spreadsheet and a PDF invoice are enough\").\n   - Job: keep the pipeline full with warm, specific outreach, be responsive, and get paid through deposits, milestones and a short contract.\n   - Non-US residents add trust, residency and payment-rail barriers.\n\n5. **Solo service businesses using all-in-one suites.** Bonsai, HoneyBook, Moxie and Plutio reviewers, largely US, Canada and UK, with a few from the Philippines, India and South Africa.\n   - Job: move from proposal to contract to invoice to paid in one inexpensive place that does not embarrass them in front of clients.\n   - They reward support and price. They punish price hikes, removed features and glitches in client-facing flows.\n\n**Regional notes**\n- **Pakistan:** no direct PayPal or Stripe, bank holds and intermediaries. An industry chair says independent freelancers who find clients outside marketplaces have the hardest time collecting. Fiverr sellers report disabled accounts and stuck withdrawals.\n- **Philippines (OnlineJobs.ph workers):** lowball rates, delayed salaries, PayPal holds and scam postings.\n- **Freelance writers:** LinkedIn, referrals and their own site. Job boards are described as crowded.",
+ "surprising_findings": "1. **Choosing the job beats writing the proposal.** Independent posts and a maker's interviews agree: the fear is wasting Connects, not writing. One freelancer got better results after cutting from about 20 applications a day to 5-7. This supports leading with lead scoring rather than the AI writer.\n   - https://dev.to/mdrakibur179/i-tried-ai-tools-for-freelancing-heres-what-actually-helped-me-win-clients-2817\n   - https://www.indiehackers.com/post/scaling-ailancerx-why-i-stopped-focusing-on-ai-writing-and-started-focusing-on-connect-conservation-826b1a2991 (search snippet only)\n\n2. **Unexplained scores get dismissed.** Reviewers of an Upwork job-scoring extension call the rating arbitrary or cannot tell how it works. The product's \"plain reasons\" are what make the score credible.\n   - https://chromewebstore.google.com/detail/upwork-job-scorer-spam-de/fijfnmejolpffhlacgonlnmhdbpnndjk/reviews\n\n3. **Hire rate alone is a noisy signal.** A vendor (UpHunt) claims 60% of 44,863 sampled closed postings had no hire, but also that 25.9% of clients with 5+ posts and no hire went on to hire later. This is vendor data and not verified.\n   - https://uphunt.io/blog/upwork-ghost-jobs-2026\n\n4. **Upwork now has an official AI integration route.** Its press release dated 2026-08-10 announces an MCP server for Claude, ChatGPT, Cursor and other compatible tools, free to all users. A freelancer's AI agent can surface matching jobs, draft proposals, show client messages and submit milestone work.\n   - One quoted customer says actions that change anything are previewed and need explicit confirmation; the release states no general confirmation policy.\n   - This makes drafting a commodity and offers a compliant alternative to scraping.\n   - https://investors.upwork.com/news-releases/news-release-details/upwork-talent-now-everywhere-ai-works\n\n5. **Account safety is a live fear.** Five reviewers of one Upwork extension report restrictions or bans. An HN poster was flagged for a small search-enhancement extension and told to deactivate extensions. Causation is unproven in each case. Makers now advertise \"official API, no account risk\", so the no-scraping, no-auto-submit rule is a selling point.\n   - https://chromewebstore.google.com/detail/gcjmekbfkkmaccloaoccfiohjnmgkddm/reviews?hl=en\n   - https://news.ycombinator.com/item?id=45931298\n\n6. **A vendor's own data undercuts AI volume.** GigRadar reports hand-written templates beat its GPT-4o auto-bidders on reply rate (8.13% vs 7.13%), and that proposals opening with a \"not ChatGPT\" disclaimer do worse (5.9% vs a 7.45% mean). Unverified vendor data.\n   - https://gigradar.io/blog/ai-proposals-upwork\n\n7. **Clients set traps for AI.** One r/Upwork client reportedly hid a \"start with the word banana\" instruction in the job post (second-hand, via the same GigRadar post). An AI drafter must never obey instructions embedded in a job post.\n\n8. **Auto-bidding has real fans.** At least 12 reviewers praise it, mostly agencies. The product deliberately leaves that segment's main want unserved.\n\n9. **Lead tools are not self-serve.** The most praised \"feature\" of GigRadar and Vollna is human onboarding and filter tuning. A product without a support team needs excellent defaults and guided setup.\n\n10. **Established freelancers do not want the business-system half.** They say clients rarely use portals or payment links and bigger clients pay by bank transfer. Its natural audience is newer freelancers and those juggling many small clients.\n    - https://news.ycombinator.com/item?id=42897336\n    - https://news.ycombinator.com/item?id=42607269\n\n11. **E-signature was not discussed at all** in a 55-comment thread on freelancer contracts. People wanted a decent free template and upfront payment, and one called cross-border contracts mostly good intentions. E-signature looks like table stakes.\n    - https://news.ycombinator.com/item?id=45330198\n\n12. **Cold email backfires on the sender.** Two 1-star reviews of a tool vendor are solely about unsolicited marketing emails.\n    - https://www.trustpilot.com/review/gigradar.io?stars=1&stars=2&stars=3&stars=4\n\n13. **Pay-as-you-go was praised** because freelance income is bursty. A 5% \"success fee\" for invoice chasing got no response.\n    - https://news.ycombinator.com/item?id=43386745\n    - https://news.ycombinator.com/item?id=47238508\n\n14. **The Upwork Community forum appears to be gone.** Its thread URLs now redirect to support.upwork.com. A closure announcement title was seen in search results only, so this is not confirmed.",
+ "notes": "**What I could not open**\n- **Reddit, entirely.** old.reddit.com and www.reddit.com returned a login wall or 403, and web search refused the reddit.com domain. An attempt to use third-party Reddit archive endpoints was blocked by the permission system, and I did not work around it. No r/Upwork, r/freelance, r/Fiverr, r/freelanceWriters, r/webdev or r/agency thread was read directly. Reddit appears only second-hand, through a GigRadar blog post, SnipeWork news items (both vendors) and one DEV article. Those are labelled in the source names and paraphrases.\n- **Upwork Community forum.** Thread URLs redirect to support.upwork.com and the Wayback Machine was not fetchable. Only 2022-2024 search snippets were seen.\n- **Blocked sites (HTTP 403):** G2, Capterra, Indie Hackers, Medium, Sikayetvar, Daily Times (Pakistan), and Upwork's own \"Reddit success stories\" page.\n- **Product Hunt:** review pages returned 404. Two maker posts opened, but both had zero replies.\n- **Chrome Web Store:** the Upwex listing and one other required sign-in. Five extensions were read: Vollna, Upwork toolkit, Copalat, Job Scorer, Search Enhancements.\n- **Trustpilot:** no pages for Upwex or UpHunt (404). The PeoplePerHour profile has been removed. Dubsado has only 2 reviews.\n- **Not reached:** Google Play reviews, YouTube comments, Facebook groups, and any Urdu, Hindi, Bangla or Tagalog-language community. LinkedIn posts by Pakistani freelancers were seen as search snippets only.\n- No direct GigRadar, Vollna or Upwex discussion was found on Hacker News. UpHunt was seen only through its own blog.\n\n**How to read the counts**\n- One individual review, one discussion thread, or one article counts as one source. Several commenters in one Hacker News thread count as one. Counts therefore favour review sites.\n- Marketplace pages (Upwork, Fiverr, Freelancer.com, HoneyBook) were filtered to low stars, so they over-represent unhappy users.\n- Vendor pages (GigRadar, Vollna, Bonsai, Moxie, Plutio) are mostly 5-star and often vendor-invited, so they over-represent happy customers and support praise.\n- Trustpilot shows about 20 reviews per page. I read 1 to 5 pages per company, not the full set.\n- Where one URL stands for several pages of the same listing, the paraphrase says which pages.\n- The Fiverr review pages mix pinned and listed reviews, so a few reviewers may be counted twice.\n\n**How pages were read**\n- Pages were read through a fetch tool that summarises with a small model. The paraphrases are faithful to those summaries, but I did not see raw HTML, and the tool flagged some date inconsistencies on Trustpilot and SnipeWork pages.\n- Hacker News threads were read through the official Algolia HN API for the same item IDs. The news.ycombinator.com links given are the canonical thread URLs.\n- Reviewer names are deliberately omitted.\n\n**Not confirmed**\n- GigRadar's price tiers. They appeared only in a search summary of a competitor's blog and are not used above.\n- Upwork and Fiverr fee percentages. They are as reported by reviewers.\n- All vendor statistics (GigRadar reply rates, UpHunt ghost-job figures, SnipeWork market data).\n- Survey figures cited through the 9am.works blog. The original reports were not opened.\n\n**Older sources** are marked \"Old\" in their paraphrases: App Store reviews from 2019-2024, AppSumo 2022-2023, Digiday 2021, Express Tribune 2024."
+}
