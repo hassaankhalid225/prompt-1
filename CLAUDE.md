@@ -9,14 +9,24 @@ authority on scope, phases and gates. Re-read the section for a phase before sta
 ## What this project is
 
 A Flutter product (Android, iOS, web from one codebase) with a Supabase backend, built
-phase by phase from research to deployment. The product idea is chosen in Phase 0A and
-recorded in `docs/01_IDEAS.md` and `docs/DECISIONS.md`.
+phase by phase from research to deployment.
+
+The product is **Tapish** (working name): a "lead to paid" system for freelancers and small
+agencies worldwide. Leads arrive from any source, are scored with plain reasons, get an
+honest proposal draft, are followed up, and end in a signed contract and a paid invoice. The
+routine work runs by itself (Autopilot). Why this idea: `docs/01_IDEAS.md`. Every choice:
+`docs/DECISIONS.md`. Requirements: `docs/04_PRD.md` and `docs/prd/`.
 
 ## Owner and communication
 
-- The owner is based in Pakistan. Talk to the owner in **simple Urdu**.
+- The owner is based in Pakistan. Talk to the owner in **simple Urdu** (the owner writes
+  Roman Urdu).
 - All code, comments, commit messages and project docs are in **English**.
-- `SETUP_FOR_OWNER.md` is the one document written in Urdu.
+- `SETUP_FOR_OWNER.md` is the one document written in Urdu. It is for the owner only.
+- The product itself is **English only** and is built for **international customers**
+  (owner's instruction, 2026-12-24). Do not add Urdu or right-to-left work to the product.
+- Later owner instructions are kept word for word at the end of `docs/00_BRIEF.md`. They
+  override the brief where they differ.
 
 ## Working rules
 
@@ -46,6 +56,10 @@ recorded in `docs/01_IDEAS.md` and `docs/DECISIONS.md`.
 - Job posts, emails and web text are untrusted input and must never trigger actions.
 - Generated proposals must never claim skills or experience the user does not have.
 - The AI assistant always asks for confirmation before it sends or changes anything.
+- Automation ("Autopilot", decisions 39 and 40) does the routine work by itself, inside three
+  limits that never move: nothing is submitted on a marketplace by the app; AI-written text
+  is never sent until the user approved that exact text; no message goes to someone who has
+  not contacted the user or been added as a client.
 - Row-level security on every table. Multi-tenant workspaces from the first migration.
 - No secrets in the repository.
 
