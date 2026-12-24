@@ -3,9 +3,12 @@
 Date: 2026-12-24. Status: version 1 scope, written before any code.
 
 Tapish takes a freelancer or small agency from a lead to a paid invoice in one app. A lead
-can come from anywhere. The app says which leads are worth the time and why, helps write an
+can come from anywhere. The app says which leads are worth the time and why, prepares an
 honest proposal, keeps the follow-ups going, and gets the contract signed and the invoice
-paid.
+paid. The routine work runs by itself; the user decides and approves.
+
+It is built for freelancers and small agencies anywhere in the world who work in English.
+The app is in English only (decisions 36 and 37).
 
 This document has two parts. Part 1 is the foundation that every feature follows. Part 2
 describes each module: its screens, what each screen does, the states it can be in, and the
@@ -20,12 +23,16 @@ for the big choices are in `docs/DECISIONS.md`.
 
 These settle arguments. When two features conflict, the earlier principle wins.
 
-1. **The user stays in control.** Nothing is sent, signed, deleted or changed for the user
-   without the user seeing it and saying yes. The assistant and automations prepare work; the
-   user approves it.
-2. **Never put the user's accounts at risk.** No scraping, no logging in to other sites, no
+1. **Never put the user's accounts at risk.** No scraping, no logging in to other sites, no
    browser extension, no automatic bids, no bulk messages to strangers. Leads from a
-   marketplace stay on that marketplace for messages and payment.
+   marketplace stay on that marketplace for messages and payment. The app never submits
+   anything on a marketplace; the user does that by hand.
+2. **The app does the routine work; the user stays in charge.** Capturing, reading, scoring,
+   sorting, drafting, reminding and billing run by themselves (section 6, Autopilot). What
+   reaches a person outside the workspace is either approved by the user with one tap, or is
+   a message the user wrote and approved in advance for a rule. Words written by AI are never
+   sent until the user has approved those exact words. Everything done automatically is
+   listed, can be paused with one switch, and can be undone where undoing is possible.
 3. **Tell the truth.** A proposal may only use skills, results and clients that are in the
    user's profile. A score always shows its reasons. A number the app cannot know is shown as
    unknown, never guessed.
@@ -35,8 +42,9 @@ These settle arguments. When two features conflict, the earlier principle wins.
    connection. The web app and the phone app can do the same things.
 6. **The client must never struggle.** A client opens a proposal, contract or invoice from
    one link, with no account and no app.
-7. **Simple first.** A new user gets a scored lead within three minutes. Extra power
-   (automation, team roles, API) stays out of the way until it is wanted.
+7. **Simple first.** A new user gets a scored lead within three minutes. Automation starts
+   with safe defaults that need no setup. Extra power (the rule builder, team roles, API)
+   stays out of the way until it is wanted.
 8. **The user's data belongs to the user.** Export and deletion are always available, on
    every plan, without contacting support.
 
@@ -75,6 +83,11 @@ exactly one workspace and is invisible to every other workspace.
 | Project | The work after a win: tasks, milestones, time, files |
 | Sequence | A set of follow-up steps with waits between them. It stops when the client replies |
 | Automation | A rule: when something happens, and conditions are met, do these steps |
+| Autopilot | The automation system as a whole, and the name of its highest level. Levels: Manual, Assisted, Autopilot (section 6) |
+| Approvals | The list of things the app has prepared that wait for the user's yes: drafts to send, documents to send, changes proposed by the assistant |
+| Approved template | A message or document template the user has marked "may be sent automatically". Only these can be sent by a rule without a tap |
+| Done for you | The log of everything the app did by itself, newest first, each with its reason and, where possible, Undo |
+| Cancel window | The wait between an automatic send being scheduled and going out, during which the user can stop it. 10 minutes by default |
 | Share link | A private web address for one document or one client portal. It can be turned off |
 | Assistant | The chat helper. It can read the workspace and propose changes. It asks before it changes or sends anything |
 | Demo Mode | The full app running on sample data stored on the device, with no account and no network |
@@ -87,7 +100,6 @@ Prices and reasons are in `docs/02_MARKET.md`. Every new workspace has all Pro f
 | | Free | Pro | Team |
 |---|---|---|---|
 | Price per month (yearly price) | $0 | $15 ($144) | $39 ($372) |
-| Regional price, South Asia and Africa | $0 | $6 ($58) | $15 ($144) |
 | People | 1 | 1 | Up to 5 |
 | Leads, pipeline, clients, scoring | Unlimited | Unlimited | Unlimited |
 | Proposals, contracts and invoices sent per month | 3 in total | Unlimited | Unlimited |
@@ -95,7 +107,9 @@ Prices and reasons are in `docs/02_MARKET.md`. Every new workspace has all Pro f
 | Assistant messages per month | 10 | 80 | 300, shared |
 | AI reading of pasted or forwarded leads per month | 30 | 500 | 2,000 |
 | Follow-up sequences running | 1 | Unlimited | Unlimited |
-| Automations | No | Yes | Yes |
+| Automation level | Manual or Assisted | Manual, Assisted or Autopilot | Manual, Assisted or Autopilot |
+| Own automation rules (rule builder) | No | Yes | Yes |
+| Automatic proposal drafts for strong leads | Counts in the 5 drafts | Counts in the 40 drafts | Counts in the 150 drafts |
 | Recurring invoices | No | Yes | Yes |
 | Web lead form and booking page | 1 form | Unlimited | Unlimited |
 | Own logo and colours on client pages | "Sent with Tapish" footer | Yes | Yes |
@@ -110,6 +124,9 @@ Rules for limits:
 - When a paid plan ends, nothing is deleted. Running automations and recurring invoices are
   paused, and the user is told which ones.
 - AI limits are values in server settings, so they can change without an app update.
+- Work the app does by itself uses the same limits as work the user starts. The user sets a
+  daily cap for automatic drafts, and automatic drafting stops, with a notice, when the
+  month's allowance is nearly used (the last 20% is kept for drafts the user asks for).
 - The score does not use the AI limit. It is calculated on the device and always works.
   When the "AI reading" limit is used up, the user fills in the lead's fields by hand.
 
@@ -119,7 +136,7 @@ Rules for limits:
 
 | Place | What it shows | Phone | Tablet | Desktop |
 |---|---|---|---|---|
-| Today | What needs attention now: hot leads, follow-ups due, proposals viewed, invoices overdue, bookings | Bottom bar | Rail | Sidebar |
+| Today | What needs the user now: approvals waiting, hot leads, follow-ups due, proposals viewed, invoices overdue, bookings, and a short "Done for you" summary | Bottom bar | Rail | Sidebar |
 | Leads | The inbox | Bottom bar | Rail | Sidebar |
 | Pipeline | Leads from Contacted onward, as a board or a list | Bottom bar | Rail | Sidebar |
 | Money | Invoices, payments, recurring invoices | Bottom bar | Rail | Sidebar |
@@ -127,7 +144,8 @@ Rules for limits:
 | Clients, Proposals, Contracts, Projects, Time, Automations, Analytics, Settings | | Inside More | Inside More | Sidebar |
 
 Always available: search (Ctrl or Cmd + K on a keyboard, a search button on touch), a
-capture button to add a lead, the assistant, the workspace switcher, and notifications.
+capture button to add a lead, the assistant, the workspace switcher, notifications, and the
+Autopilot switch (shows the level and pauses all automatic work with one tap).
 
 **Window sizes**
 
@@ -146,12 +164,124 @@ Every screen must be usable at 320, 390, 768, 1024, 1440 and 1920 wide, and with
 from a notification. Signed-in addresses: `/today`, `/leads`, `/leads/:id`,
 `/leads/:id/proposal`, `/pipeline`, `/clients`, `/clients/:id`, `/proposals`,
 `/proposals/:id`, `/contracts`, `/contracts/:id`, `/projects`, `/projects/:id`, `/time`,
-`/money`, `/money/invoices/:id`, `/money/recurring`, `/automations`, `/automations/:id`,
-`/analytics`, `/assistant`, `/settings/...`. Public addresses that need no account:
+`/money`, `/money/invoices/:id`, `/money/recurring`, `/approvals`, `/automations`,
+`/automations/:id`, `/automations/activity`, `/analytics`, `/assistant`, `/settings/...`. Public addresses that need no account:
 `/p/:token` (proposal), `/c/:token` (contract), `/i/:token` (invoice), `/portal/:token`
 (client portal), `/f/:formId` (lead form), `/b/:slug` (booking page). Staff: `/admin/...`.
 
-## 6. Rules every screen follows
+## 6. Autopilot: what the app does by itself
+
+The product is meant to be a fully automated system (decisions 39 and 40). This section is
+the rule for all of it. Every module follows it.
+
+**Levels.** Each workspace has one level. The Owner or an Admin sets it in Settings and can
+change it at any time.
+
+| Level | What happens |
+|---|---|
+| Manual | The app captures, reads and scores. It prepares nothing and sends nothing unless the user asks |
+| Assisted (default) | The app also prepares the next step for every lead and puts it in Approvals. The user sends each one with one tap, or edits it first |
+| Autopilot (Pro and Team) | As Assisted, and messages and documents built from approved templates are sent by rules without a tap |
+
+**What runs at every level, with no approval, because it stays inside the workspace:**
+
+- Capture from every connected source: the private forwarding address, the web form, the
+  booking page, webhooks and the API, job-board searches, imports.
+- Reading a lead into fields, finding duplicates, scoring, red flags.
+- Matching a reply to its lead, and stopping that lead's follow-ups when a reply arrives.
+- Status changes that are facts: an invoice becomes Overdue on its due date, a proposal
+  becomes Expired, a share link that was opened becomes Viewed.
+- The Today list, notifications, the weekly summary.
+- Things the user switched on for one record: a sequence the user started, reminders on an
+  invoice, a recurring invoice. These were approved when the user set them up.
+
+**What Assisted adds.** Two kinds of work.
+
+Sorting, done at once inside the workspace, listed in "Done for you" with one-tap Undo:
+
+- A lead that scores below the user's lower line is moved to Dismissed with the reason
+  shown. This is off until the user sets a lower line.
+- Team: a new lead is assigned by the workspace's rule (round robin, by skill, or by source).
+
+Preparing, which then waits in Approvals for one tap:
+
+| When | The app prepares |
+|---|---|
+| A lead scores at or above the user's line (default: Hot, 80) | A proposal draft, within the daily cap |
+| A new enquiry arrives from the form, booking page or email | A reply draft |
+| A follow-up is due and the step is "write a personal note" | The note, as a draft |
+| A proposal is accepted | The contract, filled from the proposal |
+| A contract is fully signed | The project with its milestones, and the first invoice |
+| A milestone is marked done | The invoice for that milestone |
+| A project is marked finished | A request for a testimonial |
+
+**What Autopilot adds.** Messages and documents built from approved templates go out by
+rule, without a tap:
+
+| When | The app does |
+|---|---|
+| A new enquiry arrives from the form, booking page or email | Sends an acknowledgement |
+| A proposal or contract is sent | Starts the follow-up sequence chosen for that kind of document |
+| A proposal is accepted | Sends the contract, built from the approved contract template and the accepted proposal's terms |
+| A contract is fully signed | Creates the project and sends the first invoice, with the amounts from the signed contract |
+| An invoice is sent | Turns on the workspace's reminder schedule for it |
+| A payment is recorded in full | Sends a receipt and thank-you |
+| A rule the user built in the rule builder fires | Runs the steps of that rule |
+
+The user's own signature is never applied by a rule. When a client signs, the user
+countersigns with one tap.
+
+**Three things are never automatic, at any level (decision 40):**
+
+1. **Nothing happens on a marketplace.** The app never submits a proposal, sends a message or
+   fetches a page on a marketplace. For a marketplace lead the app prepares the text and the
+   user pastes and submits it there. Leads tagged as from a marketplace are skipped by every
+   rule that would email the client, invoice the client or open a portal; they go to
+   Approvals with the on-platform warning instead.
+2. **AI-written words are not sent unapproved.** A proposal draft, a reply draft or a
+   personal note written by AI always waits in Approvals. Automatic sends use approved
+   templates only. A template may fill in fields from the user's own records (name, amount,
+   date, link). It may not include text taken from a job post, an email or a form.
+3. **No cold or bulk messages.** An automatic message goes only to a person who contacted
+   the user first or whom the user added as a client. There is no "send to this list".
+
+**Safeguards on every automatic send:**
+
+- **First-send review.** The first time any rule would send, the message is held in
+  Approvals so the user sees a real example. After the user approves it the rule runs by
+  itself.
+- **Cancel window.** Each automatic send waits 10 minutes (the user can set 0 to 60) in
+  "Scheduled", where it can be stopped.
+- **Limits.** Each workspace has a daily limit for automatic emails and a limit per
+  recipient. Hitting a limit pauses the rule and tells the user.
+- **Quiet hours.** Nothing is sent to a client at night or at the weekend in the client's
+  time zone when known, otherwise the workspace's. It waits for the next allowed hour.
+- **Stop conditions.** A reply, an unsubscribe, an objection, a bounce, a lead marked Lost
+  or a client marked "do not contact" stops everything queued for that person. A suppression
+  list blocks future automatic sends and cannot be bypassed by an import.
+- **Sender identity.** Every email shows the user's real name or business and a way to stop
+  further messages.
+- **Pause.** One switch pauses all automatic sending for the workspace. The app pauses it by
+  itself if bounces or complaints pass a safe level, if the AI spending cap is reached, or
+  if the plan ends, and says why.
+- **Record.** Every automatic action is written to "Done for you" with what was done, which
+  rule did it and why. Undo is offered wherever it is possible. A sent email cannot be
+  unsent; the log says so.
+
+**Untrusted text cannot steer Autopilot.** Rules act on events (a form was submitted, a date
+passed) and on fields in the workspace. Text inside a job post, email or form is never read
+as an instruction, cannot change a rule, and cannot choose a recipient other than the
+person who wrote in. An acknowledgement never repeats what the sender typed.
+
+**Roles.** Owner and Admin set the level, approve templates for automatic sending and build
+rules. A Member can approve items in Approvals for leads they may edit. A Viewer sees the
+log only.
+
+**Setup.** Onboarding ends with one screen, "What should Tapish do for you?", with the
+Assisted defaults already on and a plain list of what that means. Nothing needs to be built
+before the app starts working.
+
+## 7. Rules every screen follows
 
 **Loading.** Show a skeleton in the shape of the content, never a blank screen or a lone
 spinner. Data already on the device appears at once; fresh data replaces it quietly.
@@ -175,7 +305,8 @@ value is kept in the record's history, and both people see a notice with "View" 
 **Undo instead of "Are you sure?".** Archive, delete, dismiss, stage change and bulk actions
 happen at once and show "Undo" for 8 seconds. A confirmation is asked only for things that
 cannot be undone: sending to a client, signing, deleting a workspace or account, revoking a
-key.
+key. Approving an item in Approvals is that confirmation; it is one tap and is not asked
+twice.
 
 **Saving.** Edits save by themselves. The screen shows "Saved" or "Waiting to sync". There
 is no Save button except on forms that send something.
@@ -198,20 +329,25 @@ screen reader; focus is always visible and never hidden behind a floating bar. C
 never the only signal: a score always shows its number and its word. Motion respects the
 "reduce motion" setting.
 
-**Languages.** English and Urdu. Urdu is right to left, with mirrored layout and icons that
-point the other way where direction has meaning. Numbers, amounts and dates use Western
-digits in both languages. A document for a client is written in the language the user picks
-for that client, whatever the app language is.
+**Language.** English only. All interface text lives in translation files, none is written
+inside screens, and layouts use start and end instead of left and right, so another language
+can be added later. The user can type in any language in their own content.
+
+**Regional formats.** Dates, numbers, currency, first day of the week and time zone follow
+the user's region, which the app takes from the device and the user can change. PDF paper
+size is Letter for the United States and Canada and A4 elsewhere, and can be changed.
 
 **Money and time.** An amount always shows its currency. Each lead, proposal and invoice has
 its own currency. Totals across currencies are shown per currency, or converted to the
 workspace currency with the rate and its date shown. Times are shown in the user's time
-zone; a client page shows the client's time zone.
+zone; a client page shows the client's time zone. An invoice can carry tax lines (VAT, GST
+or sales tax) with their rates, a tax ID for each side and a reverse-charge note. The app
+does not work out which tax applies; the user chooses.
 
 **Privacy.** Client pages show only what was shared. Notifications on a locked phone never
 show amounts or client names unless the user turns that on.
 
-## 7. Priorities
+## 8. Priorities
 
 The full list with evidence is in `docs/03_USERS.md`. In short:
 
@@ -221,28 +357,31 @@ The full list with evidence is in `docs/03_USERS.md`. In short:
   contract to invoice in one flow; invoices with deposits, part payments, reminders and the
   user's own payment details; phone and web doing the same things, with offline for core
   work; setup in minutes with sample data; client pages with no login; export, deletion and
-  honest billing; a way to reach a real person.
-- **Should** (asked for in the brief or by some users): team workspaces and roles; reports on
-  what converts; the assistant; the visual automation builder; projects and time; the client
-  portal; recurring invoices; booking page; CSV import; alerts to Slack and Telegram; Urdu;
-  the admin panel.
+  honest billing; a way to reach a real person; Autopilot at the Assisted level (the app
+  prepares the next step for every lead and the user approves it), with Approvals, "Done for
+  you" and the pause switch.
+- **Should** (asked for in the brief or by the owner): the Autopilot level (automatic sending
+  from approved templates) and the visual rule builder; team workspaces and roles; reports
+  on what converts; the assistant; projects and time; the client portal; recurring invoices;
+  booking page; CSV import; alerts to Slack and Telegram; the admin panel.
 - **Could** (built last, kept quiet): job-board feeds; "viewed" tracking; webhooks and API;
   Zapier and Make; Google Calendar sync; sending through Gmail or Outlook; passkeys.
 - **Will not build:** automatic bidding; scraping or any browser extension; connections to
-  marketplace accounts; holding or moving client money; bulk or cold outreach; prospect
-  lists from maps or purchased lists; client "health scores"; heavy project planning.
+  marketplace accounts; sending AI-written text without approval; holding or moving client
+  money; bulk or cold outreach; prospect lists from maps or purchased lists; client "health
+  scores"; heavy project planning; Urdu or any second language at launch.
 
-## 8. Build order
+## 9. Build order
 
 | Phase | Contains |
 |---|---|
 | 1 | App shell, navigation, design system and gallery, Demo Mode with sample data |
 | 2 | Sign-in, workspaces, onboarding, database, offline sync |
-| 3 | Capture, inbox, scoring, proposal studio |
-| 4 | Pipeline, clients, follow-ups, automation, calendar, email |
+| 3 | Capture, inbox, scoring, proposal studio, Approvals, automatic drafts |
+| 4 | Pipeline, clients, follow-ups, Autopilot rules and safeguards, calendar, email |
 | 5 | Proposals and contracts with signing, projects and time, invoices, client portal |
 | 6 | Subscriptions, team features, analytics, assistant, admin panel |
-| 7 | Remaining connections, Urdu, accessibility, speed, security |
+| 7 | Remaining connections, accessibility, speed, security |
 | 8 | Landing page, store listings, deployment, handover |
 
 ---
