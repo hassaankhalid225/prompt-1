@@ -49,7 +49,7 @@ The owner's brief came with ten facts. Each was re-checked against its primary s
 
 Notes on facts 6 and 9:
 
-- **UpHunt's method.** Paid proposals x 14 Connects x $0.15. The 14-Connect figure comes from only 108 proposals sent by UpHunt users in one week of December 2026. At 10 Connects per proposal, UpHunt's own total falls to $38.1M, with $20.0M on no-hire jobs.
+- **UpHunt's method** (from the same [UpHunt post](https://uphunt.io/blog/upwork-connects-spend-2025-data)). Paid proposals x 14 Connects x $0.15. The 14-Connect figure comes from only 108 proposals sent by UpHunt users in one week of December 2026. At 10 Connects per proposal, UpHunt's own total falls to $38.1M, with $20.0M on no-hire jobs.
 - **UpHunt's limits.** Free and refunded Connects are not subtracted. No independent source confirms the estimate. UpHunt sells a tool that scores clients, so it gains from this framing. Cite it only as a vendor estimate.
 - **Upwork's MCP server.** Upwork launched an official MCP server on 2026-08-10. It lets a user's own AI agent work with their Upwork account at no extra cost. [Upwork MCP help article](https://support.upwork.com/hc/en-us/articles/55446516654611-How-to-use-Upwork-with-AI-agents-through-MCP), [press release mirror](https://finviz.com/news/380027/upwork-talent-is-now-everywhere-ai-works)
 - **Upwork's binding terms.** The fact-checker read Upwork's API & MCP Terms of Use, which the first research pass had not. They are stricter than the help articles. Idea 1 covers them under "Legal and platform risk". [Terms PDF](https://upwork.pactsafe.io/versions/6a7de807acdc47dbc84c4892.pdf)
@@ -59,7 +59,7 @@ Competitor prices found, as read on 2026-12-24:
 | Product | Price | Notes |
 |---|---|---|
 | [Moxie](https://www.withmoxie.com/pricing) | Starter $12, Pro $25, Teams $40 a month ($10, $20, $32 billed annually) | Flat price per workspace. Offers location-based and need-based discounts. |
-| [HoneyBook](https://www.honeybook.com/pricing) | Starter $36, Essentials $59, Premium $129 a month | The page shows two sets of annual prices ($29, $49, $109 and $30, $38, $83). Only for businesses in the US, Canada, UK and Australia. Its country form lists Pakistan as unsupported. |
+| [HoneyBook](https://www.honeybook.com/pricing) | Starter $36, Essentials $59, Premium $129 a month | The page shows two sets of annual prices: $29, $49, $109 (the regular prices, per HoneyBook's blog) and $30, $38, $83 (a promotion; which promotion was live is not confirmed). Only for businesses in the US, Canada, UK and Australia. Its country form lists Pakistan as unsupported. |
 | [Upwex](https://upwex.io/pricing/) | Flex $7.99 a month or $89.99 a year | One plan with 50 AI credits per seat. It is a browser extension with auto-bidding. |
 | [UpHunt](https://uphunt.io/) | Pro $27 a month | There is no pricing page. Its [comparison page](https://uphunt.io/compare) also shows an $89 a month option with 50 credits. |
 | [Bonsai](https://www.hellobonsai.com/pricing) | $15, $25, $39, $59 per user a month ($9, $19, $29, $49 billed annually) | Owned by Zoom since December 2025. The top tier needs 3 users. A reported cut from $79 to $49 could not be confirmed and is dropped. |
@@ -85,13 +85,13 @@ One mobile and web workspace. Leads from any source go in. The user scores them 
 
 - First segment: established freelancers and 2 to 10 person agencies with a mixed lead flow (marketplaces, LinkedIn, referrals, inbound enquiries). Start in Pakistan and South Asia, where reach is cheap for this founder.
 - Next: freelancers in countries the large suites do not serve. HoneyBook serves only the US, Canada, UK and Australia ([HoneyBook pricing](https://www.honeybook.com/pricing)).
-- Not beginners with no wins yet. The researcher expects them to leave fastest and pay least (researcher's estimate).
+- Not beginners with no wins yet. They are likely to leave fastest and pay least (researcher's estimate).
 
 #### Painful problem
 
 Four separate pains show up in the evidence. We found no evidence that freelancers want all four solved in one app; the evidence is for each pain on its own.
 
-- **Finding clients.** It is the top challenge in the one large freelancer survey we found ([Freelancing.eu](https://freelancing.eu/news/freelancer-study-2026-report/)).
+- **Finding clients.** It is the top challenge (62%) in the freelancermap study, whose sample is mostly German IT contractors ([Freelancing.eu](https://freelancing.eu/news/freelancer-study-2026-report/)).
 - **Paying to bid without seeing the return.** Upwork Connects cost $0.15 each ([UpHunt](https://uphunt.io/blog/upwork-connects-pricing-2026-how-many-you-need), vendor claim). Upwork's Connects revenue grew while its client count fell ([Upwork Q3 2025 release](https://www.sec.gov/Archives/edgar/data/1627475/000162747525000055/upwork3q25-pressrelease.htm)).
 - **Scattered leads and weak follow-up.** Freelancers find work through several channels and a third report being ghosted ([iHire](https://www.ihire.com/resourcecenter/employer/pages/the-freelance-revolution-insights-into-the-2026-us-workforce)). No single tool holds the pipeline.
 - **Late payment.** Most freelancers have invoices paid late at least sometimes ([Remote](https://remote.com/blog/contractor-management/reversing-late-payment-culture), vendor claim).
@@ -102,7 +102,7 @@ Four separate pains show up in the evidence. We found no evidence that freelance
 - In a survey of 2,250 US workers (January 2026), the challenges in finding freelance work included clients that meet pay requirements (34.5%) and being ghosted by prospects (33.1%). Channels used: LinkedIn-type sites 51.5%, word of mouth 49.7%, job boards 47.4%, marketplaces 21.5%. [iHire survey](https://www.ihire.com/resourcecenter/employer/pages/the-freelance-revolution-insights-into-the-2026-us-workforce)
 - In Q3 2025 Upwork's Connects revenue grew 18% year over year and Freelancer Plus revenue grew 24%, while active clients fell 7% to 794,000. Upwork does not publish freelancer counts, so the idea that more freelancers are chasing fewer clients is an inference. [Upwork Q3 2025 release](https://www.sec.gov/Archives/edgar/data/1627475/000162747525000055/upwork3q25-pressrelease.htm)
 - By Q3 2026 Upwork's active clients were down another 10% to 717,000 and revenue was $185.6M against $201.7M a year before. Freelancer Plus subscription revenue was still up 25% ([earnings call transcript](https://www.fool.com/earnings/call-transcripts/2026/11/02/upwork-upwk-q3-2026-earnings-call-transcript/)). Q4 2026 revenue is guided to $169M to $177M. [Upwork Q3 2026 release](https://www.sec.gov/Archives/edgar/data/0001627475/000162747526000053/upwork3q26-pressrelease_3q.htm)
-- Fiverr's Q3 2026 revenue fell 15.8% to $90.9M and annual active buyers fell 25.8% to 2.4 million. Sellers need other lead sources. [Staffing Industry Analysts](https://www.staffingindustry.com/news/global-daily-news/fiverr-q3-revenue-falls-158-amid-downturn-in-marketplace-segment)
+- Fiverr's Q3 2026 revenue fell 15.8% to $90.9M and annual active buyers fell 25.8% to 2.4 million. The researcher reads this as a reason for sellers to look for other lead sources. [Staffing Industry Analysts](https://www.staffingindustry.com/news/global-daily-news/fiverr-q3-revenue-falls-158-amid-downturn-in-marketplace-segment)
 - Pakistani freelancers earned a record $1.76 billion in FY26 per State Bank of Pakistan data, up 78% from $984M. The figure of "nearly three million" freelancers is an industry estimate, not a State Bank number. [The News](https://www.thenews.pk/print/1427151-freelancers-earn-record-1-76bn-in-fy26)
 - Freelancer registrations with the Pakistan Software Export Board (PSEB) reached 35,300 in October 2026, up from 19,699 a year earlier. This is the only hard count of Pakistani freelancers we found. [TechJuice](https://www.techjuice.pk/pakistans-freelancer-export-remittances-rise-49-4-to-1-16-billion/)
 - Agencies pay for lead flow. GigRadar sells plans at $129 and $499 a month ([GigRadar pricing](https://gigradar.io/pricing)). Getmany says 300+ agencies trust it, at $149 to $1,200 a month ([Getmany pricing](https://getmany.com/pricing)). Vollna says 4,500+ freelancers and agencies trust it, on plans from $39 to $640 a month. "Trusted by" is not the same as paying. [Vollna pricing](https://www.vollna.com/pricing) (vendor claim)
@@ -110,16 +110,16 @@ Four separate pains show up in the evidence. We found no evidence that freelance
 - 85% of freelancers have invoices paid late at least some of the time. The sample size is not stated. [Remote](https://remote.com/blog/contractor-management/reversing-late-payment-culture) (vendor claim)
 - Counter-evidence: products priced under $25 a month have a 6.0% median monthly customer churn and keep 53.4% of customers after 12 months. This covers 980 software companies, not freelancer tools. [ChartMogul benchmarks](https://chartmogul.com/benchmarks/)
 - Counter-evidence: Upwork's free MCP server lets a freelancer's own AI agent flag jobs and draft proposals. [Upwork press release](https://www.stocktitan.net/news/UPWK/upwork-talent-is-now-everywhere-ai-jiuq2rt3x07b.html)
-- Counter-evidence: tools in this category die. Fiverr shut down its own freelancer suite, Fiverr Workspace, on 2026-03-01. [Plutio migration post](https://www.plutio.com/blog/and-co-shutting-down-migration-guide)
+- Counter-evidence: tools in this category close. Fiverr's own freelancer suite, Fiverr Workspace, was set to stop operating on 2026-03-01. Fiverr's help page could not be opened, so the date rests on its search snippet and on a post by Plutio, a rival suite. [Plutio migration post](https://www.plutio.com/blog/and-co-shutting-down-migration-guide) (search-snippet only; vendor claim)
 
 #### Who already pays and how much
 
-Two groups already pay. Nobody sells both halves together. Prices are as read on 2026-12-24; section 3 has the details.
+Two groups already pay. The research found no product that sells both halves together, but the search was shallow, so absence is not proof. Prices are as read on 2026-12-24; section 3 has the details.
 
-- **Upwork lead and proposal tools.** Agencies pay $129 to $1,200 a month ([GigRadar](https://gigradar.io/pricing), [Getmany](https://getmany.com/pricing)). Solo freelancers pay about $8 to $79 a month ([Upwex](https://upwex.io/pricing/) $7.99, [Workup](https://useworkup.com/pricing) $9, [SnipeWork](https://snipework.com/pricing) $15, [UpHunt](https://uphunt.io/) $27, [Vollna](https://www.vollna.com/pricing) $39 to $79).
+- **Upwork lead and proposal tools.** Agencies pay $129 to $1,200 a month ([GigRadar](https://gigradar.io/pricing), [Getmany](https://getmany.com/pricing)). Solo freelancers pay about $8 to $39 a month for an entry plan ([Upwex](https://upwex.io/pricing/) $7.99, [Workup](https://useworkup.com/pricing) $9, [SnipeWork](https://snipework.com/pricing) $15, [UpHunt](https://uphunt.io/) $27, [Vollna](https://www.vollna.com/pricing) $39; Vollna's next plan is $79).
 - **Freelancer business suites.** A solo plan costs about $12 to $36 a month ([Moxie](https://www.withmoxie.com/pricing) $12, [Bonsai](https://www.hellobonsai.com/pricing) $15, [Plutio](https://www.plutio.com/pricing) $19, [Indy](https://weareindy.com/pricing) $25, [Dubsado](https://www.dubsado.com/pricing) $35, [HoneyBook](https://www.honeybook.com/pricing) $36).
 - **Others.** Upwork's own Freelancer Plus is $19.99 a month with 100 Connects ([Upwork article](https://www.upwork.com/resources/how-to-get-more-connects), search-snippet only). [LeadLoq](https://leadloq.com/), a follow-up tool, charges EUR 9 a month.
-- **Reading.** A Pakistan-first product has to sit at the bottom of this range. Upwex at $7.99 and Workup at $9 are the anchors. The researcher expects $5 to $9 a month to be the ceiling for individuals (researcher's estimate). All evidence of paying comes from vendors and from agency tools. None comes from Pakistani freelancers.
+- **Reading.** A Pakistan-first product has to sit at the bottom of this range. Upwex at $7.99 and Workup at $9 are the anchors. The ceiling for individuals is probably $5 to $9 a month (researcher's estimate). All evidence of paying comes from vendors and from agency tools. None comes from Pakistani freelancers.
 
 #### Main competitors
 
@@ -131,7 +131,7 @@ Two groups already pay. Nobody sells both halves together. Prices are as read on
 | [Vollna](https://www.vollna.com/pricing) | $39 or $79 a month; auto-bidding $59 to $640 | Real-time Upwork filters and alerts, AI cover letters, integrations. | Upwork only. CRM lives in other tools. No invoicing. |
 | [Getmany](https://getmany.com/pricing) | $149 to $1,200 a month | Agency-grade Upwork automation with CRM and analytics. | Expensive. Six to twelve month commitments. Upwork only. |
 | [Upwex](https://upwex.io/pricing/) | $7.99 a month | Cheapest full Upwork assistant: fit scoring, cover letters, auto-bidding, Pipedrive sync. | A browser extension with auto-bidding, the kind of tool Upwork's bot policy warns about. Upwork only. No invoicing. |
-| [UpHunt](https://uphunt.io/) | $27 a month | Scored job feed and auto-apply. Publishes a lot of search content aimed at Pakistan, India and Bangladesh. | Upwork only. Auto-apply model. No CRM for other sources. |
+| [UpHunt](https://uphunt.io/) | Pro $27 a month on the homepage; its [comparison page](https://uphunt.io/compare) shows an $89 a month option with 50 credits | Scored job feed and auto-apply. Publishes a lot of search content aimed at Pakistan, India and Bangladesh. | Upwork only. Auto-apply model. No CRM for other sources. |
 | [SnipeWork](https://snipework.com/pricing) | Free with a 60-minute delay; $15, $29, $59 a month | Says it uses the official Upwork API. Free tier, fit score, alerts. | Upwork only. No CRM beyond proposal history. No invoicing. |
 | [LeadLoq](https://leadloq.com/) | Free up to 25 active leads; EUR 9 a month | Simple lead pipeline with automatic follow-up reminders and conversion by source. | No job-lead intake, scoring, proposals or invoices. Web only. |
 | [Lead To Client](https://leadtoclient.app/) | $149 one-time deal, closed 2026-12-16 | Scores public hiring requests from job boards and drafts replies the user sends by hand. | Only 2 sources were live at its last check. The page still showed 10 of 10 deals left. |
@@ -149,14 +149,14 @@ Two groups already pay. Nobody sells both halves together. Prices are as read on
 - Freemium subscription. The paid step is tied to volume and AI use, not to basic record keeping.
 - Suggested tiers (proposal, not tested): Free with monthly caps on leads, AI drafts and invoices. Solo at about $6 to $9 a month. Agency at about $19 to $29 a month with 3 to 5 seats.
 - Invoices carry the user's own payment details or payment link. The product never holds or moves client money. So there is no payment-processing revenue.
-- Unit economics (researcher's estimate, arithmetic checked): at $8 a month and 6.0% monthly churn, a customer stays about 17 months and pays about $133 before fees. 1,000 paying users is about $8,000 a month and needs about 60 new payers every month just to stand still.
+- Unit economics (researcher's estimate, arithmetic checked): at $8 a month and the 6.0% monthly churn from [ChartMogul](https://chartmogul.com/benchmarks/), a customer stays about 17 months and pays about $133 before fees. 1,000 paying users is about $8,000 a month and needs about 60 new payers every month just to stand still.
 - Billing from Pakistan: Google Play supports Pakistan for developer and merchant registration ([Google Play help](https://support.google.com/googleplay/android-developer/answer/9306917)). Pakistan appears to stay on Play's older fee model, 15% on subscriptions, until 2027-09-30 ([Google Play fee changes](https://support.google.com/googleplay/android-developer/answer/16954621)).
 - For web sales, Pakistan is not on [Paddle's unsupported list](https://www.paddle.com/help/start/intro-to-paddle/which-countries-are-supported-by-paddle) and [Polar lists Pakistan](https://polar.sh/docs/merchant-of-record/supported-countries) as a payout country. Neither guarantees approval. Apple payouts to Pakistan are not confirmed.
 
 #### First 100 users
 
-1. Start with 30 design partners: established freelancers and small agencies in Lahore, Karachi and Islamabad, found through LinkedIn and personal contacts. They get the product free in return for weekly feedback. These 30 are also the decision test in section 7.
-2. Co-working centres and associations. There are 135 public co-working centres in 71 cities ([TechJuice](https://www.techjuice.pk/pakistans-freelancer-export-remittances-rise-49-4-to-1-16-billion/)). Run short free sessions on tracking win rate and follow-ups, and onboard people in the room. Ask PSEB and PAFLA, the freelancers' association, for a newsletter or webinar slot.
+1. Start with 30 design partners: established freelancers and small agencies in Lahore, Karachi and Islamabad, found through LinkedIn and personal contacts. They get the product free in return for weekly feedback. The researcher suggested 10 to 15 agencies; we set 30 so the same group can serve as the decision test in section 7.
+2. Co-working centres and associations. There are 135 public co-working centres in 71 cities ([TechJuice](https://www.techjuice.pk/pakistans-freelancer-export-remittances-rise-49-4-to-1-16-billion/)). Run short free sessions on tracking win rate and follow-ups, and onboard people in the room. Ask PSEB and the industry body PAFLA for a newsletter or webinar slot.
 3. Urdu YouTube. Offer 5 to 10 mid-size freelancing creators a free account, an affiliate code and a demo script. The largest channel cited has about 1.14M subscribers but showed zero growth in the last 30 days ([vidIQ](https://vidiq.com/youtube-stats/channel/UCw3jwyEmeiRdkS22sOjMsSA), search-snippet only).
 4. Training communities. DigiSkills says it has delivered 5.5 million+ trainings since 2018; these are enrolments, not people ([DigiSkills](https://www.digiskills.pk/), vendor claim). Share useful templates in alumni groups. Ask the admins first.
 5. Free web tools for search traffic (an invoice generator, follow-up scripts, a proposal checker, a win-rate calculator in rupees) and LinkedIn posts by the founder with real numbers from design partners.
@@ -173,7 +173,7 @@ Two groups already pay. Nobody sells both halves together. Prices are as read on
   - s.5.12: no building a substitute for Upwork, no using Upwork data to contact or do business with Upwork users outside Upwork, and no tool that helps users avoid Upwork fees.
   - s.8.3: a 24-hour limit on caching.
 - **Our response.** We never connect to Upwork's API or MCP server, never ship a browser extension and never fetch marketplace URLs from our servers. Leads enter only when the user pastes, shares or forwards them, or from sources whose terms allow it.
-- **Open question.** The copy of the terms that was read was generated on 2026-08-13. A third party says a newer version took effect on 2026-11-06. Upwork's general Terms of Service were not read, so whether a user may paste job text they can see into their own tool is not confirmed. The founder must read the current text before launch.
+- **Open question.** The copy of the terms that was read was generated on 2026-08-13. A third party (a GitHub pull request, for which no link was recorded) says a newer version took effect on 2026-11-06. Upwork's general Terms of Service were not read, so whether a user may paste job text they can see into their own tool is not confirmed. The founder must read the current text before launch.
 - **Account bans.** Upwork's bot policy makes no exception for productivity tools ([automation article](https://support.upwork.com/hc/en-us/articles/43342677368467-Use-bots-and-other-automation-properly)). An extension or background poller would put our users' accounts at risk. This is why we build neither.
 - **Circumvention.** A summary of Upwork's September 2025 terms update says sharing contact details or moving off-platform before a contract starts can lead to permanent suspension ([Eurofound record](https://apps.eurofound.europa.eu/platformeconomydb/upwork-rolls-out-ai-agent-and-updates-its-global-tos-110274)). Marketplace-sourced leads must be tagged and carry a reminder to keep communication and payment on the marketplace.
 - **AI-written proposals.** The same summary says generative AI is not banned, but passing AI text off as original work where the client prohibited AI is. The user edits and sends every proposal. Drafts use only facts from the user's profile.
@@ -190,11 +190,11 @@ Two groups already pay. Nobody sells both halves together. Prices are as read on
 #### Honest weak points
 
 - The compliant capture route is slower than rivals' feeds. Users must paste, share or forward each lead. Many will not do that for long.
-- Upwork gives away proposal drafting through Uma and its free MCP server. Any value that is only "score this Upwork job and draft a proposal" is becoming free.
+- Upwork gives proposal drafting away. Its MCP server is free for every user ([Upwork press release](https://www.stocktitan.net/news/UPWK/upwork-talent-is-now-everywhere-ai-jiuq2rt3x07b.html)), and free accounts get a limited weekly allowance of Uma, its own proposal writer (search-snippet only). Any value that is only "score this Upwork job and draft a proposal" is becoming free.
 - Workup launched on 2026-12-08 at $9 with a multi-source inbox and grounded proposals ([Workup](https://useworkup.com/)). Its mobile app is still marked "Soon", so native mobile is a real but short-lived gap.
 - Free invoice tools exist: Payoneer's invoice builder and Zoho Invoice's free plan (both search-snippet only). Our invoice has no pay button and will be compared with these.
-- Products under $25 a month see about 6.0% median monthly churn ([ChartMogul](https://chartmogul.com/benchmarks/)). Freelancers who land a long contract stop hunting and cancel.
-- The marketplaces are shrinking. Upwork later widened its staff cut to about 37% of its workforce ([SEC filing](https://www.sec.gov/Archives/edgar/data/1627475/000162747526000058/0001627475-26-000058.txt)). Fewer clients means fewer wins per user, and users blame the tool.
+- Products under $25 a month see about 6.0% median monthly churn ([ChartMogul](https://chartmogul.com/benchmarks/)). Freelancers who land a long contract are likely to stop hunting and cancel (researcher's estimate).
+- The marketplaces are shrinking. Upwork announced a staff cut of about 24% in May 2026. A filing of 2026-11-12 widened it to about 37% of its workforce ([SEC filing](https://www.sec.gov/Archives/edgar/data/1627475/000162747526000058/0001627475-26-000058.txt)). Fewer clients is likely to mean fewer wins per user, and users who blame the tool (researcher's estimate).
 - There is no direct evidence from Pakistani freelancers, and no evidence that people want the bundle in one app. The two surveys cover German IT contractors and US workers. Blogs say Fiverr is the most used marketplace in Pakistan (not confirmed). Fiverr is not a bidding marketplace, so a lead inbox is worth less to Fiverr-first sellers.
 - Base rates are poor: 14.7% of Business apps reach $1K a month within two years and the median Business app earns about $90 a month after a year ([RevenueCat](https://www.revenuecat.com/state-of-subscription-apps-2026/)).
 - Paying on Google Play in Pakistan has needed a bank card since carrier billing was suspended in 2022; the 2026 status is not confirmed ([The News](https://thenews.com.pk/print/1014814-dcb-crisis-google-changes-payment-mechanism-to-purchase-apps)). That adds friction to a $5 to $9 subscription.
@@ -204,7 +204,7 @@ Two groups already pay. Nobody sells both halves together. Prices are as read on
 - Willingness to pay 4: agencies pay $129 to $1,200 a month for lead tools and solo freelancers pay about $8 to $40 for a lead tool or a suite; not 5 because none of that evidence comes from Pakistan.
 - Pain 4: finding clients is the top challenge (62%, German sample), bidding costs money and invoices are paid late; each pain is documented, the bundle is not.
 - Cheap reach from Pakistan 5: this is the founder's home market, with $1.76B in freelancer earnings, 35,300 registered freelancers, public co-working centres and Urdu channels.
-- Competitor gap 3: nobody sells both halves at an emerging-market price, but Workup ships the lead half at $9 and free tools cover invoicing.
+- Competitor gap 3: the research found nobody selling both halves at an emerging-market price, but Workup ships the lead half at $9 and free tools cover invoicing.
 - Retention 3: lead work brings users back and client records keep them, but the price band churns at 6.0% a month.
 - Legal and platform safety 3: safe only while we stay off Upwork's API, MCP server and pages; the rule on pasted job text is unread.
 
@@ -245,12 +245,12 @@ A phone-first app for estimate, signature and invoice. One flat low price, unlim
 | Name | Price (as read on 2026-12-24) | Strength | Weakness |
 |---|---|---|---|
 | [Joist](https://www.joist.com/pricing/) | $10, $17, $32 a month; Run $70 introductory | The default for US contractors, 4.75 stars from 14,790 ratings. Client payments, financing, QuickBooks sync. Already has AI estimate drafting from a typed or spoken prompt. | Repeated price rises. 5-document cap on the entry plan. One login per account. Access lost after cancelling. |
-| [Invoice Simple](https://www.invoicesimple.com/pricing) | $6.99, $14.99, $21.99 a month | Huge installed base. Very simple. | Monthly invoice caps on cheaper plans. Not built for trades. |
+| [Invoice Simple](https://www.invoicesimple.com/pricing) | $6.99, $14.99, $21.99 a month | Large installed base (122,877 App Store ratings). Very simple. | Monthly invoice caps on cheaper plans. Not built for trades. |
 | [Invoice2go](https://invoice.2go.com/pricing/) | $7.99, $11.99, $44.99 a month | Well-known brand with card payments built in. | Unlimited invoicing only on the top plan. The trial needs a card. |
 | [Invoice Maker, Estimate App](https://adapty.io/paywall-library/invoice-maker-estimate-app-2/) (GetPaid Inc.) | Weekly $4.99 to $9.99; monthly $9.99 and $17.99 | About 30K downloads a month and 4.8 stars from about 37K ratings. | Weekly billing is expensive over a year. Generic, not a trades workflow. |
 | [Jobber](https://www.getjobber.com/pricing/) | Core $22 a month in year one, then $29 | Full field-service suite: scheduling, dispatch, payments. | Built for crews. More than a one-person business needs. |
 | [Housecall Pro](https://www.housecallpro.com/pricing/) | $79 a month ($59 annual) for 1 user | Deep home-service features and online booking. | Entry price is several times an invoice app. |
-| Free tools: [Wave](https://www.waveapps.com/pricing), [Square](https://squareup.com/us/en/invoices/pricing), [Zoho Invoice](https://www.zoho.com/us/invoice/pricing/) | $0 | Wave and Square include unlimited invoices. Zoho Invoice is free up to 500 invoices a year. | General invoicing, not a trades workflow. |
+| Free tools: [Wave](https://www.waveapps.com/pricing), [Square](https://squareup.com/us/en/invoices/pricing), [Zoho Invoice](https://www.zoho.com/us/invoice/pricing/) | $0 | Wave and Square include unlimited invoices. Zoho Invoice is free up to 500 invoices a year. | Not assessed in the research. |
 | [Invoice Fly](https://www.invoicefly.com/pricing/) | $98.99 a year | Unlimited invoices and estimates. | Not assessed in the research. |
 
 #### How it earns
@@ -258,7 +258,7 @@ A phone-first app for estimate, signature and invoice. One flat low price, unlim
 - Suggested (proposal, not tested): a 14-day full trial, then a free tier of 3 documents a month with permanent read and export access.
 - Solo at about $7.99 a month or $59.99 a year for unlimited documents. Crew at about $14.99 a month for up to 3 logins.
 - Sold through the app stores and a web checkout. The app does not process customer payments; contractors attach their own payment link or bank details.
-- A price-led position caps revenue at roughly $60 to $120 per user a year, so it needs volume.
+- A price-led position caps revenue at roughly $60 to $120 per user a year, so it needs volume (researcher's estimate).
 
 #### First 100 users
 
@@ -284,10 +284,11 @@ A phone-first app for estimate, signature and invoice. One flat low price, unlim
 
 #### Honest weak points
 
-- Two main rivals have one owner. Joist and Invoice Simple both belong to EverCommerce, a listed company ([Joist](https://www.joist.com/llm-info/)). A press release says the two brands serve over 350,000 small businesses ([Fundbox release](https://fundbox.com/newsroom/press/fundbox-evercommerce-embedded-lending-saas/), vendor claim). That owner also earns from card fees and lending ([OneCrew](https://www.getonecrew.com/post/joist-pricing)), so it can cut subscription prices if a cheap rival gains ground.
+- Two main rivals have one owner. Joist and Invoice Simple both belong to EverCommerce, a listed company ([Joist](https://www.joist.com/llm-info/)). A press release says the two brands serve over 350,000 small businesses ([Fundbox release](https://fundbox.com/newsroom/press/fundbox-evercommerce-embedded-lending-saas/), vendor claim). That owner also earns from card fees and lending ([OneCrew](https://www.getonecrew.com/post/joist-pricing), a competitor's article that quotes Joist's help centre), so it can cut subscription prices if a cheap rival gains ground.
 - The headline feature already exists. Joist has AI estimate drafting and lists AI tools on its $10 plan ([Joist help](https://support.joistapp.com/en/articles/16760523)).
-- Price is a weak wedge. Unlimited invoices are free at Wave and Square. A $59.99 plan would be undercutting free products.
-- Contractors expect built-in card payments and financing. A Pakistan-based company cannot easily offer these. A US tradesperson also has to trust an unknown overseas app with their records.
+- Price is a weak wedge. Unlimited invoices are free at [Wave](https://www.waveapps.com/pricing) and [Square](https://squareup.com/us/en/invoices/pricing). A $59.99 plan would be undercutting free products.
+- The researcher says contractors increasingly expect built-in card payments and financing, and gives no source for it. A Pakistan-based company cannot easily offer these. US evening support hours fall overnight in Pakistan.
+- Trust was not researched. We assume a US tradesperson will be slow to hand their records to an unknown overseas app (our judgement, not a sourced finding).
 - Churn is harsher than first presented. The six-month figure for monthly plans is probably about 26%, not 40%. 60% of annual Business subscribers do not renew the first time. Developers based in India and South-East Asia turn 1.4% of downloads into payers, against 2.6% for North America ([RevenueCat](https://www.revenuecat.com/state-of-subscription-apps-2026-business)).
 - All revenue figures come from one modelled source that contradicts itself. Apple payouts to Pakistan are not confirmed.
 
@@ -295,7 +296,7 @@ A phone-first app for estimate, signature and invoice. One flat low price, unlim
 
 - Willingness to pay 4: contractors already pay $7 to $32 a month for this job, and three apps are estimated at $500K to $1M a month each.
 - Pain 3: price rises and record lock-out are real, but most recent Joist reviews are 5-star.
-- Cheap reach from Pakistan 2: buyers are US tradespeople who expect card payments and local trust, and store search is held by apps with 15K to 123K ratings.
+- Cheap reach from Pakistan 2: buyers are US tradespeople who expect card payments and, in our judgement, local trust; store search is held by apps with 15K to 123K ratings.
 - Competitor gap 2: unlimited invoicing is already free elsewhere and Joist already ships AI estimates; only record access after cancelling is a clear gap.
 - Retention 4: client and job history builds up over years, and Business has the best first annual renewal of any category (about 40%).
 - Legal and platform safety 4: low risk if the app never touches money; store billing rules are unsettled.
@@ -313,7 +314,7 @@ A visual inventory app with photos, locations, barcode and QR labels and low-sto
 
 - Sortly's free plan stops at 100 items and one user. The next step lists at $49 a month ($24 in the first year) ([Sortly pricing](https://www.sortly.com/pricing/)).
 - The first-year discount drops from 50% to 20% after year one. Long-time customers report renewal notices of two to four times their old bill ([App Store review feed](https://itunes.apple.com/us/rss/customerreviews/page=1/id=529353551/sortby=mostrecent/json)).
-- The evidence is old. 82 of the 111 low-star reviews date from 2020 to 2023. Only 6 written US reviews of any kind appeared in the last 12 months. Many who complain are home users.
+- The evidence is old. In the fact-checker's re-count of the same review feed, 82 of the 111 low-star reviews date from 2020 to 2023. Only 6 written US reviews of any kind appeared in the last 12 months. Many who complain are home users.
 
 #### Evidence of demand
 
@@ -416,8 +417,8 @@ An AI voice agent on a small business's phone line. It answers every call, books
 #### Who already pays and how much
 
 - AI only, as read on 2026-12-24: [Dialzara](https://dialzara.com/pricing) $29 to $349 a month; [Rosie](https://heyrosie.com/pricing) $49 for 250 minutes; [Goodcall](https://www.goodcall.com/pricing) $79 to $299; [My AI Front Desk](https://www.myaifrontdesk.com/pricing) $99 for 200 minutes; [Beside](https://www.beside.com/pricing) $99 and $249.99; [Smith.ai](https://smith.ai/pricing/ai-receptionist) $50 for 25 calls up to $800 for 500.
-- Bundled by tools owners already use: [Quo](https://www.quo.com/pricing/) includes its AI agent in $19 to $47 plans; [Jobber](https://www.getjobber.com/pricing/) sells it as a $99 add-on; [RingCentral](https://www.ringcentral.com/pricing/ai-receptionist) sells it alone at $49 with 100 minutes; [CallRail](https://www.callrail.com/pricing) from $95.
-- The going rate for a tiny business is about $29 to $149 a month.
+- Bundled by tools owners already use: [Quo](https://www.quo.com/pricing/) includes its AI agent in $19 to $47 plans, with 10 calls free and paid call bundles after that; [Jobber](https://www.getjobber.com/pricing/) sells it as a $99 add-on; [RingCentral](https://www.ringcentral.com/pricing/ai-receptionist) sells it alone at $49 with 100 minutes; [CallRail](https://www.callrail.com/pricing) from $95.
+- The going rate for a tiny business is about $29 to $149 a month (researcher's estimate from the price pages above).
 
 #### Main competitors
 
@@ -440,25 +441,25 @@ An AI voice agent on a small business's phone line. It answers every call, books
 - Monthly subscription with included minutes or calls, plus overage and an optional setup fee.
 - Realistic prices: $49 to $99 a month for 100 to 250 minutes (researcher's estimate).
 - A rented voice stack costs about $0.11 to $0.14 a minute ([Retell pricing](https://www.retellai.com/pricing)). A $49 plan with 250 minutes fully used leaves roughly $11 to $18 before support (researcher's estimate).
-- White-label rivals buy cheaper: $0.09 a minute at Autocalls and from about $0.07 for My AI Front Desk partners.
+- White-label rivals buy cheaper: $0.09 a minute at [Autocalls](https://autocalls.ai/pricing) and from about $0.07 for [My AI Front Desk](https://www.myaifrontdesk.com/pricing) partners.
 
 #### First 100 users
 
 1. Pick one niche and one booking integration, not all local businesses.
 2. Personalised cold email with a demo agent built from the prospect's public website, sent after an after-hours missed-call audit of 50 local businesses. In the UK, marketing email to sole traders needs consent or an existing customer relationship ([ICO](https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/business-to-business-marketing/), search-snippet only).
-3. Sell setup as a service on freelance marketplaces. Many Pakistan-based sellers already do this.
+3. Sell setup as a service on freelance marketplaces. The fact-checker's search results showed many Pakistan-based sellers already doing this.
 4. Partner with small web-design and local-search agencies that already have local-business clients.
-5. Never cold-call US businesses with the AI voice. Outbound AI-voice calls need prior consent.
+5. Never cold-call US businesses with the AI voice. Outbound AI-voice calls need prior consent ([Orrick](https://www.orrick.com/en/Insights/2024/02/Did-the-FCC-Really-Ban-AI-Generated-Voice-Calls-No-But-Restrictions-Apply)).
 
 #### Legal and platform risk
 
-- **US phone and disclosure rules.** A 2024 FCC ruling treats AI voices as artificial under the phone-consumer law (TCPA), so outbound AI calls need prior consent ([Orrick](https://www.orrick.com/en/Insights/2024/02/Did-the-FCC-Really-Ban-AI-Generated-Voice-Calls-No-But-Restrictions-Apply)). Several US states also require telling callers they are talking to an AI ([Retell summary](https://www.retellai.com/blog/state-ai-disclosure-laws-voice-agents), vendor claim).
+- **US phone and disclosure rules.** A 2024 FCC ruling treats AI voices as artificial under the phone-consumer law (TCPA), so outbound AI calls need prior consent; the article frames this around calls to mobile and home lines ([Orrick](https://www.orrick.com/en/Insights/2024/02/Did-the-FCC-Really-Ban-AI-Generated-Voice-Calls-No-But-Restrictions-Apply)). Several US states also require telling callers they are talking to an AI ([Retell summary](https://www.retellai.com/blog/state-ai-disclosure-laws-voice-agents), vendor claim).
 - **Wiretap lawsuits.** Two California privacy class actions against AI call vendors survived motions to dismiss in 2025 ([Duane Morris](https://www.duanemorris.com/alerts/northern_district_california_allows_cipa_claims_against_ai_pizza_ordering_assistant_0825.html), search-snippet only). A law firm says early rulings have largely favoured plaintiffs ([Holland & Knight](https://www.hklaw.com/en/insights/publications/2026/08/the-wave-continues-to-build)). The vendor can be the defendant.
 - **Texting.** US business texting needs a separate registration for each customer ([Twilio](https://www.twilio.com/docs/messaging/compliance/a2p-10dlc/onboarding-isv)).
 - **Health data.** US clinics need signed agreements from every vendor that touches call content. One voice platform charges $2,000 a month for this ([Vapi pricing](https://vapi.ai/pricing)).
 - **Getting paid.** Paddle lists "Phone services" as prohibited ([Paddle](https://www.paddle.com/help/start/intro-to-paddle/what-am-i-not-allowed-to-sell-on-paddle)). Polar prohibits telecommunication services and restricts AI voice tools ([Polar](https://polar.sh/docs/merchant-of-record/acceptable-use)). Both web payment routes open to Pakistan may refuse this product.
 - **Phone numbers.** UK local numbers need a UK address on Twilio ([Twilio UK rules](https://www.twilio.com/en-us/guidelines/gb/regulatory)).
-- **Dependency.** A competing service, Breezy AI, shut down on 2026-07-25 and numbers not moved in time went dead ([Moneypenny](https://moneypenny.com/us/resources/blog/breezy-ai-shutting-down-what-to-do/)).
+- **Dependency.** A competing service, Breezy AI, shut down on 2026-07-25 and numbers not moved in time went dead ([Moneypenny](https://moneypenny.com/us/resources/blog/breezy-ai-shutting-down-what-to-do/), a competitor's blog).
 
 #### Difficulty to build
 
@@ -480,7 +481,7 @@ An AI voice agent on a small business's phone line. It answers every call, books
 #### Score
 
 - Willingness to pay 5: businesses pay $29 to $299 a month across many vendors, and incumbents report customers in the thousands.
-- Pain 4: a missed call is a lost job, but the problem is likely nearer 28% of calls than 47%.
+- Pain 4: a missed call can be a lost job, but the problem is likely nearer 28% of calls than 47%.
 - Cheap reach from Pakistan 2: it needs US small-business trust and card payments, and both web payment routes list the category as prohibited or restricted.
 - Competitor gap 1: covered from $29 a month, bundled by incumbents, and even the Urdu niche has players.
 - Retention 3: a moved number and calendar link raise switching cost, but forwarding can be changed in minutes and no solid churn data exists.
@@ -508,7 +509,7 @@ A mobile question bank with timed mock exams and an AI tutor, for the licensing 
 - Gulf prep already sells. Egy Prometric charges $51 one-time for six months of access to 3,050 nursing questions and 31 timed mocks. [Egy Prometric](https://egyprometric.com/en/question-banks/nursing/)
 - A free, ad-supported Android app for the nurse exam has 100K+ downloads and 4.1 stars from 2.27K reviews. [Google Play listing](https://play.google.com/store/apps/details?id=com.msaya.prometric.test)
 - Archer Review says it has 130,000+ NCLEX students in 2026, with plans from $89. [Archer Review](https://archerreview.com/nclex-rn) (vendor claim)
-- A small team can earn from a niche exam. Tree Nerd Academy (arborist exam) shows $39,083 in revenue in the last 30 days, verified by Stripe. But it is led by a master arborist and sells to richer buyers at $60 to $229. [TrustMRR](https://trustmrr.com/startup/tree-nerd-academy)
+- Prep for one niche exam can earn real money. Tree Nerd Academy (arborist exam) shows $39,083 in revenue in the last 30 days, verified by Stripe. But it is led by a master arborist and sells to richer buyers at $60 to $229. [TrustMRR](https://trustmrr.com/startup/tree-nerd-academy)
 - The closest match, a Flutter app for a French test used for Canadian immigration, shows $19,111 in the last 30 days and 969 active subscriptions. Its buyers appear to be Chinese-speaking immigrants paying Canadian prices, not workers in low-income countries. [TrustMRR](https://trustmrr.com/startup/freetcf)
 - Education apps earn a median $22.82 per payer in the first year. [RevenueCat Education report](https://www.revenuecat.com/state-of-subscription-apps-2026-education)
 - Counter-evidence: OpenPTE, an AI prep site for an English test built by a solo founder in Nepal, shows $21 in all-time revenue. [TrustMRR](https://trustmrr.com/startup/openpte)
@@ -559,7 +560,7 @@ A mobile question bank with timed mock exams and an AI tutor, for the licensing 
 #### Honest weak points
 
 - Subscriptions end at the pass. The product loses every customer at the moment it succeeds.
-- The claimed gap does not exist. At least four paid products and one free app already do this. Some openly sell "recall" questions, so an honest product competes with what candidates are told is closer to the real exam.
+- The claimed gap does not exist. The fact-checker found four other products and one free app that already do this. Some openly sell "recall" questions, so an honest product competes with what candidates are told is closer to the real exam.
 - Buyers earn little before they migrate, and about $50 looks like the ceiling for one exam. Gulf candidate numbers are not confirmed; no official counts were found.
 - The US exam, which has the best data, is a shrinking segment already served by Archer and UWorld.
 - The two success stories sell to richer buyers. Neither shows nurses in Pakistan, India or the Philippines paying a subscription.
@@ -616,7 +617,7 @@ The arithmetic, shown once for idea 1:
 
 - It has the highest score, 3.75. The bar for replacing it was "clearly better". Nothing reached it.
 - The runner-ups are tied at 3.20, more than half a point behind.
-- It is the only idea where the founder's location is an advantage. The users are nearby, speak the founder's language and can be met in person.
+- It is the idea where the founder's location helps most. The users are nearby, speak the founder's language and can be met in person.
 - Each alternative has a problem a founder in Pakistan cannot fix cheaply:
   - TradeQuote and the receptionist need the trust of US small businesses and built-in card payments.
   - ShelfCount has no community to reach.
@@ -624,18 +625,18 @@ The arithmetic, shown once for idea 1:
 
 ### Positioning changes forced by the research
 
-1. **It is a source-agnostic "lead to paid" pipeline, not an Upwork tool.** Upwork's API & MCP Terms (s.14.2, s.4.1, s.5.9, s.5.2, s.5.3, s.5.12 and s.8.3, as the fact-checkers read them) forbid monetising Upwork-dependent features, continuous monitoring, scoring criteria chosen by an agent, content taken by plug-in or OCR, and off-platform contact with Upwork users. We will never connect to Upwork's API or MCP server, never ship a browser extension and never fetch marketplace URLs from our servers. Leads enter only when the user pastes, shares or forwards them, or from sources whose terms allow it.
+1. **It is a source-agnostic "lead to paid" pipeline, not an Upwork tool.** Upwork's API & MCP Terms (s.14.2, s.4.1, s.5.9, s.5.2, s.5.3, s.5.12 and s.8.3, as the fact-checkers read them) forbid monetising Upwork-dependent features, continuous monitoring, scoring criteria chosen by an agent, content taken by plug-in or OCR, AI training on Upwork content without a licence, and off-platform contact with Upwork users. They also limit caching to 24 hours. We will never connect to Upwork's API or MCP server, never ship a browser extension and never fetch marketplace URLs from our servers. Leads enter only when the user pastes, shares or forwards them, or from sources whose terms allow it.
 2. **The user sets the scoring.** Scoring criteria and weights are set and adjustable by the user. Every score comes with plain reasons.
-3. **Marketplace leads stay on the marketplace.** Marketplace-sourced leads are tagged. They carry a visible reminder to keep communication and payment on the marketplace, as its terms require. The product must never nudge users to take marketplace clients off-platform.
+3. **Marketplace leads stay on the marketplace.** Marketplace-sourced leads are tagged. They carry a visible reminder to keep communication and payment on the marketplace. A summary of Upwork's terms says moving off-platform before a contract starts can lead to permanent suspension; Fiverr's rules were not read. The product must never nudge users to take marketplace clients off-platform.
 4. **Best first segment.** Established freelancers and 2 to 10 person agencies with a mixed lead flow: marketplaces, LinkedIn, referrals and inbound enquiries. Start in Pakistan and South Asia, where reach is cheap. Then freelancers worldwide in countries the large suites do not serve.
 5. **We never touch client money.** Invoices carry the user's own payment details or payment link. The product never holds or moves client money.
 
 ### Weak points we accept
 
 - The compliant capture route is slower than rivals' feeds.
-- Upwork gives away proposal drafting through Uma and its free MCP server.
+- Upwork gives proposal drafting away through its free MCP server and a limited free allowance of Uma (the Uma limit is search-snippet only).
 - Workup launched on 2026-12-08 at $9 with a multi-source inbox and grounded proposals. Its mobile app is still marked "Soon".
-- Free invoice tools exist: Payoneer's invoice builder and Zoho Invoice's free plan.
+- Free invoice tools exist: Payoneer's invoice builder and Zoho Invoice's free plan (both search-snippet only).
 - Products under $25 a month see about 6.0% median monthly churn (ChartMogul).
 - The marketplaces are shrinking.
 - There is no direct evidence from Pakistani freelancers, and no evidence that people want the bundle in one app.
