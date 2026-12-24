@@ -649,3 +649,14 @@ We narrow the product to the pipeline, follow-up and invoice side for direct cli
 
 - Fewer than 10 of the first 30 design-partner freelancers still use the pipeline weekly after four weeks.
 - Upwork's general Terms of Service turn out to forbid users from pasting job text they can see into their own tools.
+
+### Update after the owner's instruction of 2026-12-24
+
+After this document was written, the owner gave a new instruction: build nothing in Urdu, target international customers, and build a fully automated system. It is recorded word for word at the end of `docs/00_BRIEF.md` and as decisions 36 to 44 in `docs/DECISIONS.md`. The idea stays the same. Three things in this document change.
+
+1. **The reach score for idea 1 falls, and the idea still wins.** The score of 5 for "cheap reach from Pakistan" rested on the home market: nearby users, Urdu channels and in-person meetings. With an international target those advantages no longer apply. Freelancers worldwide can still be reached at low cost in public English-language communities, so we now score reach at 3. This is our judgement, not a measured figure. The weighted total becomes (4 x 0.25) + (4 x 0.20) + (3 x 0.15) + (3 x 0.15) + (3 x 0.15) + (3 x 0.10) = 3.45. The next ideas remain at 3.20, and their reach scores were already based on buyers outside Pakistan.
+2. **The first segment is international.** Point 4 under "Positioning changes forced by the research" said to start in Pakistan and South Asia. The first segment is now established freelancers and agencies of 2 to 10 people anywhere who work in English and have a mixed lead flow, with extra attention to countries the large suites do not serve. The product, website and support are in English only. The plan for the first 100 users in section 4 was written for Pakistan; the international plan will be written in `docs/LAUNCH_PLAN.md`.
+3. **Automation becomes a headline feature, inside the same limits.** The app does the routine work by itself (capture, reading, scoring, sorting, drafting, follow-ups, reminders). It still never scrapes, never logs in to another site, never submits a bid, and never sends bulk messages to strangers. The compliant capture route therefore remains slower than rivals' feeds, as listed under "Weak points we accept".
+
+The weak points grow by one: without a home market there is no group of nearby users to meet in person, so early feedback has to come from online interviews.
+
