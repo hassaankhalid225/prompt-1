@@ -15,43 +15,49 @@ Read this file and `CLAUDE.md` at the start of every session, then continue from
 | 4 | CRM, follow-ups, automation, calendar, email | Not started |
 | 5 | Contracts, projects, invoices, client portal | Not started |
 | 6 | Subscriptions, teams, analytics, assistant, admin | Not started |
-| 7 | Remaining integrations, Urdu, accessibility, performance, security | Not started |
+| 7 | Remaining integrations, accessibility, performance, security | Not started |
 | 8 | Landing page, store assets, deployment, handover | Not started |
+
+## Owner's change of direction (2026-12-24)
+
+The owner said: build nothing in Urdu, target international customers, build a fully
+automated system. Recorded word for word at the end of `docs/00_BRIEF.md` and as decisions 36
+to 44. Every document is being brought into line with it.
 
 ## Done
 
-- Project rules, progress log and decision log created.
+- Project rules, progress log and decision log created. The owner's brief is kept in
+  `docs/00_BRIEF.md`.
 - Toolchain installed and checked in a cloud session with `tool/cloud_setup.sh`: Flutter
   3.50.4, Android SDK 36. A web (WebAssembly) build and an Android debug build both succeed.
-- Phase 0A: five ideas researched and fact-checked, one chosen. See `docs/01_IDEAS.md`.
+- Phase 0A: five ideas researched and fact-checked, one chosen, audited (382 claims
+  checked). `docs/01_IDEAS.md`, with a note on the change of direction.
 - Research for market, users, integrations, payments, stack, backend, hosting and design is
   finished and fact-checked. Raw output and fact-checks are in `docs/research/raw/`.
-- Decisions 1 to 35 recorded in `docs/DECISIONS.md` (idea, positioning, name, pricing,
-  billing, capture, email, AI, sync, Urdu typography and more).
-- Technical spikes run in a scratch folder (not in the repository):
-  - The planned package set resolves, generates code, passes analysis, builds for web with
-    WebAssembly and builds an Android debug APK.
-  - In headless Chromium the web build ran with cross-origin isolation, the local database
-    used its fastest storage mode, and Supabase initialised.
-  - A local Supabase stack starts in the cloud session with Docker.
-  - Urdu: Flutter web shapes Noto Nastaliq Urdu correctly. The `pdf` package joins Noto
-    Naskh Arabic correctly but cannot shape Nastaliq. Evidence is in `docs/design/evidence/`.
-- `docs/04_PRD.md` Part 1 (foundation) written.
+- Decisions 1 to 45 recorded in `docs/DECISIONS.md`.
+- Technical spikes run in a scratch folder (not in the repository): the planned package set
+  resolves, generates code, passes analysis, builds for web with WebAssembly and builds an
+  Android debug APK; the web build ran with cross-origin isolation in headless Chromium; a
+  local Supabase stack starts with Docker.
+- `docs/04_PRD.md` Part 1 (foundation) written, then rewritten for the new direction. Its
+  section 6 defines Autopilot: what the app does by itself and what is never automatic.
+- Three visual directions built, screenshotted and scored by two independent reviewers
+  (`docs/design/explorations/`). Ink & Ember chosen (decision 45).
 
 ## In progress
 
-- `docs/02_MARKET.md`, `docs/03_USERS.md`, `docs/05_INTEGRATIONS.md`: being written from
-  the research, each followed by an independent audit against the raw files.
-- `docs/prd/*.md`: six module files being written, then audited for consistency, safety
-  rules and scope coverage.
-- `docs/design/explorations/`: three visual directions built as static boards with
-  screenshots, to be scored and one chosen for `docs/06_DESIGN.md`.
+- `docs/design/reference/` and `docs/06_DESIGN.md`: the chosen direction rebuilt with the
+  reviewers' fixes and the Autopilot screens, critiqued, fixed, then written up and audited.
+- `docs/prd/*.md`: six module files. Written for the old direction; each is then revised for
+  English only, international customers and Autopilot, and the set is audited for
+  consistency, safety rules and scope coverage.
+- `docs/02_MARKET.md`, `docs/03_USERS.md`, `docs/05_INTEGRATIONS.md`: written and
+  fact-checked for the old direction; each is then revised for the new one and audited again.
 
 ## Next
 
-1. Review the audited documents. Apply decision 32 (job-board feeds) to the PRD module on
-   leads. Add the module index to `docs/04_PRD.md` Part 2.
-2. Look at the three design boards, pick one, write `docs/06_DESIGN.md`.
+1. Review the revised documents. Add the module index to `docs/04_PRD.md` Part 2.
+2. Review the reference design board and `docs/06_DESIGN.md`.
 3. Phase 0 gate: every document complete with sources linked; update this file and
    `CLAUDE.md`; commit and push; send the owner a five-line summary in Urdu.
 4. Start Phase 1.
@@ -60,7 +66,12 @@ Read this file and `CLAUDE.md` at the start of every session, then continue from
 
 - iOS cannot be built in a Linux cloud session. It needs a Mac or a hosted macOS runner.
 - Reddit, G2 and Capterra could not be opened during research, and nobody was interviewed.
-  There is no first-hand evidence from Pakistani freelancers yet.
+  There is no first-hand evidence yet that users want to hand this work to an automatic
+  system. The research was done for a Pakistan-first plan; the international case rests on
+  the same review sites and on assumptions that are labelled as such.
+- "Fully automated" has fixed limits (decision 40): the app never submits anything on a
+  marketplace, never sends AI-written text without approval, and never sends cold or bulk
+  messages.
 - Payout from Apple to a Pakistani bank account is not confirmed. Paddle's approval of a
   Pakistan-based seller is not certain.
 - Maven Central is unreliable from cloud sessions; `tool/cloud_setup.sh` routes Gradle
