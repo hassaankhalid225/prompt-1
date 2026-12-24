@@ -123,7 +123,8 @@ Rules for limits:
   clear message that says what the limit is, when it resets, and how to raise it.
 - When a paid plan ends, nothing is deleted. Running automations and recurring invoices are
   paused, and the user is told which ones.
-- AI limits are values in server settings, so they can change without an app update.
+- AI limits are values in server settings, so they can change without an app update. The
+  numbers in the table are provisional until the real cost is measured (decision 46).
 - Work the app does by itself uses the same limits as work the user starts. The user sets a
   daily cap for automatic drafts, and automatic drafting stops, with a notice, when the
   month's allowance is nearly used (the last 20% is kept for drafts the user asks for).
@@ -351,7 +352,8 @@ show amounts or client names unless the user turns that on.
 
 The full list with evidence is in `docs/03_USERS.md`. In short:
 
-- **Must** (strong evidence; built first and polished most): capture from anywhere in two
+- **Must** (strong evidence, the brief, or the owner's requirement; `docs/03_USERS.md` says
+  which is which; built first and polished most): capture from anywhere in two
   taps; a score with reasons and user-set rules, including red flags; an honest proposal
   draft the user edits and sends; a pipeline with follow-ups that stop on reply; proposal to
   contract to invoice in one flow; invoices with deposits, part payments, reminders and the
