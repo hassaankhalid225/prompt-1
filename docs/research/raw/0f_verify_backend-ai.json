@@ -1,0 +1,161 @@
+{
+ "verdicts": [
+  {
+   "fact": "Pakistan is on the Claude API supported countries list.",
+   "verdict": "verified",
+   "correction": "Also listed in Anthropic's Supported Regions Policy (effective Nov 12, 2026, https://www.anthropic.com/legal/supported-regions). That policy also covers where users are physically located and where the company is incorporated or owned. Read 2026-12-24.",
+   "url": "https://platform.claude.com/docs/en/api/supported-regions"
+  },
+  {
+   "fact": "Whether a Pakistani-issued card is accepted by the Claude Console is not confirmed by any official page.",
+   "verdict": "partly verified",
+   "correction": "No Pakistan-specific statement exists, but the official help article narrows it: Anthropic accepts credit AND debit cards, and the card's billing address and origin country must be on the supported locations list. That link resolves to the Supported Regions Policy, which lists Pakistan. A decline can still come from the issuing bank (3-D Secure, international use switched off). Article dated July 10, 2026.",
+   "url": "https://support.claude.com/en/articles/9402418-why-was-my-card-declined"
+  },
+  {
+   "fact": "Claude API is paid with prepaid credits bought in the Console; auto-reload exists; credits expire one year after purchase and are non-refundable; $5 minimum and major credit cards were seen only in a search snippet.",
+   "verdict": "verified",
+   "correction": "The $5 minimum and \"Major credit cards are accepted for standard accounts\" are on the official pricing page FAQ, not only in a snippet. Same page: no free tier and no free credits for new accounts. The help article adds that a request cut off by a client disconnect or timeout is still charged, and that taxes are added to purchases. Help article \"updated this week\", read 2026-12-24.",
+   "url": "https://platform.claude.com/docs/en/about-claude/pricing"
+  },
+  {
+   "fact": "Model IDs and prices per MTok: claude-fable-5-2 $8/$40; claude-opus-5-6 $4/$20; claude-sonnet-5-6 $2/$10; claude-haiku-5-5 $0.10/$0.50 up to 100K-token prompts ($0.50/$2.50 above). All 1M context, 128K max output. Cache: Opus 5.6 $5 / $8 / $0.20, Sonnet 5.6 $2.50 / $4 / $0.10, Haiku 5.5 $0.125 / $0.20 / $0.01; minimum cacheable prompt 512 tokens; max 4 breakpoints.",
+   "verdict": "verified",
+   "correction": "All figures match the models overview, pricing and prompt-caching pages. Opus 5.5 and Sonnet 5.5 (the proposed fallbacks) are also $4/$20 and $2/$10. Pages undated, read 2026-12-24.",
+   "url": "https://platform.claude.com/docs/en/about-claude/pricing"
+  },
+  {
+   "fact": "Claude Opus 5.6 and Sonnet 5.6 launched December 21, 2026; Haiku 5.5 on October 7, 2026.",
+   "verdict": "verified",
+   "correction": "Release notes entries dated December 21, 2026 and October 7, 2026.",
+   "url": "https://platform.claude.com/docs/en/release-notes/overview"
+  },
+  {
+   "fact": "Anthropic's official guidance is to start with Claude Opus 5.6 for most workloads (cited to the choosing-a-model page).",
+   "verdict": "partly verified",
+   "correction": "The quoted sentence is on the models overview page. The choosing-a-model page says \"Most workloads start with Claude Opus 5.6\" but also gives an \"efficiency-first\" route: start with Claude Haiku 5.5 and upgrade only if needed, described as best for prototyping and cost-sensitive implementations. The report quotes only the Opus half. Read 2026-12-24.",
+   "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
+  },
+  {
+   "fact": "Thinking tokens are billed as output tokens. Opus 5.6 and Sonnet 5.6 cannot turn thinking off (400 error); effort low/medium/high/xhigh/max with default medium; forced tool calls not allowed. Haiku 5.5 accepts thinking disabled at effort high or lower.",
+   "verdict": "verified",
+   "correction": "The docs' worked example (2,000 prompt, 3,000 thinking, 500 answer) is for Opus 5.5 and states \"Thinking is the largest part of this bill\". Read 2026-12-24.",
+   "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/pricing"
+  },
+  {
+   "fact": "Latest API version header is anthropic-version 2026-10-21; on it temperature, top_p and top_k return 400 on every model; previous version 2023-06-01.",
+   "verdict": "verified",
+   "correction": "Read 2026-12-24, page undated.",
+   "url": "https://platform.claude.com/docs/en/api/versioning"
+  },
+  {
+   "fact": "Rate limit tiers: Evaluation (unpublished), Start ($500 monthly spend cap), Build ($1,000), Scale ($200,000). Start tier for Opus 5.6 / Sonnet 5.6 / Haiku 5.5: 4,000 RPM, 2,000,000 input TPM, 400,000 output TPM. Cache reads do not count toward input TPM.",
+   "verdict": "verified",
+   "correction": "Not stressed in the report: when the tier's monthly spend cap is reached, API usage pauses until 00:00 UTC on the first of next month unless a higher limit is granted; the 429 then has no retry-after header. Read 2026-12-24.",
+   "url": "https://platform.claude.com/docs/en/api/rate-limits"
+  },
+  {
+   "fact": "Message Batches: 50% off input and output; 100,000 requests or 256 MB per batch; most finish within 1 hour, expire at 24 hours; results kept 29 days.",
+   "verdict": "verified",
+   "correction": "Read 2026-12-24, page undated.",
+   "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
+  },
+  {
+   "fact": "@anthropic-ai/sdk latest is 1.25.0, published 2026-12-22; supports Deno v1.28.0+; Deno import is npm:@anthropic-ai/sdk.",
+   "verdict": "verified",
+   "correction": "npm registry dist-tag latest = 1.25.0, time 2026-12-22T18:40Z. Running it inside a Supabase Edge Function was not tested by the researcher or by me.",
+   "url": "https://registry.npmjs.org/@anthropic-ai/sdk"
+  },
+  {
+   "fact": "Supabase CLI latest is 3.8.0 (2026-12-22; v2 stable 2.122.1; beta 3.9.0-beta.2). CI flow: supabase/setup-cli@v1, supabase link --project-ref, then supabase db push --yes --remote; --linked, --project-ref, --db-url, --local are deprecated in v3 and removed in v4.",
+   "verdict": "verified",
+   "correction": "The official CI guide uses exactly these two commands. Two additions: in v3 `supabase db push` without --remote pushes to the LOCAL database, so an old-style CI script would silently skip production; and v4 pre-releases already exist (npm tag next = 4.0.0-next.166, 2026-12-23).",
+   "url": "https://supabase.com/docs/guides/deployment/managing-environments"
+  },
+  {
+   "fact": "@supabase/supabase-js 2.121.0 (2026-12-21); supabase_flutter 2.18.6 with Dart supabase 2.16.7 (both 2026-12-22); @supabase/server 1.10.0 (2026-12-01).",
+   "verdict": "verified",
+   "correction": "supabase_flutter 2.18.6 requires Dart >=3.9.0 and Flutter >=3.35.0 (pubspec on pub.dev).",
+   "url": "https://pub.dev/api/packages/supabase_flutter"
+  },
+  {
+   "fact": "Supabase Free: $0, 2 active projects, paused after 1 week of inactivity, 50,000 MAU, 500 MB database, 1 GB storage (50 MB max file), 5 GB egress, 500,000 function invocations, Realtime 200 connections and 2M messages, no backups, no branching. Paused projects restorable for up to 1 year; paid projects never auto-paused.",
+   "verdict": "verified",
+   "correction": "1-day log retention on Free was not checked. Read 2026-12-24, pages undated.",
+   "url": "https://supabase.com/pricing"
+  },
+  {
+   "fact": "Supabase Pro from $25/month: $10 compute credits (one Micro), 100,000 MAU then $0.00325, 8 GB disk then $0.125/GB, 250 GB egress then $0.09/GB, 100 GB storage then $0.0213/GB, 2M invocations then $2 per million, Realtime 500 peak connections then $10 per 1,000 and 5M messages then $2.50 per million, daily backups 7 days, spend cap on by default. PITR from $100/month; branching $0.01344 per hour; Team $599.",
+   "verdict": "verified",
+   "correction": "Missing from the report: the plan is set per organization and paid and free projects cannot be mixed in one organization, so \"Free for dev/staging, Pro for production\" needs two organizations. Every extra project inside the Pro organization adds at least $10/month compute. PITR $200/$400 tiers and the 2-minute RPO were not checked.",
+   "url": "https://supabase.com/docs/guides/platform/billing-faq"
+  },
+  {
+   "fact": "Supabase accepts credit cards only (Visa, Mastercard, American Express, JCB, China UnionPay, Cartes Bancaires); invoices in USD; two free projects in total, paused ones do not count.",
+   "verdict": "verified",
+   "correction": "Same page adds: \"Payments are always in USD and may show up as coming from Singapore... Make sure you allow payments from Singapore and in USD\", and Supabase is rolling out VAT/GST where required. Debit cards are not mentioned. Read 2026-12-24.",
+   "url": "https://supabase.com/docs/guides/platform/billing-faq"
+  },
+  {
+   "fact": "Whether Supabase accepts a Pakistani-issued card, and whether Supabase restricts sign-ups from Pakistan, is not confirmed.",
+   "verdict": "could not verify",
+   "correction": "No official supported-country list or Pakistan statement found. The Terms only exclude customers in countries under comprehensive sanctions or embargo by the US, UN, EU, UK or Singapore; Pakistan is not named. Only a real $25 charge will settle the card question.",
+   "url": "https://supabase.com/terms"
+  },
+  {
+   "fact": "Supabase regions include ap-south-1 (Mumbai), ap-southeast-1 (Singapore), eu-central-1 (Frankfurt), us-east-1; region cannot be changed after creation. Mumbai is the closest listed region to Pakistan.",
+   "verdict": "partly verified",
+   "correction": "Region list and \"cannot change it\" are confirmed; there is no Middle East region. \"Closest\" is geography only: Supabase publishes no latency data. One unofficial third-party test from Punjab showed Mumbai about 92 ms vs Singapore about 137 ms (search-snippet only).",
+   "url": "https://supabase.com/docs/guides/platform/regions"
+  },
+  {
+   "fact": "Supabase is deprecating the anon and service_role keys in early 2027; use sb_publishable_ and sb_secret_ keys; both systems work side by side until legacy keys are disabled; secret keys are rejected from browsers; Edge Functions get SUPABASE_SECRET_KEYS.",
+   "verdict": "verified",
+   "correction": "No exact date is given beyond \"early 2027\". Read 2026-12-24.",
+   "url": "https://supabase.com/docs/guides/api/api-keys"
+  },
+  {
+   "fact": "withSupabase from npm:@supabase/server@1 has auth modes user, secret, publishable, none; auth 'user' rejects legacy HS256 JWTs with 401 INVALID_JWT; keep verify_jwt = true for user-facing functions, set it false for service-to-service (auth 'secret') and webhooks (auth 'none' plus signature check). Cron calls send the secret key from Vault in the apikey header.",
+   "verdict": "verified",
+   "correction": "The scheduling page adds a caution: pg_net writes the decrypted secret key to net.http_request_queue while the request waits, so any role that can log in to the database can read it.",
+   "url": "https://supabase.com/docs/guides/functions/auth"
+  },
+  {
+   "fact": "Edge Function limits: 256 MB memory; wall clock 150 s Free / 400 s Pro; CPU 2 s (async I/O not counted); request idle timeout 150 s (504); 20 MB function size via CLI; Free 100 / Pro 1000 functions; 100 secrets of up to 48 KiB; ports 25 and 587 blocked; 30 nested requests per trace per 60 s; 546 on resource limit.",
+   "verdict": "verified",
+   "correction": "Read 2026-12-24, page undated. Maximum request body size is not on the page, as the researcher said.",
+   "url": "https://supabase.com/docs/guides/functions/limits"
+  },
+  {
+   "fact": "Built-in Supabase auth email sends only 2 emails per hour on every plan; production needs custom SMTP or the Send Email hook. Anonymous sign-ins are limited to 30 per hour per IP and anonymous users are not auto-deleted.",
+   "verdict": "verified",
+   "correction": "Two additions: without custom SMTP, Auth refuses to send to any address outside the project's team; and after enabling custom SMTP in the Dashboard the limit becomes 30 emails/hour until you raise it (it stays at 2/hour if enabled through the Management API).",
+   "url": "https://supabase.com/docs/guides/auth/auth-smtp"
+  },
+  {
+   "fact": "Supabase passkeys are experimental (API may change without notice); need supabase-js 2.105.0+ or supabase_flutter 2.15.0+; only an existing confirmed, non-anonymous user can register one. TOTP MFA is free; phone MFA is $75/month.",
+   "verdict": "verified",
+   "correction": "Phone MFA is $75/month for the first project and $10 for each additional one, on Pro and Team. Read 2026-12-24.",
+   "url": "https://supabase.com/docs/guides/auth/passkeys"
+  },
+  {
+   "fact": "Supabase Queues are pull-based on pgmq (send, read with visibility timeout, delete, archive, pop); official consumer is an Edge Function run by Cron that deletes on success; no built-in dead-letter queue. New hosted projects run Postgres 17 (changelog: 17.6.1.016+ ship pgmq 1.5.1).",
+   "verdict": "partly verified",
+   "correction": "Queue API and consumer pattern confirmed on the docs pages; the official example calls read with sleep_seconds: 0. The Postgres 17 changelog entry (dated October 8, 2025) was seen as a search snippet only; it also says pgmq 1.5.1 changes how the delay parameter behaves. The upgrade guide mentions Postgres 17.11, so the exact current minor version is not confirmed.",
+   "url": "https://supabase.com/docs/guides/queues/consuming-messages-with-edge-functions"
+  },
+  {
+   "fact": "AI cost per user per month (150 scores, 40 proposals, 60 questions): about $3.69 all-default, $2.67 with Sonnet for the assistant, $0.90 budget mix; add 40-100% for thinking.",
+   "verdict": "could not verify",
+   "correction": "The token counts per request are not given, so the arithmetic cannot be reproduced. Two official facts push the real number up: Anthropic's own example has 3,000 thinking tokens against a 500-token answer, and the pricing page says Claude 4.7+ models use a tokenizer producing about 30% more tokens for the same text. Treat these figures as a floor until measured.",
+   "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/pricing"
+  },
+  {
+   "fact": "Alternative provider prices per MTok: OpenAI gpt-6-luna $0.10/$0.50 and gpt-6.1-terra $1/$5 (short context); Gemini gemini-3.8-flash $0.75 input until Dec 31, 2026 then $1.50; DeepSeek deepseek-flash $0.15/$0.30 input and $0.60/$1.20 output off-peak/peak with an Anthropic-format endpoint.",
+   "verdict": "partly verified",
+   "correction": "The entries I spot-checked on the three official pricing pages match. The other Gemini models, gpt-6.2-sol, gpt-6.3-astra and Mistral were not checked. None was checked for Pakistan availability.",
+   "url": "https://api-docs.deepseek.com/quick_start/pricing"
+  }
+ ],
+ "recommendation_challenges": "None of the facts I re-checked was wrong. The risks are in what the recommendations leave out.\n\n1. **AI cost and model choice (biggest risk).** The $3.69 per user per month cannot be reproduced and excludes thinking, which cannot be turned off on Opus 5.6 or Sonnet 5.6. Anthropic's own example has thinking at six times the answer length, so \"+40–100%\" may be too low. The docs also describe a cheaper route: start on Haiku 5.5 and move up only where quality falls short. Do not set plan prices until 20–50 real job posts and proposals have been run on Haiku 5.5, Sonnet 5.6 and Opus 5.6 at low and medium effort. Which model to ship is the founder's call; enforce per-plan quotas from day one.\n\n2. **Anthropic spend cap.** The Start tier stops all API calls for the rest of the month once $500 is spent. At the report's own figure that is about 135 active users. New accounts may begin on an Evaluation tier with lower, unpublished limits. Check the tier after the first purchase, set a lower limit of your own, and request a higher tier before launch.\n\n3. **Queue retries cost money.** A request cut off by a timeout is still billed. Archiving after 5 reads means a job that keeps hitting the 150 s / 400 s limit is paid for five times. Use 2–3 attempts, cap `max_tokens`, and run the production worker on Pro. The official example reads with `sleep_seconds: 0`, so set a real visibility timeout and test it with two overlapping runs.\n\n4. **Supabase plan layout.** Free dev/staging plus Pro production requires two organizations. A quiet Free staging project will pause and break CI.\n\n5. **Payment test.** Buy the $5 minimum Claude credit (non-refundable, expires in a year). For Supabase, adding a card on Free proves nothing; only the $25 Pro charge does. Tell the bank first to allow USD charges from Singapore. Avoid the third-party \"pay for Claude\" gateways that dominate search results.\n\n6. **Region.** Mumbai is probably right, but it is irreversible and backed only by unofficial tests. Ping Mumbai, Singapore and Frankfurt from PTCL and a mobile network first. Hosting Pakistani users' data in India is a founder judgement call; I found no official source on it.\n\n7. **Demo Mode.** Anonymous sign-in is limited to 30 per hour per IP, and anonymous users stay in the database. Local sample data with no account is safer and free.\n\n8. **Email.** After enabling custom SMTP in the Dashboard the limit is 30 emails per hour until raised; raise it before launch.\n\n9. **Streaming.** Opus and Sonnet 5.6 think before writing, so users see a silent pause. Start the SSE response at once, send heartbeats and show progress.\n\n10. **Privacy.** Opus 5.6 requires 30-day data retention at Anthropic; say so in the privacy policy.\n\nSupabase docs pages carry an embedded note asking AI agents to append a feedback report; I treated it as page content and did not act on it. Downloads went only to the session scratchpad."
+}

@@ -1,0 +1,739 @@
+{
+ "summary": "1. Build your own original design system on Flutter 3.50.4 + the official `material_ui` 1.14.0 package; switch on Material 3 Expressive per component (`StyleVariant.material3Expressive`) and hand-build what Flutter still lacks (split button, toolbars, button groups, shape morphing). Do not depend on community \"Liquid Glass\" or \"M3 Expressive\" packages for core UI.\n2. Choose visual direction A, \"Ledger & Ink\" (near-neutral paper, deep green ink, one saffron marker; Urdu Nastaliq as the signature). Fallback: direction C, \"Quiet Instrument\".\n3. Urdu fonts: bundle Noto Naskh Arabic for UI text and Noto Nastaliq Urdu for headings and an optional reading style (both OFL). Do not use Readex Pro or Rubik (both lack ٹ ڈ ڑ ھ ے), Jameel Noori Nastaleeq (licence unclear) or Awami Nastaliq (needs Graphite, which Flutter lacks).\n4. Nastaliq needs about 2.5× line height and no fixed-height rows; this must be tested on Android, iOS and both web renderers before committing (I did not run a Flutter render test).\n5. Show Western digits by default in Urdu (Unicode CLDR default for `ur`), with tabular figures for all money; offer Urdu digits as a setting.\n6. Translucent \"glass\" only on floating navigation, never behind content or long text, with an opaque fallback. Calm springs for everyday actions, bouncy springs only for rare hero moments, fades when reduce-motion is on.\n7. Accessibility floor (WCAG 2.2 AA): 4.5:1 text, 3:1 large text/controls, 48dp touch targets (24px is only the legal minimum), visible 2px focus ring. Note: 2.4.11 is \"Focus Not Obscured\" (AA); \"Focus Appearance\" is 2.4.13 (AAA).\n8. Layout by window width: bottom bar under 600dp, rail 600–1199dp, labelled sidebar from 1200dp; list + detail side by side from 840dp.\n9. Desktop web is keyboard-first: Ctrl/Cmd+K command palette, single-key triage, undo instead of \"are you sure?\" dialogs, content-shaped skeletons, designed empty states.\n10. Still unconfirmed: iOS 27 glass defaults (press reports conflict), official m3.material.io wording, and several font-rendering behaviours in Flutter — see the not-confirmed list.",
+ "key_facts": [
+  {
+   "topic": "Flutter version",
+   "fact": "Current Flutter stable is 3.50.4, released 2026-12-21, with Dart 3.14.4 (3.50.0 shipped 2026-11-11).",
+   "url": "https://storage.googleapis.com/flutter_infra_release/releases/releases_linux.json",
+   "how_seen": "page-read",
+   "source_date": "2026-12-21"
+  },
+  {
+   "topic": "Flutter Material package",
+   "fact": "`material_ui` 1.14.0 (published 2026-12-14, publisher flutter.dev, BSD-3) requires Flutter >=3.47.0; 1.0.0 was published 2026-08-12.",
+   "url": "https://pub.dev/packages/material_ui",
+   "how_seen": "page-read",
+   "source_date": "2026-12-14"
+  },
+  {
+   "topic": "Flutter Material package",
+   "fact": "Flutter blog: Material and Cupertino were moved out of the SDK into `material_ui` / `cupertino_ui` on pub.dev; the in-SDK copies are frozen; and “work is already underway on official implementations of Liquid Glass and Material 3 Expressive”.",
+   "url": "https://flutter.dev/blog/decoupling-material-cupertino",
+   "how_seen": "page-read",
+   "source_date": "2026-09-09"
+  },
+  {
+   "topic": "M3 Expressive in Flutter",
+   "fact": "`StyleVariant` has two values, `material3` and `material3Expressive`; docs say “Material 3 Expressive support is under development. Apps or components that opt into this variant may see visual changes as more Expressive features get added.”",
+   "url": "https://pub.dev/documentation/material_ui/latest/material_ui/StyleVariant.html",
+   "how_seen": "page-read",
+   "source_date": "read 2026-12-24"
+  },
+  {
+   "topic": "M3 Expressive in Flutter",
+   "fact": "material_ui changelog: 1.2.0 StyleVariant; 1.5.0 Expressive IconButton; 1.11.0 `Springs` tokens + Expressive ElevatedButton; 1.13.0 Expressive FilledButton/tonal + OutlinedButton; 1.14.0 `Typography.material2025` with emphasized text styles, `LoadingIndicator`, Expressive FAB and TextButton. I found no entry for button groups, split button, toolbars, FAB menu, MaterialShapes/shape morphing or Expressive navigation.",
+   "url": "https://pub.dev/packages/material_ui/changelog",
+   "how_seen": "page-read",
+   "source_date": "2026-12-14"
+  },
+  {
+   "topic": "M3 Expressive in Flutter",
+   "fact": "Flutter umbrella issue #168813 for Material 3 Expressive (opened 2025-05-14) is still open; maintainers said all new Expressive work happens in the new packages.",
+   "url": "https://github.com/flutter/flutter/issues/168813",
+   "how_seen": "page-read",
+   "source_date": "opened 2025-05-14; read 2026-12-24"
+  },
+  {
+   "topic": "Spring motion tokens",
+   "fact": "AndroidX Expressive motion tokens (damping ratio / stiffness): spatial fast 0.6/800, default 0.8/380, slow 0.8/200; effects fast 1.0/3800, default 1.0/1600, slow 1.0/800.",
+   "url": "https://android.googlesource.com/platform/frameworks/support/+/refs/heads/androidx-main/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/ExpressiveMotionTokens.kt",
+   "how_seen": "page-read",
+   "source_date": "read 2026-12-24"
+  },
+  {
+   "topic": "Spring motion tokens",
+   "fact": "AndroidX Standard motion tokens (damping ratio / stiffness): spatial fast 0.9/1400, default 0.9/700, slow 0.9/300; effects springs are the same as in the expressive scheme.",
+   "url": "https://android.googlesource.com/platform/frameworks/support/+/refs/heads/androidx-main/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/StandardMotionTokens.kt",
+   "how_seen": "page-read",
+   "source_date": "read 2026-12-24"
+  },
+  {
+   "topic": "Spring motion tokens",
+   "fact": "Flutter `Springs` docs: standard scheme eases into place with minimal bounce (utilitarian); expressive overshoots and bounces (hero moments, key interactions); spatial springs are for position/size/rotation/corner radius, effects springs for colour/opacity with no overshoot; default speed for most elements, fast for small, slow for large; token damping is a damping ratio with mass 1.0.",
+   "url": "https://pub.dev/documentation/material_ui/latest/material_ui/Springs-class.html",
+   "how_seen": "page-read",
+   "source_date": "read 2026-12-24"
+  },
+  {
+   "topic": "M3 Expressive (Compose reference)",
+   "fact": "Compose Material3 1.5.0 is stable (2026-11-18): expressive theming, ButtonGroup, SplitButton and FloatingToolbar are stable; LoadingIndicator and MaterialShapes are still experimental. 1.6.0-alpha03 is dated 2026-12-16.",
+   "url": "https://developer.android.com/jetpack/androidx/releases/compose-material3",
+   "how_seen": "page-read",
+   "source_date": "2026-12-16"
+  },
+  {
+   "topic": "M3 Expressive (Compose reference)",
+   "fact": "`MotionScheme`: expressive is “recommended… for prominent UI elements and hero interactions”; standard is for “utilitarian UI elements and recurring interactions”.",
+   "url": "https://developer.android.com/reference/kotlin/androidx/compose/material3/MotionScheme",
+   "how_seen": "page-read",
+   "source_date": "read 2026-12-24"
+  },
+  {
+   "topic": "M3 Expressive research",
+   "fact": "Google Design: 46 studies, 18,000+ participants; key UI elements spotted up to 4× faster; preference up to 87% among 18–24-year-olds. Cautions: not one-size-fits-all, respect established patterns (e.g. banking), removing labels hurt usability, a strong minority prefers calmer designs.",
+   "url": "https://design.google/library/expressive-material-design-google-research",
+   "how_seen": "page-read",
+   "source_date": "May 2025 (I/O 2025)"
+  },
+  {
+   "topic": "M3 Expressive launch",
+   "fact": "Google's launch post lists springy animations, updated dynamic colour, emphasized typography, shape-morphing and responsive components.",
+   "url": "https://blog.google/products/android/material-3-expressive-android-wearos-launch/",
+   "how_seen": "page-read",
+   "source_date": "2025-05-13"
+  },
+  {
+   "topic": "M3 Expressive navigation",
+   "fact": "9to5Google report: the original navigation bar is replaced by a shorter “flexible” navigation bar (horizontal items in medium windows); the navigation rail gets collapsed/expanded modes; the navigation drawer “is being deprecated” in favour of the expanded rail.",
+   "url": "https://9to5google.com/2025/05/14/material-3-expressive-navigation/",
+   "how_seen": "page-read",
+   "source_date": "2025-05-14"
+  },
+  {
+   "topic": "Liquid Glass (Apple HIG)",
+   "fact": "HIG Materials: Liquid Glass “forms a distinct functional layer for controls and navigation elements… that floats above the content layer”; “Don't use Liquid Glass in the content layer”; “Use Liquid Glass effects sparingly”; clear variant only over visually rich backgrounds, optionally with “a dark dimming layer of 35% opacity”.",
+   "url": "https://developer.apple.com/design/human-interface-guidelines/materials",
+   "how_seen": "page-read",
+   "source_date": "page change note 2025-09-09"
+  },
+  {
+   "topic": "Liquid Glass (Apple HIG)",
+   "fact": "HIG Color: “Apply color sparingly”; to emphasise a primary action colour the background rather than symbols or text; do not colour the backgrounds of multiple controls; supply light, dark and increased-contrast variants.",
+   "url": "https://developer.apple.com/design/human-interface-guidelines/color",
+   "how_seen": "page-read",
+   "source_date": "page change note 2025-12-16"
+  },
+  {
+   "topic": "Liquid Glass (WWDC25)",
+   "fact": "Session 219: glass is “best reserved for the navigation layer”; “always avoid glass on glass”; Regular and Clear variants “should never be mixed”; tint only primary elements and actions; Reduce Transparency makes glass frostier, Increase Contrast makes it mostly black or white with a contrasting border, Reduce Motion disables elastic properties.",
+   "url": "https://developer.apple.com/videos/play/wwdc2025/219/",
+   "how_seen": "page-read",
+   "source_date": "June 2025"
+  },
+  {
+   "topic": "Liquid Glass criticism",
+   "fact": "Nielsen Norman Group: transparency makes content hard to see, text sits on text, animated buttons are “motion without meaning”, tap targets are crowded and smaller, and controls that appear and collapse reduce predictability.",
+   "url": "https://www.nngroup.com/articles/liquid-glass/",
+   "how_seen": "page-read",
+   "source_date": "2025-10-10"
+  },
+  {
+   "topic": "Liquid Glass adjustments",
+   "fact": "iOS 26.1 release notes: “Liquid Glass setting gives you the option to choose between the default clear look or a new tinted look”.",
+   "url": "https://www.macrumors.com/2025/11/04/ios-26-1-release-notes/",
+   "how_seen": "page-read",
+   "source_date": "2025-11-04"
+  },
+  {
+   "topic": "Liquid Glass adjustments (iOS 27)",
+   "fact": "Press report: iOS 27 adds a Liquid Glass slider “anywhere from ultra-clear to fully tinted”, and says “The slider is set to ultra-clear by default”. Secondary press, not Apple.",
+   "url": "https://www.urdesignmag.com/ios-27-liquid-glass-slider-apple-design-wwdc26/",
+   "how_seen": "page-read",
+   "source_date": "2026-06-09"
+  },
+  {
+   "topic": "Liquid Glass adjustments (iOS 27)",
+   "fact": "A second press report says the iOS 27 default “appears less transparent than it was in iOS 26” and that the slider can make the interface fully opaque; this conflicts with the other report on the default. Secondary press, not Apple.",
+   "url": "https://www.pcquest.com/software/ios-27-liquid-glass-slider-wwdc-2026-12020131",
+   "how_seen": "page-read",
+   "source_date": "2026-06-10"
+  },
+  {
+   "topic": "Liquid Glass in practice",
+   "fact": "Linear built its own glass-like material (blur, gradient, highlight) rather than adopting Apple's, avoided refraction because it can make “dense professional interfaces harder to read”, and uses solid outlines under Increase Contrast.",
+   "url": "https://linear.app/blog/linear-liquid-glass",
+   "how_seen": "page-read",
+   "source_date": "2025-10-21"
+  },
+  {
+   "topic": "Liquid Glass in Flutter",
+   "fact": "Flutter Liquid Glass issue #170310 is still open (priority P3, labelled for cupertino_ui); community-reported pull requests exist but their merge status is unknown.",
+   "url": "https://github.com/flutter/flutter/issues/170310",
+   "how_seen": "page-read",
+   "source_date": "read 2026-12-24"
+  },
+  {
+   "topic": "Liquid Glass in Flutter",
+   "fact": "`cupertino_ui` 1.1.8 (2026-12-07): the changelog contains no Liquid Glass entry.",
+   "url": "https://pub.dev/packages/cupertino_ui/changelog",
+   "how_seen": "page-read",
+   "source_date": "2026-12-07"
+  },
+  {
+   "topic": "Flutter accessibility flags",
+   "fact": "`MediaQueryData` exposes disableAnimations, reduceMotion, highContrast, boldText, accessibleNavigation, textScaler and supportsAnnounce; the API page contains no reduce-transparency property (searched the page text).",
+   "url": "https://api.flutter.dev/flutter/widgets/MediaQueryData-class.html",
+   "how_seen": "page-read",
+   "source_date": "read 2026-12-24"
+  },
+  {
+   "topic": "Product patterns: density",
+   "fact": "Linear's redesign goals: “reduce visual noise, maintain visual alignment, and increase the hierarchy and density of navigation elements”; themes are generated from three variables (base, accent, contrast) in LCH instead of 98 hand-set values.",
+   "url": "https://linear.app/blog/how-we-redesigned-the-linear-ui",
+   "how_seen": "page-read",
+   "source_date": "2024-03-28"
+  },
+  {
+   "topic": "Product patterns: triage",
+   "fact": "Linear Triage uses single-key decisions: Accept `1`, Decline `2`, Duplicate `3`, Snooze `H`.",
+   "url": "https://linear.app/docs/triage",
+   "how_seen": "page-read",
+   "source_date": "read 2026-12-24"
+  },
+  {
+   "topic": "Product patterns: command palette",
+   "fact": "Superhuman's command-palette rules: available everywhere with one shortcut, central and comprehensive, fuzzy and forgiving search, synonyms, ranking, context relevance, an icon per command.",
+   "url": "https://blog.superhuman.com/how-to-build-a-remarkable-command-palette/",
+   "how_seen": "page-read",
+   "source_date": "2021-10-12"
+  },
+  {
+   "topic": "Product patterns: speed",
+   "fact": "Superhuman's 100 ms rule (they aim under 50 ms), keyboard-first with visible shortcut hints, local data and preloading, minimal animation, measure everything.",
+   "url": "https://blog.superhuman.com/superhuman-is-built-for-speed/",
+   "how_seen": "page-read",
+   "source_date": "2022-06-28"
+  },
+  {
+   "topic": "Product patterns: action bar",
+   "fact": "Raycast: a bottom action bar shows the contextual actions and their shortcuts; toasts appear inside the window; compact mode.",
+   "url": "https://www.raycast.com/blog/a-fresh-look-and-feel",
+   "how_seen": "page-read",
+   "source_date": "2022-07-19"
+  },
+  {
+   "topic": "Product patterns: CRM navigation",
+   "fact": "Attio: `cmd + k` opens commands, `/` opens search, and nearly every function has a shortcut.",
+   "url": "https://attio.com/help/reference/attio-101/navigating-attio",
+   "how_seen": "page-read",
+   "source_date": "read 2026-12-24"
+  },
+  {
+   "topic": "Product patterns: skeletons",
+   "fact": "NN/g: content-shaped skeletons work; frame-only skeletons are not recommended; animated shimmer can distract; use spinners for waits of roughly 2–10 seconds.",
+   "url": "https://www.nngroup.com/articles/skeleton-screens/",
+   "how_seen": "page-read",
+   "source_date": "read 2026-12-24"
+  },
+  {
+   "topic": "Product patterns: empty states",
+   "fact": "NN/g: empty states should communicate system status, teach, and give a direct path to the first action; never show a false “no records” message while still loading.",
+   "url": "https://www.nngroup.com/articles/empty-state-interface-design/",
+   "how_seen": "page-read",
+   "source_date": "read 2026-12-24"
+  },
+  {
+   "topic": "Product patterns: undo",
+   "fact": "Aza Raskin, “Never Use a Warning When You Mean Undo”: people click through confirmation dialogs out of habit, so software should let them undo rather than warn (opening section read).",
+   "url": "https://alistapart.com/article/neveruseawarning/",
+   "how_seen": "page-read",
+   "source_date": "2007-07-21"
+  },
+  {
+   "topic": "Product patterns: charts",
+   "fact": "Apple HIG Charting data: “Keep a chart simple, letting people choose when they want additional details”; “prefer using common chart types”; “Make every chart in your app accessible”; add descriptive titles and summaries.",
+   "url": "https://developer.apple.com/design/human-interface-guidelines/charting-data",
+   "how_seen": "page-read",
+   "source_date": "read 2026-12-24"
+  },
+  {
+   "topic": "Colour: OKLCH",
+   "fact": "Evil Martians: OKLCH lightness is predictable, it fixes LCH's blue hue shift, chroma stays under about 0.37; they still say “Developers should use APCA to detect contrast. Just OKLCH is not enough.”",
+   "url": "https://evilmartians.com/chronicles/oklch-in-css-why-quit-rgb-hsl",
+   "how_seen": "page-read",
+   "source_date": "read 2026-12-24"
+  },
+  {
+   "topic": "Colour: HCT",
+   "fact": "Material Color Utilities: HCT is “based on CAM16 x L*”; a Dart library exists (`material_color_utilities` 0.13.1, 2026-08-10).",
+   "url": "https://github.com/material-foundation/material-color-utilities",
+   "how_seen": "page-read",
+   "source_date": "read 2026-12-24"
+  },
+  {
+   "topic": "Colour: Flutter API",
+   "fact": "`ColorScheme.fromSeed` takes `contrastLevel` from −1 to 1 (0.5 medium, 1.0 high) and a `DynamicSchemeVariant`.",
+   "url": "https://api.flutter.dev/flutter/material/ColorScheme/ColorScheme.fromSeed.html",
+   "how_seen": "page-read",
+   "source_date": "read 2026-12-24"
+  },
+  {
+   "topic": "Colour trend",
+   "fact": "A design-studio article calls the blue-to-purple gradient “the single loudest AI tell in 2026”, tracing it to Tailwind's indigo default; it also lists unchosen Inter and rows of three uniform cards, and warns that copying Linear “is just a more sophisticated way to land in a different median”. Opinion piece; visible date and metadata date differ.",
+   "url": "https://www.925studios.co/blog/ai-slop-design-tells",
+   "how_seen": "page-read",
+   "source_date": "2026-06-14 (metadata says 2026-12-23)"
+  },
+  {
+   "topic": "Colour trend",
+   "fact": "Search results on generic AI-generated UI repeatedly name purple gradients, Inter and uniform cards as the tells (this page's title says so).",
+   "url": "https://dev.to/kenimo49/3-ui-slop-patterns-in-ai-ui-generators-purple-gradients-inter-fonts-uniform-cards-11l6",
+   "how_seen": "search-snippet only",
+   "source_date": "not known"
+  },
+  {
+   "topic": "WCAG 2.2 contrast",
+   "fact": "1.4.3 Contrast (Minimum, AA): 4.5:1 for text, 3:1 for large text (18pt, or 14pt bold). 1.4.11 Non-text Contrast (AA): 3:1 for UI components and graphics.",
+   "url": "https://www.w3.org/TR/WCAG22/",
+   "how_seen": "page-read",
+   "source_date": "2024-12-12"
+  },
+  {
+   "topic": "WCAG 2.2 focus",
+   "fact": "2.4.11 is Focus Not Obscured (Minimum), level AA. Focus Appearance is 2.4.13, level AAA (indicator at least a 2 CSS px perimeter, 3:1 between focused and unfocused). 2.4.7 Focus Visible is AA.",
+   "url": "https://www.w3.org/TR/WCAG22/",
+   "how_seen": "page-read",
+   "source_date": "2024-12-12"
+  },
+  {
+   "topic": "WCAG 2.2 target size",
+   "fact": "2.5.8 Target Size (Minimum), AA: 24×24 CSS px, with exceptions for spacing, an equivalent control, inline targets, user-agent controls and essential presentation. 2.5.7 Dragging Movements (AA) requires a single-pointer alternative to dragging.",
+   "url": "https://www.w3.org/TR/WCAG22/",
+   "how_seen": "page-read",
+   "source_date": "2024-12-12"
+  },
+  {
+   "topic": "WCAG 2.2 other AA items",
+   "fact": "1.4.4 text resize to 200%; 1.4.10 reflow at 320 CSS px; 1.4.12 text spacing (line 1.5×, paragraph 2×, letter 0.12×, word 0.16×); 1.3.4 orientation; 3.3.8 accessible authentication; 4.1.3 status messages.",
+   "url": "https://www.w3.org/TR/WCAG22/",
+   "how_seen": "page-read",
+   "source_date": "2024-12-12"
+  },
+  {
+   "topic": "Touch targets (Android)",
+   "fact": "Android Accessibility Help: touch targets “at least 48x48dp, separated by 8dp of space or more”.",
+   "url": "https://support.google.com/accessibility/android/answer/7101858",
+   "how_seen": "page-read",
+   "source_date": "read 2026-12-24"
+  },
+  {
+   "topic": "Touch targets and text (Apple)",
+   "fact": "HIG Accessibility: iOS controls 44×44 pt default (28×28 minimum); macOS 28×28 (20×20 minimum); iOS default text 17 pt, minimum 11 pt; support text enlargement of at least 200%; contrast 4.5:1 up to 17 pt and 3:1 at 18 pt or bold.",
+   "url": "https://developer.apple.com/design/human-interface-guidelines/accessibility",
+   "how_seen": "page-read",
+   "source_date": "read 2026-12-24"
+  },
+  {
+   "topic": "Flutter accessibility testing",
+   "fact": "Flutter ships guideline tests: `androidTapTargetGuideline` (48×48), `iOSTapTargetGuideline` (44×44), `labeledTapTargetGuideline`, `textContrastGuideline`.",
+   "url": "https://docs.flutter.dev/ui/accessibility/accessibility-testing",
+   "how_seen": "page-read",
+   "source_date": "read 2026-12-24"
+  },
+  {
+   "topic": "Flutter web accessibility",
+   "fact": "On web, semantics are opt-in (`SemanticsBinding.instance.ensureSemantics()`); Flutter 3.50+ adds slider role, route landmarks, focus restore after dialogs and Escape to dismiss tooltips.",
+   "url": "https://docs.flutter.dev/ui/accessibility/web-accessibility",
+   "how_seen": "page-read",
+   "source_date": "2026-10-23"
+  },
+  {
+   "topic": "Flutter announcements",
+   "fact": "`SemanticsService.announce` is deprecated (after v3.35); use `sendAnnouncement(view, …)`. Assertiveness only works on web; Android has deprecated announcement events, so the docs say to use Semantics (live regions) instead.",
+   "url": "https://api.flutter.dev/flutter/semantics/SemanticsService/sendAnnouncement.html",
+   "how_seen": "page-read",
+   "source_date": "read 2026-12-24"
+  },
+  {
+   "topic": "Flutter announcements",
+   "fact": "`liveRegion`: on Android and iOS a live region causes a polite automatic announcement; SnackBar is given as an example.",
+   "url": "https://api.flutter.dev/flutter/semantics/SemanticsProperties/liveRegion.html",
+   "how_seen": "page-read",
+   "source_date": "read 2026-12-24"
+  },
+  {
+   "topic": "Urdu font: Noto Nastaliq Urdu",
+   "fact": "OFL 1.1; v3.007; variable weight 400–700; 677 KB TTF; all of ٹ ڈ ڑ ں ھ ے present; natural line height 2.50 em and ink extends +1.81/−1.38 em (taller than the line box); digits are tabular by default; no ₨ glyph. My own measurement of the Google Fonts file.",
+   "url": "https://fonts.google.com/download/list?family=Noto%20Nastaliq%20Urdu",
+   "how_seen": "page-read",
+   "source_date": "file read 2026-12-24"
+  },
+  {
+   "topic": "Urdu font: Gulzar",
+   "fact": "OFL 1.1; v1.000; one static Regular weight only; 940 KB TTF; Urdu letters complete; natural line height 2.70 em; has an Urdu language tag and tabular-figure feature. My own measurement.",
+   "url": "https://fonts.google.com/download/list?family=Gulzar",
+   "how_seen": "page-read",
+   "source_date": "file read 2026-12-24"
+  },
+  {
+   "topic": "Urdu font: Noto Naskh Arabic",
+   "fact": "OFL 1.1; v2.021; variable weight 400–700; 299 KB TTF; Urdu letters complete; Urdu language tag; tabular and proportional figure features; natural line height 1.70 em. My own measurement.",
+   "url": "https://fonts.google.com/download/list?family=Noto%20Naskh%20Arabic",
+   "how_seen": "page-read",
+   "source_date": "file read 2026-12-24"
+  },
+  {
+   "topic": "Urdu font: Vazirmatn",
+   "fact": "OFL 1.1; v33.003; variable weight 100–900; 235 KB TTF; Urdu letters complete; Urdu language tag; tabular figures; natural line height 1.56 em. My own measurement.",
+   "url": "https://fonts.google.com/download/list?family=Vazirmatn",
+   "how_seen": "page-read",
+   "source_date": "file read 2026-12-24"
+  },
+  {
+   "topic": "Urdu font: IBM Plex Sans Arabic",
+   "fact": "OFL 1.1; v1.101; seven static weights (about 221–236 KB each), not variable; Urdu letters complete, includes ₨; Urdu language tag; digits tabular by default; natural line height 1.50 em. My own measurement.",
+   "url": "https://fonts.google.com/download/list?family=IBM%20Plex%20Sans%20Arabic",
+   "how_seen": "page-read",
+   "source_date": "file read 2026-12-24"
+  },
+  {
+   "topic": "Urdu font: Noto Sans Arabic",
+   "fact": "OFL 1.1; v2.012; variable weight 100–900 and width 62.5–100; 823 KB TTF; Urdu letters complete; Urdu language tag; tabular figures; natural line height 2.11 em. My own measurement.",
+   "url": "https://fonts.google.com/download/list?family=Noto%20Sans%20Arabic",
+   "how_seen": "page-read",
+   "source_date": "file read 2026-12-24"
+  },
+  {
+   "topic": "Urdu font: Alexandria",
+   "fact": "OFL 1.1; v5.100; variable weight 100–900; 314 KB TTF; Urdu letters complete; natural line height 1.22 em, but ink rises to 1.15 em above a 0.97 em ascender, so tall marks may clip. My own measurement.",
+   "url": "https://fonts.google.com/download/list?family=Alexandria",
+   "how_seen": "page-read",
+   "source_date": "file read 2026-12-24"
+  },
+  {
+   "topic": "Urdu font: Readex Pro (unusable)",
+   "fact": "Readex Pro v1.205 has no glyphs for ٹ ڈ ڑ ھ ے (and also lacks ہ ی ک گ ۔), so it cannot set Urdu. My own measurement.",
+   "url": "https://fonts.google.com/download/list?family=Readex%20Pro",
+   "how_seen": "page-read",
+   "source_date": "file read 2026-12-24"
+  },
+  {
+   "topic": "Urdu font: Rubik (unusable)",
+   "fact": "Rubik v2.300 has no glyphs for ٹ ڈ ڑ ھ ے ہ ۔, so it cannot set Urdu. My own measurement.",
+   "url": "https://fonts.google.com/download/list?family=Rubik",
+   "how_seen": "page-read",
+   "source_date": "file read 2026-12-24"
+  },
+  {
+   "topic": "Urdu font: Mehr Nastaliq Web",
+   "fact": "Not on Google Fonts. The foundry's page for v2.0 says it is subject to a Creative Commons licence (links CC BY-SA 4.0); the font is about 108 KB. Third-party download sites describe it differently.",
+   "url": "https://mehrtype.blogspot.com/2022/02/mehr-nastaliq-web-font.html",
+   "how_seen": "page-read",
+   "source_date": "2022-02-08"
+  },
+  {
+   "topic": "Urdu font: Jameel Noori Nastaleeq",
+   "fact": "No formal licence found; a third-party record gives the font's own notice as “This Font Is Free Of Charge For Urdu Lovers”. Commercial bundling rights are unclear.",
+   "url": "https://github.com/wahibhaq/urdu-font-comparator-app/blob/master/FONT_LICENSES.md",
+   "how_seen": "page-read",
+   "source_date": "read 2026-12-24"
+  },
+  {
+   "topic": "Urdu font: Awami Nastaliq",
+   "fact": "SIL, OFL, release 3.500 (2026-11-05), but it “requires software enabled with the updated Graphite engine (version 1.3.4+)”.",
+   "url": "https://software.sil.org/awami/",
+   "how_seen": "page-read",
+   "source_date": "2026-11-05"
+  },
+  {
+   "topic": "Flutter text engine",
+   "fact": "Flutter's request to add Graphite2 to its text shaper was closed without a fix on 2020-05-11, so Graphite-only fonts do not shape correctly in Flutter.",
+   "url": "https://github.com/flutter/flutter/issues/56790",
+   "how_seen": "page-read",
+   "source_date": "closed 2020-05-11"
+  },
+  {
+   "topic": "Urdu reader preference",
+   "fact": "Dawn: Nastaleeq “dominates the publishing industry, despite at least two major public surveys” (1927 and 1959) that favoured Naskh.",
+   "url": "https://www.dawn.com/news/1959564",
+   "how_seen": "page-read",
+   "source_date": "2025-12-07"
+  },
+  {
+   "topic": "Nastaliq on Android",
+   "fact": "Android 18 (beta) adds “native Nastaliq calligraphic script shaping and fallback font support for Urdu (ur)” and says Nastaliq was frequently clipped by legacy line-height clamping; advice is to remove fixed heights and measure with real localised text.",
+   "url": "https://developer.android.com/about/versions/18/features-and-changes",
+   "how_seen": "page-read",
+   "source_date": "2026-12-23"
+  },
+  {
+   "topic": "Nastaliq line height",
+   "fact": "Google Fonts maintainer (Simon Cozens, 2024-06-05): Nastaliq can produce very tall lines and “the only solution is to manually alter the line height in the text processing application”; issue closed as not actionable.",
+   "url": "https://github.com/google/fonts/issues/7810",
+   "how_seen": "page-read",
+   "source_date": "2024-06-24"
+  },
+  {
+   "topic": "Urdu on the web (W3C)",
+   "fact": "W3C Urdu gap analysis: “Languages such as Urdu and Kashmiri are written in a nastaliq style”; there is no way to request a Nastaliq fallback font, and Urdu digit shapes are rendered inconsistently.",
+   "url": "https://www.w3.org/TR/arab-ur-gap/",
+   "how_seen": "page-read",
+   "source_date": "2024-07-19"
+  },
+  {
+   "topic": "Flutter fonts",
+   "fact": "Flutter fonts cookbook (Flutter 3.50): supports .ttf, .otf, .ttc; “does not support… .woff and .woff2, on desktop platforms”; each file's weight must be declared, and simulated weights should be avoided.",
+   "url": "https://docs.flutter.dev/cookbook/design/fonts",
+   "how_seen": "page-read",
+   "source_date": "2026-11-10"
+  },
+  {
+   "topic": "Flutter fonts",
+   "fact": "`google_fonts` 9.0.0 fetches fonts over HTTP at runtime unless matching files are bundled as assets; the page advises adding font licences to the app's LicenseRegistry.",
+   "url": "https://pub.dev/packages/google_fonts",
+   "how_seen": "page-read",
+   "source_date": "2026-09-28"
+  },
+  {
+   "topic": "Flutter fonts",
+   "fact": "`FontLoader` “enables the dynamic loading of fonts at runtime”.",
+   "url": "https://api.flutter.dev/flutter/services/FontLoader-class.html",
+   "how_seen": "page-read",
+   "source_date": "read 2026-12-24"
+  },
+  {
+   "topic": "Flutter web fonts",
+   "fact": "Flutter web's `fontFallbackBaseUrl` “Defaults to https://fonts.gstatic.com/s/”, i.e. missing glyphs are fetched from Google's servers unless fonts are bundled or the URL is changed.",
+   "url": "https://docs.flutter.dev/platform-integration/web/initialization",
+   "how_seen": "page-read",
+   "source_date": "read 2026-12-24"
+  },
+  {
+   "topic": "Flutter Urdu localisation",
+   "fact": "`GlobalMaterialLocalizations` supports `ur - Urdu`.",
+   "url": "https://api.flutter.dev/flutter/flutter_localizations/GlobalMaterialLocalizations-class.html",
+   "how_seen": "page-read",
+   "source_date": "read 2026-12-24"
+  },
+  {
+   "topic": "Flutter Urdu localisation",
+   "fact": "Flutter's Urdu Material localisation sets `scriptCategory` to `tall` (same as Arabic).",
+   "url": "https://raw.githubusercontent.com/flutter/flutter/master/packages/flutter_localizations/lib/src/l10n/material_ur.arb",
+   "how_seen": "page-read",
+   "source_date": "read 2026-12-24"
+  },
+  {
+   "topic": "Latin fonts (direction A)",
+   "fact": "Newsreader: OFL, variable with optical size, 438 KB, tabular figures. Schibsted Grotesk: OFL, variable weight 400–900, 173 KB, tabular figures and slashed zero. My own measurement.",
+   "url": "https://fonts.google.com/download/list?family=Schibsted%20Grotesk",
+   "how_seen": "page-read",
+   "source_date": "file read 2026-12-24"
+  },
+  {
+   "topic": "Latin fonts (direction B)",
+   "fact": "Bricolage Grotesque: OFL, variable optical size 12–96, width 75–100, weight 200–800, 398 KB, tabular figures. Onest: OFL, variable, 184 KB, tabular figures. My own measurement.",
+   "url": "https://fonts.google.com/download/list?family=Bricolage%20Grotesque",
+   "how_seen": "page-read",
+   "source_date": "file read 2026-12-24"
+  },
+  {
+   "topic": "Latin fonts (direction C)",
+   "fact": "Instrument Sans: OFL, variable width 75–100 and weight 400–700, 189 KB, tabular figures, no ₹ glyph. Geist Mono: OFL, 169 KB. My own measurement.",
+   "url": "https://fonts.google.com/download/list?family=Instrument%20Sans",
+   "how_seen": "page-read",
+   "source_date": "file read 2026-12-24"
+  },
+  {
+   "topic": "Latin fonts: caution",
+   "fact": "Fraunces and DM Sans have no tabular-figure feature; Plus Jakarta Sans (170 KB) has tabular figures and includes ₨ and ₹. My own measurement.",
+   "url": "https://fonts.google.com/download/list?family=Plus%20Jakarta%20Sans",
+   "how_seen": "page-read",
+   "source_date": "file read 2026-12-24"
+  },
+  {
+   "topic": "RTL mirroring (Material)",
+   "fact": "Do not mirror: numbers, untranslated text, clocks, phone numbers, charts and graphs, media controls, icons with no direction, circular time icons (refresh, history). Mirror: back/forward, navigation order, text-field icons, directional arrows, progress bars, chat/text icons.",
+   "url": "https://m1.material.io/usability/bidirectionality.html",
+   "how_seen": "page-read",
+   "source_date": "legacy Material site; read 2026-12-24"
+  },
+  {
+   "topic": "RTL (Apple HIG)",
+   "fact": "Align paragraphs of three or more lines by their own language; “Don't reverse the order of numerals in a specific number”; flip sliders, progress and back/next; do not flip photos, logos, checkmarks, clocks or real-world objects; consider about 2 pt larger RTL text next to uppercase Latin.",
+   "url": "https://developer.apple.com/design/human-interface-guidelines/right-to-left",
+   "how_seen": "page-read",
+   "source_date": "read 2026-12-24"
+  },
+  {
+   "topic": "Bidi pitfalls (W3C)",
+   "fact": "Opposite-direction phrases should be isolated; numbers and punctuation otherwise spill to the wrong side; use first-strong isolate (U+2068…U+2069) around inserted text of unknown direction.",
+   "url": "https://www.w3.org/International/articles/inline-bidi-markup/",
+   "how_seen": "page-read",
+   "source_date": "read 2026-12-24"
+  },
+  {
+   "topic": "Urdu numerals (CLDR)",
+   "fact": "CLDR 49.0.0: locale `ur` default numbering system is `latn` (Western digits), native is `arabext`; `ur-IN` defaults to `arabext`; currency pattern `¤#,##0.00`; PKR symbol “Rs”.",
+   "url": "https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-numbers-full/main/ur/numbers.json",
+   "how_seen": "page-read",
+   "source_date": "CLDR 49.0.0; read 2026-12-24"
+  },
+  {
+   "topic": "Motion (Apple HIG)",
+   "fact": "Use purposeful motion, “Make motion optional”, avoid adding motion to frequent interactions, “Let people cancel motion”.",
+   "url": "https://developer.apple.com/design/human-interface-guidelines/motion",
+   "how_seen": "page-read",
+   "source_date": "page change note 2025-09-09"
+  },
+  {
+   "topic": "Haptics (Android)",
+   "fact": "“Less is more”; prefer clear over rich over buzzy; “Given the choice of buzzy haptics or no haptics for touch feedback, choose no haptics”; strength should match importance, subtle for frequent events.",
+   "url": "https://developer.android.com/develop/ui/views/haptics/haptics-principles",
+   "how_seen": "page-read",
+   "source_date": "read 2026-12-24"
+  },
+  {
+   "topic": "Haptics (Apple HIG)",
+   "fact": "Use system haptic patterns for their documented meaning, consistently, alongside other feedback; avoid overuse; “Make haptics optional”. Families: notification (success/warning/error), impact (light/medium/heavy/rigid/soft), selection.",
+   "url": "https://developer.apple.com/design/human-interface-guidelines/playing-haptics",
+   "how_seen": "page-read",
+   "source_date": "read 2026-12-24"
+  },
+  {
+   "topic": "Haptics (Flutter)",
+   "fact": "`HapticFeedback` offers lightImpact, mediumImpact, heavyImpact, selectionClick, vibrate, successNotification, warningNotification, errorNotification.",
+   "url": "https://api.flutter.dev/flutter/services/HapticFeedback-class.html",
+   "how_seen": "page-read",
+   "source_date": "read 2026-12-24"
+  },
+  {
+   "topic": "Responsive: size classes",
+   "fact": "Width classes: Compact <600dp; Medium 600–839; Expanded 840–1199; Large 1200–1599; Extra-large ≥1600. Height: compact <480, medium 480–899, expanded ≥900. Not to be used to decide “is tablet”.",
+   "url": "https://developer.android.com/develop/ui/compose/layouts/adaptive/use-window-size-classes",
+   "how_seen": "page-read",
+   "source_date": "2026-12-09"
+  },
+  {
+   "topic": "Responsive: canonical layouts",
+   "fact": "List-detail shows both panes at expanded width and one pane at compact/medium; supporting pane gives the main pane about two-thirds (50/50 at medium, 70/30 at expanded, below or in a bottom sheet at compact); feed uses an adaptive grid.",
+   "url": "https://developer.android.com/develop/adaptive-apps/guides/canonical-layouts",
+   "how_seen": "page-read",
+   "source_date": "read 2026-12-24"
+  },
+  {
+   "topic": "Responsive: Flutter guidance",
+   "fact": "Flutter adaptive best practices headings: Solve touch first; Don't lock the orientation; Avoid device orientation-based layouts; Don't gobble up all of the horizontal space; Avoid checking for hardware types; Support a variety of input devices; Restore List state; Save app state.",
+   "url": "https://docs.flutter.dev/ui/adaptive-responsive/best-practices",
+   "how_seen": "page-read",
+   "source_date": "2026-12-16"
+  },
+  {
+   "topic": "Responsive: package status",
+   "fact": "`flutter_adaptive_scaffold` latest is 0.3.3+1 from 2025-05-06 (no release for about 19 months).",
+   "url": "https://pub.dev/api/packages/flutter_adaptive_scaffold",
+   "how_seen": "page-read",
+   "source_date": "2025-05-06"
+  },
+  {
+   "topic": "Community glass packages",
+   "fact": "`liquid_glass_renderer` is at 1.0.0-dev.3 (pre-release, 2026-11-27); `cupertino_native` 0.1.1 dates from 2025-09-08.",
+   "url": "https://pub.dev/api/packages/liquid_glass_renderer",
+   "how_seen": "page-read",
+   "source_date": "2026-11-27"
+  }
+ ],
+ "recommendations": [
+  {
+   "decision": "Design-system foundation",
+   "choice": "Own design tokens and theme on top of the official `material_ui` package (1.14.0 or later, Flutter 3.50.4). Opt into `StyleVariant.material3Expressive` only for components that already have it (buttons, icon button, FAB, loading indicator), plus `Typography.material2025` and `Springs`. Hand-build split button, toolbar, button group and shape morphing.",
+   "reason": "It is the official, actively released home of Material 3 Expressive in Flutter, but coverage is partial and the docs warn that opted-in components may still change visually. Pinning the package version and owning the tokens keeps the look stable.",
+   "fallback": "If an Expressive component changes unexpectedly after an upgrade, set that component theme back to `StyleVariant.material3` and keep your own tokens."
+  },
+  {
+   "decision": "Visual direction",
+   "choice": "Direction A, “Ledger & Ink”: near-neutral paper surfaces, deep green ink as the primary colour, one saffron marker for the single next action, ruled lines and ink-stamp statuses, Nastaliq for Urdu headings.",
+   "reason": "It is the most distinct from the purple-gradient default and from the dense dark “developer tool” look, it suits money and paperwork, and it turns Urdu calligraphy into the brand signature rather than an afterthought.",
+   "fallback": "Direction C, “Quiet Instrument”, if Nastaliq or the serif display fails device testing or user testing."
+  },
+  {
+   "decision": "Translucent “glass” effects",
+   "choice": "Use blur/translucency only on floating navigation chrome (bottom bar, toolbar, command bar). Never behind long text, tables, forms or invoices; never glass on glass. Switch to opaque surfaces when `highContrast` is on, and add your own in-app “reduce transparency” switch.",
+   "reason": "Apple's own rules limit glass to the navigation layer, NN/g documented the legibility cost, Apple added opacity controls in iOS 26.1 and again in iOS 27, and Flutter exposes no reduce-transparency flag.",
+   "fallback": "Ship fully opaque surfaces with a hairline border and shadow; nothing in the product depends on glass."
+  },
+  {
+   "decision": "Motion",
+   "choice": "Standard springs (damping 0.9; stiffness 1400 / 700 / 300 for small / normal / large) for all everyday movement; expressive springs (0.6/800, 0.8/380, 0.8/200) only for rare hero moments such as “invoice paid” or a lead changing stage; effects springs (1.0; 3800 / 1600 / 800) for colour and opacity. When `disableAnimations` or `reduceMotion` is set, replace movement with a short fade.",
+   "reason": "These are Google's published token values and intended uses; Apple and Superhuman both advise against motion on frequent interactions.",
+   "fallback": "If bounce tests badly with users, use the standard scheme everywhere."
+  },
+  {
+   "decision": "Colour method",
+   "choice": "Define the palette in a perceptual space (OKLCH for design, HCT/`material_color_utilities` in code) with fixed tone steps, a fixed brand seed (no wallpaper-based dynamic colour), and light, dark and high-contrast themes. Check every text/background pair with the WCAG formula in automated tests.",
+   "reason": "Perceptual lightness makes contrast predictable across hues, but the OKLCH authors themselves say you still need a contrast check.",
+   "fallback": "Start from `ColorScheme.fromSeed` with `contrastLevel` 0 / 0.5 / 1.0 and override individual roles."
+  },
+  {
+   "decision": "Latin typefaces",
+   "choice": "Direction A: Newsreader for headings and Schibsted Grotesk for UI and numbers (both OFL, both with tabular figures). Turn on tabular figures for every amount, date column and table.",
+   "reason": "Both verified in the font files; Schibsted Grotesk also has a slashed zero. Fraunces and DM Sans were rejected for money because they have no tabular figures.",
+   "fallback": "Plus Jakarta Sans (tabular figures, includes ₨ and ₹) or Figtree if Schibsted Grotesk lacks a currency symbol you need — check the glyph before committing."
+  },
+  {
+   "decision": "Urdu typefaces",
+   "choice": "Bundle Noto Naskh Arabic for UI and body text and Noto Nastaliq Urdu for headings, greetings, empty states and an optional “Nastaliq reading style” setting. Give Nastaliq text about 2.5× line height (do not apply Latin line-height multipliers) and never place it in fixed-height rows.",
+   "reason": "Both are OFL and contain every Urdu letter. Nastaliq is the culturally dominant Urdu style, but its lines are about 2.5 em tall with ink beyond the line box, which breaks dense UI; Naskh keeps lists, tables and forms compact.",
+   "fallback": "If Nastaliq clips or shapes badly on any target (especially web), ship Naskh only on that target; Vazirmatn (one 235 KB variable file) is the alternative UI face."
+  },
+  {
+   "decision": "Urdu fonts to avoid",
+   "choice": "Do not use Readex Pro, Rubik or Tajawal for Urdu; do not bundle Jameel Noori Nastaleeq; do not use Awami Nastaliq; treat Mehr Nastaliq Web as needing legal review.",
+   "reason": "Readex Pro and Rubik lack ٹ ڈ ڑ ھ ے; Jameel Noori has no clear commercial licence; Awami needs the Graphite engine that Flutter does not include; Mehr's official page says CC BY-SA 4.0, whose share-alike terms need a lawyer's view."
+  },
+  {
+   "decision": "Numerals and currency in Urdu",
+   "choice": "Western digits (0–9) by default in Urdu, formatted through the locale; a user setting for Urdu digits (۰–۹); “Rs” as the rupee symbol; amounts always isolated left-to-right inside Urdu sentences.",
+   "reason": "Unicode CLDR sets Western digits as the default for `ur` (Pakistan) and Urdu digits for `ur-IN`; invoices are also often read by clients who do not read Urdu digits.",
+   "fallback": "If Urdu-speaking testers expect Urdu digits by default, flip the default; the setting already exists."
+  },
+  {
+   "decision": "Right-to-left rules",
+   "choice": "Use direction-aware layout everywhere (start/end, not left/right). Mirror only directional things: back/forward, chevrons, navigation order, progress, sliders, send/reply icons. Keep charts, numbers, phone numbers, clocks, media controls, logos, checkmarks and photos unmirrored. Wrap user-entered names, emails and amounts in isolate characters.",
+   "reason": "This is the common ground of Material's and Apple's RTL guidance and the W3C bidi advice."
+  },
+  {
+   "decision": "Navigation and layout",
+   "choice": "Bottom navigation bar under 600dp; collapsed rail 600–1199dp; expanded labelled rail/sidebar from 1200dp; list + detail side by side from 840dp; a third supporting pane from 1600dp. Build a small custom adaptive shell.",
+   "reason": "Follows the current window size classes and canonical layouts; `flutter_adaptive_scaffold` has had no release since May 2025.",
+   "fallback": "Use `flutter_adaptive_scaffold` 0.3.3+1 for the first prototype only."
+  },
+  {
+   "decision": "Keyboard-first desktop web",
+   "choice": "Ctrl/Cmd+K command palette available on every screen (fuzzy search, synonyms, shortcut shown next to each command), `/` for search, single-key triage in the lead inbox, visible shortcut hints, and a shortcut cheat sheet.",
+   "reason": "This is the shared pattern across Superhuman, Linear, Raycast and Attio, and it is what makes dense desktop work fast."
+  },
+  {
+   "decision": "Destructive and bulk actions",
+   "choice": "Act immediately and show an Undo snackbar (announced to screen readers) instead of confirmation dialogs; reserve confirmation for things that cannot be undone, such as sending an invoice or a contract.",
+   "reason": "People click through confirmations by habit; undo is safer and faster. Sending to a client is genuinely irreversible, so it keeps a confirm step."
+  },
+  {
+   "decision": "Loading and empty states",
+   "choice": "Show cached content instantly where possible; content-shaped skeletons only for loads over about a second, without aggressive shimmer; every empty list gets a designed state with one clear first action; never show “nothing here” while still loading.",
+   "reason": "Matches NN/g's findings on skeletons and empty states and Superhuman's 100 ms rule."
+  },
+  {
+   "decision": "Targets and focus",
+   "choice": "48×48dp minimum touch target on phones and tablets (the visual control may be smaller); on pointer-driven desktop, rows may be denser but every target stays at least 24×24 px; a 2px focus ring with 3:1 contrast on every focusable control; sticky bars must never cover the focused item.",
+   "reason": "24 px is only the WCAG 2.2 AA floor; Android asks for 48dp and Apple for 44pt. The 2px/3:1 ring is technically AAA (2.4.13) but is cheap and makes keyboard use credible."
+  },
+  {
+   "decision": "Accessibility in the build pipeline",
+   "choice": "Turn on web semantics at start-up, add Flutter's tap-target, labelled-target and text-contrast guideline tests to CI for every screen in light, dark, English and Urdu, test at 200% text size, and use live regions for status messages.",
+   "reason": "Flutter web semantics are off by default, and automated guideline tests catch regressions cheaply."
+  },
+  {
+   "decision": "Haptics",
+   "choice": "A small fixed vocabulary: selection tick for pickers and toggles, light impact for a completed swipe action, success / warning / error notification for outcomes (paid, overdue, failed). Nothing on ordinary taps or scrolling; a setting to turn haptics off.",
+   "reason": "Both Apple and Android say to use haptics sparingly, consistently and optionally; Flutter exposes exactly these patterns."
+  },
+  {
+   "decision": "Font delivery and licences",
+   "choice": "Bundle all font files in the app (no runtime download), load the Urdu fonts on demand on web when the Urdu locale is chosen, and register each font's OFL text in the app's licence screen.",
+   "reason": "Flutter web otherwise fetches fallback glyphs from Google's servers by default, which gives unpredictable Urdu rendering and an outside dependency; OFL requires the licence to travel with the font.",
+   "fallback": "If web download size is a problem, subset the Latin fonts but keep the Arabic-script fonts whole (subsetting complex-script fonts can break shaping — test first)."
+  }
+ ],
+ "report_markdown": "# Design-research brief: original Flutter app, English + Urdu (RTL)\n\nResearch date: 2026-12-24. Each claim links to the page where I saw it. \"(snippet)\" means I saw it only in search-result text. Font numbers are my own measurements of the files served by Google Fonts (method in section 5). The three visual directions and the colour values in section 10 are my own proposals, not taken from any brand.\n\nOne correction to the brief: WCAG 2.2 **2.4.11 is \"Focus Not Obscured (Minimum)\" (AA)**. \"Focus Appearance\" is **2.4.13 and is AAA** ([WCAG 2.2](https://www.w3.org/TR/WCAG22/)).\n\n---\n\n## 1. Apple Liquid Glass (iOS 26, 2025–2026)\n\n**What Apple prescribes**\n- Glass is a navigation/control layer, not a content material. The [HIG Materials page](https://developer.apple.com/design/human-interface-guidelines/materials) (change note 2025-09-09) says Liquid Glass \"forms a distinct functional layer for controls and navigation elements — like tab bars and sidebars — that floats above the content layer\", \"Don't use Liquid Glass in the content layer\", and \"Use Liquid Glass effects sparingly\".\n- Two variants. Regular is for text-heavy components (alerts, sidebars, popovers). Clear is \"only… for components that appear over visually rich backgrounds\", optionally with \"a dark dimming layer of 35% opacity\".\n- [WWDC25 session 219](https://developer.apple.com/videos/play/wwdc2025/219/) (June 2025): \"best reserved for the navigation layer\", \"always avoid glass on glass\", Regular and Clear \"should never be mixed\", and \"Tinting should only be used to bring emphasis to primary elements and actions\".\n- Colour: the [HIG Color page](https://developer.apple.com/design/human-interface-guidelines/color) (2025-12-16) says \"Apply color sparingly\", colour the background of the one primary action rather than its text, and do not colour several controls.\n- Accessibility behaviour (session 219): Reduce Transparency makes glass \"frostier\", Increase Contrast makes it mostly black or white with a contrasting border, Reduce Motion \"disables any elastic properties\".\n\n**Criticism**\n- [Nielsen Norman Group, 2025-10-10](https://www.nngroup.com/articles/liquid-glass/): transparency makes things hard to see, text lands on text, animated buttons are \"motion without meaning\", tap targets are crowded and smaller, and controls that appear and collapse hurt predictability.\n\n**Apple's adjustments**\n- iOS 26.1 (released 2025-11-03) added a setting: \"choose between the default clear look or a new tinted look\" ([release notes via MacRumors, 2025-11-04](https://www.macrumors.com/2025/11/04/ios-26-1-release-notes/)).\n- iOS 27 (WWDC 2026) reportedly adds a slider \"anywhere from ultra-clear to fully tinted\" ([urdesignmag, 2026-06-09](https://www.urdesignmag.com/ios-27-liquid-glass-slider-apple-design-wwdc26/)). Press reports conflict on the default: that article says ultra-clear, while [PCQuest, 2026-06-10](https://www.pcquest.com/software/ios-27-liquid-glass-slider-wwdc-2026-12020131) says the default \"appears less transparent than it was in iOS 26\". I found no Apple primary source, so treat this as not confirmed.\n\n**How a serious product team responded**\n- [Linear, 2025-10-21](https://linear.app/blog/linear-liquid-glass) built its own material (blur, gradient, highlight), skipped refraction because it can make \"dense professional interfaces harder to read\", and draws solid outlines under Increase Contrast.\n\n**Flutter status**\n- There is no official Liquid Glass in Flutter yet. The [Flutter issue](https://github.com/flutter/flutter/issues/170310) is open at priority P3, and the [`cupertino_ui` 1.1.8 changelog](https://pub.dev/packages/cupertino_ui/changelog) has no Liquid Glass entry. The [Flutter blog (2026-09-09)](https://flutter.dev/blog/decoupling-material-cupertino) says official work is \"already underway\".\n- Community packages exist but are pre-release or thin ([`liquid_glass_renderer` 1.0.0-dev.3](https://pub.dev/api/packages/liquid_glass_renderer)).\n- Flutter's [`MediaQueryData`](https://api.flutter.dev/flutter/widgets/MediaQueryData-class.html) has `highContrast`, `reduceMotion` and `disableAnimations`, but I found no reduce-transparency flag on that page.\n\n**Lessons for this app**\n1. Translucency belongs on floating navigation only; invoices, tables, forms and Urdu text sit on opaque surfaces.\n2. One glass layer at a time, and one tinted primary action per screen.\n3. Provide an opaque mode yourself (driven by `highContrast` plus an in-app switch), because Flutter cannot read the system's reduce-transparency setting.\n4. Own the material instead of imitating Apple's; the look must also work on Android and web.\n\n---\n\n## 2. Material 3 Expressive\n\n**Research basis** ([Google Design, I/O 2025](https://design.google/library/expressive-material-design-google-research))\n- 46 studies and 18,000+ participants; key UI elements were spotted up to 4× faster; preference reached 87% among 18–24-year-olds.\n- Google's own cautions: it is not one-size-fits-all, established patterns (for example banking) should be respected, removing labels hurt usability, and a strong minority prefers calmer designs.\n- The tactics are colour, shape, size, motion and containment used to make the main action obvious.\n\n**Ingredients** ([Google launch post, 2025-05-13](https://blog.google/products/android/material-3-expressive-android-wearos-launch/)): springy animation, updated dynamic colour, emphasized typography, shape morphing, responsive components.\n\n**Spring motion tokens** (AndroidX source: [expressive](https://android.googlesource.com/platform/frameworks/support/+/refs/heads/androidx-main/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/ExpressiveMotionTokens.kt), [standard](https://android.googlesource.com/platform/frameworks/support/+/refs/heads/androidx-main/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/StandardMotionTokens.kt))\n\n| Scheme | Speed | Damping ratio | Stiffness |\n|---|---|---|---|\n| Standard, spatial | fast / default / slow | 0.9 | 1400 / 700 / 300 |\n| Expressive, spatial | fast | 0.6 | 800 |\n| Expressive, spatial | default / slow | 0.8 | 380 / 200 |\n| Effects (both schemes) | fast / default / slow | 1.0 | 3800 / 1600 / 800 |\n\n- Spatial springs move position, size, rotation and corner radius. Effects springs change colour and opacity and never overshoot ([Flutter `Springs` docs](https://pub.dev/documentation/material_ui/latest/material_ui/Springs-class.html)).\n- Standard is for \"utilitarian UI elements and recurring interactions\"; expressive is for \"prominent UI elements and hero interactions\" ([Compose `MotionScheme`](https://developer.android.com/reference/kotlin/androidx/compose/material3/MotionScheme)).\n- In Flutter the token damping is a damping ratio with mass 1.0, used through `SpringDescription.withDampingRatio`.\n\n**Navigation changes** ([9to5Google, 2025-05-14](https://9to5google.com/2025/05/14/material-3-expressive-navigation/)): a shorter flexible navigation bar, a rail that collapses and expands, and the navigation drawer being deprecated in favour of the expanded rail.\n\n**Flutter support level: official but partial**\n- Material now lives in the [`material_ui`](https://pub.dev/packages/material_ui) package (1.14.0, 2026-12-14, needs Flutter 3.47+), separate from the SDK ([Flutter blog](https://flutter.dev/blog/decoupling-material-cupertino)).\n- Present, per the [changelog](https://pub.dev/packages/material_ui/changelog): the `StyleVariant` opt-in; Expressive IconButton, ElevatedButton, FilledButton (and tonal), OutlinedButton, TextButton and FAB; `Springs` tokens; `Typography.material2025` with emphasized styles such as `titleMediumEmphasized`; `LoadingIndicator`.\n- Not found in the changelog up to 1.14.0: button groups, split button, toolbars, FAB menu, the shape library and shape morphing, Expressive navigation bar or rail.\n- The [`StyleVariant` docs](https://pub.dev/documentation/material_ui/latest/material_ui/StyleVariant.html) warn: \"Material 3 Expressive support is under development. Apps or components that opt into this variant may see visual changes as more Expressive features get added.\"\n- For comparison, [Compose Material3 1.5.0](https://developer.android.com/jetpack/androidx/releases/compose-material3) (2026-11-18) has ButtonGroup, SplitButton and FloatingToolbar stable, with LoadingIndicator and MaterialShapes still experimental.\n\n**Lessons**: use Expressive to make the one key action per screen unmistakable, keep labels, keep money screens conventional, and budget for custom widgets where Flutter lags.\n\n---\n\n## 3. Patterns from strong productivity, CRM and finance apps\n\nI found first-party write-ups for Linear, Superhuman, Raycast and Attio. I did not find primary design write-ups for Mercury, Wise, Revolut, Copilot Money, Amie, Things, Arc, Folk or Notion Calendar, so nothing below is attributed to them.\n\n- **Density with hierarchy.** Linear's stated goals were to \"reduce visual noise, maintain visual alignment, and increase the hierarchy and density of navigation elements\"; its themes come from three variables (base, accent, contrast) rather than 98 hand-picked colours ([Linear, 2024-03-28](https://linear.app/blog/how-we-redesigned-the-linear-ui)).\n- **Command palette.** One shortcut from anywhere, comprehensive, fuzzy and forgiving, with synonyms, ranking, context relevance and an icon per command ([Superhuman, 2021-10-12](https://blog.superhuman.com/how-to-build-a-remarkable-command-palette/)). Attio uses `cmd + k` for commands and `/` for search ([Attio help](https://attio.com/help/reference/attio-101/navigating-attio)).\n- **Keyboard-first and speed.** Respond within 100 ms, show shortcut hints, keep data local and preloaded, use minimal animation ([Superhuman, 2022-06-28](https://blog.superhuman.com/superhuman-is-built-for-speed/)).\n- **Visible contextual actions.** A bottom action bar that names the current actions with their shortcuts, and toasts inside the window ([Raycast, 2022-07-19](https://www.raycast.com/blog/a-fresh-look-and-feel)).\n- **Triage with single keys.** Accept `1`, Decline `2`, Duplicate `3`, Snooze `H` ([Linear Triage docs](https://linear.app/docs/triage)). On touch, the same four decisions map to swipe actions, each with a visible button alternative (WCAG 2.5.7).\n- **Undo over confirmation.** People click through warnings by habit ([Aza Raskin, A List Apart, 2007](https://alistapart.com/article/neveruseawarning/)). Apply the change immediately and offer Undo.\n- **Skeletons.** Content-shaped skeletons help; frame-only ones do not; shimmer can distract; spinners suit 2–10 second waits ([NN/g](https://www.nngroup.com/articles/skeleton-screens/)).\n- **Empty states.** Say what is going on, teach, and give one direct path forward; never show \"no records\" while loading ([NN/g](https://www.nngroup.com/articles/empty-state-interface-design/)).\n- **Data visualisation.** \"Keep a chart simple\", \"prefer using common chart types\", add a text headline, and \"Make every chart in your app accessible\" ([Apple HIG Charting data](https://developer.apple.com/design/human-interface-guidelines/charting-data)). Charts are not mirrored in RTL (section 6).\n\n---\n\n## 4. Colour\n\n**Trend.** Design commentary in 2026 treats the blue-to-purple gradient as the mark of an unconsidered, AI-generated interface. One studio calls it \"the single loudest AI tell in 2026\" and traces it to Tailwind's indigo default; it also lists unchosen Inter and rows of three identical cards ([925studios](https://www.925studios.co/blog/ai-slop-design-tells), opinion piece; other blogs say the same in search results, e.g. [dev.to](https://dev.to/kenimo49/3-ui-slop-patterns-in-ai-ui-generators-purple-gradients-inter-fonts-uniform-cards-11l6) (snippet)). The same article warns that copying Linear \"is just a more sophisticated way to land in a different median\". These are opinions, not measured data.\n\n**Building the palette**\n- OKLCH gives predictable lightness and fixes the blue hue shift of LCH; keep chroma under about 0.37 and mind the screen gamut. The authors add: \"Developers should use APCA to detect contrast. Just OKLCH is not enough.\" ([Evil Martians](https://evilmartians.com/chronicles/oklch-in-css-why-quit-rgb-hsl))\n- HCT, Material's colour space, is \"based on CAM16 x L*\" and has a Dart library ([material-color-utilities](https://github.com/material-foundation/material-color-utilities)). Flutter's [`ColorScheme.fromSeed`](https://api.flutter.dev/flutter/material/ColorScheme/ColorScheme.fromSeed.html) accepts `contrastLevel` from −1 to 1 (0.5 medium, 1.0 high).\n- Practical method: fix a tone ladder for neutrals and for each accent, pick roles by tone, then verify every pair with the WCAG formula in tests.\n\n**Contrast and size rules** ([WCAG 2.2](https://www.w3.org/TR/WCAG22/), W3C Recommendation, version of 2024-12-12)\n\n| Rule | Level | Requirement |\n|---|---|---|\n| 1.4.3 Contrast (Minimum) | AA | 4.5:1 text; 3:1 large text (18pt, or 14pt bold) |\n| 1.4.11 Non-text Contrast | AA | 3:1 for control boundaries, states and meaningful graphics |\n| 1.4.1 Use of Color | A | Never colour alone (status needs icon or label too) |\n| 2.4.7 Focus Visible | AA | Keyboard focus is always visible |\n| 2.4.11 Focus Not Obscured (Minimum) | AA | Focused item not fully hidden by sticky bars or sheets |\n| 2.4.13 Focus Appearance | AAA | Indicator ≥ 2 CSS px perimeter, 3:1 change |\n| 2.5.8 Target Size (Minimum) | AA | 24×24 CSS px, with spacing and other exceptions |\n\n**24 px versus 48dp.** 24 px is the legal floor. Android asks for \"at least 48x48dp, separated by 8dp of space or more\" ([Android Accessibility Help](https://support.google.com/accessibility/android/answer/7101858)); Apple's default is 44×44 pt with a 28×28 minimum on iOS ([HIG Accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility)). Flutter's built-in tests check 48×48 and 44×44 ([docs](https://docs.flutter.dev/ui/accessibility/accessibility-testing)). Use 48dp on touch, and allow denser rows only for pointer-driven desktop.\n\n---\n\n## 5. Typography\n\n**Method.** I downloaded each family from the Google Fonts download manifest (`https://fonts.google.com/download/list?family=<Family>`), read the bundled OFL.txt, and inspected the files with fontTools: character coverage, features, language tags, line metrics, size. The temporary files and scripts have been removed; nothing was written to the project. Every family below is SIL Open Font License 1.1.\n\n### Urdu / Arabic-script candidates\n\n| Family | Style | ٹ ڈ ڑ ں ھ ے | Weights | Size (TTF) | Natural line height | Notes |\n|---|---|---|---|---|---|---|\n| [Noto Nastaliq Urdu](https://fonts.google.com/download/list?family=Noto%20Nastaliq%20Urdu) | Nastaliq | all | variable 400–700 | 677 KB | 2.50 em | ink spans 3.19 em; digits tabular; no ₨ |\n| [Gulzar](https://fonts.google.com/download/list?family=Gulzar) | Nastaliq | all | Regular only | 940 KB | 2.70 em | no bold |\n| [Noto Naskh Arabic](https://fonts.google.com/download/list?family=Noto%20Naskh%20Arabic) | Naskh | all | variable 400–700 | 299 KB | 1.70 em | tabular figures; Urdu language tag |\n| [Vazirmatn](https://fonts.google.com/download/list?family=Vazirmatn) | modern sans | all | variable 100–900 | 235 KB | 1.56 em | tabular figures; Urdu language tag |\n| [IBM Plex Sans Arabic](https://fonts.google.com/download/list?family=IBM%20Plex%20Sans%20Arabic) | modern sans | all (+ ₨) | 7 static files | ~221–236 KB each | 1.50 em | digits tabular by default |\n| [Noto Sans Arabic](https://fonts.google.com/download/list?family=Noto%20Sans%20Arabic) | modern sans | all | variable 100–900 + width | 823 KB | 2.11 em | large file |\n| [Alexandria](https://fonts.google.com/download/list?family=Alexandria) | geometric sans | all | variable 100–900 | 314 KB | 1.22 em | ink rises above ascender: clipping risk |\n| [Readex Pro](https://fonts.google.com/download/list?family=Readex%20Pro) | — | **missing ٹ ڈ ڑ ھ ے** | — | — | — | not usable for Urdu |\n| [Rubik](https://fonts.google.com/download/list?family=Rubik) | — | **missing ٹ ڈ ڑ ھ ے** | — | — | — | not usable for Urdu |\n\nFonts outside Google Fonts:\n- **Mehr Nastaliq Web** v2.0: the foundry page says it is under a Creative Commons licence (links CC BY-SA 4.0); about 108 KB ([Mehr Type, 2022-02-08](https://mehrtype.blogspot.com/2022/02/mehr-nastaliq-web-font.html)). Third-party sites describe the terms differently, so get legal review before bundling.\n- **Jameel Noori Nastaleeq**: no formal licence found; the font's notice is recorded as \"This Font Is Free Of Charge For Urdu Lovers\" ([third-party record](https://github.com/wahibhaq/urdu-font-comparator-app/blob/master/FONT_LICENSES.md)). Do not bundle.\n- **Awami Nastaliq** (SIL, OFL, 3.500 of 2026-11-05) \"requires software enabled with the updated Graphite engine\" ([SIL](https://software.sil.org/awami/)); Flutter's shaper has no Graphite ([issue #56790](https://github.com/flutter/flutter/issues/56790)). Not usable.\n\n### Nastaliq versus Naskh\n- Nastaliq is the expected Urdu style: \"Languages such as Urdu and Kashmiri are written in a nastaliq style\" ([W3C, 2024](https://www.w3.org/TR/arab-ur-gap/)), and it \"dominates the publishing industry, despite at least two major public surveys\" (1927, 1959) that favoured Naskh ([Dawn, 2025-12-07](https://www.dawn.com/news/1959564)). I found no modern controlled readability study.\n- Nastaliq is tall. Google Fonts' maintainer says \"the only solution is to manually alter the line height\" ([google/fonts #7810](https://github.com/google/fonts/issues/7810)). Android 18's notes say Nastaliq was \"frequently clipped\" by line-height clamping and advise removing fixed heights and measuring with real localised text ([Android 18, updated 2026-12-23](https://developer.android.com/about/versions/18/features-and-changes)).\n- Working rule: Naskh for dense UI (lists, tables, forms, buttons); Nastaliq for headings, greetings, empty states and an optional reading style, at about 2.5× line height.\n\n### Flutter specifics\n- Supported formats are .ttf, .otf and .ttc; WOFF/WOFF2 are not supported on desktop platforms; declare each file's weight ([fonts cookbook, 2026-11-10](https://docs.flutter.dev/cookbook/design/fonts)).\n- Flutter web downloads fallback glyphs from `https://fonts.gstatic.com/s/` by default ([web initialization](https://docs.flutter.dev/platform-integration/web/initialization)), so bundle the Urdu fonts rather than rely on fallback. [`FontLoader`](https://api.flutter.dev/flutter/services/FontLoader-class.html) can load them on demand.\n- `google_fonts` 9.0.0 fetches at runtime unless files are bundled, and asks you to register font licences ([pub.dev](https://pub.dev/packages/google_fonts)).\n- Flutter has Urdu Material localisations ([API](https://api.flutter.dev/flutter/flutter_localizations/GlobalMaterialLocalizations-class.html)) with script category `tall` ([source](https://raw.githubusercontent.com/flutter/flutter/master/packages/flutter_localizations/lib/src/l10n/material_ur.arb)).\n- I searched Flutter's issue tracker for Nastaliq and found no clipping bug report, but I did not run a rendering test. Test Noto Nastaliq Urdu on Android, iOS, and web with both renderers before committing.\n\n### Latin candidates (measured)\n\n| Family | Role | Axes | Size | Tabular figures |\n|---|---|---|---|---|\n| Newsreader | editorial headings | optical size, weight | 438 KB | yes |\n| [Schibsted Grotesk](https://fonts.google.com/download/list?family=Schibsted%20Grotesk) | UI and numbers | weight 400–900 | 173 KB | yes, plus slashed zero |\n| [Bricolage Grotesque](https://fonts.google.com/download/list?family=Bricolage%20Grotesque) | expressive display | optical size, width, weight 200–800 | 398 KB | yes |\n| Onest | UI | weight | 184 KB | yes |\n| [Instrument Sans](https://fonts.google.com/download/list?family=Instrument%20Sans) | dense UI | width 75–100, weight 400–700 | 189 KB | yes (no ₹) |\n| Geist Mono | codes, amounts in tables | weight | 169 KB | monospaced |\n| [Plus Jakarta Sans](https://fonts.google.com/download/list?family=Plus%20Jakarta%20Sans) | UI fallback | weight | 170 KB | yes (has ₨, ₹) |\n| Figtree | UI fallback | weight | 61 KB | yes |\n\nAvoid for money: Fraunces and DM Sans (no tabular figures). Currency-symbol coverage varies between families, so check the symbols you need in the chosen font.\n\n---\n\n## 6. Right-to-left practice\n\n**Mirror** ([Material bidirectionality](https://m1.material.io/usability/bidirectionality.html), legacy page; [Apple HIG](https://developer.apple.com/design/human-interface-guidelines/right-to-left)): back and forward, navigation order, text-field icons, directional arrows and chevrons, sliders and progress bars, icons that show text or reading direction.\n\n**Do not mirror**: numbers, phone numbers, untranslated text, clocks and circular time icons (refresh, history), charts and graphs, media controls, logos, photos, checkmarks, real-world objects.\n\n**Text**\n- Align a paragraph of three or more lines by its own language; keep list alignment consistent; \"Don't reverse the order of numerals in a specific number\" (Apple HIG).\n- Apple suggests RTL text about 2 pt larger when it sits beside uppercase Latin.\n- Mixed-direction strings are the main bug source: a client name, email, invoice number or amount inside an Urdu sentence drags punctuation to the wrong side. Isolate inserted text with U+2068 … U+2069 ([W3C](https://www.w3.org/International/articles/inline-bidi-markup/)).\n\n**Numerals**\n- CLDR 49 sets Western digits as the default for `ur` and Urdu digits (`arabext`) for `ur-IN`; the PKR symbol is \"Rs\" and the currency pattern is `¤#,##0.00` ([CLDR data](https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-numbers-full/main/ur/numbers.json)).\n- W3C notes Urdu-specific digit shapes are rendered inconsistently, which is another reason to default to Western digits and bundle the font.\n\n---\n\n## 7. Motion and haptics\n\n- **Springs**: token table in section 2. Everyday movement uses standard springs, hero moments use expressive springs, colour and opacity use effects springs.\n- **Restraint**: \"Make motion optional\", avoid motion on frequent interactions, \"Let people cancel motion\" ([Apple HIG Motion](https://developer.apple.com/design/human-interface-guidelines/motion)).\n- **Reduced motion**: read `disableAnimations` and `reduceMotion` from [`MediaQueryData`](https://api.flutter.dev/flutter/widgets/MediaQueryData-class.html) and swap movement for a short fade. WCAG 2.2.2 (level A) also requires a way to pause anything that moves for more than five seconds.\n- **Shared-element transitions**: use them only where an object really continues (lead row to lead detail, invoice row to invoice sheet); in RTL the horizontal direction flips. Flutter's `animations` package is at 3.0.0; I did not re-read its pattern list today.\n- **Haptics**: Android says \"less is more\" and \"Given the choice of buzzy haptics or no haptics for touch feedback, choose no haptics\" ([Android](https://developer.android.com/develop/ui/views/haptics/haptics-principles)). Apple says use system patterns for their documented meaning and \"Make haptics optional\" ([Apple HIG](https://developer.apple.com/design/human-interface-guidelines/playing-haptics)).\n\nProposed haptic vocabulary, mapped to [Flutter `HapticFeedback`](https://api.flutter.dev/flutter/services/HapticFeedback-class.html):\n\n| Moment | Flutter call |\n|---|---|\n| Picker step, toggle, segmented choice | `selectionClick` |\n| Swipe action passes its threshold; drag-drop lands | `lightImpact` |\n| Invoice marked paid, proposal sent | `successNotification` |\n| Overdue or validation warning | `warningNotification` |\n| Failed payment or send | `errorNotification` |\n| Ordinary taps, scrolling, navigation | none |\n\n---\n\n## 8. Responsive layout\n\n**Window size classes** ([Android docs, 2026-12-09](https://developer.android.com/develop/ui/compose/layouts/adaptive/use-window-size-classes))\n\n| Class | Width | Proposed shell for this app |\n|---|---|---|\n| Compact | < 600dp | bottom navigation bar; one pane; command bar as bottom sheet |\n| Medium | 600–839dp | collapsed rail; one pane, or 50/50 with a supporting pane |\n| Expanded | 840–1199dp | rail; list + detail |\n| Large | 1200–1599dp | expanded labelled rail; list + detail |\n| Extra-large | ≥ 1600dp | expanded rail; list + detail + supporting pane |\n\nThe breakpoints are Google's; the shell column is my proposal. Size classes describe the window, not the device.\n\n**Canonical layouts** ([Android docs](https://developer.android.com/develop/adaptive-apps/guides/canonical-layouts)): list-detail (inbox, clients, invoices), supporting pane (proposal editor with a side panel; 70/30 at expanded, 50/50 at medium, sheet at compact), feed (dashboard cards in an adaptive grid).\n\n**Flutter guidance** ([adaptive best practices, 2026-12-16](https://docs.flutter.dev/ui/adaptive-responsive/best-practices)): solve touch first, do not lock orientation, do not stretch content across the full width, do not branch on hardware type, support several input devices, restore list and app state.\n\n`flutter_adaptive_scaffold` has had no release since 2025-05-06 ([pub.dev](https://pub.dev/api/packages/flutter_adaptive_scaffold)), so plan a small custom shell.\n\n---\n\n## 9. Accessibility checklist (WCAG 2.2 AA, applied to Flutter)\n\nCriteria are from [WCAG 2.2](https://www.w3.org/TR/WCAG22/); Flutter notes are from the [accessibility](https://docs.flutter.dev/ui/accessibility), [testing](https://docs.flutter.dev/ui/accessibility/accessibility-testing) and [web accessibility](https://docs.flutter.dev/ui/accessibility/web-accessibility) docs.\n\n**See**\n- [ ] Text contrast 4.5:1, large text 3:1 (1.4.3); control boundaries, icons and chart marks 3:1 (1.4.11). Run `textContrastGuideline` in tests.\n- [ ] Status never by colour alone: icon plus label (1.4.1).\n- [ ] Text scales to 200% without loss (1.4.4); do not clamp text scaling below 2.0; test Urdu Nastaliq at 200%.\n- [ ] Layout reflows at 320 px wide (1.4.10) and survives extra text spacing (1.4.12).\n- [ ] Works in portrait and landscape (1.3.4).\n- [ ] Light, dark and high-contrast themes; opaque surfaces when `highContrast` is on.\n\n**Operate**\n- [ ] Everything reachable by keyboard in a sensible order, which reverses in RTL (2.1.1, 2.4.3).\n- [ ] Visible focus ring (2.4.7), 2px at 3:1; focused item never hidden behind sticky bars or sheets (2.4.11).\n- [ ] Targets at least 24×24 px (2.5.8); 48dp on touch. Run the tap-target guideline tests.\n- [ ] Every swipe or drag has a button alternative (2.5.7, 2.5.1), including pipeline drag-and-drop.\n- [ ] Moving content can be paused (2.2.2); reduced-motion settings are honoured.\n- [ ] Login allows paste and password managers, with no memory puzzles (3.3.8).\n\n**Understand and announce**\n- [ ] Every control has a text label or semantic label, in both languages; run `labeledTapTargetGuideline`.\n- [ ] Status messages (saved, sent, undo available, errors) are announced without moving focus (4.1.3). Use live regions; `SemanticsService.announce` is deprecated in favour of [`sendAnnouncement`](https://api.flutter.dev/flutter/semantics/SemanticsService/sendAnnouncement.html), and the docs say Android prefers [live regions](https://api.flutter.dev/flutter/semantics/SemanticsProperties/liveRegion.html).\n- [ ] Charts have a text summary and labelled values.\n- [ ] Do not ask for the same information twice in one flow (3.3.7) and keep help in a consistent place (3.2.6). I did not re-read these two today; check the wording.\n\n**Flutter web**\n- [ ] Turn semantics on at start-up with `SemanticsBinding.instance.ensureSemantics()`; it is off by default.\n- [ ] Flutter 3.50+ supplies route landmarks, focus restore after dialogs and Escape for tooltips; verify with a screen reader.\n- [ ] Test with TalkBack, VoiceOver, and NVDA or VoiceOver on web, in English and Urdu.\n\n---\n\n## 10. Three original visual directions\n\nColour values are my own starting points, computed with the standard OKLab-to-sRGB and WCAG contrast formulas and checked to pass the stated ratios. They need re-verification in the build.\n\n### A. \"Ledger & Ink\" — recommended\n- **Mood**: calm, trustworthy, crafted. A well-kept account book and a good pen. Quiet most of the time, with one confident mark per screen.\n- **Palette in words**: near-neutral paper surfaces with a trace of warmth; deep green ink for primary actions and key figures; a single saffron \"marker\" reserved for the one next action or the item needing attention; ink-black text. Dark theme is green-black, not grey.\n  - Light anchors: paper `#F8F7F1`, ink text `#121E17` (16.0:1), muted text `#54615A` (6.0:1), ledger green `#0B5B41` (7.5:1 on paper), saffron `#F0B135` (carries ink text at 9.1:1; never used as text on paper).\n  - Dark anchors: surface `#0F1612`, text `#E9E8E1` (15.0:1), green `#6CCEA6` (9.6:1), saffron `#F1BA4B`.\n- **Type**: Newsreader for headings, Schibsted Grotesk for UI and all numbers (tabular, slashed zero). Urdu: Noto Nastaliq Urdu for headings and greetings, Noto Naskh Arabic for UI. About 1.6 MB of fonts in total; load the Urdu pair on demand on web.\n- **Signature idea, \"the ruled line and the stamp\"**: hairline ledger rules structure every list, table and invoice. Statuses (Sent, Viewed, Paid, Overdue) are ink stamps with icon and word that press in with one short spring. The saffron marker appears at most once per screen. Proposals and invoices look like sheets of paper on the desk surface, so the document the client receives matches what the freelancer edited.\n- **Risks**:\n  - Warm paper neutrals can drift into a \"cream\" cliché; keep them almost colourless and avoid terracotta.\n  - A serif heading face can read as less \"app-like\" and adds 438 KB.\n  - Nastaliq needs tall lines and thorough device testing.\n  - Green as brand colour collides with \"success\" green; statuses must rely on icon and label.\n\n### B. \"Bazaar Signal\"\n- **Mood**: energetic, optimistic, confident. Hand-painted shop signs and bold price cards, translated into a clean system.\n- **Palette in words**: cool near-white and charcoal neutrals; a vermilion primary; deep teal as the steady second colour; a small amount of lime for highlights and positive deltas. Solid colour blocks, no gradients.\n  - Light anchors: surface `#F8FAFD`, text `#11161F` (17.4:1), vermilion `#CB380D` (4.9:1 with near-white text), teal `#0E585B` (7.9:1), lime `#CFEF54` (carries dark text at 13.9:1).\n  - Dark anchors: surface `#0D1014`, text `#E9EBEE`, vermilion `#FD8358` (7.8:1), teal `#5ECBCB`, lime `#CAE758`.\n- **Type**: Bricolage Grotesque for display (its width and optical-size axes give big, characterful numbers), Onest for UI. Urdu: Alexandria for headings, Vazirmatn for UI, with Noto Nastaliq Urdu as an optional setting. About 1.1 MB.\n- **Signature idea, \"shape is status\"**: each pipeline stage owns a shape (for example circle, soft square, pill, scalloped seal). When a lead advances, its token morphs to the next shape with an expressive spring. The same shapes appear in filters, charts and the app icon, so stage is readable without colour.\n- **Risks**:\n  - Flutter has no official shape library or morphing yet; this is custom work.\n  - Bounce and loud colour tire in a tool used all day; Google's research notes a strong minority prefers calm.\n  - Vermilion sits close to error red, so errors need a distinct treatment.\n  - Alexandria's tall marks may clip, and geometric Urdu headings may feel foreign to readers who expect Nastaliq.\n\n### C. \"Quiet Instrument\" — fallback\n- **Mood**: precise, fast, unobtrusive. A measuring instrument: everything aligned, nothing decorative.\n- **Palette in words**: cool grey neutrals; one petrol-blue accent used only for focus, selection and the primary action; amber only for \"needs attention\". Almost monochrome otherwise.\n  - Light anchors: surface `#F8FAFC`, text `#12191F` (17.0:1), muted `#565F65` (6.3:1), petrol `#116F81` (5.6:1), amber `#F4A437` (carries dark text at 8.6:1).\n  - Dark anchors: surface `#0A0E10`, text `#E8ECEE`, accent `#43D5DC` (10.9:1), amber `#F9B64F`.\n- **Type**: Instrument Sans for UI (its width axis tightens table headers), Geist Mono for amounts, IDs and keycap hints. Urdu: Vazirmatn. About 0.6 MB, the lightest option.\n- **Signature idea, \"one row, one command line\"**: every object is a row on a hairline grid. A command bar sits in the same place on every screen (bottom on phone, centre on desktop). Each action shows its key next to it. Motion is limited to fades and effects springs.\n- **Risks**:\n  - Closest to the existing \"developer tool\" look; it can feel cold or generic to non-technical freelancers.\n  - Density fights 48dp touch targets on phones, so it needs a comfortable touch mode.\n  - Little emotional warmth, and a sans Urdu face is the least native-feeling of the three.\n\n**Recommendation**: take A as the base. Borrow C's density and command bar for desktop, and B's shape morph for a single hero moment (a lead changing stage).\n\n---\n\n## 11. Versions checked (pub.dev and official pages, 2026-12-24)\n\n| Item | Version | Date |\n|---|---|---|\n| Flutter stable | 3.50.4 (Dart 3.14.4) | 2026-12-21 |\n| material_ui | 1.14.0 | 2026-12-14 |\n| cupertino_ui | 1.1.8 | 2026-12-07 |\n| material_color_utilities | 0.13.1 | 2026-08-10 |\n| google_fonts | 9.0.0 | 2026-09-28 |\n| animations | 3.0.0 | 2026-08-19 |\n| dynamic_color | 2.1.0 | 2026-08-20 |\n| flex_color_scheme | 9.0.0 | 2026-09-15 |\n| fl_chart | 1.3.2 | 2026-11-27 |\n| flutter_adaptive_scaffold | 0.3.3+1 | 2025-05-06 |\n| liquid_glass_renderer | 1.0.0-dev.3 | 2026-11-27 |\n| Compose Material3 (reference) | 1.5.0 stable | 2026-11-18 |\n| WCAG | 2.2 | 2024-12-12 |\n| CLDR | 49.0.0 | read 2026-12-24 |\n\nSources: [Flutter releases](https://storage.googleapis.com/flutter_infra_release/releases/releases_linux.json), pub.dev package pages and API (`https://pub.dev/api/packages/<name>`), [Compose Material3 releases](https://developer.android.com/jetpack/androidx/releases/compose-material3).",
+ "not_confirmed": "1. iOS 27 Liquid Glass slider: seen only in secondary press, and the reports conflict on the default (ultra-clear vs. less transparent than iOS 26). Confirm on Apple's iOS 27 release notes or a device running iOS 27 (Settings > Display & Brightness).\n2. Official Material 3 Expressive wording on m3.material.io (shape library size, list of new components, navigation guidance, emphasized type scale): the site is script-rendered and I could not read it. Figures such as \"35 shapes\" and \"five new components\" appeared only in search-result text whose URLs I did not keep. Confirm by opening m3.material.io in a browser. The spring values are confirmed from Google's source code.\n3. Nastaliq rendering in Flutter: I measured the font files but did not run a Flutter rendering test. Confirm by building a test screen with Noto Nastaliq Urdu (headings, two-line list rows, 200% text size) on Android, iOS and web with both renderers.\n4. Whether Flutter passes the text locale to the shaper for Urdu-specific digit and letter forms: not confirmed. Check ۴ ۶ ۷ in the same test screen with locale `ur`.\n5. Which fallback font Flutter web downloads for Urdu, and how Android 18's new system Nastaliq fallback affects Flutter apps: not confirmed. Bundling fonts avoids both questions.\n6. Whether Flutter web can load WOFF2 font assets (the docs only say unsupported on desktop): not confirmed; I assumed TTF sizes.\n7. `intl` number formatting output for the `ur` locale, and the exact `google_fonts` switch to disable runtime fetching: not checked. Read the packages' API docs.\n8. Jameel Noori Nastaleeq licence: no formal licence found. Mehr Nastaliq Web: official page says CC BY-SA 4.0 but other sites differ. Confirm in writing with the rights holders or a lawyer before bundling either.\n9. Urdu readers' preference between Nastaliq and Naskh on screens: only historical surveys cited in a newspaper article; no modern controlled study found. Confirm with five to eight Urdu-reading target users.\n10. Primary design write-ups for Mercury, Wise, Revolut, Copilot Money, Amie, Things, Arc, Folk and Notion Calendar: none found, so no pattern is attributed to them.\n11. The purple-gradient trend rests on design-blog opinion, not measured data. A claim that cream + terracotta is becoming a \"second default\" appeared in search-result text only, and I did not pin the page.\n12. Material's 48dp figure is sourced from Android Accessibility Help and Flutter docs, not m3.material.io.\n13. WCAG 3.3.7 and 3.2.6 are listed in the checklist without being re-read today.\n14. Merge status of the community Liquid Glass pull requests for `cupertino_ui`: unknown. Check the flutter/packages repository.\n15. The palette values in the three directions are my own calculations and proposals, not sourced facts; re-verify contrast with automated tests in the build.\n16. Currency-symbol coverage (₹, ₨, others) was checked only for some Latin fonts; verify the symbols you need in the chosen font."
+}

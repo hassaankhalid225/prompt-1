@@ -1,0 +1,522 @@
+{
+ "summary": "1. Pin Flutter 3.50.4 / Dart 3.14.4 (released 2026-12-21) and start on the standalone `material_ui` / `cupertino_ui` packages: the bundled Material/Cupertino libraries are formally deprecated in 3.50, and go_router 18, google_fonts 9, flutter_riverpod 3.5, printing 6 and alchemist 0.15 already depend on `material_ui`.\n2. Web: build with `flutter build web --wasm`. Wasm is still opt-in; the build also emits a dart2js + CanvasKit fallback that `flutter_bootstrap.js` selects automatically. Chromium 137+ runs Wasm by default; Safari 26.2+ and Firefox 147+ only via `wasmAllowList`. COOP/COEP headers are optional (needed for multi-threaded rendering).\n3. Offline-first: use Drift 2.36 as the local source of truth with a small custom outbox sync to Supabase, behind a SyncEngine interface. Demo Mode is then the same code with sync switched off. Fallback is PowerSync 2.6.5 (Flutter web still labelled beta; Pro from $49/month). Brick does not support web; the ElectricSQL Dart client is discontinued.\n4. Drift needs `sqlite3` 3.x only. Do not add `sqlite3_flutter_libs` (0.6.0+eol is an empty stub). On web, ship `sqlite3.wasm` and `drift_worker.js` in `web/`.\n5. State, routing, models: flutter_riverpod 3.5.0 with riverpod_generator 4.0.10 and riverpod_lint 3.2.0 (no `custom_lint`), go_router 18.2.1 with go_router_builder 4.5.5, freezed 4.0.3, build_runner 2.17.2. Riverpod offline persistence and mutations are still experimental.\n6. Android: the 3.50 template (AGP 9.3.1, Gradle 9.5.0, KGP 2.4.20, JDK 17, compileSdk/targetSdk 36, minSdk 24, NDK 28.2.13676358) meets Play's API 36 rule. flutter_local_notifications 23 needs compileSdk 37 and desugaring.\n7. iOS: Swift Package Manager is the default, CocoaPods trunk goes read-only in December 2026, minimum iOS is 15 and UIScene is mandatory. purchases_flutter 12, posthog_flutter 6 and receive_sharing_intent 1.9 are SwiftPM-only.\n8. Replacements: flutter_markdown is discontinued (use flutter_markdown_plus 1.1.0); golden_toolkit is discontinued (use alchemist 0.15.0); share_handler is stale (use receive_sharing_intent 1.9.0).\n9. Material 3 Expressive is arriving piecemeal in `material_ui` as opt-in variants; official Liquid Glass has not shipped in `cupertino_ui`.\n10. Not verified by an actual build: run `flutter build web --wasm` early, because pub.dev flags supabase_flutter, sentry_flutter, posthog_flutter, passkeys and flutter_local_notifications as not Wasm-ready.",
+ "key_facts": [
+  {
+   "topic": "Flutter release",
+   "fact": "Latest stable is Flutter 3.50.4 with Dart 3.14.4, released 2026-12-21. Earlier: 3.50.3 (2026-12-10), 3.50.2 (2026-12-05), 3.50.0 (2026-11-11), 3.47.9 (2026-10-29).",
+   "url": "https://storage.googleapis.com/flutter_infra_release/releases/releases_linux.json",
+   "how_seen": "page-read",
+   "source_date": "2026-12-21"
+  },
+  {
+   "topic": "Flutter release cadence",
+   "fact": "2026 stable releases: 3.41 (11 Feb), 3.44 (18 May), 3.47 (12 Aug), 3.50 (11 Nov).",
+   "url": "https://docs.flutter.dev/release/whats-new",
+   "how_seen": "page-read",
+   "source_date": "2026-11-11"
+  },
+  {
+   "topic": "Web Wasm default status",
+   "fact": "Wasm is opt-in: add --wasm to flutter build web. Even with --wasm Flutter still compiles to JavaScript; flutter_bootstrap.js probes WasmGC, JS String Builtins and Phase 4 exception handling plus wasmAllowList, and otherwise falls back to the dart2js + CanvasKit build.",
+   "url": "https://docs.flutter.dev/platform-integration/web/wasm",
+   "how_seen": "page-read",
+   "source_date": "Flutter 3.50 docs, read 2026-12-24"
+  },
+  {
+   "topic": "Web Wasm browser support",
+   "fact": "With --wasm on Flutter 3.50: Chromium 137+ runs Wasm by default. Safari 26.2+ and Firefox 147+ fall back to JS unless enabled with wasmAllowList { webkit: true } / { gecko: true }.",
+   "url": "https://docs.flutter.dev/platform-integration/web/wasm",
+   "how_seen": "page-read",
+   "source_date": "Flutter 3.50 docs, read 2026-12-24"
+  },
+  {
+   "topic": "Web Wasm headers",
+   "fact": "Cross-Origin-Opener-Policy: same-origin plus Cross-Origin-Embedder-Policy: credentialless (Chromium, Firefox) or require-corp (all browsers including Safari) enable multi-threaded rendering. Without them the Wasm build still runs, on a single thread.",
+   "url": "https://docs.flutter.dev/platform-integration/web/wasm",
+   "how_seen": "page-read",
+   "source_date": "Flutter 3.50 docs, read 2026-12-24"
+  },
+  {
+   "topic": "Web deployment",
+   "fact": "Serve .wasm as Content-Type application/wasm and pre-compress with Brotli/Gzip. --web-content-hash (3.50+) hashes filenames and is incompatible with --enable-wasm-deferred-loading. CanvasKit/Skwasm load from www.gstatic.com unless --no-web-resources-cdn is passed.",
+   "url": "https://docs.flutter.dev/deployment/web",
+   "how_seen": "page-read",
+   "source_date": "Flutter 3.50 docs, read 2026-12-24"
+  },
+  {
+   "topic": "Legacy JS interop",
+   "fact": "dart:html, dart:js, dart:js_util and package:js are unsupported in Wasm and scheduled for removal from the Dart SDK. Replacements are package:web and dart:js_interop. --no-deprecated-js-interop (3.50+) rejects the old imports at compile time.",
+   "url": "https://dart.dev/blog/announcing-dart-3-14",
+   "how_seen": "page-read",
+   "source_date": "2026-11-11"
+  },
+  {
+   "topic": "Material/Cupertino decoupling",
+   "fact": "In-framework Material/Cupertino were frozen in 3.44, material_ui and cupertino_ui 1.0 shipped with 3.47, and package:flutter/material.dart and cupertino.dart are formally deprecated in 3.50. Migrate with dart fix --apply --code=migrate_design_widgets. No removal date is given.",
+   "url": "https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui",
+   "how_seen": "page-read",
+   "source_date": "Flutter 3.50 docs, read 2026-12-24"
+  },
+  {
+   "topic": "gen-l10n with material_ui",
+   "fact": "flutter gen-l10n generates material_ui/cupertino_ui-aware delegates from Flutter 3.50.2. synthetic-package is removed; import 'l10n/app_localizations.dart'. Do not import flutter_localizations alongside material_ui without show/hide (ambiguous_import).",
+   "url": "https://docs.flutter.dev/ui/internationalization",
+   "how_seen": "page-read",
+   "source_date": "Flutter 3.50 docs, read 2026-12-24"
+  },
+  {
+   "topic": "Urdu locale",
+   "fact": "The Material localizations list includes 'ur - Urdu', in both flutter_localizations and material_ui API docs.",
+   "url": "https://pub.dev/documentation/material_ui/latest/material_ui/GlobalMaterialLocalizations-class.html",
+   "how_seen": "page-read",
+   "source_date": "read 2026-12-24"
+  },
+  {
+   "topic": "material_ui versions",
+   "fact": "material_ui 1.14.0 (2026-12-14) and cupertino_ui 1.1.8 (2026-12-07); both require Flutter >=3.47 / Dart ^3.13.",
+   "url": "https://pub.dev/api/packages/material_ui",
+   "how_seen": "page-read",
+   "source_date": "2026-12-14"
+  },
+  {
+   "topic": "Material 3 Expressive",
+   "fact": "Arriving incrementally in material_ui as opt-in StyleVariant: IconButton (1.5.0), ElevatedButton and Springs (1.11.0), FilledButton and OutlinedButton (1.13.0), FloatingActionButton, TextButton, LoadingIndicator and Typography.material2025 (1.14.0).",
+   "url": "https://pub.dev/packages/material_ui/changelog",
+   "how_seen": "page-read",
+   "source_date": "2026-12-14"
+  },
+  {
+   "topic": "Liquid Glass",
+   "fact": "Flutter's decoupling post says work is underway on official Liquid Glass and Material 3 Expressive implementations, with no dates. The cupertino_ui changelog up to 1.1.8 has no Liquid Glass entry.",
+   "url": "https://flutter.dev/blog/decoupling-material-cupertino",
+   "how_seen": "page-read",
+   "source_date": "2026-09-09"
+  },
+  {
+   "topic": "Impeller",
+   "fact": "Impeller is the only renderer on iOS, default on Android API 29+ (OpenGL fallback on older or non-Vulkan devices, opt-out still available), and default on macOS/Windows/Linux since 3.47. Web does not use Impeller.",
+   "url": "https://docs.flutter.dev/perf/impeller",
+   "how_seen": "page-read",
+   "source_date": "Flutter 3.50 docs, read 2026-12-24"
+  },
+  {
+   "topic": "Widget Previews",
+   "fact": "Widget Previewer is stable as of Flutter 3.47: flutter widget-preview start, @Preview from package:flutter/widget_previews.dart. Native plugins and dart:io/dart:ffi APIs are not supported in previews.",
+   "url": "https://docs.flutter.dev/tools/widget-previewer",
+   "how_seen": "page-read",
+   "source_date": "Flutter 3.50 docs, read 2026-12-24"
+  },
+  {
+   "topic": "Dart language",
+   "fact": "Dot shorthands: Dart 3.10 (2025-11-12). Private named parameters: 3.12 (2026-05-18). Primary constructors: 3.13 (2026-08-12). Dart 3.14 (2026-11-11) adds no language features but adds dart migrate. The page does not mention macros or augmentations.",
+   "url": "https://dart.dev/resources/language/evolution",
+   "how_seen": "page-read",
+   "source_date": "read 2026-12-24"
+  },
+  {
+   "topic": "Dart macros",
+   "fact": "The dart-lang macros README says the macros feature was cancelled in January 2025.",
+   "url": "https://dart.googlesource.com/macros/+/refs/heads/main/README.md",
+   "how_seen": "search-snippet only",
+   "source_date": "unknown"
+  },
+  {
+   "topic": "build_runner speed",
+   "fact": "build_runner 2.17.2 (2026-12-16). Changelog: 2.13.0 gave 1.4x (small) to 4x (large) faster initial builds; 2.14.0 gave 2x faster incremental builds and AOT compilation by default; 2.17.2 makes a no-op build about 15% faster.",
+   "url": "https://raw.githubusercontent.com/dart-lang/build/master/build_runner/CHANGELOG.md",
+   "how_seen": "page-read",
+   "source_date": "2026-12-16"
+  },
+  {
+   "topic": "Flutter 3.50 breaking changes",
+   "fact": "Released in 3.50: material_ui/cupertino_ui migration, raised Android build tool minimums, Flutter Gradle Plugin uses the AGP Variant API, stricter Android Intent verification, restricted engine flags in release, web viewport-fit=cover SafeArea, soft hyphen rendering, WidgetSpan RTL order, DropdownButtonFormField enabled.",
+   "url": "https://docs.flutter.dev/release/breaking-changes",
+   "how_seen": "page-read",
+   "source_date": "Flutter 3.50 docs, read 2026-12-24"
+  },
+  {
+   "topic": "Android build tools",
+   "fact": "Flutter 3.50 minimums: AGP 9.1.1, Gradle 9.3.1, KGP 2.4.10 (when applied), Java 17. Template defaults: AGP 9.3.1, Gradle 9.5.0, KGP 2.4.20. AGP 10 is not supported. Templates set android.builtInKotlin=false and android.newDsl=false.",
+   "url": "https://docs.flutter.dev/release/breaking-changes/android-build-tool-minimum-versions",
+   "how_seen": "page-read",
+   "source_date": "Flutter 3.50 docs, read 2026-12-24"
+  },
+  {
+   "topic": "Android SDK defaults",
+   "fact": "Flutter 3.50.4 source: compileSdkVersion 36, targetSdkVersion 36, minSdkVersion 24, ndkVersion 28.2.13676358.",
+   "url": "https://raw.githubusercontent.com/flutter/flutter/3.50.4/packages/flutter_tools/gradle/src/main/kotlin/FlutterExtension.kt",
+   "how_seen": "page-read",
+   "source_date": "tag 3.50.4, 2026-12-21"
+  },
+  {
+   "topic": "Play target API",
+   "fact": "From 31 August 2026 new apps and updates must target Android 16 (API 36) or higher; existing apps must target API 35+ to stay available to new users on newer Android versions; extension available to 1 November 2026.",
+   "url": "https://developer.android.com/google/play/requirements/target-sdk",
+   "how_seen": "page-read",
+   "source_date": "read 2026-12-24"
+  },
+  {
+   "topic": "16 KB page size",
+   "fact": "Apps targeting Android 15+ must support 16 KB pages on 64-bit devices; the page says updates that do not will be blocked from 1 February 2027. AGP 8.5.1+ and NDK r28+ are 16 KB compatible by default if prebuilt dependencies are.",
+   "url": "https://developer.android.com/guide/practices/page-sizes",
+   "how_seen": "page-read",
+   "source_date": "read 2026-12-24"
+  },
+  {
+   "topic": "AGP latest",
+   "fact": "Latest AGP is 9.5.x (9.5.3 listed): max API level 37, Gradle 9.6.0, SDK Build Tools 36.0.0, NDK 28.2.13676358, JDK 17. Flutter 3.50.4's max known AGP is 9.4.",
+   "url": "https://developer.android.com/build/releases/gradle-plugin",
+   "how_seen": "page-read",
+   "source_date": "read 2026-12-24"
+  },
+  {
+   "topic": "iOS toolchain",
+   "fact": "SwiftPM is the default dependency manager since 3.44. 3.47 raised minimum iOS to 15 and macOS to 12, and apps built with Xcode 27 that do not adopt UIScene fail to launch. CocoaPods trunk becomes read-only in December 2026.",
+   "url": "https://flutter.dev/blog/whats-new-in-flutter-3-50",
+   "how_seen": "page-read",
+   "source_date": "2026-11-11"
+  },
+  {
+   "topic": "Riverpod versions",
+   "fact": "flutter_riverpod 3.5.0, riverpod_annotation 4.0.8, riverpod_generator 4.0.10, riverpod_lint 3.2.0, all published 2026-11-06. riverpod_lint has used analysis_server_plugin instead of custom_lint since 3.1.0 and requires Dart 3.13+.",
+   "url": "https://pub.dev/packages/riverpod_lint/changelog",
+   "how_seen": "page-read",
+   "source_date": "2026-11-06"
+  },
+  {
+   "topic": "Riverpod experimental features",
+   "fact": "Offline persistence is experimental; the official riverpod_sqflite 0.4.8 lists Android, iOS and macOS only (no web); default cache is 2 days. Mutations are experimental and the API may change in a breaking way without a major version bump.",
+   "url": "https://riverpod.dev/docs/concepts2/mutations",
+   "how_seen": "page-read",
+   "source_date": "read 2026-12-24"
+  },
+  {
+   "topic": "go_router",
+   "fact": "go_router 18.2.1 (2026-12-14, Flutter >=3.44); 18.0.0 migrated to material_ui/cupertino_ui. go_router_builder 4.5.5 (2026-12-16, Flutter >=3.47). 15.0 made URLs case sensitive; 17.0 made ShellRoute notify root observers.",
+   "url": "https://pub.dev/packages/go_router/changelog",
+   "how_seen": "page-read",
+   "source_date": "2026-12-14"
+  },
+  {
+   "topic": "freezed",
+   "fact": "freezed 4.0.3 (2026-10-17, Dart >=3.13) with freezed_annotation 3.1.0. 4.0.0 supports primary constructors and drops the final keyword inside constructor parameters. 3.0 added mixed mode and inheritance; 3.1.0 added when/map back.",
+   "url": "https://pub.dev/packages/freezed/changelog",
+   "how_seen": "page-read",
+   "source_date": "2026-10-17"
+  },
+  {
+   "topic": "json_serializable",
+   "fact": "json_serializable 6.15.2 (2026-10-20), json_annotation 4.12.0 (2026-05-15).",
+   "url": "https://pub.dev/api/packages/json_serializable",
+   "how_seen": "page-read",
+   "source_date": "2026-10-20"
+  },
+  {
+   "topic": "Drift versions",
+   "fact": "drift 2.36.0 and drift_dev 2.36.0 (2026-12-09), drift_flutter 0.3.1 (2026-07-11), sqlite3 3.9.4 (2026-12-23). drift 2.32.0 migrated to sqlite3 3.x and needs sqlite3.wasm from a 3.x release on web.",
+   "url": "https://pub.dev/packages/drift/changelog",
+   "how_seen": "page-read",
+   "source_date": "2026-12-09"
+  },
+  {
+   "topic": "sqlite3_flutter_libs",
+   "fact": "sqlite3_flutter_libs 0.6.0+eol (2026-02-15) is obsolete: from 0.6.0 the package no longer does anything; sqlite3 3.x bundles SQLite through Dart build hooks.",
+   "url": "https://pub.dev/packages/sqlite3_flutter_libs",
+   "how_seen": "page-read",
+   "source_date": "2026-02-15"
+  },
+  {
+   "topic": "Drift on web",
+   "fact": "Needs sqlite3.wasm and a drift worker in web/, both from the same drift release; sqlite3.wasm must be served as application/wasm. COOP/COEP headers are optional (drift falls back to a slower implementation without them). Storage preference: opfsShared, opfsLocks, sharedIndexedDb, unsafeIndexedDb, inMemory. The worker is compiled with dart2js.",
+   "url": "https://drift.simonbinder.eu/platforms/web/",
+   "how_seen": "page-read",
+   "source_date": "read 2026-12-24"
+  },
+  {
+   "topic": "Drift with Flutter Wasm build",
+   "fact": "The drift web docs do not mention dart2wasm. Evidence of support: changelog fixes for apps compiled with dart2wasm (2.25.1, 2.28.2) and pub.dev tags drift and drift_flutter as wasm-ready.",
+   "url": "https://pub.dev/api/packages/drift/score",
+   "how_seen": "page-read",
+   "source_date": "read 2026-12-24"
+  },
+  {
+   "topic": "PowerSync",
+   "fact": "powersync 2.6.5 (2026-12-08, Apache-2.0). Flutter web support is still described as beta. From 2.2.0 OPFS works on Chrome, Firefox and Safari without COOP/COEP. Web uses a single connection with no concurrency. Run dart run powersync:setup_web after each SDK upgrade.",
+   "url": "https://docs.powersync.com/client-sdks/frameworks/flutter-web-support",
+   "how_seen": "page-read",
+   "source_date": "read 2026-12-24"
+  },
+  {
+   "topic": "PowerSync pricing",
+   "fact": "Free: $0, 2 GB synced, 500 MB hosted, 50 peak concurrent clients, instances deactivated after more than 7 days without deploys or connections. Pro from $49/month (30 GB synced, 10 GB hosted, 1,000 clients). Team from $599/month. Self-hosted Open Edition is free.",
+   "url": "https://www.powersync.com/pricing",
+   "how_seen": "page-read",
+   "source_date": "read 2026-12-24"
+  },
+  {
+   "topic": "PowerSync conflicts",
+   "fact": "Writes queue locally and are uploaded by your own uploadData() through the Supabase client. With the simplest backend the behaviour is per-field last-write-wins; custom resolution lives in your backend.",
+   "url": "https://docs.powersync.com/usage/lifecycle-maintenance/handling-update-conflicts",
+   "how_seen": "page-read",
+   "source_date": "read 2026-12-24"
+  },
+  {
+   "topic": "PowerSync local-only",
+   "fact": "Table.localOnly tables keep writes out of the upload queue; at sign-in rows are copied into synced tables in one transaction. Changing a table from local-only to synced deletes its data.",
+   "url": "https://docs.powersync.com/client-sdks/advanced/local-only-usage",
+   "how_seen": "page-read",
+   "source_date": "read 2026-12-24"
+  },
+  {
+   "topic": "Brick",
+   "fact": "brick_offline_first_with_supabase 2.1.0 was last published 2025-07-08. pub.dev: supports 5 of 6 platforms, 'Package not compatible with platform Web' (dart:io import).",
+   "url": "https://pub.dev/packages/brick_offline_first_with_supabase/score",
+   "how_seen": "page-read",
+   "source_date": "2025-07-08"
+  },
+  {
+   "topic": "ElectricSQL",
+   "fact": "The electricsql Dart package (0.8.2, 2024-07-24) is marked discontinued. Electric's docs state 'Electric does not do write-path sync' and list only TypeScript and Elixir clients.",
+   "url": "https://electric.ax/docs/guides/writes",
+   "how_seen": "page-read",
+   "source_date": "read 2026-12-24"
+  },
+  {
+   "topic": "supabase_flutter",
+   "fact": "supabase_flutter 2.18.6 (2026-12-22, Flutter >=3.35); prerelease 3.0.0-dev.22 (2026-12-17) has breaking changes. Changelog 2.15.2 says 'full web and WASM support', but pub.dev's analysis flags the package as not compatible with runtime wasm.",
+   "url": "https://pub.dev/packages/supabase_flutter/score",
+   "how_seen": "page-read",
+   "source_date": "2026-12-22"
+  },
+  {
+   "topic": "flutter_secure_storage",
+   "fact": "11.2.0 (2026-09-16). 11.0.0 removed items deprecated in v10, including the encryptedSharedPreferences option; apps with existing data must upgrade through v10 first.",
+   "url": "https://pub.dev/packages/flutter_secure_storage/changelog",
+   "how_seen": "page-read",
+   "source_date": "2026-09-16"
+  },
+  {
+   "topic": "purchases_flutter",
+   "fact": "12.6.1 (2026-12-24, Flutter >=3.41; platforms Android, iOS, macOS, web). 12.0.0 dropped CocoaPods: iOS/macOS require Swift Package Manager.",
+   "url": "https://pub.dev/packages/purchases_flutter/changelog",
+   "how_seen": "page-read",
+   "source_date": "2026-12-24"
+  },
+  {
+   "topic": "sentry_flutter",
+   "fact": "10.10.0 (2026-12-23, Flutter >=3.44). 10.0.0 defaults to streaming traces; use Sentry.startSpan instead of startTransaction.",
+   "url": "https://pub.dev/packages/sentry_flutter/changelog",
+   "how_seen": "page-read",
+   "source_date": "2026-12-23"
+  },
+  {
+   "topic": "posthog_flutter",
+   "fact": "6.7.0 (2026-12-22). 6.0.0 requires Flutter 3.41+, iOS 15 / macOS 12, and removed CocoaPods support (SwiftPM only).",
+   "url": "https://pub.dev/packages/posthog_flutter/changelog",
+   "how_seen": "page-read",
+   "source_date": "2026-12-22"
+  },
+  {
+   "topic": "Firebase messaging",
+   "fact": "firebase_messaging 17.2.0 and firebase_core 5.3.0 (2026-12-14, Flutter >=3.44). 17.0.0 bumped the Firebase iOS SDK to 13.",
+   "url": "https://pub.dev/packages/firebase_messaging/changelog",
+   "how_seen": "page-read",
+   "source_date": "2026-12-14"
+  },
+  {
+   "topic": "flutter_local_notifications",
+   "fact": "23.2.0 (2026-12-15). 23.0.0 requires Flutter 3.44, AGP 9.1.1 and compileSdk 37; the README says the app's compileSdk must be 37 at minimum and core library desugaring must be enabled.",
+   "url": "https://pub.dev/packages/flutter_local_notifications",
+   "how_seen": "page-read",
+   "source_date": "2026-12-15"
+  },
+  {
+   "topic": "Receiving shared content",
+   "fact": "receive_sharing_intent 1.9.0 (2026-06-24): Flutter 3.38+, UIScene, SwiftPM only. flutter_sharing_intent 3.1.1 (2026-12-14). share_handler 0.0.25 was last published 2025-07-29.",
+   "url": "https://pub.dev/packages/receive_sharing_intent/changelog",
+   "how_seen": "page-read",
+   "source_date": "2026-06-24"
+  },
+  {
+   "topic": "flutter_markdown",
+   "fact": "flutter_markdown 0.7.7+1 is discontinued with replacedBy flutter_markdown_plus; flutter_markdown_plus 1.1.0 was published 2026-12-10.",
+   "url": "https://pub.dev/api/packages/flutter_markdown",
+   "how_seen": "page-read",
+   "source_date": "2026-12-10"
+  },
+  {
+   "topic": "Golden test tooling",
+   "fact": "golden_toolkit 0.15.0 (2023) is discontinued. alchemist 0.15.0 (2026-11-17) migrated to material_ui (Flutter >=3.44) and separates CI goldens (Ahem font, text as coloured squares, identical on every host) from readable per-platform goldens.",
+   "url": "https://pub.dev/packages/alchemist",
+   "how_seen": "page-read",
+   "source_date": "2026-11-17"
+  },
+  {
+   "topic": "Integration tests on web",
+   "fact": "Web integration tests run with chromedriver --port=4444 and flutter drive --driver=test_driver/integration_test.dart --target=integration_test/app_test.dart -d chrome (or -d web-server for headless). Linux desktop CI needs xvfb.",
+   "url": "https://docs.flutter.dev/testing/integration-tests",
+   "how_seen": "page-read",
+   "source_date": "2026-09-29"
+  },
+  {
+   "topic": "Coverage tooling",
+   "fact": "very_good_cli 1.8.0 (2026-12-07): very_good test --coverage --min-coverage N --exclude-coverage '**/*.g.dart **/*.freezed.dart'. coverde 0.5.0 (2026-12-12) filters and checks lcov trace files.",
+   "url": "https://cli.vgv.dev/docs/commands/test",
+   "how_seen": "page-read",
+   "source_date": "read 2026-12-24"
+  },
+  {
+   "topic": "Lints",
+   "fact": "very_good_analysis 11.1.0 (published 2026-12-01, Dart ^3.14.0) adds migrate_design_widgets, which flags flutter/material.dart imports. flutter_lints 6.0.0 dates from 2025-05-27. custom_lint 0.8.1 was last published 2025-09-09.",
+   "url": "https://pub.dev/packages/very_good_analysis/changelog",
+   "how_seen": "page-read",
+   "source_date": "2026-12-01"
+  },
+  {
+   "topic": "PDF packages",
+   "fact": "pdf 3.14.0 and printing 6.0.0 (both 2026-12-18, Apache-2.0; printing 6 migrated to material_ui and needs Flutter 3.47). pdfrx 3.8.2 (MIT, needs Flutter 3.50). syncfusion_flutter_pdf 36.1.30 requires a Syncfusion commercial or Community licence.",
+   "url": "https://pub.dev/packages/printing/changelog",
+   "how_seen": "page-read",
+   "source_date": "2026-12-18"
+  },
+  {
+   "topic": "Patrol",
+   "fact": "patrol 4.12.0 (2026-11-24) adds screenshots on web and Android coverage with the orchestrator; 5.0.0-dev.3 is a prerelease.",
+   "url": "https://pub.dev/packages/patrol/changelog",
+   "how_seen": "page-read",
+   "source_date": "2026-11-24"
+  },
+  {
+   "topic": "Wasm readiness of dependencies",
+   "fact": "pub.dev static analysis marks as NOT wasm-ready: supabase_flutter, sentry_flutter, posthog_flutter, flutter_local_notifications, passkeys, super_drag_and_drop. It also marks flutter_riverpod 3.5.0 as not supporting Web because it imports flutter_test.",
+   "url": "https://pub.dev/packages/flutter_riverpod/score",
+   "how_seen": "page-read",
+   "source_date": "read 2026-12-24"
+  },
+  {
+   "topic": "Flutter offline-first guidance",
+   "fact": "Official guidance: the repository is the single source of truth combining a local database service and an API client; stream local data first then remote; offline-first writes go to the local DB first with a synchronized flag and a periodic sync task. No conflict strategy is prescribed.",
+   "url": "https://docs.flutter.dev/app-architecture/design-patterns/offline-first",
+   "how_seen": "page-read",
+   "source_date": "2026-05-05"
+  }
+ ],
+ "recommendations": [
+  {
+   "decision": "Flutter/Dart version",
+   "choice": "Pin Flutter 3.50.4 / Dart 3.14.4; set environment sdk ^3.14.0 and flutter >=3.50.2.",
+   "reason": "3.50.2 is the first patch where gen-l10n generates material_ui-aware delegates; very_good_analysis 11.1.0 and pdfrx 3.8.2 need Dart 3.14.",
+   "fallback": "Flutter 3.47.9 (Dart 3.13.7) if a critical plugin fails on AGP 9.3 / Gradle 9.5; the bundled Material library is not yet deprecated there."
+  },
+  {
+   "decision": "Material and Cupertino libraries",
+   "choice": "Import package:material_ui and package:cupertino_ui from the first commit; use GlobalMaterialLocalizations.delegates; never import package:flutter/material.dart.",
+   "reason": "The bundled libraries are deprecated in 3.50, and go_router 18, google_fonts 9, flutter_riverpod 3.5, printing 6, alchemist 0.15 and dynamic_color 2 already depend on material_ui. Mixing the two silently drops theme and localizations.",
+   "fallback": "Wrap the app in MaterialUiCompatibilityBridge for any dependency that still imports flutter/material.dart, or pin that dependency's previous major."
+  },
+  {
+   "decision": "Web build and hosting",
+   "choice": "flutter build web --wasm --web-content-hash, with the automatic dart2js + CanvasKit fallback. Serve .wasm as application/wasm, Brotli-compress, and send COOP same-origin + COEP credentialless once sign-in flows are verified. Leave Safari and Firefox on the JS fallback at first.",
+   "reason": "Chromium 137+ gets Wasm by default; Safari 26.2+ and Firefox 147+ are opt-in in 3.50. Headers only add multi-threaded rendering and the faster drift OPFS mode, but can break popup-based sign-in.",
+   "fallback": "Plain flutter build web (dart2js + CanvasKit) if the Wasm dry run reports an incompatible dependency."
+  },
+  {
+   "decision": "Offline-first sync with Supabase",
+   "choice": "Drift 2.36.0 as the single local source of truth on all platforms, plus a custom outbox sync to Supabase (client UUIDs, idempotent upserts, server updated_at, soft-delete tombstones, per-table pull cursor, row-level last-write-wins) behind a SyncEngine interface.",
+   "reason": "It works on web and mobile with no extra service or monthly cost, and Demo Mode is the same code with sync off and a seeded database. PowerSync's Flutter web support is still labelled beta, Brick has no web support, and the ElectricSQL Dart client is discontinued.",
+   "fallback": "PowerSync 2.6.5 behind the same interface (drift_sqlite_async 0.3.1 keeps Drift queries): Free tier for development, Pro from $49/month, or the self-hosted Open Edition. Demo Mode would use Table.localOnly tables."
+  },
+  {
+   "decision": "SQLite packaging",
+   "choice": "drift ^2.36.0, drift_dev ^2.36.0, drift_flutter ^0.3.1, sqlite3 ^3.9.4. Commit sqlite3.wasm and drift_worker.js from the matching drift release into web/ and refresh them on every drift upgrade.",
+   "reason": "sqlite3 3.x bundles SQLite via build hooks; sqlite3_flutter_libs 0.6.0+eol is an empty stub. Worker and wasm must come from the same release.",
+   "fallback": "If OPFS is unavailable (private browsing, Chrome Android without headers), drift falls back to IndexedDB or in-memory; show chosenImplementation in a diagnostics screen."
+  },
+  {
+   "decision": "State management",
+   "choice": "flutter_riverpod ^3.5.0 + riverpod_annotation ^4.0.8 + riverpod_generator ^4.0.10 + riverpod_lint ^3.2.0, enabled as an analyzer plugin. Do not add custom_lint. Persist through Drift, not Riverpod offline persistence.",
+   "reason": "riverpod_lint moved to analysis_server_plugin in 3.1.0; offline persistence is experimental and riverpod_sqflite has no web support; mutations are experimental.",
+   "fallback": "Use Mutation from the experimental import only for simple submit states, pinned to an exact Riverpod minor."
+  },
+  {
+   "decision": "Routing",
+   "choice": "go_router ^18.2.1 with go_router_builder ^4.5.5 typed routes and StatefulShellRoute.indexedStack for the tabbed shell; create the GoRouter once, outside build.",
+   "reason": "18.x has the current StatefulShellRoute fixes and already uses material_ui; the builder now detects duplicate route paths at build time.",
+   "fallback": "go_router 17.5.0 if the app cannot yet move to material_ui."
+  },
+  {
+   "decision": "Models and codegen",
+   "choice": "freezed ^4.0.3, freezed_annotation ^3.1.0, json_serializable ^6.15.2, json_annotation ^4.12.0, build_runner ^2.17.2. Use Dart 3.13 primary constructors for plain value classes and Freezed for unions and copyWith.",
+   "reason": "Freezed 4 supports primary constructors and matches Dart 3.13+ syntax; build_runner is markedly faster. Macros are cancelled.",
+   "fallback": "Hand-written sealed classes for small unions if generation time becomes a problem."
+  },
+  {
+   "decision": "Golden tests",
+   "choice": "alchemist ^0.15.0: commit only CI goldens, generated and compared on the Linux CI runner; keep per-platform readable goldens local and git-ignored.",
+   "reason": "golden_toolkit is discontinued; alchemist's CI mode uses the Ahem font and obscured text, so output is identical across macOS, Linux and Windows.",
+   "fallback": "Run goldens in a pinned Docker image, or use AlchemistConfig diffThreshold for residual anti-aliasing differences."
+  },
+  {
+   "decision": "Integration tests and coverage",
+   "choice": "integration_test with patrol ^4.12.0 on Android/iOS; flutter drive + chromedriver (-d web-server) for web. Coverage with very_good test --coverage --min-coverage N --exclude-coverage '**/*.g.dart **/*.freezed.dart'.",
+   "reason": "These are the documented web path and current tool versions; very_good_cli excludes generated files without lcov post-processing.",
+   "fallback": "flutter test --coverage followed by coverde 0.5.0 or lcov --remove to filter generated files."
+  },
+  {
+   "decision": "Android build configuration",
+   "choice": "Keep the 3.50 template: AGP 9.3.1, Gradle 9.5.0, KGP 2.4.20, JDK 17, minSdk 24, targetSdk 36, NDK 28.2.13676358. Set compileSdk = 37 if flutter_local_notifications 23 is used, and enable core library desugaring.",
+   "reason": "targetSdk 36 satisfies the Play rule in force since 31 Aug 2026; NDK r28 and AGP 9 are 16 KB-aligned by default; flutter_local_notifications 23 requires compileSdk 37.",
+   "fallback": "Do not move to AGP 9.5 or 10 until Flutter supports them (max known is 9.4). Verify every release with zipalign -c -P 16 -v 4."
+  },
+  {
+   "decision": "Linux CI Android SDK packages",
+   "choice": "JDK 17, then sdkmanager: cmdline-tools;latest, platform-tools, platforms;android-36 (and android-37 if required), build-tools;36.0.0, ndk;28.2.13676358, cmake. Run flutter doctor --android-licenses, then flutter build appbundle.",
+   "reason": "These match Flutter 3.50.4's defaults and the components Flutter's Android setup page lists; Flutter's Gradle plugin forces an NDK download for symbol stripping.",
+   "fallback": "Accept licences and let AGP auto-download missing packages on the first build, then cache ~/.android and the SDK directory."
+  },
+  {
+   "decision": "iOS dependency manager",
+   "choice": "Swift Package Manager only, minimum iOS 15, UIScene lifecycle, building with Xcode 27.",
+   "reason": "SwiftPM is the default since 3.44, CocoaPods trunk goes read-only in December 2026, and purchases_flutter 12, posthog_flutter 6 and receive_sharing_intent 1.9 dropped CocoaPods.",
+   "fallback": "None recommended; a plugin that still needs CocoaPods triggers a Flutter warning and should be replaced."
+  },
+  {
+   "decision": "Receiving shared text (Android/iOS)",
+   "choice": "receive_sharing_intent ^1.9.0.",
+   "reason": "Most adopted, and modernised in June 2026 for UIScene and SwiftPM. share_handler has had no release since July 2025.",
+   "fallback": "flutter_sharing_intent ^3.1.1 (published 2026-12-14, also lists web and desktop)."
+  },
+  {
+   "decision": "Markdown rendering",
+   "choice": "flutter_markdown_plus ^1.1.0.",
+   "reason": "flutter_markdown is discontinued on pub.dev with flutter_markdown_plus as the named replacement.",
+   "fallback": "gpt_markdown ^1.4.2 for LLM-style output with LaTeX and tables."
+  },
+  {
+   "decision": "PDF and e-signature",
+   "choice": "pdf ^3.14.0 + printing ^6.0.0 to generate and print; pdfrx ^3.8.2 to view; signature ^6.4.0 for the signing pad.",
+   "reason": "All are permissively licensed (Apache-2.0 / MIT), support web, and are tagged wasm-ready; pdf 3.14 improves Arabic-script and RTL layout, which matters for Urdu.",
+   "fallback": "Syncfusion PDF and SignaturePad 36.1.30 only if the company qualifies for the Community licence or buys a commercial one."
+  },
+  {
+   "decision": "Kanban drag and drop",
+   "choice": "Built-in Draggable / LongPressDraggable / DragTarget plus ReorderableListView (onReorderItem).",
+   "reason": "In-app drag needs no native bridge; super_drag_and_drop's last stable is June 2025 and it is flagged not wasm-ready.",
+   "fallback": "drag_and_drop_lists 0.4.2 (tagged wasm-ready, last published 2024-11)."
+  },
+  {
+   "decision": "Design polish",
+   "choice": "Material 3 from material_ui, opting into Expressive StyleVariant component by component; plain cupertino_ui on iOS; dynamic_color optional on Android only; haptics through Flutter's built-in HapticFeedback.",
+   "reason": "M3 Expressive ships incrementally in material_ui; no official Liquid Glass yet; dynamic_color has no iOS or web support; haptic_feedback 1.0.0 is Android/iOS only.",
+   "fallback": "haptic_feedback ^1.0.0 for richer patterns; revisit Liquid Glass when cupertino_ui ships it."
+  },
+  {
+   "decision": "Monitoring, analytics, payments, push",
+   "choice": "sentry_flutter ^10.10.0, posthog_flutter ^6.7.0, purchases_flutter ^12.6.1, firebase_messaging ^17.2.0 with firebase_core ^5.3.0, flutter_local_notifications ^23.2.0, each behind an interface with a no-op implementation for Demo Mode and web.",
+   "reason": "All are current majors compatible with Flutter 3.50 and SwiftPM; several are flagged not wasm-ready, so isolating them keeps the web build unblocked.",
+   "fallback": "Exclude a package from the web target with conditional imports if the Wasm dry run fails on it."
+  }
+ ],
+ "report_markdown": "# Flutter stack verification, 24 December 2026\n\nAll versions below were read today from the pub.dev API (`https://pub.dev/api/packages/NAME`), official docs, or the Flutter source at tag 3.50.4. Nothing was built or run, so every \"works with Wasm\" statement rests on documentation and pub.dev tags, not on a build.\n\n## 1. Flutter 3.41 to 3.50: what matters\n\n**Release line.** [Release feed](https://storage.googleapis.com/flutter_infra_release/releases/releases_linux.json): 3.50.4 / Dart 3.14.4 (2026-12-21), 3.50.0 (2026-11-11), 3.47.9 (2026-10-29). Quarterly cadence per [what's new](https://docs.flutter.dev/release/whats-new): 3.41 (11 Feb), 3.44 (18 May), 3.47 (12 Aug), 3.50 (11 Nov).\n\n**Web and WebAssembly** ([Wasm docs](https://docs.flutter.dev/platform-integration/web/wasm), [deployment](https://docs.flutter.dev/deployment/web), [supported platforms](https://docs.flutter.dev/reference/supported-platforms))\n- Wasm is not the default. You add `--wasm`, and \"even with the `--wasm` flag, Flutter will still compile the application to JavaScript\".\n- Runtime choice: `flutter_bootstrap.js` probes for WasmGC, JS String Builtins and Phase 4 exception handling, then checks `wasmAllowList`. If either fails it loads the dart2js + CanvasKit build from the same output folder.\n\n| Engine | Minimum for Wasm | Default in 3.50 with `--wasm` |\n|---|---|---|\n| Chromium (Chrome, Edge) | 137 | Wasm |\n| WebKit (Safari, all iOS browsers) | 26.2 | JS fallback unless `wasmAllowList: { webkit: true }` |\n| Gecko (Firefox) | 147 | JS fallback unless `wasmAllowList: { gecko: true }` |\n\n- Headers: `Cross-Origin-Opener-Policy: same-origin` plus `Cross-Origin-Embedder-Policy: credentialless` (Chromium, Firefox) or `require-corp` (all, including Safari). They are only needed for multi-threaded rendering; without them the Wasm build runs single-threaded.\n- Hosting: serve `.wasm` as `application/wasm`, pre-compress with Brotli/Gzip, cache hashed files as immutable and `index.html` / `flutter_bootstrap.js` as `no-cache`.\n- New in 3.50: `--web-content-hash`, `--enable-wasm-deferred-loading` (the two cannot be combined), and `--no-deprecated-js-interop`.\n- `dart:html`, `dart:js`, `dart:js_util` and `package:js` do not work in Wasm and are scheduled for removal ([Dart 3.14 post](https://dart.dev/blog/announcing-dart-3-14)). Use `package:web` 1.1.2 and `dart:js_interop`.\n\n**Impeller** ([docs](https://docs.flutter.dev/perf/impeller)): the only renderer on iOS; default on Android API 29+ with OpenGL fallback on older or non-Vulkan devices (opt-out still exists); default on desktop since 3.47. Web does not use Impeller.\n\n**Material/Cupertino decoupling** ([migration guide](https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui), [decoupling post, 2026-09-09](https://flutter.dev/blog/decoupling-material-cupertino))\n- Frozen in 3.44, `material_ui` / `cupertino_ui` 1.0 with 3.47, in-framework libraries formally deprecated in 3.50. No removal date is given.\n- `flutter create` now imports `package:material_ui`. Existing code migrates with `dart fix --apply --code=migrate_design_widgets`.\n- Use `localizationsDelegates: GlobalMaterialLocalizations.delegates` from `material_ui`; it includes the Cupertino and Widgets delegates.\n- gen-l10n is `material_ui`-aware from Flutter 3.50.2.\n- An unmigrated app using a migrated dependency (or the reverse) gets missing localizations and the default theme with no error. `MaterialUiCompatibilityBridge` is the temporary bridge.\n- Latest: [material_ui 1.14.0](https://pub.dev/packages/material_ui) (2026-12-14), cupertino_ui 1.1.8 (2026-12-07).\n\n**Material 3 Expressive.** Not a single switch. The [material_ui changelog](https://pub.dev/packages/material_ui/changelog) adds it per component as an opt-in `StyleVariant`: IconButton (1.5.0), ElevatedButton and `Springs` (1.11.0), FilledButton and OutlinedButton (1.13.0), FloatingActionButton, TextButton, `LoadingIndicator` and `Typography.material2025` (1.14.0).\n\n**Liquid Glass / iOS 26.** The decoupling post says official work \"is already underway\" with no date. The cupertino_ui changelog through 1.1.8 has no Liquid Glass entry. iOS 15 to 27 is supported.\n\n**Widget Previews.** [Stable since 3.47](https://docs.flutter.dev/tools/widget-previewer): `flutter widget-preview start`, `@Preview` from `package:flutter/widget_previews.dart`. Previews run on Flutter Web, so native plugins and `dart:io` / `dart:ffi` calls throw.\n\n**Dart language** ([evolution page](https://dart.dev/resources/language/evolution))\n\n| Version | Date | Language change |\n|---|---|---|\n| 3.10 | 2025-11-12 | Dot shorthands |\n| 3.12 | 2026-05-18 | Private named parameters |\n| 3.13 | 2026-08-12 | Primary constructors, e.g. `class Point(final int x, final int y);` |\n| 3.14 | 2026-11-11 | None; adds `dart migrate`, faster Wasm, analyzer speedups |\n\n- Macros: cancelled in January 2025 (search snippet only). Augmentations are not mentioned in the 3.12 to 3.14 posts.\n- [build_runner 2.17.2](https://raw.githubusercontent.com/dart-lang/build/master/build_runner/CHANGELOG.md): 2.13.0 gave 1.4x to 4x faster initial builds, 2.14.0 gave 2x faster incremental builds with AOT by default, 2.17.2 makes a no-op build about 15% faster.\n\n**Breaking changes to plan for** ([list](https://docs.flutter.dev/release/breaking-changes))\n- 3.50: design package migration, raised Android build tool minimums, AGP Variant API, stricter Android Intent verification, web `viewport-fit=cover` SafeArea, WidgetSpan order in RTL text.\n- 3.47: `describeEnum` removed; minimum iOS 15 / macOS 12; UIScene mandatory with Xcode 27.\n- 3.44: SwiftPM default, built-in Kotlin, `ReorderableListView.onReorder` deprecated in favour of `onReorderItem`, `IconData` final.\n\n## 2. Packages: latest stable (pub.dev API, 2026-12-24)\n\n| Package | Version | Published | Note |\n|---|---|---|---|\n| flutter_riverpod | 3.5.0 | 2026-11-06 | Uses material_ui |\n| riverpod_annotation / riverpod_generator | 4.0.8 / 4.0.10 | 2026-11-06 | Generator 4.0: providers no longer const |\n| riverpod_lint | 3.2.0 | 2026-11-06 | Analyzer plugin since 3.1.0; Dart 3.13+ |\n| go_router / go_router_builder | 18.2.1 / 4.5.5 | 2026-12-14 / 12-16 | 18.0 moved to material_ui |\n| freezed / freezed_annotation | 4.0.3 / 3.1.0 | 2026-10-17 / 2025-07-02 | 4.0: primary constructors |\n| json_serializable / json_annotation | 6.15.2 / 4.12.0 | 2026-10-20 / 05-15 | |\n| build_runner | 2.17.2 | 2026-12-16 | Requires build 5 |\n| drift / drift_dev / drift_flutter | 2.36.0 / 2.36.0 / 0.3.1 | 2026-12-09 / 07-11 | 2.32 moved to sqlite3 3.x |\n| sqlite3 | 3.9.4 | 2026-12-23 | Bundles SQLite via build hooks |\n| sqlite3_flutter_libs | 0.6.0+eol | 2026-02-15 | Obsolete; do not add |\n| powersync | 2.6.5 | 2026-12-08 | 2.0 merged powersync_core and flutter_libs |\n| supabase_flutter | 2.18.6 | 2026-12-22 | 3.0.0-dev.22 is a prerelease |\n| flutter_secure_storage | 11.2.0 | 2026-09-16 | 11.0 removed v10 deprecations |\n| purchases_flutter | 12.6.1 | 2026-12-24 | 12.0 SwiftPM only; lists web |\n| sentry_flutter | 10.10.0 | 2026-12-23 | 10.0 streaming traces |\n| posthog_flutter | 6.7.0 | 2026-12-22 | 6.0 SwiftPM only |\n| firebase_messaging / firebase_core | 17.2.0 / 5.3.0 | 2026-12-14 | 17.0: Firebase iOS SDK 13 |\n| flutter_local_notifications | 23.2.0 | 2026-12-15 | compileSdk 37, AGP 9.1.1, desugaring |\n| intl | 0.20.3 | 2026-06-25 | CLDR 48 |\n| google_fonts | 9.0.0 | 2026-09-28 | Uses material_ui; Flutter 3.47 |\n| flutter_animate | 4.5.2 | 2024-11-25 | No release in two years |\n| receive_sharing_intent | 1.9.0 | 2026-06-24 | UIScene, SwiftPM only |\n| flutter_sharing_intent | 3.1.1 | 2026-12-14 | Most recently updated |\n| share_handler | 0.0.25 | 2025-07-29 | Stale |\n| app_links | 7.2.2 | 2026-10-06 | |\n| file_picker | 13.6.3 | 2026-12-13 | 13.0 removed 12.x deprecated parameters |\n| pdf / printing | 3.14.0 / 6.0.0 | 2026-12-18 | printing 6 uses material_ui |\n| pdfrx | 3.8.2 | 2026-12-22 | Viewer, MIT, needs Flutter 3.50 |\n| syncfusion_flutter_pdf | 36.1.30 | 2026-12-23 | Commercial or Community licence |\n| fl_chart | 1.3.2 | 2026-11-27 | |\n| signature | 6.4.0 | 2026-07-28 | Web supported |\n| passkeys | 2.24.2 | 2026-11-15 | Flutter 3.41+ |\n| local_auth | 3.0.4 | 2026-12-15 | No web; 3.0 throws LocalAuthException |\n| url_launcher / flutter_svg | 6.3.3 / 2.6.0 | 2026-10-02 / 12-11 | |\n| mocktail | 1.0.5 | 2026-04-10 | |\n| alchemist | 0.15.0 | 2026-11-17 | golden_toolkit is discontinued |\n| patrol | 4.12.0 | 2026-11-24 | 5.0.0-dev.3 prerelease |\n| very_good_analysis | 11.1.0 | 2026-12-01 | Dart ^3.14 |\n| flutter_lints | 6.0.0 | 2025-05-27 | |\n| custom_lint | 0.8.1 | 2025-09-09 | No longer needed by riverpod_lint |\n| envied | 1.3.11 | 2026-12-11 | |\n| connectivity_plus | 7.3.2 | 2026-10-01 | 7.0 raised Android build requirements |\n| uuid / collection / web | 4.7.0 / 1.19.1 / 1.1.2 | 2026-12-09 / 2024-10-21 / 2026-10-23 | |\n| flutter_markdown | 0.7.7+1 | 2025-05-06 | Discontinued, replaced by flutter_markdown_plus |\n| flutter_markdown_plus | 1.1.0 | 2026-12-10 | |\n| super_drag_and_drop | 0.9.1 | 2025-06-11 | 0.10.0-dev.2 prerelease |\n| dynamic_color | 2.1.0 | 2026-08-20 | No iOS or web |\n| haptic_feedback | 1.0.0 | 2026-12-15 | Android and iOS only |\n\n**Wasm flags on pub.dev** (static analysis from each package's `/score` page): not wasm-ready are supabase_flutter, sentry_flutter, posthog_flutter, flutter_local_notifications, passkeys and super_drag_and_drop. flutter_riverpod 3.5.0 is listed as not supporting Web because it imports `flutter_test`. supabase_flutter's own changelog (2.15.2) claims \"full web and WASM support\", so the two sources disagree. The Wasm dry run that every `flutter build web` performs will settle it.\n\n**Localization.** [gen-l10n](https://docs.flutter.dev/ui/internationalization): `flutter_localizations` from the SDK, `intl: any`, `generate: true`, `l10n.yaml` with `arb-dir`, `template-arb-file`, `output-localization-file`. `synthetic-package` is gone; import `l10n/app_localizations.dart`. Urdu (`ur`) is in the Material localizations list.\n\n## 3. Offline-first with Supabase\n\n| | Drift + custom queue | PowerSync 2.6.5 | Brick 2.1.0 | ElectricSQL |\n|---|---|---|---|---|\n| Web | Yes (wasm SQLite, OPFS or IndexedDB) | Yes, labelled beta | No (\"not compatible with platform Web\") | No maintained Dart client |\n| Flutter `--wasm` | Tagged wasm-ready | Tagged wasm-ready | n/a | n/a |\n| Extra infrastructure | None | PowerSync Service + Postgres logical replication | None | Electric service |\n| Cost | $0 | Free tier, Pro from $49/mo, Team from $599/mo, or self-host | $0 | n/a |\n| Writes | Your outbox | Upload queue, your `uploadData()` | REST request queue | Not handled (\"does not do write-path sync\") |\n| Conflicts | Your policy | Per-field last-write-wins by default | Queue replay | n/a |\n| Demo Mode with no backend | Same code, sync off | `Table.localOnly` tables | Local SQLite on mobile only | n/a |\n| Lock-in | None | Moderate (sync rules, service, schema as views) | Low | n/a |\n| Last release | 2026-12-09 | 2026-12-08 | 2025-07-08 | 2024-07-24, discontinued |\n\nSources: [PowerSync pricing](https://www.powersync.com/pricing), [PowerSync Flutter web](https://docs.powersync.com/client-sdks/frameworks/flutter-web-support), [conflicts](https://docs.powersync.com/usage/lifecycle-maintenance/handling-update-conflicts), [local-only usage](https://docs.powersync.com/client-sdks/advanced/local-only-usage), [Brick score](https://pub.dev/packages/brick_offline_first_with_supabase/score), [Electric writes guide](https://electric.ax/docs/guides/writes), [Flutter offline-first pattern](https://docs.flutter.dev/app-architecture/design-patterns/offline-first).\n\nPowerSync details that affect the choice:\n- The free tier allows 2 GB synced, 500 MB hosted and 50 peak clients, and deactivates an instance after more than 7 days without deploys or connections.\n- Web uses a single connection with no concurrency, and `dart run powersync:setup_web` must be re-run after every SDK upgrade.\n- From 2.2.0, OPFS works without COOP/COEP headers.\n\n**Recommendation: Drift + custom sync queue.** It is the only option that is free, has no service dependency, is not labelled beta on web, and makes Demo Mode identical to production with the sync engine off. The cost is that the team owns the sync code. Keep it small:\n- client-generated UUID primary keys and idempotent upserts;\n- an `outbox` table written in the same transaction as each change;\n- server-set `updated_at` and soft-delete tombstones;\n- a per-table pull cursor;\n- row-level last-write-wins on the server timestamp.\n\nPut it behind a `SyncEngine` interface. PowerSync is the fallback if real-time multi-user collaboration or partial sync of large datasets becomes a requirement; `drift_sqlite_async` 0.3.1 lets the Drift query layer stay.\n\n## 4. Drift on web\n\nFrom the [drift web docs](https://drift.simonbinder.eu/platforms/web/):\n- Put `sqlite3.wasm` and the compiled drift worker in `web/`, both from the same drift release as your `pubspec.lock` version. drift 2.32+ needs a sqlite3 3.x wasm.\n- With drift_flutter, pass `DriftWebOptions` with the two URIs.\n- `sqlite3.wasm` must be served as `Content-Type: application/wasm`.\n- COOP/COEP headers are optional. With them Chrome uses OPFS (`opfsLocks`); without them drift falls back to IndexedDB in a shared worker. Chrome on Android without headers is \"limited (not with multiple tabs)\". Firefox private windows fall back to IndexedDB or memory.\n- The headers can break popup-based sign-in such as Google Auth. Test before enabling.\n- The worker is compiled with dart2js regardless of how the app is compiled.\n\n**With the Flutter Wasm build:** the docs page does not say. The evidence is indirect: changelog fixes for apps compiled with dart2wasm (2.25.1, 2.28.2) and pub.dev's wasm-ready tag on drift and drift_flutter. Treat it as likely and confirm with a smoke test on day one.\n\n## 5. Riverpod 3, go_router, freezed\n\n**Riverpod 3** ([what's new](https://riverpod.dev/docs/whats_new))\n- Automatic retry with backoff (up to 10 attempts; disable with a `retry` callback returning null).\n- Providers pause when their widgets are off-screen.\n- One `Ref` type; `AutoDispose` and `Family` notifier variants merged into `Notifier`.\n- `StateProvider`, `StateNotifierProvider` and `ChangeNotifierProvider` moved to `legacy.dart`.\n- Errors are wrapped in `ProviderException`; update filtering uses `==`.\n- Testing: `ProviderContainer.test`, `overrideWithBuild`.\n- [Offline persistence](https://riverpod.dev/docs/concepts2/offline) is experimental, defaults to a 2-day cache, and the official riverpod_sqflite has no web support.\n- [Mutations](https://riverpod.dev/docs/concepts2/mutations) are experimental: \"the API may change in a breaking way without a major version bump\".\n- 3.2.0 deprecated `family.overrideWith` in favour of `overrideWith2`; 3.5.0 deprecated `Ref.exist`.\n\n**go_router 18.2.1** ([changelog](https://pub.dev/packages/go_router/changelog))\n- `StatefulShellRoute` keeps per-tab navigation state; 18.1.x fixed branch preservation and the system back button.\n- Typed routes via go_router_builder 4.5.5, which now reports duplicate route paths at build time.\n- Major-version steps: 15.0 URLs case sensitive; 16.0 `GoRouteData` mixin API; 17.0 ShellRoute notifies root observers; 18.0 material_ui.\n- Create the `GoRouter` once, not inside `build`.\n\n**freezed** ([changelog](https://pub.dev/packages/freezed/changelog))\n- 3.0 (2025-02-25): \"mixed mode\" (ordinary constructors alongside factory syntax), `extends` support, non-constant defaults through a parameterised `MyClass._()`. 3.1.0 added `when` / `map` back.\n- 4.0 (2026-08-22): primary constructors supported; `final` inside constructor parameters is no longer accepted because Dart 3.13 removed that syntax, so `@unfreezed` can no longer define immutable fields that way.\n\n## 6. Testing\n\n- **Goldens across platforms.** Text rasterises differently per OS. [alchemist 0.15.0](https://pub.dev/packages/alchemist) produces CI goldens with the Ahem font and text as coloured squares, identical on any host, plus readable per-platform goldens for local use. Commit only `goldens/ci`. Tests carry a `golden` tag (`flutter test --tags golden`). 0.15.0 requires material_ui.\n- **integration_test on web** ([docs, updated 2026-09-29](https://docs.flutter.dev/testing/integration-tests)): start `chromedriver --port=4444`, then `flutter drive --driver=test_driver/integration_test.dart --target=integration_test/app_test.dart -d chrome`, or `-d web-server` for headless. Linux desktop tests need `xvfb-run`. Android can run on Firebase Test Lab as instrumentation tests.\n- **Patrol 4.12.0** adds web screenshots and per-test Android coverage.\n- **Coverage.** [very_good_cli 1.8.0](https://cli.vgv.dev/docs/commands/test): `very_good test --coverage --min-coverage 90 --exclude-coverage '**/*.g.dart **/*.freezed.dart'`, or set `exclude_coverage` in `very_good.yaml`. coverde 0.5.0 filters and checks an existing `lcov.info`.\n\n## 7. Android\n\n- **Play target API** ([requirements](https://developer.android.com/google/play/requirements/target-sdk)): since 31 August 2026 new apps and updates must target API 36. Flutter 3.50's default `targetSdkVersion` is 36.\n- **Flutter 3.50.4 defaults** ([FlutterExtension.kt](https://raw.githubusercontent.com/flutter/flutter/3.50.4/packages/flutter_tools/gradle/src/main/kotlin/FlutterExtension.kt), [gradle_utils.dart](https://raw.githubusercontent.com/flutter/flutter/3.50.4/packages/flutter_tools/lib/src/android/gradle_utils.dart)): compileSdk 36, targetSdk 36, minSdk 24, NDK 28.2.13676358, AGP 9.3.1, Gradle 9.5.0, KGP 2.4.20, Java 17. Max known AGP is 9.4.\n- **Minimums** ([guide](https://docs.flutter.dev/release/breaking-changes/android-build-tool-minimum-versions)): AGP 9.1.1, Gradle 9.3.1, KGP 2.4.10, JDK 17. AGP 10 fails validation. Templates ship `android.builtInKotlin=false` and `android.newDsl=false`.\n- **Plugin-driven override.** flutter_local_notifications 23 requires `compileSdk = 37` and core library desugaring. AGP 9.1.1+ supports compileSdk 37.\n- **16 KB pages** ([guide](https://developer.android.com/guide/practices/page-sizes)): required for apps targeting Android 15+. The page says non-compliant updates are blocked from 1 February 2027. AGP 8.5.1+ with NDK r28+ is compliant by default, which the Flutter 3.50 template satisfies. Third-party `.so` files are the remaining risk: check with `zipalign -c -P 16 -v 4 app.apk` or `check_elf_alignment.sh`.\n- **Linux CI packages for an AAB.** JDK 17, then `sdkmanager \"cmdline-tools;latest\" \"platform-tools\" \"platforms;android-36\" \"build-tools;36.0.0\" \"ndk;28.2.13676358\"` plus CMake, and `platforms;android-37` if a plugin needs it. Run `flutter doctor --android-licenses`, then `flutter build appbundle` (output `build/app/outputs/bundle/release/app.aab`). Flutter's [Android setup page](https://docs.flutter.dev/platform-integration/android/setup) lists the component names but not versions. Build Tools 36.0.0 is the default shown for AGP 9.5; I could not read the AGP 9.3 table.\n\n## Housekeeping\n\nThe brief said not to write files. I created three throwaway helper scripts in the session scratchpad to query pub.dev and deleted them before finishing; nothing was written to the repository.",
+ "not_confirmed": "Nothing was built or run; these points need the checks listed.\n\n1. Drift under `flutter build web --wasm`: the drift web docs never mention dart2wasm. Support is inferred from changelog fixes and pub.dev's wasm-ready tag. Confirm by building a one-table app with `--wasm` and logging `WasmDatabaseResult.chosenImplementation` in Chrome, Safari and Firefox.\n2. Wasm compatibility of supabase_flutter, sentry_flutter, posthog_flutter, passkeys, flutter_local_notifications and super_drag_and_drop: pub.dev flags them not wasm-ready, while supabase_flutter's changelog claims full Wasm support. flutter_riverpod 3.5.0 is listed as not supporting Web because of a flutter_test import. Confirm by running `flutter build web --wasm` and reading the dry-run output.\n3. Exact drift release asset names (sqlite3.wasm, drift_worker.js): the GitHub releases page was blocked from this session. Check https://github.com/simolus3/drift/releases for the tag matching pubspec.lock.\n4. Removal date of package:flutter/material.dart: no date or version is published. Watch the breaking-changes page each quarter.\n5. Official Liquid Glass status: the last official statement read is the 9 September 2026 post. Flutter issue 170310 could not be opened; a secondary source said it was still open in October 2026. Check the issue and the cupertino_ui changelog.\n6. Dart macros cancellation (January 2025) was seen only in a search snippet. Augmentations are absent from the 3.12 to 3.14 posts; I found no statement that they shipped.\n7. 16 KB enforcement date: the Android page read today says 1 February 2027 for updates. Search snippets mention earlier dates (1 November 2025, May 2026) that I did not verify. Which Flutter version first shipped a 16 KB-aligned engine is also not confirmed. Check the Play Console policy status page and run zipalign on a release build.\n8. Android SDK package versions for AGP 9.3.1: Build Tools 36.0.0 and NDK 28.2.13676358 were read on the AGP 9.5 page only, and the CMake version was not found. Run `flutter doctor -v` and one CI build with licences accepted to see what AGP requests.\n9. Google Play's 2027 target API requirement (presumably API 37) is not yet on the requirements page.\n10. PowerSync: running without calling connect() for local-only use is from a search snippet; the page I read covers Table.localOnly only. The PowerSync Service root LICENSE file showed Apache 2.0 text, but per-package licences were not checked. Flutter web under `--wasm` is not documented.\n11. Freezed 3's requirement to mark factory-style classes `abstract` or `sealed` was not re-read today; the changelog examples use `sealed class`. See the freezed migration guide.\n12. Whether `flutter test integration_test` can target a browser, and whether integration tests run against a Wasm build, is not stated in the docs. Only the flutter drive + chromedriver route is documented.\n13. The Flutter 3.50 template settings.gradle.kts could not be fetched (404 at the guessed path); AGP/Gradle/KGP defaults come from gradle_utils.dart and the migration guide. Run `flutter create` on 3.50.4 and inspect the android/ folder.\n14. purchases_flutter 12.6.1 was published today (2026-12-24); it has had no soak time."
+}

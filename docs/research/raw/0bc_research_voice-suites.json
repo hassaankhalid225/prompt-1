@@ -1,0 +1,1650 @@
+{
+ "themes": [
+  {
+   "theme": "WANT #1 - A real human who answers quickly (founder-level or named-agent support)",
+   "kind": "want",
+   "distinct_sources_count": 45,
+   "summary": "The single most common reason for a 5-star review across Plutio, Bonsai, Moxie, HoneyBook and FreshBooks is not a feature: it is that a person answered fast, followed up and fixed the bug. Plutio reviewers repeatedly name the founder and forgive bugs because of it; Bonsai reviewers name agents and one explicitly values 'no unhelpful AI support'. One Bonsai reviewer wished for immediate messaging support. This is the mirror image of HATE #1.",
+   "sources": [
+    {
+     "source_name": "Trustpilot - Plutio (default page)",
+     "url": "https://www.trustpilot.com/review/plutio.com",
+     "source_date": "Oct 15 - Nov 17, 2026",
+     "paraphrase": "16 reviewers (Patrick Healy US, Come & Communicate ES, Blaire SG, Kristoffer Janer PH, Sarrah Dinulos PH, Rajesh IN, Devin Price US, David GB, Benedikt Hain DE, Manuel Gick DE, Manuel Marchal AT, Dave US, RJ Wise US, Katie Browder-Person US, Martin CH, Carly Cais US) praise fast, personal support, often naming the founder; fixes shipped in under 24 hours; several say they accept release hiccups because of it. Carly Cais still rates support 3/5 for occasional slow replies.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - Bonsai (default page)",
+     "url": "https://www.trustpilot.com/review/hellobonsai.com",
+     "source_date": "Jun 1 - Dec 11, 2026",
+     "paraphrase": "18 reviewers (Sherry Moore, ilse, William, Joshua Beal, ManifestFTS.com, Mary Cheeseman, Elisabet Pardo IE, Jeffrey Manderville, Aminah Challenger, Anita GB, Leanne Shear, Richard Van De Water, Krissy ZA, James Jackson Sr, JM, Fly Free by Sophia, TG NO, Julianne Gauron) centre their review on prompt, patient human help; Sherry Moore values that it was not unhelpful AI support; Julianne Gauron wished for immediate messaging support.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - Moxie (default page)",
+     "url": "https://www.trustpilot.com/review/withmoxie.com",
+     "source_date": "Aug - Dec 2026",
+     "paraphrase": "4 reviewers (Sarae's Signature Solutions, Ron Koch GB, Kari CA, Keith US) praise quick customer service and onboarding help.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - HoneyBook (page 6, mixed stars)",
+     "url": "https://www.trustpilot.com/review/honeybook.com?page=6",
+     "source_date": "Jul - Aug 2026",
+     "paraphrase": "4 reviewers (Marissa Campbell, Black Pepper Photography LLC, Amanda Stevens, Richard) say support is responsive and listens, via both AI and real people.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - FreshBooks (summary panel on low-star page)",
+     "url": "https://www.trustpilot.com/review/freshbooks.com?stars=1&stars=2",
+     "source_date": "Jan - Jul 2026",
+     "paraphrase": "3 reviewers (Tracey, Robert, Chris P) rate highly because helpline/tech support staff were friendly, quick and patient, even though the software can be confusing.",
+     "how_seen": "page-read"
+    }
+   ]
+  },
+  {
+   "theme": "WANT #2 - One place for the whole client flow: inquiry -> proposal -> contract/e-sign -> invoice -> payment, replacing several subscriptions",
+   "kind": "want",
+   "distinct_sources_count": 36,
+   "summary": "Happy users of every suite describe the same job: send a proposal/contract, get it signed, collect the payment and keep the history in one place, instead of stitching Calendly, a doc signer, a spreadsheet and an invoicing app together. Several say consolidation saved money. Dubsado App Store reviewers credit it with higher closing rates and income (self-reported).",
+   "sources": [
+    {
+     "source_name": "Trustpilot - HoneyBook (page 6 and 3-star page)",
+     "url": "https://www.trustpilot.com/review/honeybook.com?page=6",
+     "source_date": "Jul - Aug 2026 (Lauren: Oct 31, 2025 on ?stars=3)",
+     "paraphrase": "9 reviewers: Garrett Swanson (send contracts fast, collect signatures and payments), Hitman DDub (business affairs in one place), Laura Smith (replaced Calendly, Kajabi and a signing tool for scheduling, proposals and payments), Caroline Langdon (onboarding through monthly invoices), Brittany Blake, HJ, Molly Grunewald (new gallery consolidates tools and saves money), Hello Gorgeous Flowers CA (templates and workflows), Lauren (easy creation of contracts and invoices).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Apple App Store - HoneyBook reviews",
+     "url": "https://apps.apple.com/us/app/honeybook-client-management/id1104772757?see-all=reviews",
+     "source_date": "2019 - 2023 (old)",
+     "paraphrase": "3 reviewers (a user since 2015, event venue owner Butterfly Kisses Pavilion, wedding florist SnapdragonBB) value digital contracts, message history, payment reminders and using it daily instead of spreadsheets.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "TrustRadius - HoneyBook reviews",
+     "url": "https://www.trustradius.com/products/honeybook/reviews",
+     "source_date": "May - Oct 2021",
+     "paraphrase": "2 reviewers (an executive, a founder/creative director) praise templates, contract execution with signatures, proposals with custom payment schedules and a pipeline view.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - Bonsai (default page) and Product Hunt - Bonsai",
+     "url": "https://www.trustpilot.com/review/hellobonsai.com",
+     "source_date": "Feb - Dec 2026 (Product Hunt review about 2 years old: https://www.producthunt.com/products/bonsai/reviews)",
+     "paraphrase": "6 reviewers: Preeti Gupta (multi-currency invoices, contracts, time tracking), ManifestFTS.com (projects, proposals, invoicing and tax buckets in one place), Krissy ZA (all-in-one hub), Fly Free by Sophia (contracts, payments, client portal for onboarding), Joshua Beal (CRM plus estimate/contract templates), and agency owner Jaimz Hodge on Product Hunt (critical for invoicing and project management).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - Moxie (default page)",
+     "url": "https://www.trustpilot.com/review/withmoxie.com",
+     "source_date": "Feb - Nov 2026",
+     "paraphrase": "5 reviewers: Rhi (10+ year agency owner, right fit for freelancers and agencies), Bob (everything in one place), Tyler (only tool built for a solo operator to run the business without extras), Nully (matches competitors at a lower price), Zacchaeus (wide-ranging, reasonably priced).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - Plutio (default page)",
+     "url": "https://www.trustpilot.com/review/plutio.com",
+     "source_date": "Oct 2026",
+     "paraphrase": "5 reviewers: Carol Nogueira (time tracking, contracts, proposals, invoices, scheduling in one), Tyler Nix (consolidated several subscriptions at lower cost), Manuel Marchal AT, Katie Browder-Person (run the office in one place), Stefano Lazzari IT (client-centred, beyond a CRM).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Dubsado - Trustpilot and Apple App Store",
+     "url": "https://apps.apple.com/us/app/dubsado/id6447585549?see-all=reviews",
+     "source_date": "Jul 2024 - Apr 2025 (Trustpilot: Carlos PL, Apr 7, 2025, https://www.trustpilot.com/review/dubsado.com)",
+     "paraphrase": "5 reviewers: Carlos (team onboarded several clients smoothly, workflows save time), J.D. Antell (used to lose projects doing it by hand; income nearly doubled, self-reported), bridal hairstylist smshourds, photographer TinaR901, a wedding-industry user who says clients like the portals.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - Wave (4-5 star page)",
+     "url": "https://www.trustpilot.com/review/waveapps.com?stars=4&stars=5",
+     "source_date": "Jun 5, 2026",
+     "paraphrase": "Chris Roche: works well for invoices, payments, estimates and signed contracts for a small family business.",
+     "how_seen": "page-read"
+    }
+   ]
+  },
+  {
+   "theme": "WANT #3 - Simple and quick to set up (usable in hours, understandable by non-bookkeepers)",
+   "kind": "want",
+   "distinct_sources_count": 23,
+   "summary": "People choose and praise tools that are easy to figure out and reject 'complicated apps'. Wave wins loyalty from one-person businesses for this; Moxie and Bonsai switchers cite setup in hours. Hacker News freelancers go further and prefer a spreadsheet plus a PDF.",
+   "sources": [
+    {
+     "source_name": "Trustpilot - Wave (4-5 star page)",
+     "url": "https://www.trustpilot.com/review/waveapps.com?stars=4&stars=5",
+     "source_date": "May - Dec 2026",
+     "paraphrase": "12 reviewers (Stephen, Joseph B, Geraldine Simpson, Cesar MX, Renee Brewer, Michael, Scott Wilson, david, ALEXANDRA, Tere, Dynamic Construction, Catherine) say it is easy, intuitive, fine for non-bookkeepers and one-person businesses; Renee Brewer chose it over complicated apps and rising monthly fees; Michael found it easier than QuickBooks and FreshBooks.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - HoneyBook (page 6)",
+     "url": "https://www.trustpilot.com/review/honeybook.com?page=6",
+     "source_date": "Jul - Aug 2026",
+     "paraphrase": "3 reviewers (Senithia Martin, Brandon Woelfel, Laura Smith) praise intuitive, user-friendly layout and ease of use.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - Moxie (default page)",
+     "url": "https://www.trustpilot.com/review/withmoxie.com",
+     "source_date": "Sep - Oct 2026",
+     "paraphrase": "3 reviewers: Keith (moved from a complicated platform and was set up in hours), Robert (easy and intuitive), Nelly (easy to use).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - Indy (5-star filter)",
+     "url": "https://www.trustpilot.com/review/weareindy.com?stars=5",
+     "source_date": "May 19, 2026",
+     "paraphrase": "Ruiying Chen: good product, simpler to use than similar platforms (the only 5-star review shown).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - Bonsai (default page)",
+     "url": "https://www.trustpilot.com/review/hellobonsai.com",
+     "source_date": "Jun - Sep 2026",
+     "paraphrase": "3 reviewers: Travis (easy; timer starts before all details are entered), Julianne Gauron (easy setup, simpler than Sprout Studio), Krissy (intuitive).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Hacker News - Ask HN: An invoicing platform specifically for Freelancers",
+     "url": "https://news.ycombinator.com/item?id=42607269",
+     "source_date": "Jan 6, 2025",
+     "paraphrase": "Solo freelancers gregjor, csomar and mariakolumbet say they want minimal friction: a spreadsheet or a simple PDF with a few fields; the proposed feature list felt overwhelming.",
+     "how_seen": "page-read"
+    }
+   ]
+  },
+  {
+   "theme": "WANT #4 - A mobile app that can do the real work (parity with web), not a companion",
+   "kind": "want",
+   "distinct_sources_count": 23,
+   "summary": "Users like approving, countersigning and checking projects from the phone, and complain when the app is a cut-down companion: missing features, needing to switch between phone browser, app and laptop to send one invoice, features only on the website, outdated Android builds. Most App Store reviews found are old (2019-2024); the Trustpilot ones are 2025-2026.",
+   "sources": [
+    {
+     "source_name": "Trustpilot - HoneyBook (1-2 star pages 1, 2, 6 and 3-star page)",
+     "url": "https://www.trustpilot.com/review/honeybook.com?stars=1&stars=2",
+     "source_date": "Jan 2024 - Dec 2026",
+     "paraphrase": "5 reviewers: Cynthia Nguyen (Nov 2026: sending an invoice from a template needed a phone browser, the app and a laptop), Light U (gaps between desktop and mobile), A B CA (limited app), Toast It (device limitations), Benjamin Williams (iPad invoicing app confusing).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "HoneyBook Community - 'HB, I love you, but can we stop changing things that arent broken?'",
+     "url": "https://community.honeybook.com/talk-product-7/hb-i-love-you-but-can-we-stop-changing-things-that-arent-broken-5183",
+     "source_date": "May 16, 2025 (replies to Jul 2026)",
+     "paraphrase": "Original poster lists mobile fund transfers and frequent app glitches among her complaints.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Apple App Store - HoneyBook reviews",
+     "url": "https://apps.apple.com/us/app/honeybook-client-management/id1104772757?see-all=reviews",
+     "source_date": "2020 - 2023 (old)",
+     "paraphrase": "3 reviewers: malf84 (mobile app is a limited companion; cannot edit automations), Butterfly Kisses Pavilion (some features need desktop), SnapdragonBB (wants to add photos from the app).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "TrustRadius - HoneyBook reviews",
+     "url": "https://www.trustradius.com/products/honeybook/reviews",
+     "source_date": "Jun 10, 2021",
+     "paraphrase": "A CEO reviewer says the mobile app is still developing and less capable than the web version.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Apple App Store - Dubsado reviews",
+     "url": "https://apps.apple.com/us/app/dubsado/id6447585549?see-all=reviews",
+     "source_date": "Jul 2024 - 2025",
+     "paraphrase": "5 reviewers: BbonnetE (many website features missing; invoices sometimes fail to appear), BFelsen (countersigning and scheduling without a laptop), sharpshooter.photo (checking projects while travelling), Trrww12 (mobile access and watch notifications), reeree_0808 (likes notifications, awaits upgrades).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "G2 - Dubsado reviews (older reviews complaining there was no app)",
+     "url": "https://www.g2.com/products/dubsado/reviews",
+     "source_date": "not confirmed (older reviews)",
+     "paraphrase": "Search result text shows older reviewers saying there was no app and the website was hard to use on a phone or tablet. Page itself returned 403.",
+     "how_seen": "search-snippet only"
+    },
+    {
+     "source_name": "Apple App Store - FreshBooks reviews",
+     "url": "https://apps.apple.com/us/app/freshbooks-invoicing-app/id1052884030?see-all=reviews",
+     "source_date": "2019 - 2022 (old)",
+     "paraphrase": "3 reviewers: Badbluesman (not nearly as good as desktop), Grandpuhbah (less functionality than desktop and buggy), jo2jo (no settings in app, slow startup).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - Wave (summary panel)",
+     "url": "https://www.trustpilot.com/review/waveapps.com?stars=1&stars=2",
+     "source_date": "May 30, 2026",
+     "paraphrase": "Petrea likes receipt scanning but wants all functions in the app, not only on the website.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - Moxie, Bloom, Bonsai (one review each)",
+     "url": "https://www.trustpilot.com/review/withmoxie.com?stars=1&stars=2&stars=3",
+     "source_date": "Jun 2023 - Sep 2026",
+     "paraphrase": "Moxie: Chanequa paid for Pro but the app did not work (company said she was on the outdated Android app). Bloom (https://www.trustpilot.com/review/bloom.io): DC Sabers GB says clients on the mobile portal were prompted to download the full app. Bonsai (https://www.trustpilot.com/review/hellobonsai.com?stars=1&stars=2&stars=3): Nick GB could not get a secure PIN and uninstalled the app.",
+     "how_seen": "page-read"
+    }
+   ]
+  },
+  {
+   "theme": "WANT #5 - Follow-ups, reminders and recurring billing that run themselves",
+   "kind": "want",
+   "distinct_sources_count": 20,
+   "summary": "Automated follow-ups and payment reminders are described as saving an employee or 10-12 hours a week (self-reported). Advice posts converge on a fixed reminder cadence (before due date, +1, +7, +14, +21/30 days). Gaps people name: weak follow-up on unanswered inquiries, no automatic statement with a past-due reminder. Caveat: a long-time solo dev on HN says he has never needed payment reminders.",
+   "sources": [
+    {
+     "source_name": "Trustpilot - HoneyBook (page 6, 1-2 star page 4, 3-star page)",
+     "url": "https://www.trustpilot.com/review/honeybook.com?page=6",
+     "source_date": "Jun 2025 - Sep 2026",
+     "paraphrase": "7 reviewers: Laura Smith (automated follow-ups), Amanda Stevens (automations return personal time), India (saves 10-12 hours a week, avoids a virtual assistant), Amanda Zerr (automations save the equivalent of an employee), Caroline Langdon, Clay Mabbitt (2 stars but likes automated billing and reminders), Venue Manager (3 stars: not effective for following up on inquiries, weak communication tracking).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "TrustRadius - HoneyBook reviews",
+     "url": "https://www.trustradius.com/products/honeybook/reviews",
+     "source_date": "May - Jun 2021",
+     "paraphrase": "3 reviewers praise automatic reminders, automated workflows and 'automating the things I hate' (follow-ups and billing).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Apple App Store - HoneyBook (2019 review)",
+     "url": "https://apps.apple.com/us/app/honeybook-client-management/id1104772757?see-all=reviews",
+     "source_date": "Sep 20, 2019",
+     "paraphrase": "Long-time user praises payment reminders and message history.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Dubsado - Trustpilot and App Store",
+     "url": "https://apps.apple.com/us/app/dubsado/id6447585549?see-all=reviews",
+     "source_date": "Feb - Apr 2025",
+     "paraphrase": "3 reviewers (Carlos PL on Trustpilot, J.D. Antell, a long-time wedding-industry user) say workflows automate most of the business and save a lot of time.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - Wave (summary panel)",
+     "url": "https://www.trustpilot.com/review/waveapps.com?stars=1&stars=2",
+     "source_date": "May 28, 2026",
+     "paraphrase": "Anthony wants a statement sent automatically when he requests past-due bills instead of a manual step.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "DEV Community - 'The real cost of late client payments' (links to products, partly promotional)",
+     "url": "https://dev.to/abdullahbaig/the-real-cost-of-late-client-payments-and-how-to-stop-absorbing-it-1a4i",
+     "source_date": "Jul 27, 2026",
+     "paraphrase": "Every follow-up email is unpaid admin; proposes automated reminder on day 1, personal follow-up day 7-14, formal notice day 21-30, pause work after 30.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "DEV Community - Landolio (UK template seller, promotional)",
+     "url": "https://dev.to/landolio/the-awkward-truth-about-chasing-unpaid-invoices-and-a-script-that-fixes-it-50o6",
+     "source_date": "Mar 25, 2026",
+     "paraphrase": "Freelancers stop chasing after one or two emails because it feels awkward; recommends a reminder the day before due, then +1, +7, +14, +21 with escalating wording.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Hacker News - Ask HN: Freelancer's Dilemma - Client Won't Pay Despite Clear Agreement",
+     "url": "https://news.ycombinator.com/item?id=40943343",
+     "source_date": "Jul 12, 2024",
+     "paraphrase": "Commenters advise a deadline letter, calendaring the follow-up and moving on rather than stewing.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Indie Hackers post and IPSE article (pages returned 403 / not opened)",
+     "url": "https://www.indiehackers.com/post/why-freelancers-get-paid-late-it-s-not-the-clients-de4db536e9",
+     "source_date": "not confirmed",
+     "paraphrase": "2 items seen only as search text: an Indie Hackers post arguing follow-up is a system many freelancers do not have, and an IPSE article (https://www.ipse.co.uk/articles/why-freelancers-dont-get-paid-and-what-you-can-actually-do-about-it) recommending escalating reminders.",
+     "how_seen": "search-snippet only"
+    }
+   ]
+  },
+  {
+   "theme": "WANT #6 - Predictable pricing with a cheap tier that is complete; price locks that are honoured",
+   "kind": "want",
+   "distinct_sources_count": 20,
+   "summary": "People ask for more tiers (basic / mid / advanced) so they do not pay for modules they never use, praise tools where the cheapest plan feels complete, and move when a competitor runs a sale. Free or basic plans are valued by new one-person businesses.",
+   "sources": [
+    {
+     "source_name": "Trustpilot - HoneyBook (1-2 star pages 1 and 4, 3-star page)",
+     "url": "https://www.trustpilot.com/review/honeybook.com?stars=1&stars=2",
+     "source_date": "Jul 2025 - Aug 2026",
+     "paraphrase": "4 reviewers: AT (wants more subscription tiers), Jamie (wants a tiered basic plan), Michele (wants basic, mid and advanced tiers), Now Sanchez (a simpler plan made the cost manageable).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "HoneyBook Community - 'Disappointed by recent price hikes'",
+     "url": "https://community.honeybook.com/business-talk-46/disappointed-by-recent-price-hikes-a-tough-blow-for-small-businesses-4320",
+     "source_date": "Jan 21, 2025",
+     "paraphrase": "Small business owner asks for transparent communication and tiered pricing for smaller budgets.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - Moxie (default page)",
+     "url": "https://www.trustpilot.com/review/withmoxie.com",
+     "source_date": "Oct - Dec 2026",
+     "paraphrase": "4 reviewers: Nully (affordable alternative with yearly discount), Sarae's Signature Solutions (cheapest tier feels complete), Zacchaeus (reasonably priced), Nelly (good value for the plan price).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - Plutio (default page)",
+     "url": "https://www.trustpilot.com/review/plutio.com",
+     "source_date": "Oct 2026",
+     "paraphrase": "2 reviewers: Tyler Nix (lower cost after consolidating), Carly Cais (likes the price, 5/5 for value).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - Wave (4-5 star page)",
+     "url": "https://www.trustpilot.com/review/waveapps.com?stars=4&stars=5",
+     "source_date": "May - Dec 2026",
+     "paraphrase": "5 reviewers: Stephen (basic plan suits new businesses that do not need paid extras), Renee Brewer (avoided rising monthly fees), Steinworks (affordable for a one-person business), a customer (range from no-fee to advanced), another customer (used free for years; cannot afford the now-paid bank connection).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - Dubsado",
+     "url": "https://www.trustpilot.com/review/dubsado.com",
+     "source_date": "Nov 8, 2026",
+     "paraphrase": "Mike: a good CRM for the price (title only shown).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "HoneyBook Community - 'Other CRMs'",
+     "url": "https://community.honeybook.com/honeybook-product-talk-7/other-crm-s-4051",
+     "source_date": "Dec 10, 2024 - Jan 3, 2025",
+     "paraphrase": "Members compare alternatives on price: one switched to Dubsado on a half-price annual sale plus promo code; another eyes a tool with a free tier.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - Indy",
+     "url": "https://www.trustpilot.com/review/weareindy.com",
+     "source_date": "Sep 2025 - Mar 2026",
+     "paraphrase": "2 reviewers (Brandon Begle, Matthew Davis CA) bought on a written price lock and left when it was not honoured at renewal.",
+     "how_seen": "page-read"
+    }
+   ]
+  },
+  {
+   "theme": "WANT #7 - Works where I live: my currency, my payment methods (bank transfer, e-transfer, Payoneer, Wise), my time zone and tax/e-invoice format",
+   "kind": "want",
+   "distinct_sources_count": 16,
+   "summary": "Outside the US the request is not a fancier processor but flexibility: choose the invoice currency per client, offer non-card options, keep time zones and week-start right, and produce locally compliant invoices. Pakistani and Nigerian sources describe Stripe/PayPal being unavailable and Payoneer fees rising, so freelancers combine rails per client. Much of the regional how-to material found is vendor-written and is marked as such.",
+   "sources": [
+    {
+     "source_name": "HoneyBook Community - 'How to Charge Clients in Different Currencies'",
+     "url": "https://community.honeybook.com/money-talk-143/how-to-charge-clients-in-different-currencies-using-honeybook-4084",
+     "source_date": "Dec 15, 2024 - May 3, 2026",
+     "paraphrase": "Canadian member wants to pick invoice currency per client (USD/CAD, maybe GBP/EUR); staff say currency changes must go through support; a May 2026 reply with clients in several countries is considering switching platforms.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "HoneyBook Community - 'Expand Honeybook Outside the US and Canada'",
+     "url": "https://community.honeybook.com/talk-product-7/expand-honeybook-outside-the-us-and-canada-5304",
+     "source_date": "Jun 3, 2025",
+     "paraphrase": "Photographer moving from the US to the UK wants more time zone options and to keep years of setup; a community member suggests keeping a US bank account or a VPN as a workaround.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - Bonsai (default page)",
+     "url": "https://www.trustpilot.com/review/hellobonsai.com",
+     "source_date": "Feb 5, 2026",
+     "paraphrase": "Preeti Gupta values multi-currency invoices alongside contracts and time tracking.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "HoneyBook Community thread 5183 (reply by Kristen)",
+     "url": "https://community.honeybook.com/talk-product-7/hb-i-love-you-but-can-we-stop-changing-things-that-arent-broken-5183",
+     "source_date": "Sep 11, 2025",
+     "paraphrase": "Canadian member wants a non-credit-card option in templates because she collects e-transfers.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - HoneyBook (1-2 star pages 4 and 6)",
+     "url": "https://www.trustpilot.com/review/honeybook.com?stars=1&stars=2&page=6",
+     "source_date": "Aug 2023 - May 2025",
+     "paraphrase": "3 reviewers: Yeshuah (wants flexible options such as donation-only and Venmo links; page 4), a Canadian customer (clients cannot pay by other methods), Jonathan D (cannot force cash or cheque).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - Moxie (1-3 star page)",
+     "url": "https://www.trustpilot.com/review/withmoxie.com?stars=1&stars=2&stars=3",
+     "source_date": "Jun 2, 2023",
+     "paraphrase": "Carrie Ingley wants payment processing options beyond Stripe and PayPal.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Hacker News - Ask HN: How are you preparing for PEPPOL?",
+     "url": "https://news.ycombinator.com/item?id=42777669",
+     "source_date": "Jan 22, 2025",
+     "paraphrase": "EU small businesses facing mandatory B2B e-invoicing (Belgium) want free or cheap sending and receiving built into the tool they already use; per-invoice fees and access costs are resented. Some commenters are vendors.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Hacker News - Ask HN: An invoicing platform specifically for Freelancers",
+     "url": "https://news.ycombinator.com/item?id=42607269",
+     "source_date": "Jan 6, 2025",
+     "paraphrase": "A Europe-based ex-freelancer uses PayPal, Payoneer and Wise and wants integration with Upwork and Fiverr.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - FreshBooks (1-2 star page)",
+     "url": "https://www.trustpilot.com/review/freshbooks.com?stars=1&stars=2",
+     "source_date": "Dec 15, 2026",
+     "paraphrase": "UK reviewer ej reports the UK VAT report excludes a contractor expense category, creating a large discrepancy.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "The Express Tribune (Pakistan) - 'Tech experts seek alternative payment channels'",
+     "url": "https://tribune.com.pk/story/2545137/tech-experts-seek-alternative-payment-channels",
+     "source_date": "May 11, 2025",
+     "paraphrase": "Reports Payoneer started charging for previously free services and raised withdrawal fees by 50% (article's figure); the Pakistan Freelancers Association chair calls it unfair and asks for alternative gateways; PayPal is described as unavailable in Pakistan.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "DEV Community - collecting freelance payments in Nigeria",
+     "url": "https://dev.to/global-commerce-strategy/collecting-payment-for-freelance-work-in-nigeria-without-relying-on-stripe-5g3e",
+     "source_date": "May 22, 2026",
+     "paraphrase": "Author says PayPal is costly, Wise/Revolut unavailable or little used, a local processor is domestic-only, and built a custom flow on a local gateway's API. Reads partly promotional; zero comments.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Cashfree blog (vendor) - connecting freelance platforms to Indian bank accounts",
+     "url": "https://www.cashfree.com/blog/connecting-freelance-platforms-to-indian-bank-accounts/",
+     "source_date": "about Oct 2026 (page shows only '2 months ago')",
+     "paraphrase": "Vendor describes Indian freelancers losing margin to FX spread and wire fees (illustrative figures only) and needing remittance certificates (FIRC/e-FIRA) for tax and GST evidence.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Wise Pakistan blog and nsave guide (vendor pages, not opened)",
+     "url": "https://wise.com/pk/blog/payoneer-pakistan",
+     "source_date": "not confirmed",
+     "paraphrase": "Search text says Pakistan residents cannot open Wise accounts directly and that Stripe and PayPal receiving are not available to Pakistan-based individuals; typical route is Payoneer or bank details (second page: https://www.nsave.com/pakistan/get-paid-freelancer-pakistan-without-paypal). Not confirmed against official pages.",
+     "how_seen": "search-snippet only"
+    },
+    {
+     "source_name": "Skydo / Mint coverage of Indian freelancer payment costs (not opened)",
+     "url": "https://www.skydo.com/blog/freelance-payment-methods-india",
+     "source_date": "not confirmed (search text cites a Nov 2025 Mint piece)",
+     "paraphrase": "Search text says Indian freelancers lose a few percent per payment on bank transfers and more on PayPal/Stripe. Vendor-influenced, not confirmed.",
+     "how_seen": "search-snippet only"
+    }
+   ]
+  },
+  {
+   "theme": "WANT #8 - Better-fit leads and a working inquiry pipeline, not more proposals",
+   "kind": "want",
+   "distinct_sources_count": 16,
+   "summary": "On the acquisition side, freelancers say marketplaces are flooded with AI-written bids and that choosing the right jobs and getting referrals matters more than polishing proposals. One DEV author calls job-analysis/scoring tools 'underrated' (he is building one, so biased). Suite users want simple lead capture forms, inquiry tracking, leads kept separate from clients, and follow-up on unanswered inquiries. A Europe-based ex-freelancer asked for Upwork/Fiverr integration.",
+   "sources": [
+    {
+     "source_name": "DEV Community - 'I tried AI tools for freelancing'",
+     "url": "https://dev.to/mdrakibur179/i-tried-ai-tools-for-freelancing-heres-what-actually-helped-me-win-clients-2817",
+     "source_date": "Apr 23, 2026",
+     "paraphrase": "Proposal generators save time but cannot fix a bad job; tools that assess requirement clarity, budget fit, competition and hire likelihood changed how he picks jobs; he edits everything AI writes. Author says he is building his own scoring tool. One commenter agrees better jobs beat better proposals.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Vincent Schmalbach - 'Why no one reads your Upwork proposals anymore'",
+     "url": "https://www.vincentschmalbach.com/why-no-one-reads-your-upwork-proposals-anymore/",
+     "source_date": "May 7, 2026",
+     "paraphrase": "Developer argues clients see ranked previews and use AI shortlists, so opening lines and fit matter; advises narrow positioning, selective applying and channels beyond Upwork (referrals, outreach, content). Cites Upwork investor figures for falling active clients (about 872,000 in Q1 2024 to about 785,000 at end of 2025; I did not check the originals).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Hacker News - 'How to Freelance Now?'",
+     "url": "https://news.ycombinator.com/item?id=49856000",
+     "source_date": "Sep 26, 2026",
+     "paraphrase": "Senior dev cannot land platform gigs because AI-generated submissions flood clients; replies stress referrals, word of mouth, direct outreach and using platforms only to find leads; an agency owner who hires on Upwork suggests a short on-camera walkthrough to stand out.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Hacker News - 'Finding Remote Enterprise SW Consulting Leads: Non-US Resident Edition'",
+     "url": "https://news.ycombinator.com/item?id=43534185",
+     "source_date": "Mar 31, 2025",
+     "paraphrase": "India-based consultant says freelance platforms are a dead end and the network went cold; replies recommend a few LinkedIn messages a day, website lead generation and existing contacts.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - HoneyBook (page 6, 3-star page, 1-2 star page 4)",
+     "url": "https://www.trustpilot.com/review/honeybook.com?stars=3",
+     "source_date": "May 2025 - Sep 2026",
+     "paraphrase": "3 reviewers: Richard (recent updates help manage leads), Venue Manager (not effective as a sales tool for following up inquiries; no reporting), Yeshuah (wants an easier way to turn a template into a lead form).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "TrustRadius - HoneyBook reviews",
+     "url": "https://www.trustradius.com/products/honeybook/reviews",
+     "source_date": "May 2021 - Jan 2025",
+     "paraphrase": "3 reviewers list simple lead capture, client inquiry management and lead generation among the pros.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - Moxie (default and 1-3 star pages)",
+     "url": "https://www.trustpilot.com/review/withmoxie.com",
+     "source_date": "Nov 2024 - Dec 2026",
+     "paraphrase": "2 reviewers: Nicole wants contact-to-opportunity linking and social profile linking; Dustin complains leads are mixed with clients.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Hacker News - Ask HN: An invoicing platform specifically for Freelancers",
+     "url": "https://news.ycombinator.com/item?id=42607269",
+     "source_date": "Jan 6, 2025",
+     "paraphrase": "mariakolumbet wants integration with Upwork and Fiverr.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Apple App Store - Dubsado and HoneyBook (one review each)",
+     "url": "https://apps.apple.com/us/app/dubsado/id6447585549?see-all=reviews",
+     "source_date": "2017 - 2024",
+     "paraphrase": "Dubsado user Trrww12 says closing rate rose after switching CRMs (self-reported); HoneyBook user Youngmama501 (2017) says proposals help clients book faster.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Upwork resource - reasons you don't get jobs (vendor page, returned 403)",
+     "url": "https://www.upwork.com/resources/cant-get-jobs-on-upwork",
+     "source_date": "not confirmed",
+     "paraphrase": "Search text says Upwork lists generic proposals and over-reliance on AI drafts among reasons clients discard applications.",
+     "how_seen": "search-snippet only"
+    }
+   ]
+  },
+  {
+   "theme": "WANT #9 - Invoicing basics done flexibly: partial and split payments, editable schedules, discounts/coupons, PDF and bulk export, clear balances",
+   "kind": "want",
+   "distinct_sources_count": 16,
+   "summary": "A long tail of small, concrete invoice requests recurs: record a partial payment, split a payment across dates or cards, change an amount after sending, negative line items and coupon codes, give each split invoice its own dates, download a PDF after payment, bulk-download a year of invoices for tax, see outstanding balances and net amounts.",
+   "sources": [
+    {
+     "source_name": "Trustpilot - Indy",
+     "url": "https://www.trustpilot.com/review/weareindy.com",
+     "source_date": "Dec 8, 2026",
+     "paraphrase": "Tara Scheing: invoicing lacks basics such as recording partial payments.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - HoneyBook (3-star page, page 6, 1-2 star pages 1, 2 and 4)",
+     "url": "https://www.trustpilot.com/review/honeybook.com?stars=3",
+     "source_date": "May 2025 - Sep 2026",
+     "paraphrase": "7 reviewers: Lauren (cannot change amounts once set or split across cards/dates), Venue Manager (no reporting of outstanding balances), a venue customer (wants deposit then monthly schedule), Carla WK (no negative line items for discounts), Emm Esz (cannot get PDF invoices after payment), TM (net payment amounts not visible), Jamie Huff (invoice totals do not update).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "HoneyBook Community threads 5183 and 4068",
+     "url": "https://community.honeybook.com/talk-product-7/hb-i-love-you-but-can-we-stop-changing-things-that-arent-broken-5183",
+     "source_date": "Dec 2024 - Jul 2025",
+     "paraphrase": "2 threads: members ask for coupon/promo codes, recurring-invoice flexibility and discounts on specific services (second thread: https://community.honeybook.com/money-talk-143/honeybook-your-direct-competitors-have-begun-taking-your-users-4068).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - Bonsai (1-3 star page)",
+     "url": "https://www.trustpilot.com/review/hellobonsai.com?stars=1&stars=2&stars=3",
+     "source_date": "Oct - Dec 2025",
+     "paraphrase": "2 reviewers: Rosario Bugia DE (no bulk invoice download, 3-4 clicks per invoice, switched), Romy James ZA (downloading a year of invoices for tax is slow and broken).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - Plutio (both pages)",
+     "url": "https://www.trustpilot.com/review/plutio.com?stars=1&stars=2&stars=3",
+     "source_date": "May 2024 - Oct 2026",
+     "paraphrase": "2 reviewers: John GB (split invoices could not have their own issue and due dates), Manuel Marchal AT (PDF export issue, fixed quickly).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - Moxie (1-3 star page)",
+     "url": "https://www.trustpilot.com/review/withmoxie.com?stars=1&stars=2&stars=3",
+     "source_date": "Dec 12, 2024",
+     "paraphrase": "Jade CA: scheduler cannot add taxes; agreements cannot position signatures and dates flexibly.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Hacker News - invoicing platform thread",
+     "url": "https://news.ycombinator.com/item?id=42607269",
+     "source_date": "Jan 6, 2025",
+     "paraphrase": "csomar needs only a simple PDF invoice with a few fields.",
+     "how_seen": "page-read"
+    }
+   ]
+  },
+  {
+   "theme": "WANT #10 - Protection against late and non-payment: deposits, milestones, clear terms, late fees, stop-work rights",
+   "kind": "want",
+   "distinct_sources_count": 15,
+   "summary": "The job is 'get paid without awkwardness'. Practitioners recommend upfront deposits, milestone billing, specific due dates, late-fee clauses written into the contract, and withholding deliverables until final payment. Tool users ask for payment schedules and late-fee handling that clients can understand. Survey statistics on late payment were seen only as search text and are not confirmed.",
+   "sources": [
+    {
+     "source_name": "Hacker News - Freelancer's Dilemma: Client Won't Pay Despite Clear Agreement",
+     "url": "https://news.ycombinator.com/item?id=40943343",
+     "source_date": "Jul 12, 2024 (142 comments)",
+     "paraphrase": "Advice clusters on 50% or full upfront for new clients, milestones, retainers, late fees stated in the contract, pausing work at first delay, and not handing over code or access before final payment; chasing is described as months of stress.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "DEV Community - late client payments",
+     "url": "https://dev.to/abdullahbaig/the-real-cost-of-late-client-payments-and-how-to-stop-absorbing-it-1a4i",
+     "source_date": "Jul 27, 2026",
+     "paraphrase": "Recommends specific due dates instead of Net 30, a late-fee clause in every contract, deposits and milestone invoices. Links to products.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "DEV Community - Landolio",
+     "url": "https://dev.to/landolio/the-awkward-truth-about-chasing-unpaid-invoices-and-a-script-that-fixes-it-50o6",
+     "source_date": "Mar 25, 2026",
+     "paraphrase": "UK-focused: clear contract terms, invoice on completion, 50% upfront for new clients, cite statutory late-payment interest. Promotional for templates.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Indie Hackers posts on late-paying clients (pages returned 403)",
+     "url": "https://www.indiehackers.com/post/freelancers-of-ih-how-do-you-actually-deal-with-a-client-paying-late-or-never-55972ef40e",
+     "source_date": "not confirmed",
+     "paraphrase": "2 posts seen as search text only: chasing a late invoice is repetitive and awkward; a commenter was stuck chasing old money, slowing new work (second: https://www.indiehackers.com/post/why-freelancers-get-paid-late-it-s-not-the-clients-de4db536e9).",
+     "how_seen": "search-snippet only"
+    },
+    {
+     "source_name": "IPSE article and Remote blog (surveys, not opened)",
+     "url": "https://www.ipse.co.uk/articles/why-freelancers-dont-get-paid-and-what-you-can-actually-do-about-it",
+     "source_date": "2025 per search text, not confirmed",
+     "paraphrase": "2 items seen as search text only: IPSE says about one in three freelancers are paid late each year; Remote (https://remote.com/en-au/blog/reversing-late-payment-culture) says most freelancers have invoices paid late at least sometimes. Figures not confirmed against the pages.",
+     "how_seen": "search-snippet only"
+    },
+    {
+     "source_name": "Trustpilot - HoneyBook (page 6 and 3-star page)",
+     "url": "https://www.trustpilot.com/review/honeybook.com?page=6",
+     "source_date": "Oct 2025 - Aug 2026",
+     "paraphrase": "2 reviewers: a venue customer wants a deposit followed by monthly payments with the final due 30 days before the event; Lauren cannot split payments across cards or dates.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Product Hunt - Bonsai reviews",
+     "url": "https://www.producthunt.com/products/bonsai/reviews",
+     "source_date": "about 4 years ago (old)",
+     "paraphrase": "Kelly Kurtz: late-fee invoices showed a confusing breakdown to clients who paid late.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - Moxie, Plutio, Indy (one review each)",
+     "url": "https://www.trustpilot.com/review/withmoxie.com?stars=1&stars=2&stars=3",
+     "source_date": "May 2024 - Dec 2026",
+     "paraphrase": "Moxie: Julianne Baron finds payment plan setup unclear. Plutio (https://www.trustpilot.com/review/plutio.com?stars=1&stars=2&stars=3): John could not date split invoices separately. Indy (https://www.trustpilot.com/review/weareindy.com): Tara Scheing cannot record partial payments.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "HoneyBook Community thread 5183",
+     "url": "https://community.honeybook.com/talk-product-7/hb-i-love-you-but-can-we-stop-changing-things-that-arent-broken-5183",
+     "source_date": "May 16, 2025",
+     "paraphrase": "Requests instalment options (Afterpay/Klarna) and recurring-invoice flexibility.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "TrustRadius - HoneyBook",
+     "url": "https://www.trustradius.com/products/honeybook/reviews",
+     "source_date": "May 24, 2021",
+     "paraphrase": "Founder praises proposals and contracts with custom payment schedules and automatic reminders.",
+     "how_seen": "page-read"
+    }
+   ]
+  },
+  {
+   "theme": "HATE #1 - Support you cannot reach: chatbot first, no phone, tickets unanswered for days or weeks",
+   "kind": "hate",
+   "distinct_sources_count": 87,
+   "summary": "The most frequent complaint in everything read. Users describe bot-only entry points, chat tickets that auto-close, email-only support, waits of days to months, and no escalation when money or access is blocked. It is worst at Wave (waits up to 81 days reported by one reviewer) and Indy, and common at HoneyBook and Bonsai. Note the sample is skewed: I deliberately read low-star pages.",
+   "sources": [
+    {
+     "source_name": "Trustpilot - HoneyBook 1-2 star page 1",
+     "url": "https://www.trustpilot.com/review/honeybook.com?stars=1&stars=2",
+     "source_date": "Aug - Oct 2026",
+     "paraphrase": "7 reviewers (Kim Gibbs, Asia Junea, Light U, AT, Samuel Schuder, Geneva Kolb, Emm Esz): support feels automated, starts with a bot, is hard to reach, has no phone line, and is slow on bugs.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - HoneyBook 1-2 star page 2",
+     "url": "https://www.trustpilot.com/review/honeybook.com?stars=1&stars=2&page=2",
+     "source_date": "Feb - Jul 2026",
+     "paraphrase": "4 reviewers (Jodi Koch Peterman, The Charlie Horse, ant dog, Derrick Docks): slow chat-only support, email only, generic responses, poor communication.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - HoneyBook 3-star page",
+     "url": "https://www.trustpilot.com/review/honeybook.com?stars=3",
+     "source_date": "Oct 2025 - Sep 2026",
+     "paraphrase": "3 reviewers (Chelsea Walker, Melissa, Lavender): poor or not immediately available customer service, slow help centre.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - HoneyBook 1-2 star page 4",
+     "url": "https://www.trustpilot.com/review/honeybook.com?stars=1&stars=2&page=4",
+     "source_date": "May - Aug 2025",
+     "paraphrase": "9 reviewers (Ryan, Iurii, Daniel, Micky, Joshua, Emily, Carla WK, Kierra, Paybridge LLC): unhelpful or unsupportive service; no phone; chat tickets close if not answered within 4 hours (Micky); several contacts needed before the issue is understood.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - HoneyBook 1-2 star page 6",
+     "url": "https://www.trustpilot.com/review/honeybook.com?stars=1&stars=2&page=6",
+     "source_date": "Jan - Sep 2024",
+     "paraphrase": "4 reviewers (Glenda, Jonathan D, Marlene Balmaseda, Jacee Tucker): chat-only with slow email replies, no phone or person-to-person support.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Apple App Store and TrustRadius - HoneyBook",
+     "url": "https://apps.apple.com/us/app/honeybook-client-management/id1104772757?see-all=reviews",
+     "source_date": "2022 - 2023 (old)",
+     "paraphrase": "3 reviewers: JCuddy70 and dancerLS85 (App Store) and an administrator on TrustRadius (https://www.trustradius.com/products/honeybook/reviews, May 2022) describe unanswered phone lines, slow chat-only support and a poor support team.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - Bonsai 1-3 star page",
+     "url": "https://www.trustpilot.com/review/hellobonsai.com?stars=1&stars=2&stars=3",
+     "source_date": "Nov 2024 - Feb 2026",
+     "paraphrase": "10 reviewers (Mathilde Gauvain GB, Nick GB, Lauren Gibbons, Ariana, Tony Howell & Co., Matteo Bava, Cole Howard, RJ Harris, Hans, Mr Warren GB): unhelpful or condescending replies, email-only, automated answers, no real person, no phone.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - Moxie 1-3 star page",
+     "url": "https://www.trustpilot.com/review/withmoxie.com?stars=1&stars=2&stars=3",
+     "source_date": "Nov - Dec 2026",
+     "paraphrase": "2 reviewers: Mallory's two emails got no reply (company answered that it does not typically do email support; use live chat and an AI bot); Julianne Baron had long support exchanges without clear answers.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - Plutio (1-3 star page and default page) and Product Hunt",
+     "url": "https://www.trustpilot.com/review/plutio.com?stars=1&stars=2&stars=3",
+     "source_date": "Apr 2023 - Oct 2026 (Product Hunt reviews about 3 years old)",
+     "paraphrase": "10 reviewers: Angel Marcloid, shaun preece GB, Abigail Mygan, Seth, John (2024), MerTech SE, John (2023), Carly Cais (support 3/5), plus Kate S and Bostjan Klajnscak on Product Hunt (https://www.producthunt.com/products/plutio/reviews): no replies to email or chat, lost chats, week-long waits.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - Indy",
+     "url": "https://www.trustpilot.com/review/weareindy.com",
+     "source_date": "Nov 2024 - Dec 2026",
+     "paraphrase": "9 reviewers (Tara Scheing, Gabriela Calixto PH, Matthew Davis CA, Erika US, Brandon Begle, HeatherB GB, Ashley Whitehair GB, samjc, K Lafanette): emails, chat and social messages unanswered; chatbot never connects to a human; unresponsive for six months.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - Wave 1-2 star page",
+     "url": "https://www.trustpilot.com/review/waveapps.com?stars=1&stars=2",
+     "source_date": "Oct - Dec 2026",
+     "paraphrase": "16 reviewers (Damian Madden, Molly Patterson CA, KW, Matt Adams, Janelle H, Charlene, Daniel Wrigglesworth, ArchExplorer, Lori CA, Lau Ornchav, Nathanael Newton CA, Ascent Digital, Jonathon Book, Cyndi Collen, Lorencio Ballester CA, Innova Educational Services): no phone, only a bot, tickets unanswered for a month or more even on paid or expedited support.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - FreshBooks 1-2 star page",
+     "url": "https://www.trustpilot.com/review/freshbooks.com?stars=1&stars=2",
+     "source_date": "Jul - Dec 2026",
+     "paraphrase": "7 reviewers (Carol Reeve, Luke, David, an Australian reviewer, Jonathan, Steve Butler, Kari Naimon): unresolved tickets, support unreachable during an outage, increasingly automated support, no phone or chat.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - Bloom and App Store - Dubsado",
+     "url": "https://www.trustpilot.com/review/bloom.io",
+     "source_date": "Jun 2023 - Nov 2026",
+     "paraphrase": "3 reviewers: Anna Macneall AU and DC Sabers GB (Bloom: help desk takes days or weeks); Jonr80 (Dubsado App Store, https://apps.apple.com/us/app/dubsado/id6447585549?see-all=reviews: no ticket or status updates).",
+     "how_seen": "page-read"
+    }
+   ]
+  },
+  {
+   "theme": "HATE #2 - Bugs, outages and 'improvements' that break or remove things",
+   "kind": "hate",
+   "distinct_sources_count": 73,
+   "summary": "Glitches that happen in front of clients, slow pages, features removed or moved without notice, data reset after an upgrade, and multi-day outages. A cluster of FreshBooks reviews in December 2026 describes users locked out for days and unable to invoice. Even satisfied Plutio users mention uneven releases.",
+   "sources": [
+    {
+     "source_name": "Trustpilot - HoneyBook 1-2 star pages 1, 2, 4, 6",
+     "url": "https://www.trustpilot.com/review/honeybook.com?stars=1&stars=2",
+     "source_date": "Jun 2024 - Dec 2026",
+     "paraphrase": "19 reviewers. Page 1: Nick CA, EB, Light U, John Fuller, David Peak, Samuel Schuder, Chasidy Alvarez, Emm Esz, C. Reid (bugs, features and time tracking removed without notice, slow app, workflow links not advancing). Page 2: Sinead CA, dL, A B CA, Amelia Island Foodie, Jamie Huff, Nerissa Shelmidine (errors after nearly every update; services erased after an upgrade). Page 4: Iurii, Carla WK, Paybridge LLC. Page 6: Jonathan D (scheduler and integrations broken).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - HoneyBook 3-star page",
+     "url": "https://www.trustpilot.com/review/honeybook.com?stars=3",
+     "source_date": "Nov 2025 - Sep 2026",
+     "paraphrase": "6 reviewers (Chelsea Walker, a customer, Eva Allen, Audrey, Now Sanchez, Barbora): slow and quirky, frequent errors needing refreshes, items moved to legacy without warning, setup progress reverted.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "HoneyBook Community 5183, App Store and TrustRadius - HoneyBook",
+     "url": "https://community.honeybook.com/talk-product-7/hb-i-love-you-but-can-we-stop-changing-things-that-arent-broken-5183",
+     "source_date": "2023 - 2025",
+     "paraphrase": "3 items: community thread (stop changing what is not broken; emails landing in spam; removed features); App Store reviewer dancerLS85 (crashes, broken tabs); TrustRadius C-level reviewer (service declined after invoice and proposal updates).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - Bonsai 1-3 star page",
+     "url": "https://www.trustpilot.com/review/hellobonsai.com?stars=1&stars=2&stars=3",
+     "source_date": "Apr 2025 - Feb 2026",
+     "paraphrase": "4 reviewers (Romy James ZA, Tony Howell & Co., Matteo Bava, Mathilde Gauvain GB): broken invoice downloads, persistent bugs, import creating duplicates, clunkier after a payments update.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - Moxie (both pages)",
+     "url": "https://www.trustpilot.com/review/withmoxie.com?stars=1&stars=2&stars=3",
+     "source_date": "Sep 2023 - Nov 2026",
+     "paraphrase": "7 reviewers (Rosemarie Hassan CA, Julianne Baron, Chanequa, Dustin, Dave, Michael CA, and 5-star Keith who still noted bugs in new features): slow and unreliable portal, agreement emails failing to send, broken interface elements, a v4 redesign a 3-year customer disliked.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - Plutio (both pages)",
+     "url": "https://www.trustpilot.com/review/plutio.com?stars=1&stars=2&stars=3",
+     "source_date": "2019 - Nov 2026",
+     "paraphrase": "12 reviewers: Angel Marcloid, shaun preece, Ingvild Kolnes NO (outages, calendar double bookings), Abigail Mygan (invoices and emails not sent), Seth, Pablo Algo ES, John (2023), John Vaccarella CA (2019), plus satisfied users Kristoffer Janer PH, Manuel Gick DE, Martin CH and Devin Price who mention uneven releases.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - FreshBooks 1-2 star page",
+     "url": "https://www.trustpilot.com/review/freshbooks.com?stars=1&stars=2",
+     "source_date": "Jul - Dec 2026",
+     "paraphrase": "11 reviewers: Alberto Drummond, Consumer, Brian Flynn, V DESIGN STUDIO, Martin Elchanan Rotstain CA, Carol Reeve, Luke, David (platform down or locked for roughly 30 hours to 5 days in Dec 2026 with little communication; could not invoice), plus Jonathan, an Australian reviewer and Steve Butler (reconciliation problems, glitches, slowness).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Apple App Store - FreshBooks",
+     "url": "https://apps.apple.com/us/app/freshbooks-invoicing-app/id1052884030?see-all=reviews",
+     "source_date": "2019 - 2024 (old)",
+     "paraphrase": "4 reviewers (24 Solo, boosh mcvandergunz, Grandpuhbah, TSSHM): poor quality control, crashes after changes, buggy time tracking; one asks for usability fixes before new integrations.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - Bloom, Wave; App Store - Dubsado",
+     "url": "https://www.trustpilot.com/review/bloom.io",
+     "source_date": "Jun 2023 - Dec 2026",
+     "paraphrase": "7 reviewers: Bloom - Anna Macneall AU, DC Sabers GB (constant bugs, missing reminders). Wave (https://www.trustpilot.com/review/waveapps.com?stars=1&stars=2) - Molly Patterson, Cyndi Collen, Janelle H (declining quality, MFA not working, upgrade not applied). Dubsado App Store - Jonr80 (forms arriving blank), BbonnetE (invoices fail to appear).",
+     "how_seen": "page-read"
+    }
+   ]
+  },
+  {
+   "theme": "HATE #3 - Price hikes, paying for modules I do not use, price locks and grandfathering not honoured",
+   "kind": "hate",
+   "distinct_sources_count": 51,
+   "summary": "HoneyBook's early-2025 increase is still producing angry reviews in late 2026. Fstoppers reported monthly prices moving from $19 to $36 (Starter), $39 to $59 (Essentials) and $79 to $125 (Premium) effective Feb 4, 2025; other blogs seen only as search text give different figures, so exact amounts are not confirmed. Individual reviewers report larger personal jumps (unverified self-reports). Indy reviewers report a written price lock being broken; FreshBooks and Bonsai users report repeated increases; Wave moved bank feeds off the free plan.",
+   "sources": [
+    {
+     "source_name": "Fstoppers - HoneyBook's Price Hike Is Coming",
+     "url": "https://fstoppers.com/business/honeybooks-price-hike-coming-heres-what-need-know-and-how-save-690584",
+     "source_date": "Jan 24, 2025",
+     "paraphrase": "Photography site reports the three plan increases above, effective Feb 4, and says many users question whether the jump is justified.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - HoneyBook 3-star page",
+     "url": "https://www.trustpilot.com/review/honeybook.com?stars=3",
+     "source_date": "Oct 2025 - Sep 2026",
+     "paraphrase": "8 reviewers: Chelsea Walker (about $200 to over $600 for the same product; annual plan not grandfathered), Now Sanchez ($35 to $129 a month), Sarah Porter, Audrey, Ray (another $10 a month), Dave, Patricia F (many tools unused), Sheena CA (overpriced).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - HoneyBook 1-2 star pages 1, 2, 4, 6",
+     "url": "https://www.trustpilot.com/review/honeybook.com?stars=1&stars=2&page=4",
+     "source_date": "Nov 2023 - Dec 2026",
+     "paraphrase": "22 reviewers. Page 1: Nick CA, AT, Samuel Schuder (unannounced increase), Jamie. Page 2: Katie Kendall, Nerissa Shelmidine (over $60 a month), A B CA (prices doubled), Roberto, Gwen (raised days after paying annual fee), Rachel CA. Page 4: Ryan, Joe, Micky, Joshua, Michele, Lance, Daniel Bodamer (over 20% with little notice), Kyle CA (reports $26 to $178 CAD a month because team seats need the top plan), Kierra. Page 6: Aspen, Christopher Moore, Frustrated (forced onto new pricing after a card change).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "HoneyBook Community threads 4320, 4068, 4051, 5183",
+     "url": "https://community.honeybook.com/money-talk-143/honeybook-your-direct-competitors-have-begun-taking-your-users-4068",
+     "source_date": "Dec 2024 - Jul 2026",
+     "paraphrase": "4 threads: members call the increase disproportionate and not justified by AI features, note competitors running 'escape' sales, ask which CRMs others moved to, and say they will renew only because migrating is too hard.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "TrustRadius - HoneyBook",
+     "url": "https://www.trustradius.com/products/honeybook/reviews",
+     "source_date": "Jan 7, 2025",
+     "paraphrase": "A 4-year professional-services user lists price as a con and notes it recently increased.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - Indy",
+     "url": "https://www.trustpilot.com/review/weareindy.com",
+     "source_date": "Sep 2024 - Mar 2026",
+     "paraphrase": "6 reviewers: Brandon Begle (annual price from about $53 to over $200 despite a written lock), Erika PH ($5.99 to $12 to $25 a month), Matthew Davis CA (rate lock not honoured), Ashley Whitehair GB (unpredictable pricing), samjc (charged four times the original price), Andrew (raised to $25 with little notice).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - FreshBooks 1-2 star page",
+     "url": "https://www.trustpilot.com/review/freshbooks.com?stars=1&stars=2",
+     "source_date": "Jun - Sep 2026",
+     "paraphrase": "3 reviewers: John Smulo PH (a decade of rising prices without meaningful improvement), Steve Butler (annual increases), Tony Sova (fee rise with last-minute notice).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot and Product Hunt - Bonsai",
+     "url": "https://www.trustpilot.com/review/hellobonsai.com?stars=1&stars=2&stars=3",
+     "source_date": "Apr 2025 - Feb 2026 (Product Hunt review about 4 years old)",
+     "paraphrase": "4 reviewers: Mathilde Gauvain GB (subscription raised and invoice fee added), Tony Howell & Co. (pricier all-in-one), Matteo Bava (overpriced), Kelly Kurtz on Product Hunt (expensive compared with Indy).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - Wave (both pages)",
+     "url": "https://www.trustpilot.com/review/waveapps.com?stars=1&stars=2",
+     "source_date": "Jun - Dec 2026",
+     "paraphrase": "2 reviewers: Charlene (bank import discontinued for free plans without notice) and a long-time free user who cannot afford the now-paid bank connection.",
+     "how_seen": "page-read"
+    }
+   ]
+  },
+  {
+   "theme": "HATE #4 - My money is held: payout delays, frozen funds, accounts closed for 'suspicious activity'",
+   "kind": "hate",
+   "distinct_sources_count": 51,
+   "summary": "The most damaging complaints. When the suite is also the payment processor, a risk review can freeze client payments, refund them, or close the account and take documents with it. 37 of these are suite reviews (HoneyBook, Bonsai, Wave, FreshBooks); 13 are Payoneer reviews, included because Payoneer is the rail many non-US freelancers depend on; one is a vendor blog. Amounts quoted are reviewers' own claims.",
+   "sources": [
+    {
+     "source_name": "Trustpilot - HoneyBook 1-2 star pages 1, 2, 4, 6",
+     "url": "https://www.trustpilot.com/review/honeybook.com?stars=1&stars=2&page=2",
+     "source_date": "Jan 2024 - Dec 2026",
+     "paraphrase": "18 reviewers. Page 1: Lashay Simmons (payment system flagged the business, account shut, documents lost), Kim Gibbs (still cannot get paid), Jasmine Kich. Page 2: ant dog (hold then permanent deactivation, client payments refunded), KEN (about $12K held six days), Derrick Docks, Amelia Island Foodie (funds pulled immediately on fraud claims), The Charlie Horse (chargeback loss), Deja. Page 4: Daniel, Paybridge LLC, Kierra (locked out six days). Page 6: Terry, zo zika, Mike CA, Jean (eight-day wait), Benjamin Williams, Marlene Balmaseda.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Apple App Store - HoneyBook",
+     "url": "https://apps.apple.com/us/app/honeybook-client-management/id1104772757?see-all=reviews",
+     "source_date": "Mar 29, 2023",
+     "paraphrase": "JCuddy70: after a test payment, was asked for the customer's card details and written proof of card ownership within 48 hours and could not reach a human.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - Bonsai 1-3 star page",
+     "url": "https://www.trustpilot.com/review/hellobonsai.com?stars=1&stars=2&stars=3",
+     "source_date": "Nov 2024 - Sep 2025",
+     "paraphrase": "5 reviewers: Lauren Gibbons (payments took 7-10 business days; about $20K reportedly charged back), Melonie Summers (first payment held two weeks), Cole Howard ($800 held), RJ Harris (funds held pending verification), Hans (account blocked then closed).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - Wave 1-2 star page",
+     "url": "https://www.trustpilot.com/review/waveapps.com?stars=1&stars=2",
+     "source_date": "Nov - Dec 2026",
+     "paraphrase": "10 reviewers (Mike, Todd Masters CA, Onur Arslan CA, Stanley B, Matt Adams, Innova Educational Services, Daniel Wrigglesworth, Lau Ornchav, Ascent Digital, Molly Patterson CA): payouts blocked or held after approval, processing ended without a specific reason, repeated verification requests, an ACH payment held 14 days.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - FreshBooks 1-2 star page",
+     "url": "https://www.trustpilot.com/review/freshbooks.com?stars=1&stars=2",
+     "source_date": "Aug - Oct 2026",
+     "paraphrase": "3 reviewers: Rob G (card settlements held for days), Kari Naimon (about two months to receive a small client payment), Enzo (slow access to funds).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - Payoneer 1-2 star page",
+     "url": "https://www.trustpilot.com/review/payoneer.com?stars=1&stars=2",
+     "source_date": "Oct - Dec 2026",
+     "paraphrase": "13 reviewers including Ch (Pakistan: account permanently closed for 'suspicious activity'), MOE ALY (Egypt), Sarah Steadman (South Africa), Emir A. (Turkey), Refiona Hibroj (Albania), Elias Abughazali (UAE), Joseph Amalfitano (UK), a Belgium-based reviewer, Janny (Madagascar), Everoyal (Japan), Armend (Kosovo), M Sohaib Nayyar and Artem: closures, frozen balances, verification loops. Trustpilot withholds Payoneer's score for a guideline breach and says it removed fake reviews.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Assembly blog - Hello Bonsai review (competitor vendor)",
+     "url": "https://assembly.com/blog/hello-bonsai-review",
+     "source_date": "Jan 19, 2026",
+     "paraphrase": "Says multiple recent reviews mention 7-10 business day delays on first payments and unexplained holds. Secondary and written by a competitor.",
+     "how_seen": "page-read"
+    }
+   ]
+  },
+  {
+   "theme": "HATE #5 - Too complicated: steep learning curve, long setup, redesigns that make easy things hard",
+   "kind": "hate",
+   "distinct_sources_count": 35,
+   "summary": "Beginners cannot get invoices working; long-time users say HoneyBook's 'smart files' redesign made simple tasks slower. Dubsado's reputation (seen mostly as search text because G2 and Capterra blocked me) is power at the cost of weeks of setup or hiring a specialist. Even a 'simple' tool like Moxie draws setup complaints.",
+   "sources": [
+    {
+     "source_name": "Trustpilot - HoneyBook (pages listed in text)",
+     "url": "https://www.trustpilot.com/review/honeybook.com?stars=3",
+     "source_date": "Aug 2023 - Dec 2026",
+     "paraphrase": "20 reviewers. Samantha Hayes and Asia Junea (1-2 star page 1); Kevin and Amanda Zerr (page 6: hard to learn; setup the hardest part); Toast It, Sarah Porter, Barbora, Amanda (3-star page); Katie Kendall, Jodi Koch Peterman, A B, Company, Nerissa Shelmidine (1-2 star page 2); Emily, Joshua, Melissa (page 4); Aspen, Glenda (could not set up invoices after four months), Bobbi Moore, a customer (page 6: too many clicks).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "TrustRadius - HoneyBook",
+     "url": "https://www.trustradius.com/products/honeybook/reviews",
+     "source_date": "Jan 7, 2025",
+     "paraphrase": "Reviewer says new businesses may struggle with the learning curve; ease of use listed as a con.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "G2 - Dubsado reviews (page returned 403)",
+     "url": "https://www.g2.com/products/dubsado/reviews",
+     "source_date": "not confirmed",
+     "paraphrase": "Search text shows 3 reviewers: initial setup was confusing and took a long time; needed many support videos; many companies hire someone to set it up and then do not know how to use it.",
+     "how_seen": "search-snippet only"
+    },
+    {
+     "source_name": "Capterra - Dubsado reviews (page returned 403)",
+     "url": "https://www.capterra.com/p/206389/Dubsado/reviews/",
+     "source_date": "not confirmed (one review dated 2022 in search text)",
+     "paraphrase": "Search text shows a reviewer saying working out the best setup and automating workflows takes quite a bit of time.",
+     "how_seen": "search-snippet only"
+    },
+    {
+     "source_name": "Millo - HoneyBook vs Dubsado (has affiliate links)",
+     "url": "https://millo.co/honeybook-vs-dubsado",
+     "source_date": "updated Jan 29, 2024",
+     "paraphrase": "Author says Dubsado can feel overwhelming and its steep learning curve may cancel out the time saved.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Apple App Store - Dubsado",
+     "url": "https://apps.apple.com/us/app/dubsado/id6447585549?see-all=reviews",
+     "source_date": "2025",
+     "paraphrase": "Bridal hairstylist smshourds found setup time-consuming (but worthwhile).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - Moxie 1-3 star page",
+     "url": "https://www.trustpilot.com/review/withmoxie.com?stars=1&stars=2&stars=3",
+     "source_date": "Mar 2024 - Nov 2026",
+     "paraphrase": "3 reviewers: Julianne Baron (hard to use), Felly CA (setup much harder than expected; a simple onboarding workflow is not straightforward), Elle (importing four years of data was arduous).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - Plutio 1-3 star page",
+     "url": "https://www.trustpilot.com/review/plutio.com?stars=1&stars=2&stars=3",
+     "source_date": "May 2024 - Jul 2026",
+     "paraphrase": "3 reviewers: Ingvild Kolnes NO (setup difficult), JR GB (convoluted), Abigail Mygan (clunky).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Hacker News invoicing thread and Trustpilot FreshBooks panel",
+     "url": "https://news.ycombinator.com/item?id=42607269",
+     "source_date": "Jan 2025 - Jan 2026",
+     "paraphrase": "2 items: HN user netspinnr found FreshBooks overkill and is closing the account; Trustpilot reviewer Robert says FreshBooks can be confusing (https://www.trustpilot.com/review/freshbooks.com?stars=1&stars=2).",
+     "how_seen": "page-read"
+    }
+   ]
+  },
+  {
+   "theme": "HATE #6 - Processing fees I cannot avoid: forced card payments, fee increases, the suite's own payment rail",
+   "kind": "hate",
+   "distinct_sources_count": 30,
+   "summary": "Users resent a percentage cut on top of a subscription, especially when they cannot switch card payments off, cannot offer bank transfer/cheque/e-transfer, or are moved from their own Stripe account to the vendor's rail. Fee figures are as stated by reviewers.",
+   "sources": [
+    {
+     "source_name": "Trustpilot - HoneyBook 1-2 star pages 1, 2, 4, 6",
+     "url": "https://www.trustpilot.com/review/honeybook.com?stars=1&stars=2&page=6",
+     "source_date": "Jul 2023 - Oct 2026",
+     "paraphrase": "12 reviewers. C. Reid (page 1); Sinead CA (no option to decline card payments), Nerissa Shelmidine (highest card rate among CRMs, tip prompts added by default), Kaitlyn (undisclosed fees) on page 2; Lance, Daniel Bodamer, Melissa (could not remove card option) on page 4; Mike CA, Jonathan D, a customer who wants capped fees, a Canadian customer, Matt Green CA (documents require the vendor's payment system with a 3% fee) on page 6.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "HoneyBook Community threads 4068 and 5183",
+     "url": "https://community.honeybook.com/money-talk-143/honeybook-your-direct-competitors-have-begun-taking-your-users-4068",
+     "source_date": "Dec 2024 - Sep 2025",
+     "paraphrase": "2 threads: a member says platform fees mean the vendor earns more from the business than the owner does; others ask for proposal-only invoices without a payment processor and a non-card option.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "App Store, TrustRadius and Millo on HoneyBook fees",
+     "url": "https://www.trustradius.com/products/honeybook/reviews",
+     "source_date": "2021 - 2024",
+     "paraphrase": "3 items: App Store reviewer Meme1218 complains about fees on a tip; TrustRadius founder says instant deposit fees are high; Millo (https://millo.co/honeybook-vs-dubsado) lists a 3% commission on payments as a downside.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - Bonsai 1-3 star page",
+     "url": "https://www.trustpilot.com/review/hellobonsai.com?stars=1&stars=2&stars=3",
+     "source_date": "Aug 2025 - Feb 2026",
+     "paraphrase": "3 reviewers: Mathilde Gauvain GB (Stripe connection cut after a payments update and a fee added on invoices), Ariana (3% invoice fee; a confused client paid through Bonsai, costing $140), Melonie Summers (felt forced into the vendor's bank).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - Moxie 1-3 star page",
+     "url": "https://www.trustpilot.com/review/withmoxie.com?stars=1&stars=2&stars=3",
+     "source_date": "Jun 2023 - Apr 2025",
+     "paraphrase": "2 reviewers: Brian T (card fee charged to a client despite his setting; lost over $150), Carrie Ingley (wants processors beyond Stripe and PayPal).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - FreshBooks 1-2 star page",
+     "url": "https://www.trustpilot.com/review/freshbooks.com?stars=1&stars=2",
+     "source_date": "Jun - Oct 2026",
+     "paraphrase": "3 reviewers: Enzo (1% ACH fee regardless of size), Steve Butler and Tony Sova (saved-card fee raised from 2.9% to 3.5% with short notice).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Hacker News - invoicing platform thread",
+     "url": "https://news.ycombinator.com/item?id=42607269",
+     "source_date": "Jan 6, 2025",
+     "paraphrase": "Several solo freelancers refuse to route payments through an invoicing platform that takes a cut and prefer giving bank details directly.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - Payoneer 1-2 star page",
+     "url": "https://www.trustpilot.com/review/payoneer.com?stars=1&stars=2",
+     "source_date": "Dec 2026",
+     "paraphrase": "3 reviewers: boom siren (Morocco: fee on a declined payment), Dave Johnson (card, annual and maintenance fees), Roman Bykov (Georgia: a $59.74 withdrawal arrived as about 13.63 euros after intermediary fees).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "The Express Tribune (Pakistan)",
+     "url": "https://tribune.com.pk/story/2545137/tech-experts-seek-alternative-payment-channels",
+     "source_date": "May 11, 2025",
+     "paraphrase": "Reports Payoneer's fee increases and notes a Pakistani freelancer pays a platform share, a payment-provider fee and tax before receiving money.",
+     "how_seen": "page-read"
+    }
+   ]
+  },
+  {
+   "theme": "HATE #7 - It embarrasses me in front of clients: clients cannot sign or pay, confusing portals, forced logins and app downloads",
+   "kind": "hate",
+   "distinct_sources_count": 29,
+   "summary": "A distinct pain from 'bugs': the failure is visible to the client. Clients cannot sign a proposal, get an error when paying, must enter an email or log in to open a file, face a four-page checkout, or are told to download an app. Reviewers say this costs bookings. One HN commenter notes B2B clients ignored payment links and emailed PDFs to accounts payable anyway.",
+   "sources": [
+    {
+     "source_name": "Trustpilot - HoneyBook (1-2 star pages 1, 2, 4, 6 and 3-star page)",
+     "url": "https://www.trustpilot.com/review/honeybook.com?stars=1&stars=2",
+     "source_date": "Aug 2023 - Oct 2026",
+     "paraphrase": "15 reviewers. EB (clients unable to sign; another business's PDF attached to emails), Twyla Johnson (a client: receipts lack detail) on page 1; Abbey Sawyer (clients dislike the format), A B, Jamie Huff (collaborating clients could see each other's card numbers), Jodi Koch Peterman on page 2; Audrey, Amanda, Lavender, a Canadian customer (clients cannot see all emails) on the 3-star page; Daniel, Paybridge LLC on page 4; Luke (clients must enter an email to open files), Bobbi Moore (four-page checkout), a customer (clients confused by emails) on page 6.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "TrustRadius and App Store - HoneyBook",
+     "url": "https://www.trustradius.com/products/honeybook/reviews",
+     "source_date": "2023 - Jan 2025",
+     "paraphrase": "3 reviewers: a C-level user says clients had trouble paying, the firm lost clients and moved payments to Stripe; an account manager finds the client-side portal frustrating; App Store reviewer dancerLS85 had contracts clients could not sign.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - Moxie 1-3 star page",
+     "url": "https://www.trustpilot.com/review/withmoxie.com?stars=1&stars=2&stars=3",
+     "source_date": "Mar - Dec 2026",
+     "paraphrase": "2 reviewers: Rosemarie Hassan (US and Canadian clients report login, document and invoice-loading errors), Kim Vigsbo (client portal layout feels dated and mobile-like).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - Plutio 1-3 star page",
+     "url": "https://www.trustpilot.com/review/plutio.com?stars=1&stars=2&stars=3",
+     "source_date": "2019 - Jun 2026",
+     "paraphrase": "2 reviewers: Abigail Mygan (client portal confusing for clients), John Vaccarella CA (bugs appeared in front of onboarded clients, damaging trust).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - Bloom",
+     "url": "https://www.trustpilot.com/review/bloom.io",
+     "source_date": "Jun 20, 2023",
+     "paraphrase": "DC Sabers GB: clients using the mobile portal were prompted to download the full app, causing confusion.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot and Product Hunt - Bonsai",
+     "url": "https://www.trustpilot.com/review/hellobonsai.com?stars=1&stars=2&stars=3",
+     "source_date": "Sep 2025 (Product Hunt about 4 years old)",
+     "paraphrase": "2 reviewers: Ariana (client confused into paying through the platform), Kelly Kurtz (late-fee breakdown confused clients).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - Indy",
+     "url": "https://www.trustpilot.com/review/weareindy.com",
+     "source_date": "Jan - Dec 2026",
+     "paraphrase": "2 reviewers: Tara Scheing (invoice never arrived; client's reply could not be found in the platform), Erika (client contract and invoice had technical problems).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "App Store - Dubsado and Hacker News",
+     "url": "https://apps.apple.com/us/app/dubsado/id6447585549?see-all=reviews",
+     "source_date": "Jan - Nov 2025",
+     "paraphrase": "2 items: Jonr80 says forms arrived blank in clients' inboxes; HN user netspinnr (https://news.ycombinator.com/item?id=42607269) says clients rarely used payment links and PDFs went to accounts payable anyway.",
+     "how_seen": "page-read"
+    }
+   ]
+  },
+  {
+   "theme": "HATE #8 - Billing traps: silent auto-renewals, trial-to-annual conversions, charges after cancelling, refunds refused",
+   "kind": "hate",
+   "distinct_sources_count": 29,
+   "summary": "A trust killer that appears at nearly every vendor: annual plans renewing without notice, forgotten test accounts billed for months, cancellation that is hard to complete, losing access immediately on cancelling despite prepaid time, refund promises not kept.",
+   "sources": [
+    {
+     "source_name": "Trustpilot - HoneyBook (several pages)",
+     "url": "https://www.trustpilot.com/review/honeybook.com?stars=1&stars=2&page=4",
+     "source_date": "Sep 2024 - Sep 2026",
+     "paraphrase": "7 reviewers: Joe (charged a full year with no renewal warning), Tara ($516.27 annual fee charged after being moved to monthly), Clay Mabbitt (told of a 7-day trial, charged immediately) on page 4; Gwen (refund refused after price change; page 2); John Fuller (no refund after features removed; page 1); Jacee Tucker (access removed despite prepaid months; page 6); Amanda (not notified of renewal; 3-star page).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - Bonsai 1-3 star page",
+     "url": "https://www.trustpilot.com/review/hellobonsai.com?stars=1&stars=2&stars=3",
+     "source_date": "Dec 2024 - Sep 2026",
+     "paraphrase": "4 reviewers: Aga Bajer GR (billed about 10 months for a forgotten test account; partial refund), Mariah Wyckoff (charged for years with no notice), Zohaib (auto-conversion charges), Saleem (could not cancel an account tied to a dead email).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - Indy",
+     "url": "https://www.trustpilot.com/review/weareindy.com",
+     "source_date": "Feb 2025 - Oct 2026",
+     "paraphrase": "5 reviewers: Scott Banks (billed without signing up), Erika (auto-charged an annual plan after a trial; refund request under the 30-day guarantee unanswered), samjc (charged a year after cancelling), Gabriela Calixto PH (refund pending nearly two months), Ashley Whitehair GB (old proposals deleted without warning when the account reverted to free).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - Wave 1-2 star page",
+     "url": "https://www.trustpilot.com/review/waveapps.com?stars=1&stars=2",
+     "source_date": "Dec 2026",
+     "paraphrase": "5 reviewers (Craig Bowman, Lori CA, Janelle H, KW, Nathanael Newton CA): could not cancel, still charged after closing, paid upgrade not applied, refund refused.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "FreshBooks - Trustpilot and App Store",
+     "url": "https://www.trustpilot.com/review/freshbooks.com?stars=1&stars=2",
+     "source_date": "Feb 2024 - Aug 2026",
+     "paraphrase": "3 reviewers: Deanna (paid up front, no refund, cancellation not processed), Cynthia Jackson (an hour trying to cancel; redirected to reactivation), and an App Store reviewer in 2024 (cancelling required long calls).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - Bloom",
+     "url": "https://www.trustpilot.com/review/bloom.io",
+     "source_date": "Jun 2023 - Dec 2026",
+     "paraphrase": "2 reviewers: Tom Coggia (a free-months offer converted to paid billing without clear notice or receipts), DC Sabers (locked out immediately after cancelling while clients could still message).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - Plutio 1-3 star page",
+     "url": "https://www.trustpilot.com/review/plutio.com?stars=1&stars=2&stars=3",
+     "source_date": "Oct 2023 - Jul 2026",
+     "paraphrase": "3 reviewers: Ingvild Kolnes NO (promised refund never paid), Preston (refund declined), Pablo Algo ES (lifetime-deal account deleted after a year of inactivity).",
+     "how_seen": "page-read"
+    }
+   ]
+  },
+  {
+   "theme": "HATE #9 - Built for the US: unavailable or cut down elsewhere, one currency, card-only, payment rails that exclude my country",
+   "kind": "hate",
+   "distinct_sources_count": 27,
+   "summary": "HoneyBook's own page (last modified May 21, 2026) says it serves the US, Canada, UK and Australia and invites others to join a waitlist. Canadian reviewers report fewer features. Wave stopped serving users outside the US and Canada in 2020 (news coverage from that year). Non-US freelancers also face payment rails that are unavailable or unstable in their country. Evidence for Pakistan, India and Nigeria is thinner and partly vendor-written; no first-person forum threads from those countries could be opened.",
+   "sources": [
+    {
+     "source_name": "HoneyBook blog (vendor) - now available in UK and Australia",
+     "url": "https://www.honeybook.com/blog/honeybook-now-available-uk-australia",
+     "source_date": "last modified May 21, 2026",
+     "paraphrase": "Vendor says it is available to businesses in the US, Canada, UK and Australia, with GBP/AUD pricing, and is working on other countries (waitlist form).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "HoneyBook Community threads 5304, 4084, 5183",
+     "url": "https://community.honeybook.com/talk-product-7/expand-honeybook-outside-the-us-and-canada-5304",
+     "source_date": "Dec 2024 - May 2026",
+     "paraphrase": "3 threads: user moving to the UK cannot keep using it properly; no per-client invoice currency; Canadian member cannot offer e-transfer in templates.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - HoneyBook (Canadian reviewers) and TrustRadius",
+     "url": "https://www.trustpilot.com/review/honeybook.com?stars=1&stars=2",
+     "source_date": "2021 - Nov 2026",
+     "paraphrase": "3 reviewers: Nick CA (reduced features for Canadian customers), Sinead CA (downsides for Canadians; page 2), and a TrustRadius founder (scheduler handles time zones poorly).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "BetaKit - Wave's decision to shift focus to Canada, US",
+     "url": "https://betakit.com/waves-decision-to-shift-focus-to-canada-us-prompts-competitor-to-publicly-stir-the-pot/",
+     "source_date": "Dec 30, 2020 (old)",
+     "paraphrase": "Wave limited new sign-ups to the US and Canada from Nov 30, 2020 and ended its Stripe connection for other countries in 2021; the announcement drew nearly 300 comments (per the article); a competitor published an open letter.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Rounded blog (competitor vendor) - Wave slashes services for AU freelancers",
+     "url": "https://rounded.com.au/blog/wave-slashes-more-services-for-au-freelancers-heres-what-to-do",
+     "source_date": "Dec 11, 2020 (old)",
+     "paraphrase": "Says Wave ended bank connections outside the US and Canada in Nov 2019, then new sign-ups, then Stripe-enabled invoices.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Wave support - Changes for Wave users outside the United States and Canada (returned 403)",
+     "url": "https://support.waveapps.com/hc/en-us/articles/27277914806804-Changes-for-Wave-users-outside-the-United-States-and-Canada",
+     "source_date": "not confirmed",
+     "paraphrase": "Search text says users outside the US and Canada can no longer send invoices or reminders through Wave. Not confirmed on the page.",
+     "how_seen": "search-snippet only"
+    },
+    {
+     "source_name": "Assembly blog (competitor vendor) - Hello Bonsai review",
+     "url": "https://assembly.com/blog/hello-bonsai-review",
+     "source_date": "Jan 19, 2026",
+     "paraphrase": "States automated expense tracking works only in the US and Canada and the interface is English-only. Vendor claim, not confirmed with Bonsai.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - FreshBooks 1-2 star page",
+     "url": "https://www.trustpilot.com/review/freshbooks.com?stars=1&stars=2",
+     "source_date": "Nov - Dec 2026",
+     "paraphrase": "2 reviewers: ej GB (UK VAT report wrong), Bob W. (suited to very small Canadian businesses, not US ones).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - Moxie 1-3 star page",
+     "url": "https://www.trustpilot.com/review/withmoxie.com?stars=1&stars=2&stars=3",
+     "source_date": "Jun 2023 - Dec 2026",
+     "paraphrase": "3 reviewers: Rosemarie Hassan (company attributed slowness to her connection from Thailand), Kim Vigsbo (calendar ignores Monday week-start), Carrie Ingley (only Stripe and PayPal).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "The Express Tribune (Pakistan)",
+     "url": "https://tribune.com.pk/story/2545137/tech-experts-seek-alternative-payment-channels",
+     "source_date": "May 11, 2025",
+     "paraphrase": "Freelancer association and an IT exporter ask the government for alternative international payment channels; PayPal described as not available in Pakistan.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Wise Pakistan blog and nsave guide (vendor pages, not opened)",
+     "url": "https://www.nsave.com/pakistan/get-paid-freelancer-pakistan-without-paypal",
+     "source_date": "not confirmed",
+     "paraphrase": "2 items as search text: Stripe is closed to Pakistan-based individuals and PayPal cannot receive there; Pakistan residents cannot open Wise accounts directly (https://wise.com/pk/blog/payoneer-pakistan). Not confirmed.",
+     "how_seen": "search-snippet only"
+    },
+    {
+     "source_name": "DEV Community - Nigeria payments post",
+     "url": "https://dev.to/global-commerce-strategy/collecting-payment-for-freelance-work-in-nigeria-without-relying-on-stripe-5g3e",
+     "source_date": "May 22, 2026",
+     "paraphrase": "Describes international options as costly or unavailable for Nigerian freelancers and local ones as domestic-only.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - Payoneer 1-2 star page",
+     "url": "https://www.trustpilot.com/review/payoneer.com?stars=1&stars=2",
+     "source_date": "Dec 2026",
+     "paraphrase": "4 reviewers tie problems to country: Ch (Pakistan), Refiona Hibroj (Albania: address format), Mohammad Eshaq Talash (Afghanistan: registration blocked after eligibility was confirmed), a Belgium-based reviewer (outcomes differ by country).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Hacker News threads 43534185, 42777669, 49856000",
+     "url": "https://news.ycombinator.com/item?id=43534185",
+     "source_date": "Jan 2025 - Sep 2026",
+     "paraphrase": "3 threads: India-based consultant blocked by residency requirements and contract/payment friction; EU businesses facing country-specific e-invoicing mandates; commenters saying clients now prefer same-country freelancers and that some platform listings are priced for low-cost markets.",
+     "how_seen": "page-read"
+    }
+   ]
+  },
+  {
+   "theme": "HATE #10 - Lock-in: hard to export or migrate, data lost when the account changes",
+   "kind": "hate",
+   "distinct_sources_count": 16,
+   "summary": "Several of the angriest price-hike reviewers stay only because moving contracts, client history and templates out is too hard. Others lost documents when an account was shut, downgraded or cancelled, or could not bulk-export invoices.",
+   "sources": [
+    {
+     "source_name": "Trustpilot - HoneyBook 1-2 star pages 1 and 4",
+     "url": "https://www.trustpilot.com/review/honeybook.com?stars=1&stars=2",
+     "source_date": "May 2025 - Dec 2026",
+     "paraphrase": "5 reviewers: Jamie (contract histories hard to migrate out), C. Reid (data control and migration concerns), Lashay Simmons (documents lost when the account was shut), David Peak (logged hours inaccessible after time tracking was removed), Carla WK (switching is costly; page 4).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "HoneyBook Community threads 5183 and 5304",
+     "url": "https://community.honeybook.com/talk-product-7/hb-i-love-you-but-can-we-stop-changing-things-that-arent-broken-5183",
+     "source_date": "May - Jun 2025",
+     "paraphrase": "2 threads: one member will renew only because moving her data is so difficult; another does not want to move years of setup and projects.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Millo - HoneyBook vs Dubsado (affiliate)",
+     "url": "https://millo.co/honeybook-vs-dubsado",
+     "source_date": "updated Jan 29, 2024",
+     "paraphrase": "Lists client data that is not fully exportable as a downside of keeping everything in one place.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - Moxie 1-3 star page",
+     "url": "https://www.trustpilot.com/review/withmoxie.com?stars=1&stars=2&stars=3",
+     "source_date": "Jan - Feb 2025",
+     "paraphrase": "2 reviewers: Elle (import of four years of data took many days), Stan PT (lost access to a client project after subscribing, moved elsewhere).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - Bonsai 1-3 star page",
+     "url": "https://www.trustpilot.com/review/hellobonsai.com?stars=1&stars=2&stars=3",
+     "source_date": "Oct - Dec 2025",
+     "paraphrase": "2 reviewers: Rosario Bugia DE (no bulk invoice download), Romy James ZA (invoice export slow and broken).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - Indy and Bloom",
+     "url": "https://www.trustpilot.com/review/weareindy.com",
+     "source_date": "Jun 2023 - Mar 2025",
+     "paraphrase": "2 reviewers: Ashley Whitehair GB (old proposals deleted when account reverted to free), DC Sabers GB on Bloom (locked out immediately on cancelling; https://www.trustpilot.com/review/bloom.io).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "FreshBooks - Trustpilot and App Store",
+     "url": "https://www.trustpilot.com/review/freshbooks.com?stars=1&stars=2",
+     "source_date": "Dec 2021 - Dec 2026",
+     "paraphrase": "2 reviewers: during the Dec 2026 lockout a user had no way to retrieve estimates; an App Store reviewer was looking for a way to migrate data out.",
+     "how_seen": "page-read"
+    }
+   ]
+  },
+  {
+   "theme": "HATE #11 - AI pushed on me, AI that invents content, and AI spam drowning marketplaces",
+   "kind": "hate",
+   "distinct_sources_count": 13,
+   "summary": "Two separate angers. Inside the suites: AI prompts and features users did not ask for, used to justify price rises, with updates blamed for new bugs, and one report of an AI assistant fabricating proposal content. In the marketplaces: clients and freelancers both say AI-written proposals have flooded listings so good applicants are not read.",
+   "sources": [
+    {
+     "source_name": "Trustpilot - HoneyBook 1-2 star pages 1, 2, 4, 6",
+     "url": "https://www.trustpilot.com/review/honeybook.com?stars=1&stars=2&page=2",
+     "source_date": "Jun 2024 - Aug 2026",
+     "paraphrase": "5 reviewers: Chasidy Alvarez (app slow and repeatedly pushes AI prompts; page 1), Sinead CA and Gwen (unwanted AI added; page 2), Carla WK (platform declined after AI-driven updates; page 4), Jonathan D (unwanted AI image studio; page 6).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "HoneyBook Community threads 5183 and 4068",
+     "url": "https://community.honeybook.com/talk-product-7/hb-i-love-you-but-can-we-stop-changing-things-that-arent-broken-5183",
+     "source_date": "Dec 2024 - May 2025",
+     "paraphrase": "2 threads: one member says she really could have done without AI; another says the price increase is not justified by added AI features.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - Plutio 1-3 star page",
+     "url": "https://www.trustpilot.com/review/plutio.com?stars=1&stars=2&stars=3",
+     "source_date": "Sep 3, 2026",
+     "paraphrase": "Angel Marcloid: AI assistant unreliable and produced fabricated proposal content.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - Moxie 1-3 star page",
+     "url": "https://www.trustpilot.com/review/withmoxie.com?stars=1&stars=2&stars=3",
+     "source_date": "Nov 16, 2026",
+     "paraphrase": "Michael CA, a 3-year paying customer, says the v4 interface looks AI-generated and left.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Hacker News - How to Freelance Now?",
+     "url": "https://news.ycombinator.com/item?id=49856000",
+     "source_date": "Sep 26, 2026",
+     "paraphrase": "Original poster and several replies blame automated AI submissions for flooding clients; one who has been on both sides says the fix is less noise, not more automation.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Vincent Schmalbach blog",
+     "url": "https://www.vincentschmalbach.com/why-no-one-reads-your-upwork-proposals-anymore/",
+     "source_date": "May 7, 2026",
+     "paraphrase": "AI tools make polished but generic proposals easy, so clients see more look-alike bids and rely on ranking and shortlists.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "DEV Community - AI tools for freelancing",
+     "url": "https://dev.to/mdrakibur179/i-tried-ai-tools-for-freelancing-heres-what-actually-helped-me-win-clients-2817",
+     "source_date": "Apr 23, 2026",
+     "paraphrase": "Says AI should assist rather than replace and that he reviews and edits every AI draft.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Upwork resource (vendor, returned 403)",
+     "url": "https://www.upwork.com/resources/cant-get-jobs-on-upwork",
+     "source_date": "not confirmed",
+     "paraphrase": "Search text says over-reliance on AI to draft proposals is a growing reason clients discard applications.",
+     "how_seen": "search-snippet only"
+    }
+   ]
+  },
+  {
+   "theme": "DO NOT CARE #1 - More modules and new features (they want the basics to work and resent paying for extras)",
+   "kind": "do not care",
+   "distinct_sources_count": 11,
+   "summary": "Small operators repeatedly say they use a fraction of the suite and that new features do not compensate for missing basics or higher prices. They ask vendors to fix usability before adding integrations.",
+   "sources": [
+    {
+     "source_name": "Trustpilot - HoneyBook (1-2 star pages 1 and 4, 3-star page)",
+     "url": "https://www.trustpilot.com/review/honeybook.com?stars=3",
+     "source_date": "Jul 2025 - Aug 2026",
+     "paraphrase": "6 reviewers: AT (forced to pay for unused features), Jamie (price rises for features the business does not use), Michele (features she does not need), Patricia F (many tools unused; suits very busy businesses), Now Sanchez (simpler plan was fine), Ray (likes some new features but basics are missing).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "HoneyBook Community thread 5183",
+     "url": "https://community.honeybook.com/talk-product-7/hb-i-love-you-but-can-we-stop-changing-things-that-arent-broken-5183",
+     "source_date": "May 2025 - Jul 2026",
+     "paraphrase": "Members say features are released without understanding user needs and they are made to pay for things they cannot use.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Hacker News - invoicing platform thread",
+     "url": "https://news.ycombinator.com/item?id=42607269",
+     "source_date": "Jan 6, 2025",
+     "paraphrase": "Solo freelancers call existing tools bloated or overkill and say the feature list is overwhelming.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - Wave and Moxie (one review each)",
+     "url": "https://www.trustpilot.com/review/waveapps.com?stars=4&stars=5",
+     "source_date": "Dec 2026",
+     "paraphrase": "2 reviewers: Stephen (the basic plan is right for new businesses that do not need paid extras), Sarae's Signature Solutions on Moxie (cheapest tier feels complete; https://www.trustpilot.com/review/withmoxie.com).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Apple App Store - FreshBooks",
+     "url": "https://apps.apple.com/us/app/freshbooks-invoicing-app/id1052884030?see-all=reviews",
+     "source_date": "Mar 9, 2024",
+     "paraphrase": "Long-time customer TSSHM asks developers to fix usability issues before adding new integrations.",
+     "how_seen": "page-read"
+    }
+   ]
+  },
+  {
+   "theme": "DO NOT CARE #2 - AI as a headline feature (people judge it only by whether it saves time and is accurate)",
+   "kind": "do not care",
+   "distinct_sources_count": 9,
+   "summary": "Nine reviewers or threads treat built-in AI as unwanted or as a pretext for price rises. Against that, five voices found specific AI help useful (form building, meeting notes, an assistant, proposal drafting that they then edit). The pattern: nobody asks for 'AI'; they accept it when it removes a chore and reject it when it is pushed, inaccurate or priced in.",
+   "sources": [
+    {
+     "source_name": "Trustpilot - HoneyBook 1-2 star pages 1, 2, 4, 6",
+     "url": "https://www.trustpilot.com/review/honeybook.com?stars=1&stars=2&page=2",
+     "source_date": "Jun 2024 - Aug 2026",
+     "paraphrase": "5 reviewers (Chasidy Alvarez, Sinead, Gwen, Carla WK, Jonathan D) describe AI prompts and AI features as unwanted or harmful.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "HoneyBook Community threads 5183 and 4068",
+     "url": "https://community.honeybook.com/money-talk-143/honeybook-your-direct-competitors-have-begun-taking-your-users-4068",
+     "source_date": "Dec 2024 - May 2025",
+     "paraphrase": "2 threads: AI additions do not justify the price; could have done without AI.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - Plutio and Moxie (one review each)",
+     "url": "https://www.trustpilot.com/review/plutio.com?stars=1&stars=2&stars=3",
+     "source_date": "Sep - Nov 2026",
+     "paraphrase": "2 reviewers: Angel Marcloid (AI fabricated proposal content), Michael on Moxie (redesign looks AI-generated; https://www.trustpilot.com/review/withmoxie.com?stars=1&stars=2&stars=3).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Counter-evidence: AI found useful (Trustpilot Moxie and HoneyBook, TrustRadius, DEV)",
+     "url": "https://www.trustpilot.com/review/withmoxie.com",
+     "source_date": "Jan 2025 - Dec 2026",
+     "paraphrase": "Not counted in the 9. Nicole (AI helpful for building forms; wants more AI in Pro) and Nelly (AI assistant good value) on Moxie; Carol Thedford likes HoneyBook's AI integration (https://www.trustpilot.com/review/honeybook.com?page=6); a TrustRadius reviewer praises AI meeting notes; a DEV author uses AI drafts but edits everything.",
+     "how_seen": "page-read"
+    }
+   ]
+  },
+  {
+   "theme": "DO NOT CARE #3 - Built-in card processing as the way to get paid (many would rather send bank details or use their own rail)",
+   "kind": "do not care",
+   "distinct_sources_count": 8,
+   "summary": "A notable group does not value integrated payments at all: they want to issue the invoice or contract and be paid by bank transfer, cheque, e-transfer or their own Stripe, and ask for a switch to turn card payments off. B2B clients often ignore pay links. This matters for a product that cannot offer a native processor in every country.",
+   "sources": [
+    {
+     "source_name": "Hacker News - invoicing platform thread",
+     "url": "https://news.ycombinator.com/item?id=42607269",
+     "source_date": "Jan 6, 2025",
+     "paraphrase": "csomar and gregjor will not use an invoicing platform for payments and prefer bank or PayPal details; satvikpendem found per-invoice card fees too costly; netspinnr's clients ignored payment links.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Trustpilot - HoneyBook 1-2 star pages 2, 4, 6",
+     "url": "https://www.trustpilot.com/review/honeybook.com?stars=1&stars=2&page=6",
+     "source_date": "Jul 2023 - Jul 2026",
+     "paraphrase": "5 reviewers: Jonathan D (cannot force cash or cheque), Matt Green CA (cannot disable the payment system), a Canadian customer (wants other methods) on page 6; Sinead CA (no option to decline card payments; page 2); Melissa (could not remove the card option; page 4).",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "HoneyBook Community thread 5183",
+     "url": "https://community.honeybook.com/talk-product-7/hb-i-love-you-but-can-we-stop-changing-things-that-arent-broken-5183",
+     "source_date": "Jul - Sep 2025",
+     "paraphrase": "Members ask for proposal-only invoices without a payment processor and a non-card option for e-transfers.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "TrustRadius - HoneyBook",
+     "url": "https://www.trustradius.com/products/honeybook/reviews",
+     "source_date": "displayed Jan 7, 2025",
+     "paraphrase": "C-level reviewer moved payments to Stripe directly after clients had trouble paying through the suite.",
+     "how_seen": "page-read"
+    }
+   ]
+  },
+  {
+   "theme": "DO NOT CARE #4 - Sending more proposals faster (volume, boosting, auto-apply)",
+   "kind": "do not care",
+   "distinct_sources_count": 4,
+   "summary": "Practitioners say volume and boosting no longer buy a read; fit, a strong first line and non-marketplace channels do. Upwork's own rules (seen only as search text) prohibit bots that submit proposals or scrape. No one in the material read asked for auto-bidding; several asked for less noise.",
+   "sources": [
+    {
+     "source_name": "Vincent Schmalbach blog",
+     "url": "https://www.vincentschmalbach.com/why-no-one-reads-your-upwork-proposals-anymore/",
+     "source_date": "May 7, 2026",
+     "paraphrase": "Boosting buys visibility but not a read; apply selectively to well-matched jobs.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "DEV Community - AI tools for freelancing",
+     "url": "https://dev.to/mdrakibur179/i-tried-ai-tools-for-freelancing-heres-what-actually-helped-me-win-clients-2817",
+     "source_date": "Apr 23, 2026",
+     "paraphrase": "Rewriting and tweaking proposals did not change much; choosing better jobs did.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Hacker News - How to Freelance Now?",
+     "url": "https://news.ycombinator.com/item?id=49856000",
+     "source_date": "Sep 26, 2026",
+     "paraphrase": "Marketplace model described as broken by floods of automated bids; advice is referrals and direct relationships.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Upwork help - Use bots and other automation properly (vendor policy, returned 403)",
+     "url": "https://support.upwork.com/hc/en-us/articles/43342677368467-Use-bots-and-other-automation-properly",
+     "source_date": "not confirmed",
+     "paraphrase": "Search text says Upwork defines bots broadly (scripts, extensions, third-party services acting automatically), allows automation only via its API, and prohibits spamming proposals and scraping. Not confirmed on the page.",
+     "how_seen": "search-snippet only"
+    }
+   ]
+  },
+  {
+   "theme": "DO NOT CARE #5 - Dashboards, client health scores and a 'CRM' when you have a handful of clients",
+   "kind": "do not care",
+   "distinct_sources_count": 2,
+   "summary": "Thin evidence, but clear in tone: solo B2B freelancers with few long-term clients say metrics, client management and health scores are not worth the trouble. A vendor guide (search text only) makes the same point. Treat as a segment signal, not a general finding: event and creative businesses with many small bookings do want pipeline views.",
+   "sources": [
+    {
+     "source_name": "Hacker News - invoicing platform thread",
+     "url": "https://news.ycombinator.com/item?id=42607269",
+     "source_date": "Jan 6, 2025",
+     "paraphrase": "csomar needs no metrics or client management; gregjor finds low-end CRM tools not worth the trouble with few clients; mariakolumbet doubts health scores could be tracked without manual entry; one commenter suggests targeting freelancers with many clients instead.",
+     "how_seen": "page-read"
+    },
+    {
+     "source_name": "Microlaunch guide on lightweight CRM for solo freelancers (vendor-style, not opened)",
+     "url": "https://microlaunch.net/h/how-to-find-a-lightweight-crm-alternative-that-actually-works-for-solo-freelancers",
+     "source_date": "not confirmed",
+     "paraphrase": "Search text says the first question is whether a solo freelancer needs a pipeline at all, and that switching CRM, proposals and invoicing at once is disruptive.",
+     "how_seen": "search-snippet only"
+    }
+   ]
+  }
+ ],
+ "persona_observations": "WHO IS SPEAKING (from what I could actually open; Reddit could not be opened at all, so this is skewed to Trustpilot, vendor community forums, Hacker News and DEV).\n\n1) US and Canadian local service businesses (largest group, mostly HoneyBook, Dubsado, Wave, FreshBooks reviews): wedding and portrait photographers, DJs, event venues, florists, planners, bridal stylists, cleaners, coaches, consultants, small contractors. Solo or 1-10 people, often customers for 3-15 years. Job to be done: turn an inquiry into a booked, paid client (proposal -> contract -> deposit -> payment schedule), look professional, stop chasing. They are the angriest about price rises, payment holds and lock-in, and the most grateful for automation.\n\n2) Freelancers and consultants selling to businesses (Bonsai, Moxie, Indy, Plutio reviewers; Hacker News): designers, developers, marketers, writers. Countries seen: US, UK, Germany, Spain, Austria, Italy, Switzerland, Norway, Sweden, Ireland, Greece, Portugal, South Africa, Australia, Singapore, Philippines, India. Job: contracts, multi-currency invoices, time tracking, tax-time exports, at a low monthly price. Plutio's reviewer base is visibly the most international.\n\n3) Minimalist solo developers (Hacker News): few long-term clients, retainers, net-15 terms. They say a spreadsheet plus a PDF and bank transfer is enough, will not pay a platform cut and do not want metrics. They are poor targets for a suite, and good evidence that payments must be optional.\n\n4) Marketplace-dependent freelancers (HN 'How to Freelance Now?', the Schmalbach and DEV posts): job is finding work that is worth applying to. They describe Upwork-style marketplaces as flooded with AI bids, and move toward referrals, outreach and careful job selection.\n\n5) Non-US freelancers in payment-restricted countries: Pakistan (Express Tribune report; one Payoneer reviewer), Nigeria (one DEV post), India (one HN consultant; vendor blogs), Philippines (Indy, Plutio and FreshBooks reviewers). Job: invoice a foreign client and actually receive the money through Payoneer, Wise, bank wire or a local gateway, with paperwork for tax. First-person voices from these countries are thin in what I could open; most regional how-to content is written by payment vendors.\n\nBY EXPERIENCE LEVEL\n- Beginners: cannot get invoices or workflows set up, want templates, videos and a human during onboarding; a TrustRadius reviewer says new businesses struggle with HoneyBook's learning curve and price.\n- Established solos: want stability, no surprise changes, fair renewal pricing and an exit route for their data.\n- Agency and team owners: fewer voices. Their specific issues are seat pricing (a Canadian HoneyBook reviewer reports a large jump just to add team members), contractor/subcontractor workflows, team usability, and standing out when hiring or bidding on Upwork (one agency owner who hires there).\n- 'Top-rated marketplace freelancer' as a distinct voice was seen only once (the HN original poster with strong platform accounts who still cannot land gigs).",
+ "surprising_findings": "1) The worst harm comes from payments, not features. When the suite is also the processor, a risk review can freeze or refund client money and close the account with the documents inside (HoneyBook, Bonsai, Wave, FreshBooks reviews, 2024-2026). At the same time a clear group asks to switch card processing OFF and just send bank details. For a product whose founder cannot offer Stripe in Pakistan, 'bring your own way to get paid, mark invoice paid, optional pay link' is supported by this evidence as a strength rather than a gap.\n\n2) HoneyBook's price increase (reported by Fstoppers on Jan 24, 2025 as $19->$36, $39->$59 and $79->$125 per month from Feb 4) was still generating 1-3 star reviews in Dec 2026. Exact figures are not confirmed: competitor blogs seen in search text quote different numbers, and the CEO letter (page last modified Feb 20, 2026) calls it the first increase ever but states no prices. Several reviewers say they stay only because leaving is too hard.\n\n3) Broken price locks hurt more than high prices. Indy has a 2.1 Trustpilot score on only 15 reviews, mostly about a written rate lock not being honoured and unanswered support.\n\n4) Support is both the top hate (87 items) and the top want (45 items). Plutio's users forgive years of uneven releases because the founder answers personally. Founder tone cuts both ways: a Moxie reviewer (Nov 2026) left after what he describes as a sarcastic reply from the company, and one Plutio reviewer criticised the founder's conduct.\n\n5) AI is polarising, not a selling point: 9 complaints about unwanted or inaccurate AI against 5 positive mentions. One Plutio reviewer (Sep 2026) reports the AI assistant fabricated proposal content, which is exactly the failure the product under study must avoid by grounding drafts in the user's real profile and keeping the user as the sender.\n\n6) On marketplaces, freelancers and a hiring agency owner both say the problem is noise from AI bids. A DEV author calls job-scoring tools 'underrated' and says picking better jobs beat rewriting proposals (he is building such a tool, so discount accordingly). No one asked for auto-bidding.\n\n7) Reliability can dominate everything: a cluster of FreshBooks reviews dated Dec 8-20, 2026 describes a multi-day lockout during which users could not invoice or retrieve estimates. Offline access and easy export would have mattered.\n\n8) Country support moves slowly and can reverse: HoneyBook added the UK and Australia only in 2026 (page modified May 21, 2026); Wave withdrew from everywhere except the US and Canada in 2020. A HoneyBook community member told a user moving to the UK to consider a VPN and a US bank account.\n\n9) Payoneer, the default rail for many Pakistani freelancers, shows no Trustpilot score because Trustpilot says it breached guidelines and had fake reviews removed; the Express Tribune reported a 50% withdrawal-fee rise in May 2025 (the article's figure).\n\n10) Review noise is real: Trustpilot pages for Bonsai and Moxie contain reviews about unrelated businesses with the same name (a restaurant, a salon, a medical-records product), so headline scores should be read with care.",
+ "notes": "COVERAGE LIMITS - please read before relying on the rankings.\n\nCould not open:\n- Reddit, entirely. old.reddit.com returned a login wall to curl, WebFetch refuses the domain, and the search tool cannot query it. My attempt to use third-party Reddit archive services was blocked by the session's permission system, so I stopped. No r/freelance, r/smallbusiness, r/photography, r/weddingplanning, r/graphic_design or r/Entrepreneur thread was read. This is the biggest gap against the brief.\n- G2, Capterra, GetApp, Software Advice: HTTP 403. A curl retry with a browser user-agent was also blocked by the permission system. Anything from them is marked search-snippet only.\n- Indie Hackers, Peerlist, TechCabal, Wave support, Upwork support and resources: 403. Upwork Community links redirect to the support home page.\n- Google Play (page content did not load) and country Trustpilot sites (pk.trustpilot.com did not resolve). App Store pages for Bonsai, Wave and Moxie returned 404 (I did not have the correct app ids).\n- Product Hunt had only 2-3 old reviews per product and none for Moxie.\n\nConsequences:\n- Roughly 330 individual reviews and about 20 threads/articles were read, but about 80% are Trustpilot. I deliberately read low-star filter pages, so HATE counts are inflated relative to WANT counts; do not compare counts across the two lists. Overall Trustpilot scores as displayed on 2026-12-24: HoneyBook 4.1 (778 reviews), Bonsai 4.4 (645), Moxie 4.5 (555), Plutio 4.4 (108), FreshBooks 3.7 (1,082), Wave 2.9 (596), Bloom 2.8 (3 reviews), Indy 2.1 (15), Dubsado 3.8 (2 reviews only).\n- Dubsado and Bloom are under-covered (few Trustpilot reviews; G2/Capterra blocked). Dubsado findings lean on App Store reviews, one affiliate article and search text.\n- First-person evidence from Pakistan, India, Nigeria and the Philippines is thin: one Pakistani news report, one Nigerian DEV post, one India-based HN poster, scattered reviewer country flags, and vendor blogs. Claims that Stripe, PayPal or Wise are unavailable to Pakistan-based individuals were seen only in vendor search text and are not confirmed against official pages.\n- Counts are of distinct reviews, threads or pages I saw; a review can appear under more than one theme. To keep the output readable, several reviews from one page are grouped in one source entry with reviewer names listed so each can be found on that page. Individual review permalinks were not captured.\n- Pages were read through a fetch tool that summarises page text; I paraphrased those summaries and used no verbatim review quotes. Dollar amounts and percentages inside reviews are the reviewers' own unverified claims.\n- App Store reviews found are mostly 2017-2024; TrustRadius reviews mostly 2021. Wave's country withdrawal sources are from 2020.\n- Vendor or competitor-written sources are labelled (HoneyBook blog and CEO letter, Assembly, Rounded, Cashfree, Landolio, Millo affiliate article, Wise/nsave/Skydo snippets).\n- No files were written."
+}

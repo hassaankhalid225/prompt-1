@@ -1,0 +1,806 @@
+{
+ "items": [
+  {
+   "platform": "1. Gmail API (+ Gmail/Yahoo/Outlook bulk-sender rules and no-restricted-scope alternatives)",
+   "official_api": "Yes. Official REST API with OAuth 2.0. Google's scope page classifies: gmail.send = Sensitive; gmail.readonly, gmail.metadata, gmail.modify, gmail.compose, gmail.insert, gmail.settings.*, mail.google.com = Restricted; gmail.labels = Non-sensitive.",
+   "access_requirements": "Any public app using sensitive or restricted scopes needs Google OAuth verification. Unverified production apps show a warning and are capped at 100 new users for the lifetime of the project; Testing mode allows 100 listed test users and tokens expire after 7 days. Sensitive-scope verification (gmail.send): public homepage, privacy policy on the same domain, Search Console domain ownership, written justification per scope, unlisted YouTube demo video; Google says the review can take up to 10 days and mentions no fee. Restricted scopes (reading mail): all of that plus a third-party security assessment (CASA, App Defense Alliance) when restricted data is stored on or passes through a server, repeated at least every 12 months; Google says the process can take several weeks. Google's support page names assurance levels AL1/AL2 (set by Google from user count, scopes and other signals); older pages still say Tier 2/Tier 3.",
+   "commercial_third_party_use": "Allowed with approval. gmail.send: allowed after free sensitive-scope verification. Restricted scopes: allowed only for permitted app types (email clients, backup, productivity enhancers such as CRM / delayed send / mail merge / generative-AI summaries, reporting) and only after verification plus annual CASA.",
+   "key_terms": "Workspace API user data and developer policy / Limited Use: data only for prominent user-facing features; no selling, no ads, no data brokers; humans may read user mail only with specific consent, for security, or legal need; user data may not train AI/ML models beyond that one user's personalised model; the app must publicly state Limited Use compliance; tokens encrypted at rest; prompt-injection protection is listed. Gmail scopes are not allowed for spam or one-off exports. Sender guidelines (Google): every sender needs SPF or DKIM, valid PTR, TLS, spam rate under 0.3% (target under 0.1%), and must not put gmail.com in From; senders of 5,000+/day to Gmail need SPF + DKIM + DMARC (p=none allowed) with From alignment, one-click unsubscribe headers (List-Unsubscribe + List-Unsubscribe-Post) and a visible unsubscribe link on marketing mail. Yahoo: same pattern, plus honour unsubscribes within 2 days. Microsoft Outlook.com: SPF/DKIM/DMARC required for domains sending over 5,000/day from 5 May 2025 (snippet only). App passwords: need 2-Step Verification, Google says they are not recommended, they are unavailable on many work/school and Advanced Protection accounts, and are revoked on password change.",
+   "we_may": "Launch with no Google scope at all: (a) send from our own authenticated domain with a per-thread Reply-To address and parse replies inbound; (b) give each user a private forwarding/BCC address so job-alert emails and client replies land in the lead inbox; (c) optional IMAP/SMTP with an app password as a power-user fallback. Later add gmail.send only (sensitive, free verification) so mail leaves from the user's own mailbox. Consider restricted read scopes only once revenue justifies annual CASA.",
+   "we_must_not": "Must not request gmail.readonly/modify/metadata before budgeting for CASA. Must not ship to the public unverified (100-user lifetime cap). Must not use Gmail data for ads, resale, or training shared AI models; proposal drafting from a user's mail must stay inside that user's own context. Must not send with the user's gmail.com/yahoo.com address in From through our servers (fails DMARC). Must not send marketing mail without one-click unsubscribe, or let complaint rate reach 0.3%. Must not store Google passwords; app passwords only, encrypted, and never as the default path.",
+   "cost": "API: Standard Tier is free (1,200,000 quota units/min per project, 6,000/min per user; messages.send = 100 units). From 1 April 2027 only projects enrolled in the Scaled Tier pay, and only above daily free allowances (Gmail: 70M light / 10M medium / 1M premium requests per day; $0.10 / $0.20 / $0.50 per 1,000). Sensitive-scope verification: no fee stated. CASA: Google's Health API page quotes assessor fees of $500 to $4,500 depending on complexity, yearly. A third-party blog (data as of Nov 2024, snippet only) reports TAC Security at about $540 basic, $720 premium, about $4,500 for the higher tier; 2026 prices not confirmed (TAC page blocked). Own-domain sending via Amazon SES: $0.10 per 1,000 outbound, $0.10 per 1,000 inbound plus $0.09 per 1,000 256 KB chunks.",
+   "recommendation": "email forwarding only",
+   "sources": [
+    {
+     "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+     "source_name": "Google: Choose Gmail API scopes",
+     "source_date": "no date shown; read 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Lists each Gmail scope with its class: gmail.send sensitive; readonly, metadata, modify, compose, insert, settings and full mail scope restricted; labels non-sensitive."
+    },
+    {
+     "url": "https://support.google.com/cloud/answer/15549945",
+     "source_name": "Google Cloud Help: OAuth app audience / unverified apps",
+     "source_date": "no date shown; read 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Unverified apps requesting sensitive or restricted scopes get a warning screen and a 100-new-user cap for the whole project lifetime; Testing status allows 100 test users and authorisations expire after 7 days."
+    },
+    {
+     "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+     "source_name": "Google: Sensitive scope verification",
+     "source_date": "no date shown",
+     "how_seen": "page-read",
+     "paraphrase": "Steps: homepage, same-domain privacy policy, Search Console domain proof, scope justification, YouTube demo video; review can take up to 10 days; no fee mentioned."
+    },
+    {
+     "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+     "source_name": "Google: Restricted scope verification",
+     "source_date": "no date shown",
+     "how_seen": "page-read",
+     "paraphrase": "Apps that store or transmit restricted-scope data via a server need a security assessment by a Google-approved assessor (CASA); reverification at least every 12 months; can take several weeks; lists exemptions (personal, testing, internal)."
+    },
+    {
+     "url": "https://support.google.com/cloud/answer/13465431",
+     "source_name": "Google Cloud Help: Security Assessment",
+     "source_date": "no date shown",
+     "how_seen": "page-read",
+     "paraphrase": "Restricted-scope apps must pass CASA as the last review step; Google assigns AL1 or AL2; annual revalidation; an app validated at AL2 stays AL2. No cost given."
+    },
+    {
+     "url": "https://developers.google.com/health/app-verification",
+     "source_name": "Google Health API: App verification",
+     "source_date": "no date shown",
+     "how_seen": "page-read",
+     "paraphrase": "States third-party assessor fees range from $500 to $4,500 depending on app complexity; 2-3 weeks for tier-2 and 4-6 weeks for tier-3 apps."
+    },
+    {
+     "url": "https://www.switchlabs.dev/post/casa-tier-2-tier-3-security-review-providers-pricing-and-the-cheapest-option",
+     "source_name": "Switch Labs blog (third party)",
+     "source_date": "data as of Nov 2024 per search summary",
+     "how_seen": "search-snippet only",
+     "paraphrase": "Reports TAC Security prices of roughly $540 (Tier 2 basic), $720 premium, $1,800 enterprise and about $4,500 for Tier 3. Not confirmed for 2026."
+    },
+    {
+     "url": "https://developers.google.com/workspace/workspace-api-user-data-developer-policy",
+     "source_name": "Google Workspace API user data and developer policy",
+     "source_date": "no date shown",
+     "how_seen": "page-read",
+     "paraphrase": "Permitted Gmail restricted-scope app types (clients, backup, productivity such as CRM and mail merge, reporting); Limited Use; no training of AI models beyond the user's personalised model; CASA for restricted scopes."
+    },
+    {
+     "url": "https://developers.google.com/workspace/gmail/api/reference/quota",
+     "source_name": "Google: Gmail API and MCP server quotas",
+     "source_date": "last updated 2026-12-12",
+     "how_seen": "page-read",
+     "paraphrase": "Per-minute quota units, per-method costs, Standard Tier free; Standard/Scaled tier limits and billing take effect 1 April 2027."
+    },
+    {
+     "url": "https://developers.google.com/workspace/guides/quota-pricing",
+     "source_name": "Google Workspace API pricing and billing tiers",
+     "source_date": "no date shown",
+     "how_seen": "page-read",
+     "paraphrase": "Scaled Tier prices per 1,000 requests by bucket and the daily no-charge allowances for Gmail and Calendar; Standard Tier never billed."
+    },
+    {
+     "url": "https://support.google.com/a/answer/81126",
+     "source_name": "Google: Email sender guidelines",
+     "source_date": "copyright 2026; rules effective 1 Feb 2024",
+     "how_seen": "page-read",
+     "paraphrase": "Authentication, TLS, PTR, 0.3% spam-rate ceiling, DMARC and one-click unsubscribe for 5,000+/day senders, no Gmail From impersonation."
+    },
+    {
+     "url": "https://senders.yahooinc.com/best-practices/",
+     "source_name": "Yahoo Sender Hub: best practices",
+     "source_date": "enforcement from Feb 2024",
+     "how_seen": "page-read",
+     "paraphrase": "Bulk senders need SPF, DKIM, DMARC, one-click unsubscribe, unsubscribes honoured within 2 days, complaints under 0.3%."
+    },
+    {
+     "url": "https://techcommunity.microsoft.com/blog/microsoftdefenderforoffice365blog/strengthening-email-ecosystem/4399730",
+     "source_name": "Microsoft Tech Community: Outlook high-volume sender requirements",
+     "source_date": "2025-04-02",
+     "how_seen": "search-snippet only",
+     "paraphrase": "Outlook.com/Hotmail/Live require SPF, DKIM and DMARC from domains sending over 5,000 emails a day, enforced from 5 May 2025."
+    },
+    {
+     "url": "https://support.google.com/accounts/answer/185833",
+     "source_name": "Google Account Help: Sign in with app passwords",
+     "source_date": "copyright 2026",
+     "how_seen": "page-read",
+     "paraphrase": "App passwords need 2-Step Verification, are not recommended, are unavailable on some account types, and are revoked when the password changes."
+    },
+    {
+     "url": "https://aws.amazon.com/ses/pricing/",
+     "source_name": "Amazon SES pricing",
+     "source_date": "read 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "$0.10 per 1,000 outbound emails; $0.10 per 1,000 inbound plus $0.09 per 1,000 incoming chunks."
+    }
+   ]
+  },
+  {
+   "platform": "2. Microsoft Graph (Outlook mail + calendar)",
+   "official_api": "Yes. Official REST API (Microsoft Graph) with OAuth 2.0 via Microsoft Entra. Delegated permissions Mail.Send, Mail.Read, Mail.ReadBasic, Mail.ReadWrite, Calendars.Read, Calendars.ReadWrite.",
+   "access_requirements": "Register a multitenant app in Microsoft Entra. For the delegated versions of Mail.Send, Mail.Read, Mail.ReadBasic, Mail.ReadWrite, Calendars.Read and Calendars.ReadWrite, the permissions reference shows admin consent is NOT required (the application/app-only versions all require admin consent). Publisher verification is needed in practice: where risk-based step-up consent is on, users cannot consent to multitenant apps registered after 8 Nov 2020 that are not publisher-verified and ask for more than sign-in/profile. Publisher verification needs a verified Microsoft AI Cloud Partner Program account (partner global account), an app registered with a work/school Entra account (not a personal Microsoft account), a publisher domain that is not *.onmicrosoft.com and matches the verified email domain, and MFA. Organisation admins can still set stricter user-consent policies.",
+   "commercial_third_party_use": "Allowed. No security assessment equivalent to Google CASA was found for these delegated mail/calendar permissions. Enterprise tenants may still require admin approval.",
+   "key_terms": "Permissions reference: Mail.Send (delegated) = send mail as the signed-in user; Mail.Read = read the user's mailbox; Mail.ReadBasic excludes body, preview and attachments. Publisher verification overview: blue verified badge on consent prompt; unverified-publisher warning otherwise; must accept the Microsoft identity platform for developers Terms of Use. Throttling (Outlook service limits): 10,000 requests per 10 minutes and 4 concurrent requests per app per mailbox; 150 MB upload per 5 minutes.",
+   "we_may": "Offer 'Connect Outlook' with delegated Mail.Send (and Calendars.ReadWrite for booking) once publisher-verified; start with Mail.Send only and add Mail.ReadBasic/Mail.Read later for reply detection. Use the same own-domain sending and forwarding fallback as for Gmail until then.",
+   "we_must_not": "Must not request application (app-only) mail permissions; they need tenant admin consent and give all-mailbox access. Must not launch a multitenant app unverified (consent blocked or scary warning). Must not register the app under a personal Microsoft account (cannot be publisher-verified). Must not exceed per-mailbox throttles or use the mailbox for bulk unsolicited sending.",
+   "cost": "Microsoft states it does not charge for publisher verification and no licence is needed. Outlook mail and calendar Graph APIs are not on the metered-API list (only SharePoint/OneDrive assignSensitivityLabel is metered, $0.00185 per call). Cost of joining the Cloud Partner Program itself was not checked beyond Microsoft's statement that the verification prerequisites carry no charge.",
+   "recommendation": "later with approval",
+   "sources": [
+    {
+     "url": "https://learn.microsoft.com/en-us/graph/permissions-reference",
+     "source_name": "Microsoft Graph permissions reference",
+     "source_date": "read 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Delegated Mail.Read, Mail.ReadBasic, Mail.ReadWrite, Mail.Send, Calendars.Read and Calendars.ReadWrite do not require admin consent; the application versions do."
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview",
+     "source_name": "Microsoft Entra: Publisher verification overview",
+     "source_date": "updated 2026-12-05",
+     "how_seen": "page-read",
+     "paraphrase": "Requirements (Cloud Partner Program account, work/school registration, non-onmicrosoft publisher domain, MFA); no charge; since Nov 2020 users cannot consent to most new unverified multitenant apps when risk-based step-up consent is enabled."
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/graph/metered-api-list",
+     "source_name": "Microsoft Graph: Metered APIs and services",
+     "source_date": "updated 2026-04-03",
+     "how_seen": "page-read",
+     "paraphrase": "Only assignSensitivityLabel is listed as metered; Teams APIs stopped being metered on 25 Aug 2025. Mail and calendar are not listed."
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/graph/throttling-limits",
+     "source_name": "Microsoft Graph service-specific throttling limits",
+     "source_date": "updated 2026-11-19",
+     "how_seen": "page-read",
+     "paraphrase": "Outlook service: 10,000 API requests per 10 minutes, four concurrent requests and 150 MB upload per 5 minutes for each app + mailbox pair."
+    }
+   ]
+  },
+  {
+   "platform": "3. Google Calendar API (+ public booking page)",
+   "official_api": "Yes. Official REST API. Scopes include calendar, calendar.events, calendar.readonly, calendar.events.readonly, calendar.freebusy, calendar.events.freebusy, calendar.events.owned, calendar.app.created, calendar.calendarlist.readonly. Google's Calendar scope page (updated 2026-09-03) does not print a sensitivity class per scope.",
+   "access_requirements": "Public apps using scopes that access user data must pass OAuth verification. Third-party developer docs (Nylas, Sept 2026; Activepieces, Nov 2026) say calendar and calendar.events are sensitive, not restricted, so verification is required but no CASA assessment. The class of the narrow scopes (calendar.app.created, calendar.freebusy, calendar.events.owned) is NOT confirmed from an official page; check the Data Access page in Google Cloud Console before choosing. Same 100-user unverified cap and 7-day test tokens as Gmail.",
+   "commercial_third_party_use": "Allowed after sensitive-scope verification (free; Google says up to 10 days). Limited Use rules apply to calendar data as Workspace user data.",
+   "key_terms": "Scope page: choose the narrowest scope; public apps with user-data scopes must be verified. Quota page: 10,000 requests per minute per project, 600 per minute per user; Standard Tier free and never billed; from 24 Nov 2026 quota increases need Scaled Tier enrolment or an internal-use attestation; from 1 April 2027 Scaled Tier charges apply above 1,000,000 successful requests per day ($0.25 per 1,000, 'Plus' bucket). Workspace user-data policy: Limited Use, no ads, no model training beyond the user's own personalised model.",
+   "we_may": "Read free/busy to compute open slots, and create an event on the host's calendar when a client books; send .ics invites by email as a no-OAuth fallback at launch. Booking-page design choices (our recommendation, not from Google docs): show only free/busy slots, never event titles; ask for the smallest scope set that works; confirm the slot is still free at booking time; rate-limit and add bot protection to the public page; store the booking as our own record so the calendar is a mirror, not the source of truth.",
+   "we_must_not": "Must not request full 'calendar' scope when events or free/busy is enough. Must not expose event details, attendees or descriptions on the public page. Must not use calendar data for ads or shared-model training. Must not go public before verification completes.",
+   "cost": "Free on Standard Tier. No verification fee stated. Scaled Tier pricing only above 1M requests/day from April 2027, far beyond expected launch volume.",
+   "recommendation": "later with approval",
+   "sources": [
+    {
+     "url": "https://developers.google.com/workspace/calendar/api/auth",
+     "source_name": "Google: Choose Google Calendar API scopes",
+     "source_date": "last updated 2026-09-03",
+     "how_seen": "page-read",
+     "paraphrase": "Lists all Calendar scopes and meanings; says public apps using user-data scopes must complete verification; does not state a sensitivity class per scope."
+    },
+    {
+     "url": "https://developers.google.com/workspace/calendar/api/guides/quota",
+     "source_name": "Google: Calendar API usage limits",
+     "source_date": "mentions 1 May 2026 quota update",
+     "how_seen": "page-read",
+     "paraphrase": "10,000 requests/min per project and 600/min per user; Standard Tier free; Scaled Tier charges from 1 April 2027 above 1,000,000 requests/day; quota-increase rule change on 24 Nov 2026."
+    },
+    {
+     "url": "https://developers.google.com/workspace/guides/quota-pricing",
+     "source_name": "Google Workspace API pricing and billing tiers",
+     "source_date": "no date shown",
+     "how_seen": "page-read",
+     "paraphrase": "Calendar API methods are in the 'Plus' bucket at $0.25 per 1,000 billable requests with a 1,000,000/day free allowance."
+    },
+    {
+     "url": "https://developer.nylas.com/docs/cookbook/use-cases/build/oauth-scopes-email-calendar/",
+     "source_name": "Nylas developer docs (third-party vendor)",
+     "source_date": "updated 2026-09-25",
+     "how_seen": "page-read",
+     "paraphrase": "Classes calendar and calendar.events as sensitive (OAuth verification, no annual assessment). Note: the same page calls gmail.labels restricted, which contradicts Google's own page, so treat as secondary."
+    },
+    {
+     "url": "https://www.activepieces.com/blog/google-calendar-api-setup-quotas-and-pricing-2026",
+     "source_name": "Activepieces blog (vendor)",
+     "source_date": "2026-11-19",
+     "how_seen": "page-read",
+     "paraphrase": "Says Calendar scopes count as sensitive and the API is free to call; vendor content."
+    },
+    {
+     "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+     "source_name": "Google: Sensitive scope verification",
+     "source_date": "no date shown",
+     "how_seen": "page-read",
+     "paraphrase": "Verification steps and the up-to-10-days review time."
+    }
+   ]
+  },
+  {
+   "platform": "4. WhatsApp Business Platform (Cloud API)",
+   "official_api": "Yes. Official Meta Cloud API. A SaaS can let each customer connect their own WhatsApp Business Account and number through Embedded Signup as a Tech Provider (or Solution Partner).",
+   "access_requirements": "To serve other businesses: become a Tech Provider: Meta app with WhatsApp use case, Meta Business Verification of our company, App Review with two demo videos, and Advanced access to whatsapp_business_messaging and whatsapp_business_management; then implement Embedded Signup (v4; v2/v3 were deprecated 15 Oct 2026), token exchange, number registration and webhooks. Onboarding cap: 10 new customers per rolling 7 days by default, 200 after Business Verification + App Review + Access Verification. Each customer: own number (not short code, able to receive SMS/voice), display-name approval, two-step PIN, own payment method on their account (Tech Providers have no credit line). Customers start at 250 unique recipients per 24 h outside service windows; 2,000 after business verification or other scaling paths, then 10K, 100K, unlimited by quality. Unverified portfolios: 250 templates. Pakistan: Pakistan (+92) is a standalone market on Meta's rate card, which shows Meta prices messages to Pakistani numbers; an official statement that Pakistan-registered businesses (including sole proprietors) pass Meta Business Verification was NOT found. Vendor marketing says it is available and that SECP/NTN documents usually suffice; treat as unconfirmed.",
+   "commercial_third_party_use": "Needs approval (Tech Provider App Review + Business Verification). No programme fee is mentioned on the pages read.",
+   "key_terms": "Pricing page: per-message pricing since 1 July 2025, charged on delivery, by category (marketing, utility, authentication templates; service = non-template) and recipient country code. Service messages can only be sent inside the 24-hour customer service window. They were free from 1 Nov 2024, but from 1 Oct 2026 Meta charges from the 1,001st service message per month; each business phone number gets 1,000 free delivered service messages per month, no rollover. Utility templates inside an open window were free 1 July 2025 to 30 Sept 2026 and are charged from 1 Oct 2026. Free entry point window: up to 7 days after replying to a Click-to-WhatsApp ad lead. Volume tiers only for utility and authentication. Rates change only on quarter starts; new rate cards take effect 1 Jan 2027. Business Messaging Policy (updated 1 Jan 2026): message only people who gave their number and opted in; honour opt-outs and blocks; start conversations only with approved templates; do not confuse, deceive, spam or surprise; offer a human escalation path; prohibited verticals; Meta can limit, suspend or terminate. Opt-in doc: opt-in must state the person agrees to receive messages and name the business. Templates: automatic review, up to 24 hours; low quality leads to pause/disable.",
+   "we_may": "At launch: 'Open in WhatsApp' click-to-chat links so the user sends each message personally from their own app, plus reminders to follow up. Later, after Tech Provider approval: Embedded Signup so each user connects their own number; replies inside the 24-hour window; approved utility templates for invoice/payment reminders and meeting confirmations to clients who opted in; store opt-in source and time per contact; handle opt-out keywords.",
+   "we_must_not": "Must not use unofficial WhatsApp Web automation or libraries. Must not message leads who have not opted in (no cold outreach on WhatsApp). Must not send free-form messages outside the 24-hour window, or marketing content in utility templates. Must not share one customer's chats with another. Must not put users on our own number or payment account as a Tech Provider. Must not assume service messages are free after 1 Oct 2026.",
+   "cost": "No Meta platform or programme fee found. Message fees are paid by each customer to Meta: per delivered template by category and recipient country; service replies free up to 1,000 per number per month, then charged (from 1 Oct 2026). Exact Pakistan rates not confirmed (rate-card files not opened); a vendor page (ChatDaddy, April 2026, marketing) gives approximate Pakistan figures of $0.010-0.015 marketing, $0.003-0.005 utility, $0.002-0.004 authentication.",
+   "recommendation": "later with approval",
+   "sources": [
+    {
+     "url": "https://developers.facebook.com/docs/whatsapp/pricing",
+     "source_name": "Meta: Pricing on the WhatsApp Business Platform",
+     "source_date": "read 2026-12-24; lists changes through 1 Jan 2027",
+     "how_seen": "page-read",
+     "paraphrase": "Per-message model since 1 July 2025; service messages charged from the 1,001st per month from 1 Oct 2026 with 1,000 free per number; utility-in-window charged from 1 Oct 2026; FEP window up to 7 days; Pakistan standalone on rate cards; quarterly rate changes."
+    },
+    {
+     "url": "https://whatsappbusiness.com/policy/",
+     "source_name": "WhatsApp Business Messaging Policy",
+     "source_date": "last updated 2026-01-01",
+     "how_seen": "page-read",
+     "paraphrase": "Opt-in required, honour opt-outs, templates outside the 24-hour window, no spam or surprise, human escalation, prohibited verticals, enforcement up to termination."
+    },
+    {
+     "url": "https://developers.facebook.com/docs/whatsapp/overview/getting-opt-in",
+     "source_name": "Meta: Get opt-in for WhatsApp",
+     "source_date": "no date shown",
+     "how_seen": "page-read",
+     "paraphrase": "Opt-in must clearly state the person is agreeing to receive messages and name the business; business chooses the method and must follow local law."
+    },
+    {
+     "url": "https://developers.facebook.com/docs/whatsapp/embedded-signup",
+     "source_name": "Meta: Embedded Signup",
+     "source_date": "mentions 15 Oct 2026 deprecation of v2/v3",
+     "how_seen": "page-read",
+     "paraphrase": "Customers onboarded own their WhatsApp assets; Tech Providers use business tokens and customers add their own payment method; 10 new accounts per rolling 7 days, 200 after verification steps."
+    },
+    {
+     "url": "https://developers.facebook.com/docs/whatsapp/solution-providers/get-started-for-tech-providers",
+     "source_name": "Meta: Get started for Tech Providers",
+     "source_date": "no date shown",
+     "how_seen": "page-read",
+     "paraphrase": "Steps: business verification, App Review with two videos, Advanced access to the two WhatsApp permissions, then onboard clients with Embedded Signup."
+    },
+    {
+     "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/overview",
+     "source_name": "Meta: Solution providers overview",
+     "source_date": "no date shown",
+     "how_seen": "page-read",
+     "paraphrase": "Compares Solution Partner, Tech Provider and Tech Partner; Tech Providers have no credit line and clients pay Meta directly; no fee mentioned."
+    },
+    {
+     "url": "https://developers.facebook.com/docs/whatsapp/messaging-limits",
+     "source_name": "Meta: Messaging limits",
+     "source_date": "no date shown",
+     "how_seen": "page-read",
+     "paraphrase": "New portfolios start at 250 unique recipients per 24 h outside service windows; 2,000 after verification or other paths; then automatic scaling; limits are per business portfolio."
+    },
+    {
+     "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/overview",
+     "source_name": "Meta: Templates overview",
+     "source_date": "no date shown",
+     "how_seen": "page-read",
+     "paraphrase": "Three template categories, review up to 24 hours, quality ratings with pause/disable, 250 templates unverified vs up to 6,000 verified."
+    },
+    {
+     "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/business-phone-numbers/phone-numbers/",
+     "source_name": "Meta: Business phone numbers",
+     "source_date": "no date shown",
+     "how_seen": "page-read",
+     "paraphrase": "Number eligibility rules and display-name/verification steps; no country restrictions are listed on this page."
+    },
+    {
+     "url": "https://chatdaddy.tech/blog/whatsapp-business-api-pakistan",
+     "source_name": "ChatDaddy blog (vendor marketing)",
+     "source_date": "2026-04-07",
+     "how_seen": "page-read",
+     "paraphrase": "Vendor claims the API is fully available in Pakistan, +92 numbers work, SECP/NTN documents typically suffice, and gives approximate Pakistan per-message prices. Not an official source."
+    }
+   ]
+  },
+  {
+   "platform": "5. Slack incoming webhooks, Telegram Bot API, Discord webhooks (notifications)",
+   "official_api": "Yes for all three. Slack: incoming webhooks via a Slack app (OAuth incoming-webhook scope). Telegram: official Bot API. Discord: incoming webhooks (channel URL with token).",
+   "access_requirements": "Slack: create a Slack app; activate public distribution (OAuth 2.0 flow, SSL on all URLs) to install into other workspaces; Marketplace listing is optional for unlisted distribution, but Slack's docs say apps intended for commercial distribution should be submitted; listing needs 10+ active workspaces and a review (preliminary up to 10 business days, functional up to 10 weeks). Telegram: create a bot with BotFather; the user must message the bot first or add it to a group; provide a privacy policy (Telegram's standard one applies by default). Discord: a server member with Manage Webhooks creates a webhook URL and pastes it into our app; no bot or OAuth needed.",
+   "commercial_third_party_use": "Allowed for notification use. Slack Marketplace approval is needed only for a listed app. Telegram and Discord: allowed under their developer terms.",
+   "key_terms": "Slack incoming webhooks: one URL per workspace + channel chosen by the user at install; cannot override channel, name or icon; cannot delete messages; the URL is a secret and Slack revokes leaked URLs. Slack distribution: unlisted apps get reduced rate limits only on conversations.history/replies (not relevant to posting notifications) and no Real-time Search API or Slack MCP server. Telegram Bot Developer ToS: no spam or harassment, message only users who allowed it, store only needed data, encrypt at rest, delete on request, no scraping or using data to train AI models; platform is free; limits about 30 messages/second overall, 1 per second per chat, 20 per minute per group; paid broadcasts above that cost 0.1 Stars per message. Discord webhook: content up to 2,000 characters, up to 10 embeds; rate limits not stated on the page read.",
+   "we_may": "Send the user's own alerts (new lead, high score, follow-up due, invoice viewed/paid, contract signed) to a Slack channel, a Telegram chat or a Discord channel the user connects. Keep lead details minimal in the message and link back to the app.",
+   "we_must_not": "Must not use these channels to message leads or clients, or for bulk outreach. Must not read Slack channel history or request scopes beyond incoming-webhook. Must not expose or log webhook URLs or bot tokens. Must not make a Telegram bot message someone who has not started the chat.",
+   "cost": "Slack incoming webhooks: no price stated on the pages read; Marketplace listing cost not stated. Telegram: free for developers within standard limits. Discord webhooks: no fee mentioned.",
+   "recommendation": "connect directly",
+   "sources": [
+    {
+     "url": "https://docs.slack.dev/messaging/sending-messages-using-incoming-webhooks",
+     "source_name": "Slack: Sending messages using incoming webhooks",
+     "source_date": "read 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "How webhooks are created manually or through OAuth incoming-webhook scope; cannot override channel/name/icon or delete messages; URL is secret."
+    },
+    {
+     "url": "https://docs.slack.dev/distribution/",
+     "source_name": "Slack: App distribution",
+     "source_date": "read 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Unlisted distribution via OAuth is possible; commercial apps should be submitted to Marketplace; unlisted apps have reduced limits on conversations.history/replies for installs after 29 May 2025."
+    },
+    {
+     "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide",
+     "source_name": "Slack Marketplace review guide",
+     "source_date": "read 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Listing requires 10+ active workspaces; preliminary review up to 10 business days, functional review up to 10 weeks; scope reasons reviewed."
+    },
+    {
+     "url": "https://core.telegram.org/bots",
+     "source_name": "Telegram: Bots introduction",
+     "source_date": "read 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Bots cannot start conversations; a user must message first or add the bot to a group; the bot platform is free for users and developers."
+    },
+    {
+     "url": "https://core.telegram.org/bots/faq",
+     "source_name": "Telegram Bots FAQ",
+     "source_date": "read 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Limits: about 30 messages/second in bulk, 1 per second per chat, 20 per minute in a group; paid broadcasts up to 1,000/second at 0.1 Stars per extra message."
+    },
+    {
+     "url": "https://telegram.org/tos/bot-developers",
+     "source_name": "Telegram Bot Platform Developer Terms of Service",
+     "source_date": "no date shown",
+     "how_seen": "page-read",
+     "paraphrase": "Privacy policy required, data minimisation and encryption, no spam, message only users who allowed it, no data collection for AI training."
+    },
+    {
+     "url": "https://docs.discord.com/developers/resources/webhook",
+     "source_name": "Discord developer docs: Webhook resource",
+     "source_date": "read 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Incoming webhooks post to a channel with a token and need no bot user; creation needs Manage Webhooks; 2,000-character content, up to 10 embeds."
+    }
+   ]
+  },
+  {
+   "platform": "6. Zapier and Make (automation connectors)",
+   "official_api": "Yes. Zapier Developer Platform (private or public integration) and Make custom apps (private, public via invite link, or approved). Both can also be reached with plain webhooks.",
+   "access_requirements": "Zapier: every integration starts private. Private: up to 100 users invited by email, or an unlimited public share link (access cannot be revoked once accepted); not in the App Directory. Public: must meet ownership rules (account and an admin on our company domain), the app must be fully launched (not beta or invite-only), production HTTPS API, a non-expiring test account for integration-testing@zapier.com with all features enabled, every trigger/action tested in a live Zap, naming and branding rules. No minimum user count appears in the requirements page read. Make: private app (author/own organisation); 'public' generates an invite link anyone can install, no review, but irreversible; 'approved' (visible to all Make users) requires passing Make's QA review with test scenarios, and later changes need approval.",
+   "commercial_third_party_use": "Allowed. Zapier public listing and Make approved status need review. Note Zapier's publishing requirements list (1.4) removes 'integrations that facilitate financial transactions' and (1.7) integrations that target named third-party sites for scraping: check the exact wording before exposing invoice-payment actions, and never ship marketplace-scraping actions.",
+   "key_terms": "Zapier: building, sharing and publishing are free; users pay for their own Zapier plans; private integrations are rate-limited by the owner's plan (100 calls per 60 seconds on Free/Professional). 'Webhooks by Zapier' triggers are not available on Zapier's Free plan (Professional, Team, Enterprise only). Make: once an app is made public it cannot be made private or deleted, only hidden/relabelled.",
+   "we_may": "Launch with signed outbound webhooks (lead.created, lead.scored, proposal.sent, contract.signed, invoice.paid) and an inbound webhook/API endpoint for leads, plus a private Zapier integration shared by invite link so users on any Zapier plan can use real triggers/actions. Apply for public Zapier listing and Make approval after general availability.",
+   "we_must_not": "Must not apply for Zapier public listing while the product is beta or invite-only. Must not publish Zapier/Make actions that scrape or auto-submit on Upwork/Fiverr or send bulk messages. Must not hard-code credentials. Must not flip a Make app to public casually (irreversible).",
+   "cost": "Zapier: free to build, share and publish; our users need a paid Zapier plan only for the generic Webhooks trigger. Make: cost for building/publishing custom apps not stated on the pages read (not confirmed).",
+   "recommendation": "connect directly",
+   "sources": [
+    {
+     "url": "https://docs.zapier.com/platform/quickstart/private-vs-public-integrations",
+     "source_name": "Zapier Platform docs: Private vs public integrations",
+     "source_date": "read 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "All integrations start private; private limits (100 invited users, unlimited via share link, plan-based call limits); public is listed in the directory; building and publishing are free."
+    },
+    {
+     "url": "https://docs.zapier.com/platform/publish/integration-publishing-requirements",
+     "source_name": "Zapier Platform docs: Integration publishing requirements",
+     "source_date": "read 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Public integrations need a launched app, production endpoints, ownership, HTTPS, a test account, tested Zaps; lists prohibited integration types including scraping of named third-party sites."
+    },
+    {
+     "url": "https://help.zapier.com/hc/en-us/articles/8496288690317-Trigger-Zaps-from-webhooks",
+     "source_name": "Zapier Help: Trigger Zaps from webhooks",
+     "source_date": "read 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Webhook triggers (Catch Hook, Catch Raw Hook) are available on Professional, Team and Enterprise plans, not Free."
+    },
+    {
+     "url": "https://developers.make.com/custom-apps-documentation/create-your-first-app/app-visibility",
+     "source_name": "Make developer docs: App visibility",
+     "source_date": "read 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Private, public (invite link, no review, irreversible) and approved (after Make review, available to all users)."
+    },
+    {
+     "url": "https://developers.make.com/custom-apps-documentation/app-review/overview",
+     "source_name": "Make developer docs: App review",
+     "source_date": "read 2026-12-24",
+     "how_seen": "search-snippet only",
+     "paraphrase": "Make QA reviews code and test scenarios before publishing an app to all users; changes to approved apps need approval."
+    }
+   ]
+  },
+  {
+   "platform": "7. Push notifications: Firebase Cloud Messaging (FCM)",
+   "official_api": "Yes. Official Firebase Cloud Messaging with client SDKs for iOS, Android, Web and Flutter, and server sending through the Admin SDK or HTTP protocol.",
+   "access_requirements": "A Firebase project and the FCM SDK in the Flutter app. On Apple platforms, push is also governed by App Review Guideline 4.5.4.",
+   "commercial_third_party_use": "Allowed for commercial apps under Firebase terms.",
+   "key_terms": "Firebase pricing page lists Cloud Messaging as a no-cost product. Message payload up to 4096 bytes. Firebase Data Processing and Security Terms (last modified 21 Aug 2024): Google acts as processor for customer personal data under European law (the page does not list FCM by name). Apple Guideline 4.5.4: push must not be required for the app to work, must not carry sensitive personal or confidential information, and may be used for promotions only with explicit in-app opt-in and an in-app opt-out.",
+   "we_may": "Send transactional alerts to the user's own devices: new lead, score, follow-up due, proposal viewed, contract signed, invoice paid/overdue. Offer per-category notification settings. Keep client names and amounts out of the lock-screen text or make that a setting.",
+   "we_must_not": "Must not make push mandatory. Must not put confidential client or payment details in the payload. Must not send marketing or upsell pushes without explicit opt-in and an easy opt-out. Must not omit FCM/device-token data from the App Privacy label and Data safety form.",
+   "cost": "No cost (listed as a no-cost Firebase product).",
+   "recommendation": "connect directly",
+   "sources": [
+    {
+     "url": "https://firebase.google.com/pricing",
+     "source_name": "Firebase pricing",
+     "source_date": "read 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Cloud Messaging is listed among no-cost products."
+    },
+    {
+     "url": "https://firebase.google.com/docs/cloud-messaging",
+     "source_name": "Firebase Cloud Messaging docs",
+     "source_date": "no date shown",
+     "how_seen": "page-read",
+     "paraphrase": "Supported platforms including Flutter; payload up to 4096 bytes."
+    },
+    {
+     "url": "https://firebase.google.com/terms/data-processing-terms",
+     "source_name": "Firebase Data Processing and Security Terms",
+     "source_date": "last modified 2024-08-21",
+     "how_seen": "page-read",
+     "paraphrase": "Google is a processor of customer personal data for Firebase services under European data protection law."
+    },
+    {
+     "url": "https://developer.apple.com/app-store/review/guidelines/",
+     "source_name": "Apple App Review Guidelines (4.5.4)",
+     "source_date": "read 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Push not required for function, no sensitive information, marketing push only with explicit opt-in and an opt-out method."
+    }
+   ]
+  },
+  {
+   "platform": "8. Anti-spam and outreach law (US, Canada, EU/UK, Pakistan, Australia) for user-sent follow-up and outreach email",
+   "official_api": "Legal topic (no API).",
+   "access_requirements": "No licence needed, but the user is the legal sender and we are the sending service; under CAN-SPAM both the promoted business and the company that sends can be liable, so compliance features must be built in.",
+   "commercial_third_party_use": "Allowed with conditions that differ by recipient country: US = opt-out regime, B2B covered; Canada = consent (express or implied) required; EU = consent for individuals, B2B varies by country; UK = B2B to companies allowed, sole traders treated as individuals; Australia = consent required; Pakistan = unsubscribe option mandatory, sending after explicit rejection is an offence.",
+   "key_terms": "US CAN-SPAM (FTC guide): accurate From/Reply-To/routing; honest subject; identify ads; valid physical postal address; clear opt-out; honour opt-outs within 10 business days; opt-out mechanism must work for 30 days after sending; no fee or extra data to opt out; no B2B exception; up to $53,088 per violating email; you remain responsible when others send for you. Canada CASL (CRTC pages blocked; snippets): consent needed; implied consent from an existing business relationship lasts 2 years after a purchase or 6 months after an inquiry; conspicuous-publication basis only if the recipient published the address without a no-solicitation statement and the message relates to their business role; identify sender; unsubscribe valid 60 days and actioned within 10 business days; penalties up to C$1M individuals / C$10M businesses per violation. EU ePrivacy Directive Art. 13: email marketing to natural persons needs prior consent (soft opt-in for own existing customers); never conceal identity; always give a valid opt-out address; rules for legal persons left to member states. Country table (Fieldfisher, Jan 2024): B2B opt-in in Germany (double opt-in advised), Austria, Italy, Spain, Netherlands, Poland, Denmark, Belgium (individual addresses), Switzerland and others; B2B opt-out in France, UK, Hungary, Estonia, Latvia, Luxembourg, Slovenia, Croatia, and role-related opt-out in Ireland, Sweden and Finland. CNIL (10 June 2026): B2B prospecting needs no prior consent if related to the recipient's profession, with prior information and a simple free objection. GDPR Art. 21(2)-(4): anyone can object to direct marketing at any time, processing must then stop, and the right must be flagged at the latest in the first message. UK PECR/ICO (snippets): no consent needed for corporate subscribers, but identify yourself and give an opt-out address; sole traders and some partnerships count as individuals; named business contacts keep the UK GDPR right to object; maximum PECR fines raised to £17.5M or 4% of turnover under the Data (Use and Access) Act 2025. Australia Spam Act (ACMA, snippets): consent (express or inferred, evidence must be kept), sender identity and contact details, unsubscribe that works for 30 days, is actioned within 5 working days, free, no login required. Pakistan PECA 2016 s.25 (secondary copy of the Act): spamming = intentionally sending harmful, fraudulent, misleading, illegal or unsolicited information without permission; direct marketers must offer unsubscribe; first unsolicited/direct-marketing offence fine up to Rs 50,000, later Rs 50,000 to Rs 1 million; harmful/fraudulent spam up to 3 months or Rs 50,000 to Rs 5 million; 'unsolicited information' = commercial/marketing information sent against the recipient's explicit rejection. Pakistan data-protection law: the Personal Data Protection Bill was not enacted per the Chambers 2026 guide (information as of Jan 2026) and press/law-firm pieces through about Sept 2026; no enactment found as of this research.",
+   "we_may": "Let users send individual, relevant follow-ups and small-volume outreach with these built-in requirements: (1) Sender identity: real name/business, truthful From and subject, required postal-address field in the footer for outreach. (2) Unsubscribe link plus List-Unsubscribe one-click header on every outreach email, effective immediately. (3) Workspace-wide suppression list that blocks all future sends and cannot be bypassed by re-import. (4) Sending limits: low daily cap per user, per-domain throttle, warm-up, auto-pause on bounces/complaints. (5) First-send review: new accounts' first campaign or template held for manual/automated review. (6) Record of consent/source per contact: where the address came from, date, lawful basis, recipient country; country-aware warnings (for example Germany, Canada, Australia need prior consent). (7) Sequences stop on reply, unsubscribe or objection. (8) Acceptable Use Policy that bans purchased/scraped lists and makes the user responsible for consent. Treat replies to inbound leads, proposals, invoices and reminders to existing clients as transactional (no marketing content mixed in).",
+   "we_must_not": "Must not offer bulk blast, list purchase, address harvesting, or scraping of marketplace profiles for emails. Must not let users hide or fake identity, omit the opt-out, or re-add suppressed contacts. Must not auto-send cold outreach to recipients in consent-only countries without recorded consent. Must not delay opt-outs (US 10 business days, Australia 5 working days, Yahoo 2 days: implement instant). Must not present this as legal advice to users.",
+   "cost": "No direct fee. Engineering cost for suppression, consent log, review queue and deliverability monitoring. Exposure if ignored: US up to $53,088 per email; Canada up to C$10M per violation for businesses; UK up to £17.5M or 4% turnover; Pakistan fines up to Rs 1 million (unsolicited) or Rs 5 million and prison (fraudulent).",
+   "recommendation": "connect directly",
+   "sources": [
+    {
+     "url": "https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business",
+     "source_name": "FTC: CAN-SPAM Act compliance guide for business",
+     "source_date": "Aug 2023, penalty figure edited Jan 2024",
+     "how_seen": "page-read",
+     "paraphrase": "Eight requirements, no B2B exception, opt-out within 10 business days, mechanism live 30 days, postal address, up to $53,088 per email, shared liability with senders acting for you."
+    },
+    {
+     "url": "https://crtc.gc.ca/eng/com500/faq500.htm",
+     "source_name": "CRTC: FAQ about Canada's Anti-Spam Legislation",
+     "source_date": "not seen (page blocked by bot check)",
+     "how_seen": "search-snippet only",
+     "paraphrase": "Consent, identification and unsubscribe required; unsubscribe valid 60 days and processed within 10 business days; penalties up to $1M individuals and $10M businesses."
+    },
+    {
+     "url": "https://crtc.gc.ca/eng/com500/guide.htm",
+     "source_name": "CRTC: CASL guidance on implied consent",
+     "source_date": "not seen (page blocked)",
+     "how_seen": "search-snippet only",
+     "paraphrase": "Existing business relationship gives implied consent for 2 years after a purchase and 6 months after an inquiry; conspicuous publication conditions; unsubscribe within 10 business days regardless of consent type."
+    },
+    {
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02002L0058-20091219",
+     "source_name": "ePrivacy Directive 2002/58/EC, Article 13 (consolidated)",
+     "source_date": "consolidated 2009-12-19",
+     "how_seen": "page-read",
+     "paraphrase": "Prior consent for email marketing to natural persons, existing-customer exception, ban on concealed identity and missing opt-out address, legal persons left to member states."
+    },
+    {
+     "url": "https://res.cloudinary.com/fieldfisher/image/upload/v1706627634/PDFs/EU_e-marketing_requirements_-_January_2024_lqpl6s.pdf",
+     "source_name": "Fieldfisher: Email Marketing Across Europe, national law requirements",
+     "source_date": "January 2024",
+     "how_seen": "page-read",
+     "paraphrase": "Country table of B2C/B2B opt-in vs opt-out: e.g. Germany double opt-in, Spain/Italy/Netherlands/Poland opt-in, France/UK/Hungary opt-out, Ireland/Sweden opt-out when role-related."
+    },
+    {
+     "url": "https://www.cnil.fr/fr/la-prospection-commerciale-par-courrier-electronique",
+     "source_name": "CNIL: La prospection commerciale par courrier electronique",
+     "source_date": "2026-06-10",
+     "how_seen": "page-read",
+     "paraphrase": "B2B email prospecting does not need prior consent when related to the recipient's profession, but the person must be informed and able to object simply and free of charge; generic company addresses are outside these rules."
+    },
+    {
+     "url": "https://gdpr-info.eu/art-21-gdpr/",
+     "source_name": "GDPR Article 21 (unofficial consolidated text site)",
+     "source_date": "read 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Right to object to direct marketing at any time; processing must stop; right must be brought to attention by the first communication."
+    },
+    {
+     "url": "https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/business-to-business-marketing/",
+     "source_name": "ICO: Business-to-business marketing",
+     "source_date": "not seen (page blocked)",
+     "how_seen": "search-snippet only",
+     "paraphrase": "No PECR consent needed to email corporate bodies but identify yourself and offer opt-out; sole traders and some partnerships are individual subscribers; named individuals can object under UK GDPR Art. 21."
+    },
+    {
+     "url": "https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2026/02/statement-on-the-commencement-of-the-data-use-and-access-act-duaa",
+     "source_name": "ICO statement on commencement of the Data (Use and Access) Act",
+     "source_date": "2026-02-05",
+     "how_seen": "search-snippet only",
+     "paraphrase": "PECR fine ceiling for direct-marketing breaches rises from £500,000 to UK GDPR levels (£17.5M or 4% of global turnover)."
+    },
+    {
+     "url": "https://www.acma.gov.au/sites/default/files/2024-05/Fact%20sheet%20-%20email%20and%20SMS%20unsubscribe%20rules.pdf",
+     "source_name": "ACMA fact sheet: email and SMS unsubscribe rules",
+     "source_date": "May 2024",
+     "how_seen": "search-snippet only",
+     "paraphrase": "Commercial messages need consent, sender identification and an unsubscribe that is clear, free, actioned within 5 working days and works for 30 days; no login or extra personal data may be demanded."
+    },
+    {
+     "url": "https://nasirlawsite.com/laws/peca1.htm",
+     "source_name": "Prevention of Electronic Crimes Act 2016 text (secondary law site)",
+     "source_date": "site updated 2017-03-11",
+     "how_seen": "page-read",
+     "paraphrase": "Section 25 spamming offence, mandatory unsubscribe option for direct marketers, penalties, and the definition of unsolicited information. Not checked against 2025 amendments."
+    },
+    {
+     "url": "https://chambers.com/practice-guides/guides/data-protection-privacy/pakistan/law-and-practice",
+     "source_name": "Chambers Data Protection & Privacy 2026: Pakistan (S.U.Khan Associates)",
+     "source_date": "2026 edition, information as of Jan 2026",
+     "how_seen": "page-read",
+     "paraphrase": "Pakistan has no operative data protection law; the draft bill has not passed Parliament; privacy rests on Constitution Art. 14, PECA 2016, PTA spam regulations 2009 and sector laws."
+    },
+    {
+     "url": "https://tribune.com.pk/story/2625470/pakistan-can-no-longer-wait-for-personal-data-protection-law",
+     "source_name": "Express Tribune opinion piece",
+     "source_date": "2026 (approx. Aug-Oct)",
+     "how_seen": "search-snippet only",
+     "paraphrase": "Argues Pakistan still lacks an enacted personal data protection law in 2026."
+    }
+   ]
+  },
+  {
+   "platform": "9. E-signature law (US ESIGN + UETA, EU eIDAS, UK, Pakistan ETO 2002)",
+   "official_api": "Legal topic (no API).",
+   "access_requirements": "No licence or certification is needed to offer simple electronic signatures in these jurisdictions. Qualified electronic signatures in the EU need a qualified trust service provider and device (out of scope for launch).",
+   "commercial_third_party_use": "Allowed. A simple electronic signature is legally usable for ordinary freelance proposals, service contracts, NDAs and statements of work in the US, EU, UK and Pakistan, subject to the excluded document types.",
+   "key_terms": "US ESIGN, 15 U.S.C. 7001(a): a signature, contract or record cannot be denied effect solely because it is electronic; 7001(b): nobody is forced to use electronic records; 7001(c): consumer disclosures need affirmative consent with prior notice of paper/withdrawal rights and a demonstrated ability to access; 7001(d)-(e): records must stay accurate, accessible and reproducible for all entitled parties; 7006(5): an electronic signature is a sound, symbol or process attached to or logically associated with a record and adopted with intent to sign; 7003 exclusions: wills and testamentary trusts, family law (adoption, divorce), most of the UCC, court documents, utility cut-off notices, default/foreclosure/eviction notices for a primary residence, health/life insurance cancellation, product recalls, hazardous-materials papers. UETA (New Jersey enactment read): applies only where parties agreed to transact electronically, judged from context (s.5); legal recognition (s.7); record must be capable of retention by the recipient (s.8); attribution may be shown in any manner including a security procedure (s.9); retention (s.12); admissibility (s.13). NYC Bar (snippet): every state except New York has UETA; New York has its own ESRA. EU eIDAS (Reg. 910/2014): Art. 3(10)-(12) define simple, advanced and qualified signatures; Art. 25: no signature denied effect just for being electronic or not qualified, and a qualified signature equals a handwritten one; Art. 26: advanced = uniquely linked to signer, identifies signer, under signer's sole control, tamper-evident; Art. 2(3): national form requirements still apply. UK: Electronic Communications Act 2000 s.7 makes e-signatures admissible; Law Commission 2019: valid if the signer intends to authenticate and formalities are met; deeds need a witness physically present; wills and registered land dispositions were outside its scope. Pakistan ETO 2002: s.3 no denial of validity for electronic form; s.4 writing satisfied if accessible for later reference; s.6 retention with origin, destination, date and time; s.7 signature requirement satisfied by an electronic or advanced electronic signature; s.8 may be proved in any manner; s.9 presumptions only for advanced signatures; the Ordinance's evidence amendment (Art. 78-A) says a denied signature must be proved by showing a security procedure was applied; s.31 exclusions: negotiable instruments, powers of attorney, trusts, wills, and contracts for sale or conveyance of immovable property.",
+   "we_may": "Offer simple e-signature (typed/drawn + explicit 'I agree to sign' action) on proposals, service agreements, NDAs and SOWs. Enforceability checklist to build: (1) clear intent to sign (explicit action on the document, not a passive view); (2) consent to do business electronically shown before signing, with option to decline and request another format; (3) signature logically bound to the exact document version; (4) final signed copy delivered to every party in a retainable format (PDF) and kept accessible; (5) tamper evidence. Recommended audit trail (our engineering inference from the attribution, integrity and retention rules, not a statutory list): signer name and email, email-link or OTP verification event, timestamps (UTC) for sent/viewed/consented/signed, IP address, user agent, document SHA-256 hash before and after signing, consent text version, and a certificate page appended to the PDF. Show a per-country notice that some documents cannot be e-signed.",
+   "we_must_not": "Must not market the feature as 'qualified' or 'advanced' or as equal to a handwritten signature everywhere. Must not support or encourage e-signing of wills, powers of attorney, trusts, negotiable instruments, real-estate sale/conveyance contracts (Pakistan s.31), deeds needing a witness (UK), or family-law and court documents (US). Must not alter a document after signing or block signers from downloading their copy. Must not sign on a party's behalf or pre-tick consent.",
+   "cost": "No statutory fee. Engineering and storage cost only. Qualified/advanced certificate services would add vendor cost (not priced here). Pakistan stamp-duty treatment of electronic contracts was not researched beyond ETO s.10 mentioning it.",
+   "recommendation": "connect directly",
+   "sources": [
+    {
+     "url": "https://www.law.cornell.edu/uscode/text/15/7001",
+     "source_name": "15 U.S.C. 7001 (ESIGN general rule), Cornell LII",
+     "source_date": "read 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Validity rule, no obligation to use electronic records, consumer consent and disclosure conditions, retention and accuracy requirements."
+    },
+    {
+     "url": "https://www.law.cornell.edu/uscode/text/15/7003",
+     "source_name": "15 U.S.C. 7003 (ESIGN exceptions), Cornell LII",
+     "source_date": "read 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Lists records ESIGN does not cover: wills, family law, most UCC, court documents, and specified notices."
+    },
+    {
+     "url": "https://www.law.cornell.edu/uscode/text/15/7006",
+     "source_name": "15 U.S.C. 7006 (definitions), Cornell LII",
+     "source_date": "read 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Defines electronic signature (sound, symbol or process attached to a record and adopted with intent to sign) and electronic record."
+    },
+    {
+     "url": "https://pub.njleg.gov/Bills/2000/PL01/116_.HTM",
+     "source_name": "New Jersey P.L. 2001 c.116 (state enactment of UETA)",
+     "source_date": "2001",
+     "how_seen": "page-read",
+     "paraphrase": "UETA provisions on agreement to transact electronically, legal recognition, retainable records, attribution by security procedure, retention, admissibility and exclusions."
+    },
+    {
+     "url": "https://www.nycbar.org/issues-policy/advocacy-campaigns/ueta-esra-new-york-electronic-transactions-law/",
+     "source_name": "New York City Bar: UETA and ESRA",
+     "source_date": "2026 (per search result)",
+     "how_seen": "search-snippet only",
+     "paraphrase": "New York is the only state without a version of UETA; its ESRA covers intrastate transactions and ESIGN governs interstate ones."
+    },
+    {
+     "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02014R0910-20240520",
+     "source_name": "eIDAS Regulation (EU) 910/2014, consolidated",
+     "source_date": "consolidated 2024-05-20",
+     "how_seen": "page-read",
+     "paraphrase": "Definitions of simple, advanced and qualified signatures; Art. 25 legal effects; Art. 26 advanced-signature requirements; Art. 2(3) national contract and form rules unaffected."
+    },
+    {
+     "url": "https://www.legislation.gov.uk/ukpga/2000/7/section/7",
+     "source_name": "UK Electronic Communications Act 2000, section 7",
+     "source_date": "as amended 2016",
+     "how_seen": "page-read",
+     "paraphrase": "Electronic signatures and their certification are admissible in evidence on authenticity and integrity."
+    },
+    {
+     "url": "https://lawcom.gov.uk/document/electronic-execution-of-documents",
+     "source_name": "Law Commission: Electronic execution of documents",
+     "source_date": "2019-09-04",
+     "how_seen": "page-read",
+     "paraphrase": "E-signatures can validly execute documents, including deeds, if there is intent to authenticate and formalities are met; deeds need a physically present witness; wills and registered land dispositions excluded from the project."
+    },
+    {
+     "url": "https://www.sbp.org.pk/assets/documents/laws_regulations/ETC202.pdf",
+     "source_name": "Electronic Transactions Ordinance 2002 (State Bank of Pakistan copy)",
+     "source_date": "2002",
+     "how_seen": "page-read",
+     "paraphrase": "Sections 2 (definitions), 3, 4, 6, 7, 8, 9 and 31 (exclusions: negotiable instruments, powers of attorney, trusts, wills, immovable-property sale contracts), plus evidence-law amendment on proving a denied signature via a security procedure."
+    }
+   ]
+  },
+  {
+   "platform": "10. Privacy law basics for the product (GDPR/UK GDPR, CCPA, Apple and Google store privacy and account deletion)",
+   "official_api": "Legal topic (no API).",
+   "access_requirements": "GDPR applies to a Pakistan-based SaaS when it offers services to people in the EU (Art. 3(2)); a non-EU controller/processor must appoint an EU representative in writing unless processing is occasional, not large-scale special-category, and low risk (Art. 27). Roles: we are controller for account, billing and usage data, and processor for the lead/client data our users upload. Apple: App Privacy details in App Store Connect plus a public privacy-policy URL. Google Play: Data safety form (mandatory even with no data collection) plus privacy policy.",
+   "commercial_third_party_use": "Allowed; these are obligations, not permissions. CCPA is unlikely to apply at launch (thresholds below) but users may ask for CCPA-style terms.",
+   "key_terms": "GDPR Art. 28: processor contract (DPA) must cover subject matter, duration, purpose, data types; act only on documented instructions; confidentiality; Art. 32 security; sub-processors only with prior specific or general written authorisation and notice of changes with a chance to object; same obligations flowed down and we stay liable; help with data-subject requests; delete or return data at end; support audits. Art. 33: controller notifies the authority within 72 hours where feasible; a processor notifies the controller without undue delay; document every breach. CCPA: applies to for-profit businesses doing business in California with gross annual revenue above $26,625,000 (2025-2026; $28,488,750 from 1 Jan 2027), or buying/selling/sharing personal information of 100,000+ California consumers or households, or 50%+ of revenue from selling/sharing personal information. Apple App Privacy: disclose every data type collected by us and by third-party SDKs, purpose, whether linked to the user, and tracking. Apple Guideline 5.1.1(v): apps with account creation must let users start account deletion in the app; deactivation is not enough; if finished on the web, link straight to the page; tell users about subscription billing; cannot force a phone/email support flow unless highly regulated. Apple 5.1.2(i): clearly disclose when personal data is shared with third parties including third-party AI and get explicit permission first. Google Play Data safety: declare collection, sharing, purposes, encryption in transit, deletion mechanism, including SDK data; inaccurate forms can block updates or remove the app. Google Play account deletion: an in-app path AND a working web link that does not require reinstalling, listed in the Data safety form; must delete associated data, disclose any retention, and ask service providers to delete too.",
+   "we_may": "Ship at launch: privacy policy; DPA page with EU SCC wording to be drafted by counsel; public sub-processor list with change notifications (hosting, email, AI provider, analytics, payments, FCM); self-serve data export (CSV/JSON) and deletion; in-app 'Delete account' plus public web deletion URL; breach runbook (notify customers without undue delay so they can meet 72 hours); consent screen before any lead/client text is sent to the AI provider; accurate App Privacy label and Data safety form covering FCM, analytics, crash and AI processing; data-retention schedule; assess whether an EU (and UK) representative is needed.",
+   "we_must_not": "Must not use customers' lead/client data for our own purposes (ads, training shared models, resale). Must not add sub-processors silently. Must not offer deactivation-only or email-us-to-delete as the only deletion route. Must not send personal data to the AI provider without disclosure and explicit permission (Apple 5.1.2(i)). Must not submit store forms that omit SDK data. Must not assume Pakistani law imposes no duties: a data-protection bill is pending and EU/UK law already reaches us.",
+   "cost": "No filing fees found on the pages read. Costs are legal drafting (privacy policy, DPA) and, if required, an EU/UK representative service (not priced here). UK ICO data-protection fee and UK representative rules were not confirmed (ICO pages blocked).",
+   "recommendation": "connect directly",
+   "sources": [
+    {
+     "url": "https://gdpr-info.eu/art-3-gdpr/",
+     "source_name": "GDPR Article 3 (unofficial consolidated text site)",
+     "source_date": "read 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "GDPR applies to non-EU controllers and processors offering goods or services to, or monitoring, people in the Union."
+    },
+    {
+     "url": "https://gdpr-info.eu/art-27-gdpr/",
+     "source_name": "GDPR Article 27",
+     "source_date": "read 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Non-EU organisations under Art. 3(2) must designate an EU representative in writing, with an exemption for occasional low-risk processing."
+    },
+    {
+     "url": "https://gdpr-info.eu/art-28-gdpr/",
+     "source_name": "GDPR Article 28",
+     "source_date": "read 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Required contents of the processor contract and rules for engaging sub-processors."
+    },
+    {
+     "url": "https://gdpr-info.eu/art-33-gdpr/",
+     "source_name": "GDPR Article 33",
+     "source_date": "read 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "72-hour breach notification by controllers, processor notice to controller without undue delay, content and documentation duties."
+    },
+    {
+     "url": "https://www.cppa.ca.gov/regulations/cpi_adjustment.html",
+     "source_name": "California Privacy Protection Agency: Updated monetary thresholds in CCPA",
+     "source_date": "2026-12-08",
+     "how_seen": "page-read",
+     "paraphrase": "Revenue threshold in the 'business' definition: $25,000,000 originally, $26,625,000 for 2025-2026, $28,488,750 from 1 January 2027."
+    },
+    {
+     "url": "https://oag.ca.gov/privacy/ccpa",
+     "source_name": "California Attorney General: CCPA",
+     "source_date": "updated 2026-08-28",
+     "how_seen": "page-read",
+     "paraphrase": "CCPA covers for-profit businesses meeting a revenue test, a 100,000 consumers/households test, or a 50% revenue-from-selling test (page still shows the original $25 million figure)."
+    },
+    {
+     "url": "https://developer.apple.com/app-store/app-privacy-details/",
+     "source_name": "Apple: App privacy details on the App Store",
+     "source_date": "read 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Developers must disclose data types, purposes, linkage and tracking for their own code and third-party SDKs, and provide a privacy policy URL."
+    },
+    {
+     "url": "https://developer.apple.com/support/offering-account-deletion-in-your-app/",
+     "source_name": "Apple: Offering account deletion in your app",
+     "source_date": "copyright 2026",
+     "how_seen": "page-read",
+     "paraphrase": "In-app initiation of full account deletion is required; deactivation is insufficient; direct link if completed on web; subscription and Sign in with Apple handling."
+    },
+    {
+     "url": "https://developer.apple.com/app-store/review/guidelines/",
+     "source_name": "Apple App Review Guidelines (5.1.1(v), 5.1.2(i))",
+     "source_date": "read 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Account deletion must be offered in-app; sharing personal data with third parties including third-party AI needs clear disclosure and explicit permission."
+    },
+    {
+     "url": "https://support.google.com/googleplay/android-developer/answer/10787469",
+     "source_name": "Google Play Console Help: Data safety section",
+     "source_date": "read 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "All published apps must complete the form covering collection, sharing, security and deletion, including SDK data; inaccuracies can lead to enforcement."
+    },
+    {
+     "url": "https://support.google.com/googleplay/android-developer/answer/13327111",
+     "source_name": "Google Play Console Help: Account deletion requirements",
+     "source_date": "timeline dates 2023-2024",
+     "how_seen": "page-read",
+     "paraphrase": "Apps with account creation need an in-app deletion path and a web link; associated data must be deleted and retention disclosed; declared in the Data safety form."
+    }
+   ]
+  },
+  {
+   "platform": "11. AI policy: Upwork / Fiverr / Freelancer rules, Apple and Google generative-AI rules, Anthropic usage policy",
+   "official_api": "Policy topic. For the marketplaces we use no API here: Upwork and Fiverr policy pages could not be opened (bot protection), so their rules are from search snippets of official pages. Freelancer's Terms were read directly. Anthropic's API is official and commercial.",
+   "access_requirements": "Marketplaces: none for our approach, because the user copies or shares job text in and submits the proposal themselves on the marketplace. Apple/Google: standard store review plus the AI-specific items below. Anthropic: Commercial Terms account; our end users must also follow the Usage Policy.",
+   "commercial_third_party_use": "AI-assisted proposal writing: allowed on Fiverr and not prohibited on Upwork, with misrepresentation limits; Freelancer's Terms contain no AI clause. Automated access, bots, scraping and bulk messaging: forbidden (explicit in Freelancer s.33 and s.4; Upwork's automation clauses not confirmed because the page was blocked). Anthropic: commercial use allowed under the Commercial Terms and Usage Policy.",
+   "key_terms": "Upwork (Legal Center, snippet): you cannot misrepresent yourself, your experience or skills, including by using generative AI or other tools to substantially bolster proposals or work product when the client restricts such use or it violates third-party rights; a community thread says Upwork neither encourages nor prohibits AI and recommends disclosing AI use to clients. Fiverr 'Using AI on Fiverr' (snippet): AI is permitted in all categories; output must be high-quality, original and meaningfully refined; sellers must honour a client's explicit no-AI request and disclose their workflow then; deception about AI use can lead to cancellation, refund and permanent suspension. Freelancer.com User Agreement (last modified 5 June 2025): s.33 no robot, spider, scraper or other automated means to access the site or API without written permission; s.4 no spam or bulk messages, no downloading/aggregating listings, no harvesting user information; fines up to US$3,000 per breach; no AI-specific provision found. Apple: Guideline 1.2 covers AI content-creation apps (filter objectionable material, report mechanism, block abusive users, published contact info); 4.7 names chatbots; 5.1.2(i) third-party AI disclosure and explicit permission; age-rating update of 24 July 2025 added 13+/16+/18+ and says AI assistants and chatbots must be considered when answering the questionnaire (deadline was 31 Jan 2026). Google Play AI-Generated Content policy: apps that generate content from prompts must have in-app reporting/flagging of offensive AI content and block restricted content; a companion help page says productivity apps using AI to improve an existing feature (example: AI-suggested email drafts) are currently out of scope, while chatbots where chat is central are in scope. Anthropic Usage Policy (page shows effective 8 Dec 2026): no generating or distributing spam; no impersonation or bots posing as human; consumer-facing chatbots must disclose they are AI; no fraud or misrepresented professional credentials; no plagiarism or submitting AI-assisted work without proper permission or attribution; no circumventing other platforms' guardrails or terms; no collecting private contact details without permission; operators are responsible for agents that send messages or act through tools. Anthropic Commercial Terms (effective 17 June 2025): customer owns outputs; Anthropic does not train on customer content; we must tell users to verify factual claims; no reselling without approval; DPA incorporated.",
+   "we_may": "Draft proposals with AI strictly grounded in the user's verified profile, portfolio and past work; show which profile facts were used; require the user to review, edit and send each proposal personally on the marketplace; show a short per-platform reminder ('check whether the client restricts AI; disclose if asked'); let users mark a job 'client requested no AI' to switch drafting off; include a 'Report this AI output' button and basic output filtering; label the in-app assistant as AI; get explicit consent before sending job or client text to the AI provider and name the provider in the privacy policy; answer Apple's age-rating questions with the AI assistant in mind; score leads only as advice to the freelancer.",
+   "we_must_not": "Must not scrape marketplaces, automate logins, auto-submit bids or run bots on the user's behalf (breaches Freelancer s.33/s.4 and Anthropic's rule against circumventing other platforms' terms). Must not invent experience, credentials, reviews or portfolio items in drafts. Must not mass-produce near-identical proposals or outreach. Must not present the assistant as a human or impersonate anyone. Must not ignore a client's no-AI instruction. Must not use Claude outputs to train other models or resell raw API access. Must not use AI scoring to screen or reject people for employment decisions without the human-review and disclosure steps the Usage Policy requires.",
+   "cost": "No fees for policy compliance. Anthropic API usage is paid per token (price not researched in this task). Store review items are free.",
+   "recommendation": "user-driven capture only",
+   "sources": [
+    {
+     "url": "https://www.upwork.com/legal",
+     "source_name": "Upwork Legal Center / Terms",
+     "source_date": "not seen (page blocked by bot check)",
+     "how_seen": "search-snippet only",
+     "paraphrase": "Misrepresentation rule includes using generative AI to substantially bolster proposals or work when the client restricts it or it violates third-party rights."
+    },
+    {
+     "url": "https://community.upwork.com/t5/Freelancers/Which-actions-are-being-taken-by-UPWORK-regarding-AI/m-p/1308839",
+     "source_name": "Upwork Community thread on AI",
+     "source_date": "about 2023",
+     "how_seen": "search-snippet only",
+     "paraphrase": "States Upwork does not expressly encourage or prohibit AI, leaves tools to freelancer and client, and recommends disclosing generative-AI use. Forum content, dated."
+    },
+    {
+     "url": "https://help.fiverr.com/hc/en-us/articles/37333301560593-Using-AI-on-Fiverr-Guidelines-for-freelancers-and-clients",
+     "source_name": "Fiverr Help: Using AI on Fiverr, guidelines for freelancers and clients",
+     "source_date": "not seen (page blocked)",
+     "how_seen": "search-snippet only",
+     "paraphrase": "AI allowed across categories; work must be original and refined; honour explicit no-AI requests and disclose workflow; misrepresenting AI use can end in cancellation and permanent suspension."
+    },
+    {
+     "url": "https://www.freelancer.com/about/terms",
+     "source_name": "Freelancer.com User Agreement",
+     "source_date": "last modified 2025-06-05",
+     "how_seen": "page-read",
+     "paraphrase": "Section 33 bans robots, spiders, scrapers and automated access including via API without written permission; section 4 bans spam/bulk messages, listing aggregation and user-data harvesting; fines up to US$3,000 per breach; no AI clause found."
+    },
+    {
+     "url": "https://developer.apple.com/app-store/review/guidelines/",
+     "source_name": "Apple App Review Guidelines (1.2, 4.7, 5.1.2(i))",
+     "source_date": "read 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "UGC rules explicitly cover AI content-creation apps (filter, report, block, contact); chatbots named in 4.7; third-party AI data sharing needs disclosure and explicit permission."
+    },
+    {
+     "url": "https://developer.apple.com/news/?id=ks775ehf",
+     "source_name": "Apple Developer News: Updated age ratings in App Store Connect",
+     "source_date": "2025-07-24",
+     "how_seen": "page-read",
+     "paraphrase": "New 13+, 16+ and 18+ ratings and required questions; developers must consider AI assistants and chatbot features; answers were due by 31 January 2026."
+    },
+    {
+     "url": "https://support.google.com/googleplay/android-developer/answer/13985936",
+     "source_name": "Google Play policy: AI-Generated Content",
+     "source_date": "copyright 2026",
+     "how_seen": "page-read",
+     "paraphrase": "Generative-AI apps must offer in-app reporting or flagging of offensive AI content and prevent restricted content."
+    },
+    {
+     "url": "https://support.google.com/googleplay/android-developer/answer/14094294",
+     "source_name": "Google Play Help: Understanding the AI-Generated Content policy",
+     "source_date": "copyright 2026",
+     "how_seen": "page-read",
+     "paraphrase": "In scope: chatbots where AI chat is central and image/voice generators; currently out of scope: productivity apps using AI to improve an existing feature such as AI-suggested email drafts."
+    },
+    {
+     "url": "https://www.anthropic.com/legal/aup",
+     "source_name": "Anthropic Usage Policy",
+     "source_date": "effective 2026-12-08 (as shown on page)",
+     "how_seen": "page-read",
+     "paraphrase": "Bans spam, impersonation, bots posing as human, fraud and misrepresented credentials, plagiarism, circumventing other platforms' terms, and unauthorised personal-data collection; requires AI disclosure for consumer-facing chatbots; operators responsible for agents."
+    },
+    {
+     "url": "https://www.anthropic.com/legal/commercial-terms",
+     "source_name": "Anthropic Commercial Terms of Service",
+     "source_date": "effective 2025-06-17",
+     "how_seen": "page-read",
+     "paraphrase": "Customer owns outputs; no training on customer content; customer must tell users to verify factual claims; no resale without approval; DPA incorporated."
+    }
+   ]
+  }
+ ],
+ "notes": "Research date 2026-12-24. This is a policy and compliance summary, not legal advice; a lawyer should review the anti-spam, e-signature, DPA and privacy-policy items before launch.\n\nHow to read the recommendation field: the allowed values were written for integrations. For the three legal topics (8, 9, 10) I used 'connect directly' to mean 'build these requirements into the launch version'. For topic 11, 'user-driven capture only' means the user pastes or shares jobs in and submits proposals personally.\n\nLaunch sequence that follows from the findings:\n1. Email: start with own-domain sending (SPF, DKIM, DMARC, one-click unsubscribe) plus per-user forwarding/BCC addresses and inbound parsing. Add Gmail gmail.send (sensitive, free verification, up to about 10 days) and Outlook Mail.Send (free publisher verification) next. Defer Gmail read scopes until annual CASA cost is justified.\n2. Calendar: .ics invites at launch; Google Calendar after sensitive-scope verification.\n3. WhatsApp: click-to-chat links at launch; Cloud API only after Tech Provider approval.\n4. Slack, Telegram, Discord, FCM, webhooks and a private Zapier integration can ship directly.\n\nChanges dated 2026-2027 that affect planning:\n- WhatsApp: service messages are no longer unlimited-free since 1 Oct 2026 (1,000 free per number per month); utility templates inside the service window are charged since 1 Oct 2026; new rate cards on 1 Jan 2027; Embedded Signup v2/v3 deprecated 15 Oct 2026.\n- Google Workspace APIs: Standard and Scaled tiers; Scaled Tier billing starts 1 April 2027 (only above large daily allowances).\n- CCPA revenue threshold rises to $28,488,750 on 1 Jan 2027.\n- UK PECR maximum fines now at UK GDPR levels.\n- Anthropic Usage Policy page shows an effective date of 8 Dec 2026.\n\nWhat I could not open or confirm:\n- Blocked by bot protection (used search snippets only, marked as such): CRTC CASL pages and the CASL statute site, ICO guidance pages, ACMA pages, Upwork Legal Center and help article, Fiverr help article, TAC Security CASA pricing page. I tried to check web-archive copies of the Upwork and Fiverr pages; that step was blocked by the session's permission system, so I did not pursue it.\n- CASA price for 2026: only Google's $500 to $4,500 range (Health API page) is confirmed; the per-lab prices are from a third-party blog with data from Nov 2024.\n- Google Calendar per-scope sensitivity class: not printed on Google's scope page; 'sensitive, not restricted' for calendar and calendar.events comes from third-party vendor docs. The class of calendar.app.created, calendar.freebusy and calendar.events.owned is not confirmed; check the Cloud Console Data Access page.\n- WhatsApp for Pakistan-registered businesses: no official Meta country-eligibility list found. Pakistan is a standalone market on Meta's rate card (recipient side); business-verification acceptance for Pakistani entities rests on vendor marketing. Exact Pakistan message rates were not read from the rate-card files.\n- Upwork's clauses on bots, automation and third-party tools were not read; only the AI misrepresentation clause surfaced in snippets.\n- PECA s.25 text came from a secondary law site (2017 copy); the National Assembly PDF is a scanned image. Not checked against the 2025 PECA amendment.\n- Pakistan Personal Data Protection Bill: sources through about Sept-Oct 2026 say not enacted; I found no later confirmation either way.\n- Discord webhook rate limits, Make custom-app cost, Slack webhook pricing and Marketplace listing cost: not stated on the pages read.\n- One vendor source (Nylas) contradicts Google on gmail.labels (calls it restricted; Google's own page says non-sensitive); I relied on Google.\n\nItems presented as my own engineering recommendations rather than sourced rules: the booking-page design list (topic 3), the specific audit-trail fields (topic 9), and the sending-limit / first-send-review design (topic 8).\n\nScratch files only (no report files written): /tmp/claude-0/s/469585278759/scratchpad/dl/ff.pdf and ff.txt (Fieldfisher table), /tmp/claude-0/s/469585278759/scratchpad/dl2/eto.pdf and eto.txt (Pakistan ETO 2002)."
+}

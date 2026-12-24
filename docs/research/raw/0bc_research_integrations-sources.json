@@ -1,0 +1,893 @@
+{
+ "items": [
+  {
+   "platform": "Upwork",
+   "official_api": "Yes, but closed to products like ours. (1) GraphQL/REST Upwork API: key issued per account after review, for personal or internal use only. (2) Official Upwork MCP server and connectors for Claude and ChatGPT (2026), used by the freelancer or client inside their own AI app. (3) RSS job feeds: discontinued after 20 Aug 2024. (4) Partner route: commercial API use only for select partners with prior written permission (partnerships@upwork.com). No public marketplace-app programme was found.",
+   "access_requirements": "API key (help article updated Oct 2026): authentic name, address, profile photo, verified payment method, completed identity verification, at least $25,000 lifetime earnings/spend, Job Success Score of 90%+ for freelancers and agencies, account in good standing; application must state use case, internal vs public, role, and confirm staying under 40,000 requests/day and not using Upwork name/logo. Decision in about one week. No sandbox. Rate limit 10 requests/second per IP. MCP: user links their own Upwork account by OAuth; per-user limits (e.g. search 15/min, 150/hour, 750/day).",
+   "commercial_third_party_use": "Forbidden without Upwork's prior written consent for anything using the API/MCP. For user copy-paste and for forwarding the user's own job-alert emails: not expressly addressed, and the Terms of Use wording is broad enough to make it unclear (see key terms). Treat as needs approval / unclear.",
+   "key_terms": "API key article: API is for personal and internal use only; commercial use not supported. API & MCP Terms of Use v2.5 (effective 6 Nov 2026): s.3.2 no building a service that competes with the marketplace; s.4.1 search/browse only for a specific, user-directed task, not continuous monitoring of the job corpus; s.5.2 bans using content obtained by scraping, headless browsing, browser plug-ins, OCR/screen extraction ('Non-Official Content') and bans mixing it with API content; s.5.3 no AI training or retrieval-augmentation on Upwork content; s.5.9 an agent may not independently select, rank, score or recommend among job postings; s.5.12(e) no using content to contact users off-site; s.6.4(d)-(e) a developer app may not make users obtain or share their own credentials, and may not capture usernames, passwords or session tokens; s.8.3 cache max 24 hours; s.8.6 MCP outputs kept in an AI system max 30 days, copies in a note/CRM only as long as needed for the task; s.14.2 no charging for or monetising an app materially dependent on the Tools or Upwork Content without written consent. Terms of Use v4.12 (effective 10 Sep 2025) s.3.5: no robot, spider or scraper without written permission; no copying, distributing or otherwise using information found on Upwork without consent (bracketed 'no scraping allowed'); no accessing services through any technology other than Upwork's interface; no using the services to build a similar service; s.1.4.2: other users may use, copy and share your content as long as they do it through the site; s.3.2: generative AI may not be used to substantially bolster proposals if the client restricts it or it violates third-party rights (otherwise not banned); s.3.3: no spamming proposals. User Agreement v8.2 (effective 20 Jul 2026): s.1.7 never share username/password; s.3.3 information exchanged to evaluate a project is Confidential Information the recipient must take reasonable steps to protect; s.7 non-circumvention. Bots/automation article (updated Nov 2026): any script, extension or third-party service that sends requests to Upwork, collects data or acts faster than a human is a bot; job-watcher, auto-refresh, page-monitor and RPA extensions are named; no exceptions for productivity tools; even with an API key, spamming proposals and scraping stay off-limits. Email forwarding: nothing in the User Agreement or Terms of Use mentions it (searched the full text). Job digest emails go only to Rising Talent/Top Rated talent; instant job alerts need Freelancer Plus.",
+   "we_may": "Let the user manually paste or share-sheet the text/link of one job they are viewing into their own private workspace, score it for that user only, and draft a proposal that the user reviews, edits, copies and submits on Upwork themselves. Keep a link back to the Upwork job. Parse a job-alert or digest email only when the user themself forwards it (ideally a deliberate per-email forward or a user-created mailbox rule), store it only in that user's workspace, and say plainly that Upwork's terms do not expressly authorise this. Tell users they can use Upwork's own Claude/ChatGPT connector for search and proposal submission. Track the proposal, client and contract as CRM records the user types in.",
+   "we_must_not": "Scrape, crawl, poll or monitor Upwork; ship a browser extension or share extension that reads Upwork pages or runs in the background; use RSS workarounds; ask for Upwork passwords, cookies, session or OAuth tokens; offer 'bring your own Upwork API key' (s.6.4(d)); auto-submit or bulk-send proposals; pool or show one user's pasted Upwork content to other users; build a shared Upwork job database; train or fine-tune models on Upwork content; help users contact clients off-platform before a contract; use the Upwork name or logo to imply endorsement. Do not accept the API & MCP Terms as a developer while also running paste/email capture, because s.5.2 forbids combining API content with non-official content.",
+   "cost": "API and MCP access currently free of charge (API & MCP Terms s.14.1), but not available to us commercially. For users: instant job alerts require the paid Freelancer Plus plan (price not confirmed here).",
+   "recommendation": "user-driven capture only",
+   "sources": [
+    {
+     "url": "https://support.upwork.com/hc/en-us/articles/115015857647-How-to-request-an-API-key-from-Upwork",
+     "paraphrase": "Lists eligibility ($25k lifetime earnings/spend, identity verification, 90%+ JSS, good standing), application contents, 40,000 requests/day cap, review in about a week, no sandbox, and says the API is for personal and internal use only with commercial use not supported.",
+     "how_seen": "page-read",
+     "source_date": "updated 2026-10-28",
+     "source_name": "Upwork Help Center (read through the Help Center JSON endpoint; HTML page returned 403)"
+    },
+    {
+     "url": "https://support.upwork.com/hc/en-us/articles/43342677368467-Use-bots-and-other-automation-properly",
+     "paraphrase": "Defines bots broadly (scripts, extensions, third-party services), names job-watcher and auto-refresh extensions, says no exceptions for productivity tools, API key is the only compliant route and scraping/spamming proposals stay banned even with a key.",
+     "how_seen": "page-read",
+     "source_date": "created 2025-07-28, updated 2026-11-02",
+     "source_name": "Upwork Help Center"
+    },
+    {
+     "url": "https://upwork.pactsafe.io/",
+     "paraphrase": "Upwork Legal Center full text: API & MCP Terms of Use v2.5 (effective 6 Nov 2026), Terms of Use v4.12 (10 Sep 2025), User Agreement v8.2 (20 Jul 2026), Integration Terms v1.2 (28 Aug 2026). Sections cited in key terms were read here.",
+     "how_seen": "page-read",
+     "source_date": "versions dated 2025-09-10 to 2026-11-06",
+     "source_name": "Upwork Legal Center (PactSafe-hosted copy of upwork.com/legal, which itself returned a Cloudflare challenge)"
+    },
+    {
+     "url": "https://support.upwork.com/hc/en-us/articles/17995890765459--Commercial-API-use",
+     "paraphrase": "Commercial API use is offered only to select commercial partners with prior written permission; contact partnerships@upwork.com.",
+     "how_seen": "page-read",
+     "source_date": "updated 2024-01-15",
+     "source_name": "Upwork Help Center"
+    },
+    {
+     "url": "https://support.upwork.com/hc/en-us/articles/52052528243731-RSS-deprecation",
+     "paraphrase": "Upwork discontinued RSS feeds after 20 Aug 2024; alternatives are saved searches, notification settings, job digest emails and recommended jobs.",
+     "how_seen": "page-read",
+     "source_date": "created 2026-05-26, updated 2026-09-11",
+     "source_name": "Upwork Help Center"
+    },
+    {
+     "url": "https://support.upwork.com/hc/en-us/articles/52050708559251-How-to-use-Claude-with-Upwork",
+     "paraphrase": "Official Upwork connector in Claude: freelancers can search jobs and submit proposals; actions are drafted then confirmed by the user; no extra cost.",
+     "how_seen": "page-read",
+     "source_date": "created 2026-05-26, updated 2026-10-29",
+     "source_name": "Upwork Help Center"
+    },
+    {
+     "url": "https://support.upwork.com/hc/en-us/articles/56577997707923-Rate-limits-for-Upwork-MCP",
+     "paraphrase": "Per-user MCP limits by category (search 15/min, 150/hour, 750/day; proposals/job posts 20/min, 60/hour, 150/day) and advice not to build polling automations.",
+     "how_seen": "page-read",
+     "source_date": "created 2026-10-19",
+     "source_name": "Upwork Help Center"
+    },
+    {
+     "url": "https://support.upwork.com/hc/en-us/articles/55446516654611-How-to-use-Upwork-with-AI-agents-through-MCP",
+     "paraphrase": "An AI agent may draft a proposal through MCP, but the user reviews and explicitly confirms submission; custom workflows must follow the API and MCP Terms.",
+     "how_seen": "page-read",
+     "source_date": "created 2026-09-15, updated 2026-10-28",
+     "source_name": "Upwork Help Center"
+    },
+    {
+     "url": "https://support.upwork.com/hc/en-us/articles/115015933428-What-are-the-API-requests-limits",
+     "paraphrase": "10 requests per second per IP; caching API responses beyond 24 hours is not allowed.",
+     "how_seen": "page-read",
+     "source_date": "updated 2026-10-17",
+     "source_name": "Upwork Help Center"
+    },
+    {
+     "url": "https://support.upwork.com/hc/en-us/articles/36001273797907-How-to-get-instant-job-alerts",
+     "paraphrase": "Instant job alerts (email or mobile push) are a Freelancer Plus feature based on the freelancer's past proposals.",
+     "how_seen": "page-read",
+     "source_date": "updated 2026-12-15",
+     "source_name": "Upwork Help Center"
+    },
+    {
+     "url": "https://support.upwork.com/hc/en-us/articles/219801168-How-the-Upwork-job-digest-email-works",
+     "paraphrase": "Job digest email is a benefit for Rising Talent, Top Rated and Top Rated Plus; contains public jobs with no hires yet.",
+     "how_seen": "page-read",
+     "source_date": "updated 2026-10-28",
+     "source_name": "Upwork Help Center"
+    },
+    {
+     "url": "https://support.upwork.com/hc/en-us/articles/17652357074451-Guidelines-for-using-Google-Chrome-extensions",
+     "paraphrase": "Upwork does not vet or endorse extensions; users are responsible if an extension breaks the Terms, and suspension can follow.",
+     "how_seen": "page-read",
+     "source_date": "updated 2026-10-11",
+     "source_name": "Upwork Help Center"
+    },
+    {
+     "url": "https://uphunt.io/blog/can-you-get-banned-upwork-mcp-automation-2026",
+     "paraphrase": "Third-party vendor blog (sells an auto-apply tool) summarising the same API & MCP Terms sections; used only as a pointer, the sections were then checked in the official text.",
+     "how_seen": "page-read",
+     "source_date": "2026 (about two months before Dec 2026)",
+     "source_name": "UpHunt blog (vendor, not independent)"
+    }
+   ]
+  },
+  {
+   "platform": "Fiverr",
+   "official_api": "No public developer API for third-party apps was found. Fiverr does run an official MCP server for AI assistants (https://mcp.fiverr.com/mcp, listed for Claude in Oct 2026; also ChatGPT, Gemini announced as coming). It is mostly client-side (find freelancers, message, checkout link, orders). Freelancers can connect it to their own AI agent to read and reply to client messages. No seller 'briefs feed' tool is documented. An affiliate API is mentioned only by third-party directories (not confirmed).",
+   "access_requirements": "MCP: free, added by the end user in their own AI app; search needs no account; messaging and orders need Fiverr sign-in and a consent screen. No API keys are issued to third-party apps as far as could be found.",
+   "commercial_third_party_use": "Unclear / not offered. No terms were found that let a third-party SaaS connect to Fiverr on users' behalf. Fiverr's main Terms of Service page could not be opened (bot challenge), so its exact wording is not confirmed.",
+   "key_terms": "Community Standards (help centre, edited Jul 2026): attempts to access the platform through unauthorised methods or to scrape data from the platform are strictly prohibited; no artificial tools or automated processes (software, scripts, bots) to send mass messages; no contacting users with offers unrelated to their gigs, requests or orders. MCP help articles (Nov-Dec 2026): Fiverr builds and hosts the MCP; the only official endpoint is mcp.fiverr.com/mcp; the user approves each message; payment always on fiverr.com; keep talking and paying on Fiverr and never share contact details to move off the platform. AI guidelines (edited Jul 2026): AI use is permitted across categories if responsible; freelancers remain accountable, must honour a client's explicit no-AI request, and generic unrefined AI output does not meet quality standards. Briefs: sent inside Fiverr (Pro briefing tool, job posts); a help page says abusing the Briefs tool breaches Community Standards (search snippet only). Nothing was found that addresses a seller copying a brief into their own private tool.",
+   "we_may": "Let the seller paste a brief, buyer request or inbox message they received into their own private workspace for scoring and reply drafting, then send the reply themselves inside Fiverr. Track Fiverr orders as manually entered CRM records. Point users to Fiverr's own MCP connector if they want AI help inside their Fiverr inbox.",
+   "we_must_not": "Scrape Fiverr or read it through extensions or logged-in automation; ask for Fiverr credentials; auto-send or mass-send messages or offers; pull buyers off-platform or store buyer contact details to do so; treat buyer briefs as shareable across users; claim an integration or affiliation with Fiverr.",
+   "cost": "Fiverr MCP is free to connect and search; normal Fiverr fees apply to orders. No third-party API pricing exists.",
+   "recommendation": "user-driven capture only",
+   "sources": [
+    {
+     "url": "https://help.fiverr.com/hc/en-us/articles/32242973123985-Our-Community-Standards",
+     "paraphrase": "Prohibits unauthorised access methods, scraping data from the platform, automated mass messaging and unsolicited offers.",
+     "how_seen": "page-read",
+     "source_date": "edited 2026-07-28",
+     "source_name": "Fiverr Help Center (read through the Help Center JSON endpoint)"
+    },
+    {
+     "url": "https://help.fiverr.com/hc/en-us/articles/53902507852561-Using-Fiverr-MCP-as-a-freelancer",
+     "paraphrase": "Fiverr MCP is Fiverr's official AI-agent integration; freelancers can connect it to their own agent to read and reply to client messages with review before sending; never move off platform.",
+     "how_seen": "page-read",
+     "source_date": "created 2026-12-09",
+     "source_name": "Fiverr Help Center"
+    },
+    {
+     "url": "https://help.fiverr.com/hc/en-us/articles/52715474121361-Using-Fiverr-MCP-in-your-AI-agent",
+     "paraphrase": "Lists MCP tools (find_freelancers, messaging, checkout, orders, Mira briefing); free to connect; payment only on fiverr.com; works with ChatGPT and Claude.",
+     "how_seen": "page-read",
+     "source_date": "created 2026-11-05, updated 2026-12-19",
+     "source_name": "Fiverr Help Center"
+    },
+    {
+     "url": "https://claude.com/connectors/fiverr-mcp",
+     "paraphrase": "Connector listed as made by Fiverr with a verified badge, endpoint mcp.fiverr.com/mcp, listed October 2026.",
+     "how_seen": "page-read",
+     "source_date": "October 2026",
+     "source_name": "Claude connectors directory"
+    },
+    {
+     "url": "https://help.fiverr.com/hc/en-us/articles/34998793899665-Using-AI-on-Fiverr-Guidelines-for-freelancers-and-clients",
+     "paraphrase": "AI use is allowed and encouraged when responsible; freelancers stay accountable and must respect a client's no-AI request.",
+     "how_seen": "page-read",
+     "source_date": "edited 2026-07-09",
+     "source_name": "Fiverr Help Center"
+    },
+    {
+     "url": "https://help.fiverr.com/hc/en-us/articles/36989670918673-Submitting-a-brief-to-connect-with-a-freelancer",
+     "paraphrase": "Describes the Fiverr Pro briefing tool: briefs are created and sent to freelancers inside Fiverr.",
+     "how_seen": "page-read",
+     "source_date": "edited 2026-01-18",
+     "source_name": "Fiverr Help Center"
+    },
+    {
+     "url": "https://help.fiverr.com/hc/en-us/articles/47982844549905-Policy-Violations-Explained",
+     "paraphrase": "Search result text says a profile can be flagged for abusing the Briefs tool in breach of Community Standards and the Terms of Service.",
+     "how_seen": "search-snippet only",
+     "source_date": "not confirmed",
+     "source_name": "Fiverr Help Center"
+    },
+    {
+     "url": "https://www.fiverr.com/legal-portal/legal-terms/terms-of-service",
+     "paraphrase": "Could not be opened (HTTP 403 bot challenge); exact Terms of Service wording on automated access is not confirmed.",
+     "how_seen": "search-snippet only",
+     "source_date": "not confirmed",
+     "source_name": "Fiverr Terms of Service"
+    }
+   ]
+  },
+  {
+   "platform": "Freelancer.com",
+   "official_api": "Yes. Public REST API with OAuth 2.0, documented at developers.freelancer.com, covering projects, bids, contests, users, messaging, milestones; sandbox environment; Python and Android SDKs. The site navigation also shows a 'Connect Claude' item (details not confirmed).",
+   "access_requirements": "Multi-user apps: create a client application at accounts.freelancer.com (name, description, scopes, redirect URL, homepage, icon); Freelancer reviews it, usually replying within 5 business days. Single-user use: personal access token valid 30 days (app requests for a single user are denied). Rate limits are per endpoint; the documented example header shows 50 requests per 60 seconds and 1,000 per 3,600 seconds.",
+   "commercial_third_party_use": "Allowed with approval. The API terms say you may charge for your application, but may not resell API access or replicate/compete with Freelancer's services. Automatic bidding tools are prohibited.",
+   "key_terms": "API Terms and Conditions (last modified 21 Dec 2017): s.3 licence to build and integrate apps; s.4 no use beyond what Freelancer intends, no circumventing limits, no replicating or competing with Freelancer, you may charge for your application but not sell or sublicense API access; s.5 refresh any cache at least every 24 hours, encrypt stored data, no other copying or storage; s.6 your own user agreement and privacy policy must be accurate; s.7 delete data on termination. Developer docs 'Types of Integrations': 'Work Sourcer' (sourcing work for freelancers) is listed as a common integration; prohibited types are automatic bidders (will not be approved, occasional exception for an agency's internal tool), illegal, questionable, pure replacement of platform functionality, and spammy integrations. User Agreement (last modified 5 Jun 2025) s.33 Access and Interference: no robot, spider, scraper or other automated means to access the site, including the API, without express written permission.",
+   "we_may": "After app approval: let a user connect their Freelancer account by OAuth, list or search projects matching their skills into the lead inbox, score them, draft a bid, and deep-link to Freelancer for the user to place the bid (or, only if Freelancer approves it in writing, place a single bid on an explicit per-bid user tap). Refresh cached project data at least every 24 hours and delete on disconnect.",
+   "we_must_not": "Auto-bid or bulk-bid; poll aggressively or dodge rate limits; scrape the website; keep project data stale beyond 24 hours; present the app as a replacement for Freelancer; use Freelancer branding without consent; start before the client application is approved.",
+   "cost": "No API fee is stated in the docs or API terms that were read. Any affiliate or revenue requirement: not confirmed.",
+   "recommendation": "later with approval",
+   "sources": [
+    {
+     "url": "https://developers.freelancer.com/",
+     "paraphrase": "Developer documentation (read from the site's JavaScript bundle because the page is a single-page app): OAuth 2.0, client-application review of about 5 business days, personal access tokens, per-endpoint rate limits with a 50/60s and 1000/3600s example, sandbox, bid endpoints, and the list of common and prohibited integration types including the ban on automatic bidders.",
+     "how_seen": "page-read",
+     "source_date": "no date shown (footer copyright 2017)",
+     "source_name": "Freelancer API for Developers"
+    },
+    {
+     "url": "https://www.freelancer.com/about/apiterms",
+     "paraphrase": "API Terms and Conditions: licence, restrictions, permission to charge for your application, 24-hour cache refresh, deletion on termination.",
+     "how_seen": "page-read",
+     "source_date": "last modified 2017-12-21",
+     "source_name": "Freelancer.com API Terms and Conditions"
+    },
+    {
+     "url": "https://www.freelancer.com/about/terms",
+     "paraphrase": "User Agreement s.33 bars robots, spiders, scrapers and other automated access, including via the API, without express written permission; API Terms are incorporated by s.48.",
+     "how_seen": "page-read",
+     "source_date": "last modified 2025-06-05",
+     "source_name": "Freelancer.com User Agreement"
+    }
+   ]
+  },
+  {
+   "platform": "PeoplePerHour",
+   "official_api": "No official public developer API was found (not confirmed). Search results show only third-party scrapers.",
+   "access_requirements": "None available.",
+   "commercial_third_party_use": "Unclear. The main terms page read does not cover API or automated access; it points to separate 'Terms of website use' that were not read.",
+   "key_terms": "Terms and Conditions (last modified 14 Dec 2026): s.3.1-3.2 buyer-freelancer communication should stay in the WorkStream; s.4 all payments must go through PPH and off-platform payment is a breach; s.8.3 freelancers may invite their own existing clients onto PPH under a zero-fee scheme. Scraping/API rules: not found in the text read.",
+   "we_may": "Let the user paste a project they are viewing into their own workspace, score it, draft a proposal, and send it themselves on PPH. Parse alert emails the user chooses to forward.",
+   "we_must_not": "Scrape or use third-party scraper APIs; automate logins or proposals; move PPH-sourced clients or payments off-platform.",
+   "cost": "Not applicable.",
+   "recommendation": "user-driven capture only",
+   "sources": [
+    {
+     "url": "https://www.peopleperhour.com/static/terms",
+     "paraphrase": "Terms last modified 14 Dec 2026; require on-platform communication and payment; no scraping or API clause in the text read; refers to separate website-use terms.",
+     "how_seen": "page-read",
+     "source_date": "2026-12-14",
+     "source_name": "PeoplePerHour Terms and Conditions"
+    },
+    {
+     "url": "https://apify.com/automation-lab/peopleperhour-jobs-scraper",
+     "paraphrase": "Example of the third-party scrapers that dominate search results; vendor page, not an official API.",
+     "how_seen": "search-snippet only",
+     "source_date": "not confirmed",
+     "source_name": "Apify (vendor)"
+    }
+   ]
+  },
+  {
+   "platform": "Guru.com, Toptal, Workana",
+   "official_api": "No official public API or feed for job listings could be confirmed for any of the three. (Search results for 'Guru API' refer to an unrelated knowledge-base product; Toptal appears only on an aggregator page; Workana returned only a third-party scraper.)",
+   "access_requirements": "Not confirmed.",
+   "commercial_third_party_use": "Unclear; assume not offered.",
+   "key_terms": "Official terms were not read for these three. Toptal is a closed, vetted network, so there is no open job feed to capture.",
+   "we_may": "Manual paste or share by the user of a job they can see; forwarded alert emails chosen by the user; manual CRM entry.",
+   "we_must_not": "Scrape, automate logins, or use third-party scraper services.",
+   "cost": "Not applicable.",
+   "recommendation": "user-driven capture only",
+   "sources": [
+    {
+     "url": "https://apitracker.io/a/toptal",
+     "paraphrase": "Aggregator page listing Toptal developer resources; could not be confirmed against Toptal's own site.",
+     "how_seen": "search-snippet only",
+     "source_date": "not confirmed",
+     "source_name": "API Tracker (aggregator)"
+    },
+    {
+     "url": "https://apify.com/bibian/workana-projects-scraper.md",
+     "paraphrase": "Third-party scraper for Workana; indicates there is no official feed in the results.",
+     "how_seen": "search-snippet only",
+     "source_date": "not confirmed",
+     "source_name": "Apify (vendor)"
+    }
+   ]
+  },
+  {
+   "platform": "Contra",
+   "official_api": "Contra publishes an official MCP server for AI assistants (60+ tools: talent search, messages, proposals, invoices, payment links, portfolio). A public REST API is claimed by one aggregator and denied by another third-party page (not confirmed).",
+   "access_requirements": "MCP: OAuth for the hosted mode; set up by the end user in their own AI client.",
+   "commercial_third_party_use": "Unclear. No MCP-specific or API terms were found on the feature page.",
+   "key_terms": "Feature page: write actions use prepare-then-confirm; unconfirmed drafts expire after 15 minutes; clients listed include Claude, ChatGPT and Cursor. General terms not read.",
+   "we_may": "Manual paste/share by the user; manual CRM entry. Ask Contra in writing before any integration.",
+   "we_must_not": "Scrape; automate proposals; assume a public API exists.",
+   "cost": "MCP pricing not stated.",
+   "recommendation": "user-driven capture only",
+   "sources": [
+    {
+     "url": "https://contra.com/features/mcp",
+     "paraphrase": "Official feature page describing Contra MCP capabilities, OAuth, and the confirm-before-write flow.",
+     "how_seen": "page-read",
+     "source_date": "no date shown",
+     "source_name": "Contra"
+    },
+    {
+     "url": "https://apis.io/providers/contra/index.md",
+     "paraphrase": "Aggregator claims a read-only public API with an X-API-Key header; conflicts with another third-party page; unverified.",
+     "how_seen": "search-snippet only",
+     "source_date": "not confirmed",
+     "source_name": "apis.io (aggregator)"
+    }
+   ]
+  },
+  {
+   "platform": "Malt",
+   "official_api": "Third-party directories describe a credential-gated API at api.malt.com for freelancer billing (invoices, payments) and SCIM user provisioning. No job or project feed is described. Not confirmed on Malt's own site.",
+   "access_requirements": "Per the directories: freelancer tokens self-served in account settings; organisation tokens through a Malt representative (not confirmed).",
+   "commercial_third_party_use": "Unclear.",
+   "key_terms": "Not read.",
+   "we_may": "Manual paste/share by the user; manual CRM entry. Possibly, later and with Malt's confirmation, import the user's own Malt invoices.",
+   "we_must_not": "Scrape or automate proposals.",
+   "cost": "Not confirmed.",
+   "recommendation": "user-driven capture only",
+   "sources": [
+    {
+     "url": "https://apis.io/providers/malt/",
+     "paraphrase": "Directory profile describing a small API surface at api.malt.com for billing and SCIM.",
+     "how_seen": "search-snippet only",
+     "source_date": "not confirmed",
+     "source_name": "apis.io (aggregator)"
+    }
+   ]
+  },
+  {
+   "platform": "Remotive",
+   "official_api": "Yes. Free public JSON API (GET https://remotive.com/api/remote-jobs, no key) plus RSS feeds. A private paid API also exists.",
+   "access_requirements": "None for the public API. Advised to fetch at most about 4 times a day; more than 2 requests per minute is blocked.",
+   "commercial_third_party_use": "Allowed with conditions, but our logged-in app conflicts with the no-sign-up-gating rule unless listings are also viewable without an account.",
+   "key_terms": "README 'Terms of Services' and 'Request Rate Limiting': link back to the Remotive URL and name Remotive as the source or access is terminated; listings are delayed 24 hours; do not submit Remotive jobs to third-party sites (Jooble, Neuvoo, Google Jobs, LinkedIn Jobs named); showing the jobs in order to collect sign-ups or email addresses is a breach; a paid private API is available via hello@remotive.com.",
+   "we_may": "Show Remotive listings with a visible Remotive credit and a link to the Remotive URL, fetched a few times a day, on a screen that does not require sign-up (public web page or Demo Mode), or ask Remotive in writing / buy the private API before showing them inside the logged-in inbox.",
+   "we_must_not": "Hide listings behind account creation; strip the source link; syndicate the jobs onward; poll more than twice a minute.",
+   "cost": "Public API free; private API paid (price not published).",
+   "recommendation": "later with approval",
+   "sources": [
+    {
+     "url": "https://remotive.com/remote-jobs/api",
+     "paraphrase": "States the conditions: link back and credit, 24-hour delay, no third-party submission, no sign-up gating, paid private API.",
+     "how_seen": "page-read",
+     "source_date": "footer 2014-2026",
+     "source_name": "Remotive"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/remotive-com/remote-jobs-api/main/README.md",
+     "paraphrase": "Same terms plus rate guidance: fetch about 4 times a day at most; more than 2 requests per minute is blocked; endpoint moved to remotive.com.",
+     "how_seen": "page-read",
+     "source_date": "no date shown",
+     "source_name": "Remotive API README (GitHub)"
+    }
+   ]
+  },
+  {
+   "platform": "Remote OK",
+   "official_api": "Yes. Free public JSON API at https://remoteok.com/api (no key); the first array element is a legal notice.",
+   "access_requirements": "None.",
+   "commercial_third_party_use": "Allowed with attribution (no commercial restriction found in the texts read).",
+   "key_terms": "API legal notice: link back to the job URL on Remote OK with a normal followed link (no nofollow) and mention Remote OK as the source, or access is suspended; do not use the Remote OK logo without written permission (the name is fine). Terms of Service (updated 21 Dec 2026): link back on the page or app screen where API data is used. Rate limits and delay: not stated.",
+   "we_may": "Import listings into the lead inbox, show 'via Remote OK' with a followed link to the Remote OK URL on the same screen, send the user to Remote OK to apply.",
+   "we_must_not": "Use the logo; drop or nofollow the link; present listings as our own.",
+   "cost": "Free.",
+   "recommendation": "connect directly",
+   "sources": [
+    {
+     "url": "https://remoteok.com/api",
+     "paraphrase": "Legal notice in the API response: link back with follow, credit Remote OK, no logo use without permission.",
+     "how_seen": "page-read",
+     "source_date": "API last_updated value corresponds to Dec 2026",
+     "source_name": "Remote OK API"
+    },
+    {
+     "url": "https://remoteok.com/legal",
+     "paraphrase": "Terms of Service updated 21 Dec 2026 require a hyperlink back on the page or app screen where API or site data is used.",
+     "how_seen": "page-read",
+     "source_date": "2026-12-21",
+     "source_name": "Remote OK Terms of Service"
+    }
+   ]
+  },
+  {
+   "platform": "We Work Remotely",
+   "official_api": "Public RSS feeds (all jobs and per category) open to anyone. A token-gated partner API exists, mainly for posting jobs.",
+   "access_requirements": "RSS: none. API: special token by request to WWR.",
+   "commercial_third_party_use": "RSS: allowed with attribution links. API: commercial use allowed only if not competing; job search services and hiring tools are named as prohibited builds.",
+   "key_terms": "RSS page: anyone may use the feed; attribute links back to WWR. API Terms & Guidelines: do not build a job advertising or job search service, or tools for hiring remote workers; applications must be routed through weworkremotely.com; no WWR name or logo in branding; 'API Only' clause says scraping, copying, saving or storing WWR data is prohibited; rate limiting applies; WWR can refuse access at any time.",
+   "we_may": "Read the public RSS feed, show title, company and a link back to the WWR listing, and send the user to WWR to apply.",
+   "we_must_not": "Use the partner API for a job-search feature; scrape the site; bypass the WWR apply flow; brand anything with the WWR name; keep long-term copies of full descriptions.",
+   "cost": "Free (RSS).",
+   "recommendation": "connect directly",
+   "sources": [
+    {
+     "url": "https://weworkremotely.com/remote-job-rss-feed",
+     "paraphrase": "Public RSS feed is open to anyone provided links are attributed back to WWR; lists feed URLs by category.",
+     "how_seen": "page-read",
+     "source_date": "footer 2026",
+     "source_name": "We Work Remotely"
+    },
+    {
+     "url": "https://weworkremotely.com/api-terms-and-guidelines",
+     "paraphrase": "API terms: no competing job search or hiring tools, apply via WWR, no branding, no scraping/copying/storing, commercial use allowed within those limits.",
+     "how_seen": "page-read",
+     "source_date": "footer 2026",
+     "source_name": "We Work Remotely API Terms & Guidelines"
+    },
+    {
+     "url": "https://weworkremotely.com/api",
+     "paraphrase": "API needs a special token and is aimed at partners posting jobs.",
+     "how_seen": "page-read",
+     "source_date": "footer 2026",
+     "source_name": "We Work Remotely API docs"
+    }
+   ]
+  },
+  {
+   "platform": "Hacker News (Who is hiring / Freelancer? Seeking freelancer? threads)",
+   "official_api": "Yes. Official Firebase API (https://hacker-news.firebaseio.com/v0/), no key. The Algolia HN Search API also exists, but its documentation page could not be read (not confirmed).",
+   "access_requirements": "None. README says there is currently no rate limit.",
+   "commercial_third_party_use": "Unclear. The API repo carries an MIT licence (copyright 2025 Y Combinator Hacker News), which covers the repo; the Y Combinator Terms of Use separately bar commercial use of the site unless authorised, scraping/data mining, and harvesting contact details for unsolicited messages. The API README is silent on commercial reuse of comment content.",
+   "key_terms": "HN API README: versioned v0 API, no rate limit at present. Y Combinator Terms of Use ('Commercial Use', 'User Conduct', 'Site Content, Software and Trademarks'): no commercial use without authorisation; no harvesting email addresses or contact information for unsolicited messages; no scraping, robots or data mining of the site.",
+   "we_may": "Fetch the monthly hiring/freelancer threads through the official API at low volume, show each comment as a lead with a link to the HN item, score it, and let the user contact the poster one at a time by their own hand.",
+   "we_must_not": "Scrape news.ycombinator.com HTML; harvest emails into bulk lists; send bulk outreach; imply YC endorsement. Consider asking HN for written confirmation because commercial reuse is not expressly granted.",
+   "cost": "Free.",
+   "recommendation": "connect directly",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/HackerNews/API/master/README.md",
+     "paraphrase": "Official API docs: Firebase endpoints for items, Ask/Show/Job stories; states there is currently no rate limit.",
+     "how_seen": "page-read",
+     "source_date": "no date shown",
+     "source_name": "HackerNews/API README"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/HackerNews/API/master/LICENSE",
+     "paraphrase": "MIT licence, copyright 2025 Y Combinator Hacker News.",
+     "how_seen": "page-read",
+     "source_date": "2025",
+     "source_name": "HackerNews/API LICENSE"
+    },
+    {
+     "url": "https://www.ycombinator.com/legal/",
+     "paraphrase": "Terms of Use restrict commercial use of the site, scraping and data mining, and harvesting contact information for unsolicited messages; no API clause.",
+     "how_seen": "page-read",
+     "source_date": "no date on Terms; privacy policy dated November 2026",
+     "source_name": "Y Combinator legal"
+    }
+   ]
+  },
+  {
+   "platform": "Jobicy",
+   "official_api": "Yes. Public Jobs API (JSON), RSS feeds and an MCP server; a separate commercial API is offered. Filters include job type (freelance, contract), geo and industry.",
+   "access_requirements": "No key needed for the public API (auth optional; needed for direct ATS links). Limit 30 requests per second per IP. Feed has a 3-hour publication delay and a 7-day window.",
+   "commercial_third_party_use": "Allowed. The fair-use section says normal integrations (job boards, newsletters, career tools, AI assistants, internal apps) need no separate agreement; only high-volume commercial partnerships need contact.",
+   "key_terms": "'Fair use' section (page updated 26 Nov 2026): use listings in your own products without individual permission; clearly credit Jobicy as the original source and do not remove attribution or present listings as your own; you may add summaries, categories and search; you may store and retain data with no fixed period provided closed jobs are marked unavailable; you may use AI to analyse jobs and generate matching scores and explanations; no spam networks or misleading job databases; avoid scheduling at minute 00.",
+   "we_may": "Import freelance/contract listings, store them, score them with AI, show reasons, credit Jobicy with a link to the Jobicy job URL, and mark or remove closed jobs using the status endpoint.",
+   "we_must_not": "Remove the Jobicy credit; present jobs as our own postings; exceed the rate limit; keep closed jobs shown as active.",
+   "cost": "Public API free; commercial API pricing not confirmed.",
+   "recommendation": "connect directly",
+   "sources": [
+    {
+     "url": "https://jobicy.com/jobs-rss-feed",
+     "paraphrase": "API and RSS documentation with the fair-use rules: attribution, 30 req/s limit, storage and AI scoring expressly allowed, 3-hour delay, no approval needed for normal integrations.",
+     "how_seen": "page-read",
+     "source_date": "updated 2026-11-26",
+     "source_name": "Jobicy Remote Jobs API/RSS"
+    }
+   ]
+  },
+  {
+   "platform": "Himalayas",
+   "official_api": "Yes. Free public jobs API (browse and search endpoints), RSS feed of the 100 latest jobs, and an MCP server.",
+   "access_requirements": "No key required; a free key raises limits to 60 requests/minute and 10,000 per UTC day. Up to 20 jobs per request. Call from a backend (no CORS).",
+   "commercial_third_party_use": "Allowed without prior approval for showing jobs on your own site or app, subject to the API terms.",
+   "key_terms": "Terms clause 113 'Terms and Conditions for API Users' (last updated December 2026): personal and commercial integrations allowed; every Apply action must use the supplied applicationLink unchanged; show a visible link to the job on Himalayas or to himalayas.app as source; show jobs only on sites and apps you operate; do not pass jobs to other job boards, aggregators, Google Jobs or LinkedIn Jobs; cache, stay within limits, and remove expired jobs; keys used only from your own servers. Clause 30A allows an AI assistant acting for one person to use the API within limits without bulk republishing.",
+   "we_may": "Import listings into the inbox, score them, link Apply to the unchanged applicationLink, credit Himalayas visibly, and purge expired or closed jobs.",
+   "we_must_not": "Replace the apply link with a direct employer link; syndicate the jobs; call the API from the client app; keep expired jobs.",
+   "cost": "Free.",
+   "recommendation": "connect directly",
+   "sources": [
+    {
+     "url": "https://himalayas.app/api",
+     "paraphrase": "API docs: optional key, 60/min and 10,000/day with key, attribution and applicationLink rules, no onward syndication, remove expired jobs.",
+     "how_seen": "page-read",
+     "source_date": "no date shown",
+     "source_name": "Himalayas API"
+    },
+    {
+     "url": "https://himalayas.app/terms",
+     "paraphrase": "Clause 113 sets the API terms including commercial use without prior approval and the redistribution ban; clause 30A covers AI assistants.",
+     "how_seen": "page-read",
+     "source_date": "December 2026",
+     "source_name": "Himalayas Terms"
+    }
+   ]
+  },
+  {
+   "platform": "Arbeitnow",
+   "official_api": "Yes. Free job board API (https://www.arbeitnow.com/api/job-board-api), no key, 300 jobs per page, updated hourly; Europe-focused, with a UK version launched in 2026. Mostly employment roles sourced from applicant tracking systems.",
+   "access_requirements": "None.",
+   "commercial_third_party_use": "Needs approval and a fee: the page asks commercial users to get in touch and propose a monthly fee.",
+   "key_terms": "Blog/API page (updated 10 Dec 2026): free API with no key; commercial use requires contacting the owner and agreeing a monthly fee in euros; a custom private endpoint is offered for a monthly fee.",
+   "we_may": "Prototype against it; for production, agree a fee by email first.",
+   "we_must_not": "Use it commercially without an agreement.",
+   "cost": "Free for non-commercial; commercial fee by negotiation (amount not published).",
+   "recommendation": "later with approval",
+   "sources": [
+    {
+     "url": "https://www.arbeitnow.com/blog/job-board-api",
+     "paraphrase": "Describes the free API, pagination and hourly updates, and says commercial use needs contact and a proposed monthly fee.",
+     "how_seen": "page-read",
+     "source_date": "2026-12-10",
+     "source_name": "Arbeitnow"
+    }
+   ]
+  },
+  {
+   "platform": "Working Nomads",
+   "official_api": "A public JSON endpoint exists (https://www.workingnomads.com/api/exposed_jobs/) returning current jobs with url, title, description, company, category, tags, location, date. No documentation or terms for it were found.",
+   "access_requirements": "None observed.",
+   "commercial_third_party_use": "Unclear. No terms located (the /terms URL returned 404).",
+   "key_terms": "None found; the response carries no legal notice.",
+   "we_may": "Ask Working Nomads by email for permission and attribution rules before using the endpoint.",
+   "we_must_not": "Assume permission; scrape the site.",
+   "cost": "Not confirmed.",
+   "recommendation": "later with approval",
+   "sources": [
+    {
+     "url": "https://www.workingnomads.com/api/exposed_jobs/",
+     "paraphrase": "Endpoint returns a JSON array of job postings with no terms or legal notice field.",
+     "how_seen": "page-read",
+     "source_date": "jobs dated December 2026",
+     "source_name": "Working Nomads"
+    }
+   ]
+  },
+  {
+   "platform": "Adzuna",
+   "official_api": "Yes. Job search API with free API key on registration; paid plans for higher volume and commercial use.",
+   "access_requirements": "Register for a key. Free tier is for evaluation; organisations may evaluate for up to 14 days.",
+   "commercial_third_party_use": "Needs a commercial licence for our case. No licence is needed only for a free public job site or app with attribution and links; a licence is required to show listings behind a login or paywall, to use full descriptions, or for sales prospecting or lead generation.",
+   "key_terms": "API Terms 'Permitted Use', 'Commercial Use' and 'API User Obligations': permitted uses are personal job search, publishing Adzuna listings, salary estimates and research; each advert must carry an 'Adzuna' label at least 116 x 23 px linking to Adzuna; keep listings fresh and remove closed jobs; do not contact advertisers directly; one account per entity; remove data on termination.",
+   "we_may": "Evaluate for 14 days; request a commercial licence before any production use in a logged-in app.",
+   "we_must_not": "Show Adzuna listings behind our login without a licence; use them for lead generation unlicensed; omit the Adzuna label.",
+   "cost": "Free evaluation tier; paid plan prices shown only inside the account (not confirmed).",
+   "recommendation": "later with approval",
+   "sources": [
+    {
+     "url": "https://developer.adzuna.com/docs/terms_of_service",
+     "paraphrase": "Sets permitted uses, the licence requirement for login/paywall display and lead generation, and the Adzuna label requirement.",
+     "how_seen": "page-read",
+     "source_date": "footer 2026",
+     "source_name": "Adzuna API Terms"
+    }
+   ]
+  },
+  {
+   "platform": "Jooble",
+   "official_api": "Yes. REST API for webmasters of portals/search engines; key issued after submitting a request form.",
+   "access_requirements": "Form with name, position, email, website, phone; approval criteria not stated.",
+   "commercial_third_party_use": "Unclear; terms, limits and attribution are not described on the API page.",
+   "key_terms": "Not stated on the API page; general Terms of Service not read.",
+   "we_may": "Apply for a key and ask about in-app use if we ever want an aggregator source.",
+   "we_must_not": "Feed Remotive or Himalayas jobs into Jooble (those sources forbid it).",
+   "cost": "Not stated.",
+   "recommendation": "skip",
+   "sources": [
+    {
+     "url": "https://jooble.org/api/about",
+     "paraphrase": "Describes the REST API for webmasters and the key request form; no terms, limits or costs given.",
+     "how_seen": "page-read",
+     "source_date": "no date shown",
+     "source_name": "Jooble"
+    }
+   ]
+  },
+  {
+   "platform": "The Muse",
+   "official_api": "A public API (v2) is widely listed, but the developer page rendered no documentation text when fetched, so status, limits and terms are not confirmed.",
+   "access_requirements": "Not confirmed.",
+   "commercial_third_party_use": "Unclear.",
+   "key_terms": "Not read.",
+   "we_may": "Nothing until terms are read in a browser.",
+   "we_must_not": "Assume permission.",
+   "cost": "Not confirmed.",
+   "recommendation": "skip",
+   "sources": [
+    {
+     "url": "https://www.themuse.com/developers/api/v2",
+     "paraphrase": "Page loaded only site navigation; API documentation content could not be read.",
+     "how_seen": "page-read",
+     "source_date": "footer 2026",
+     "source_name": "The Muse"
+    },
+    {
+     "url": "https://www.arbeitnow.com/blog/job-board-api",
+     "paraphrase": "Third-party list says The Muse API covers jobs and company profiles, mostly US, with an optional API key.",
+     "how_seen": "page-read",
+     "source_date": "2026-12-10",
+     "source_name": "Arbeitnow blog (third party)"
+    }
+   ]
+  },
+  {
+   "platform": "USAJOBS",
+   "official_api": "Yes. Official US government jobs API (data.usajobs.gov) with API key.",
+   "access_requirements": "Apply for a key; send Host, User-Agent (your email) and Authorization-Key headers.",
+   "commercial_third_party_use": "Allowed. Public data is under an open licence for commercial and non-commercial reuse without prior approval.",
+   "key_terms": "API Terms of Service: data may be copied, stored, adapted and redistributed; attribution encouraged, not required; do not imply OPM endorsement or present altered data as official; do not share credentials or bypass rate limits; OPM may revoke keys.",
+   "we_may": "Legally usable, but these are US federal employment vacancies, not freelance leads.",
+   "we_must_not": "Imply government endorsement; misuse seals or logos.",
+   "cost": "Free.",
+   "recommendation": "skip",
+   "sources": [
+    {
+     "url": "https://developer.usajobs.gov/guides/terms-of-service",
+     "paraphrase": "Open licence for public data, commercial use allowed, attribution encouraged, restrictions on implying endorsement and bypassing limits.",
+     "how_seen": "page-read",
+     "source_date": "no date shown",
+     "source_name": "USAJOBS Developer Terms of Service"
+    },
+    {
+     "url": "https://developer.usajobs.gov/guides/authentication",
+     "paraphrase": "Explains the API key request and the three required headers.",
+     "how_seen": "page-read",
+     "source_date": "no date shown",
+     "source_name": "USAJOBS Developer"
+    }
+   ]
+  },
+  {
+   "platform": "Reed.co.uk",
+   "official_api": "Yes. Jobseeker API (search and details) with API key by registration; UK employment jobs.",
+   "access_requirements": "Register for a key; basic auth with key as username; max 100 results per request.",
+   "commercial_third_party_use": "Unclear; the developer page shows no terms, rate limits or attribution rules.",
+   "key_terms": "Not shown on the page read.",
+   "we_may": "Low relevance for freelancers; read the terms at registration before any use.",
+   "we_must_not": "Assume commercial permission.",
+   "cost": "Not stated.",
+   "recommendation": "skip",
+   "sources": [
+    {
+     "url": "https://www.reed.co.uk/developers/jobseeker",
+     "paraphrase": "Documents the search and details endpoints and key-based access; no terms or limits on the page.",
+     "how_seen": "page-read",
+     "source_date": "footer 2026",
+     "source_name": "Reed developers"
+    }
+   ]
+  },
+  {
+   "platform": "Authentic Jobs",
+   "official_api": "Not confirmed. The former API page (authenticjobs.com/api/) returned 404.",
+   "access_requirements": "Not confirmed.",
+   "commercial_third_party_use": "Unclear.",
+   "key_terms": "None found.",
+   "we_may": "Nothing.",
+   "we_must_not": "Scrape.",
+   "cost": "Not confirmed.",
+   "recommendation": "skip",
+   "sources": [
+    {
+     "url": "https://authenticjobs.com/api/",
+     "paraphrase": "URL returned HTTP 404 when fetched on 24 Dec 2026.",
+     "how_seen": "page-read",
+     "source_date": "2026-12-24",
+     "source_name": "Authentic Jobs"
+    }
+   ]
+  },
+  {
+   "platform": "Dribbble and Behance job boards",
+   "official_api": "No jobs API confirmed for either. Behance: secondary sources say the public API no longer accepts new clients. Dribbble: no jobs feed found.",
+   "access_requirements": "None available.",
+   "commercial_third_party_use": "Forbidden for automated collection on Dribbble; Behance not confirmed.",
+   "key_terms": "Dribbble Terms of Service (prohibited activities): no copying, distributing or disclosing any part of the site by automated or non-automated scraping; no automated systems sending more requests than a human could. Behance terms not read.",
+   "we_may": "Let the user paste a job they found, or add it by hand.",
+   "we_must_not": "Scrape or automate either site.",
+   "cost": "Not applicable.",
+   "recommendation": "user-driven capture only",
+   "sources": [
+    {
+     "url": "https://dribbble.com/terms",
+     "paraphrase": "Prohibits automated or non-automated scraping and automated access beyond human rates, with a search-engine exception.",
+     "how_seen": "page-read",
+     "source_date": "no date captured",
+     "source_name": "Dribbble Terms of Service"
+    },
+    {
+     "url": "https://wordpress.org/support/topic/api-behance-not-available/",
+     "paraphrase": "Forum thread reporting the Behance API is not available to new clients.",
+     "how_seen": "search-snippet only",
+     "source_date": "not confirmed",
+     "source_name": "WordPress.org support forum (third party)"
+    }
+   ]
+  },
+  {
+   "platform": "LinkedIn",
+   "official_api": "No job-search or feed API open to products like ours; LinkedIn APIs are partner-gated (partner programme details not read here).",
+   "access_requirements": "Partner approval for any API; none for our use case.",
+   "commercial_third_party_use": "Forbidden (confirmed).",
+   "key_terms": "User Agreement (effective 3 Nov 2025) s.8.2 'Don'ts': no software, scripts, bots, crawlers or browser plug-ins to scrape or copy the services; no copying, using or distributing information from the services without the owner's consent; no bots or unauthorised automation to access, add contacts or send messages; no bypassing access limits; no monetising the services or data without consent.",
+   "we_may": "Let the user type or paste the text of a post or message they personally received or are viewing into their own workspace, and draft a reply they send by hand on LinkedIn. Note that even this is not expressly authorised by LinkedIn.",
+   "we_must_not": "Build any extension, scraper, automation, auto-connect or auto-message feature; store LinkedIn profile data in bulk; import LinkedIn exports of other people's data for bulk outreach.",
+   "cost": "Not applicable.",
+   "recommendation": "user-driven capture only",
+   "sources": [
+    {
+     "url": "https://www.linkedin.com/legal/user-agreement",
+     "paraphrase": "Section 8.2 lists the prohibitions on scraping, plug-ins, bots, copying data and monetising access.",
+     "how_seen": "page-read",
+     "source_date": "effective 2025-11-03",
+     "source_name": "LinkedIn User Agreement"
+    }
+   ]
+  },
+  {
+   "platform": "Indeed",
+   "official_api": "No public job-search API for new third parties. Current official APIs are partner integrations for applicant tracking systems, employers and agencies (Job Sync, Indeed Apply, Sponsored Jobs, Disposition Sync). Third-party sources say the old Publisher search API was closed to new publishers in 2022-2023; Indeed's own statement of that was not found.",
+   "access_requirements": "Partner Developer Agreement and Indeed's advance approval of each integration.",
+   "commercial_third_party_use": "Needs approval, and the available APIs do not fit a freelancer lead inbox.",
+   "key_terms": "Additional API Terms and Guidelines: integrations must be approved in advance and can be rejected for any reason; agencies may use the API only to serve their own clients and may not embed it in third-party systems.",
+   "we_may": "Manual paste by the user of a job they are viewing.",
+   "we_must_not": "Scrape Indeed; rely on old Publisher API tutorials.",
+   "cost": "Not applicable.",
+   "recommendation": "skip",
+   "sources": [
+    {
+     "url": "https://docs.indeed.com/legal-terms/additional-api-terms-and-guidelines",
+     "paraphrase": "Lists partner APIs and the approval requirement; no publisher job-search API mentioned in the part read.",
+     "how_seen": "page-read",
+     "source_date": "no date shown (references 2025 partner policies)",
+     "source_name": "Indeed partner docs"
+    },
+    {
+     "url": "https://www.jobboardly.com/blog/indeed-affiliate-program",
+     "paraphrase": "Third-party article saying the Publisher programme was closed to new publishers in October 2022 and remains closed in 2026.",
+     "how_seen": "search-snippet only",
+     "source_date": "2026 (not confirmed)",
+     "source_name": "Job Boardly (third party)"
+    },
+    {
+     "url": "https://jobspipe.dev/blog/indeed-api-guide.md",
+     "paraphrase": "Third-party article dating the Publisher API shutdown to 2023; conflicts with the 2022 date above.",
+     "how_seen": "search-snippet only",
+     "source_date": "not confirmed",
+     "source_name": "JobsPipe (vendor)"
+    }
+   ]
+  },
+  {
+   "platform": "Craigslist",
+   "official_api": "No API for reading listings. Software that interacts with Craigslist needs a separate licence.",
+   "access_requirements": "Separate written licence from Craigslist.",
+   "commercial_third_party_use": "Forbidden (confirmed).",
+   "key_terms": "Terms of Use (updated 16 Aug 2019), 'USE', 'LICENSE' and 'LIQUIDATED DAMAGES': no collecting content with bots, spiders, scripts, scrapers or crawlers, or by any manual equivalent; no displaying, distributing or selling Craigslist content other than your own postings; liquidated damages of $3,000 per day for unauthorised copying or aggregation, $0.25 per page beyond 1,000 pages in 24 hours, $25 per unsolicited email to an address obtained from Craigslist.",
+   "we_may": "Nothing sourced from Craigslist. A user may still create a manual lead with their own notes.",
+   "we_must_not": "Offer any Craigslist capture, import or parser feature, including manual copy tooling.",
+   "cost": "Not applicable.",
+   "recommendation": "skip",
+   "sources": [
+    {
+     "url": "https://www.craigslist.org/about/terms.of.use",
+     "paraphrase": "Bans automated and manual-equivalent collection and redistribution of content and sets liquidated damages.",
+     "how_seen": "page-read",
+     "source_date": "2019-08-16",
+     "source_name": "Craigslist Terms of Use"
+    }
+   ]
+  },
+  {
+   "platform": "X (Twitter)",
+   "official_api": "Yes. X API v2, pay-per-use with prepaid credits; no subscriptions.",
+   "access_requirements": "Developer account, payment card, credit purchase.",
+   "commercial_third_party_use": "Allowed under the X developer terms (developer agreement not read here).",
+   "key_terms": "Pricing page: post read $0.005 per post returned; user read $0.010; post create $0.015 (with URL $0.200); cap of 3 million post reads per month, above that Enterprise; no free tier listed; $20 in free credits after a first purchase.",
+   "we_may": "Later, optionally search for hiring posts on the user's explicit request, at the user's cost.",
+   "we_must_not": "Scrape X; auto-reply or bulk-DM leads.",
+   "cost": "About $5 per 1,000 posts read; no free tier.",
+   "recommendation": "skip",
+   "sources": [
+    {
+     "url": "https://docs.x.com/x-api/getting-started/pricing.md",
+     "paraphrase": "Official pay-per-use price list and the 3 million monthly read cap.",
+     "how_seen": "page-read",
+     "source_date": "no date shown",
+     "source_name": "X API docs"
+    }
+   ]
+  },
+  {
+   "platform": "Reddit (r/forhire, r/slavelabour)",
+   "official_api": "Yes. Reddit Data API with OAuth, but access now needs approval and commercial use needs a separate written agreement.",
+   "access_requirements": "Request access and get explicit approval before accessing any Reddit data; registered OAuth client; descriptive User-Agent. Free access (for eligible uses) is limited to 100 queries per minute per OAuth client.",
+   "commercial_third_party_use": "Needs Reddit's explicit written approval and a separate agreement.",
+   "key_terms": "Data API Terms (effective 19 Jun 2023, last revised 20 Jul 2026): s.3.1 commercial use requires a separate agreement and Reddit may charge fees at rates it sets; s.3.2 no deriving revenue from the Data APIs without written approval, no keeping data beyond the approved use case, no AI training on user content without rightsholder permission; termination requires deleting stored content. Responsible Builder Policy (edited 16 Dec 2026): approval required for all data access; commercial use needs explicit written approval; no scraping; no spamming by automated posts, comments or DMs. Data API Wiki: delete content that is deleted on Reddit; routine deletion within 48 hours recommended.",
+   "we_may": "Submit a commercial-use proposal to Reddit. Until approved, let the user paste a post they found and reply by hand.",
+   "we_must_not": "Use the free tier for a paid product; scrape Reddit or use .json endpoints unauthenticated; auto-post or auto-DM; retain deleted posts.",
+   "cost": "No public commercial price; rates set by Reddit case by case. The often-quoted $0.24 per 1,000 calls was not found in any official source read.",
+   "recommendation": "later with approval",
+   "sources": [
+    {
+     "url": "https://redditinc.com/policies/data-api-terms",
+     "paraphrase": "Sections 3.1 and 3.2 on fees, separate agreement for commercial use, revenue restriction, retention and AI training limits.",
+     "how_seen": "page-read",
+     "source_date": "last revised 2026-07-20",
+     "source_name": "Reddit Data API Terms"
+    },
+    {
+     "url": "https://support.reddithelp.com/hc/en-us/articles/42728983564564-Responsible-Builder-Policy",
+     "paraphrase": "Approval required for any data access; written approval for commercial use; bans scraping and automated spam.",
+     "how_seen": "page-read",
+     "source_date": "edited 2026-12-16",
+     "source_name": "Reddit Help (read through the Help Center JSON endpoint)"
+    },
+    {
+     "url": "https://support.reddithelp.com/hc/en-us/articles/16160319875092-Reddit-Data-API-Wiki",
+     "paraphrase": "100 queries per minute per OAuth client for free access; OAuth and User-Agent rules; deletion duties with a 48-hour recommendation.",
+     "how_seen": "page-read",
+     "source_date": "edited 2026-05-11",
+     "source_name": "Reddit Help"
+    }
+   ]
+  },
+  {
+   "platform": "Google Places API (New)",
+   "official_api": "Yes. Official Google Maps Platform API (Text Search, Nearby Search, Place Details, Autocomplete, Photos), billed per request by SKU.",
+   "access_requirements": "Google Cloud project, billing account, API key; field masks decide which SKU is billed.",
+   "commercial_third_party_use": "Commercial apps are allowed, but building or saving B2B prospect lists from Places data is forbidden by the anti-scraping and directory clauses.",
+   "key_terms": "Google Maps Platform Terms of Service (last modified 26 Aug 2026) s.3.2.3: (a) no scraping, including pre-fetching, storing or rehosting content, bulk downloading places information, and copying and saving business names, addresses or reviews; (b) no caching unless the Service Specific Terms allow; (c) no creating content from Google Maps Content, including training or testing AI models on it; (d)(iii) no use in a listings or directory service or to create or augment an advertising product; (e) no Places content on or near a non-Google map. Service Specific Terms (last modified 16 Dec 2026) s.A.3 place IDs may be cached; s.B.15 Places content may be shown without a Google map, never with a non-Google map, and latitude/longitude may be cached up to 30 days. Places policies page: place IDs may be stored indefinitely; show 'Google Maps' attribution (logo or text, 12-16sp text, inside the same container) and keep Google content visually separate; reviews and photos need author attribution and links.",
+   "we_may": "Run a live search when the user asks, display results with Google Maps attribution, save only the place ID (plus the user's own notes and the user's own typed contact details) on the lead, and re-fetch details each time the lead is opened.",
+   "we_must_not": "Save names, phone numbers, addresses, websites, ratings or reviews from Places into the CRM; export or bulk-pull places; build a prospect directory; feed Places content into AI scoring models for training; show results beside a non-Google map; hide the attribution.",
+   "cost": "Per 1,000 requests, first tier (free monthly cap in brackets): Text Search Pro $32 (5,000); Text Search Enterprise $35 (1,000); Nearby Search Pro $32 (5,000); Place Details Essentials $5 (10,000); Place Details Pro $17 (5,000); Place Details Enterprise $20 (1,000); Autocomplete requests $2.83 (10,000); Place photos $7 (1,000); ID-only Text Search and Place Details unlimited at no charge. Volume discounts above 100,000. The pricing page read does not mention the old $200 monthly credit. Which fields (phone, website) fall in which SKU was not confirmed here.",
+   "recommendation": "skip",
+   "sources": [
+    {
+     "url": "https://cloud.google.com/maps-platform/terms",
+     "paraphrase": "Section 3.2.3 restrictions: no scraping or saving business names and addresses, no caching, no derived content or AI training, no directory or advertising product, no non-Google maps.",
+     "how_seen": "page-read",
+     "source_date": "last modified 2026-08-26",
+     "source_name": "Google Maps Platform Terms of Service"
+    },
+    {
+     "url": "https://cloud.google.com/maps-platform/terms/maps-service-terms",
+     "paraphrase": "Place IDs cacheable (A.3); Places usable without a Google map but not with a non-Google map; lat/lng cache up to 30 days (B.15).",
+     "how_seen": "page-read",
+     "source_date": "last modified 2026-12-16",
+     "source_name": "Google Maps Platform Service Specific Terms"
+    },
+    {
+     "url": "https://developers.google.com/maps/documentation/places/web-service/policies",
+     "paraphrase": "Policies for Places API (New): place ID storage exemption, 30-day lat/lng cache, attribution and display rules, review and photo requirements.",
+     "how_seen": "page-read",
+     "source_date": "no date shown",
+     "source_name": "Google Places API policies"
+    },
+    {
+     "url": "https://developers.google.com/maps/billing-and-pricing/pricing",
+     "paraphrase": "Price table per SKU with free monthly usage caps and volume tiers.",
+     "how_seen": "page-read",
+     "source_date": "no date shown",
+     "source_name": "Google Maps Platform pricing"
+    }
+   ]
+  },
+  {
+   "platform": "Website lead form, booking page, inbound webhooks, CSV import, public API (our own channels)",
+   "official_api": "Ours to build; no third-party platform terms apply. Data-protection and anti-spam law applies instead.",
+   "access_requirements": "Per-workspace form keys, signed webhook secrets and API keys that we issue.",
+   "commercial_third_party_use": "Allowed. Our users are the data controllers for their leads; we act as their processor.",
+   "key_terms": "GDPR Art. 6: processing needs a lawful basis; for an enquiry form the natural bases are steps taken at the person's request before a contract (6(1)(b)) or legitimate interests (6(1)(f)); consent (6(1)(a)) is the basis for optional marketing. GDPR Art. 14: when personal data did not come from the person (CSV imports, referrals), the controller must tell them who holds it, why, the legal basis, the source and their rights. GDPR Art. 28: a written processor contract (DPA) is required between our users and us, covering instructions, sub-processors and security. US CAN-SPAM (FTC guide): applies to B2B email; accurate headers and subject, identify ads, physical postal address, working opt-out honoured within 10 business days; penalties up to $53,088 per email. The following are standard practice from analyst knowledge, not from a page read today: ePrivacy/PECR rules on marketing email, GDPR Art. 13 notice at collection, Art. 7 consent conditions, and that Pakistan has no EU adequacy decision so EU data needs standard contractual clauses (verify with counsel).",
+   "we_may": "Collect only needed fields; show a short notice at the form (who receives the data, why, link to the user's privacy policy); add a separate unticked box for marketing; record consent text version, timestamp and source; offer a DPA and sub-processor list; give users export, delete and retention tools; on CSV import make the user confirm they have a lawful basis; protect forms with a honeypot field, rate limiting, server-side validation and a CAPTCHA (for example Turnstile, hCaptcha or reCAPTCHA); verify webhooks with HMAC signatures and timestamps; scope and rotate API keys; add unsubscribe links and postal address to any marketing or follow-up email templates.",
+   "we_must_not": "Pre-tick consent boxes; bundle marketing consent with the enquiry; let users import purchased or scraped lists for bulk email; send bulk unsolicited messages; keep leads forever without a retention setting; expose one workspace's leads to another.",
+   "cost": "No platform fee; CAPTCHA and email-sending costs depend on provider.",
+   "recommendation": "connect directly",
+   "sources": [
+    {
+     "url": "https://gdpr-info.eu/art-6-gdpr/",
+     "paraphrase": "Text of Article 6: the six lawful bases including consent, pre-contract steps at the person's request, and legitimate interests.",
+     "how_seen": "page-read",
+     "source_date": "GDPR 2016/679",
+     "source_name": "gdpr-info.eu (unofficial consolidated text)"
+    },
+    {
+     "url": "https://gdpr-info.eu/art-14-gdpr/",
+     "paraphrase": "Text of Article 14: information duties when data is not obtained from the person.",
+     "how_seen": "page-read",
+     "source_date": "GDPR 2016/679",
+     "source_name": "gdpr-info.eu"
+    },
+    {
+     "url": "https://gdpr-info.eu/art-28-gdpr/",
+     "paraphrase": "Text of Article 28: processor contract requirements.",
+     "how_seen": "page-read",
+     "source_date": "GDPR 2016/679",
+     "source_name": "gdpr-info.eu"
+    },
+    {
+     "url": "https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business",
+     "paraphrase": "CAN-SPAM requirements, no exception for B2B email, opt-out within 10 business days, penalties up to $53,088 per email.",
+     "how_seen": "page-read",
+     "source_date": "penalty figure as of January 2024 note",
+     "source_name": "US Federal Trade Commission"
+    }
+   ]
+  }
+ ],
+ "notes": "Researched 24 Dec 2026. Nothing was written to the project; working copies sit only in the session scratchpad.\n\nHeadline conclusions\n- No major marketplace lets a commercial third-party product pull its jobs. Upwork: API is personal/internal only, and the Nov 2026 API & MCP Terms bar monetising anything materially dependent on Upwork content without written consent. Fiverr: no third-party API. Freelancer.com is the one marketplace with a real route: an approved OAuth app of the 'Work Sourcer' type, with auto-bidding banned.\n- Upwork paste and email forwarding are not expressly permitted. Terms of Use s.3.5 literally bars copying or otherwise using information found on Upwork without consent, inside a clause aimed at scraping; nothing in the terms mentions email forwarding. User-initiated, one-at-a-time capture into a private workspace is the lowest-risk design, but the residual risk sits with the user's Upwork account and should be disclosed in-app. This is a reading of the text, not legal advice.\n- Do not become an Upwork API/MCP developer while running paste or email capture: s.5.2 forbids combining API content with content obtained outside the Tools, s.5.9 forbids an agent independently scoring job postings, and s.6.4(d) forbids 'bring your own Upwork key'.\n- Job boards that can be connected now: Jobicy (expressly allows storage and AI matching scores), Himalayas, Remote OK, We Work Remotely (RSS only), Hacker News (official API; commercial reuse not expressly granted). Remotive forbids gating listings behind sign-up, Adzuna needs a licence for logged-in display, Arbeitnow wants a fee for commercial use, Reddit needs written approval.\n- Google Places cannot lawfully be used to build stored prospect lists; only place IDs may be kept.\n\nHow pages were read (affects confidence)\n- Upwork help pages returned HTTP 403 to normal fetches. I read the same articles through Upwork's public Help Center JSON endpoint (support.upwork.com/api/v2/help_center/...), which returns the article body and edit dates. Upwork's legal terms were read from upwork.pactsafe.io, the Legal Center host behind upwork.com/legal (upwork.com/legal itself returned a Cloudflare challenge).\n- Fiverr and Reddit help articles were read the same way through their Help Center JSON endpoints.\n- Freelancer's developer docs are a single-page app; the text was read from its JavaScript bundle.\n\nNot confirmed\n- Fiverr's main Terms of Service (bot challenge); only the Community Standards and help articles were read.\n- Any Fiverr affiliate API; Fiverr seller-side access to briefs through MCP.\n- Official API status for PeoplePerHour, Guru.com, Toptal, Workana; Contra and Malt public APIs (aggregator claims only).\n- The Muse API terms; Authentic Jobs API (404); Working Nomads terms; Algolia HN Search API limits; Indeed's own statement on the Publisher API closure (third-party sources disagree on 2022 vs 2023).\n- Reddit commercial pricing (no official figure found); whether Google's $200 monthly credit still exists; which Places fields map to which SKU.\n- ICO lawful-basis guidance could not be opened (403); GDPR points beyond Articles 6, 14 and 28 and the Pakistan-transfer point are from general knowledge and should be checked by counsel.\n\nVendor vs independent: UpHunt, Apify, JobsPipe, Job Boardly, lessie.ai and the API directories (apis.io, apitracker) are commercial or aggregator sources and are marked as such; no claim rests on them alone except where flagged as unconfirmed."
+}

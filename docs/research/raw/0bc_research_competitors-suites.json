@@ -1,0 +1,1138 @@
+{
+ "competitors": [
+  {
+   "name": "HoneyBook",
+   "category": "All-in-one clientflow suite for service solopreneurs (CRM, proposals, contracts, invoices, payments, scheduling, portal)",
+   "website": "https://www.honeybook.com",
+   "pricing_url": "https://www.honeybook.com/pricing",
+   "price_checked": "page-read",
+   "plans_and_prices": "Official page (USD, read 2026-12-24). Billed monthly: Starter $36/mo, Essentials $59/mo, Premium $129/mo. Billed annually (current promo display): Starter $30/mo (15% off), Essentials $38/mo (35% off), Premium $83/mo (35% off). Regular annual list per PricingSaaS tracker: $29 / $49 / $109 per month. No free plan. Free trial: page FAQ says 30 days, no card. 60-day money-back guarantee. Card fees shown as 2.7% + 10c in one section and 2.9% + 25c in the comparison table; bank transfer 1.5%. Limits: Starter 2 live lead forms; Essentials 10 lead forms + 2 team members; Premium unlimited.",
+   "what_it_does": "Lead forms, pipeline, proposals, contracts with e-sign, invoices and payments, scheduler, automations, client portal, reports. HoneyBook AI is listed on all plans: AI chat, automation builder, email drafts, meeting notetaker and prep, project recaps, follow-up suggestions, priority lead notifications, lead enrichment and Gmail lead finder.",
+   "how_it_gets_data": "Leads come from its own lead/contact forms, Zapier, and a Gmail lead finder: the user connects Gmail and HoneyBook AI scans the inbox (first scan 30 days back, then continuous) for inquiries, creating a contact plus an Inquiry-stage project with an AI summary, capped at 50 projects per member per day. It recognises wedding/event marketplace emails by sender domain (The Knot, WeddingWire, Zola, PartySlate), not Upwork/Fiverr. This is email parsing of the user's own mailbox, so no marketplace scraping or login automation. Priority-lead alerts are a prediction from the user's own form history (needs 20+ form inquiries; uses lead source, project type, budget, date and past conversion); the help article does not describe a visible numeric score or reasons.",
+   "strengths": "Most mature product and brand in the category; payments built in; polished client experience; broad AI set bundled on every plan; strong iOS app rating; large installed base.",
+   "weaknesses": "Available only to businesses in the US, Canada, UK and Australia. Large price increase effective Feb 4 2025 is the most-cited complaint in reviews (search snippets of Trustpilot and the HoneyBook community forum). Team members and automations gated to higher plans. Android app rated lower than iOS.",
+   "missing_features": "No freelance-marketplace lead intake (Upwork/Fiverr share/paste or job-alert emails), no public job-board feeds, no transparent 0-100 score with reasons, no AI proposal drafting against a specific job post, no time tracking focus, no availability outside four countries.",
+   "countries_or_limits": "Pricing page states it supports professionals located in the U.S., Canada, UK and Australia only; others can join a notify list. UK and Australia were added on 2026-05-28 per press-release search snippet (press page itself could not be opened).",
+   "mobile_app": "iOS: 4.77 from 16,451 ratings (US App Store API, 2026-12-24). Android: 4.4 from 2.33K reviews, 100K+ downloads (Google Play US).",
+   "public_numbers": "$140M ARR as told to TechCrunch (2025-03-27); last valuation $2.4B (late 2021) with a $250M Series E led by Tiger Global, same article. Stripe case study headline says $8.4B processed via Stripe (search snippet). 100K+ members (search snippet, company figure).",
+   "sources": [
+    {
+     "url": "https://www.honeybook.com/pricing",
+     "source_name": "HoneyBook pricing page",
+     "source_date": "accessed 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Plans, monthly and annual prices, lead-form limits, AI feature list, four supported countries, trial and fee details."
+    },
+    {
+     "url": "https://pricingsaas.com/companies/honeybook",
+     "source_name": "PricingSaaS tracker",
+     "source_date": "checked 2026-12-21",
+     "how_seen": "page-read",
+     "paraphrase": "Price history: increase effective Feb 4 2025 (Starter +81%, Essentials +53%, Premium +65% on annual billing); card fee cut to 2.7% + 10c in May 2026; recurring Black Friday/fall promos."
+    },
+    {
+     "url": "https://help.honeybook.com/en/articles/6613042-understanding-priority-lead-insights",
+     "source_name": "HoneyBook Help Center",
+     "source_date": "not shown",
+     "how_seen": "page-read",
+     "paraphrase": "Priority lead alerts only evaluate leads from HoneyBook forms, need at least 20 inquiries, and use source, project type, budget, date and past conversion data."
+    },
+    {
+     "url": "https://help.honeybook.com/en/articles/10412831-use-gmail-suggestions-to-import-leads-and-projects",
+     "source_name": "HoneyBook Help Center",
+     "source_date": "not shown",
+     "how_seen": "page-read",
+     "paraphrase": "Gmail lead finder scans the connected inbox, matches marketplace sender domains (The Knot, WeddingWire, Zola, PartySlate), creates contacts and inquiry projects, max 50 per member per day."
+    },
+    {
+     "url": "https://techcrunch.com/2025/03/27/why-honeybooks-140m-in-arr-may-finally-justify-its-2-4b-zirp-era-valuation",
+     "source_name": "TechCrunch",
+     "source_date": "2025-03-27",
+     "how_seen": "page-read",
+     "paraphrase": "HoneyBook reported $140M ARR; valuation $2.4B from 2021; new AI features for pricing and client service."
+    },
+    {
+     "url": "https://fstoppers.com/business/honeybooks-price-hike-coming-heres-what-need-know-and-how-save-690584",
+     "source_name": "Fstoppers",
+     "source_date": "2025 (exact date not seen)",
+     "how_seen": "search-snippet only",
+     "paraphrase": "Reports monthly prices moving from $19 to $36 (Starter), $39 to $59 (Essentials) and $79 to about $125-129 (Premium)."
+    },
+    {
+     "url": "https://www.businesswire.com/news/home/20260528189239/en/",
+     "source_name": "Business Wire (HoneyBook release)",
+     "source_date": "2026-05-28",
+     "how_seen": "search-snippet only",
+     "paraphrase": "HoneyBook launched in the UK and Australia, its first markets beyond North America."
+    },
+    {
+     "url": "https://apps.apple.com/us/app/honeybook-small-business-crm/id1104772757",
+     "source_name": "Apple App Store (via iTunes Search API)",
+     "source_date": "2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "iOS rating 4.77 from 16,451 ratings."
+    },
+    {
+     "url": "https://play.google.com/store/apps/details?id=com.honeybook.alfred",
+     "source_name": "Google Play",
+     "source_date": "2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Android rating 4.4, 2.33K reviews, 100K+ downloads."
+    }
+   ]
+  },
+  {
+   "name": "Dubsado",
+   "category": "All-in-one client management suite (forms, proposals, contracts, invoices, workflows, portal)",
+   "website": "https://www.dubsado.com",
+   "pricing_url": "https://www.dubsado.com/pricing",
+   "price_checked": "page-read",
+   "plans_and_prices": "Official page shows annual prices only: Starter $335/yr, Premier $525/yr (USD), with the line that annual gives 2 months of savings. Monthly prices are not printed on the page text read; PricingSaaS tracker lists $35/mo (Starter) and $55/mo (Premier) billed monthly. Add-ons: extra brand $10/mo; users: 3 extra free, 4-10 users $25/mo, 11-20 $45/mo, 21-30 $60/mo. Starter is limited to 1 active lead capture form and has no scheduling, automated workflows, public proposals, Zapier or bookkeeping integration. Trial: 21 days of Premier, no card.",
+   "what_it_does": "Lead capture forms, proposals, contracts, invoices and payment plans, scheduler, automated workflows, client portals, reporting. New: Dubsado MCP (ask Claude or ChatGPT about your business) and an AI Notetaker on Premier, both free while in Labs.",
+   "how_it_gets_data": "Leads arrive through its own lead capture forms, scheduler and connected email. No marketplace or job-board intake. Nothing to assess for marketplace-rule compliance because it does not touch marketplaces.",
+   "strengths": "Deep workflow automation; unlimited clients and projects on both plans; 3 extra users free; well-rated iOS app; vendor claims $8B payments processed and 2.5M contracts signed.",
+   "weaknesses": "Steep learning curve and time-consuming setup are the most repeated review complaints (Capterra/G2 snippets). Starter tier lacks workflows and scheduling. Small Android install base (5K+).",
+   "missing_features": "No lead scoring, no AI proposal writing, no marketplace or job-alert lead intake, no native time tracking emphasis, AI limited to MCP and notetaker in Labs.",
+   "countries_or_limits": "Sold worldwide, prices in USD. Dubsado Payments (Stripe-powered) supports merchants in roughly 38-40 countries per help-centre snippets, and some Stripe countries are not supported; Square or PayPal are alternatives. Exact country list not opened.",
+   "mobile_app": "iOS: 4.82 from 599 ratings. Android: 4.4 from 80 reviews, 5K+ downloads.",
+   "public_numbers": "Homepage claims $8 billion in payments processed and 2.5 million contracts signed (vendor claim). Funding and user counts not found.",
+   "sources": [
+    {
+     "url": "https://www.dubsado.com/pricing",
+     "source_name": "Dubsado pricing page",
+     "source_date": "accessed 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Starter $335/yr, Premier $525/yr, feature split, add-on prices, 21-day trial, MCP and Notetaker in Labs."
+    },
+    {
+     "url": "https://pricingsaas.com/companies/dubsado",
+     "source_name": "PricingSaaS tracker",
+     "source_date": "2026-12-14",
+     "how_seen": "page-read",
+     "paraphrase": "Lists $35 and $55 monthly-billed prices; only 2026 changes recorded are a Black Friday 50% promo and the MCP/Notetaker additions."
+    },
+    {
+     "url": "https://www.dubsado.com/",
+     "source_name": "Dubsado homepage",
+     "source_date": "accessed 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Vendor claims $8 billion in payments processed and 2.5 million contracts signed."
+    },
+    {
+     "url": "https://capterra.com/p/206389/Dubsado/reviews/",
+     "source_name": "Capterra",
+     "source_date": "2026",
+     "how_seen": "search-snippet only",
+     "paraphrase": "Rated about 4.2 from 61 reviews; reviewers praise automation and criticise a severe learning curve and heavy setup."
+    },
+    {
+     "url": "https://help.dubsado.com/en/articles/15920230-connect-with-dubsado-payments",
+     "source_name": "Dubsado Help Center",
+     "source_date": "not seen",
+     "how_seen": "search-snippet only",
+     "paraphrase": "Dubsado Payments is supported in about 38-40 countries; Square or PayPal can be connected instead."
+    },
+    {
+     "url": "https://apps.apple.com/us/app/dubsado/id6447585549",
+     "source_name": "Apple App Store (iTunes Search API)",
+     "source_date": "2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "iOS rating 4.82 from 599 ratings."
+    },
+    {
+     "url": "https://play.google.com/store/apps/details?id=com.dubsado.app",
+     "source_name": "Google Play",
+     "source_date": "2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Android rating 4.4, 80 reviews, 5K+ downloads."
+    }
+   ]
+  },
+  {
+   "name": "Bonsai (Bonsai by Zoom)",
+   "category": "All-in-one suite for freelancers, agencies and professional-service firms",
+   "website": "https://www.hellobonsai.com",
+   "pricing_url": "https://www.hellobonsai.com/pricing",
+   "price_checked": "page-read",
+   "plans_and_prices": "Per user (USD). Basic $15/mo monthly or $9/mo billed annually; Essentials $25 or $19; Premium $39 or $29; Elite $59 or $49 (3-user minimum). Invoices, proposals, contracts, forms, scheduling and client portal start at Essentials; Basic is only time tracking, tasks, projects and CRM. Deals pipeline, white-label and integrations start at Premium. 7-day trial, no free plan.",
+   "what_it_does": "CRM, proposals, contracts, invoices and payments, time tracking, tasks and projects, scheduling, forms, client portal, expense/income tracking, resourcing and profitability reports. MCP connector for AI tools.",
+   "how_it_gets_data": "Leads come from its own forms, scheduling pages and manual entry. No marketplace or job-board intake; no compliance exposure.",
+   "strengths": "Strong contract and proposal templates, time-to-invoice flow, now backed by Zoom; mobile apps on both stores; Stripe and PayPal options in addition to its own payments.",
+   "weaknesses": "Per-user pricing and the move of invoicing/proposals out of the cheapest tier raise the real entry price to $19-25/mo. Trustpilot snippets from early 2026 include complaints about support, charges and getting less value for more money; a company reply says it now targets professional-service firms such as agencies and consultancies. Android app rated 4.0.",
+   "missing_features": "No lead scoring, no marketplace/job-alert lead intake, no AI proposal drafting grounded in a profile (not listed on the pricing page), Bonsai Payments limited to four countries.",
+   "countries_or_limits": "Bonsai Payments: US, Canada, UK, Australia only (instant payouts US only). Stripe integration: all Stripe countries except India. PayPal also available. Stripe's own country list does not include Pakistan.",
+   "mobile_app": "iOS (Bonsai by Zoom): 4.29 from 311 ratings. Android: 4.0 from 108 reviews, 10K+ downloads.",
+   "public_numbers": "Zoom announced an agreement to acquire Bonsai in Nov 2025, terms undisclosed (search snippet); site footer now reads Bonsai, a Zoom company. User counts not found.",
+   "sources": [
+    {
+     "url": "https://www.hellobonsai.com/pricing",
+     "source_name": "Bonsai pricing page",
+     "source_date": "accessed 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Four per-user plans with monthly and annual prices, feature split, Elite 3-user minimum, 7-day trial."
+    },
+    {
+     "url": "https://help.hellobonsai.com/en/articles/1867512-integrated-payment-methods-bonsai-supports",
+     "source_name": "Bonsai Help Center",
+     "source_date": "2026-11-03",
+     "how_seen": "page-read",
+     "paraphrase": "Bonsai Payments is available in the US, Canada, UK and Australia; Stripe is available in all Stripe countries except India; PayPal also supported; fees 2.9% + $0.30 cards, 1% ACH."
+    },
+    {
+     "url": "https://www.zoom.com/en/blog/zoom-acquires-bonsai/",
+     "source_name": "Zoom blog",
+     "source_date": "2025-11",
+     "how_seen": "search-snippet only",
+     "paraphrase": "Zoom signed an agreement to acquire Bonsai; Bonsai stays a standalone product and its capabilities move into Zoom over time."
+    },
+    {
+     "url": "https://www.trustpilot.com/review/hellobonsai.com?page=2",
+     "source_name": "Trustpilot",
+     "source_date": "early 2026",
+     "how_seen": "search-snippet only",
+     "paraphrase": "TrustScore about 4.2 from roughly 624 reviews; recent negative reviews cite poor support and billing issues, others praise fast help."
+    },
+    {
+     "url": "https://www.costbench.com/changelog/bonsai-price-increase-2026-02/",
+     "source_name": "CostBench",
+     "source_date": "2026-02",
+     "how_seen": "search-snippet only",
+     "paraphrase": "Reports the top plan moving from $49 to $59 per month on 2026-02-04; another CostBench page conflicts, so not confirmed."
+    },
+    {
+     "url": "https://apps.apple.com/us/app/bonsai-by-zoom/id1333596451",
+     "source_name": "Apple App Store (iTunes Search API)",
+     "source_date": "2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "iOS rating 4.29 from 311 ratings; publisher Zoom Communications."
+    },
+    {
+     "url": "https://play.google.com/store/apps/details?id=com.hellobonsai.bonsai",
+     "source_name": "Google Play",
+     "source_date": "2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Android rating 4.0, 108 reviews, 10K+ downloads."
+    }
+   ]
+  },
+  {
+   "name": "Moxie (withmoxie.com, formerly Hectic)",
+   "category": "All-in-one freelancer suite",
+   "website": "https://www.withmoxie.com",
+   "pricing_url": "https://www.withmoxie.com/pricing",
+   "price_checked": "page-read",
+   "plans_and_prices": "Starter $12/mo monthly or $10/mo annual ($120/yr); Pro $25/mo or $20/mo annual ($240/yr); Teams $40/mo or $32/mo annual ($385/yr, up to 5 team members). Custom domain, white-label portal, workflow automations, API/Zapier, QuickBooks and the Communicator phone line start at Pro. Page title mentions a 14-day free trial; no free plan seen.",
+   "what_it_does": "Client management, projects, invoicing and payments, proposals/quotes/contracts with e-sign, time tracking, sales pipeline, basic accounting, forms, meeting scheduler, universal calendar and inbox, client portal, business phone line. Moxie Assistant (AI) is listed on all plans; the pages read do not describe what it does.",
+   "how_it_gets_data": "Leads via its own forms, scheduler and manual pipeline entry; homepage mentions lead prioritization in the pipeline but no scoring method is described. No marketplace or job-board intake.",
+   "strengths": "Lowest full-suite price among the US tools; proposals, contracts, invoicing and pipeline on the $12 plan; high Trustpilot score (search snippet: about 4.8 from 520-530 reviews).",
+   "weaknesses": "Learning curve and occasional bugs in reviews; automations, white-label and integrations gated to Pro; very small mobile install base (Android 5K+, iOS 21 ratings); few G2/Capterra reviews.",
+   "missing_features": "No documented lead scoring with reasons, no marketplace/job-alert intake, no documented AI proposal drafting grounded in profile, phone feature only US/CA/UK.",
+   "countries_or_limits": "Online payments through Stripe and PayPal, so limited to countries those serve; Communicator phone line US, Canada, UK only.",
+   "mobile_app": "iOS: 4.57 from 21 ratings (seller Struxture Technologies, Inc.). Android: 4.0 from 31 reviews, 5K+ downloads.",
+   "public_numbers": "CB Insights profile for Struxture Technologies lists $1.3M raised with a convertible note in May 2025 (search snippet; the App Store seller name matches). User count not published.",
+   "sources": [
+    {
+     "url": "https://www.withmoxie.com/pricing",
+     "source_name": "Moxie pricing page",
+     "source_date": "accessed 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Three plans with monthly and annual prices; Pro adds automations, white-label, integrations and phone line; Teams capped at five members."
+    },
+    {
+     "url": "https://www.withmoxie.com/",
+     "source_name": "Moxie homepage",
+     "source_date": "accessed 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Feature list including sales pipeline with lead prioritization, Stripe and PayPal payments, Communicator for US/CA/UK; AI assistant named but not described."
+    },
+    {
+     "url": "https://agiled.app/blog/moxie-review",
+     "source_name": "Agiled blog (competitor)",
+     "source_date": "2026",
+     "how_seen": "search-snippet only",
+     "paraphrase": "Notes tiny G2/Capterra samples after the Hectic rebrand, pipeline-only automations, occasional bugs and features gated behind Pro."
+    },
+    {
+     "url": "https://www.cbinsights.com/company/struxture-technologies/financials",
+     "source_name": "CB Insights",
+     "source_date": "2025-05",
+     "how_seen": "search-snippet only",
+     "paraphrase": "Total raised $1.3M; latest round a convertible note on 2025-05-14."
+    },
+    {
+     "url": "https://apps.apple.com/us/app/moxie-built-for-freelancers/id1554217247",
+     "source_name": "Apple App Store (iTunes Search API)",
+     "source_date": "2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "iOS rating 4.57 from 21 ratings."
+    },
+    {
+     "url": "https://play.google.com/store/apps/details?id=com.hecticapp.mobile",
+     "source_name": "Google Play",
+     "source_date": "2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Android rating 4.0, 31 reviews, 5K+ downloads."
+    }
+   ]
+  },
+  {
+   "name": "Plutio",
+   "category": "All-in-one white-label business suite for freelancers and small agencies",
+   "website": "https://www.plutio.com",
+   "pricing_url": "https://www.plutio.com/pricing",
+   "price_checked": "page-read",
+   "plans_and_prices": "Core $19/mo or $190/yr (solo, 9 active clients, 500 AI credits/mo); Pro $49/mo or $490/yr (unlimited clients, 30 contributors, 2,500 AI credits); Max $199/mo or $1,990/yr (unlimited contributors, white-label and SSO included, 10,000 AI credits). White-label is a $9/mo add-on on Core and Pro. 7-day trial without card, limited to 3 active clients.",
+   "what_it_does": "Projects, tasks, time tracking, proposals, contracts, invoices, forms, scheduling, inbox, client portal, automations, plus Super Work AI (Pal) that acts by voice or text across the app.",
+   "how_it_gets_data": "Leads via its own forms, inbox and manual entry. No marketplace or job-board intake.",
+   "strengths": "Same feature set on every plan; heavy white-labelling; bootstrapped and profitable per vendor; AI assistant embedded; used in 100+ countries per vendor.",
+   "weaknesses": "Core is capped at 9 active clients; review snippets cite weak automations, no native QuickBooks/Xero integration, steep learning curve and bugs; iOS app rated 3.5.",
+   "missing_features": "No lead scoring, no marketplace/job-alert lead intake, no documented profile-grounded AI proposal drafting.",
+   "countries_or_limits": "Vendor says used in 100+ countries. Payment gateway list not confirmed in this research.",
+   "mobile_app": "iOS: 3.54 from 39 ratings. Android: 4.2 from 50 reviews, 10K+ downloads.",
+   "public_numbers": "Homepage claims 17,800+ businesses, 100+ countries, $334M invoiced, bootstrapped and profitable, established 2017 (vendor claims).",
+   "sources": [
+    {
+     "url": "https://www.plutio.com/pricing",
+     "source_name": "Plutio pricing page",
+     "source_date": "accessed 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Core/Pro/Max prices monthly and yearly, client and contributor limits, AI credits, add-ons, 7-day trial."
+    },
+    {
+     "url": "https://www.plutio.com/",
+     "source_name": "Plutio homepage",
+     "source_date": "accessed 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Claims 17,800+ businesses, 100+ countries, $334M invoiced, bootstrapped and profitable; promotes Super Work AI."
+    },
+    {
+     "url": "https://www.capterra.com/p/179406/Plutio/reviews",
+     "source_name": "Capterra",
+     "source_date": "mixed 2019-2026",
+     "how_seen": "search-snippet only",
+     "paraphrase": "About 4.6 from 166 reviews; pros are all-in-one breadth and value, cons are automations, missing accounting integrations, learning curve and bugs."
+    },
+    {
+     "url": "https://apps.apple.com/us/app/plutio-freelance-work-app/id1195048683",
+     "source_name": "Apple App Store (iTunes Search API)",
+     "source_date": "2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "iOS rating 3.54 from 39 ratings."
+    },
+    {
+     "url": "https://play.google.com/store/apps/details?id=plutio.android",
+     "source_name": "Google Play",
+     "source_date": "2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Android rating 4.2, 50 reviews, 10K+ downloads."
+    }
+   ]
+  },
+  {
+   "name": "Bloom (bloom.io)",
+   "category": "CRM and booking suite for creatives (photographers first)",
+   "website": "https://bloom.io",
+   "pricing_url": "https://bloom.io/pricing",
+   "price_checked": "page-read",
+   "plans_and_prices": "Page shows 50%-off prices: Starter $10/mo (list $20; 3 active projects, 1 workflow), Standard $20/mo (list $40; unlimited projects), Plus $38/mo (list $76; teams, remove branding). Shown as monthly for 12 months; page says yearly saves up to 30% but exact annual totals were not shown. Plan-dependent platform payment fees as extracted: Starter 1.5%/3%, Standard 0.5%/1%, Plus 0%/0.5% (card vs ACH mapping not confirmed). Add-ons: custom website $17 each, extra 1TB $10/mo. 7-day trial; no permanent free plan listed.",
+   "what_it_does": "CRM, instant booking forms, invoices and payments, contracts, scheduling, workflows, automations, client galleries, portal, website builder.",
+   "how_it_gets_data": "Leads via its own booking/lead forms and website. No marketplace or job-board intake.",
+   "strengths": "Clean interface; galleries and booking built in; low sticker price; G2 about 4.5 from 83 reviews (snippet).",
+   "weaknesses": "Small review base; Trustpilot about 3.3 and complaints about bugs, slow support and cancellations per a competitor review (snippet); extra platform fees on lower tiers; iOS app 3.7; no Android app found.",
+   "missing_features": "No lead scoring, no AI proposals, no marketplace intake, weak sales/revenue reporting (snippet), no time tracking focus.",
+   "countries_or_limits": "Supported payment countries not found.",
+   "mobile_app": "iOS: 3.66 from 41 ratings. Android app not found in Play search.",
+   "public_numbers": "Not found.",
+   "sources": [
+    {
+     "url": "https://bloom.io/pricing",
+     "source_name": "Bloom pricing page",
+     "source_date": "accessed 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Three plans at 50%-off prices, project limits on Starter, plan-based payment fees, add-ons, 7-day trial."
+    },
+    {
+     "url": "https://www.g2.com/products/bloom-io-bloom/reviews",
+     "source_name": "G2",
+     "source_date": "2026",
+     "how_seen": "search-snippet only",
+     "paraphrase": "About 4.5 from 83 reviews, many from photographers."
+    },
+    {
+     "url": "https://agiled.app/blog/bloom-review",
+     "source_name": "Agiled blog (competitor)",
+     "source_date": "2026",
+     "how_seen": "search-snippet only",
+     "paraphrase": "Cites Trustpilot 3.3 on a small sample and complaints about bugs, slow support and abrupt cancellation."
+    },
+    {
+     "url": "https://apps.apple.com/us/app/bloom-the-invoice-crm-app/id1161925164",
+     "source_name": "Apple App Store (iTunes Search API)",
+     "source_date": "2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "iOS rating 3.66 from 41 ratings."
+    }
+   ]
+  },
+  {
+   "name": "Indy (weareindy.com)",
+   "category": "Freelancer suite with free tier",
+   "website": "https://weareindy.com",
+   "pricing_url": "https://weareindy.com/pricing",
+   "price_checked": "page-read",
+   "plans_and_prices": "Free $0: 3 proposals, 3 contracts, 3 invoices and 3 clients per month, plus projects, calendar, forms, tasks, time tracker, 10GB. Pro Bundle: $25/mo billed monthly (from the page's own description text); 2-year billing $12.50/mo ($300 every 2 years). The 1-year price is behind a toggle and was not captured. Pro adds unlimited documents, AI digital assistant, branded portal, templates, recurring invoices, Zapier, Gmail and Google Calendar, white labelling. 7-day trial on Pro; subscription charges non-refundable.",
+   "what_it_does": "Proposals, contracts, invoices, CRM, projects, tasks, time tracker, forms, calendar, files, client portal. Digital Assistant AI writes contracts and proposals.",
+   "how_it_gets_data": "Leads via its own forms and manual CRM entry. No marketplace or job-board intake.",
+   "strengths": "Usable free tier; simple; AI drafting of proposals and contracts; Stripe and PayPal payments.",
+   "weaknesses": "Trustpilot has only about 12 reviews and they are mostly negative: trial auto-converting to an annual charge and unanswered support (snippet). A reviewer describes price rising from $5.99 to $12 to $25 per month (snippet, not confirmed). No native mobile app found.",
+   "missing_features": "No lead scoring, no lead intake beyond forms, no marketplace/job-alert intake, no mobile app found.",
+   "countries_or_limits": "Payments through Stripe and PayPal; countries not stated on the pricing page.",
+   "mobile_app": "No Indy app found in App Store or Google Play searches (not confirmed).",
+   "public_numbers": "A Gust profile claims 2,000+ paying customers (undated, self-reported; search snippet). Funding not found.",
+   "sources": [
+    {
+     "url": "https://weareindy.com/pricing",
+     "source_name": "Indy pricing page",
+     "source_date": "accessed 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Free plan limits, Pro Bundle at $12.50/mo on 2-year billing, page description citing $25.00/month for unlimited use, feature list."
+    },
+    {
+     "url": "https://weareindy.com/",
+     "source_name": "Indy homepage",
+     "source_date": "accessed 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Payments with PayPal and Stripe; announces a Digital Assistant AI for writing contracts and proposals."
+    },
+    {
+     "url": "https://uk.trustpilot.com/review/weareindy.com",
+     "source_name": "Trustpilot",
+     "source_date": "not seen",
+     "how_seen": "search-snippet only",
+     "paraphrase": "About 12 reviews, largely negative: unexpected annual charge after trial, no support response, price rises."
+    },
+    {
+     "url": "https://gust.com/companies/sebastian-s-startup-152/financials",
+     "source_name": "Gust",
+     "source_date": "undated",
+     "how_seen": "search-snippet only",
+     "paraphrase": "Indy Technologies self-reports 2,000+ paying customers and 98.5% retention."
+    }
+   ]
+  },
+  {
+   "name": "Fiverr Workspace (formerly AND.CO)",
+   "category": "Freelancer suite - CLOSED",
+   "website": "https://workspace.fiverr.com",
+   "pricing_url": "https://workspace.fiverr.com/pricing",
+   "price_checked": "not found",
+   "plans_and_prices": "Not applicable: the service closed. Fiverr's help centre (search snippet) says Fiverr Workspace ceases operations on March 1 2026, last billing month January 2026, with refunds for unused months on yearly plans. Official pages could not be opened from this session (bot challenge), so the closure is confirmed from search snippets of Fiverr's help page plus a competitor blog.",
+   "what_it_does": "Was proposals, contracts, invoices, time tracking, expenses and tasks for freelancers; acquired by Fiverr in 2018 and renamed in 2021.",
+   "how_it_gets_data": "Not applicable.",
+   "strengths": "None now; historically a simple free-tier freelancer back office.",
+   "weaknesses": "Discontinued; users had to export data before the cut-off.",
+   "missing_features": "Everything: product no longer exists. Its displaced users are an acquisition opportunity.",
+   "countries_or_limits": "Closed worldwide on 2026-03-01.",
+   "mobile_app": "No Fiverr Workspace app surfaced in current App Store or Google Play searches.",
+   "public_numbers": "Not found.",
+   "sources": [
+    {
+     "url": "https://help.fiverr.com/hc/en-us/articles/4410092851345-Fiverr-Workspace",
+     "source_name": "Fiverr Help Center",
+     "source_date": "not seen",
+     "how_seen": "search-snippet only",
+     "paraphrase": "Fiverr Workspace closes on March 1 2026; last billing month January 2026; data export available from account settings before that date."
+    },
+    {
+     "url": "https://www.plutio.com/blog/and-co-shutting-down-migration-guide",
+     "source_name": "Plutio blog (competitor)",
+     "source_date": "2026-01-13",
+     "how_seen": "page-read",
+     "paraphrase": "States AND.CO shuts down on March 1 2026, last billing January 31, access without billing during February, data inaccessible afterwards."
+    }
+   ]
+  },
+  {
+   "name": "Paymo",
+   "category": "Project management, time tracking and invoicing for freelancers and small teams",
+   "website": "https://www.paymoapp.com",
+   "pricing_url": "https://www.paymoapp.com/pricing/",
+   "price_checked": "page-read",
+   "plans_and_prices": "Free $0 (1 user, 1 client, 2 projects). Solo $9.9/mo monthly or $5.9/mo billed annually (1 user, 3 clients, 5 projects). Plus $15.9/user/mo or $10.9 annually (unlimited clients, estimates, expenses, recurring invoices, API). Pro $23.9/user/mo or $16.9 annually (adds proposals and contracts, Gantt, scheduling, leave). 15-day trial. No refunds.",
+   "what_it_does": "Tasks and kanban, time tracking, timesheets, invoicing and estimates, expenses, online payments, file proofing, proposals and contracts on Pro, resource scheduling.",
+   "how_it_gets_data": "No lead intake; clients are added manually.",
+   "strengths": "Strong time tracking and project management; cheap annual pricing; native desktop and mobile apps; Capterra sentiment about 97% positive across roughly 686 reviews (snippet).",
+   "weaknesses": "No CRM or lead pipeline; proposals and contracts only on the top tier; tight client caps on Free and Solo; one Nov 2024 review complains the price nearly tripled (snippet); Android 3.9.",
+   "missing_features": "Lead inbox, pipeline CRM, lead scoring, AI proposals, client portal beyond guest access.",
+   "countries_or_limits": "Sold worldwide in USD; payment gateway country limits not checked.",
+   "mobile_app": "iOS (Paymo Project Management): 4.33 from 60 ratings. Android: 3.9 from 206 reviews, 10K+ downloads.",
+   "public_numbers": "Not found.",
+   "sources": [
+    {
+     "url": "https://www.paymoapp.com/pricing/",
+     "source_name": "Paymo pricing page",
+     "source_date": "accessed 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Plan list with annual-view prices $5.9, $10.9, $16.9 and per-plan limits; proposals and contracts only on Pro."
+    },
+    {
+     "url": "https://help.paymoapp.com/en/articles/11340-howmuchdoespaymocost",
+     "source_name": "Paymo Help Center",
+     "source_date": "updated about Sep 2026",
+     "how_seen": "page-read",
+     "paraphrase": "Monthly prices $9.9, $15.9, $23.9; annual $5.9, $10.9, $16.9; no refunds."
+    },
+    {
+     "url": "https://capterra.com/p/137033/Paymo/reviews/",
+     "source_name": "Capterra",
+     "source_date": "2026",
+     "how_seen": "search-snippet only",
+     "paraphrase": "About 686 reviews, 97% positive; praised for ease and invoicing; a 2024 reviewer objected to a near-tripling of price."
+    },
+    {
+     "url": "https://apps.apple.com/us/app/paymo-project-management/id1457695803",
+     "source_name": "Apple App Store (iTunes Search API)",
+     "source_date": "2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "iOS rating 4.33 from 60 ratings."
+    },
+    {
+     "url": "https://play.google.com/store/apps/details?id=com.paymoapp.app",
+     "source_name": "Google Play",
+     "source_date": "2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Android rating 3.9, 206 reviews, 10K+ downloads."
+    }
+   ]
+  },
+  {
+   "name": "Zoho Bigin + Zoho Invoice",
+   "category": "Small-business pipeline CRM plus free invoicing (two separate Zoho apps)",
+   "website": "https://www.bigin.com",
+   "pricing_url": "https://www.bigin.com/pricing.html (Bigin) and https://www.zoho.com/invoice/pricing/ (Invoice)",
+   "price_checked": "page-read",
+   "plans_and_prices": "Bigin (USD per user): Free $0 (1 user, 500 records, 1 pipeline); Express $9 monthly or $7/mo annual; Premier $15 or $12; Bigin 360 $21 or $18. AI tools (writing assistant, summaries, email reply) start at Premier with 1,000 credits/mo. Zoho Invoice: free forever, $0, up to 2 users, 3 projects and 500 invoices per year as stated on the page, with Zoho branding.",
+   "what_it_does": "Bigin: pipelines, contacts, webforms, email and WhatsApp, booking page, automations, social lead-ads integration, payment links, MCP support. Zoho Invoice: quotes, invoices, recurring invoices, reminders, time and expenses, customer portal.",
+   "how_it_gets_data": "Leads from webforms, email-in, WhatsApp Business and official Facebook/Instagram/LinkedIn/TikTok lead-ads integrations (Express and up). All official integrations; no marketplace intake.",
+   "strengths": "Very cheap; excellent mobile apps; huge ecosystem; free invoicing with portal; Capterra about 4.7 (720+ reviews) and G2 about 4.6 (870+) for Bigin (snippets).",
+   "weaknesses": "Two apps to stitch together; no native contracts/e-sign in Bigin (Zoho Sign integration); reviewers mention limited integrations and personalisation; not built around freelancers.",
+   "missing_features": "Proposal builder, lead scoring with reasons (Bigin tiers read do not list scoring), marketplace/job-alert intake, unified proposal-to-invoice flow.",
+   "countries_or_limits": "Zoho Invoice lists country editions (Australia, Bahrain, Canada, France, Germany, India, Kenya, Kuwait, Malaysia, Mexico, Nigeria, Oman, Qatar, Saudi Arabia, Singapore, South Africa, UAE, UK, US); Pakistan is not among the named editions. Payment gateways not itemised on the page.",
+   "mobile_app": "Bigin iOS 4.75 (1,018 ratings), Android 4.7 (2.67K reviews, 500K+). Zoho Invoice iOS 4.86 (15,595 ratings), Android 4.8 (33.4K reviews, 1M+).",
+   "public_numbers": "Not researched (Zoho is private and does not break out Bigin).",
+   "sources": [
+    {
+     "url": "https://www.bigin.com/pricing.html",
+     "source_name": "Bigin pricing page",
+     "source_date": "accessed 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Free, Express, Premier and Bigin 360 prices and limits; lead-ads integrations on Express; AI tools on Premier."
+    },
+    {
+     "url": "https://www.zoho.com/invoice/pricing/",
+     "source_name": "Zoho Invoice pricing page",
+     "source_date": "accessed 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Forever-free single plan with user, project and invoice caps and a list of country editions."
+    },
+    {
+     "url": "https://www.capterra.com/p/204998/Bigin-by-Zoho-CRM/reviews/",
+     "source_name": "Capterra",
+     "source_date": "2026",
+     "how_seen": "search-snippet only",
+     "paraphrase": "About 4.7 from 720-744 reviews; praised for ease and price, criticised for few integrations and limited personalisation."
+    },
+    {
+     "url": "https://play.google.com/store/apps/details?id=com.zoho.bigin",
+     "source_name": "Google Play",
+     "source_date": "2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Bigin Android rating 4.7, 2.67K reviews, 500K+ downloads."
+    },
+    {
+     "url": "https://play.google.com/store/apps/details?id=com.zoho.invoice",
+     "source_name": "Google Play",
+     "source_date": "2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Zoho Invoice Android rating 4.8, 33.4K reviews, 1M+ downloads."
+    }
+   ]
+  },
+  {
+   "name": "FreshBooks",
+   "category": "Invoicing and accounting for freelancers and small businesses",
+   "website": "https://www.freshbooks.com",
+   "pricing_url": "https://www.freshbooks.com/pricing",
+   "price_checked": "search-snippet only",
+   "plans_and_prices": "Official page is behind a bot challenge and could not be read. Third-party pages read (Tech.co updated 2026-12-22; PricingSaaS): Lite $23/mo (5 billable clients), Plus $43/mo (50 billable clients), Premium $70/mo (unlimited), Select custom. Tech.co lists annual totals of $276, $516 and $756. Extra team members $11/user/mo; Advanced Payments $20/mo; Payroll $40/mo + $6/user. Current promo per search snippet of the official page: 80% off for 3 months.",
+   "what_it_does": "Invoices, estimates, proposals, expenses, time tracking, projects, payments, double-entry accounting, reports, client retainers.",
+   "how_it_gets_data": "No lead intake; clients are entered manually or via integrations.",
+   "strengths": "Mature accounting and invoicing; large app-store footprint; serves 160+ countries (snippet); strong brand.",
+   "weaknesses": "Billable-client caps on Lite and Plus; per-user add-on fees; constant promo pricing obscures real cost; Canadian list prices rose 18-20% in Q1 2026 and US prices are reported to have moved from $21/$38/$65 to $23/$43/$70 (tracker snippets).",
+   "missing_features": "CRM pipeline, lead inbox, lead scoring, AI proposal drafting, full client portal for projects.",
+   "countries_or_limits": "Sold internationally; payment-processing country limits not confirmed.",
+   "mobile_app": "iOS: 4.70 from 10,992 ratings. Android: 4.1 from 5.98K reviews, 1M+ downloads.",
+   "public_numbers": "$1B+ valuation with $130.75M raised in Aug 2021 (TechCrunch headline, snippet); $125M debt round in Mar 2025 per CB Insights (snippet); 30M users cited by Craft (snippet, not confirmed).",
+   "sources": [
+    {
+     "url": "https://tech.co/accounting-software/freshbooks-pricing",
+     "source_name": "Tech.co",
+     "source_date": "updated 2026-12-22",
+     "how_seen": "page-read",
+     "paraphrase": "Lite $23, Plus $43, Premium $70 per month; client limits 5/50/unlimited; team members $11 each."
+    },
+    {
+     "url": "https://pricingsaas.com/companies/freshbooks",
+     "source_name": "PricingSaaS tracker",
+     "source_date": "2026-12",
+     "how_seen": "page-read",
+     "paraphrase": "Same list prices; add-on prices; Canadian base prices up 18-20% in Q1 2026; frequent promo changes through 2026."
+    },
+    {
+     "url": "https://freshbooks.com/pricing",
+     "source_name": "FreshBooks pricing page",
+     "source_date": "2026-12",
+     "how_seen": "search-snippet only",
+     "paraphrase": "Advertises 80% off for 3 months, with Plus shown at $8.60 against a $43 list price; client limits per plan."
+    },
+    {
+     "url": "https://costbench.com/software/accounting/freshbooks/price-history/",
+     "source_name": "CostBench",
+     "source_date": "2026",
+     "how_seen": "search-snippet only",
+     "paraphrase": "Reports Lite moving from $21 to $23, Plus from $38 to $43 and Premium from $65 to $70."
+    },
+    {
+     "url": "https://apps.apple.com/us/app/freshbooks-invoicing-app/id1052884030",
+     "source_name": "Apple App Store (iTunes Search API)",
+     "source_date": "2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "iOS rating 4.70 from 10,992 ratings."
+    },
+    {
+     "url": "https://play.google.com/store/apps/details?id=com.freshbooks.andromeda",
+     "source_name": "Google Play",
+     "source_date": "2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Android rating 4.1, 5.98K reviews, 1M+ downloads."
+    }
+   ]
+  },
+  {
+   "name": "Wave",
+   "category": "Free invoicing and accounting (US and Canada)",
+   "website": "https://www.waveapps.com",
+   "pricing_url": "https://www.waveapps.com/pricing",
+   "price_checked": "page-read",
+   "plans_and_prices": "Starter $0 (unlimited invoices, estimates, bookkeeping; card fee 2.9% + $0.60, Amex 3.4% + $0.60). Pro $19/mo or $190/yr USD (C$25/mo or C$250/yr): first 10 card transactions per month at 2.9% + $0, bank import, automated late reminders, branding removal, roles. Add-ons: receipts $11/mo or $96/yr on Starter ($8 or $72 on Pro); payroll from $25-40/mo; Wave Advisors from $149/mo.",
+   "what_it_does": "Invoices, estimates, payments, bookkeeping, receipts, payroll, reports.",
+   "how_it_gets_data": "No lead intake.",
+   "strengths": "Free core invoicing and accounting; simple; backed by H&R Block.",
+   "weaknesses": "New sign-ups limited to US and Canada since 2020; automated reminders and bank import moved to paid Pro when plans were introduced in 2024 (snippet); Android app rated 3.3; online payments require eligibility approval.",
+   "missing_features": "CRM, proposals, contracts and e-sign, client portal, projects, leads, AI drafting.",
+   "countries_or_limits": "Wave support says it is available to businesses in the United States and Canada only; sign-ups elsewhere ended 2020-11-30 (search snippet of Wave support article; page itself blocked).",
+   "mobile_app": "iOS: 4.37 from 6,703 ratings. Android: 3.3 from 23.7K reviews, 500K+ downloads.",
+   "public_numbers": "Acquired by H&R Block in 2019 for $405M (snippet). Customer count not confirmed.",
+   "sources": [
+    {
+     "url": "https://www.waveapps.com/pricing",
+     "source_name": "Wave pricing page",
+     "source_date": "accessed 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Starter free, Pro $19/mo or $190/yr, processing fees, add-on prices, USD and CAD only."
+    },
+    {
+     "url": "https://support.waveapps.com/hc/en-us/articles/27277914806804-Changes-for-Wave-users-outside-the-United-States-and-Canada",
+     "source_name": "Wave Support",
+     "source_date": "not seen",
+     "how_seen": "search-snippet only",
+     "paraphrase": "Wave is available for businesses in the US and Canada; new sign-ups outside those countries stopped on Nov 30 2020."
+    },
+    {
+     "url": "https://apps.apple.com/us/app/wave-small-business-software/id881629660",
+     "source_name": "Apple App Store (iTunes Search API)",
+     "source_date": "2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "iOS rating 4.37 from 6,703 ratings."
+    },
+    {
+     "url": "https://play.google.com/store/apps/details?id=com.waveapps.sales",
+     "source_name": "Google Play",
+     "source_date": "2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Android rating 3.3, 23.7K reviews, 500K+ downloads."
+    }
+   ]
+  },
+  {
+   "name": "Notion / ClickUp templates (free substitute)",
+   "category": "General workspace tools used with freelancer CRM templates",
+   "website": "https://www.notion.com and https://clickup.com",
+   "pricing_url": "https://www.notion.com/pricing and https://clickup.com/pricing",
+   "price_checked": "page-read",
+   "plans_and_prices": "Notion: Free $0; Plus $10/seat/mo; Business $20/seat/mo; Enterprise custom (page says yearly saves up to 20% but does not itemise). Free limits include 5MB file uploads, 7-day history, 10 guests. ClickUp: Free Forever $0 (60MB storage, 1 form, 100 automation actions/mo); Core $9/user/mo billed yearly (regular $12); Business $17 (regular $25); Max $100 (regular $120); Enterprise custom. AI credits extra at $10 per 10K credits.",
+   "what_it_does": "Databases, docs, tasks, boards and forms that freelancers assemble into a CRM, pipeline, project tracker and invoice log using free or paid templates.",
+   "how_it_gets_data": "Manual entry, forms, or user-built automations. No lead intake of their own.",
+   "strengths": "Free or near-free; infinitely flexible; excellent, heavily used mobile apps; large template ecosystem.",
+   "weaknesses": "Invoices and proposals are tracked, not sent or paid: no native payments, e-signature, client-facing proposal acceptance or payment reminders; the user must build and maintain the system; CRM critics call it weak for sales automation and reporting (vendor-blog snippets).",
+   "missing_features": "Payments, e-sign contracts, proposal workflow, lead scoring, lead intake, payment reminders, real client portal.",
+   "countries_or_limits": "Global.",
+   "mobile_app": "Notion iOS 4.77 (90,994 ratings), Android 4.6 (416K reviews, 10M+). ClickUp iOS 4.68 (10,322 ratings), Android 4.0 (21.5K reviews, 1M+).",
+   "public_numbers": "Not researched.",
+   "sources": [
+    {
+     "url": "https://www.notion.com/pricing",
+     "source_name": "Notion pricing page",
+     "source_date": "accessed 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Free, Plus $10 and Business $20 per seat per month; Free plan limits."
+    },
+    {
+     "url": "https://clickup.com/pricing",
+     "source_name": "ClickUp pricing page",
+     "source_date": "accessed 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Free Forever limits; Core $9, Business $17, Max $100 per user on yearly billing; AI credit pricing."
+    },
+    {
+     "url": "https://www.breakcold.com/uk/blog/why-you-should-not-use-notion-as-crm",
+     "source_name": "Breakcold blog (CRM vendor)",
+     "source_date": "not seen",
+     "how_seen": "search-snippet only",
+     "paraphrase": "Argues Notion lacks sales support, automation and reporting needed for a real CRM."
+    },
+    {
+     "url": "https://play.google.com/store/apps/details?id=notion.id",
+     "source_name": "Google Play",
+     "source_date": "2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Notion Android rating 4.6, 416K reviews, 10M+ downloads."
+    }
+   ]
+  },
+  {
+   "name": "Assembly (formerly Copilot, copilot.app)",
+   "category": "Client portal platform for service firms",
+   "website": "https://assembly.com",
+   "pricing_url": "https://assembly.com/pricing",
+   "price_checked": "page-read",
+   "plans_and_prices": "copilot.app/pricing now redirects to assembly.com/pricing. Free $0 (5 active contacts, 1 internal user, 3 apps). Starter $39/mo billed yearly ($468), or $69 billed monthly per the page FAQ (50 contacts, 1 user). Professional $149/mo billed yearly ($1,788; 500 contacts, 3 users; extra users $39). Advanced $399/mo billed yearly ($4,788; unlimited contacts, 5 users; extra users $59). Enterprise from $2,000/mo. Monthly-billed prices for Professional and Advanced were not shown.",
+   "what_it_does": "Branded client portal with CRM, messaging, invoices and payment links, proposals and contracts, files, forms, app builder, automation builder, ChatGPT/Claude apps, API and MCP; AI Assistant in beta.",
+   "how_it_gets_data": "No lead generation; contacts are invited or imported.",
+   "strengths": "Polished client-facing experience; G2 about 4.7 from roughly 310 reviews (snippet); extensible with apps; has a free tier.",
+   "weaknesses": "Expensive for freelancers once past 50 contacts; contact and seat caps; reviewers want more portal customisation and richer messaging (snippet); no dedicated mobile app found.",
+   "missing_features": "Lead inbox, lead scoring, AI proposals for bids, time tracking and project depth, marketplace intake.",
+   "countries_or_limits": "Not stated on pricing page.",
+   "mobile_app": "No dedicated app found in App Store or Google Play searches (not confirmed).",
+   "public_numbers": "Rebranded from Copilot on 2025-09-29; says thousands of firms use it. $10M Series A reported by TechCrunch under the Copilot name (snippet).",
+   "sources": [
+    {
+     "url": "https://assembly.com/pricing",
+     "source_name": "Assembly pricing page",
+     "source_date": "accessed 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Five tiers with yearly-billed prices, contact and user caps, extra-user fees; FAQ gives Starter at $69 monthly."
+    },
+    {
+     "url": "https://assembly.com/blog/copilot-rebrand-assembly",
+     "source_name": "Assembly blog",
+     "source_date": "2025-09-29",
+     "how_seen": "page-read",
+     "paraphrase": "Explains the rename from Copilot to Assembly and introduces the AI Assistant beta; thousands of firms on the platform."
+    },
+    {
+     "url": "https://www.g2.com/products/assemblysoftware/reviews",
+     "source_name": "G2",
+     "source_date": "2026",
+     "how_seen": "search-snippet only",
+     "paraphrase": "About 4.7 from 310 reviews; ease of use praised, limited portal customisation criticised."
+    }
+   ]
+  },
+  {
+   "name": "SuiteDash",
+   "category": "White-label all-in-one platform (CRM, portal, projects, billing, LMS)",
+   "website": "https://suitedash.com",
+   "pricing_url": "https://suitedash.com/pricing/",
+   "price_checked": "page-read",
+   "plans_and_prices": "Start $19/mo or $180/yr; Thrive $49/mo or $480/yr (adds proposals toolkit, deal pipelines, drip marketing); Pinnacle $99/mo or $960/yr (adds full automations, LMS, tickets). One-time 'Century' plans: $2,240 / $3,940 / $6,840. SuiteDreams: $49/mo plus $1,499 one-time. Unlimited staff, clients and portals on all plans; 30-day Pinnacle trial without card.",
+   "what_it_does": "CRM, client portal, projects, invoicing, proposals, e-signing, file sharing, email marketing, LMS, support tickets, automations, AI agents (needs AI subscription or connection), MCP connector.",
+   "how_it_gets_data": "Kickoff forms and funnels embedded on the user's site; manual CRM entry. No marketplace intake.",
+   "strengths": "Flat pricing with unlimited users; extreme white-labelling; very high review scores (Capterra snippet: 631 reviews, 97% positive).",
+   "weaknesses": "Steep learning curve and long setup are the dominant complaints; dated UX per some reviewers; deal pipelines and proposals only from Thrive; no native store app (installable web app).",
+   "missing_features": "Lead scoring, AI proposals for bids, marketplace intake, native mobile apps.",
+   "countries_or_limits": "Not stated.",
+   "mobile_app": "No native app found in store searches; vendor offers an installable branded web app.",
+   "public_numbers": "Not found.",
+   "sources": [
+    {
+     "url": "https://suitedash.com/pricing/",
+     "source_name": "SuiteDash pricing page",
+     "source_date": "accessed 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Start/Thrive/Pinnacle monthly and annual prices, Century one-time plans, storage limits, 30-day trial."
+    },
+    {
+     "url": "https://capterra.com/p/154949/SuiteDash/reviews/",
+     "source_name": "Capterra",
+     "source_date": "2026",
+     "how_seen": "search-snippet only",
+     "paraphrase": "631 reviews with 97% positive sentiment; learning curve and setup effort are the main negatives."
+    }
+   ]
+  },
+  {
+   "name": "Ignition",
+   "category": "Proposals, engagement letters, billing and payments for accounting and professional-service firms",
+   "website": "https://www.ignitionapp.com",
+   "pricing_url": "https://www.ignitionapp.com/pricing",
+   "price_checked": "search-snippet only",
+   "plans_and_prices": "The official pricing page was opened but rendered no prices. PricingSaaS tracker (captured 2026-12-21, page read): Solo $49/mo monthly or $39 annual; Core $169 or $109; Pro $289 or $239; Pro+ $549 or $439; Enterprise custom. Tracker also lists per-active-client usage charges ($7/$5/$3/$2) and add-ons: Deals Pipeline $49/mo, Online Forms $49/mo, AI Price Insights about $349/yr. 14-day trial.",
+   "what_it_does": "Proposals and engagement letters, e-sign, automated recurring billing and payment collection, price increases at scale, deals pipeline add-on, time/WIP billing and practice-management tools on higher plans.",
+   "how_it_gets_data": "No lead generation; optional online forms and deals pipeline add-ons.",
+   "strengths": "Best-in-class proposal-to-payment automation for retainers; accounting integrations (Xero, QuickBooks); trusted by 8,500+ service businesses per vendor.",
+   "weaknesses": "Expensive, with repeated list-price increases (Core +43% and Pro +34% in Dec 2023; Pro +15% in Q2 2025 per tracker); client caps; reviewers note no smartphone app and no multi-currency (snippet).",
+   "missing_features": "Lead inbox and scoring, freelancer-level pricing, mobile app, marketplace intake, project delivery tools.",
+   "countries_or_limits": "Payments are not supported in South Africa (stated on its payments page); full country list not confirmed.",
+   "mobile_app": "None found in store searches; reviewers mention lack of a smartphone app (snippet).",
+   "public_numbers": "Homepage: trusted by 8,500+ service-based businesses (vendor claim). Funding figures in search results were ambiguous between companies named Ignition, so not reported.",
+   "sources": [
+    {
+     "url": "https://pricingsaas.com/companies/ignitionapp",
+     "source_name": "PricingSaaS tracker",
+     "source_date": "2026-12-21",
+     "how_seen": "page-read",
+     "paraphrase": "Current Solo/Core/Pro/Pro+ prices, add-ons, and change history including Dec 2023 and Q2 2025 increases and the Pro+ 20-user cap."
+    },
+    {
+     "url": "https://www.ignitionapp.com/pricing",
+     "source_name": "Ignition pricing page",
+     "source_date": "accessed 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Names Core, Pro, Pro+ and Enterprise plans and a 14-day trial but the fetched text carried no prices."
+    },
+    {
+     "url": "https://www.ignitionapp.com/",
+     "source_name": "Ignition homepage",
+     "source_date": "accessed 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Claims 8,500+ service-based businesses; promotes AI-powered Price Insights."
+    },
+    {
+     "url": "https://www.ignitionapp.com/payments",
+     "source_name": "Ignition payments page",
+     "source_date": "accessed 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Contains a notice that Ignition does not support payments in South Africa."
+    },
+    {
+     "url": "https://www.capterra.com/p/140861/Practice-Ignition/reviews/",
+     "source_name": "Capterra",
+     "source_date": "2026",
+     "how_seen": "search-snippet only",
+     "paraphrase": "Praised for easy proposals and Xero integration; criticised as expensive, with no smartphone app and no multi-currency."
+    }
+   ]
+  },
+  {
+   "name": "Kosmo (joinkosmo.com)",
+   "category": "Lightweight freelancer invoicing and project tool",
+   "website": "https://www.joinkosmo.com",
+   "pricing_url": "https://www.joinkosmo.com/",
+   "price_checked": "page-read",
+   "plans_and_prices": "Shown on the homepage (the /pricing URL returns 404): Free $0/mo (2 clients, 2 projects, 1 invoice per month, 1 contract per month, 2 proposals per month). Level Up $15/mo (unlimited clients, projects, invoices, contracts and proposals, custom designs, priority support). Teams: contact sales. No annual price shown.",
+   "what_it_does": "Clients, projects, tasks and time tracking, invoices with card/ACH/PayPal payments, proposals, e-signed contracts, income goals.",
+   "how_it_gets_data": "No lead intake; manual client entry.",
+   "strengths": "Very simple; free tier; single cheap paid plan.",
+   "weaknesses": "Small product (claims 4,500+ business owners); no native mobile app found; no white-label portal (snippet); thin feature depth.",
+   "missing_features": "Lead inbox, pipeline, scoring, AI, client portal, automations, mobile apps.",
+   "countries_or_limits": "Not stated; ACH implies US focus.",
+   "mobile_app": "None found in App Store or Google Play searches.",
+   "public_numbers": "Homepage: 4,500+ business owners; founded 2021 (vendor statements).",
+   "sources": [
+    {
+     "url": "https://www.joinkosmo.com/",
+     "source_name": "Kosmo homepage",
+     "source_date": "accessed 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Free and $15/month Level Up plans with limits; payments by card, ACH or PayPal; 4,500+ business owners."
+    },
+    {
+     "url": "https://www.joinkosmo.com/about/",
+     "source_name": "Kosmo about page",
+     "source_date": "accessed 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Founded in 2021 as a simple project management and invoicing tool for freelancers."
+    }
+   ]
+  },
+  {
+   "name": "Flowlu",
+   "category": "CRM plus project management and finance for small teams",
+   "website": "https://www.flowlu.com",
+   "pricing_url": "https://www.flowlu.com/pricing/",
+   "price_checked": "page-read",
+   "plans_and_prices": "Per user: Free $0 (two-user workspace, 100 contacts, 1 pipeline, invoices and estimates). Essential $12 monthly or $9 billed yearly. Advanced $22 or $17 (adds client portal, automations, recurring invoices, multi-currency, billable hours). Ultimate $32 or $24 (white-label, custom domain). 7-day trial of paid plans.",
+   "what_it_does": "CRM pipelines, lead capture forms, projects, tasks, agile boards, invoices and estimates, time tracking, knowledge base, client portal, HR basics.",
+   "how_it_gets_data": "Leads via its own web forms and email sync. No marketplace intake.",
+   "strengths": "Generous free plan; broad scope; Capterra about 4.8 from roughly 385 reviews (snippet); claims 25,000+ companies.",
+   "weaknesses": "Client portal only from Advanced; learning curve; translation quality complaints; Android app rated 3.6; built for teams more than solo freelancers.",
+   "missing_features": "Proposals and e-sign contracts as a first-class flow, lead scoring, AI proposals, marketplace intake.",
+   "countries_or_limits": "Not stated.",
+   "mobile_app": "iOS: 4.34 from 50 ratings. Android: 3.6 from 165 reviews, 10K+ downloads.",
+   "public_numbers": "Homepage: trusted by over 25,000 companies (vendor claim).",
+   "sources": [
+    {
+     "url": "https://www.flowlu.com/pricing/",
+     "source_name": "Flowlu pricing page",
+     "source_date": "accessed 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Free, Essential, Advanced and Ultimate per-user prices on monthly and yearly billing with feature split."
+    },
+    {
+     "url": "https://www.flowlu.com/",
+     "source_name": "Flowlu homepage",
+     "source_date": "accessed 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Claims over 25,000 companies."
+    },
+    {
+     "url": "https://www.capterra.com/p/166656/FLowlu/reviews/",
+     "source_name": "Capterra",
+     "source_date": "2026",
+     "how_seen": "search-snippet only",
+     "paraphrase": "About 4.8 from 385 reviews; praised as low-cost all-in-one; some note a learning curve and weak translations."
+    },
+    {
+     "url": "https://play.google.com/store/apps/details?id=com.flowlu.flowlu",
+     "source_name": "Google Play",
+     "source_date": "2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Android rating 3.6, 165 reviews, 10K+ downloads."
+    }
+   ]
+  },
+  {
+   "name": "Clientjoy",
+   "category": "Agency and freelancer CRM with proposals, invoices and client portal",
+   "website": "https://www.clientjoy.io",
+   "pricing_url": "https://www.clientjoy.io/pricing",
+   "price_checked": "page-read",
+   "plans_and_prices": "Official page now shows one plan: $19 per member per month, or $199 per member per year. 14-day trial requires a card. Limits: 5 GiB storage, 1,000 application email recipients per month; portal clients free. Meeting Intelligence is a separate prepaid add-on. The AppSumo lifetime deal has ended. Note: a competitor review from June 2026 reported different tiers ($44-99/mo), so pricing appears to have been reset recently.",
+   "what_it_does": "Sales pipeline, contacts, proposals, invoices and payments, meeting scheduler, web forms, client portal. MCP connector lets ChatGPT or Claude save an email as a lead, draft a proposal from a brief, or draft an invoice from a timesheet.",
+   "how_it_gets_data": "Web forms and manual entry, plus the MCP connector where the user asks an AI assistant to turn an email into a lead. User-initiated, no scraping.",
+   "strengths": "Closest in shape to a lead-to-invoice agency CRM; simple pricing; AI-assistant connectors; historical ratings Capterra 4.7 and G2 4.6 (counts differ between sources).",
+   "weaknesses": "Acquired by Synup in Jan 2024; a competitor review reports support decline, downtime and payment bugs after the acquisition and an uncertain roadmap (treat with caution); no project management or time tracking; no mobile app found.",
+   "missing_features": "Lead scoring, multi-source lead inbox, projects and time tracking, mobile app, marketplace intake.",
+   "countries_or_limits": "Competitor review says it supports Stripe, PayPal, Payoneer and Razorpay (not confirmed on the vendor page).",
+   "mobile_app": "None found in store searches.",
+   "public_numbers": "Not found; vendor homepage shows review-site scores only.",
+   "sources": [
+    {
+     "url": "https://www.clientjoy.io/pricing",
+     "source_name": "Clientjoy pricing page",
+     "source_date": "accessed 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Single plan at $19 per member monthly or $199 yearly; trial needs a card; AppSumo deal ended."
+    },
+    {
+     "url": "https://www.clientjoy.io/",
+     "source_name": "Clientjoy homepage",
+     "source_date": "accessed 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Describes the CRM and ChatGPT/Claude connector examples such as saving an email as a lead and drafting a proposal."
+    },
+    {
+     "url": "https://agiled.app/blog/clientjoy-review",
+     "source_name": "Agiled blog (competitor)",
+     "source_date": "2026-06-25",
+     "how_seen": "page-read",
+     "paraphrase": "Says Synup acquired Clientjoy in January 2024; lists post-acquisition complaints about support, downtime and payment bugs; reports older tiered pricing."
+    }
+   ]
+  },
+  {
+   "name": "Refrens",
+   "category": "Invoicing, accounting and sales CRM for Indian freelancers and SMEs",
+   "website": "https://www.refrens.com",
+   "pricing_url": "https://www.refrens.com/refrens-premium",
+   "price_checked": "page-read",
+   "plans_and_prices": "Free: 15 documents, then a paid plan is required. Paid (INR, excluding 18% GST, 1-year term): Essential Rs 5,900/yr (3 users, 1 pipeline, 5 lead forms); Growth Rs 16,900/yr (accounting, GST reports, unlimited leads, 3 pipelines, 5 users); Suite Rs 30,900/yr (approval workflows, 5 pipelines). 3-month and 3-year terms also offered. Extra users Rs 1,500-2,500 per user per year. USD pricing not shown.",
+   "what_it_does": "Invoices, quotations, purchase orders, GST e-invoicing, expenses, accounting, lead management with pipelines and follow-up reminders, WhatsApp and email outreach, AI bill capture, Freya AI accounting agent, MCP.",
+   "how_it_gets_data": "Lead capture forms, bulk import, APIs, and listed integrations with IndiaMART, TradeIndia and Facebook/Instagram (some chargeable). Pricing FAQ also says Refrens charges a sales commission for new customers obtained through Refrens, i.e. it can route leads itself. These are official integrations and forms, not scraping of freelance marketplaces.",
+   "strengths": "Very cheap in INR; built for Indian GST compliance; lead CRM bundled with quoting; high ratings (Capterra snippet 4.9 from 292); Android 4.6 with 100K+ downloads; claims 300,000+ businesses.",
+   "weaknesses": "India-centric (GST machinery adds little elsewhere per a third-party review); bulk WhatsApp marketing features run against a no-bulk-messaging stance; plan names and add-on charges are confusing; no USD pricing.",
+   "missing_features": "Lead scoring with reasons, AI proposal drafting, contracts with e-sign as a core flow, projects/time, client portal, freelance-marketplace intake.",
+   "countries_or_limits": "Prices in INR; positioned for India. International availability and payout countries not confirmed.",
+   "mobile_app": "iOS: 4.64 from 53 ratings. Android: 4.6 from 3.76K reviews, 100K+ downloads. (The pricing-page FAQ still says there is no downloadable app while the footer links to both apps.)",
+   "public_numbers": "Vendor claims 3,00,000+ (300,000+) businesses; ISO/IEC 27001:2022 certified. Funding not found.",
+   "sources": [
+    {
+     "url": "https://www.refrens.com/refrens-premium",
+     "source_name": "Refrens premium pricing page",
+     "source_date": "accessed 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Essential, Growth and Suite yearly INR prices, user and pipeline limits, lead-capture limits, IndiaMART/TradeIndia/Facebook integrations, add-on user prices."
+    },
+    {
+     "url": "https://www.refrens.com/pricing",
+     "source_name": "Refrens pricing page",
+     "source_date": "accessed 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "15 free documents; revenue from payment gateway fee and sales commission on customers obtained through Refrens."
+    },
+    {
+     "url": "https://www.refrens.com/lead-management-software",
+     "source_name": "Refrens lead management page",
+     "source_date": "accessed 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Lead capture, pipelines, reminders, WhatsApp history; claims 300,000+ businesses; no scoring described."
+    },
+    {
+     "url": "https://makerstack.co/reviews/refrens-review/",
+     "source_name": "MakerStack",
+     "source_date": "2026",
+     "how_seen": "search-snippet only",
+     "paraphrase": "Advises skipping Refrens outside India because its value is the GST tooling."
+    },
+    {
+     "url": "https://play.google.com/store/apps/details?id=com.refrens.RefrensApp",
+     "source_name": "Google Play",
+     "source_date": "2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Android rating 4.6, 3.76K reviews, 100K+ downloads."
+    }
+   ]
+  },
+  {
+   "name": "Bookipi",
+   "category": "Mobile-first invoicing with AI proposals, contracts and e-sign",
+   "website": "https://bookipi.com",
+   "pricing_url": "https://bookipi.com/pricing/",
+   "price_checked": "page-read",
+   "plans_and_prices": "Free US$0 forever (3 invoices and 3 e-signatures per month). Starter US$9.99/mo monthly or US$7.60/mo billed annually (US$91.20/yr): unlimited invoices, 2 proposals per month. Professional US$52/mo monthly or US$39/mo billed annually (US$468/yr): unlimited proposals. Add-ons: Contract Pro 10-pack US$6.99/mo (US$64.99/yr); Contract Pro+ unlimited US$19.99/mo (US$184.99/yr); AI Website Builder Pro US$13/mo or US$119.88/yr; AI Receptionist US$199.99/mo (US, UK, Australia only).",
+   "what_it_does": "Invoices, estimates, recurring invoices, overdue reminders, card payments, Proposal AI, AI contracts with e-sign, appointment scheduler, AI website builder, AI agents.",
+   "how_it_gets_data": "No lead intake. Proposal AI drafts from a prompt the user types (company, location, business type, services, selling points) and saved business info.",
+   "strengths": "Excellent mobile apps and scale (1M+ Android downloads; vendor claims 1M+ freelancers and small businesses); free tier; AI proposal and contract generation; low entry price.",
+   "weaknesses": "Invoicing tool rather than CRM: no pipeline; e-sign capped at 3 per month even on Professional unless an add-on is bought; unlimited proposals only at $39-52/mo; review snippets mention payout delays, fees and no phone support.",
+   "missing_features": "Lead inbox, CRM pipeline, lead scoring, projects/time tracking, client portal, proposals grounded in a job post and real profile.",
+   "countries_or_limits": "CB Insights snippet says users in 180+ countries; Tap to Pay in select countries; AI Receptionist only US/UK/Australia. Card-payment country coverage not confirmed.",
+   "mobile_app": "iOS (Invoice Maker & Estimate App): 4.89 from 16,483 ratings. Android: 4.6 from 66.1K reviews, 1M+ downloads.",
+   "public_numbers": "Homepage: loved by 1M+ freelancers and small businesses (vendor claim). CB Insights lists $1.15M raised, last round Nov 2020; Latka estimates $4.2M revenue in 2023 (both search snippets, third-party estimates).",
+   "sources": [
+    {
+     "url": "https://bookipi.com/pricing/",
+     "source_name": "Bookipi pricing page",
+     "source_date": "accessed 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Free, Starter and Professional prices on monthly and annual billing, proposal and e-sign limits, add-on prices."
+    },
+    {
+     "url": "https://bookipi.com/proposal-ai/",
+     "source_name": "Bookipi Proposal AI page",
+     "source_date": "accessed 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Free AI proposal generator that drafts from business and project details typed by the user."
+    },
+    {
+     "url": "https://bookipi.com/",
+     "source_name": "Bookipi homepage",
+     "source_date": "accessed 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Claims 1M+ freelancers and small businesses and 4.9 stars from 60K+ ratings."
+    },
+    {
+     "url": "https://www.cbinsights.com/company/bookipi/financials",
+     "source_name": "CB Insights",
+     "source_date": "not seen",
+     "how_seen": "search-snippet only",
+     "paraphrase": "Total raised $1.15M from OIF Ventures and TEN13; latest round Nov 2020."
+    },
+    {
+     "url": "https://play.google.com/store/apps/details?id=bookipi.invoice.maker.estimate.billing",
+     "source_name": "Google Play",
+     "source_date": "2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Android rating 4.6, 66.1K reviews, 1M+ downloads."
+    }
+   ]
+  },
+  {
+   "name": "Agiled (added)",
+   "category": "All-in-one business suite with AI workers",
+   "website": "https://agiled.app",
+   "pricing_url": "https://agiled.app/pricing",
+   "price_checked": "page-read",
+   "plans_and_prices": "Per month billed annually (monthly-billed prices not shown): Starter $24 (1 seat, 500 contacts, 10 projects, 100 invoices, 1 AI worker); Pro $59 (3 seats, unlimited contacts, workflows, API); Business $99 (7 seats, portal branding, custom domain, QuickBooks/Xero); Scale $199 (15 seats, unlimited AI workers). Extra seats $20/mo. 14-day trial, 14-day refund.",
+   "what_it_does": "CRM, deals, projects, invoices, docs, forms, tickets, client portal, plus AI workers that run single jobs such as chasing overdue invoices with approval gates.",
+   "how_it_gets_data": "Forms and manual entry. No marketplace intake seen.",
+   "strengths": "Approval-gated AI workers; broad suite; publishes many competitor reviews so ranks well in search.",
+   "weaknesses": "Starter caps (10 projects, 100 invoices); portal branding only at $99; reviews not researched.",
+   "missing_features": "Lead scoring with reasons, marketplace/job-alert intake, mobile app status not checked.",
+   "countries_or_limits": "Not checked.",
+   "mobile_app": "Not checked.",
+   "public_numbers": "Not found.",
+   "sources": [
+    {
+     "url": "https://agiled.app/pricing",
+     "source_name": "Agiled pricing page",
+     "source_date": "accessed 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Four annual-billed plans with seat, contact and AI-worker limits; AI workers ask for approval before acting."
+    }
+   ]
+  },
+  {
+   "name": "Harlow (added)",
+   "category": "Freelancer suite (proposals, contracts, invoices, time, tasks)",
+   "website": "https://www.meetharlow.com",
+   "pricing_url": "https://www.meetharlow.com/pricing",
+   "price_checked": "page-read",
+   "plans_and_prices": "Solo $19/mo or $209/yr (1 collaborator); Professional $29/mo or $319/yr (3 collaborators, multi-currency invoicing); Advanced $39/mo or $429/yr (unlimited collaborators, onboarding and migration help). Unlimited clients and projects on all plans.",
+   "what_it_does": "Client management, proposals, contracts, invoicing with integrated payments, tasks, time tracking.",
+   "how_it_gets_data": "No lead intake described on the pricing page.",
+   "strengths": "Simple, freelancer-specific, unlimited clients on the cheapest plan.",
+   "weaknesses": "Multi-currency only from the $29 plan; reviews, mobile apps and country limits not researched.",
+   "missing_features": "Lead inbox, scoring, AI proposals, marketplace intake (none listed on the pricing page).",
+   "countries_or_limits": "Not checked.",
+   "mobile_app": "Not checked.",
+   "public_numbers": "Not found.",
+   "sources": [
+    {
+     "url": "https://www.meetharlow.com/pricing",
+     "source_name": "Harlow pricing page",
+     "source_date": "accessed 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "Solo, Professional and Advanced prices monthly and yearly with collaborator limits."
+    }
+   ]
+  },
+  {
+   "name": "17hats (added)",
+   "category": "Small-business management suite (quotes, contracts, invoices, workflows)",
+   "website": "https://www.17hats.com",
+   "pricing_url": "https://www.17hats.com/pricing/",
+   "price_checked": "page-read",
+   "plans_and_prices": "One all-inclusive plan: $60/mo, $600/yr or $800 per two years (page shows a sale of $300 for a yearly plan or $400 for two years). Feature levels cap documents (20 or 35 per month, or unlimited) and lead capture forms (1, 3 or 20). Add-ons $5-10/mo each for scheduling, extra users, bank connection, time tracking, recurring billing, QuickBooks. A free CRM plan allows four invoices per quarter. 7-day trial.",
+   "what_it_does": "Quotes, contracts, invoices, questionnaires, lead capture forms, workflows, scheduling, bookkeeping, client portal at the top level.",
+   "how_it_gets_data": "Own lead capture forms with auto-responder. No marketplace intake.",
+   "strengths": "Long-established; workflows; frequent deep discounts.",
+   "weaknesses": "High list price; many paid add-ons; client portal only at the top level; reviews and app ratings not researched.",
+   "missing_features": "Lead scoring, AI proposals, marketplace intake.",
+   "countries_or_limits": "Payments via Stripe or Square per the pricing page; countries not checked.",
+   "mobile_app": "Mobile app listed as a feature; ratings not checked.",
+   "public_numbers": "Not found.",
+   "sources": [
+    {
+     "url": "https://www.17hats.com/pricing/",
+     "source_name": "17hats pricing page",
+     "source_date": "accessed 2026-12-24",
+     "how_seen": "page-read",
+     "paraphrase": "$60 monthly, $600 yearly, $800 two-yearly with current sale prices; level limits and add-on prices; free CRM plan."
+    }
+   ]
+  }
+ ],
+ "gap_summary": "What none of the 24 suites checked does, on the evidence gathered on 2026-12-24:\n\n1. A lead inbox that includes freelance-marketplace work. No suite takes in Upwork/Fiverr jobs the user shares or pastes, forwarded job-alert emails, or public job-board feeds. Every one starts at \"a prospect filled in my form\". The nearest things are HoneyBook's Gmail lead finder (reads the user's connected Gmail and recognises wedding marketplaces The Knot, WeddingWire, Zola and PartySlate; only for US/CA/UK/AU accounts), Clientjoy's ChatGPT/Claude connector (\"save this email as a lead\"), Refrens' IndiaMART/TradeIndia/Facebook integrations, and Bigin's social lead-ads integrations.\n\n2. A transparent 0-100 lead score with plain reasons. None documents one. HoneyBook has priority-lead alerts, but they need 20+ form inquiries, only score HoneyBook-form leads, and the help article describes no visible score or reasons. Moxie's site mentions \"lead prioritization\" without a method. Refrens lets users estimate likelihood to close manually.\n\n3. AI proposals written against a specific job post and grounded in the user's real profile. Existing AI is generic: Bookipi Proposal AI drafts from a typed business prompt, Indy's Digital Assistant writes contracts and proposals, HoneyBook drafts emails, Plutio and Agiled have assistants/workers, Clientjoy drafts a proposal from a brief via MCP. None ties the draft to a marketplace job plus a verified profile.\n\n4. One flow from lead source to paid invoice. The suites cover proposal to contract to invoice to portal well, but lead acquisition is outside them; the lead-side tools are separate products. Paymo, FreshBooks, Wave and Bookipi have no pipeline CRM at all; Clientjoy has no projects or time tracking.\n\n5. Availability and payments for freelancers outside the US/UK core. HoneyBook serves four countries only; Wave is US/Canada only; Bonsai Payments covers four countries; most others depend on Stripe or PayPal. Stripe's country list (page read) does not include Pakistan; PayPal's status for Pakistan could not be confirmed from this session. A suite that works with payout routes available to Pakistani and similar freelancers is unserved by this group. Refrens is the only low-cost regional player and is India/GST-specific.\n\n6. Mobile-first quality. Several have weak or no native apps: Plutio iOS 3.5, Bloom iOS 3.7, Wave Android 3.3, Flowlu Android 3.6, Paymo Android 3.9, Moxie and Dubsado Android with only 5K+ installs, and no store app found for Indy, Kosmo, SuiteDash, Assembly, Ignition or Clientjoy. Strong mobile apps belong to invoicing tools (Bookipi, Zoho Invoice, FreshBooks) and HoneyBook, none of which has a marketplace-aware lead inbox.\n\n7. An explicit compliance stance. None advertises \"no scraping, no login automation, no auto-bidding, no bulk messaging\"; they simply do not touch marketplaces. Refrens actually sells bulk WhatsApp marketing.\n\nPricing openings: HoneyBook raised prices 53-81% in Feb 2025 and now costs $36-129/mo monthly; Ignition and FreshBooks (Canada) raised list prices; Bonsai moved invoicing and proposals out of its cheapest tier; low tiers cap clients (Plutio Core 9 active clients, Paymo Solo 3, FreshBooks Lite 5 billable, Assembly Free 5 contacts, Kosmo Free 2). Fiverr Workspace (AND.CO) closed on 2026-03-01, leaving its users looking for a home. Full-suite entry prices to position against: Moxie $10-12, Kosmo $15, Plutio $19, Harlow $19, Clientjoy $19/member, Bonsai Essentials $19-25, Indy $25, Dubsado about $28-35, HoneyBook $29-36.\n\nWhere competitors are ahead and we should not claim a gap: built-in payments and embedded finance (HoneyBook, Bonsai, Dubsado), deep workflow automation (Dubsado, SuiteDash), scheduling, accounting integrations, white-labelling (Plutio, SuiteDash), AI meeting notetakers (HoneyBook, Dubsado), and MCP connectors for Claude/ChatGPT, which Dubsado, Bonsai, Clientjoy, Assembly, Refrens, Bigin and SuiteDash have all shipped in 2026.",
+ "notes": "Method and limits (all checks done 2026-12-24).\n\nPrices: 'page-read' means the vendor's own pricing page was opened and read. FreshBooks' official page is behind a bot challenge and Ignition's rendered without prices, so both are marked 'search-snippet only'; their figures come from third-party pages that were read (Tech.co, PricingSaaS) and should be re-verified by a person in a browser. Indy's 1-year price and Bloom's exact annual totals sit behind toggles and were not captured. HoneyBook and Bloom show promotional prices; list prices are given alongside. Dubsado's monthly prices ($35/$55) come from a tracker, not the vendor page.\n\nReviews: Trustpilot, Capterra, G2 and Reddit all blocked direct access from this session (Reddit blocked both direct fetch and the search tool), so every review rating and complaint is from search-result text and is marked 'search-snippet only'. No Reddit evidence was obtained. Several review summaries come from competitor blogs (Agiled, Plutio, Assembly) and are flagged as such.\n\nApp ratings: iOS figures are from Apple's public iTunes Search API (US store); Android figures are from Google Play US listing pages. 'Not found' for an app means store searches did not surface it, not proof that none exists.\n\nCould not open: news.honeybook.com did not resolve in this session and would need to be allowed in the session's network settings; the UK/Australia launch date therefore rests on a Business Wire search snippet. Fiverr's help centre and workspace site returned bot challenges; the March 1 2026 shutdown is supported by search snippets of Fiverr's help page plus one competitor article that was read. Wave's support article on country limits and PayPal's Pakistan page were blocked.\n\nConflicts worth knowing: Clientjoy's own page shows a single $19/member plan while a June 2026 competitor review reported $44-99 tiers; Bonsai price-change trackers contradict each other; HoneyBook's old Premium monthly price is reported as both $125 and $129; Refrens' pricing FAQ says it has no downloadable app while its footer links to iOS and Android apps. Public funding/user numbers for Moxie, Indy and Ignition are ambiguous in search results because of same-named companies and are reported with that caveat or omitted.\n\nAgiled, Harlow and 17hats were added beyond the requested list with pricing only; their reviews, apps and country limits were not researched. Vendor user-count and volume figures are marketing claims unless a third-party source is named."
+}

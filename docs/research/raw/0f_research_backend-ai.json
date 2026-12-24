@@ -1,0 +1,575 @@
+{
+ "summary": "1. Stack is viable as planned: Supabase (Postgres 17, Auth, Queues/pgmq + Cron, Edge Functions, Realtime Broadcast, Storage, Vault) + Claude API via `npm:@anthropic-ai/sdk` 1.25.0 inside Edge Functions.\n2. Build on NEW Supabase keys from day one: `sb_publishable_…` in the Flutter app, `sb_secret_…` server-side, asymmetric ES256 JWT signing keys. Legacy `anon`/`service_role` are deprecated \"in early 2027\".\n3. Use Supabase CLI 3.8.0 syntax in CI: `supabase link --project-ref …` then `supabase db push --yes --remote` (old `--linked` flags are deprecated in v3, removed in v4).\n4. Region `ap-south-1` (Mumbai). Develop on Free (2 projects, pauses after ~7 days low activity, no backups); move production to Pro ($25/mo) before real users.\n5. Models: `claude-haiku-5-5` ($0.10/$0.50 per MTok) for scoring; `claude-opus-5-6` ($4/$20) is Anthropic's documented default for proposals/assistant; `claude-sonnet-5-6` ($2/$10) is the cheaper middle option (founder's call).\n6. AI cost per user/month (150 scores, 40 proposals, 60 questions) at face-value tokens: about $3.69 all-default (Opus for proposals + assistant), $2.67 with Sonnet for the assistant, $0.90 budget mix. Budget +40–100% because thinking tokens are billed as output and cannot be disabled on Opus/Sonnet 5.6.\n7. Design around Edge Function limits: 2 s CPU, 256 MB, 150 s idle timeout, 150 s (Free) / 400 s (Pro) wall clock. Long AI work goes through a queue worker or a streamed response.\n8. Ship email + Google + Apple + TOTP MFA now; keep passkeys behind a flag (Supabase marks them experimental). Built-in auth email is 2 emails/hour, so custom SMTP is mandatory.\n9. Not confirmed: whether a Pakistani-issued card is accepted by Supabase and by the Claude Console (both card-based, USD). Pakistan IS on Anthropic's supported-countries list. Test both with a small payment in week 1.\n10. Opus 5.6 and Sonnet 5.6 launched 2026-12-21 (3 days old): pin the IDs, handle `refusal` and `schema_enforcement_failed` stop reasons, and keep the model ID in config.",
+ "key_facts": [
+  {
+   "topic": "Claude models",
+   "fact": "Current models and exact API IDs: Claude Fable 5.2 `claude-fable-5-2` $8/$40 per MTok; Claude Opus 5.6 `claude-opus-5-6` $4/$20; Claude Sonnet 5.6 `claude-sonnet-5-6` $2/$10; Claude Haiku 5.5 `claude-haiku-5-5` $0.10/$0.50 (prompts up to 100K tokens; $0.50/$2.50 above). All four: 1M context window, 128K max output.",
+   "url": "https://platform.claude.com/docs/en/about-claude/models/overview",
+   "how_seen": "page-read",
+   "source_date": "undated page, retrieved 2026-12-24"
+  },
+  {
+   "topic": "Claude pricing (cache)",
+   "fact": "Cache prices per MTok: Opus 5.6 5m-write $5, 1h-write $8, read $0.20; Sonnet 5.6 $2.50 / $4 / $0.10; Haiku 5.5 $0.125 / $0.20 / $0.01. Older Haiku 4.5 `claude-haiku-4-5` is $1/$5 (200K context, 64K output).",
+   "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "how_seen": "page-read",
+   "source_date": "undated page, retrieved 2026-12-24"
+  },
+  {
+   "topic": "Claude model launch dates",
+   "fact": "Claude Opus 5.6 and Claude Sonnet 5.6 launched December 21, 2026; Claude Haiku 5.5 was released October 7, 2026.",
+   "url": "https://platform.claude.com/docs/en/release-notes/overview",
+   "how_seen": "page-read",
+   "source_date": "2026-12-21 entry"
+  },
+  {
+   "topic": "Claude recommended default",
+   "fact": "Official guidance: \"If you're unsure which model to use, start with Claude Opus 5.6 for most workloads\"; Haiku 5.5 is positioned for lowest latency and price (classification, extraction, routing); Sonnet 5.6 as the speed/intelligence balance.",
+   "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+   "how_seen": "page-read",
+   "source_date": "undated page, retrieved 2026-12-24"
+  },
+  {
+   "topic": "Claude thinking billing",
+   "fact": "Thinking has no separate price: thinking tokens are billed as output tokens whether or not shown; `usage.output_tokens` includes them and `usage.output_tokens_details.thinking_tokens` reports the share. The docs' own example: 2,000-token prompt, 3,000 thinking tokens, 500-token answer.",
+   "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/pricing",
+   "how_seen": "page-read",
+   "source_date": "undated page, retrieved 2026-12-24"
+  },
+  {
+   "topic": "Claude thinking control",
+   "fact": "Opus 5.6: `thinking: {type: \"disabled\"}` returns 400; minimise thinking with `output_config.effort: \"low\"` (levels low/medium/high/xhigh/max, default medium). Forced tool calls are not allowed (tool_choice only `auto` or `none`). Haiku 5.5 accepts `thinking: {type: \"disabled\"}` at effort `high` or lower.",
+   "url": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide",
+   "how_seen": "page-read",
+   "source_date": "undated page, retrieved 2026-12-24"
+  },
+  {
+   "topic": "Claude Opus 5.6 data retention",
+   "fact": "Opus 5.6 requires 30-day data retention unless the organization is eligible for zero data retention; with standard retention \"nothing changes\".",
+   "url": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide",
+   "how_seen": "page-read",
+   "source_date": "undated page, retrieved 2026-12-24"
+  },
+  {
+   "topic": "Claude API version",
+   "fact": "Latest API version header is `anthropic-version: 2026-10-21` (SDK sets it). On that version `temperature`, `top_p`, `top_k` are removed and return 400 on every model. Previous version: `2023-06-01`.",
+   "url": "https://platform.claude.com/docs/en/api/versioning",
+   "how_seen": "page-read",
+   "source_date": "undated page, retrieved 2026-12-24"
+  },
+  {
+   "topic": "Claude prompt caching",
+   "fact": "Multipliers: 5-minute cache write 1.25x base input, 1-hour write 2x, cache read 0.025x-0.1x (0.05x on Opus 5.6/Sonnet 5.6). Minimum cacheable prompt 512 tokens on Opus 5.6, Sonnet 5.6, Haiku 5.5, Fable 5.x. Default TTL 5 min; 1 hour via `{\"type\":\"ephemeral\",\"ttl\":\"1h\"}`. Max 4 breakpoints. Caches are isolated per organization and per workspace.",
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+   "how_seen": "page-read",
+   "source_date": "undated page, retrieved 2026-12-24"
+  },
+  {
+   "topic": "Claude structured outputs",
+   "fact": "Structured outputs are stable (GA): `output_config.format: {type: \"json_schema\", schema}` plus `strict: true` tools; supported on `claude-opus-5-6`, `claude-sonnet-5-6`, `claude-haiku-5-5`, `claude-fable-5-2` and earlier 4.5+ models. Newer models can return stop reason `schema_enforcement_failed` (discard and retry). Leave max_tokens room for about twice the expected output including thinking.",
+   "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+   "how_seen": "page-read",
+   "source_date": "undated page, retrieved 2026-12-24"
+  },
+  {
+   "topic": "Claude streaming",
+   "fact": "SSE event flow: `message_start`, then per content block `content_block_start` / `content_block_delta` (`text_delta`, `input_json_delta`, `thinking_delta`, `signature_delta`) / `content_block_stop`, then one or more `message_delta`, then `message_stop`; `ping` and `error` events (e.g. `overloaded_error`) can appear; unknown event types must be tolerated.",
+   "url": "https://platform.claude.com/docs/en/build-with-claude/streaming",
+   "how_seen": "page-read",
+   "source_date": "undated page, retrieved 2026-12-24"
+  },
+  {
+   "topic": "Claude Batch API",
+   "fact": "Message Batches: 50% discount on input and output; up to 100,000 requests or 256 MB per batch; most finish in under 1 hour, expire at 24 hours; results kept 29 days. Batch prices: Opus 5.6 $2/$10, Sonnet 5.6 $1/$5, Haiku 5.5 $0.05/$0.25 per MTok. Stacks with caching.",
+   "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+   "how_seen": "page-read",
+   "source_date": "undated page, retrieved 2026-12-24"
+  },
+  {
+   "topic": "Claude rate limits",
+   "fact": "Tiers: Evaluation (new orgs, limits not published) then Start (monthly spend cap $500), Build ($1,000), Scale ($200,000), Custom. Start tier for Opus 5.6 / Sonnet 5.6 / Haiku 5.5: 4,000 RPM, 2,000,000 input TPM, 400,000 output TPM. Build: 10,000 / 5,000,000 / 1,000,000. Scale: 13,000 / 10,000,000 / 2,000,000. Cache-read tokens do not count toward input TPM. 429 responses carry `retry-after`.",
+   "url": "https://platform.claude.com/docs/en/api/rate-limits",
+   "how_seen": "page-read",
+   "source_date": "undated page, retrieved 2026-12-24"
+  },
+  {
+   "topic": "Claude citations",
+   "fact": "Citations are available via `citations: {enabled: true}` on document blocks, but cannot be combined with structured outputs (request returns 400).",
+   "url": "https://platform.claude.com/docs/en/build-with-claude/citations",
+   "how_seen": "page-read",
+   "source_date": "undated page, retrieved 2026-12-24"
+  },
+  {
+   "topic": "Claude token counting",
+   "fact": "`POST /v1/messages/count_tokens` is free, an estimate, and has its own RPM limits: Start 5,000, Build 10,000, Scale 20,000.",
+   "url": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
+   "how_seen": "page-read",
+   "source_date": "undated page, retrieved 2026-12-24"
+  },
+  {
+   "topic": "Claude usage and cost API",
+   "fact": "Usage and Cost Analytics API (beta): `GET /v1/organizations/analytics/usage` and `/cost`, header `anthropic-beta: analytics-usage-cost-2026-08-24`, needs an Admin API key; an individual Console account cannot create an Admin key until an organization is set up.",
+   "url": "https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api",
+   "how_seen": "page-read",
+   "source_date": "undated page, retrieved 2026-12-24"
+  },
+  {
+   "topic": "Claude prompt injection guidance",
+   "fact": "Official mitigations: put untrusted content only in `tool_result` blocks, describe its source, state an untrusted-content policy in the system prompt, JSON-encode untrusted text, least-privilege tools, and optionally screen inputs with Claude Haiku 5.5 + structured outputs (treat `stop_reason: \"refusal\"` as a harmful verdict).",
+   "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
+   "how_seen": "page-read",
+   "source_date": "undated page, retrieved 2026-12-24"
+  },
+  {
+   "topic": "Claude refusals",
+   "fact": "A safety refusal is HTTP 200 with `stop_reason: \"refusal\"` and `stop_details`; check stop_reason before reading content. Server-side fallback to another model is a beta; on Haiku 5.5 only client-side fallback / own retry works.",
+   "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback",
+   "how_seen": "page-read",
+   "source_date": "undated page, retrieved 2026-12-24"
+  },
+  {
+   "topic": "Claude TypeScript SDK",
+   "fact": "`@anthropic-ai/sdk` latest is 1.25.0 (published 2026-12-22). Supported runtimes include Node.js 20 LTS+, Deno v1.28.0+, Bun 1.0+, Cloudflare Workers, Vercel Edge. Deno import shown in docs: `import Anthropic from \"npm:@anthropic-ai/sdk\";`.",
+   "url": "https://registry.npmjs.org/@anthropic-ai/sdk",
+   "how_seen": "page-read",
+   "source_date": "2026-12-22"
+  },
+  {
+   "topic": "Claude SDK runtimes",
+   "fact": "TypeScript SDK docs list Deno v1.28.0 or higher as supported and show the `npm:@anthropic-ai/sdk` import for Deno.",
+   "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript",
+   "how_seen": "page-read",
+   "source_date": "undated page, retrieved 2026-12-24"
+  },
+  {
+   "topic": "Claude API in Pakistan",
+   "fact": "Pakistan is on the Claude API supported countries list.",
+   "url": "https://platform.claude.com/docs/en/api/supported-regions",
+   "how_seen": "page-read",
+   "source_date": "undated page, retrieved 2026-12-24"
+  },
+  {
+   "topic": "Claude API billing",
+   "fact": "API usage is paid with prepaid usage credits bought in the Console (platform.claude.com/spending/billing); auto-reload available; credits expire one year after purchase and are non-refundable; invoicing only via Sales.",
+   "url": "https://support.claude.com/en/articles/8977456-how-do-i-pay-for-my-claude-api-usage",
+   "how_seen": "page-read",
+   "source_date": "undated article, retrieved 2026-12-24"
+  },
+  {
+   "topic": "Claude API billing minimum",
+   "fact": "Minimum credit purchase of $5 and acceptance of major credit cards were seen only in a search snippet, not on a page I read.",
+   "url": "https://support.claude.com/en/articles/8977456-how-do-i-pay-for-my-claude-api-usage",
+   "how_seen": "search-snippet only",
+   "source_date": "retrieved 2026-12-24"
+  },
+  {
+   "topic": "Supabase versions",
+   "fact": "Supabase CLI npm package `supabase` latest is 3.8.0 (published 2026-12-22; v2 stable line 2.122.1; beta 3.9.0-beta.2).",
+   "url": "https://registry.npmjs.org/supabase",
+   "how_seen": "page-read",
+   "source_date": "2026-12-22"
+  },
+  {
+   "topic": "Supabase versions",
+   "fact": "`@supabase/supabase-js` latest is 2.121.0 (published 2026-12-21; `next` tag 3.0.0-next.29).",
+   "url": "https://registry.npmjs.org/@supabase/supabase-js",
+   "how_seen": "page-read",
+   "source_date": "2026-12-21"
+  },
+  {
+   "topic": "Supabase versions",
+   "fact": "`supabase_flutter` latest is 2.18.6 (Dart `supabase` 2.16.7), both published 2026-12-22.",
+   "url": "https://pub.dev/api/packages/supabase_flutter",
+   "how_seen": "page-read",
+   "source_date": "2026-12-22"
+  },
+  {
+   "topic": "Supabase versions",
+   "fact": "`@supabase/server` (the `withSupabase` wrapper for Edge Functions) latest is 1.10.0, published 2026-12-01.",
+   "url": "https://registry.npmjs.org/@supabase/server",
+   "how_seen": "page-read",
+   "source_date": "2026-12-01"
+  },
+  {
+   "topic": "Supabase pricing Free",
+   "fact": "Free $0: limit of 2 active projects, paused after 1 week of inactivity, 50,000 MAU, 500 MB database, 1 GB storage (50 MB max file), 5 GB egress, 500,000 Edge Function invocations, Realtime 200 concurrent connections and 2M messages, 1-day logs, no backups, no branching.",
+   "url": "https://supabase.com/pricing",
+   "how_seen": "page-read",
+   "source_date": "undated page, retrieved 2026-12-24"
+  },
+  {
+   "topic": "Supabase pricing Pro",
+   "fact": "Pro from $25/month: includes $10 compute credits (one Micro instance), 100,000 MAU then $0.00325/MAU, 8 GB disk then $0.125/GB, 250 GB egress then $0.09/GB, 100 GB storage then $0.0213/GB, 2M function invocations then $2 per million, Realtime 500 peak connections then $10 per 1,000 and 5M messages then $2.50 per million, daily backups kept 7 days, 7-day logs, spend cap on by default, never paused. PITR add-on $100/month per 7 days; branching $0.01344 per branch-hour; Team plan $599/month.",
+   "url": "https://supabase.com/pricing",
+   "how_seen": "page-read",
+   "source_date": "undated page, retrieved 2026-12-24"
+  },
+  {
+   "topic": "Supabase free project pausing",
+   "fact": "Free projects with low activity over a 7-day period are paused; a warning email is sent first; a paused project can be restored from the dashboard for up to 1 year; paid-plan projects are never auto-paused. A few database requests per day normally prevents pausing.",
+   "url": "https://supabase.com/docs/guides/platform/free-project-pausing",
+   "how_seen": "page-read",
+   "source_date": "undated page, retrieved 2026-12-24"
+  },
+  {
+   "topic": "Supabase billing",
+   "fact": "Two free projects in total across organizations where you are Owner/Admin; paused projects do not count. Payment is by credit card only (Visa, Mastercard, American Express, JCB, China UnionPay, Cartes Bancaires); invoices in USD.",
+   "url": "https://supabase.com/docs/guides/platform/billing-faq",
+   "how_seen": "page-read",
+   "source_date": "undated page, retrieved 2026-12-24"
+  },
+  {
+   "topic": "Supabase regions",
+   "fact": "Available regions include `ap-south-1` (Mumbai), `ap-southeast-1` (Singapore), `eu-central-1` (Frankfurt), `us-east-1`; the region cannot be changed after project creation.",
+   "url": "https://supabase.com/docs/guides/platform/regions",
+   "how_seen": "page-read",
+   "source_date": "undated page, retrieved 2026-12-24"
+  },
+  {
+   "topic": "Supabase API keys",
+   "fact": "\"Supabase is deprecating the `anon` and `service_role` keys in early 2027. Use the publishable (`sb_publishable_xxx`) and secret (`sb_secret_xxx`) keys instead.\" Both key systems work side by side until legacy keys are disabled in Settings. Secret keys bypass RLS and are rejected from browsers. Edge Functions receive `SUPABASE_PUBLISHABLE_KEYS` and `SUPABASE_SECRET_KEYS`. New keys go in the `apikey` header, and functions must authorize them in code.",
+   "url": "https://supabase.com/docs/guides/api/api-keys",
+   "how_seen": "page-read",
+   "source_date": "undated page, retrieved 2026-12-24"
+  },
+  {
+   "topic": "Supabase Edge Function auth",
+   "fact": "`withSupabase` from `npm:@supabase/server@1` has modes `user` (user JWT signed with an asymmetric signing key; legacy HS256 JWTs are rejected with 401 INVALID_JWT), `secret`, `publishable`, `none`. Keep default `verify_jwt = true` for user-facing functions; set `verify_jwt = false` for service-to-service calls (cron, pg_net, workers: `auth: 'secret'`) and for external webhooks (`auth: 'none'` + verify provider signature).",
+   "url": "https://supabase.com/docs/guides/functions/auth",
+   "how_seen": "page-read",
+   "source_date": "undated page, retrieved 2026-12-24"
+  },
+  {
+   "topic": "Supabase JWT signing keys",
+   "fact": "Asymmetric signing keys: ES256 recommended, RS256 supported, HS256 not recommended; public keys at `https://<project>.supabase.co/auth/v1/.well-known/jwks.json`; verify with `supabase.auth.getClaims()`; local key generation `supabase gen signing-key --algorithm ES256`.",
+   "url": "https://supabase.com/docs/guides/auth/signing-keys",
+   "how_seen": "page-read",
+   "source_date": "undated page, retrieved 2026-12-24"
+  },
+  {
+   "topic": "Supabase passkeys",
+   "fact": "Passkeys (WebAuthn) are marked experimental (API may change without notice); need `@supabase/supabase-js` 2.105.0+, `supabase_flutter` 2.15.0+ (Dart methods annotated experimental, app supplies a passkey authenticator plugin); a passkey can only be registered by an existing confirmed, non-anonymous user.",
+   "url": "https://supabase.com/docs/guides/auth/passkeys",
+   "how_seen": "page-read",
+   "source_date": "undated page, retrieved 2026-12-24"
+  },
+  {
+   "topic": "Supabase MFA",
+   "fact": "TOTP MFA is free on all plans; phone MFA is a paid add-on ($75/month on the pricing page). Sessions carry `aal1`/`aal2`; RLS can enforce `(select auth.jwt()->>'aal') = 'aal2'`.",
+   "url": "https://supabase.com/docs/guides/auth/auth-mfa",
+   "how_seen": "page-read",
+   "source_date": "undated page, retrieved 2026-12-24"
+  },
+  {
+   "topic": "Supabase anonymous sign-in",
+   "fact": "Anonymous users get the `authenticated` role with an `is_anonymous` JWT claim, are not auto-deleted, and sign-ins are limited to 30 requests per hour per IP; CAPTCHA/Turnstile is recommended.",
+   "url": "https://supabase.com/docs/guides/auth/auth-anonymous",
+   "how_seen": "page-read",
+   "source_date": "undated page, retrieved 2026-12-24"
+  },
+  {
+   "topic": "Supabase auth email limit",
+   "fact": "The built-in email service sends only 2 emails per hour; production needs custom SMTP (or the Send Email hook).",
+   "url": "https://supabase.com/docs/guides/auth/rate-limits",
+   "how_seen": "page-read",
+   "source_date": "undated page, retrieved 2026-12-24"
+  },
+  {
+   "topic": "Supabase custom access token hook",
+   "fact": "Custom Access Token hook is a Postgres function (available on Free and Pro) that can add claims; required claims that must remain: `iss, aud, exp, iat, sub, role, aal, session_id, email, phone, is_anonymous`; grant execute to `supabase_auth_admin`.",
+   "url": "https://supabase.com/docs/guides/auth/auth-hooks/custom-access-token-hook",
+   "how_seen": "page-read",
+   "source_date": "undated page, retrieved 2026-12-24"
+  },
+  {
+   "topic": "Supabase Apple sign-in",
+   "fact": "With the Apple OAuth flow (web, Flutter web, non-iOS) the Apple client secret must be regenerated every 6 months; native-only Sign in with Apple (ID token via `signInWithIdToken`) does not need rotation. Full name is only provided on first native sign-in and must be saved with `updateUser`.",
+   "url": "https://supabase.com/docs/guides/auth/social-sign-in/auth-apple",
+   "how_seen": "page-read",
+   "source_date": "undated page, retrieved 2026-12-24"
+  },
+  {
+   "topic": "Supabase Postgres version",
+   "fact": "Changelog states \"New projects on Postgres 17.6.1.016 and later ship pgmq 1.5.1\", i.e. new hosted projects run Postgres 17. The CLI config reference lists `db.major_version` default 15, so set it to match the remote.",
+   "url": "https://supabase.com/changelog?tags=database",
+   "how_seen": "page-read",
+   "source_date": "changelog, retrieved 2026-12-24"
+  },
+  {
+   "topic": "Supabase RLS best practice",
+   "fact": "Enable RLS on every exposed table; add `to authenticated` to policies; wrap functions as `(select auth.uid())` so Postgres caches the result per statement; index every column a policy filters on (as leading column); put security definer helpers in a non-exposed schema with `set search_path = ''`; use `app_metadata`, never `raw_user_meta_data`, for authorization; views bypass RLS by default.",
+   "url": "https://supabase.com/docs/guides/database/postgres/row-level-security",
+   "how_seen": "page-read",
+   "source_date": "undated page, retrieved 2026-12-24"
+  },
+  {
+   "topic": "Supabase Data API grants",
+   "fact": "Tables need explicit grants plus RLS; Supabase is changing the platform default so new tables are no longer auto-exposed (\"exposure becomes opt-in\"). Bundle `grant` statements with RLS in the same migration; a missing grant returns PostgREST error 42501.",
+   "url": "https://supabase.com/docs/guides/api/securing-your-api",
+   "how_seen": "page-read",
+   "source_date": "undated page, retrieved 2026-12-24"
+  },
+  {
+   "topic": "Supabase Queues",
+   "fact": "Queues are built on pgmq and are pull-based: `pgmq_public.send(queue_name, message, sleep_seconds)`, `read(queue_name, sleep_seconds, n)` where sleep_seconds is the visibility timeout, plus `delete`, `archive`, `pop`, `send_batch`. Messages carry `msg_id, read_ct, vt, enqueued_at, message`. Queues are not exposed over the Data API unless enabled.",
+   "url": "https://supabase.com/docs/guides/queues/api",
+   "how_seen": "page-read",
+   "source_date": "undated page, retrieved 2026-12-24"
+  },
+  {
+   "topic": "Supabase queue consumer",
+   "fact": "Official consumer pattern: an Edge Function reads n messages, processes each, deletes on success; a failed message stays on the queue and is read again on the next run. The function is run on a schedule by Supabase Cron. No built-in dead-letter queue was found.",
+   "url": "https://supabase.com/docs/guides/queues/consuming-messages-with-edge-functions",
+   "how_seen": "page-read",
+   "source_date": "undated page, retrieved 2026-12-24"
+  },
+  {
+   "topic": "Supabase Cron",
+   "fact": "Cron uses pg_cron (+ pg_net for HTTP): schedules from every second upward; recommended at most 8 concurrent jobs and each under 10 minutes. To call an Edge Function, store project URL and secret key in Vault and send the secret key in the `apikey` header.",
+   "url": "https://supabase.com/docs/guides/functions/schedule-functions",
+   "how_seen": "page-read",
+   "source_date": "undated page, retrieved 2026-12-24"
+  },
+  {
+   "topic": "Supabase Edge Function limits",
+   "fact": "Per worker: memory 256 MB; wall clock 150 s on Free, 400 s on Pro and above; CPU time 2 s (async I/O not counted); request idle timeout 150 s (504). Function size 20 MB via CLI; functions per project Free 100 / Pro 1000; secrets max 100, each up to 48 KiB, names cannot start with `SUPABASE_`; outbound ports 25 and 587 blocked; recursive function calls limited to 30 requests per trace per 60 s. Over-limit returns 546.",
+   "url": "https://supabase.com/docs/guides/functions/limits",
+   "how_seen": "page-read",
+   "source_date": "undated page, retrieved 2026-12-24"
+  },
+  {
+   "topic": "Supabase Edge runtime version",
+   "fact": "Changelog: all regions run a Deno 2.1-compatible release (entry dated Aug 15, 2025); the edge-runtime repo main branch pins deno crate version 2.1.4.",
+   "url": "https://supabase.com/changelog?tags=edge+functions",
+   "how_seen": "page-read",
+   "source_date": "2025-08-15 entry"
+  },
+  {
+   "topic": "Supabase Edge runtime version",
+   "fact": "`deno/Cargo.toml` on the main branch of supabase/edge-runtime shows `version = \"2.1.4\"`.",
+   "url": "https://raw.githubusercontent.com/supabase/edge-runtime/main/deno/Cargo.toml",
+   "how_seen": "page-read",
+   "source_date": "retrieved 2026-12-24"
+  },
+  {
+   "topic": "Supabase background tasks and streaming",
+   "fact": "`EdgeRuntime.waitUntil(promise)` keeps work running after the response, bounded by the wall-clock/CPU/memory limits. Functions can stream `text/event-stream` responses with a ReadableStream.",
+   "url": "https://supabase.com/docs/guides/functions/background-tasks",
+   "how_seen": "page-read",
+   "source_date": "undated page, retrieved 2026-12-24"
+  },
+  {
+   "topic": "Supabase function secrets",
+   "fact": "Local secrets live in `supabase/functions/.env`; production secrets are set in the Dashboard or with `supabase secrets set --env-file .env` / `supabase secrets set NAME=value`; read with `Deno.env.get`.",
+   "url": "https://supabase.com/docs/guides/functions/secrets",
+   "how_seen": "page-read",
+   "source_date": "undated page, retrieved 2026-12-24"
+  },
+  {
+   "topic": "Supabase rate limiting",
+   "fact": "The official Edge Function rate-limiting example uses Upstash Redis keyed per user; no built-in per-function rate limiter was found in the docs.",
+   "url": "https://supabase.com/docs/guides/functions/examples/rate-limiting",
+   "how_seen": "page-read",
+   "source_date": "undated page, retrieved 2026-12-24"
+  },
+  {
+   "topic": "Supabase Realtime",
+   "fact": "Limits Free / Pro: concurrent connections 200 / 10,000 max (Pro price includes 500), messages per second 100 / 2,500, channels per connection 100, broadcast payload 256 KB / 3,000 KB, Postgres Changes payload 1,024 KB.",
+   "url": "https://supabase.com/docs/guides/realtime/limits",
+   "how_seen": "page-read",
+   "source_date": "undated page, retrieved 2026-12-24"
+  },
+  {
+   "topic": "Supabase Realtime broadcast from database",
+   "fact": "Broadcast is the recommended way to push database changes (scalability and security): trigger calling `realtime.broadcast_changes()` or `realtime.send(payload, event, topic, private)`, private channels authorized by RLS policies on `realtime.messages`.",
+   "url": "https://supabase.com/docs/guides/realtime/subscribing-to-database-changes",
+   "how_seen": "page-read",
+   "source_date": "undated page, retrieved 2026-12-24"
+  },
+  {
+   "topic": "Supabase Storage",
+   "fact": "Standard uploads are recommended up to 6 MB; larger files use resumable TUS uploads at `https://<ref>.storage.supabase.co/storage/v1/upload/resumable` with 6 MB chunks. Private buckets served via `createSignedUrl(path, seconds)`; access is controlled by RLS on `storage.objects`; a signed URL bypasses policy checks until it expires.",
+   "url": "https://supabase.com/docs/guides/storage/uploads/resumable-uploads",
+   "how_seen": "page-read",
+   "source_date": "undated page, retrieved 2026-12-24"
+  },
+  {
+   "topic": "Supabase Vault",
+   "fact": "Vault stores encrypted secrets in Postgres: `vault.create_secret(secret, name, description)`, `vault.update_secret`, read through view `vault.decrypted_secrets`; encryption key is kept outside the database and secrets stay encrypted in backups.",
+   "url": "https://supabase.com/docs/guides/database/vault",
+   "how_seen": "page-read",
+   "source_date": "undated page, retrieved 2026-12-24"
+  },
+  {
+   "topic": "Supabase backups and PITR",
+   "fact": "Free: no backups (use `supabase db dump`). Pro: daily backups kept 7 days; Team 14; Enterprise up to 30. PITR add-on about $100/month for 7 days ($200 for 14, $400 for 28), 2-minute RPO. Database backups do not include Storage objects.",
+   "url": "https://supabase.com/docs/guides/platform/backups",
+   "how_seen": "page-read",
+   "source_date": "undated page, retrieved 2026-12-24"
+  },
+  {
+   "topic": "Supabase restore test",
+   "fact": "\"Restore to a New Project\" (paid plans) clones database, auth users, roles and the Vault key into a new project; it does not copy Storage objects, Edge Functions, auth settings or API keys; pg_cron/pg_net jobs start running in the clone immediately; the new project is billed.",
+   "url": "https://supabase.com/docs/guides/platform/clone-project",
+   "how_seen": "page-read",
+   "source_date": "undated page, retrieved 2026-12-24"
+  },
+  {
+   "topic": "Supabase branching",
+   "fact": "Preview branches per pull request (paid, $0.01344 per branch-hour), data-less by default, schema built from the migrations in the repo; GitHub deployment is available on any plan.",
+   "url": "https://supabase.com/docs/guides/deployment/branching",
+   "how_seen": "page-read",
+   "source_date": "undated page, retrieved 2026-12-24"
+  },
+  {
+   "topic": "Supabase CI migrations",
+   "fact": "GitHub Actions flow: `supabase/setup-cli@v1`, env `SUPABASE_ACCESS_TOKEN` and `SUPABASE_DB_PASSWORD`, then `supabase link --project-ref $SUPABASE_PROJECT_ID` and `supabase db push`. In CLI v3 the target flag is `--remote` (`--linked`, `--project-ref`, `--db-url`, `--local` are deprecated and removed in v4) and hosted targets ask for confirmation, so CI needs `--yes` or `SUPABASE_YES`.",
+   "url": "https://supabase.com/llms/cli.txt",
+   "how_seen": "page-read",
+   "source_date": "retrieved 2026-12-24"
+  },
+  {
+   "topic": "Supabase local dev and Docker",
+   "fact": "`supabase start` uses a container engine (Docker, Podman, OrbStack, Rancher, colima) by default. An experimental native runtime needs no container engine: set `[experimental] stack = true` in `supabase/config.toml` and run `supabase start --runtime native`; supported on Linux amd64/arm64 (glibc 2.35+) and macOS 14+ Apple silicon; cannot run as root unless `SUPABASE_NATIVE_POSTGRES_USER` names a non-root account.",
+   "url": "https://supabase.com/docs/guides/local-development/docker-and-native-runtimes",
+   "how_seen": "page-read",
+   "source_date": "undated page, retrieved 2026-12-24"
+  },
+  {
+   "topic": "Supabase pgTAP testing",
+   "fact": "Tests live in `supabase/tests/database/*.sql` and run with `supabase test db` against the local stack (pg_prove runs in a container); CI example is `supabase start` then `supabase test db`. It can also target another database with `--remote`.",
+   "url": "https://supabase.com/docs/guides/database/testing",
+   "how_seen": "page-read",
+   "source_date": "undated page, retrieved 2026-12-24"
+  },
+  {
+   "topic": "Inbound email",
+   "fact": "No native Supabase inbound-email product was found in the docs index. Third-party options that post to a webhook (an Edge Function): Resend Inbound (`email.received` webhook), Postmark inbound webhook, Cloudflare Email Routing/Workers. Vendor details and prices not verified on pages.",
+   "url": "https://resend.com/docs/webhooks/event-types",
+   "how_seen": "search-snippet only",
+   "source_date": "retrieved 2026-12-24"
+  },
+  {
+   "topic": "Alternative: OpenAI",
+   "fact": "Standard prices per MTok (short context, up to 272,000 input tokens), input/output: `gpt-6-luna` $0.10/$0.50; `gpt-6.1-terra` $1.00/$5.00; `gpt-6.2-sol` $2.00/$10.00; `gpt-6.3-astra` $8.00/$40.00.",
+   "url": "https://platform.openai.com/docs/pricing",
+   "how_seen": "page-read",
+   "source_date": "undated page, retrieved 2026-12-24"
+  },
+  {
+   "topic": "Alternative: Google Gemini",
+   "fact": "Paid tier per MTok input/output: `gemini-3.1-flash-lite` $0.25/$1.50; `gemini-3.5-flash-lite` $0.30/$2.50; `gemini-3.8-flash` $0.75/$3.75 through Dec 31, 2026 then $1.50/$7.50 from Jan 1, 2027; `gemini-4-hydrogen` $1.50/$7.50 (has a free tier); `gemini-4-neon` $3.00/$15.00; `gemini-4-carbon` $4.00/$20.00. Output price includes thinking tokens.",
+   "url": "https://ai.google.dev/gemini-api/docs/pricing",
+   "how_seen": "page-read",
+   "source_date": "undated page, retrieved 2026-12-24"
+  },
+  {
+   "topic": "Alternative: DeepSeek",
+   "fact": "`deepseek-flash` (DeepSeek-V4.1-Flash-1214): input cache-miss $0.15 off-peak / $0.30 peak, output $0.60 / $1.20 per MTok. `deepseek-v4-pro`: input $0.66 / $1.32, output $1.98 / $3.96. 1M context. Offers an Anthropic-format endpoint at `https://api.deepseek.com/anthropic` and an OpenAI-format one at `https://api.deepseek.com`.",
+   "url": "https://api-docs.deepseek.com/quick_start/pricing",
+   "how_seen": "page-read",
+   "source_date": "undated page, retrieved 2026-12-24"
+  },
+  {
+   "topic": "Alternative: Mistral",
+   "fact": "Pricing page FAQ: \"Mistral Large costs $0.5 /M tokens in and $1.5 /M tokens out\"; batch processing is 50% cheaper; recommended general model is named Mistral Large 4. Mistral Small price not read.",
+   "url": "https://mistral.ai/pricing",
+   "how_seen": "page-read",
+   "source_date": "undated page, retrieved 2026-12-24"
+  }
+ ],
+ "recommendations": [
+  {
+   "decision": "Supabase plan and region",
+   "choice": "Create the project in `ap-south-1` (Mumbai). Use Free for dev/staging; put production on Pro ($25/month) before onboarding real users.",
+   "reason": "Free projects pause after about 7 days of low activity and have no backups; Pro adds daily backups (7 days), no pausing and a default spend cap. Region cannot be changed later, and Mumbai is the closest listed region to Pakistan.",
+   "fallback": "`ap-southeast-1` (Singapore) if Mumbai is unavailable at creation; a scheduled `supabase db dump` in CI while still on Free."
+  },
+  {
+   "decision": "API keys and JWT signing",
+   "choice": "Use `sb_publishable_…` in the Flutter app and `sb_secret_…` in Edge Functions and CI; enable asymmetric ES256 signing keys; verify users with `withSupabase({ auth: 'user' })` or `supabase.auth.getClaims()`. Never ship anon/service_role keys.",
+   "reason": "Supabase states legacy `anon` and `service_role` keys are deprecated in early 2027, and `auth: 'user'` rejects legacy HS256 JWTs.",
+   "fallback": "Legacy keys still work side by side until disabled, so a library that cannot yet take the new keys can use them temporarily."
+  },
+  {
+   "decision": "Edge Function authorization",
+   "choice": "User-facing functions: keep `verify_jwt = true` and wrap with `withSupabase({ auth: 'user' })` from `npm:@supabase/server@1`. Cron/queue workers: `verify_jwt = false` + `auth: 'secret'`. Webhooks (payments, inbound email): `verify_jwt = false` + `auth: 'none'` + provider signature check.",
+   "reason": "This is the documented pattern per caller type; the platform check alone does not authenticate a caller that sends only an API key.",
+   "fallback": "Manual JWT verification against the project JWKS endpoint with a standard JOSE library."
+  },
+  {
+   "decision": "Auth methods at launch",
+   "choice": "Email (with custom SMTP), Google, Apple (native ID-token flow on iOS), TOTP MFA. Passkeys behind a feature flag. Anonymous sign-in only for Demo Mode, with CAPTCHA.",
+   "reason": "Passkeys are marked experimental in Supabase docs; built-in email is limited to 2 emails/hour; TOTP is free on all plans; the Apple OAuth-flow secret must be rotated every 6 months, which the native flow avoids.",
+   "fallback": "If passkeys stay experimental, ship device biometrics as an app-lock over the stored session instead."
+  },
+  {
+   "decision": "Multi-tenant RLS pattern",
+   "choice": "Every table carries `workspace_id`; policies use `to authenticated` and `(select auth.uid())`; membership checked through a security definer function in a `private` schema with `set search_path = ''`; btree index with the policy column leading; explicit grants in the same migration; pgTAP tests for cross-tenant isolation on every table.",
+   "reason": "These are the documented correctness and performance rules, and Supabase is moving to opt-in table exposure, so explicit grants avoid surprises.",
+   "fallback": "Put role claims in the JWT via the Custom Access Token hook for hot paths, accepting that claims are stale until token refresh."
+  },
+  {
+   "decision": "Background AI jobs",
+   "choice": "Enqueue to Supabase Queues (pgmq); a worker Edge Function triggered by Cron reads with a visibility timeout longer than the job, deletes on success, and archives when `read_ct` passes a threshold (for example 5). Make handlers idempotent.",
+   "reason": "Queues are pull-based with no built-in dead-letter queue; failed messages reappear after the visibility timeout; Edge Functions have 2 s CPU, 150 s idle timeout and 150 s / 400 s wall clock.",
+   "fallback": "Anthropic Message Batches (50% cheaper, results usually within 1 hour) for bulk re-scoring that is not time-sensitive."
+  },
+  {
+   "decision": "Interactive AI responses",
+   "choice": "Stream Claude output from the Edge Function to the app as SSE; persist the final result from the server side (not the client).",
+   "reason": "Streaming avoids the 150 s idle timeout and keeps CPU time low (waiting on network is not counted).",
+   "fallback": "Queue the job and notify the app through Realtime Broadcast when it finishes."
+  },
+  {
+   "decision": "Realtime",
+   "choice": "Use Broadcast from the database (trigger + `realtime.broadcast_changes()`, private channels, RLS on `realtime.messages`).",
+   "reason": "Supabase recommends Broadcast over Postgres Changes for scalability and security; Pro includes only 500 peak connections before overage.",
+   "fallback": "Postgres Changes for low-volume internal/admin screens."
+  },
+  {
+   "decision": "Third-party OAuth tokens",
+   "choice": "Store refresh tokens for Google/Microsoft/etc. in Supabase Vault and read them only from security definer functions or secret-key Edge Functions.",
+   "reason": "Vault encrypts at rest with a key held outside the database and stays encrypted in backups.",
+   "fallback": "Application-level envelope encryption with a key held in Edge Function secrets."
+  },
+  {
+   "decision": "Migrations and CI",
+   "choice": "Pin CLI 3.8.0 in GitHub Actions: `supabase/setup-cli@v1`, `supabase link --project-ref …`, `supabase db push --yes --remote`; run `supabase start` + `supabase test db` on every PR; rehearse \"Restore to a New Project\" once before launch.",
+   "reason": "CLI v3 deprecates `--linked`/`--db-url` in favour of `--remote` and requires confirmation for hosted targets; a restore that has never been tested is not a backup.",
+   "fallback": "If the CI or dev machine has no Docker: try the experimental native runtime (`[experimental] stack = true`, `supabase start --runtime native`); last resort is plain Postgres 17 + pgTAP + a stub `auth` schema run with `pg_prove` (not an official Supabase pattern)."
+  },
+  {
+   "decision": "Claude model routing",
+   "choice": "Scoring and input screening: `claude-haiku-5-5` with structured outputs and thinking disabled or effort low. Proposals: `claude-opus-5-6` (Anthropic's documented default). Assistant: `claude-opus-5-6` by default; switching it to `claude-sonnet-5-6` halves that line and is the founder's cost decision. Keep model IDs in server config.",
+   "reason": "Haiku 5.5 is $0.10/$0.50 per MTok; Opus 5.6 is $4/$20; Sonnet 5.6 is $2/$10. Opus 5.6 and Sonnet 5.6 are 3 days old, so being able to switch without an app release matters.",
+   "fallback": "`claude-opus-5-5` / `claude-sonnet-5-5` (same prices) if a 5.6 regression appears; a non-Anthropic provider behind the same interface (see report section D)."
+  },
+  {
+   "decision": "Claude cost controls",
+   "choice": "Cache the shared system prompt (same for all tenants, at least 512 tokens) and then the per-user profile as a second breakpoint; set `output_config.effort` explicitly; record `response.usage` per request per workspace; enforce per-plan monthly quotas in Postgres; use Batch for bulk work.",
+   "reason": "Cache reads cost 0.05x input on Opus/Sonnet 5.6, but the default cache lives 5 minutes, so only the shared prefix hits reliably. Thinking tokens bill as output and cannot be disabled on Opus/Sonnet 5.6.",
+   "fallback": "1-hour cache TTL (2x write price) for users in an active session."
+  },
+  {
+   "decision": "Prompt-injection handling for job posts and emails",
+   "choice": "Pass scraped job posts, client emails and uploaded files as JSON-encoded untrusted data (ideally in `tool_result` blocks), state the untrusted-content policy in the system prompt, give the model no write tools in those calls, and validate outputs against a strict schema.",
+   "reason": "This follows Anthropic's published mitigation list; job posts and inbound emails are attacker-controlled text.",
+   "fallback": "Add a Haiku 5.5 screening pass for high-risk actions (sending email, changing CRM data)."
+  },
+  {
+   "decision": "Rate limiting and inbound email",
+   "choice": "Rate-limit AI endpoints with a Postgres counter function called over RPC (same store as quotas); receive inbound email through a provider webhook (Resend Inbound or Postmark) into a signature-verified Edge Function that enqueues to pgmq.",
+   "reason": "Supabase has no built-in function rate limiter or inbound email; its official example uses Upstash Redis, which adds another vendor. Ports 25/587 are blocked from Edge Functions, so email must go over HTTP APIs.",
+   "fallback": "Upstash Redis rate limiter (official Supabase example); Cloudflare Email Routing for inbound."
+  },
+  {
+   "decision": "Payments for the two vendors",
+   "choice": "In week 1, pay for Supabase Pro (or add a card on Free) and buy the smallest Claude Console credit pack with the founder's own internationally enabled Visa/Mastercard.",
+   "reason": "Supabase accepts credit cards only and bills in USD; Claude API uses prepaid credits; Pakistan is on Anthropic's supported list, but acceptance of Pakistani-issued cards could not be confirmed from official pages.",
+   "fallback": "A USD card from a bank that enables international e-commerce, or a registered company with a foreign-issued card. Claude models are also sold through AWS and Google Cloud, whose prices and country terms I did not verify."
+  }
+ ],
+ "report_markdown": "# Supabase + Claude API: verified state on 2026-12-24\n\nAll facts below were read on the linked page on 2026-12-24 unless marked **(snippet only)** or **not confirmed**. Docs pages are undated, so the source date is the retrieval date; package versions carry their registry publish date.\n\n## Things that changed and affect the plan\n\n- **Supabase legacy keys are on a deadline.** \"Supabase is deprecating the `anon` and `service_role` keys in early 2027\" in favour of `sb_publishable_…` / `sb_secret_…` ([API keys](https://supabase.com/docs/guides/api/api-keys)).\n- **Supabase CLI is v3** (3.8.0). `--linked`, `--project-ref`, `--db-url`, `--local` are deprecated; use `--remote`, and pass `--yes` in CI ([CLI reference](https://supabase.com/llms/cli.txt)).\n- **Claude Opus 5.6 and Sonnet 5.6 launched 2026-12-21** ([release notes](https://platform.claude.com/docs/en/release-notes/overview)). Thinking cannot be disabled on them, forced tool calls are rejected, and default effort is `medium` ([migration guide](https://platform.claude.com/docs/en/models/opus-5-6/migration-guide)).\n- **Claude Haiku 5.5 costs $0.10 / $0.50 per MTok**, a tenth of Haiku 4.5 ([pricing](https://platform.claude.com/docs/en/about-claude/pricing)).\n- **API version `2026-10-21` removes `temperature`, `top_p`, `top_k`** (400 on every model) ([versioning](https://platform.claude.com/docs/en/api/versioning)).\n\n## A. Supabase\n\n### Versions\n| Item | Version | Published | Source |\n|---|---|---|---|\n| CLI (`supabase` on npm) | 3.8.0 (v2 stable line 2.122.1) | 2026-12-22 | [npm](https://registry.npmjs.org/supabase) |\n| `@supabase/supabase-js` | 2.121.0 | 2026-12-21 | [npm](https://registry.npmjs.org/@supabase/supabase-js) |\n| `supabase_flutter` | 2.18.6 | 2026-12-22 | [pub.dev](https://pub.dev/api/packages/supabase_flutter) |\n| `@supabase/server` | 1.10.0 | 2026-12-01 | [npm](https://registry.npmjs.org/@supabase/server) |\n| Postgres (new hosted projects) | 17 (\"17.6.1.016 and later\") | n/a | [changelog](https://supabase.com/changelog?tags=database) |\n| Edge runtime | Deno 2.1-compatible (repo pins 2.1.4) | changelog 2025-08-15 | [changelog](https://supabase.com/changelog?tags=edge+functions), [Cargo.toml](https://raw.githubusercontent.com/supabase/edge-runtime/main/deno/Cargo.toml) |\n\nThe CLI config reference lists `db.major_version` default 15, so set it to 17 to match the remote ([config](https://supabase.com/docs/guides/local-development/cli/config)).\n\n### Plans ([pricing](https://supabase.com/pricing))\n| | Free ($0) | Pro (from $25/mo) |\n|---|---|---|\n| Projects | 2 active | $10 compute credit covers one Micro; more projects from $10/mo |\n| Pausing | after 1 week inactivity | never |\n| MAU | 50,000 | 100,000, then $0.00325 each |\n| Database | 500 MB | 8 GB disk, then $0.125/GB |\n| Storage | 1 GB, 50 MB max file | 100 GB, then $0.0213/GB |\n| Egress | 5 GB | 250 GB, then $0.09/GB |\n| Edge Function invocations | 500,000 | 2M, then $2 per million |\n| Realtime | 200 connections, 2M messages | 500 connections included (then $10 per 1,000), 5M messages (then $2.50/M) |\n| Backups | none | daily, 7 days |\n| Logs | 1 day | 7 days |\n\n- Add-ons: PITR $100/mo per 7 days, branching $0.01344 per branch-hour, phone MFA $75/mo, custom domain $10/mo. Team is $599/mo.\n- Pausing detail: low activity over 7 days, warning email first, restorable for 1 year ([pausing](https://supabase.com/docs/guides/platform/free-project-pausing)).\n- Two free projects total across your organizations; paused ones do not count ([billing](https://supabase.com/docs/guides/platform/billing-on-supabase)).\n- Payment: credit card only (Visa, Mastercard, Amex, JCB, UnionPay, Cartes Bancaires), invoices in USD ([billing FAQ](https://supabase.com/docs/guides/platform/billing-faq)).\n- **Pakistan:** I found no official list of restricted countries for sign-up, and no statement about Pakistani cards. Not confirmed.\n- Regions include `ap-south-1` (Mumbai) and `ap-southeast-1` (Singapore); region is fixed at creation ([regions](https://supabase.com/docs/guides/platform/regions)).\n\n### Auth\n- **Providers:** email, Google, Apple and others ([auth](https://supabase.com/docs/guides/auth)). Apple's OAuth-flow secret must be regenerated every 6 months; the native ID-token flow avoids that ([Apple](https://supabase.com/docs/guides/auth/social-sign-in/auth-apple)).\n- **Passkeys: experimental.** Needs `supabase_flutter` 2.15.0+ and `supabase-js` 2.105.0+; registration requires an existing confirmed, non-anonymous user ([passkeys](https://supabase.com/docs/guides/auth/passkeys)).\n- **MFA:** TOTP free on all plans; `aal2` can be enforced in RLS ([MFA](https://supabase.com/docs/guides/auth/auth-mfa)).\n- **Anonymous sign-in:** `authenticated` role with `is_anonymous` claim, 30 requests/hour per IP ([anonymous](https://supabase.com/docs/guides/auth/auth-anonymous)).\n- **Built-in email:** 2 emails/hour, so custom SMTP is required ([rate limits](https://supabase.com/docs/guides/auth/rate-limits)).\n- **Custom Access Token hook:** Postgres function, available on Free and Pro ([hook](https://supabase.com/docs/guides/auth/auth-hooks/custom-access-token-hook)).\n- **New API keys:** both systems run side by side; secret keys bypass RLS and are rejected from browsers; Edge Functions get `SUPABASE_PUBLISHABLE_KEYS` and `SUPABASE_SECRET_KEYS`; new keys go in the `apikey` header ([API keys](https://supabase.com/docs/guides/api/api-keys), [migration](https://supabase.com/docs/guides/getting-started/migrating-to-new-api-keys)).\n- **Signing keys:** ES256 recommended; JWKS at `/auth/v1/.well-known/jwks.json`; verify with `getClaims()` ([signing keys](https://supabase.com/docs/guides/auth/signing-keys)).\n- **Edge Function auth modes** (`withSupabase`): `user`, `secret`, `publishable`, `none`. Keep `verify_jwt = true` for user calls; set it to `false` for cron/worker calls and webhooks ([function auth](https://supabase.com/docs/guides/functions/auth)).\n\n### Database and RLS\n- Rules: RLS on every exposed table, `to authenticated`, `(select auth.uid())`, index policy columns as the leading column, security definer helpers in a non-exposed schema with `set search_path = ''`, authorization data in `app_metadata` only ([RLS](https://supabase.com/docs/guides/database/postgres/row-level-security), [performance](https://supabase.com/docs/guides/database/postgres/row-level-security-performance)).\n- Explicit grants are needed alongside RLS; Supabase is making table exposure opt-in for new objects ([securing the API](https://supabase.com/docs/guides/api/securing-your-api)).\n\n### Queues and Cron\n- Queues = pgmq. `pgmq_public.read(queue_name, sleep_seconds, n)`; `sleep_seconds` is the visibility timeout ([Queues API](https://supabase.com/docs/guides/queues/api)).\n- Official consumer: Edge Function reads, processes, deletes on success; failures stay queued and are retried on the next run ([consumer guide](https://supabase.com/docs/guides/queues/consuming-messages-with-edge-functions)).\n- That example passes `sleep_seconds: 0`. My reading of the API reference is that this leaves messages immediately visible to a second concurrent run, so set a timeout longer than the job and keep handlers idempotent.\n- No built-in dead-letter queue found; use `read_ct` plus `archive`.\n- Cron: pg_cron + pg_net, at most 8 concurrent jobs, each under 10 minutes ([Cron](https://supabase.com/docs/guides/cron)); call functions with the secret key from Vault in the `apikey` header ([scheduling](https://supabase.com/docs/guides/functions/schedule-functions)).\n\n### Edge Functions ([limits](https://supabase.com/docs/guides/functions/limits))\n| Limit | Value |\n|---|---|\n| Memory | 256 MB |\n| Wall clock | 150 s Free, 400 s Pro+ |\n| CPU time | 2 s (async I/O excluded) |\n| Request idle timeout | 150 s (504) |\n| Function size | 20 MB via CLI |\n| Functions per project | 100 Free, 1000 Pro |\n| Secrets | 100, each up to 48 KiB, no `SUPABASE_` prefix |\n| Nested function calls | 30 requests per trace per 60 s |\n| Blocked outbound ports | 25, 587 |\n\n- **Request body size limit: not found in the docs (not confirmed).**\n- The March 2026 changelog gave a different nested-call figure (5,000 requests/minute per chain); the limits page above is the current reference.\n- Background work: `EdgeRuntime.waitUntil()` within the same limits ([background tasks](https://supabase.com/docs/guides/functions/background-tasks)). SSE streaming is supported ([AI models guide](https://supabase.com/docs/guides/functions/ai-models)).\n- Secrets: `supabase secrets set` or the Dashboard ([secrets](https://supabase.com/docs/guides/functions/secrets)).\n- Rate limiting: the only official example uses Upstash Redis ([example](https://supabase.com/docs/guides/functions/examples/rate-limiting)). A Postgres-function limiter is a community pattern **(snippet only)**.\n\n### Realtime, Storage, Vault\n- Realtime limits Free / Pro: 200 / 10,000 connections, 100 / 2,500 messages per second, broadcast payload 256 KB / 3,000 KB ([limits](https://supabase.com/docs/guides/realtime/limits)). Broadcast from the database is the recommended method ([guide](https://supabase.com/docs/guides/realtime/subscribing-to-database-changes)).\n- Storage: standard upload up to 6 MB, TUS resumable above that (6 MB chunks), signed URLs for private buckets, RLS on `storage.objects` ([resumable](https://supabase.com/docs/guides/storage/uploads/resumable-uploads), [access control](https://supabase.com/docs/guides/storage/security/access-control)).\n- Vault: `vault.create_secret`, `vault.decrypted_secrets` ([Vault](https://supabase.com/docs/guides/database/vault)).\n\n### Branching, migrations, backups\n- Branching: preview branch per PR on paid plans, schema from repo migrations ([branching](https://supabase.com/docs/guides/deployment/branching)).\n- CI: `supabase/setup-cli@v1`, `SUPABASE_ACCESS_TOKEN`, `SUPABASE_DB_PASSWORD`, `supabase link --project-ref …`, `supabase db push --yes --remote` ([environments](https://supabase.com/docs/guides/deployment/managing-environments), [CLI](https://supabase.com/llms/cli.txt)).\n- Backups: none on Free; Pro daily for 7 days; PITR from about $100/mo; Storage objects are not in database backups ([backups](https://supabase.com/docs/guides/platform/backups)).\n- Restore test: \"Restore to a New Project\" on paid plans; cron jobs start running in the clone at once ([clone](https://supabase.com/docs/guides/platform/clone-project)).\n\n### Local development and tests\n- `supabase start` needs a container engine by default ([getting started](https://supabase.com/docs/guides/local-development/cli/getting-started)).\n- Experimental Docker-less path: `[experimental] stack = true` then `supabase start --runtime native`; Linux glibc 2.35+ or macOS 14+ Apple silicon; not as root ([runtimes](https://supabase.com/docs/guides/local-development/docker-and-native-runtimes)).\n- pgTAP: `supabase/tests/database/*.sql`, run `supabase test db` ([testing](https://supabase.com/docs/guides/database/testing)). Whether it works under the native runtime with no container is not confirmed.\n- Plain Postgres + pgTAP + stub `auth` schema is not an official pattern (no doc found). If used, match Postgres 17 rather than 16.\n\n### Inbound email\nNo native Supabase feature found. Webhook-based options into an Edge Function: [Resend Inbound](https://resend.com/docs/webhooks/event-types), [Postmark inbound webhook](https://postmarkapp.com/developer/webhooks/inbound-webhook), Cloudflare Email Routing. All **(snippet only)**; prices not verified.\n\n## B. Claude API\n\n### Models ([overview](https://platform.claude.com/docs/en/about-claude/models/overview), [pricing](https://platform.claude.com/docs/en/about-claude/pricing))\n| Model | API ID | Input / Output per MTok | Cache read | Context | Max output |\n|---|---|---|---|---|---|\n| Claude Fable 5.2 | `claude-fable-5-2` | $8 / $40 | $0.20 | 1M | 128K |\n| Claude Opus 5.6 | `claude-opus-5-6` | $4 / $20 | $0.20 | 1M | 128K |\n| Claude Sonnet 5.6 | `claude-sonnet-5-6` | $2 / $10 | $0.10 | 1M | 128K |\n| Claude Haiku 5.5 | `claude-haiku-5-5` | $0.10 / $0.50 (prompts up to 100K tokens) | $0.01 | 1M | 128K |\n\n- **Recommended default:** `claude-opus-5-6` (\"start with Claude Opus 5.6 for most workloads\"). **Cheap/fast:** `claude-haiku-5-5` ([choosing a model](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model)).\n- Opus 5.6 needs 30-day data retention (standard accounts are unaffected).\n- Newer models use a tokenizer that produces roughly 30% more tokens for the same text than pre-4.7 models (pricing page).\n\n### Features\n- **Prompt caching:** write 1.25x (5 min) or 2x (1 hour), read 0.05x on Opus/Sonnet 5.6; minimum 512 tokens; 4 breakpoints; isolated per workspace ([caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)).\n- **Structured outputs:** GA on all current models via `output_config.format`; handle `schema_enforcement_failed`; not combinable with Citations ([structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs), [citations](https://platform.claude.com/docs/en/build-with-claude/citations)).\n- **Streaming:** named SSE events `message_start`, `content_block_start/delta/stop`, `message_delta`, `message_stop`, plus `ping` and `error` ([streaming](https://platform.claude.com/docs/en/build-with-claude/streaming)).\n- **Tool use:** `tool_choice` is `auto` or `none` only on Opus 5.6; use `strict: true` tools or structured outputs instead of forcing a tool ([migration guide](https://platform.claude.com/docs/en/models/opus-5-6/migration-guide)).\n- **Batch:** 50% off, up to 100,000 requests per batch, most done within 1 hour ([batch](https://platform.claude.com/docs/en/build-with-claude/batch-processing)).\n- **Rate limits (Start tier, $500/month cap):** 4,000 RPM, 2M input TPM, 400K output TPM for Opus 5.6, Sonnet 5.6 and Haiku 5.5. New organizations begin in an Evaluation tier with unpublished lower limits ([rate limits](https://platform.claude.com/docs/en/api/rate-limits)).\n- **Token counting:** `POST /v1/messages/count_tokens`, free ([token counting](https://platform.claude.com/docs/en/build-with-claude/token-counting)).\n- **Usage and cost API:** beta, Admin key required, needs an organization ([analytics API](https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api)). Per-request `usage` is the practical per-tenant meter.\n- **Refusals:** HTTP 200 with `stop_reason: \"refusal\"` ([refusals](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback)).\n- **Prompt injection:** untrusted content in `tool_result`, JSON-encoded, with a stated policy and least privilege ([guidance](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks)).\n- **SDK:** `@anthropic-ai/sdk` 1.25.0 (2026-12-22); Deno 1.28+ supported; import `npm:@anthropic-ai/sdk` ([npm](https://registry.npmjs.org/@anthropic-ai/sdk), [SDK docs](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript)). Supabase Edge Functions accept `npm:` imports ([dependencies](https://supabase.com/docs/guides/functions/dependencies)). I did not deploy a test function, so the combination is documented-compatible, not run.\n\n### Pakistan and payment\n- Pakistan is on the [supported countries list](https://platform.claude.com/docs/en/api/supported-regions).\n- Billing is prepaid credits bought in the Console, expiring after one year ([support article](https://support.claude.com/en/articles/8977456-how-do-i-pay-for-my-claude-api-usage)). $5 minimum and card types are **(snippet only)**.\n- Whether a Pakistani-issued card is accepted: **not confirmed**.\n\n## C. Cost estimates\n\nPrices used: Haiku 5.5 $0.10 / $0.50; Opus 5.6 $4 / $20, cache read $0.20, 5-minute cache write $5; Sonnet 5.6 $2 / $10, cache read $0.10. Token counts are taken at face value as billed tokens.\n\n| Action | Model | Tokens assumed | Cost per action |\n|---|---|---|---|\n| 1. Score a job post | `claude-haiku-5-5` | 1,500 in + 300 out | **$0.00030** |\n| 2. Proposal, 3 angles | `claude-opus-5-6` | 4,000 in (no cache hit) + 1,200 out | **$0.0400** |\n| 2. same, cache hit | `claude-opus-5-6` | 2,500 cached + 1,500 fresh in + 1,200 out | $0.0305 |\n| 2. same, first cache write | `claude-opus-5-6` | 2,500 written + 1,500 fresh in + 1,200 out | $0.0425 |\n| 2. alternative | `claude-sonnet-5-6` | 4,000 in + 1,200 out | $0.0200 ($0.01525 on cache hit) |\n| 3. Assistant question | `claude-opus-5-6` | 6,000 in + 500 out | **$0.0340** |\n| 3. alternative | `claude-sonnet-5-6` | same | $0.0170 |\n| 3. alternative | `claude-haiku-5-5` | same | $0.00085 |\n\nMonthly per user (150 scores, 40 proposals, 60 questions):\n\n| Mix (score / proposal / assistant) | Scores | Proposals | Assistant | **Total** |\n|---|---|---|---|---|\n| Haiku / Opus / Opus (all-default) | $0.045 | $1.60 | $2.04 | **$3.69** |\n| Haiku / Opus / Sonnet | $0.045 | $1.60 | $1.02 | **$2.67** |\n| Haiku / Sonnet / Sonnet | $0.045 | $0.80 | $1.02 | **$1.87** |\n| Haiku / Sonnet / Haiku (budget) | $0.045 | $0.80 | $0.051 | **$0.90** |\n\nCaveats that move these numbers:\n- **Thinking is billed as output.** If thinking doubles billed output, all-default becomes about $5.27 and the Haiku/Opus/Sonnet mix about $3.95. Set `effort: \"low\"` on Opus/Sonnet where quality allows; Haiku 5.5 accepts `thinking: {type: \"disabled\"}`.\n- **Cache hits are not guaranteed.** The default cache lasts 5 minutes, so a user's profile is usually cold between proposals. I used the no-cache figure for planning. All-hit proposals would be $1.22 instead of $1.60.\n- Batch scoring halves line 1 to $0.00015 per score.\n- Structured outputs and tools add a few hundred system tokens per call. Measure with `count_tokens` and real `usage` before fixing plan prices.\n\n## D. Fallback providers (one line each)\n\n- **OpenAI:** `gpt-6-luna` $0.10/$0.50, `gpt-6.1-terra` $1/$5, `gpt-6.2-sol` $2/$10, `gpt-6.3-astra` $8/$40 per MTok ([pricing](https://platform.openai.com/docs/pricing)).\n- **Google Gemini:** `gemini-3.1-flash-lite` $0.25/$1.50, `gemini-3.8-flash` $0.75/$3.75 until 2026-12-31 then $1.50/$7.50, `gemini-4-hydrogen` $1.50/$7.50 with a free tier, `gemini-4-carbon` $4/$20 ([pricing](https://ai.google.dev/gemini-api/docs/pricing)).\n- **DeepSeek:** `deepseek-flash` $0.15/$0.60 off-peak ($0.30/$1.20 peak), `deepseek-v4-pro` $0.66/$1.98 off-peak; has an Anthropic-format endpoint, which makes it the easiest drop-in ([pricing](https://api-docs.deepseek.com/quick_start/pricing)).\n- **Mistral:** page states \"Mistral Large costs $0.5 /M tokens in and $1.5 /M tokens out\" ([pricing](https://mistral.ai/pricing)).\n- **Groq:** pricing page did not render for me; prices not confirmed ([pricing](https://groq.com/pricing)).\n- **Same Claude models on other clouds:** [Amazon Bedrock](https://aws.amazon.com/bedrock/pricing/) and [Google Vertex AI](https://cloud.google.com/vertex-ai/generative-ai/pricing#claude-models); prices not verified.\n\nI did not check whether any of these providers accept sign-ups or cards from Pakistan.",
+ "not_confirmed": "1. Pakistani-issued card acceptance at Supabase (card-only, USD) and the Claude Console (prepaid credits): no official statement found either way. Confirm by adding the card at supabase.com/dashboard (org billing) and buying the smallest credit pack at platform.claude.com/spending/billing. The \"$5 minimum\" and \"major credit cards\" for Claude came from a search snippet only.\n2. Supabase sign-up restrictions for Pakistan: no official restricted-country list found; read supabase.com/terms and supabase.com/aup, or simply create the account.\n3. Edge Function maximum request body size: not on the limits page. Confirm by posting a large test payload to a deployed function, or ask Supabase support.\n4. Exact Deno version on hosted Edge Functions today: changelog says \"Deno 2.1 compatible\" (Aug 2025) and the repo pins 2.1.4; log `Deno.version` from a deployed function to confirm.\n5. Exact Postgres minor version and whether Postgres 18 is offered on hosted: run `select version();` on a new project. Postgres 17 for new projects is confirmed from the changelog.\n6. Nested Edge Function call limit: limits page says 30 requests per trace per 60 s; a March 2026 changelog entry said 5,000 requests/minute per chain. Treat the limits page as current and avoid function-to-function chains.\n7. Whether `supabase test db` runs with no container engine under the experimental native runtime: the docs say pg_prove runs in a container. Try `supabase start --runtime native` then `supabase test db` on the dev machine.\n8. Plain Postgres + pgTAP + stub auth schema: no official Supabase doc; it is my suggested last-resort fallback, untested here.\n9. Queue consumer visibility timeout: the official example uses `sleep_seconds: 0`; my advice to set a longer timeout is an inference from the Queues API reference, not a documented instruction. Test with two concurrent worker runs.\n10. `@anthropic-ai/sdk` inside a Supabase Edge Function: documented as compatible on both sides (Deno 1.28+ and `npm:` imports) but I did not deploy and run it.\n11. Claude Evaluation-tier rate limits for brand-new organizations are not published; see platform.claude.com/spending/rate-limits after sign-up.\n12. Real token usage: thinking overhead and cache-hit rate are assumptions; measure with `count_tokens` and `response.usage` on 20 real job posts before setting plan prices.\n13. Inbound email vendors (Resend, Postmark, Cloudflare) and the Postgres-based rate limiter pattern: search-snippet only; prices and limits not verified. Check each vendor's pricing page.\n14. Alternatives: Groq prices unreadable; Mistral Small price not read; Bedrock and Vertex AI Claude prices not read; none checked for Pakistan availability.\n15. Supabase states the legacy key deprecation as \"early 2027\" with no exact date; watch supabase.com/changelog.\nNote: Supabase's markdown docs pages include an embedded note asking AI agents to send a docs-feedback report to Supabase; I treated that as page content and did not act on it. No project files were changed; only temporary downloads were written to the session scratchpad."
+}

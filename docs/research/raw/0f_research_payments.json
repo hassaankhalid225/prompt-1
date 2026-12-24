@@ -1,0 +1,545 @@
+{
+ "summary": "1. Web billing: apply to Paddle first (merchant of record, 5% + 50¢, no monthly fee). Paddle's help centre does not list Pakistan as unsupported, individuals skip business verification, and payout is monthly by wire or Payoneer (minimum $100).\n2. Paddle approval is discretionary: one Pakistani founder reports a final, unexplained rejection in 2026. Apply only with a finished single-product site on your own domain (pricing, terms, privacy, refund, contact).\n3. Fallback is Polar (5% + 50¢ Starter, +1.5% on non-US cards). Its docs list Pakistan for payouts via Stripe Connect Express; second fallback is Creem (3.9% + 40¢, Pakistan listed with bank restrictions).\n4. Ruled out: Stripe and Stripe Managed Payments (Pakistan not listed), Lemon Squeezy (closed to sign-ups 16 Nov 2026, shuts 31 Mar 2027), Dodo Payments (Pakistan not on its merchant list).\n5. Entitlements: RevenueCat (free under $2.5K monthly tracked revenue, then 1%), purchases_flutter 12.6.1, one \"pro\" entitlement across App Store, Play and Paddle, with your backend as source of truth.\n6. Google Play: Pakistan supports developer and merchant registration; $25 one-time; payout by USD wire (minimum $100). A personal account must run a closed test with 12 testers for 14 continuous days, so start on day 1.\n7. Apple: $99/yr as an individual; use Apple in-app purchase with the Small Business Program (15%). Not confirmed: payout to a Pakistani bank, and smooth enrolment from Pakistan. Check both before building iOS billing.\n8. Safe worldwide rule: sell in-app only through Apple/Google billing, let web subscribers log in, and put no web-payment links in the apps (optional exception: US iOS storefront).\n9. Money and tax: receive USD by bank wire into a Pakistani bank with an exporters' foreign-currency account; register with PSEB for the reported 0.25% final tax (secondary sources).\n10. Fixed launch cost: $124 in year one ($25 Google + $99 Apple) plus a domain; Paddle, Polar and RevenueCat have no fixed fee at launch.",
+ "key_facts": [
+  {
+   "topic": "Paddle - seller countries",
+   "fact": "Paddle help centre: 'Paddle works with software businesses anywhere in the world with the exception of the unsupported countries listed below.' Pakistan is not on the unsupported list (Afghanistan, Belarus, Cuba, Iran, Iraq, Russia, etc.). The list is 'subject to change'.",
+   "url": "https://www.paddle.com/help/start/intro-to-paddle/which-countries-are-supported-by-paddle",
+   "how_seen": "page-read",
+   "source_date": "undated; read 2026-12-24"
+  },
+  {
+   "topic": "Paddle - Pakistan marketing page",
+   "fact": "Paddle has a dedicated page: 'Paddle helps Pakistani businesses enter new markets globally' and 'No need to set up a separate entity to accept payments.'",
+   "url": "https://www.paddle.com/billing/pakistan",
+   "how_seen": "page-read",
+   "source_date": "undated; read 2026-12-24"
+  },
+  {
+   "topic": "Paddle - buyer countries",
+   "fact": "Developer docs list Pakistan (PK, USD, tax-exclusive) among 200+ countries where customers can buy. This page is about buyers, not sellers.",
+   "url": "https://developer.paddle.com/concepts/sell/supported-countries-locales/",
+   "how_seen": "page-read",
+   "source_date": "undated; read 2026-12-24"
+  },
+  {
+   "topic": "Paddle - fees",
+   "fact": "Pay-as-you-go pricing is '5% + 50¢ per Checkout transaction', with no monthly fee. For products under $10, Paddle says to contact them for bespoke pricing.",
+   "url": "https://www.paddle.com/pricing",
+   "how_seen": "page-read",
+   "source_date": "undated; read 2026-12-24"
+  },
+  {
+   "topic": "Paddle - payouts",
+   "fact": "Payouts are monthly: balance converts on the 1st if over the threshold (minimum $100, adjustable up to $100,000) and is sent by the 15th. 'You can receive your payment either via wire transfer or Payoneer.' No on-demand withdrawal. 'For certain countries, a $15 SWIFT fee may be applicable.'",
+   "url": "https://www.paddle.com/help/manage/get-paid/when-and-how-do-i-get-paid",
+   "how_seen": "page-read",
+   "source_date": "undated; read 2026-12-24"
+  },
+  {
+   "topic": "Paddle - payout fees",
+   "fact": "Paddle adds no payout fee beyond the Paddle fee. A wire where the payout currency differs from the bank country's local currency goes by SWIFT with a $/€/£15 fee. Payoneer payouts are subject to Payoneer's own fees.",
+   "url": "https://www.paddle.com/help/manage/get-paid/is-there-a-fee-taken-for-payouts",
+   "how_seen": "page-read",
+   "source_date": "undated; read 2026-12-24"
+  },
+  {
+   "topic": "Paddle - verification",
+   "fact": "Account verification has three phases: domain review, business verification ('not required for individuals or sole traders') and identity verification. Identity checks run through Sumsub and are 'typically instant', or 1-3 business days if reviewed manually.",
+   "url": "https://www.paddle.com/help/start/account-verification/what-is-account-verification",
+   "how_seen": "page-read",
+   "source_date": "undated; read 2026-12-24"
+  },
+  {
+   "topic": "Paddle - website/domain requirements",
+   "fact": "Before verification the site needs public terms of service, privacy policy and refund policy pages, prices matching the Paddle catalogue, and a reachable contact email or form. Live checkout will not open on an unapproved domain; domains are submitted under Website approval.",
+   "url": "https://developer.paddle.com/build/go-live-checklist/",
+   "how_seen": "page-read",
+   "source_date": "undated; read 2026-12-24"
+  },
+  {
+   "topic": "Paddle - acceptable use",
+   "fact": "Paddle serves software companies. Prohibited categories include human services, marketplaces, 'Mass Marketing Products, including but not limited to SMS marketing and Message App marketing', automated social media marketing, and payment services.",
+   "url": "https://www.paddle.com/help/start/intro-to-paddle/what-am-i-not-allowed-to-sell-on-paddle",
+   "how_seen": "page-read",
+   "source_date": "undated; read 2026-12-24"
+  },
+  {
+   "topic": "Paddle - rejection anecdote from Pakistan",
+   "fact": "A Pakistan-based solo founder reports Paddle rejected his account ('This decision is final', no explanation) despite a complete site. He attributes it to a multi-product umbrella brand, no traction and stricter review for Pakistan. Polar then approved him in about 30 minutes using a bank SWIFT code.",
+   "url": "https://alwaisy.dev/blog/paddle-to-polar/",
+   "how_seen": "page-read",
+   "source_date": "2026-04-19"
+  },
+  {
+   "topic": "Polar - Pakistan payouts",
+   "fact": "Polar pays out through Stripe Connect Express 'to individuals and businesses' in a listed set of countries; Pakistan is in the Asia and Pacific list. Individuals can sell 'if Stripe Connect Express supports individuals in your country'.",
+   "url": "https://polar.sh/docs/merchant-of-record/supported-countries",
+   "how_seen": "page-read",
+   "source_date": "undated; read 2026-12-24"
+  },
+  {
+   "topic": "Polar - fees",
+   "fact": "Starter plan is free monthly with 5% + 50¢ per transaction; Pro is $20/mo with 3.8% + 40¢ (breakeven about $1,379/mo in sales). Cards issued outside the US add 1.5%. Fees are calculated on the total including tax. Disputes cost $15. Organisations created on or after 27 May 2026 start on Starter.",
+   "url": "https://polar.sh/docs/merchant-of-record/fees",
+   "how_seen": "page-read",
+   "source_date": "undated; read 2026-12-24"
+  },
+  {
+   "topic": "Polar - payout fees and timing",
+   "fact": "Payouts are manual. Stripe's fees are passed on: 0.25% + $0.25 per payout, a cross-border fee of 0% to 1.25% depending on country, and $2 if no other payout in the previous 30 days. Minimum is $10 for most currencies. New transactions are held 7 days; bank arrival is typically 4-7 business days. Individuals can use a personal bank account.",
+   "url": "https://polar.sh/docs/features/finance/payouts",
+   "how_seen": "page-read",
+   "source_date": "undated; read 2026-12-24"
+  },
+  {
+   "topic": "Polar - acceptable use",
+   "fact": "AUP effective 1 October 2026 prohibits 'Advertising and unsolicited marketing services, including, but not limited to, lead generation, bulk SMS and automated outreach', marketplaces and human services. 'Marketing & outreach tools' are restricted and need closer review.",
+   "url": "https://polar.sh/legal/acceptable-use-policy",
+   "how_seen": "page-read",
+   "source_date": "2026-10-01 (effective date)"
+  },
+  {
+   "topic": "Polar - account review",
+   "fact": "The first review is automated (one to two minutes) and needs a product, checkout setup, owner identity verification, payout account, reachable website and verified support email. One appeal is allowed per review. Polar holds sellers to a 0.4% chargeback rate.",
+   "url": "https://polar.sh/docs/merchant-of-record/account-reviews",
+   "how_seen": "page-read",
+   "source_date": "undated; read 2026-12-24"
+  },
+  {
+   "topic": "Stripe - Pakistan not supported",
+   "fact": "Stripe's global availability list does not include Pakistan (India and Indonesia appear as 'Preview').",
+   "url": "https://stripe.com/global",
+   "how_seen": "page-read",
+   "source_date": "undated; read 2026-12-24"
+  },
+  {
+   "topic": "Stripe Managed Payments - Pakistan not supported",
+   "fact": "Supported business locations are US, CA, a list of European countries, AU, HK, JP and SG. Pakistan is not listed.",
+   "url": "https://docs.stripe.com/payments/managed-payments/eligibility",
+   "how_seen": "page-read",
+   "source_date": "undated; read 2026-12-24"
+  },
+  {
+   "topic": "Stripe - payouts to Pakistan",
+   "fact": "Stripe's Global Payouts recipient list includes Pakistan (PK) with PKR, and USD in private preview. Stripe's self-serve Connect cross-border list covers only US/UK/EEA/CH/CA/SG/AU, so Polar's Pakistan payout relies on Polar's own arrangement.",
+   "url": "https://docs.stripe.com/global-payouts/recipient-countries",
+   "how_seen": "page-read",
+   "source_date": "undated; read 2026-12-24"
+  },
+  {
+   "topic": "Lemon Squeezy - closed",
+   "fact": "'November 16, 2026: Lemon Squeezy stops accepting new users and new store sign-ups'. It stops processing on March 31, 2027. Migration target is Stripe Managed Payments.",
+   "url": "https://docs.lemonsqueezy.com/migration",
+   "how_seen": "page-read",
+   "source_date": "2026 (key-dates table)"
+  },
+  {
+   "topic": "Dodo Payments - Pakistan not accepted",
+   "fact": "The 'Countries Eligible for Merchant Acceptance' list does not contain Pakistan (India, Bangladesh and Nigeria are present). Eligibility follows the country that issued your government ID, not where a company is registered.",
+   "url": "https://docs.dodopayments.com/miscellaneous/accepted-countries-and-territories",
+   "how_seen": "page-read",
+   "source_date": "undated; read 2026-12-24"
+  },
+  {
+   "topic": "Creem - Pakistan supported with restrictions",
+   "fact": "Creem supports merchants in 143 countries. Pakistan is listed with a double asterisk: bank payouts 'may have restrictions ... for example, only individual (personal) bank accounts being supported'. Payout fee is 7 EUR/USD or 1% of the payout, whichever is higher.",
+   "url": "https://docs.creem.io/merchant-of-record/supported-countries",
+   "how_seen": "page-read",
+   "source_date": "undated; read 2026-12-24"
+  },
+  {
+   "topic": "Creem - fees",
+   "fact": "3.9% + 40¢ per successful transaction, $0 monthly, payouts on the 1st and 15th. Account review takes 1-2 working days and requires a live product on your own custom domain with privacy policy, terms and visible pricing.",
+   "url": "https://www.creem.io/pricing",
+   "how_seen": "page-read",
+   "source_date": "undated; read 2026-12-24"
+  },
+  {
+   "topic": "Gumroad - Pakistan payouts",
+   "fact": "Gumroad supports bank payouts to Pakistan in PKR. It does not support Payoneer, Wise or wire payouts. Fee is 10% + $0.50 per direct sale (30% via Discover); it has been merchant of record since 1 January 2025.",
+   "url": "https://gumroad.com/help/article/13-getting-paid",
+   "how_seen": "page-read",
+   "source_date": "undated; read 2026-12-24"
+  },
+  {
+   "topic": "FastSpring - payouts",
+   "fact": "Payouts go through a Hyperwallet portal (bank, international wire, PayPal). 'Payoneer is not a supported transfer method.' There is a 45-day hold before the first payout, a $100 default minimum and a 2.5% currency conversion fee.",
+   "url": "https://developer.fastspring.com/docs/receive-payouts",
+   "how_seen": "page-read",
+   "source_date": "2026-02-13 (page updatedAt)"
+  },
+  {
+   "topic": "2Checkout/Verifone - payouts",
+   "fact": "Minimum payout is 50 USD/GBP/EUR for 2Sell and 2Subscribe, or 100 for 2Monetize. 'Payouts are not available in restricted countries.'",
+   "url": "https://verifone.cloud/docs/2checkout/Onboarding/Payouts",
+   "how_seen": "page-read",
+   "source_date": "undated; read 2026-12-24"
+  },
+  {
+   "topic": "2Checkout/Verifone - fees and Pakistan",
+   "fact": "Reported fees: 3.5% + $0.35 (2Sell), 4.5% + $0.45 (2Subscribe), 6% + $0.60 (2Monetize). Third-party guides say Pakistan is not on its restricted list and payout is by wire, PayPal or Payoneer. The official pricing page was blocked.",
+   "url": "https://www.2checkout.com/pricing/",
+   "how_seen": "search-snippet only",
+   "source_date": "2026 (third-party reviews)"
+  },
+  {
+   "topic": "RevenueCat - pricing",
+   "fact": "'Once you reach $2.5K MTR, you'll be charged 1%.' 'For $2.5K, we'll charge you $25.' 'No charges apply on months when you don't hit the $2.5K threshold.' Plans are Pro and Enterprise.",
+   "url": "https://www.revenuecat.com/pricing/",
+   "how_seen": "page-read",
+   "source_date": "undated; read 2026-12-24"
+  },
+  {
+   "topic": "RevenueCat - Flutter SDK version",
+   "fact": "purchases_flutter latest is 12.6.1, published 2026-12-24T07:07Z. purchases_ui_flutter is also 12.6.1.",
+   "url": "https://pub.dev/api/packages/purchases_flutter",
+   "how_seen": "page-read",
+   "source_date": "2026-12-24"
+  },
+  {
+   "topic": "RevenueCat - web billing engines",
+   "fact": "RevenueCat Web supports three billing engines: RevenueCat Billing (Stripe as gateway, you are merchant of record), Stripe Billing, and Paddle Billing (Paddle is merchant of record). Only the Paddle option works without a Stripe account.",
+   "url": "https://www.revenuecat.com/docs/web/web-billing/overview",
+   "how_seen": "page-read",
+   "source_date": "undated; read 2026-12-24"
+  },
+  {
+   "topic": "RevenueCat - Paddle integration",
+   "fact": "Supported: importing external Paddle purchases, Web SDK, Web Purchase Links, Web Paywalls, Funnels, Redemption Links. Limitation: 'We support purchases that contain only one product'; if a subscription bills more than one recurring price, RevenueCat stops updating it. Paddle must approve pay.rev.cat or your own domain.",
+   "url": "https://www.revenuecat.com/docs/web/integrations/paddle",
+   "how_seen": "page-read",
+   "source_date": "undated; read 2026-12-24"
+  },
+  {
+   "topic": "Paddle - RevenueCat integration listing",
+   "fact": "Paddle lists the RevenueCat integration as no-code, for sandbox and live accounts, 'Free up to $2.5K monthly tracked revenue', last updated December 2026.",
+   "url": "https://developer.paddle.com/integrations/revenuecat/",
+   "how_seen": "page-read",
+   "source_date": "2026-12"
+  },
+  {
+   "topic": "RevenueCat - other billing providers (Polar route)",
+   "fact": "External Billing Providers (External Purchases API and External Checkouts) are in beta: your backend reports purchases and RevenueCat updates entitlements. Dodo Payments has a partner-built integration. No Polar integration is listed.",
+   "url": "https://www.revenuecat.com/docs/web/external-stores/overview",
+   "how_seen": "page-read",
+   "source_date": "undated; read 2026-12-24"
+  },
+  {
+   "topic": "RevenueCat alternatives - pricing",
+   "fact": "Adapty: free under $5K/month, then 1% of full monthly tracked revenue; supports web payments via Stripe and Paddle.",
+   "url": "https://adapty.io/pricing/",
+   "how_seen": "page-read",
+   "source_date": "undated; read 2026-12-24"
+  },
+  {
+   "topic": "RevenueCat alternatives - pricing",
+   "fact": "Qonversion: free up to $7K MTR, then 0.8% of all tracked revenue; Stripe and Paddle integrations included.",
+   "url": "https://qonversion.io/pricing",
+   "how_seen": "page-read",
+   "source_date": "undated; read 2026-12-24"
+  },
+  {
+   "topic": "RevenueCat alternatives - pricing",
+   "fact": "Superwall: paywalls free up to $10k monthly paywall-attributed revenue, then 1%. Custom Products: 'Sell through Stripe, Paddle, Polar, Appcharge, or your own checkout page.'",
+   "url": "https://superwall.com/pricing",
+   "how_seen": "page-read",
+   "source_date": "undated; read 2026-12-24"
+  },
+  {
+   "topic": "RevenueCat alternatives - SDK freshness",
+   "fact": "Latest pub.dev versions: adapty_flutter 4.8.0 (2026-12-19), qonversion_flutter 11.12.1 (2026-11-22), superwallkit_flutter 2.10.0 (2026-12-16), glassfy_flutter 1.6.2 (last published 2023-12-08, so unmaintained).",
+   "url": "https://pub.dev/api/packages/glassfy_flutter",
+   "how_seen": "page-read",
+   "source_date": "2026-12-24"
+  },
+  {
+   "topic": "Google Play - Pakistan registration",
+   "fact": "Pakistan supports both Google Play developer registration and merchant registration. Default currency shows PKR with a footnote that developers in these countries are paid in USD or EUR.",
+   "url": "https://support.google.com/googleplay/android-developer/answer/9306917?hl=en",
+   "how_seen": "page-read",
+   "source_date": "undated; read 2026-12-24"
+  },
+  {
+   "topic": "Google Play - payouts to Pakistan",
+   "fact": "Pakistan is in the list of locations paid by wire transfer. Minimum payout is US$100, paid in USD. Receiving-bank wire fees 'may range from US$0 to US$50 or more'.",
+   "url": "https://support.google.com/googleplay/android-developer/answer/2700656?hl=en",
+   "how_seen": "page-read",
+   "source_date": "undated; read 2026-12-24"
+  },
+  {
+   "topic": "Google Play - registration fee",
+   "fact": "'There is a US$25 one-time registration fee', payable by credit or debit card; prepaid cards are not accepted.",
+   "url": "https://support.google.com/googleplay/android-developer/answer/6112435?hl=en",
+   "how_seen": "page-read",
+   "source_date": "undated; read 2026-12-24"
+  },
+  {
+   "topic": "Google Play - 12 testers rule",
+   "fact": "Personal accounts created after 13 November 2023 'must run a closed test for their app with a minimum of 12 testers who have been opted in continuously for at least 14 days' before applying for production access. Review of the application 'usually takes seven days or less'.",
+   "url": "https://support.google.com/googleplay/android-developer/answer/14151465",
+   "how_seen": "page-read",
+   "source_date": "undated; read 2026-12-24"
+  },
+  {
+   "topic": "Google Play - account types and D-U-N-S",
+   "fact": "Personal and organisation accounts can both monetise. An organisation account requires a D-U-N-S number (free from Dun & Bradstreet, up to 30 days). The testing rule is written only for personal accounts.",
+   "url": "https://support.google.com/googleplay/android-developer/answer/13634885?hl=en",
+   "how_seen": "page-read",
+   "source_date": "undated; read 2026-12-24"
+  },
+  {
+   "topic": "Google Play - identity and privacy",
+   "fact": "A personal account needs legal name, legal address, contact email and phone, taken from the linked payments profile and verified. 'If you monetize on Google Play, Google displays your full address.'",
+   "url": "https://support.google.com/googleplay/android-developer/answer/13628312?hl=en",
+   "how_seen": "page-read",
+   "source_date": "undated; read 2026-12-24"
+  },
+  {
+   "topic": "Google Play - device verification",
+   "fact": "New personal accounts must verify access to a real, non-rooted Android device running Android 10 or later, using the Play Console mobile app.",
+   "url": "https://support.google.com/googleplay/android-developer/answer/14316361?hl=en",
+   "how_seen": "page-read",
+   "source_date": "undated; read 2026-12-24"
+  },
+  {
+   "topic": "Google Play - service fees",
+   "fact": "In markets with the new fee structure, auto-renewing subscriptions cost 10% + 5% billing fee. In remaining markets it is 15% on the first $1M per year and 15% for subscriptions regardless of revenue.",
+   "url": "https://support.google.com/googleplay/android-developer/answer/112622?hl=en",
+   "how_seen": "page-read",
+   "source_date": "undated; read 2026-12-24"
+  },
+  {
+   "topic": "Google Play - payments policy",
+   "fact": "Apps selling in-app digital features, including 'business productivity software', must use Play Billing. Outside enrolled regional programs, apps 'may not lead users to a payment method other than Google Play's billing system', including through links, webviews or sign-up flows.",
+   "url": "https://support.google.com/googleplay/android-developer/answer/9858738?hl=en",
+   "how_seen": "page-read",
+   "source_date": "undated; read 2026-12-24"
+  },
+  {
+   "topic": "Google Play - consumption-only apps",
+   "fact": "'Google Play allows any app to be consumption-only, even if it is part of a paid service.' Such apps may say 'Go to our website to upgrade your subscription to Premium' without a direct link.",
+   "url": "https://support.google.com/googleplay/android-developer/answer/10281818?hl=en",
+   "how_seen": "page-read",
+   "source_date": "undated; read 2026-12-24"
+  },
+  {
+   "topic": "Google Play - US changes",
+   "fact": "For US users Google will not prohibit links to outside transactions or require Play Billing. Developers enrolled in the US external content links and alternative billing programs must report transactions and pay service fees from 1 October 2026.",
+   "url": "https://support.google.com/googleplay/android-developer/answer/15582165",
+   "how_seen": "page-read",
+   "source_date": "2026-10-21 (latest entry)"
+  },
+  {
+   "topic": "Apple - enrolment as individual",
+   "fact": "An individual or sole proprietor needs an Apple Account with two-factor authentication and legal name. The fee is 99 USD per membership year, in local currency where available. 'Enrollment may not be supported in certain regions.' The page has no country list.",
+   "url": "https://developer.apple.com/help/account/membership/program-enrollment/",
+   "how_seen": "page-read",
+   "source_date": "undated; read 2026-12-24"
+  },
+  {
+   "topic": "Apple - enrolment in the app",
+   "fact": "App enrolment needs an iPhone or iPad with Touch ID, Face ID or passcode (or a suitable Mac) and a government photo ID; 'We accept passports in most regions'.",
+   "url": "https://developer.apple.com/help/account/membership/enrolling-in-the-app/",
+   "how_seen": "page-read",
+   "source_date": "undated; read 2026-12-24"
+  },
+  {
+   "topic": "Apple - enrolment problems from Pakistan",
+   "fact": "Apple Developer Forums posts from Pakistani applicants describe payment authorisation failures on local and Payoneer cards, ID scans failing on passport or CNIC, and enrolments pending for months. I could not open the threads.",
+   "url": "https://developer.apple.com/forums/thread/804435",
+   "how_seen": "search-snippet only",
+   "source_date": "unknown"
+  },
+  {
+   "topic": "Apple - Small Business Program",
+   "fact": "'Reduced commission rate of 15% on paid apps and Apple In-App Purchases' for developers with no more than 1 million USD proceeds in the prior calendar year, including developers new to the App Store. You must enrol.",
+   "url": "https://developer.apple.com/app-store/small-business-program/",
+   "how_seen": "page-read",
+   "source_date": "undated; read 2026-12-24"
+  },
+  {
+   "topic": "Apple - tax forms",
+   "fact": "'All developers must complete a US tax form.' For those outside the US, 'the W-8BEN, W-8BEN-E, or W-8ECI may be required'; a questionnaire picks the form. No Pakistan-specific section.",
+   "url": "https://developer.apple.com/help/app-store-connect/manage-tax-information/provide-tax-information/",
+   "how_seen": "page-read",
+   "source_date": "undated; read 2026-12-24"
+  },
+  {
+   "topic": "Apple - payouts",
+   "fact": "Payment is made within 45 days of the end of the fiscal month. Bank countries and currencies not in Apple's table (Pakistan is not in it) need more than 40 USD. Apple publishes no list of supported bank countries.",
+   "url": "https://developer.apple.com/help/app-store-connect/reference/minimum-payment-threshold/",
+   "how_seen": "page-read",
+   "source_date": "undated; read 2026-12-24"
+  },
+  {
+   "topic": "Apple - banking caveat",
+   "fact": "'If you can't identify your bank in App Store Connect, it may be that Apple can't send payments to that bank.' The account holder name need not match the agreement's legal entity name.",
+   "url": "https://developer.apple.com/help/app-store-connect/reference/banking-information/",
+   "how_seen": "page-read",
+   "source_date": "undated; read 2026-12-24"
+  },
+  {
+   "topic": "Apple - Pakistan storefront",
+   "fact": "Apple's financial report regions list includes Pakistan with currency PKR, so there is a Pakistan storefront for sales. This does not show payout support.",
+   "url": "https://developer.apple.com/help/app-store-connect/reference/financial-report-regions-and-currencies/",
+   "how_seen": "page-read",
+   "source_date": "undated; read 2026-12-24"
+  },
+  {
+   "topic": "Apple - EU trader status",
+   "fact": "If you are a trader distributing in the EU as an individual, you must enter an address or P.O. Box, phone number and email, which are shown on the product page.",
+   "url": "https://developer.apple.com/help/app-store-connect/manage-compliance-information/manage-european-union-digital-services-act-trader-requirements/",
+   "how_seen": "page-read",
+   "source_date": "undated; read 2026-12-24"
+  },
+  {
+   "topic": "Apple - in-app purchase rules",
+   "fact": "3.1.1: unlocking features or subscriptions in the app requires in-app purchase. 3.1.3(b): multiplatform apps may let users access subscriptions bought on the web 'provided those items are also available as in-app purchases within the app'. 3.1.3 apps cannot encourage other purchase methods in-app, except on the US storefront.",
+   "url": "https://developer.apple.com/app-store/review/guidelines/",
+   "how_seen": "page-read",
+   "source_date": "undated; read 2026-12-24"
+  },
+  {
+   "topic": "Apple - exceptions that do not fit",
+   "fact": "3.1.3(a) 'Reader' covers magazines, newspapers, books, audio, music and video. 3.1.3(f) free stand-alone apps covers only VoIP, cloud storage, email and web hosting. 3.1.3(c) enterprise applies only if sold solely to organisations; 'Consumer, single user, or family sales must use in-app purchase.'",
+   "url": "https://developer.apple.com/app-store/review/guidelines/",
+   "how_seen": "page-read",
+   "source_date": "undated; read 2026-12-24"
+  },
+  {
+   "topic": "Apple - US storefront links",
+   "fact": "3.1.1(a): entitlements 'are not required for developers to include buttons, external links, or other calls to action in their United States storefront apps'. In other storefronts, apps may not include calls to action to other purchasing mechanisms.",
+   "url": "https://developer.apple.com/app-store/review/guidelines/",
+   "how_seen": "page-read",
+   "source_date": "undated; read 2026-12-24"
+  },
+  {
+   "topic": "External payments - regional summary",
+   "fact": "RevenueCat's guide: Apple US web link-out currently 0% pending the court process; EU from 1 October 2026 allows web link-out at 15%/10% and in-app third-party checkout at 20%/10%. Google US External Content Links and EEA/UK programs charge 10% on subscriptions.",
+   "url": "https://www.revenuecat.com/blog/engineering/app-to-web-purchase-guidelines",
+   "how_seen": "page-read",
+   "source_date": "2026-10-01 (last updated)"
+  },
+  {
+   "topic": "Apple - proposed US link-out commission",
+   "fact": "Apple filed a proposal in August 2026 to charge up to 15% on US link-out purchases (10% for renewals and partner programs, 5% for Small Business Program members). No court-approved rate was found.",
+   "url": "https://www.macrumors.com/2026/08/13/app-store-fees-apple-link-outs/",
+   "how_seen": "search-snippet only",
+   "source_date": "2026-08-13"
+  },
+  {
+   "topic": "Pakistan - SBP rules for IT exporters and freelancers",
+   "fact": "Banks open an Exporters' Special Foreign Currency Account alongside the PKR account. Freelancers may retain USD 5,000 per month or 50% of export proceeds, whichever is higher. Banks must process inward receipts within one working day. Form 'R' is not required. A debit card is available on request; no cash withdrawal in Pakistan.",
+   "url": "https://www.sbp.org.pk/assets/documents/circulars/EPD-2026-CL6-Annex-I.pdf",
+   "how_seen": "page-read",
+   "source_date": "2026 (EPD circular letter 6 annex; exact date not seen)"
+  },
+  {
+   "topic": "Pakistan - IT export tax",
+   "fact": "Under section 154A banks deduct 0.25% final tax on proceeds of PSEB-registered IT exporters and 1% otherwise. The 0.25% rate is reported as extended to tax year 2029 by the Finance Act 2026. It is final only if the return is filed.",
+   "url": "https://www.ict.edu.pk/blogs/withholding-tax-exemptions-it-exports-pakistan",
+   "how_seen": "page-read",
+   "source_date": "2026-10-27"
+  },
+  {
+   "topic": "Pakistan - app store income classification",
+   "fact": "A Pakistani tax-adviser blog says Play Store and App Store payouts are treated as IT export income, eligible for the 0.25% regime when PSEB-registered and received through a Pakistani bank. PSEB registration needs CNIC, NTN and bank details.",
+   "url": "https://kambohassociates.com/blogs/mobile-app-developer-income-tax-pakistan",
+   "how_seen": "page-read",
+   "source_date": "2026-08"
+  },
+  {
+   "topic": "Pakistan - PSEB freelancer fee",
+   "fact": "Reported PSEB freelancer fee: Rs 1,000 for new registration and Rs 2,000 for renewal, with one outlier source saying about Rs 500 per year.",
+   "url": "https://psta.com.pk/blog/pseb-registration-for-freelancers",
+   "how_seen": "search-snippet only",
+   "source_date": "2026"
+  },
+  {
+   "topic": "Wise - Pakistan",
+   "fact": "Wise can send PKR to 'any PKR-denominated personal bank account in Pakistan' (up to 35,000,000 PKR per transfer). 'You can't send to a business account in Pakistan.'",
+   "url": "https://wise.com/help/articles/2932334/pkr-transfers",
+   "how_seen": "page-read",
+   "source_date": "undated; read 2026-12-24"
+  },
+  {
+   "topic": "Wise - no USD account details for Pakistan",
+   "fact": "Pakistan is in the list under 'You can't get USD account details if your address is in:'.",
+   "url": "https://wise.com/help/articles/2810318/can-i-get-usd-account-details",
+   "how_seen": "page-read",
+   "source_date": "undated; read 2026-12-24"
+  },
+  {
+   "topic": "Payoneer - fees in Pakistan",
+   "fact": "Third-party guides report about 1% on incoming commercial payments, around 2-3% to withdraw to a PKR bank, and a $29.95 annual fee if receipts fall below a threshold. Payoneer's own fee page was blocked.",
+   "url": "https://www.payoneer.com/about/fees/",
+   "how_seen": "search-snippet only",
+   "source_date": "2026 (third-party guides)"
+  }
+ ],
+ "recommendations": [
+  {
+   "decision": "Web merchant of record",
+   "choice": "Paddle Billing (5% + 50¢, no monthly fee), applied for as an individual / sole trader from Pakistan.",
+   "reason": "Paddle's help centre does not list Pakistan as unsupported and it markets to Pakistani businesses. Individuals skip business verification. It is the only merchant of record with a native RevenueCat integration that works without a Stripe account. Payout is by wire or Payoneer.",
+   "fallback": "Polar Starter (5% + 50¢, +1.5% on non-US cards; Pakistan listed for payouts). Then Creem (3.9% + 40¢; Pakistan listed with personal-bank-account restrictions). Gumroad (10% + 50¢, PKR bank payout) only as a last resort."
+  },
+  {
+   "decision": "How to apply to Paddle",
+   "choice": "Apply only when the site is live on your own domain with one clearly described product, visible pricing that matches the Paddle catalogue, terms, privacy, refund policy and a contact email. Use the same legal name on ID, domain and bank.",
+   "reason": "Paddle requires those pages and domain approval before live checkout. A Pakistani founder reports a final rejection with no explanation, which he attributes to a multi-product umbrella site and no traction.",
+   "fallback": "Set up a Polar organisation in sandbox in parallel, and hide billing behind one provider interface in your code so you can switch in days."
+  },
+  {
+   "decision": "How to describe the product to payment providers",
+   "choice": "Describe it as business workflow software (CRM, proposals, invoicing). Do not market it as lead generation, bulk messaging or automated outreach, and do not process your users' client payments through your own merchant-of-record account.",
+   "reason": "Polar's policy prohibits 'lead generation, bulk SMS and automated outreach' and restricts 'Marketing & outreach tools'. Paddle prohibits mass-marketing products, marketplaces and payment services.",
+   "fallback": "If a provider flags the product, remove or relabel the outreach features on the public site and use the appeal (Polar allows one per review)."
+  },
+  {
+   "decision": "Entitlement system",
+   "choice": "RevenueCat with purchases_flutter ^12.6.1. One entitlement ('pro') mapped to App Store, Play and Paddle products, the same app user ID on every platform, and RevenueCat webhooks writing to your backend as the source of truth.",
+   "reason": "It is free under $2.5K monthly tracked revenue and 1% after. It has a no-code Paddle integration, so web and store purchases unlock the same entitlement.",
+   "fallback": "If you end up on Polar or Creem, feed their webhooks into your own entitlements table, or use RevenueCat's External Purchases API (beta). Qonversion (free to $7K, then 0.8%) and Adapty (free to $5K, then 1%) both support Paddle but give no decisive advantage."
+  },
+  {
+   "decision": "Team / per-seat plans",
+   "choice": "Sell seat-based plans on the web only and handle those Paddle webhooks directly in your backend. Keep store-sold plans single-product.",
+   "reason": "RevenueCat's Paddle integration supports only one product per purchase and stops updating a subscription that bills more than one recurring price.",
+   "fallback": "Model seats as separate fixed tiers (for example Team-5, Team-10), each a single price, if you want everything inside RevenueCat."
+  },
+  {
+   "decision": "Google Play account",
+   "choice": "Open a personal account now ($25), verify identity and an Android 10+ device, and start the closed test with 15-20 testers on day 1. Sell subscriptions in-app with Play Billing; take payout by USD wire.",
+   "reason": "Pakistan supports developer and merchant registration with wire payout (minimum $100). The 12-testers-for-14-days rule delays production by at least two weeks plus up to about seven days of review.",
+   "fallback": "Ship Android as a consumption-only app (login only, no in-app purchase, no payment links), which Google allows for any app. An organisation account avoids the testing rule but needs a D-U-N-S number."
+  },
+  {
+   "decision": "Apple account and iOS billing",
+   "choice": "Enrol as an individual ($99/yr) early, then sign the Paid Apps Agreement, complete the W-8 questionnaire, add your Pakistani bank and enrol in the Small Business Program (15%). Offer the same plans via Apple in-app purchase and let web subscribers log in.",
+   "reason": "Apple's rules require in-app purchase for this kind of app, and guideline 3.1.3(b) allows web-bought subscriptions only if in-app purchase is also offered. Reader, enterprise and stand-alone exceptions do not fit a prosumer SaaS.",
+   "fallback": "If enrolment stalls or your bank cannot be added, launch web and Android first and ask Apple Developer Support in writing. Do not ship a login-only iOS app without in-app purchase for individual customers."
+  },
+  {
+   "decision": "External web payment links in the apps",
+   "choice": "None at launch. No links, buttons or wording about web pricing inside iOS or Android builds; promote web checkout by email and on the website.",
+   "reason": "Outside specific regional programs both stores forbid steering users to other payment methods. The regional programs carry fees, enrolment, API work and reporting that a solo founder should not take on at launch.",
+   "fallback": "Later, add a US-storefront-only link to Paddle checkout on iOS (currently 0% Apple commission, but Apple has asked the court for up to 15%)."
+  },
+  {
+   "decision": "Receiving money in Pakistan",
+   "choice": "Personal PKR account plus an exporters' foreign-currency account at a Pakistani bank. Paddle USD wire (expect the $15 SWIFT fee), Google USD wire, Apple to the same bank. Register with PSEB, hold an NTN and file returns.",
+   "reason": "The State Bank lets freelancers keep USD 5,000 a month or 50% of export proceeds in foreign currency and removes Form R. Secondary sources report 0.25% final tax for PSEB-registered IT exporters paid through a Pakistani bank.",
+   "fallback": "Use Payoneer as Paddle's payout method if a wire fails (Payoneer fees apply). Wise cannot give USD account details to Pakistan addresses."
+  },
+  {
+   "decision": "Launch budget (fixed costs)",
+   "choice": "$124 in the first year: $25 Google Play (one-time) + $99 Apple (annual), plus a domain (price not researched). Paddle, Polar Starter, Creem and RevenueCat have no fixed fee at launch.",
+   "reason": "All chosen payment and entitlement providers charge per transaction only.",
+   "fallback": "Optional extras: PSEB registration (reported Rs 1,000), Payoneer annual fee (reported $29.95 under a receipts threshold), Polar Pro at $20/mo once sales pass about $1,379/mo."
+  }
+ ],
+ "report_markdown": "# Payments and app-store setup for an individual founder in Pakistan\n\nResearch date: 2026-12-24. Every figure below links to the page where I saw it. Items I could not open are marked **(snippet only)**; anything unverified is listed in \"Not confirmed\".\n\n## Recommended setup\n\n| Layer | Choice | Fallback |\n|---|---|---|\n| Web billing (merchant of record) | Paddle Billing, 5% + 50¢ | Polar, then Creem |\n| Entitlements | RevenueCat, one \"pro\" entitlement, backend as source of truth | Own entitlements table fed by provider webhooks |\n| Android | Google Play personal account, Play Billing | Consumption-only app (login only) |\n| iOS | Apple Developer Program as individual, Apple in-app purchase + Small Business Program | Launch web + Android first if enrolment or bank setup stalls |\n| Payout | USD wire to a Pakistani bank with an exporters' foreign-currency account | Payoneer for Paddle payouts |\n\n**Fixed cost to launch: $124 in year one** ($25 Google Play one-time + $99 Apple annual), plus a domain (price not researched). Paddle, Polar Starter, Creem and RevenueCat have no fixed fee at launch.\n\nPer-sale cost on a $20/month plan (my arithmetic from the published rates):\n- Paddle: $1.50, about 7.5%.\n- Polar Starter with a non-US card: $1.80, about 9% before payout fees.\n- Apple or Google at 15%: $3.00.\n- RevenueCat adds 1% once monthly tracked revenue reaches $2.5K.\n\nOrder of work:\n1. **Day 1:** buy the domain; open the Google Play account and start the 14-day closed test; start Apple enrolment.\n2. **Before applying to Paddle:** site live with pricing, terms, privacy, refund policy and contact email.\n3. **In parallel:** set up a Polar sandbox organisation as backup; open the bank accounts; register with PSEB.\n\n## 1. Paddle\n\n- **Pakistan:** the [help centre](https://www.paddle.com/help/start/intro-to-paddle/which-countries-are-supported-by-paddle) says Paddle \"works with software businesses anywhere in the world with the exception of the unsupported countries listed below\"; Pakistan is not on that list. Paddle also runs a [Pakistan page](https://www.paddle.com/billing/pakistan) saying \"No need to set up a separate entity to accept payments.\"\n- **Individuals:** [account verification](https://www.paddle.com/help/start/account-verification/what-is-account-verification) has three phases, and business verification is \"not required for individuals or sole traders\". Identity is checked through Sumsub, typically instantly.\n- **Website and domain:** the [go-live checklist](https://developer.paddle.com/build/go-live-checklist/) requires public terms, privacy and refund pages, prices matching the catalogue and a reachable contact. Live checkout will not open on an unapproved domain.\n- **Fees:** [5% + 50¢ per checkout transaction](https://www.paddle.com/pricing), no monthly fee.\n- **Payouts:** [monthly](https://www.paddle.com/help/manage/get-paid/when-and-how-do-i-get-paid), minimum $100, by wire transfer or Payoneer. A wire in a currency other than the bank country's local currency goes by SWIFT with a [$15 fee](https://www.paddle.com/help/manage/get-paid/is-there-a-fee-taken-for-payouts). PKR is not a payout currency.\n- **Acceptable use:** the [policy](https://www.paddle.com/help/start/intro-to-paddle/what-am-i-not-allowed-to-sell-on-paddle) bans human services, marketplaces, mass-marketing products (SMS and messaging-app marketing) and payment services.\n- **Risk:** approval is discretionary. A [Pakistani founder's account (April 2026)](https://alwaisy.dev/blog/paddle-to-polar/) describes a final rejection with no explanation, then approval on Polar in about 30 minutes.\n\n## 2. Polar\n\n- **Pakistan:** Polar's [supported countries](https://polar.sh/docs/merchant-of-record/supported-countries) page lists Pakistan for payouts \"to individuals and businesses\" via Stripe Connect Express. Stripe Payments does not need to be available in your country.\n- **Stripe's own lists:** Stripe's [self-serve cross-border list](https://docs.stripe.com/connect/cross-border-payouts) does not include Pakistan, but its [Global Payouts recipient list](https://docs.stripe.com/global-payouts/recipient-countries) does (PKR; USD in private preview). Polar's own page is the authority for Polar.\n- **Fees:** [Starter is 5% + 50¢](https://polar.sh/docs/merchant-of-record/fees) with no monthly fee; Pro is $20/mo at 3.8% + 40¢. Non-US cards add 1.5%. Fees are charged on the total including tax.\n- **Payout costs:** [0.25% + $0.25 per payout](https://polar.sh/docs/features/finance/payouts), a cross-border fee of 0-1.25%, and $2 if no other payout in the previous 30 days. Minimum is $10; funds are held 7 days; bank arrival takes 4-7 business days.\n- **Acceptable use:** the [policy (effective 1 October 2026)](https://polar.sh/legal/acceptable-use-policy) prohibits \"lead generation, bulk SMS and automated outreach\" and marketplaces, and puts \"Marketing & outreach tools\" under closer review. If your app includes lead capture or follow-up automation, describe it as CRM and workflow software.\n- **Review:** [automated first review](https://polar.sh/docs/merchant-of-record/account-reviews) in minutes, one appeal per review.\n- **Entitlements:** RevenueCat has no Polar integration, so you would use your own backend or RevenueCat's beta External Purchases API.\n\n## 3. Other merchants of record\n\n| Provider | Pakistan-based seller | Fees | Payout route |\n|---|---|---|---|\n| [Creem](https://docs.creem.io/merchant-of-record/supported-countries) | Listed, with restrictions (for example personal bank accounts only) | [3.9% + 40¢](https://www.creem.io/pricing) | Bank transfer; fee $7 or 1%, whichever is higher |\n| [Gumroad](https://gumroad.com/help/article/13-getting-paid) | Bank payout in PKR supported | [10% + 50¢](https://gumroad.com/pricing) | Local bank only; no Payoneer, Wise or wire |\n| [Dodo Payments](https://docs.dodopayments.com/miscellaneous/accepted-countries-and-territories) | **Not on the merchant list** (eligibility follows your ID's country) | n/a | n/a |\n| [FastSpring](https://developer.fastspring.com/docs/receive-payouts) | Not confirmed | Not published | Hyperwallet (bank, wire, PayPal); Payoneer not supported; 45-day first hold; $100 minimum |\n| [2Checkout / Verifone](https://verifone.cloud/docs/2checkout/Onboarding/Payouts) | Reported as allowed **(snippet only)** | 3.5% + $0.35 to 6% + $0.60 **(snippet only)** | Minimum 50 or 100 USD |\n| Payhip | Needs your own Stripe or PayPal **(snippet only)** | n/a | Not usable without Stripe or PayPal |\n| Chargebee | Not a merchant of record; needs a payment gateway (my characterisation, not researched) | n/a | n/a |\n\n- **Lemon Squeezy:** [stopped accepting new sign-ups on 16 November 2026](https://docs.lemonsqueezy.com/migration) and shuts down on 31 March 2027.\n- **Stripe:** Pakistan is [not on Stripe's availability list](https://stripe.com/global), and [Stripe Managed Payments](https://docs.stripe.com/payments/managed-payments/eligibility) does not list it either.\n\n## 4. RevenueCat and one entitlement system\n\n- **Pricing:** [free until $2.5K monthly tracked revenue, then 1%](https://www.revenuecat.com/pricing/). The page's example (\"For $2.5K, we'll charge you $25\") implies the 1% applies to the whole amount.\n- **Flutter SDK:** [purchases_flutter 12.6.1](https://pub.dev/packages/purchases_flutter), published 2026-12-24.\n- **Web:** [RevenueCat Web](https://www.revenuecat.com/docs/web/web-billing/overview) offers three billing engines. RevenueCat Billing and Stripe Billing both need Stripe, so **Paddle Billing is the only one available to you**.\n- **Paddle integration:** [supported](https://www.revenuecat.com/docs/web/integrations/paddle) for imported purchases, Web SDK, Web Purchase Links, paywalls and Redemption Links. Paddle must approve `pay.rev.cat` or your own domain.\n- **Limitation:** one product per purchase. A subscription billing more than one recurring price stops updating in RevenueCat, so handle seat-based team plans through Paddle webhooks in your own backend.\n\nHow to unify:\n1. Create one entitlement (for example `pro`) and attach the App Store, Play and Paddle products to it.\n2. Use your own account ID as the RevenueCat app user ID everywhere: `Purchases.logIn` on mobile, and the same ID on web purchases.\n3. Send RevenueCat webhooks to your backend and store entitlement per user or workspace. Gate features server-side from that table.\n\nAlternatives, none clearly better here:\n- [Qonversion](https://qonversion.io/pricing): free to $7K, then 0.8%; has a Paddle integration.\n- [Adapty](https://adapty.io/pricing/): free under $5K, then 1%; supports Stripe and Paddle.\n- [Superwall](https://superwall.com/pricing): paywall tool, free to $10K attributed revenue, then 1%; lists Paddle and Polar as custom checkouts.\n- Glassfy: the Flutter package was [last published in December 2023](https://pub.dev/packages/glassfy_flutter); treat it as dead.\n\n## 5. Google Play\n\n- **Pakistan:** [developer and merchant registration both supported](https://support.google.com/googleplay/android-developer/answer/9306917?hl=en).\n- **Payout:** [wire transfer in USD, minimum $100](https://support.google.com/googleplay/android-developer/answer/2700656?hl=en); your bank may charge $0-50 or more.\n- **Fee:** [$25 one-time](https://support.google.com/googleplay/android-developer/answer/6112435?hl=en); prepaid cards are not accepted.\n- **Verification:** [government ID matching the payments profile](https://support.google.com/googleplay/android-developer/answer/13628312?hl=en), plus [a real Android 10+ device](https://support.google.com/googleplay/android-developer/answer/14316361?hl=en). If you monetise, Google displays your full address publicly.\n- **Testing rule:** [personal accounts created after 13 November 2023](https://support.google.com/googleplay/android-developer/answer/14151465) need a closed test with at least 12 testers opted in continuously for 14 days. A tester who drops out and rejoins restarts their count. Production review usually takes seven days or less.\n- **Organisation accounts:** the rule is written only for personal accounts. An [organisation account](https://support.google.com/googleplay/android-developer/answer/13634885?hl=en) needs a free D-U-N-S number, which can take up to 30 days.\n- **Service fee:** [15% effectively for subscriptions](https://support.google.com/googleplay/android-developer/answer/112622?hl=en): either 10% + 5% billing fee in new-structure markets, or 15% elsewhere.\n\n## 6. Apple App Store\n\n- **Enrolment:** an [individual or sole proprietor](https://developer.apple.com/help/account/membership/program-enrollment/) can enrol for 99 USD a year. Apple says enrolment \"may not be supported in certain regions\" but publishes no list. Pakistan has an [App Store storefront in PKR](https://developer.apple.com/help/app-store-connect/reference/financial-report-regions-and-currencies/).\n- **Known problems:** Apple forum posts from Pakistan describe card declines, ID scan failures and long pending enrolments **(snippet only)**. Use your exact legal name, your own card and a passport.\n- **Commission:** [15% under the Small Business Program](https://developer.apple.com/app-store/small-business-program/); new developers qualify but must enrol.\n- **Tax forms:** [every developer completes a US tax form](https://developer.apple.com/help/app-store-connect/manage-tax-information/provide-tax-information/); outside the US this is a W-8 form chosen by questionnaire (W-8BEN is the individual's form).\n- **Payout:** within 45 days of fiscal month end; [more than $40 needed](https://developer.apple.com/help/app-store-connect/reference/minimum-payment-threshold/) for bank countries not in Apple's table, which includes Pakistan.\n- **Not confirmed:** whether a Pakistani bank can be added. Apple's [banking page](https://developer.apple.com/help/app-store-connect/reference/banking-information/) only says that if you cannot find your bank, \"it may be that Apple can't send payments to that bank\".\n- **Privacy:** as an [EU trader](https://developer.apple.com/help/app-store-connect/manage-compliance-information/manage-european-union-digital-services-act-trader-requirements/), an individual's address or P.O. Box, phone and email are shown publicly.\n\n## 7. External web payments inside the apps\n\n**Apple** ([guidelines](https://developer.apple.com/app-store/review/guidelines/)):\n- 3.1.1 requires in-app purchase to unlock features or subscriptions.\n- 3.1.3(b) lets a multiplatform app honour web-bought subscriptions \"provided those items are also available as in-app purchases within the app\".\n- The \"reader\" rule covers only media content; the free stand-alone rule covers only VoIP, cloud storage, email and web hosting; the enterprise rule applies only if you sell solely to organisations.\n- Links and calls to action to other payment methods are allowed without an entitlement only on the US storefront.\n\n**Google** ([payments policy](https://support.google.com/googleplay/android-developer/answer/9858738?hl=en), [FAQ](https://support.google.com/googleplay/android-developer/answer/10281818?hl=en)):\n- In-app sale of digital features, including business productivity software, must use Play Billing.\n- Apps may not lead users to other payment methods by links, webviews or sign-up flows, outside enrolled regional programs.\n- Any app may be consumption-only: users log in to what they bought elsewhere, and you may say \"Go to our website to upgrade\" without a link.\n\n**Regional programs (2026):**\n- US, Apple: link-outs currently carry 0% commission, but Apple has [asked the court for up to 15%](https://www.macrumors.com/2026/08/13/app-store-fees-apple-link-outs/) **(snippet only)**.\n- US, Google: [fees and reporting on external links started 1 October 2026](https://support.google.com/googleplay/android-developer/answer/15582165).\n- EU, Japan, UK and others: programs exist with 10-21% commissions plus reporting, per [RevenueCat's guide (updated 1 October 2026)](https://www.revenuecat.com/blog/engineering/app-to-web-purchase-guidelines).\n\n**What is safe worldwide:**\n- iOS: Apple in-app purchase for the same plans, login for web subscribers, no mention of web pricing in the app.\n- Android: Play Billing, or consumption-only with no links.\n- Promote the cheaper web checkout only by email and on your website; both stores allow that.\n\n## 8. Receiving money in Pakistan\n\n- **Bank wire:** the [State Bank's rules for IT exporters and freelancers](https://www.sbp.org.pk/assets/documents/circulars/EPD-2026-CL6-Annex-I.pdf) say:\n  - banks open an exporters' foreign-currency account alongside the PKR account;\n  - you may keep USD 5,000 a month or 50% of export proceeds, whichever is higher, in foreign currency;\n  - receipts must be processed within one working day;\n  - Form R is no longer required.\n- **Payoneer:** accepted by Paddle as a payout method. Reported costs are about 1% to receive and 2-3% to withdraw to PKR **(snippet only)**.\n- **Wise:** can [send PKR to personal Pakistani bank accounts](https://wise.com/help/articles/2932334/pkr-transfers) (not business accounts), which is how Creem pays out. Pakistan addresses [cannot get USD account details](https://wise.com/help/articles/2810318/can-i-get-usd-account-details).\n- **Tax:** secondary sources say banks deduct [0.25% final tax under section 154A](https://www.ict.edu.pk/blogs/withholding-tax-exemptions-it-exports-pakistan) for PSEB-registered IT exporters (1% otherwise), extended to tax year 2029, and final only if you file your return. A [tax-adviser blog](https://kambohassociates.com/blogs/mobile-app-developer-income-tax-pakistan) treats app-store payouts as IT export income. PSEB freelancer registration is reported at Rs 1,000 **(snippet only)**. Confirm all of this with a tax adviser.\n\n## Working files\n\nI wrote no project files. Two temporary items are in the session scratchpad: a fetch helper at `/tmp/claude-0/s/469585278759/scratchpad/tools/fetch.py` and the State Bank PDF at `/tmp/claude-0/s/469585278759/scratchpad/dl_sbp/annex.pdf`.",
+ "not_confirmed": "1. Apple payout to a Pakistani bank: Apple publishes no bank-country list. Confirm after enrolling in App Store Connect > Business > Add Bank Account (select Pakistan and search for your bank), or ask Apple Developer Support in writing first.\n2. Apple enrolment from Pakistan: Apple says enrolment may not be supported in some regions and gives no list; the forum reports of card declines and ID failures were seen only as search snippets. Confirm by starting enrolment (you pay only at the final step).\n3. Whether Paddle will approve this specific account: country eligibility is confirmed, approval is discretionary. Confirm by applying with the finished site, or ask Paddle sales/support first.\n4. Polar for a Pakistani individual: Polar's page lists Pakistan, but whether Stripe Connect Express accepts 'individual' there and the exact cross-border fee (0-1.25%) are shown only in Stripe's interactive page and Polar's withdraw screen. Confirm by creating a Polar payout account (free) and choosing Pakistan.\n5. Creem's exact Pakistan restriction (likely personal bank accounts only): confirm with Creem support.\n6. 2Checkout/Verifone fees and Pakistan eligibility (pricing page blocked), FastSpring pricing and Pakistan eligibility (quote-only), Payhip's model: snippets only. Confirm on their sites or with sales.\n7. Payoneer fees in Pakistan: official fee page returned 403. Confirm at payoneer.com/about/fees after logging in.\n8. Whether Pakistan residents can open a Wise account at all: only the USD-account-details exclusion and PKR-to-personal-account sending are confirmed.\n9. Pakistan tax: the 0.25% section 154A rate, its extension to tax year 2029, and the treatment of app-store and merchant-of-record payouts as IT export income come from secondary sources. Confirm against the FBR rate card or with a tax adviser.\n10. PSEB freelancer fee (Rs 1,000 new / Rs 2,000 renewal): snippets only; confirm on the PSEB portal.\n11. Apple's US link-out commission: 0% today per RevenueCat's guide; Apple's proposed 15%/10%/5% is from news snippets and no approved rate was found. Check Apple developer news before adding a US link.\n12. Google's and Apple's regional program percentages (EU, Japan, UK, US) are taken from RevenueCat's guide, not fully from the stores' own pages.\n13. Whether the Google 12-tester rule is waived for organisation accounts is inferred from the rule's wording (it names only personal accounts); D-U-N-S availability for a Pakistani sole proprietor is not confirmed. Check with Dun & Bradstreet.\n14. Apple's standard commission rate, Chargebee details and domain price were not researched.\n15. Whether RevenueCat's Paddle integration handles quantity-based (per-seat) pricing on a single price: test in the Paddle sandbox."
+}

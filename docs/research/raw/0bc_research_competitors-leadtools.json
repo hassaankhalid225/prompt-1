@@ -1,0 +1,888 @@
+{
+ "competitors": [
+  {
+   "name": "GigRadar",
+   "category": "Upwork auto-bidding and lead generation for agencies",
+   "website": "https://gigradar.io/",
+   "plans_and_prices": "Read on the official pricing page on 2026-12-24. Start: $129/month or $1,188/year (125 credits/month, 1 freelancer profile, 7-day free trial). Unlimited: $499/month or $5,988/year (no annual discount; unlimited credits and profiles, human support, API + MCP access). Agency Lifetime: $2,497 one-time (6,000 credits that do not expire, 2 profiles, extra profiles $159/month each). Credit costs: one AI proposal = 2 to 11 credits depending on the AI model, +0.5 for smart targeting, template proposal 1.25. Upwork Connects are paid separately. Note: competitor comparison pages (UpHunt, checked 28/11/2026) still describe GigRadar as quote-only at roughly $400+/month with a 3-month minimum and about $250 setup fee, so the public self-serve pricing looks recent.",
+   "pricing_url": "https://gigradar.io/pricing",
+   "price_checked": "page-read",
+   "what_it_does": "AI filters and scores new Upwork jobs, writes cover letters and submits proposals 24/7 for agencies. Also: Upwork analytics (view/reply rates, Connects spend), a master inbox/CRM across several Upwork profiles, an AI sales copilot for Upwork chats, Slack/Telegram alerts, API and its own MCP.",
+   "how_it_gets_data": "Vendor's own description: job monitoring reads public Upwork job feeds without logging into any Upwork account; proposals are sent by a GigRadar-run 'Verified Business Manager' account that the customer invites into their Upwork agency (an agency profile is required). GigRadar's own pages say it is independent and not affiliated with Upwork; they do not claim an approved Upwork API key (a competitor, UpHunt, asserts 'Official Upwork API: Yes' for GigRadar; not confirmed). Compliance meaning: Upwork's help article 'Use bots and other automation properly' defines any third-party service that automatically collects data or acts faster than a human as a bot, says no exceptions are made, and says that even with an API key 'spamming proposals' and scraping stay off-limits. So 24/7 auto-submission and server-side monitoring are in a risky zone; the Business Manager model moves where the risk sits, it does not remove it. GigRadar's site itself says users accept 'the possibility of misinterpretation by Upwork'.",
+   "strengths": "Most complete Upwork-only stack for agencies (filtering, AI proposals, auto-send, analytics, multi-profile inbox). Now has public self-serve pricing and a 7-day trial. Many positive Trustpilot reviews about time saved and support. Strong content marketing and case studies.",
+   "weaknesses": "Expensive for solo freelancers ($129/month plus Connects). Upwork-only. Trustpilot 1-star and 2-star reviews (2025-2026) describe heavy Connects spend with few results (e.g. about 600 Connects in four days), refund and cancellation disputes, slow onboarding, and unsolicited marketing email. One reviewer (29 Oct 2026) said their 10-year Upwork account was blocked a few weeks after starting; they could not say GigRadar caused it and GigRadar denied a link. This sits badly with the homepage claim that no client has ever been banned. The '+23% automation bans in 2025' statistic on its blog is sourced only to its own 'community case data'.",
+   "missing_features": "No mobile app. No sources other than Upwork (a 'GigRadar Inbound' product is listed as coming soon). No invoices, contracts/e-signature, projects/time tracking, payment reminders or client portal. CRM is an Upwork-chat inbox, not a full pipeline for non-Upwork leads.",
+   "mobile_app": "None found (US App Store search on 2026-12-24 returned no GigRadar app). Alerts go to Slack and Telegram.",
+   "countries_or_limits": "Upwork only. Requires an Upwork agency profile. English site.",
+   "public_numbers": "All vendor claims, not independent: 'over 500 Upwork agencies', 'Join 4,000+ companies', '2,679 subscriptions' measured (pricing FAQ), '3,000+ agencies' (blog), 'over $20 million in annual revenue for Upwork through connects' (https://gigradar.io/). Trustpilot page read 2026-12-24: TrustScore 4.4, 214 reviews, 90% five-star, 8% one-star (https://www.trustpilot.com/review/gigradar.io); GigRadar's own pricing page badge says 'Based on 456 reviews', which does not match. Funding and revenue: not found.",
+   "sources": [
+    {
+     "url": "https://gigradar.io/pricing",
+     "paraphrase": "Official pricing: Start $129/mo ($1,188/yr), Unlimited $499/mo, Agency Lifetime $2,497 one-time; credit table per AI model; 'Verified Business Manager - Compliant Upwork automation'.",
+     "how_seen": "page-read",
+     "source_date": "live page read 2026-12-24",
+     "source_name": "GigRadar pricing page"
+    },
+    {
+     "url": "https://gigradar.io/",
+     "paraphrase": "Onboarding step is to add GigRadar's dedicated Business Manager to your agency; says it is independent of Upwork; claims no client has ever been banned; lists user-count claims.",
+     "how_seen": "page-read",
+     "source_date": "live page read 2026-12-24",
+     "source_name": "GigRadar homepage"
+    },
+    {
+     "url": "https://gigradar.io/blog/upwork-automation",
+     "paraphrase": "Says job monitoring reads public job feeds without logging in, no browser automation or credential sharing; cites a November 2025 Hacker News case of an account restricted for a search-filter extension.",
+     "how_seen": "page-read",
+     "source_date": "2026 (shown as 10/4/2026)",
+     "source_name": "GigRadar blog"
+    },
+    {
+     "url": "https://gigradar.io/blog/upwork-auto-bidding-bot",
+     "paraphrase": "Explains the Business Manager model: proposals are submitted from GigRadar's BM account, not the agency's; cites r/Upwork and Hacker News suspension anecdotes.",
+     "how_seen": "page-read",
+     "source_date": "2026-04-24",
+     "source_name": "GigRadar blog"
+    },
+    {
+     "url": "https://www.trustpilot.com/review/gigradar.io?stars=2",
+     "paraphrase": "A reviewer says their 10-year Upwork account was blocked a few weeks after starting GigRadar, cannot say if GigRadar caused it, and was refused a refund of unused credits; GigRadar replied that Upwork decides restrictions and it saw no link to its product.",
+     "how_seen": "page-read",
+     "source_date": "2026-10-29 (reply 2026-11-01)",
+     "source_name": "Trustpilot"
+    },
+    {
+     "url": "https://www.trustpilot.com/review/gigradar.io?stars=1",
+     "paraphrase": "16 one-star reviews: charged after cancelling, about 600 Connects used in four days with poor results and a partial refund, slow delivery, unsolicited emails; company replies to each.",
+     "how_seen": "page-read",
+     "source_date": "2023-11 to 2026-12",
+     "source_name": "Trustpilot"
+    }
+   ]
+  },
+  {
+   "name": "Vollna",
+   "category": "Upwork job alerts, AI proposals and auto-bidding",
+   "website": "https://www.vollna.com/",
+   "plans_and_prices": "Read on the official pricing page on 2026-12-24. Manual plans (monthly only): Essential $39/month (5 job filters, 250 AI cover letters, 3,000 AI job-qualifier credits, 1 user; Slack/Discord, webhooks/Sheets and CRM/API are $10/month add-ons each); Professional $79/month (30 filters, 800 AI cover letters, 10 team members, API, Zapier/ClickUp/Pipedrive/Airtable). A Christmas promotion gave 50% off the first month ($19.50 / $39.50) until Dec 27. 14-day free trial on manual plans. Auto-bidding tiers: Auto 50 $59/month ($45/month billed yearly); Auto 150 $149 ($120); Auto 250 $230 ($185); Auto 400 $344 ($276); Auto 800+ $640 ($512). Upwork Connects are extra.",
+   "pricing_url": "https://www.vollna.com/pricing",
+   "price_checked": "page-read",
+   "what_it_does": "Filters new Upwork jobs with 30+ attributes, scores them with an 'AI Job Qualifier', sends instant alerts (email, Telegram, push, RSS, Slack, Discord, webhooks), drafts cover letters, tracks reply rates per profile, and on Auto-Bidding plans submits proposals 24/7. Chrome extension auto-fills proposals on Upwork pages.",
+   "how_it_gets_data": "Not disclosed. The FAQ only says Vollna 'monitors freelance sites' (Upwork.com, Guru.com, PeoplePerHour.com). It has a Chrome extension ('Upwork Copilot' by the owner of vollna.com) that highlights jobs and auto-fills proposals inside the user's Upwork tab. Auto-bidding uses 'real, verified' Upwork profiles that join the customer's agency as members (Business Manager model). It says it does not need the user's Upwork login. It also re-publishes jobs as RSS, the channel Upwork itself removed in August 2024. Compliance meaning: Upwork's policy article names 'job alert or watcher tools that scrape or run searches' and extensions that read or change Upwork pages as things that can trigger restrictions, and says it cannot approve exceptions; Vollna's site does not state ToS compliance, only that it is built to support the workflow 'around Upwork'.",
+   "strengths": "Clear public price list with a cheap entry point for alerts. Many alert channels and integrations (Zapier, Pipedrive, HubSpot, ClickUp, Sheets, MCP for Claude/ChatGPT). Useful reply-rate analytics and market insights. Trustpilot reviewers praise filters and fast support.",
+   "weaknesses": "Data source is not explained. Essential plan charges add-ons for Slack/webhooks/CRM. Auto-bidding is priced per proposal volume and gets expensive. One Trustpilot review (Sep 2026) alleged a double charge (vendor says they were card holds); one G2 reviewer called the UI outdated (search snippet). Depends on continued access to Upwork listings.",
+   "missing_features": "No native mobile app found. No Fiverr or direct-client sources. No invoices, contracts, e-signature, projects/time, or client portal. No full CRM (it pushes to other CRMs).",
+   "mobile_app": "None found (US App Store search on 2026-12-24 returned no Vollna app; web search found none). 'Push' notifications are listed but no store app was located.",
+   "countries_or_limits": "Upwork mainly; FAQ also lists Guru and PeoplePerHour. Developer listed as an EU trader on the Chrome Web Store.",
+   "public_numbers": "Vendor claims: '4,500+ freelancers and agencies', '33,241 proposals sent in the last 30 days', '15M+ Upwork jobs processed', '9,000+ hires in the last 12 months', '800+' community members (https://www.vollna.com/). Chrome Web Store: about 6,000 users, 4.8 from 44 ratings (read 2026-12-24). Trustpilot: 4.6, 34 reviews (read 2026-12-24). Funding/revenue: not found.",
+   "sources": [
+    {
+     "url": "https://www.vollna.com/pricing",
+     "paraphrase": "Essential $39/mo, Professional $79/mo, Auto-bidding $59 to $640/mo by proposal volume with yearly discounts; feature comparison table.",
+     "how_seen": "page-read",
+     "source_date": "live page read 2026-12-24",
+     "source_name": "Vollna pricing page"
+    },
+    {
+     "url": "https://www.vollna.com/faq",
+     "paraphrase": "Says jobs come from Upwork, Guru and PeoplePerHour and that Vollna monitors freelance sites; does not explain the method or Upwork's permission.",
+     "how_seen": "page-read",
+     "source_date": "live page read 2026-12-24",
+     "source_name": "Vollna FAQ"
+    },
+    {
+     "url": "https://www.vollna.com/",
+     "paraphrase": "Auto-bidding uses verified Upwork profiles that join the client's agency; no Upwork credentials needed; user-count claims.",
+     "how_seen": "page-read",
+     "source_date": "live page read 2026-12-24",
+     "source_name": "Vollna homepage"
+    },
+    {
+     "url": "https://chromewebstore.google.com/detail/ogkpippnjeanpefmaahcmokejkaeipjo",
+     "paraphrase": "Extension 'Upwork Copilot - AI Proposals, Filters, Instant Alerts, auto-bidding': about 6K users, 4.8 from 44 ratings, by the owner of vollna.com, not affiliated with Upwork.",
+     "how_seen": "page-read",
+     "source_date": "updated 2026-12-24",
+     "source_name": "Chrome Web Store"
+    },
+    {
+     "url": "https://www.trustpilot.com/review/vollna.com",
+     "paraphrase": "TrustScore 4.6 from 34 reviews; praise for filters, auto-bidding and support; one billing dispute in Sep 2026.",
+     "how_seen": "page-read",
+     "source_date": "reviews 2025-12 to 2026-11",
+     "source_name": "Trustpilot"
+    }
+   ]
+  },
+  {
+   "name": "Upwex",
+   "category": "Upwork Chrome extension: job scoring, AI cover letters, auto-bidding",
+   "website": "https://upwex.io/",
+   "plans_and_prices": "Read on the official pricing page on 2026-12-24. One plan, 'Flex': $7.99/month or $89.99/year (about 6% less), per seat, 50 AI credits per seat per month (1 credit = one cover letter or one job-fit analysis). Users can connect their own OpenRouter AI key to remove the credit cap. Extra credit packs available (prices not shown). 7-day free trial with 20 credits, no card. Note: a competitor page (UpHunt, dated 03/08/2026) listed older Upwex tiers Lite $9.99, Pro $19.99, Max $49, so pricing was cut and simplified during 2026.",
+   "pricing_url": "https://upwex.io/pricing",
+   "price_checked": "page-read",
+   "what_it_does": "Runs inside the user's Upwork tab: 'Check Fit' job score 0-100 with red flags, AI cover letters and screening answers, one-click proposal autofill, an Auto-Bidding scanner that submits proposals, 29-point profile audit, analytics, Pipedrive CRM sync from Upwork chats.",
+   "how_it_gets_data": "Browser extension reading Upwork pages in the user's own logged-in session, using the user's cookies in the tab (vendor security page). Auto-bidding scans the Upwork feed every 2-10 minutes and submits from the user's session with 'human-like delays of 300 to 3000 ms'. Compliance meaning: this is the highest direct-risk design because every automated action is tied to the user's own account. Upwex's security page argues that Upwork's Terms do not explicitly prohibit browser-side automation and says the risk is the user's to accept; Upwork's own help article says the opposite in practice: browser extensions that read or change Upwork pages, automate actions, or send requests in the background can trigger a restriction or block, with no exceptions.",
+   "strengths": "Very cheap. 0-100 fit score with reasons is close to the product-under-study's scoring idea. Bring-your-own AI key. Team seats. Works where the freelancer already is (Upwork page).",
+   "weaknesses": "Account-risk exposure as above. Chromium desktop browsers only. Site says '4.8 on Chrome Web Store' but the store page read on 2026-12-24 shows 4.4 from 22 ratings and about 1,000 users. Native CRM sync is Pipedrive only.",
+   "missing_features": "No mobile app. Upwork only. No invoices, contracts, e-signature, projects/time, client portal. No lead inbox for non-Upwork sources.",
+   "mobile_app": "None (browser extension for Chrome, Edge, Brave, Opera, Arc).",
+   "countries_or_limits": "Upwork only; desktop Chromium browsers only. Developer listed in Zaporizhzhia, Ukraine (Chrome Web Store).",
+   "public_numbers": "Chrome Web Store: 1,000+ users, 4.4 from 22 ratings, version 4.1.3 updated 2026-11-11. No user count on the vendor site. Funding/revenue: not found.",
+   "sources": [
+    {
+     "url": "https://upwex.io/pricing",
+     "paraphrase": "Single Flex plan at $7.99/month or $89.99/year with 50 AI credits per seat; own OpenRouter key removes limits; 7-day trial.",
+     "how_seen": "page-read",
+     "source_date": "live page read 2026-12-24",
+     "source_name": "Upwex pricing page"
+    },
+    {
+     "url": "https://upwex.io/security",
+     "paraphrase": "Extension acts inside the user's tab with the user's cookies; auto-bid submits from the user's session with human-like delays; claims Upwork terms do not explicitly ban browser-side automation; says risk is the user's.",
+     "how_seen": "page-read",
+     "source_date": "live page read 2026-12-24",
+     "source_name": "Upwex security page"
+    },
+    {
+     "url": "https://chromewebstore.google.com/detail/upwex-ai-tools-for-upwork/pmipgiahphnifpajbfnpahjfkanpfabf",
+     "paraphrase": "About 1,000 users, 4.4 from 22 ratings, developer in Ukraine, updated 2026-11-11.",
+     "how_seen": "page-read",
+     "source_date": "2026-11-11",
+     "source_name": "Chrome Web Store"
+    },
+    {
+     "url": "https://uphunt.io/blog/best-upwork-tools-2026",
+     "paraphrase": "Competitor comparison listing older Upwex tiers ($9.99/$19.99/$49) and saying extension automation is attributable to the user's own account.",
+     "how_seen": "page-read",
+     "source_date": "about 2026-08 (pricing check dated 03/08/2026)",
+     "source_name": "UpHunt blog (competitor)"
+    }
+   ]
+  },
+  {
+   "name": "UpHunt",
+   "category": "Upwork AI job feed, scoring and auto-apply",
+   "website": "https://uphunt.io/",
+   "plans_and_prices": "Read on the official homepage on 2026-12-24 (the /pricing URL returns 404). Free trial: $0 for 7 days, no card, 20 free apply credits. Pro: $27/month (unlimited AI job feeds, Slack/Telegram alerts, 'auto-apply via the official Upwork API'). 'Business developer in your agency' option: $89/month with Pro included (the blog says 50 applies included). Done-for-you for agencies: price on request. No annual prices shown. Connects are extra.",
+   "pricing_url": "https://uphunt.io/",
+   "price_checked": "page-read",
+   "what_it_does": "Creates a feed per service, gives each job a fit score and a client score (out of 10) with reasons, writes a proposal in the user's voice, sends alerts to Slack/Telegram/webhooks, and can apply for the user. Has its own read-only MCP server for Claude/Cursor and publishes Upwork job datasets and studies.",
+   "how_it_gets_data": "Vendor claim: 'Works through Upwork's official API', 'We never see your password', 'You decide what gets sent'. But its own blog says auto-applies are sent by a managed business developer who joins the customer's Agency Plus, and it does not explain where its continuous job feed comes from. Upwork's help article on requesting an API key (updated 2026-10-28) says the API is for personal and internal use only and that commercial use is not supported, so the 'official API' claim could not be confirmed from Upwork's side. Upwork's policy also says an API key does not allow background polling that resembles scraping.",
+   "strengths": "Low price with a no-card trial. Client-quality score (does this client actually hire) is a useful idea: their study says about 60% of postings close with no hire (vendor data). Good data-driven content. Human approval before sending is the default message.",
+   "weaknesses": "Mixed messages on how it accesses Upwork (API vs agency business developer). Upwork only. Testimonials are unverified first-name quotes. Competitor comparisons on its site are partly out of date (e.g. it still says GigRadar has no public price).",
+   "missing_features": "No mobile app. No CRM pipeline, invoices, contracts, e-signature, projects/time or client portal. No non-Upwork sources.",
+   "mobile_app": "None mentioned; alerts via Slack and Telegram.",
+   "countries_or_limits": "Upwork only. Auto-apply needs an Upwork Agency Plus setup according to its blog.",
+   "public_numbers": "No user count. Site shows '1,987,376 Upwork jobs tracked' and a study of 388,839 jobs (job counts, not users). Funding/revenue: not found.",
+   "sources": [
+    {
+     "url": "https://uphunt.io/",
+     "paraphrase": "Pro $27/mo, 7-day free trial with 20 sends, $89/mo business-developer option, claims official Upwork API and that it never sees the password.",
+     "how_seen": "page-read",
+     "source_date": "live page read 2026-12-24 (comparison table 'checked 28/11/2026')",
+     "source_name": "UpHunt homepage"
+    },
+    {
+     "url": "https://uphunt.io/blog/best-upwork-tools-2026",
+     "paraphrase": "Says a managed business developer joins your Agency Plus and applies go out from that managed account; Auto-Apply $89/mo with 50 applies.",
+     "how_seen": "page-read",
+     "source_date": "about 2026-08",
+     "source_name": "UpHunt blog"
+    },
+    {
+     "url": "https://uphunt.io/blog/upwork-mcp-job-discovery-gap-2026",
+     "paraphrase": "Reports that Upwork's MCP launched August 2026, only accepts allow-listed AI clients, and that the API & MCP terms do not authorize continuous monitoring of job listings (vendor's reading of the terms).",
+     "how_seen": "page-read",
+     "source_date": "about 2026-08",
+     "source_name": "UpHunt blog"
+    },
+    {
+     "url": "https://support.upwork.com/hc/en-us/articles/115015857647-How-to-request-an-API-key-from-Upwork",
+     "paraphrase": "Upwork: API keys need $25,000 lifetime earnings or spend, 90% Job Success, verified identity; API is for personal and internal use only, commercial use is not supported; 40,000 requests per day limit.",
+     "how_seen": "page-read",
+     "source_date": "updated 2026-10-28",
+     "source_name": "Upwork Help Center"
+    }
+   ]
+  },
+  {
+   "name": "PouncerAI",
+   "category": "Upwork AI proposal Chrome extension (appears discontinued)",
+   "website": "https://pouncer.ai/",
+   "plans_and_prices": "No current pricing: on 2026-12-24 pouncer.ai redirected (HTTP 302) to a Sedo domain-for-sale page. Historic only: a January 2025 press release said three subscription tiers starting at $16/month with a 14-day free trial. Third-party directories show other old figures (not confirmed).",
+   "pricing_url": "https://pouncer.ai/pouncerai-pricing",
+   "price_checked": "not found",
+   "what_it_does": "Was a Chrome extension that scanned Upwork job posts in real time, sent instant alerts, and wrote AI proposals; also marketed an Upwork profile optimizer (Product Hunt listing).",
+   "how_it_gets_data": "Per its press release: a Chrome extension scanning Upwork postings in real time (so reading pages in the user's browser). That is the extension type Upwork's 2025 policy article lists as able to trigger account restrictions.",
+   "strengths": "Was simple and cheap; fast alerts.",
+   "weaknesses": "Website domain is now parked for sale, so the product looks dead or abandoned (no shutdown notice found; not confirmed by the company). Shows how fragile single-feature Upwork extensions are.",
+   "missing_features": "Everything beyond alerts and cover letters (no CRM, invoices, mobile app, multi-source).",
+   "mobile_app": "None found.",
+   "countries_or_limits": "Upwork only. Company described as Dallas-based, founded 2024.",
+   "public_numbers": "None found. Press release described it as venture-backed (amount not stated).",
+   "sources": [
+    {
+     "url": "https://pouncer.ai/",
+     "paraphrase": "Domain returns a 302 redirect to a Sedo page offering the domain pouncer.ai for sale.",
+     "how_seen": "page-read",
+     "source_date": "checked 2026-12-24",
+     "source_name": "pouncer.ai (HTTP check)"
+    },
+    {
+     "url": "https://www.prnewswire.com/news-releases/how-pouncerai-helps-freelancers-stand-out-on-upworkand-reclaim-hours-every-week-302344743.html",
+     "paraphrase": "Promotional release: Chrome extension scanning Upwork jobs with instant alerts and AI proposals; 14-day trial; tiers from $16/month; founded 2024 in Dallas.",
+     "how_seen": "page-read",
+     "source_date": "2025-01-08",
+     "source_name": "PR Newswire (vendor press release)"
+    }
+   ]
+  },
+  {
+   "name": "Proposal Genie (and other standalone AI cover-letter generators)",
+   "category": "AI proposal / cover-letter generators",
+   "website": "https://proposalgenie.ai/",
+   "plans_and_prices": "Proposal Genie: no current pricing; on 2026-12-24 proposalgenie.ai showed a Namecheap 'Domain registration has expired' page. Third-party listings (not confirmed, mutually inconsistent) mention a free tier and paid from $4.99 to about $9/month. AiProposer.com: its /pricing page returns HTTP 410 Gone and the site is now a content/calculator site, not a product. Vibeworker.com: domain redirects to a Sedo for-sale page. Long tail of small Chrome extensions (example UpKit: Upwork Job Alerts): price not stated on the store page; another (ProposaFast) lists 5 free proposals per day, Pro price not seen.",
+   "pricing_url": "https://proposalgenie.ai/",
+   "price_checked": "not found",
+   "what_it_does": "Generate a cover letter from a job post (pasted or read from the open Upwork/Freelancer.com page) plus the freelancer's profile. Some extensions add job alerts and scoring.",
+   "how_it_gets_data": "Typically a Chrome extension reading the job page the user has open, or user paste. Example UpKit says it checks the Upwork job feed every 1-4 minutes even when the user is on another tab and does not auto-submit; background checking is exactly what Upwork's policy lists as risky ('any tool that sends requests to Upwork when the tab is idle or in the background'). Paste-only generators do not touch Upwork and are compliant.",
+   "strengths": "Cheap or free; quick first draft.",
+   "weaknesses": "High churn: Proposal Genie (domain expired), PouncerAI and Vibeworker (domains for sale) and AiProposer (pricing page gone) were all dead or pivoted when checked on 2026-12-24. Tiny user bases (UpKit 169 users; some extensions show 3-5 users). Now squeezed by Upwork's own Uma, by ChatGPT/Claude, and by Upwork's official MCP connector.",
+   "missing_features": "No pipeline, CRM, invoices, contracts, mobile app, or multi-source inbox. Usually no grounding in the user's real portfolio beyond a pasted bio.",
+   "mobile_app": "None found.",
+   "countries_or_limits": "Mostly Upwork; Proposal Genie was described as also supporting Freelancer.com (third-party listing).",
+   "public_numbers": "UpKit: 169 users, 5.0 from 2 ratings (Chrome Web Store, updated 2026-10-14). Others: not found.",
+   "sources": [
+    {
+     "url": "https://proposalgenie.ai/",
+     "paraphrase": "Page shows a Namecheap notice that the domain registration has expired.",
+     "how_seen": "page-read",
+     "source_date": "checked 2026-12-24",
+     "source_name": "proposalgenie.ai"
+    },
+    {
+     "url": "https://aisotools.com/pricing/proposal-genie",
+     "paraphrase": "Third-party listing saying Proposal Genie is freemium with paid from $4.99/month.",
+     "how_seen": "search-snippet only",
+     "source_date": "2026-08 (per snippet)",
+     "source_name": "aisotools directory"
+    },
+    {
+     "url": "https://aiproposer.com/",
+     "paraphrase": "Site now presents itself as articles and calculators about AI for freelancers; /pricing returns HTTP 410.",
+     "how_seen": "page-read",
+     "source_date": "checked 2026-12-24",
+     "source_name": "AiProposer"
+    },
+    {
+     "url": "https://chromewebstore.google.com/detail/upkit-upwork-job-alerts/acbkkgnlakpgbpabjcfognhkkemongkd",
+     "paraphrase": "UpKit: 169 users; checks the Upwork job feed every 1-4 minutes including in the background; generates drafts only, does not auto-submit.",
+     "how_seen": "page-read",
+     "source_date": "updated 2026-10-14",
+     "source_name": "Chrome Web Store"
+    }
+   ]
+  },
+  {
+   "name": "GigUp",
+   "category": "Upwork AI job tracker and alerts (no auto-apply)",
+   "website": "https://giguphq.com/",
+   "plans_and_prices": "Read on the official homepage pricing section on 2026-12-24 (the /pricing URL returns 404). Basic $9/month (1 AI job tracker, up to 25 alerts/day); Pro $29/month (3 trackers, 100 alerts/day); Agency $99/month (10 trackers, 500 alerts/day). Monthly only; all plans include match scores, AI proposal drafts, email/Telegram/Slack alerts.",
+   "pricing_url": "https://giguphq.com/",
+   "price_checked": "page-read",
+   "what_it_does": "User pastes their public Upwork profile link and an Upwork search link; GigUp watches that search 24/7, gives each job a match % with a plain explanation (skills, budget, client), alerts the user, drafts a proposal, and the user applies manually on Upwork. Has MCP and REST API.",
+   "how_it_gets_data": "'Public data only - no Upwork password - no auto-apply': it monitors the public Upwork search URL the user provides, from GigUp's servers. Meaning: nothing runs in the user's logged-in account, so the user's own account exposure is low; but server-side monitoring of Upwork search pages is still automated collection that Upwork's terms and policy treat as scraping unless permitted, so the vendor carries a service-continuity risk (my inference; Upwork permission not confirmed).",
+   "strengths": "Closest to the product-under-study's compliance stance (human applies, explained match score). Cheap. Honest messaging.",
+   "weaknesses": "Small (vendor says 1.1K freelancers). Upwork only. Still depends on reading Upwork listings. Publishes many self-serving comparison articles.",
+   "missing_features": "No mobile app, no CRM pipeline, no follow-ups, invoices, contracts, e-signature, projects/time, client portal, no other lead sources.",
+   "mobile_app": "None mentioned.",
+   "countries_or_limits": "Upwork only.",
+   "public_numbers": "Vendor claims: 1.4M+ jobs processed, 151.5K+ alerts sent, 1.1K freelancers joined (https://giguphq.com/).",
+   "sources": [
+    {
+     "url": "https://giguphq.com/",
+     "paraphrase": "Plans $9/$29/$99 per month; public data only, no password, no auto-apply; user applies manually; 1.1K freelancers joined.",
+     "how_seen": "page-read",
+     "source_date": "live page read 2026-12-24",
+     "source_name": "GigUp homepage"
+    }
+   ]
+  },
+  {
+   "name": "SnipeWork",
+   "category": "Upwork job alerts, AI proposals, optional auto-bid",
+   "website": "https://snipework.com/",
+   "plans_and_prices": "Read on the official pricing page on 2026-12-24. Free $0 (job feed delayed 60 minutes, daily Telegram digest). Starter $15/month or $115/year (live feed, 10 AI proposals/day). Pro $29/month or $229/year (30 AI proposals/day, auto-bid up to 10/day with the user approving each one). Ultra $59/month or $469/year (unlimited AI proposals, optional fully automatic sending, send as agency). 7-day free trial on paid plans, no card.",
+   "pricing_url": "https://snipework.com/pricing",
+   "price_checked": "page-read",
+   "what_it_does": "Live Upwork job feed and instant Telegram/Slack/Discord alerts, AI proposal drafts with quality scoring, approve-and-send from Telegram, optional automatic sending within a daily limit.",
+   "how_it_gets_data": "Vendor claim: official Upwork API with OAuth, no scraping, no password; scans every minute. Not confirmed by Upwork: Upwork's help page says the API is for personal/internal use only (commercial use not supported) and that API users can be flagged for background polling or for use outside the approved scope. Fully automatic sending (Ultra) conflicts with the spirit of Upwork's 'no spamming proposals' rule.",
+   "strengths": "Free tier and low prices; human-approval default; Telegram-first flow works well on phones.",
+   "weaknesses": "Upwork only; reliance on an API whose commercial use Upwork says it does not support; no user numbers published.",
+   "missing_features": "No native mobile app, no CRM, invoices, contracts, e-signature, projects, client portal, multi-source inbox.",
+   "mobile_app": "None mentioned (uses Telegram, Slack, Discord).",
+   "countries_or_limits": "Upwork only.",
+   "public_numbers": "Not found.",
+   "sources": [
+    {
+     "url": "https://snipework.com/pricing",
+     "paraphrase": "Free, Starter $15, Pro $29, Ultra $59 per month with annual options; says it uses the official Upwork API and never asks for the Upwork password; auto-bid needs approval except optional automatic mode on Ultra.",
+     "how_seen": "page-read",
+     "source_date": "live page read 2026-12-24",
+     "source_name": "SnipeWork pricing page"
+    },
+    {
+     "url": "https://snipework.com/blog/upwork-job-scanner-2026",
+     "paraphrase": "Says SnipeWork uses an Upwork-authorized OAuth integration and scans every minute; repeats an r/Upwork anecdote of a permanent suspension for 'bots/automation' without linking the thread.",
+     "how_seen": "page-read",
+     "source_date": "2026-04-19",
+     "source_name": "SnipeWork blog"
+    }
+   ]
+  },
+  {
+   "name": "GetMany",
+   "category": "Upwork agency auto-bidding platform",
+   "website": "https://getmany.com/",
+   "plans_and_prices": "Read on the official pricing page on 2026-12-24. Easy Start $149/month, month to month (5 job scans, 125 credits). Growth $349/month on a 6-month contract or $279/month billed $3,350/year. Scale $499/month (6-month) or $399/month billed $4,790/year. Maximum $1,200/month (6-month) or $960/month billed $11,520/year. 3-month pilots from $1,047 per quarter. Extra seats $39-$69. Connects extra.",
+   "pricing_url": "https://getmany.com/pricing",
+   "price_checked": "page-read",
+   "what_it_does": "Scan-and-bid automation for Upwork agencies: AI decision maker, cover-letter builder, auto-reply, automatic Connects purchasing, master inbox, 'Getmany Upwork CRM', A/B tests, analytics, CRM integrations (Pipedrive, HubSpot, Salesforce on higher plans).",
+   "how_it_gets_data": "Not stated on the pricing page; plans include a number of 'direct Upwork connections'. A competitor (UpHunt) says it uses the official API and sends from the customer's own connection; not confirmed. Auto-bidding and auto-reply are automated actions under Upwork's bot policy.",
+   "strengths": "Deep agency feature set; integrations with mainstream CRMs.",
+   "weaknesses": "High price and 6-12 month contracts; Upwork only; access method not transparent.",
+   "missing_features": "No mobile app found, no invoicing/contracts/e-signature/client portal, no non-Upwork sources.",
+   "mobile_app": "None mentioned.",
+   "countries_or_limits": "Upwork only; agency-focused.",
+   "public_numbers": "Vendor claims: 'Trusted by 300+ agencies worldwide' and 'Join 127,000+ other users' (https://getmany.com/pricing).",
+   "sources": [
+    {
+     "url": "https://getmany.com/pricing",
+     "paraphrase": "Plans from $149/month to $1,200/month with 6 or 12 month contracts; features and user-count claims; states it is independent of Upwork.",
+     "how_seen": "page-read",
+     "source_date": "live page read 2026-12-24",
+     "source_name": "GetMany pricing page"
+    }
+   ]
+  },
+  {
+   "name": "Lancer and JobAlerts.dev (smaller Upwork tools)",
+   "category": "Upwork auto-apply agent / Upwork alerts with AI research",
+   "website": "https://lancer.app/",
+   "plans_and_prices": "Lancer (read 2026-12-24): Pay-Per-Lead $149/month or $299/quarter; Unlimited $499/month or $999/quarter. JobAlerts.dev (upworkalerts.com now redirects here; read 2026-12-24): Pro $20/month (150 credits, about 75 jobs), Max $75/month (750 credits); 7-day trial, card required.",
+   "pricing_url": "https://lancer.app/",
+   "price_checked": "page-read",
+   "what_it_does": "Lancer: AI agent that finds Upwork jobs and submits personalised proposals automatically, with optional manual approval through Discord/Slack. JobAlerts.dev: Upwork alerts by email/Slack plus AI research on each job and a proposal writer usable inside Claude or ChatGPT; user applies manually.",
+   "how_it_gets_data": "Neither page explains how Upwork jobs are obtained (not confirmed). Lancer's auto-apply is automated submission; JobAlerts.dev is alert-and-draft only.",
+   "strengths": "Lancer: approve from phone via chat apps. JobAlerts.dev: simple, works inside the user's existing AI assistant.",
+   "weaknesses": "Upwork only; opaque data access; Lancer is expensive; small user bases.",
+   "missing_features": "No mobile app, CRM, invoices, contracts, portal, or other lead sources.",
+   "mobile_app": "None mentioned for either.",
+   "countries_or_limits": "Upwork only.",
+   "public_numbers": "Lancer vendor claims: 'Trusted by 400+ freelancers and agencies'; 2,884 client conversations started in the last 30 days. JobAlerts.dev: none.",
+   "sources": [
+    {
+     "url": "https://lancer.app/",
+     "paraphrase": "AI agent that finds jobs and submits proposals; $149/month or $499/month plans; 400+ users claim.",
+     "how_seen": "page-read",
+     "source_date": "live page read 2026-12-24",
+     "source_name": "Lancer homepage"
+    },
+    {
+     "url": "https://jobalerts.dev/",
+     "paraphrase": "Pro $20/month and Max $75/month with credits for job research and proposal drafts; email and Slack alerts; Upwork only.",
+     "how_seen": "page-read",
+     "source_date": "live page read 2026-12-24",
+     "source_name": "JobAlerts.dev"
+    }
+   ]
+  },
+  {
+   "name": "Upwork native tools (Freelancer Plus, Uma, Boosted Proposals, Connects, MCP)",
+   "category": "Marketplace's own features",
+   "website": "https://www.upwork.com/",
+   "plans_and_prices": "Freelancer Basic: free, with about 10 Uma messages per week (Upwork help, page-read). Freelancer Plus: $19.99/month on the web (Upwork's own resource pages via search snippet, and a GigRadar blog dated 5/5/2026 page-read; Upwork's help article does not print the price and says to check it in-account); about $27/month if bought through the Apple App Store (Upwork page via search snippet). Includes 100 Connects/month, instant job alerts, proposal and competitor-bid insights, 0% fee on Direct Contracts, full Uma access, custom profile URL, hide earnings (page-read). Agency Plus: about $20/month, no free Connects (GigRadar blog; not confirmed on an Upwork page). Connects: $0.15 each, bundles often start at 100, expire after one year (page-read, updated 2026-12-17). Proposal cost in Connects is dynamic per job. Boosted Proposals: optional auction bid in extra Connects for one of the top four slots; charged at the end of the auction (page-read). Upwork MCP server for AI agents: no extra cost (search snippet of Upwork investor release).",
+   "pricing_url": "https://support.upwork.com/hc/en-us/articles/211062888-What-is-Freelancer-Plus",
+   "price_checked": "search-snippet only",
+   "what_it_does": "Job feed with saved searches, recommended jobs, job-digest emails (Rising Talent/Top Rated), instant job alerts by email and mobile app (Plus only, based on past proposals), AI tips while writing a proposal, Uma AI assistant, boosted proposals/profile/messages, proposal insights. Since about August-September 2026, an official MCP server lets ChatGPT, Claude and similar agents search jobs, draft a proposal and submit it after the user explicitly confirms.",
+   "how_it_gets_data": "First-party. Key platform changes: (1) RSS job feeds were switched off after 20 August 2024; Upwork points to saved searches, notification settings, job-digest emails and recommended jobs instead. (2) A help article created 2025-07-28 defines bots as any script, browser extension or third-party service that automatically sends requests, collects data, or acts faster than a human; lists job-alert/watcher extensions, auto-refresh, page monitors and background-request tools as triggers for restriction or permanent block; says no exceptions for productivity tools. (3) API keys: need $25,000 lifetime earnings/spend, 90%+ Job Success, verified identity; 'personal and internal use only - commercial use isn't supported' (article updated 2026-10-28), while an older article (updated Jan 2024) said commercial use only for select partners with written permission; OAuth1 keys no longer supported. (4) MCP: rate-limited (search 15/min, 150/hour, 750/day; proposals and offers 20/min, 60/hour, 150/day); third-party vendor testing says only allow-listed AI clients can register and that the API & MCP terms do not allow continuous monitoring of listings (vendor reading, not confirmed on Upwork's legal page).",
+   "strengths": "Zero account risk; cheapest serious option ($19.99 includes about $15 worth of Connects); instant alerts arrive by email and push, which the product-under-study can accept as forwarded emails or shared links; official mobile app; official MCP makes generic AI assistants a compliant proposal helper.",
+   "weaknesses": "Alerts cannot be filtered much (based on past proposals, hourly/fixed and minimum rate only). Uma is generic and limited on the free plan. No cross-platform view, no real CRM, nothing after the contract except Upwork's own workroom. Rising Connects cost per proposal is a common complaint in vendor blogs (not independently measured).",
+   "missing_features": "No multi-source inbox, no lead scoring with reasons across platforms, no follow-up reminders for leads, no own-brand proposals/contracts/e-signature, no invoices for off-platform clients, no client portal outside Upwork.",
+   "mobile_app": "Yes. iOS 'Upwork': 4.64 from 72,602 ratings (US App Store lookup 2026-12-24). Google Play 'Upwork for Freelancers': 10M+ downloads; rating reported as 4.0 by one mirror and 3.5 by a November 2026 article (search snippet; not confirmed).",
+   "countries_or_limits": "Global, subject to Upwork's country and identity-verification rules. Buying Connects is web-only (not in the mobile app).",
+   "public_numbers": "Not researched in depth here. A news snippet says Upwork cut its 2026 full-year forecast citing AI pressure (https://thenextweb.com/news/upwork-q2-2026-ai-disruption-guidance-cut; search-snippet only).",
+   "sources": [
+    {
+     "url": "https://support.upwork.com/hc/en-us/articles/43342677368467-Use-bots-and-other-automation-properly",
+     "paraphrase": "Defines bots to include browser extensions and third-party services; unapproved automation leads to temporary restriction or permanent block; lists job-alert watcher tools and background-request extensions; no exceptions; API key holders can still be flagged; even with a key, spamming proposals and scraping are off-limits.",
+     "how_seen": "page-read",
+     "source_date": "created 2025-07-28, updated 2026-11-02",
+     "source_name": "Upwork Help Center (read via help-center API)"
+    },
+    {
+     "url": "https://support.upwork.com/hc/en-us/articles/52052528243731-RSS-deprecation",
+     "paraphrase": "Upwork discontinued RSS feeds after August 20, 2024 and recommends saved searches, notification settings, job-digest emails and recommended jobs.",
+     "how_seen": "page-read",
+     "source_date": "updated 2026-09-11",
+     "source_name": "Upwork Help Center"
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=41174888",
+     "paraphrase": "A freelancer posts Upwork's email saying RSS feeds end on August 20 and suggesting saved searches; says they used RSS to filter jobs and will have to consider scraping.",
+     "how_seen": "page-read",
+     "source_date": "2024-08-06",
+     "source_name": "Hacker News"
+    },
+    {
+     "url": "https://support.upwork.com/hc/en-us/articles/115015857647-How-to-request-an-API-key-from-Upwork",
+     "paraphrase": "API key eligibility ($25,000 lifetime, 90% JSS, ID verified, 40,000 requests/day); API is for personal and internal use only; commercial use is not supported; no sandbox.",
+     "how_seen": "page-read",
+     "source_date": "updated 2026-10-28",
+     "source_name": "Upwork Help Center"
+    },
+    {
+     "url": "https://support.upwork.com/hc/en-us/articles/17995890765459--Commercial-API-use",
+     "paraphrase": "Older article: the API is available for commercial use only to select commercial partners with prior written permission (partnerships@upwork.com).",
+     "how_seen": "page-read",
+     "source_date": "updated 2024-01-15",
+     "source_name": "Upwork Help Center"
+    },
+    {
+     "url": "https://support.upwork.com/hc/en-us/articles/211062888-What-is-Freelancer-Plus",
+     "paraphrase": "Freelancer Plus gives 100 Connects a month, instant job alerts, proposal and client insights, 0% Direct Contract fee, full Uma access, profile tools; price is shown in-account.",
+     "how_seen": "page-read",
+     "source_date": "updated 2026-11-01",
+     "source_name": "Upwork Help Center"
+    },
+    {
+     "url": "https://www.upwork.com/resources/freelancer-plus-guide",
+     "paraphrase": "Upwork's guide says upgrading to Freelancer Plus costs $19.99 per month and gives 100 Connects (90 with the plan plus 10 free).",
+     "how_seen": "search-snippet only",
+     "source_date": "2026 (per search result)",
+     "source_name": "Upwork Resources"
+    },
+    {
+     "url": "https://support.upwork.com/hc/en-us/articles/211062898-About-Connects-costs-uses-balances-and-expiration",
+     "paraphrase": "Connects cost $0.15 each, sold in bundles, expire one year after issue; proposal cost in Connects can change while a job is live; misuse can lead to restriction.",
+     "how_seen": "page-read",
+     "source_date": "updated 2026-12-17",
+     "source_name": "Upwork Help Center"
+    },
+    {
+     "url": "https://support.upwork.com/hc/en-us/articles/36001273797907-How-to-get-instant-job-alerts",
+     "paraphrase": "Instant job alerts need Freelancer Plus, are based on jobs you proposed to before, and are sent by email and the mobile app; filters are limited to hourly/fixed and minimum rate.",
+     "how_seen": "page-read",
+     "source_date": "updated 2026-12-15",
+     "source_name": "Upwork Help Center"
+    },
+    {
+     "url": "https://support.upwork.com/hc/en-us/articles/22983791592595-How-to-use-Uma-Upwork-s-Mindful-AI-as-a-freelancer",
+     "paraphrase": "Basic members get about 10 Uma messages per week; Freelancer Plus and Agency Plus get full access.",
+     "how_seen": "page-read",
+     "source_date": "updated 2026-10-29",
+     "source_name": "Upwork Help Center"
+    },
+    {
+     "url": "https://support.upwork.com/hc/en-us/articles/4406395531795-How-to-boost-your-proposal",
+     "paraphrase": "Boosting is an optional Connects auction for the top four slots; boost Connects are charged at auction end; auction closes after seven days or first hire.",
+     "how_seen": "page-read",
+     "source_date": "updated 2026-11-03",
+     "source_name": "Upwork Help Center"
+    },
+    {
+     "url": "https://support.upwork.com/hc/en-us/articles/55446516654611-How-to-use-Upwork-with-AI-agents-through-MCP",
+     "paraphrase": "Upwork's MCP server connects supported AI agents to an Upwork account; an agent can draft a proposal but the user must review and explicitly confirm submission; use must follow the Upwork API and MCP Terms of Use.",
+     "how_seen": "page-read",
+     "source_date": "created 2026-09-15, updated 2026-10-28",
+     "source_name": "Upwork Help Center"
+    },
+    {
+     "url": "https://support.upwork.com/hc/en-us/articles/56577997707923-Rate-limits-for-Upwork-MCP",
+     "paraphrase": "MCP limits per user per minute/hour/day by category, e.g. search 15/150/750 and proposals/offers 20/60/150.",
+     "how_seen": "page-read",
+     "source_date": "updated 2026-10-29",
+     "source_name": "Upwork Help Center"
+    },
+    {
+     "url": "https://support.upwork.com/hc/en-us/articles/17652357074451-Guidelines-for-using-Google-Chrome-extensions",
+     "paraphrase": "Upwork does not screen or endorse any extension; users are responsible for ToS compliance; violations can mean temporary or permanent suspension.",
+     "how_seen": "page-read",
+     "source_date": "updated 2026-10-11",
+     "source_name": "Upwork Help Center"
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=45931298",
+     "paraphrase": "A user reports an 'Account Restricted: Upwork Policy Violation' email citing bots or scrapers after months of using an 'Upwork Search Enhancements' Chrome extension.",
+     "how_seen": "page-read",
+     "source_date": "2025-11-14",
+     "source_name": "Hacker News"
+    },
+    {
+     "url": "https://www.reddit.com/r/Upwork/comments/1m5l470/",
+     "paraphrase": "As described by GigRadar's blog (thread itself could not be opened): a freelancer was permanently suspended for 'bots/automation' he says he never used and was reinstated after about a week of appeals.",
+     "how_seen": "search-snippet only",
+     "source_date": "2025-07-21 (per GigRadar blog)",
+     "source_name": "r/Upwork (secondary citation)"
+    }
+   ]
+  },
+  {
+   "name": "Fiverr native tools (Seller Plus, Fiverr Go, Fiverr MCP)",
+   "category": "Marketplace's own features",
+   "website": "https://www.fiverr.com/",
+   "plans_and_prices": "Seller Plus (help article read 2026-12-24): Kickstart $15/month (new sellers without a level). Standard $25/month, $128 per half year, or $225/year (Level 1+). Premium $49/month, $250 per half year, or $441/year (Level 2+). Taxes extra. Fiverr Go at its February 2025 launch (TechCrunch): Personal AI Creation Model $25/month; Personal AI Assistant $29/month or included in Seller Plus Premium. Current Fiverr Go status not confirmed: a Fiverr help-centre snippet says the Personal Assistant 'is being discontinued' and the article ID no longer resolves through the help-centre API.",
+   "pricing_url": "https://help.fiverr.com/hc/en-us/articles/360017140717-Seller-Plus-Standard-and-Premium-Advanced-tools-for-business-growth",
+   "price_checked": "page-read",
+   "what_it_does": "Seller Plus: advanced analytics, keyword research, client activity insights, coupons and promotions, follow-up messages (10 or 20 per month), priority support, early payout and success manager on Premium, 'request to order'. Fiverr Go: AI trained on a seller's own work or chats. Fiverr MCP (help article created 2026-11-05): lets ChatGPT/Claude search freelancers, message them and manage orders; mostly client-side tools.",
+   "how_it_gets_data": "First-party. Fiverr is gig-based (buyers come to the seller) so there is no bidding feed to scrape; inbound inquiries and briefs live in the Fiverr inbox. For the product-under-study this means Fiverr leads must arrive by the user sharing/pasting or by notification emails, which involves no automation against Fiverr.",
+   "strengths": "Built into the seller dashboard; cheap; official app with very high rating; follow-up message quota and client insights are simple CRM-like aids.",
+   "weaknesses": "Tools only work inside Fiverr; tier depends on seller level; Fiverr Go seller features seem to be shrinking (not confirmed). Community post reported a Seller Plus price rise to $49 (search snippet).",
+   "missing_features": "No cross-platform inbox, no proposal drafting for other platforms, no contracts/invoices for off-platform clients, no lead scoring.",
+   "mobile_app": "Yes. iOS 'Fiverr - Freelance Services': 4.92 from 576,651 ratings (US App Store search 2026-12-24).",
+   "countries_or_limits": "Global; Seller Plus tiers gated by seller level.",
+   "public_numbers": "Not researched in depth. News snippets: Fiverr cut about 250 jobs (about 30%) in an 'AI-first' restructuring and guided 2026 revenue down 3-12% (search-snippet only: https://finance.yahoo.com/news/fiverr-international-ltd-q4-2025-173206622.html).",
+   "sources": [
+    {
+     "url": "https://help.fiverr.com/hc/en-us/articles/360017140717-Seller-Plus-Standard-and-Premium-Advanced-tools-for-business-growth",
+     "paraphrase": "Standard $25/month and Premium $49/month with half-year ($128/$250) and yearly ($225/$441) options; feature comparison including follow-up messages and coupons.",
+     "how_seen": "page-read",
+     "source_date": "updated 2026-12-24",
+     "source_name": "Fiverr Help Center (read via help-center API)"
+    },
+    {
+     "url": "https://help.fiverr.com/hc/en-us/articles/27291415082257-Seller-Plus-Kickstart-Start-your-freelance-journey-strong",
+     "paraphrase": "Kickstart is a $15 monthly subscription for new sellers without a level.",
+     "how_seen": "page-read",
+     "source_date": "updated 2026-12-24",
+     "source_name": "Fiverr Help Center"
+    },
+    {
+     "url": "https://techcrunch.com/2025/02/18/fiverr-wants-gig-workers-to-offload-some-of-their-work-to-ai",
+     "paraphrase": "Fiverr Go launch: Personal AI Creation Model $25/month; Personal AI Assistant $29/month or included with Seller Plus Premium; limited to vetted sellers at launch.",
+     "how_seen": "page-read",
+     "source_date": "2025-02-18",
+     "source_name": "TechCrunch"
+    },
+    {
+     "url": "https://help.fiverr.com/hc/en-us/articles/32545737221649-Personal-Assistant-for-freelancers",
+     "paraphrase": "Help article says Fiverr is prioritising direct communication and the Personal Assistant is being discontinued (no date seen).",
+     "how_seen": "search-snippet only",
+     "source_date": "not shown",
+     "source_name": "Fiverr Help Center"
+    },
+    {
+     "url": "https://help.fiverr.com/hc/en-us/articles/52715474121361-Using-Fiverr-MCP-in-your-AI-agent",
+     "paraphrase": "Fiverr MCP lets AI agents search the marketplace, compare freelancers, message and manage orders; most tools are for clients; free connector.",
+     "how_seen": "page-read",
+     "source_date": "created 2026-11-05, updated 2026-12-19",
+     "source_name": "Fiverr Help Center"
+    }
+   ]
+  },
+  {
+   "name": "Freelancer.com memberships",
+   "category": "Marketplace's own features",
+   "website": "https://www.freelancer.com/",
+   "plans_and_prices": "Read on the official membership page on 2026-12-24 (USD). Free: 6 bids/month (third-party snippet; not on the page read). Basic $4.99/month, or $4.50/month billed $54/year (50 bids). Plus $9.99/month with a free 1-month trial (100 bids). Professional $49/month, or $39.90/month billed $478.80/year (300 bids). Premier $99/month, or $79.90/month billed $958.80/year (1,500 bids). Fees: freelancer pays 10% or $5 (whichever is greater) per project; 15% on Preferred Freelancer/Recruiter projects (fees page).",
+   "pricing_url": "https://www.freelancer.com/membership",
+   "price_checked": "page-read",
+   "what_it_does": "More bids, more skills, bid insights, client engagement indicators, external invoicing quota, free sealed/NDA projects, daily withdrawals. The site also promotes a public 'Freelancer API'.",
+   "how_it_gets_data": "First-party. The site links a 'Freelancer API' for developers; whether it permits commercial job-listing use by a third-party app was not checked (not confirmed). Third-party scrapers exist on Apify (search snippet).",
+   "strengths": "Cheap tiers; bid insights on Professional; a public API exists (possible compliant job source to investigate).",
+   "weaknesses": "Bid-quota model pushes volume bidding; higher fees on preferred projects; no AI proposal help seen on the membership page.",
+   "missing_features": "No cross-platform inbox, CRM, contracts/e-signature for off-platform work, or client portal.",
+   "mobile_app": "Yes. iOS 'Freelancer - Hire & Find Jobs': 4.68 from 4,888 ratings (US App Store search 2026-12-24).",
+   "countries_or_limits": "Global; prices vary by currency.",
+   "public_numbers": "Not researched.",
+   "sources": [
+    {
+     "url": "https://www.freelancer.com/membership",
+     "paraphrase": "Basic $4.99, Plus $9.99, Professional $49, Premier $99 per month with annual discounts and bid quotas 50/100/300/1,500.",
+     "how_seen": "page-read",
+     "source_date": "live page read 2026-12-24",
+     "source_name": "Freelancer.com membership page"
+    },
+    {
+     "url": "https://www.freelancer.com/feesandcharges",
+     "paraphrase": "Freelancer project fee 10% or $5, 15% for Preferred Freelancer/Recruiter projects; free to sign up and bid.",
+     "how_seen": "page-read",
+     "source_date": "live page read 2026-12-24",
+     "source_name": "Freelancer.com fees page"
+    }
+   ]
+  },
+  {
+   "name": "LinkedIn Sales Navigator / LinkedIn Premium Business",
+   "category": "Substitute: outbound prospecting for agencies",
+   "website": "https://business.linkedin.com/sell/sales-navigator",
+   "plans_and_prices": "Sales Navigator (official compare page read 2026-12-24, per licence): Core US$119.99/month or US$1,079.88/year; Advanced US$159.99/month or US$1,799.88/year; Advanced Plus custom quote. 50 InMail credits/month shown. Premium Business: official page read shows no price; third-party sites say about US$59.99/month or about $47.99/month billed annually, with 15 InMail credits/month (search-snippet only).",
+   "pricing_url": "https://business.linkedin.com/sell/sales-navigator/compare-plans",
+   "price_checked": "page-read",
+   "what_it_does": "Advanced people/company search (50+ filters), lead and account lists, buyer-intent signals, alerts, InMail to people outside your network. Agencies use it to find direct clients instead of bidding on marketplaces.",
+   "how_it_gets_data": "LinkedIn's own network data; no job feed. Outreach is manual InMail/connection requests. Bulk automated messaging tools around LinkedIn break LinkedIn's rules, and the product-under-study must not send bulk unsolicited messages either; leads found here would be added manually or by CSV.",
+   "strengths": "Direct clients with no marketplace commission; rich targeting; trusted brand.",
+   "weaknesses": "Expensive for solo freelancers in low-income markets; cold outreach has low reply rates and needs skill; no proposals, pipeline for freelance work, or invoicing.",
+   "missing_features": "No job leads, proposal drafting from profile, contracts, invoices, or freelancer-style pipeline. CRM sync only on Advanced Plus.",
+   "mobile_app": "Yes (LinkedIn and Sales Navigator apps exist; ratings not checked).",
+   "countries_or_limits": "Global; prices differ by currency (e.g. Core GBP 94.99/month, EUR 120.99/month).",
+   "public_numbers": "Not researched.",
+   "sources": [
+    {
+     "url": "https://business.linkedin.com/sell/sales-navigator/compare-plans",
+     "paraphrase": "Core US$119.99/month or US$1,079.88/year; Advanced US$159.99/month or US$1,799.88/year; Advanced Plus custom; 50 InMail per month.",
+     "how_seen": "page-read",
+     "source_date": "live page read 2026-12-24",
+     "source_name": "LinkedIn Sales Solutions"
+    },
+    {
+     "url": "https://premium.linkedin.com/small-business/compare-plans",
+     "paraphrase": "Compares Premium Career, Business, All-in-One and Company Page features; no prices shown on the page.",
+     "how_seen": "page-read",
+     "source_date": "live page read 2026-12-24",
+     "source_name": "LinkedIn Premium"
+    },
+    {
+     "url": "https://salesbread.com/how-much-does-linkedin-premium-cost/",
+     "paraphrase": "Third-party article giving Premium Business at about $59.99 per month.",
+     "how_seen": "search-snippet only",
+     "source_date": "2026",
+     "source_name": "Salesbread (third party)"
+    }
+   ]
+  },
+  {
+   "name": "Generic AI used manually (ChatGPT, Claude)",
+   "category": "Substitute: general AI assistants",
+   "website": "https://chatgpt.com/",
+   "plans_and_prices": "ChatGPT (official pricing page read 2026-12-24): Free $0; Go $8/month; Plus $20/month; Pro from $100/month. Claude (official pricing page read 2026-12-24): Free $0; Pro $20/month or $17/month billed annually ($200 up front); Max from $100/month (a $200/month tier is also listed).",
+   "pricing_url": "https://chatgpt.com/pricing",
+   "price_checked": "page-read",
+   "what_it_does": "Freelancer pastes the job post and their profile and asks for a tailored cover letter, a fit assessment or follow-up messages. Since about August-September 2026 the same assistants can be connected to Upwork's official MCP server to search jobs, draft and (after explicit confirmation) submit proposals, and to Fiverr's MCP.",
+   "how_it_gets_data": "User paste, or the official Upwork MCP connector authorised by the user (OAuth). Both are compliant with Upwork's rules as long as the user reviews and confirms, and the MCP is not used for continuous monitoring.",
+   "strengths": "Cheapest and most flexible; best writing quality; official connectors make them a real competitor for the 'AI proposal' feature at $0-$20/month.",
+   "weaknesses": "No pipeline, reminders, or record of what was sent; profile grounding must be re-supplied or set up by the user; scoring is inconsistent between chats; no team workflow; easy to produce generic-sounding letters.",
+   "missing_features": "Lead inbox, consistent 0-100 scoring with saved reasons, follow-up automation, CRM, contracts/e-signature, invoices, client portal.",
+   "mobile_app": "Yes (official iOS and Android apps for both; ratings not checked).",
+   "countries_or_limits": "Availability and payment methods vary by country (relevant for Pakistan-based users; not checked).",
+   "public_numbers": "Not researched.",
+   "sources": [
+    {
+     "url": "https://chatgpt.com/pricing",
+     "paraphrase": "Free, Go $8, Plus $20, Pro from $100 per month.",
+     "how_seen": "page-read",
+     "source_date": "live page read 2026-12-24",
+     "source_name": "OpenAI"
+    },
+    {
+     "url": "https://claude.com/pricing",
+     "paraphrase": "Free; Pro $20 monthly or $17/month billed annually; Max from $100/month with a higher $200 tier.",
+     "how_seen": "page-read",
+     "source_date": "live page read 2026-12-24",
+     "source_name": "Anthropic"
+    },
+    {
+     "url": "https://support.upwork.com/hc/en-us/articles/55446516654611-How-to-use-Upwork-with-AI-agents-through-MCP",
+     "paraphrase": "An AI agent connected through Upwork MCP can draft a proposal; the user reviews and explicitly confirms before it is submitted.",
+     "how_seen": "page-read",
+     "source_date": "updated 2026-10-28",
+     "source_name": "Upwork Help Center"
+    }
+   ]
+  },
+  {
+   "name": "SolidGigs",
+   "category": "Curated freelance lead newsletter / done-for-you lead service",
+   "website": "https://solidgigs.com/",
+   "plans_and_prices": "Read on the official pricing page on 2026-12-24 (prices shown as billed annually; the struck-through figure is probably the monthly-billing price, not confirmed). Daily Gigs: $29/month ($49 struck through), up to 100 opportunities and 10 AI pitches per month. Gigs + Pro Website: $99/month ($149), unlimited opportunities and AI pitches plus a done-for-you portfolio site. Gigs + Site + Marketing: $839/month ($1,399), adds 30 personalised outreaches, 20 social posts, 5 short videos per month and an account manager. 14-day free trial. '90-day new-client guarantee'.",
+   "pricing_url": "https://solidgigs.com/pricing",
+   "price_checked": "page-read",
+   "what_it_does": "Sends 'hand-picked' freelance job leads every weekday matched to the freelancer's niche, with AI-assisted pitch scripts; higher plans add a portfolio website and done-for-you marketing/outreach.",
+   "how_it_gets_data": "Described only as hand-picked leads; sources are not named on the pages read (not confirmed). Leads point to direct clients/job boards outside marketplaces, so there is no Upwork-policy issue for the user.",
+   "strengths": "Direct clients, no platform commission; long-running (since 2017); simple email delivery that fits the product-under-study's 'forward job-alert emails' intake.",
+   "weaknesses": "Lead volume is small (site counter: 483 gig matches this month across all users); expensive upper tiers; older third-party listings show different prices ($21 or $35/month).",
+   "missing_features": "No scoring per lead, no CRM pipeline, invoices, contracts, mobile app.",
+   "mobile_app": "None mentioned.",
+   "countries_or_limits": "English-language leads; global.",
+   "public_numbers": "Vendor claims: 'Trusted by 30,800+ freelancers since 2017'; 82,098+ gig matches since 2017; 6,553 this year (https://solidgigs.com/).",
+   "sources": [
+    {
+     "url": "https://solidgigs.com/pricing",
+     "paraphrase": "Three plans at $29, $99 and $839 per month (annual billing) with a 14-day trial.",
+     "how_seen": "page-read",
+     "source_date": "live page read 2026-12-24",
+     "source_name": "SolidGigs pricing page"
+    },
+    {
+     "url": "https://solidgigs.com/",
+     "paraphrase": "Hand-picked leads delivered every weekday, 30,800+ freelancers since 2017, counters of gig matches, 90-day guarantee.",
+     "how_seen": "page-read",
+     "source_date": "live page read 2026-12-24",
+     "source_name": "SolidGigs homepage"
+    }
+   ]
+  },
+  {
+   "name": "FlexJobs",
+   "category": "Paid curated remote/flexible job board",
+   "website": "https://www.flexjobs.com/",
+   "plans_and_prices": "Could not open the official pricing or FAQ page (HTTP 503). Search results quoting the FlexJobs FAQ: 14-day trial $2.95, then $23.95 every 4 weeks; 3-month plan $29.85 ($9.95/month). Third-party reviews: 1-year plan $71.40 (about $5.95/month). One review gives different figures ($24.95 month, $39.95 for 3 months, $59.95 year). Not confirmed.",
+   "pricing_url": "https://www.flexjobs.com/pricing",
+   "price_checked": "search-snippet only",
+   "what_it_does": "Subscription job board of screened remote, part-time and freelance jobs with email alerts.",
+   "how_it_gets_data": "Own researched/curated listings (per reviews; not verified). Users receive email alerts, which could be forwarded into the product-under-study.",
+   "strengths": "Scam-screened listings; low annual price.",
+   "weaknesses": "Mostly employment-style remote jobs rather than freelance projects; auto-renewing billing; no proposal or pipeline tools.",
+   "missing_features": "No lead scoring, AI proposals, CRM, invoices, contracts.",
+   "mobile_app": "Not checked.",
+   "countries_or_limits": "US-centred listings (per reviews; not verified).",
+   "public_numbers": "Not found.",
+   "sources": [
+    {
+     "url": "https://www.flexjobs.com/FAQ",
+     "paraphrase": "FAQ lists a 14-day trial at $2.95 renewing at $23.95 every 4 weeks, and a 3-month option at $9.95 per month billed $29.85.",
+     "how_seen": "search-snippet only",
+     "source_date": "2026 (per search result)",
+     "source_name": "FlexJobs FAQ"
+    },
+    {
+     "url": "https://bestjobsearchapps.com/articles/en/flexjobs-review-2026-pricing-features-and-who-it-suits",
+     "paraphrase": "Review giving the annual plan at $71.40 up front.",
+     "how_seen": "search-snippet only",
+     "source_date": "2026",
+     "source_name": "bestjobsearchapps (third party)"
+    }
+   ]
+  },
+  {
+   "name": "Jobbers.io",
+   "category": "Commission-free freelance marketplace",
+   "website": "https://www.jobbers.io/",
+   "plans_and_prices": "Site blocked automated reading (HTTP 403). From search results: Jobbers.io says it charges 0% commission to freelancers and clients; third-party notes say freelancers buy credits to send proposals (similar to Connects). No current credit price list found. Not confirmed.",
+   "pricing_url": "https://www.jobbers.io/",
+   "price_checked": "search-snippet only",
+   "what_it_does": "A marketplace (jobs plus gig-style services), not an aggregator. It publishes a very large number of SEO articles comparing platform fees.",
+   "how_it_gets_data": "First-party marketplace listings.",
+   "strengths": "0% commission pitch; has a mobile app.",
+   "weaknesses": "Most reviews are self-published; independent evidence of job volume is thin; paid proposal credits reduce the '0%' benefit.",
+   "missing_features": "No cross-platform lead inbox, AI proposals grounded in profile, CRM, contracts/e-signature, client portal.",
+   "mobile_app": "iOS app 'Jobbers: Jobbing and Freelance' exists (https://apps.apple.com/app/id1627892830, search snippet; rating not checked).",
+   "countries_or_limits": "Not confirmed.",
+   "public_numbers": "Self-claimed about 300,000 daily visits (search snippet of its own article; unverified).",
+   "sources": [
+    {
+     "url": "https://www.jobbers.io/jobbers-io-vs-upwork-complete-2026-comparison/",
+     "paraphrase": "Jobbers' own comparison claiming 0% commission and large traffic.",
+     "how_seen": "search-snippet only",
+     "source_date": "2026",
+     "source_name": "Jobbers.io (vendor)"
+    },
+    {
+     "url": "https://www.joinnextdev.com/blog/jobbers-review-is-it-worth-it-in-2026",
+     "paraphrase": "Third-party review reporting the 0% commission and a gig-style structure; notes paid credits for proposals.",
+     "how_seen": "search-snippet only",
+     "source_date": "2026",
+     "source_name": "NextDev blog"
+    }
+   ]
+  },
+  {
+   "name": "Freelance Feed and Workclass (job-alert aggregators named in the brief)",
+   "category": "Job-alert aggregators (not found / appear defunct)",
+   "website": "https://workclass.co/",
+   "plans_and_prices": "Not found. On 2026-12-24 workclass.co redirected (301) to an unrelated domain (egpteraman.vip), and freelancefeed.com showed a 'this domain may be available' sales page. No live product called Freelance Feed was found by search. Related live tools found instead (not page-read): UpNotify (restores Upwork-style RSS feeds; directory lists Starter $9, Freelancer $29, Agency $99) and Apify 'Upwork feed' scrapers at about $10-$25/month plus usage.",
+   "pricing_url": "https://freelancefeed.com/",
+   "price_checked": "not found",
+   "what_it_does": "Were meant to collect freelance jobs from several boards into one alert feed.",
+   "how_it_gets_data": "Unknown for the defunct ones. The live substitutes (UpNotify, Apify actors) are openly scrapers of Upwork listings, which Upwork's terms prohibit without permission.",
+   "strengths": "Not applicable.",
+   "weaknesses": "Products could not be found alive; this corner of the market has high mortality.",
+   "missing_features": "Not applicable.",
+   "mobile_app": "None found.",
+   "countries_or_limits": "Not confirmed.",
+   "public_numbers": "Not found.",
+   "sources": [
+    {
+     "url": "https://workclass.co/",
+     "paraphrase": "Domain 301-redirects to an unrelated site.",
+     "how_seen": "page-read",
+     "source_date": "checked 2026-12-24",
+     "source_name": "workclass.co (HTTP check)"
+    },
+    {
+     "url": "https://freelancefeed.com/",
+     "paraphrase": "Page says the premium domain may be available for sale.",
+     "how_seen": "page-read",
+     "source_date": "checked 2026-12-24",
+     "source_name": "freelancefeed.com"
+    },
+    {
+     "url": "https://creati.ai/ai-tools/upnotify/",
+     "paraphrase": "Directory listing: UpNotify restores the RSS feeds Upwork removed, with plans at $9, $29 and $99.",
+     "how_seen": "search-snippet only",
+     "source_date": "not shown",
+     "source_name": "creati.ai directory"
+    }
+   ]
+  },
+  {
+   "name": "Contra",
+   "category": "Commission-free freelance network with portfolio, contracts and payments",
+   "website": "https://contra.com/",
+   "plans_and_prices": "Read on the official pricing page on 2026-12-24. Free: $0/month; clients pay a $15 or $29 fee per payment over $500; digital-product fee capped at 5% (min $3, max $29); limited job opportunities. Pro: $29/month or $199/year (save 43%): no client payment fees, unlimited job opportunities, boosted in Discover and jobs, faster payouts free, priority support. Third-party payment processing fees are extra.",
+   "pricing_url": "https://contra.com/pricing",
+   "price_checked": "page-read",
+   "what_it_does": "Portfolio/profile site, job board and discovery, contracts, invoices and commission-free payments for independents (mainly design/creative/Framer/web).",
+   "how_it_gets_data": "First-party job posts and inbound client inquiries on Contra.",
+   "strengths": "Covers part of the post-win flow (contracts, invoices, payments) with no commission; strong brand among designers.",
+   "weaknesses": "Leads only from Contra's own network; skewed to creative niches; free plan pushes a fee onto clients.",
+   "missing_features": "No multi-source lead inbox, no lead scoring, no follow-up CRM, no time tracking/projects, no white-label client portal.",
+   "mobile_app": "Not confirmed (App Store search returned only 'CONTRA: By Invitation' by contra xyz Inc. with 15 ratings; could not confirm it is the same product).",
+   "countries_or_limits": "Global; payout options vary.",
+   "public_numbers": "Not found on the pricing page (testimonials cite individuals with $100K+ earned).",
+   "sources": [
+    {
+     "url": "https://contra.com/pricing",
+     "paraphrase": "Free plan with client payment fees of $15 or $29; Pro $29/month or $199/year removes fees and boosts discoverability; always commission-free.",
+     "how_seen": "page-read",
+     "source_date": "live page read 2026-12-24",
+     "source_name": "Contra pricing page"
+    }
+   ]
+  },
+  {
+   "name": "Useme",
+   "category": "Invoicing without a company plus job board (Poland-based)",
+   "website": "https://useme.com/",
+   "plans_and_prices": "Official pricing page blocked automated reading (Cloudflare). From search results of Useme's own pages: service fee about 4.99% per invoice, paid by one side of the deal; caps differ between Useme pages ($69 maximum on one, $99 maximum and $9 minimum on an older post). A competitor article says $5-$69 per deal for international users. Not confirmed.",
+   "pricing_url": "https://useme.com/en/pricing/",
+   "price_checked": "search-snippet only",
+   "what_it_does": "Lets freelancers without a registered business issue invoices to clients through Useme, handles cross-border payouts, and runs a job board.",
+   "how_it_gets_data": "First-party job posts; invoicing is initiated by the freelancer.",
+   "strengths": "Solves legal invoicing for unregistered freelancers; widely reviewed on Trustpilot.",
+   "weaknesses": "Per-invoice percentage fee; centred on Poland/EU; not a lead-finding or proposal tool.",
+   "missing_features": "No lead inbox, scoring, AI proposals, CRM pipeline, e-signature proposals, projects/time.",
+   "mobile_app": "Not checked.",
+   "countries_or_limits": "Poland-based; international use supported per its help pages (details not confirmed).",
+   "public_numbers": "Trustpilot listing title shows about 1,078 reviews (search snippet: https://ca.trustpilot.com/review/www.useme.com).",
+   "sources": [
+    {
+     "url": "https://help.useme.com/en/what-are-the-invoicing-fees-on-useme",
+     "paraphrase": "Help page says each invoice includes a service fee covered by one side of the transaction.",
+     "how_seen": "search-snippet only",
+     "source_date": "not shown",
+     "source_name": "Useme Help"
+    },
+    {
+     "url": "https://useme.com/en/help/Promotion_rules",
+     "paraphrase": "Promotion rules page says the fee is never more than $69 per invoice.",
+     "how_seen": "search-snippet only",
+     "source_date": "not shown",
+     "source_name": "Useme"
+    }
+   ]
+  }
+ ],
+ "gap_summary": "WHAT THE MARKET LOOKS LIKE (checked 2026-12-24)\n1) Almost every lead tool is Upwork-only and lives or dies on access to Upwork job data. Upwork closed the easy door (RSS ended after 20 Aug 2024), published a strict bots policy in July 2025 that names browser extensions, job-alert watchers and third-party services, and its API-key page now says the API is for personal and internal use only and commercial use is not supported. Vendors answer with three workarounds: (a) extensions acting in the user's own session (Upwex, Vollna's extension, UpKit) - the user's account carries the risk; (b) a vendor-run Business Manager / business developer invited into the user's agency that sends proposals (GigRadar, Vollna auto-bid, UpHunt) - needs an agency and still automated bidding; (c) server-side monitoring of public listings or a claimed 'official API' (GigUp, SnipeWork, UpHunt) - claims I could not confirm with Upwork. Evidence of harm is real but thin: an Upwork restriction email for a simple search-filter extension (Hacker News, Nov 2025), a Trustpilot reviewer whose 10-year account was blocked weeks after starting GigRadar (cause unproven, vendor denies), and Upwork's own statement that repeat use 'will result in another suspension'. Reddit threads could not be opened.\n2) The category is fragile. PouncerAI, Proposal Genie, Vibeworker, Workclass and Freelance Feed domains were parked, expired or redirected; AiProposer dropped its product. Pure 'AI cover letter' tools are being squeezed by Upwork's Uma, by ChatGPT/Claude at $0-$20, and since Aug-Sep 2026 by Upwork's free official MCP connector that lets those assistants search jobs and draft/submit proposals with user confirmation.\n3) Prices split into two bands: cheap helpers at $8-$39/month (Upwex $7.99, GigUp $9, SnipeWork $15, UpHunt $27, Vollna $39) and agency auto-bidders at $129-$1,200/month plus Connects (GigRadar, GetMany, Lancer, Vollna Auto). Upwork's own Freelancer Plus is $19.99/month including 100 Connects and instant email/app job alerts.\n\nGAPS THE PRODUCT CAN FILL\n- No tool found has a native mobile app (App Store search found none for GigRadar, Vollna, Upwex; all rely on Slack/Telegram/Discord). A real Flutter mobile app with share-sheet capture is open ground, especially for mobile-first markets like Pakistan.\n- No tool found joins several lead sources. Everything is Upwork (Vollna adds Guru/PeoplePerHour). Nobody combines Upwork + Fiverr inquiries + email job alerts + website form + referrals + CSV in one scored inbox.\n- No tool found continues after the proposal. 'CRM' in this category means an Upwork-chat inbox or a sync to Pipedrive/HubSpot. Contracts with e-signature, invoices, payment reminders, projects/time and a client portal are absent; Contra and Useme cover invoicing/payments only inside their own networks.\n- Compliance can be a selling point if it is absolute: user-shared/pasted jobs and forwarded alert emails never touch Upwork's systems, unlike even the 'safe' tools that still pull Upwork data. Upwork's own Freelancer Plus instant alerts (email + app) and saved-search/job-digest emails are a legitimate feed to parse when the user forwards them.\n- Price room: a $10-$25 plan that replaces a cover-letter tool plus a basic CRM/invoicing app undercuts stacking GigRadar/Vollna with a separate business tool.\n\nHONEST LIMITS AND THREATS\n- Speed: scanners alert within a minute and vendors argue that being among the first proposals matters; a share/paste/forward flow is slower. Mitigate with fast parsing of Upwork's own alert emails and one-tap sharing from the Upwork app.\n- 0-100 scoring with reasons is not unique (Upwex Check Fit 0-100, GigUp match % with explanation, UpHunt fit and client scores, Vollna AI qualifier). The difference must be cross-source scoring grounded in the user's real profile and history.\n- Agencies that want hands-off 24/7 auto-bidding will not be served by a no-auto-submit product; that segment stays with GigRadar/GetMany/Vollna.\n- Upwork and Fiverr can change email formats or add features (Uma, MCP) at any time; do not position the product as an 'AI cover-letter generator'. Position it as the freelancer's business system with a compliant multi-source lead inbox.\n- Upwork's official MCP is a possible future compliant integration, but a vendor test reports it only accepts allow-listed AI clients and its terms reportedly bar continuous monitoring (not confirmed on Upwork's legal page), so do not plan on it without written permission from Upwork.",
+ "notes": "Method and confidence. All pages were opened on 2026-12-24. Vendor pricing for GigRadar, Vollna, Upwex, UpHunt, GigUp, Contra and Freelancer.com was read twice (fetch tool plus raw page text). Other 'page-read' items were read once through a fetch tool that summarises the page, so small details may be off. Upwork and Fiverr help content was read through their public help-centre JSON endpoints because the normal pages were blocked by bot protection; article 'updated' dates come from that data.\n\nCould not open: Reddit (login wall, so no r/Upwork thread was read directly; the one cited is second-hand via GigRadar's blog), Upwork community forum, upwork.com marketing and legal pages (so the API & MCP Terms of Use wording comes only from UpHunt's blog and is not confirmed), Upwork's investor press release, fiverr.com/go, FlexJobs, Useme, Jobbers.io, G2, and the Wayback Machine (rate-limited).\n\nNot confirmed / conflicts to know about:\n- Upwork Freelancer Plus price: $19.99/month comes from Upwork resource pages seen only as search snippets and from a GigRadar blog; Upwork's help centre tells users to check the price in their account. App Store price about $27 (snippet). Agency Plus $20/month is from GigRadar's blog only.\n- Upwork MCP launch date: UpHunt says August 2026; Upwork's help article was created 2026-09-15. Exact date not confirmed.\n- Upwork has two help articles that disagree on commercial API use (Jan 2024: select partners with written permission; Oct 2026: commercial use not supported). No public list of approved partners was found, so every vendor's 'official Upwork API' claim is unverified.\n- UpHunt describes its own access two ways (official API on the homepage; a business developer joining the customer's agency on its blog).\n- GigRadar review counts differ: Trustpilot page showed 214 reviews at 4.4; GigRadar's site badge says 456; localised Trustpilot snippets showed 186 at 4.7.\n- Upwex says 4.8 on the Chrome Web Store; the store page showed 4.4 from 22 ratings.\n- GigRadar's '+23% automation-related suspensions in 2025' figure is sourced to its own 'community case data', and one of its blog links to an Upwork community post looked like a placeholder. Treat as marketing.\n- Competitor comparison pages (UpHunt, GigUp, SnipeWork) contain stale prices for rivals; I used each vendor's own page wherever it could be opened.\n- Fiverr Go: 2025 launch prices are from TechCrunch; the Personal Assistant discontinuation is from a search snippet of Fiverr's help centre, with no date.\n- PouncerAI, Proposal Genie, Vibeworker, Workclass, Freelance Feed: I only observed that their domains are parked, expired or redirected; no shutdown announcement was found.\n- Public revenue or funding figures were not found for any of the private tools; all user counts are vendor claims.\n- Google Play ratings were not read directly.\n\nNo files were written. Helper scripts used for fetching were placed in the session scratchpad only."
+}
