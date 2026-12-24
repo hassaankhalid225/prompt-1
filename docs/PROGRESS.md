@@ -62,6 +62,9 @@ to 44. Every document is being brought into line with it.
    model in `docs/prd/02_leads_inbox_scoring.md` (it shows a base of 10 and parts above their
    weights). The model is six parts (Budget fit 25, Skill fit 25, Client quality 20, Clarity
    of scope 10, Timing and freshness 10, Relationship 10) minus red flags, with no base.
+   Two smaller defects seen in the first frames: the client proposal says "7 days left" for a
+   date that is 4 days away, and the pipeline counts differ between the tablet frame (9 leads)
+   and the desktop sidebar (5). Sample data must be one set across all frames.
 3. Phase 0 gate: every document complete with sources linked; update this file and
    `CLAUDE.md`; commit and push; send the owner a five-line summary in Urdu.
 4. Start Phase 1.
