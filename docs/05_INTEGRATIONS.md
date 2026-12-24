@@ -2,12 +2,23 @@
 
 Date: 2026-12-24. Product: Tapish (working name, decision 6). Decisions cited by number are in `docs/DECISIONS.md`.
 
-This document lists every outside service and data source the product touches, and every one it deliberately avoids. It says what each one's terms allow, what it costs, and what we decided.
+This document lists every outside service and data source the product touches, and every one it deliberately avoids. It says what each one's terms allow, what it costs, and what we decided. It follows the owner's instruction of 2026-12-24 (decisions 36 to 44): the product is English only, the customers are international, there is one price everywhere, and the app is a fully automated system inside fixed limits.
+
+Two facts frame everything below:
+
+- **The customers are international.** Tapish is for freelancers and small agencies in any country who work in English (decisions 36 and 37). The price is the same everywhere (decision 38).
+- **The company is run from Pakistan.** So every part about how we get paid, open accounts, pass verifications and pay tax is written for a Pakistan-based seller.
 
 ## Summary of the conclusions
 
 Each line gives its main source. The full evidence, with every source, is in the section named in brackets.
 
+- **The app does the routine work by itself, inside three fixed limits.** Each workspace has a level. At the default level, Assisted, the app prepares each next step and the step waits for one tap. At the Autopilot level, on the Pro and Team plans, rules send messages and documents built from templates the user approved, without a tap (decision 39). At any level, a sequence, a set of reminders or a recurring invoice that the user switched on for one record runs as the user set it up. The three limits hold at every level. Nothing is ever submitted, sent or fetched on a marketplace. Text written by AI is never sent until the user has approved that exact text. No message goes to a person who did not contact the user first and was not added as a client (decision 40). Every automatic action is mapped to the rule that allows or limits it in the section "What may run by itself". No platform, payment provider or lawyer has been asked about automatic sending; the mapping is our reading of public pages.
+- **Anti-spam law differs by country, so the product follows the strictest rule found.** The United States requires a postal address and a working opt-out ([FTC](https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business)). Canada, Australia and several EU countries require consent first; the Canada, UK and Australia rules were read only as search snippets. One list of product rules covers all of them. (Section 10.1)
+- **For client data our user is the controller and we are the processor.** The recommended database region is Frankfurt (decision 42). How personal data from the EU may lawfully reach a company in Pakistan was not researched and needs a lawyer. (Section 10.3)
+- **A simple electronic signature is offered for ordinary business contracts only.** The law was read for the United States, the EU, the UK and Pakistan. No other country and no other kind of document was researched. (Section 10.2)
+- **Invoices carry the tax the user chooses.** The app supports tax lines, tax IDs for both sides and a reverse-charge note (decision 44). It does not decide which tax applies; that is the user's responsibility. No tax rule of any country was researched. (Section 10.4)
+- **The research was done for a plan that began in Pakistan.** For an international product it has gaps: tax on invoices, e-signature law outside four jurisdictions, privacy law outside the EU and California, and store prices by country were not researched. Each gap is named in section 2 and where it matters.
 - **No large marketplace that was researched lets a paid third-party product pull its jobs.** Freelancer.com is a partial exception: it reviews and approves apps. Guru, Toptal, Workana and Malt were not researched. Upwork says its API is for personal and internal use only ([Upwork](https://support.upwork.com/hc/en-us/articles/115015857647-How-to-request-an-API-key-from-Upwork)). Tapish connects to no marketplace. The user shares, pastes or forwards a job post. Pasting is not expressly permitted by Upwork's terms ([Upwork Legal Center](https://upwork.pactsafe.io/)), so the app tells the user that the remaining risk sits on their own marketplace account. (Section 4)
 - **Three job boards are connected at launch: [Jobicy](https://jobicy.com/jobs-rss-feed), [Himalayas](https://himalayas.app/terms) and [Remote OK](https://remoteok.com/legal).** Jobicy and Himalayas say in their published terms that commercial use is allowed. No restriction was found in Remote OK's. This is our reading; nobody asked the boards. Each is shown with a visible credit and a link back. Hacker News and We Work Remotely wait for written approval. (Section 4, decision 32)
 - **Our own channels need nobody's approval:** web lead form, booking page, CSV import, webhooks and a public API. They carry data-protection and anti-spam duties, listed with the feature that meets each one. (Section 5)
@@ -17,6 +28,66 @@ Each line gives its main source. The full evidence, with every source, is in the
 - **AI is Anthropic's Claude API, called only from our server.** The research's cost figure of $3.69 per active user per month is a floor that the fact-checker could not reproduce. Our own arithmetic for a Pro workspace that uses every allowance gives $4.47 a month before the model's thinking is counted, and about $15 if thinking is as heavy as in Anthropic's own example (researcher's estimate). Nobody has measured it. Anthropic's "Start" tier caps total spend at $500 a month ([rate limits](https://platform.claude.com/docs/en/api/rate-limits)). (Section 8, decision 19)
 - **Fixed running cost at launch is small** (researcher's estimate): about $0.93 a month for the domain at a web-only launch. The stores add $25 once for Google Play and $99 a year for Apple. Production on Supabase Pro adds $25 a month. AI usage, payment fees and payout charges come on top and grow with use. The hosting prices were not fact-checked. (Section 9)
 - **The owner has a list of accounts and approvals to start, in order**, in section 11. The slow or uncertain ones are Paddle, Apple and the Google Play closed test.
+
+## What may run by itself
+
+**The short answer.** The app may do, without a tap, work that stays inside the user's own workspace. Which work runs depends on the workspace's level (below). It may send a message without a tap only when four things are all true:
+
+1. the user allowed it in advance: the workspace is at the Autopilot level, or the user switched the sending on for that one record (a sequence they started, reminders on one invoice, a recurring invoice);
+2. the message is built from a template the user approved;
+3. the person wrote to the user first, or the user added them as a client;
+4. the lead did not come from a marketplace.
+
+The app never does anything on a marketplace. For a client who came from a marketplace, no rule sends anything. The user can start a send for that one client only after the confirmation that decision 34 requires.
+
+This section maps every automatic action in `docs/04_PRD.md` section 6 to the rule that allows or limits it. The PRD says what the app does. This section says why it may.
+
+**The three levels** (decision 39). Each workspace has one.
+
+- **Manual.** The app captures, reads and scores. It prepares nothing and sends nothing unless the user asks.
+- **Assisted** (the default). The app also prepares the next step for every lead. Each prepared step waits in a list called Approvals for one tap.
+- **Autopilot** (Pro and Team plans). As Assisted. In addition, messages and documents built from approved templates are sent by rules without a tap.
+
+**How sure this is.** The research was done before Autopilot was decided. No marketplace, job board, mailbox provider, payment provider or lawyer was asked about automatic sending. Each "term or law" cell below is our reading of a rule that was written for sending or for data use in general. Each "what we do" cell is a design (proposal, not tested). The links are pages the research read, or tried to read, on 2026-12-24.
+
+| Automatic action | Platform term or law that applies | What we do | What we never do |
+|---|---|---|---|
+| **Capture from the private forwarding address.** This includes mail that arrives through an auto-forward rule the user creates in their own mailbox. Every level. | Upwork: the word "forward" is not in the User Agreement v8.2 or the Terms of Use v4.12 ([Upwork Legal Center](https://upwork.pactsafe.io/)). That is not permission. Terms of Use s.3.5 and User Agreement s.3.3 are broad enough to be read against it. Upwork's [bots article](https://support.upwork.com/hc/en-us/articles/43342677368467-Use-bots-and-other-automation-properly) counts as a bot a third-party service that sends requests to Upwork or collects data. Other marketplaces: nobody checked whether their terms mention forwarded emails. Gmail: forwarding starts only after the user confirms a message sent to the new address ([Gmail help](https://support.google.com/mail/answer/10957), not fact-checked). | The user creates the forwarding rule in their own mailbox; we cannot create it. We receive only what that mailbox sends us. The app shows Gmail's confirmation message so the user can finish. The set-up screen says that Upwork's terms do not expressly permit forwarding and that the risk is on the user's marketplace account. Each email becomes a lead in that user's workspace only, with its source label. | Read or sign in to a user's mailbox (decision 17). Send any request to a marketplace. Open a marketplace link found in a forwarded email (decision 5). Show the lead to another user or use it for training (decision 16). Follow an instruction written in the email. |
+| **Capture from our own channels:** web form, booking page, inbound webhook, public API, CSV import. Every level. | No platform's terms apply. Data-protection law does: GDPR [Article 6](https://gdpr-info.eu/art-6-gdpr/) (a lawful reason to hold the data), [Article 14](https://gdpr-info.eu/art-14-gdpr/) (tell a person whose data came from someone else) and [Article 28](https://gdpr-info.eu/art-28-gdpr/) (a contract between controller and processor). Section 5.2. | A privacy notice at the form. Marketing consent is a separate box that starts unticked. Spam protection on public pages. Webhooks are signed and safe to receive twice. On import the user confirms the contacts are their own and that they have a lawful reason to hold them. The source of every lead is recorded. | Start a send from an import, a webhook or an API call. Accept bought or scraped lists. Treat submitted text as an instruction. |
+| **Job-board searches on a schedule.** Jobicy, Himalayas and Remote OK only (decision 32). Every level. | [Jobicy's fair-use rules](https://jobicy.com/jobs-rss-feed): commercial use and storage are allowed with a clear credit; automated sync no more than once an hour and not at minute 00. [Himalayas terms](https://himalayas.app/terms) clause 113 and [API page](https://himalayas.app/api): commercial use without approval; the apply link unchanged; a visible link back; expired jobs removed; no passing on; calls only from a server. [Remote OK's API notice](https://remoteok.com/api) and [terms](https://remoteok.com/legal): a followed link and a source credit; no logo; refresh limits are not stated. Section 4.8. | One server job per board, once an hour, at a minute other than 00. Each listing shows "via" and the board's name, with a normal link to the listing. Apply opens the board's own link, unchanged. A closed listing is marked or removed at the next sync. The rule engine scores listings with no AI call. The user can switch any feed off. | Search any other board before it gives written permission (Hacker News and We Work Remotely wait, decision 32). Search or fetch a marketplace. Pass listings on to another site. Use a board's logo. Send Himalayas or Remote OK listings to the AI automatically. |
+| **Reading a lead into fields, finding duplicates, scoring, red flags.** Every level. | Apple [guideline 5.1.2(i)](https://developer.apple.com/app-store/review/guidelines/): explicit permission before personal data is shared with a third-party AI. Anthropic's [Commercial Terms](https://www.anthropic.com/legal/commercial-terms) and [Usage Policy](https://www.anthropic.com/legal/aup) (not fact-checked). Upwork User Agreement s.3.3 makes information exchanged before a contract confidential; nobody checked whether sending a job text to an AI provider fits that clause (section 8.6). Jobicy expressly allows AI analysis; the Himalayas and Remote OK terms that were read do not mention it. | Nothing goes to the AI until the user has agreed to a notice that names Anthropic and says that reading then runs for each new lead. Reading runs on our server and has no tools; it can only return fields. The 0 to 100 score is a rule engine in the app and uses no AI (decision 20). A lead that contains instructions aimed at an AI gets a red flag. | Send text to the AI before the user agreed. Follow instructions found in a lead. Train any model on users' content. Read Himalayas or Remote OK listings automatically. |
+| **Sorting and record-keeping inside the workspace.** Every level: matching a reply to its lead, status changes that are facts (Overdue, Expired, Viewed), the Today list, notifications, the weekly summary. Assisted and Autopilot only: dismissing a lead below the user's lower line, and assigning a new lead in a team. | Nothing leaves the workspace, so no sending rule applies. Notifications to the user fall under Apple [guideline 4.5.4](https://developer.apple.com/app-store/review/guidelines/): the app must work without push, a push must not carry sensitive personal information, and marketing by push needs opt-in. Section 6.7. | Each action is listed in "Done for you" with the rule that did it, and Undo is offered wherever it is possible. Dismissal by score is off until the user sets a lower line. A push says what happened, with no client name or amount unless the user turns that on. | Use push, Slack, Telegram or Discord to message a lead or a client (section 6.6). Send marketing by push. |
+| **Preparing the next step for approval** (Assisted and Autopilot): a proposal draft for a strong lead, a reply draft, a personal follow-up note, a contract filled from the proposal, a project and its invoices, a request for a testimonial. | Decision 40: text written by AI is never sent until the user has approved that exact text. Anthropic's [Usage Policy](https://www.anthropic.com/legal/aup): no misrepresented credentials, and the operator answers for what an agent does (not fact-checked). Upwork Terms of Use s.3.2 and Fiverr's [AI guidelines](https://help.fiverr.com/hc/en-us/articles/34998793899665-Using-AI-on-Fiverr-Guidelines-for-freelancers-and-clients): a client's no-AI request must be honoured (section 8.7). | Every prepared item waits in Approvals. The user sends it with one tap, or edits it first. A draft may use only skills, results and clients that are in the user's profile. A "client asked for no AI" switch turns drafting off for that lead. A daily cap limits automatic drafts. | Send an AI-written draft without the user's approval of that exact text, at any level. Claim a skill or experience the user does not have. |
+| **Automatic acknowledgement of an enquiry** that arrived by the web form, the booking page or email (Autopilot). | The message answers the person's own request. GDPR [Article 6](https://gdpr-info.eu/art-6-gdpr/) names steps taken at a person's request as a lawful reason. The researcher's reading is that a reply to an enquiry is not marketing if no marketing is mixed in; a lawyer must confirm this for each country (section 10.1). The US rules on a truthful sender and subject apply to it ([FTC](https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business)), and so do the mailbox providers' sender rules ([Google](https://support.google.com/a/answer/81126)). | The text is a template the user approved. It fills in fields from the user's own records only and carries no marketing. It shows the user's real name or business and a way to stop further messages. The first acknowledgement is held for the user's review. Each later one waits in the cancel window. | Repeat anything the sender wrote. Send to any address other than the person who wrote in. Let AI write the acknowledgement. Acknowledge by email a lead tagged as from a marketplace. |
+| **Follow-up sequences:** started by a rule when a proposal or contract is sent (Autopilot), or by the user for one record (any level). | Anti-spam law, by country, in section 10.1: United States ([FTC](https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business)); Canada ([CRTC](https://crtc.gc.ca/eng/com500/guide.htm), search-snippet only); EU ([ePrivacy Directive, Article 13](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02002L0058-20091219), GDPR [Article 21](https://gdpr-info.eu/art-21-gdpr/)); UK ([ICO](https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/business-to-business-marketing/), search-snippet only); Australia ([ACMA](https://www.acma.gov.au/sites/default/files/2024-05/Fact%20sheet%20-%20email%20and%20SMS%20unsubscribe%20rules.pdf), search-snippet only). Mailbox providers: spam rate below 0.3%, and Yahoo expects unsubscribes honoured within 2 days ([Yahoo](https://senders.yahooinc.com/best-practices/)). Payment providers bar bulk marketing and automated outreach ([Paddle](https://www.paddle.com/help/start/intro-to-paddle/what-am-i-not-allowed-to-sell-on-paddle), [Polar](https://polar.sh/legal/acceptable-use-policy)). | A sequence goes to one person about one proposal or contract. That person contacted the user first or was added by the user as a client. Steps use approved templates; a step that is a personal note written by AI waits in Approvals. Every safeguard listed under this table applies. Every email carries an unsubscribe link and the one-click headers. The app warns the user before a sequence starts for a contact in a country that requires consent first. | Send to a list. Send to a stranger: there is no cold outreach. Let an import or a rule take an address off the suppression list. Start a sequence from a webhook, the API or a Zapier action. Mix marketing into a follow-up. Email a marketplace client by rule. |
+| **Sending a contract built from an approved template** when a proposal is accepted (Autopilot). | E-signature law in section 10.2: the US [ESIGN Act](https://www.law.cornell.edu/uscode/text/15/7001), the EU's [eIDAS Regulation](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02014R0910-20240520) Article 25, the UK's [Electronic Communications Act 2000 s.7](https://www.legislation.gov.uk/ukpga/2000/7/section/7) and Pakistan's [Electronic Transactions Ordinance 2002](https://www.sbp.org.pk/assets/documents/laws_regulations/ETC202.pdf). No other country was researched. Marketplace rules on contact and contracts outside the platform (Upwork User Agreement s.7.1 and s.7.2; section 4.5). | The contract is built from the approved contract template and the terms of the proposal the client accepted. The client sees a statement that they agree to sign electronically and can decline. The signature is tied to one exact version of the document. When the client has signed, the user countersigns with one tap. First-send review and the cancel window apply. | Apply the user's own signature by a rule. Offer signing for the document types the laws exclude (section 10.2). Call the signature "qualified" or "advanced". Send a contract by rule to a marketplace client. |
+| **Creating the project and sending the first invoice** when a contract is fully signed (Autopilot). A recurring invoice that the user switched on for one client runs at any level. | Marketplace payment rules: Upwork requires payment through Upwork for 24 months (User Agreement s.7.1, [Upwork Legal Center](https://upwork.pactsafe.io/)); Freelancer.com [User Agreement](https://www.freelancer.com/about/terms) s.22; PeoplePerHour [terms](https://www.peopleperhour.com/static/terms) s.4 (section 4.5). Payment providers bar payment services ([Paddle](https://www.paddle.com/help/start/intro-to-paddle/what-am-i-not-allowed-to-sell-on-paddle), [Polar](https://polar.sh/legal/acceptable-use-policy)). Tax law on invoices was not researched for any country (section 10.4). | The amounts come from the signed contract. The invoice shows the user's own payment details, and the tax lines, tax IDs and reverse-charge note that the user set (decision 44). First-send review and the cancel window apply. A lead tagged as from a marketplace is skipped: its invoice waits in Approvals with that marketplace's on-platform rule (decision 34). | Hold, move or collect client money (decision 13). Decide which tax applies. Invoice a marketplace client by rule. |
+| **Payment reminders** on the workspace's schedule once an invoice is sent, and **a receipt and thank-you** when a payment is recorded in full (Autopilot). The user can also switch reminders on for one invoice at any level. | The researcher's reading is that an invoice, and a reminder to an existing client about that invoice, are not marketing if no marketing is mixed in. A lawyer must confirm this for each country (section 10.1). The product applies the sender-identity and opt-out rules of section 10.1 anyway. The mailbox providers' sender rules apply (section 6.1). | Reminders follow the schedule the user set and stop when the user records the payment in full. They use approved templates, show the user's real name or business and carry an unsubscribe link. Limits, quiet hours, stop conditions and the suppression list apply. "Paid" is a record the user makes. | Add marketing to a reminder or a receipt. Keep reminding after the payment is recorded. Send reminders from our server by WhatsApp or SMS (section 6.5). Send to a marketplace client by rule. |
+| **Rules the user builds in the rule builder** (Autopilot). | The same terms and laws as the rows above, according to what the rule does. Decision 40 is the outer limit. Zapier's rule 1.5 and the payment providers' rules are the reason webhooks and the API cannot send email (sections 5.3, 6.8 and 7.10). | A rule acts on an event or on a field in the workspace. Its sends use approved templates and pass through every safeguard below. Only the Owner or an Admin builds rules and approves templates. Every run is written to "Done for you". | Let text inside a job post, an email or a form change a rule or choose a recipient. Offer a "send to this list" step. Offer a step that acts on a marketplace. |
+| **Anything on a marketplace:** submitting a proposal or a bid, sending a message, fetching a job or a page. **Never automatic, at any level.** | Upwork's [bots article](https://support.upwork.com/hc/en-us/articles/43342677368467-Use-bots-and-other-automation-properly): a third-party service that sends requests to Upwork, collects data or acts faster than a person is a bot, with no exception for productivity tools. Upwork API and MCP Terms v2.5: s.4.1 (no continuous monitoring), s.5.2, s.5.9 (no scoring by an agent), s.5.12 and s.14.2 (no paid product that depends on Upwork content). Upwork Terms of Use s.3.3 (no proposal spam) and s.3.5 ([Upwork Legal Center](https://upwork.pactsafe.io/)). Fiverr's [Community Standards](https://help.fiverr.com/hc/en-us/articles/32242973123985-Our-Community-Standards): no unauthorised access, scraping or automated mass messaging. Freelancer.com [User Agreement](https://www.freelancer.com/about/terms) s.33 and s.4; its developer site says automatic bidders are not approved. PeoplePerHour's [website terms](https://www.peopleperhour.com/static/terms-of-website-use). Apple [guideline 5.2.2](https://developer.apple.com/app-store/review/guidelines/). The owner's hard rules. | The app prepares the text. The user copies it and submits it on the marketplace by hand. A marketplace lead keeps its source label for life and shows a reminder to keep messages and payment on that marketplace. Before the app helps a user email, invoice or open a portal for a client who came from a marketplace, it shows that marketplace's on-platform rule and asks the user to confirm their terms allow it (decision 34). | Submit, send or fetch anything on a marketplace. Connect to a marketplace's API or AI connector, or point users to one (decisions 5 and 33). Ship a browser extension, sign in for the user, or bid automatically. Name a marketplace as an integration or show its logo (decision 33). |
+
+**Safeguards on every automatic send** (decision 40; PRD section 6). The rule each one answers is in brackets.
+
+- **First-send review.** The first message any rule would send is held in Approvals, so the user sees a real example before the rule runs by itself. (The owner's brief: "a user review before the first send".)
+- **Cancel window.** Each automatic send waits 10 minutes in "Scheduled", where it can be stopped. The user can set 0 to 60 minutes. (Our own limit. No law or term that was read asks for it.)
+- **Sending limits.** A daily limit per workspace and a limit per recipient. Reaching a limit pauses the rule and tells the user. (Mailbox providers' spam-rate ceiling of 0.3%; the payment providers' bans on bulk sending.)
+- **Quiet hours.** Nothing is sent to a client at night or at the weekend, in the client's time zone when it is known and the workspace's otherwise. The message waits for the next allowed hour. (Our own limit. No law or term that was read asks for it.)
+- **Stop on reply.** A reply, an unsubscribe, an objection, a bounce, a lead marked Lost or a client marked "do not contact" stops everything queued for that person. (GDPR Article 21; the brief's "stop on reply".)
+- **Unsubscribe.** A visible link and the one-click headers in every automated email. It takes effect at once. (Every opt-out rule in section 10.1.)
+- **Suppression list.** One list per workspace. An address on it cannot be emailed, and an import does not remove it. (The US 10-business-day rule; GDPR Article 21.)
+- **Pause switch.** One switch pauses all automatic sending for the workspace. The app pauses it by itself if bounces or complaints pass a safe level, if the AI spending cap is reached, or if the plan ends, and says why. (Mailbox providers' rules; decision 19.)
+- **Sender identity.** Every email shows the user's real name or business. (Every country in section 10.1.)
+- **Record.** Every automatic action is written to "Done for you" with what was done, which rule did it and why. Undo is offered wherever it is possible. A sent email cannot be unsent, and the log says so.
+
+**Outside this table: our own emails to our users.** The business side also runs without the owner (decision 41): sign-up, trial, checkout, renewals, failed-payment retries and lifecycle emails. These are emails from us to our own users, so we are the sender that section 10.1 speaks of. Messages about the account (sign-in codes, receipts, renewal notices) carry no marketing. Any email that promotes the product carries an unsubscribe and follows the product rules in section 10.1 (proposal, not tested). The research did not look at our own lifecycle emails separately.
+
+**The remaining risk, stated plainly.**
+
+1. **Forwarded marketplace emails are not expressly permitted by any terms that were read.** Upwork's terms do not mention forwarding, and two of their clauses are broad enough to be read against it. An auto-forward rule moves every matching email without the user choosing each one, so it is further from "one post at a time, by hand" than a paste is. The research proposed both a deliberate forward of one email and a mailbox rule the user creates. It tested neither with a marketplace. Our reading is that a forwarding rule does not send requests to the marketplace: the marketplace sends the email to the user, and the user's mailbox passes it on. Upwork's bots article also counts a third-party service that "collects data", and whether receiving forwarded emails falls under those words is not stated. Upwork has not been asked. There is no independent data on whether any marketplace acts against users who forward its emails. If a marketplace objects, the risk is on the user's marketplace account. The set-up screen says so before forwarding is turned on (sections 4.3 and 6.2).
+2. **Not every freelancer has a marketplace email to forward.** Upwork's job digest goes only to Rising Talent and Top Rated freelancers, and instant alerts need its paid Freelancer Plus plan (section 4.3).
+3. **Nobody knows how a payment provider will judge Autopilot.** Polar's policy names "automated outreach" and reviews "Marketing & outreach tools" more closely. Send Paddle and Polar the real feature list and keep the written answer (section 7.10).
+4. **Which messages count as marketing is a lawyer's question, country by country.** Until a lawyer answers, every message a rule sends carries the sender's identity and an unsubscribe, whatever its kind.
+5. **Nothing here has been built or run.** The limits are designs. They must be tested before the Autopilot level is switched on for real users.
 
 ## 1. Summary table
 
@@ -136,14 +207,27 @@ Details and sources for every row: sections 8 and 9.
 
 **How the research was done.** All research was done on 2026-12-24 by web search and by opening pages. Nobody was interviewed and no platform was asked for a ruling. The raw output is in `docs/research/raw/` (decision 7). Five research passes feed this document: lead sources, messaging and law, payments, backend and AI, and hosting and operations. A few single points come from the fact-checks of other passes (the idea research, competitor tools, user voices, the Flutter stack); each is marked where it is used.
 
-**Decisions made after the research.** The research was done when the plan was to start in Pakistan and South Asia. Later the same day the direction changed (decisions 36 to 42): an international, English-only product, one price everywhere, automatic work under the name Autopilot, and Frankfurt as the recommended database region. This document follows those decisions. Facts about Pakistan as the place the company is run from (payments, payouts, tax, verifications) still apply in full. Facts about Pakistan as a market (WhatsApp rates to Pakistani numbers, Play purchases by buyers in Pakistan) are kept and marked as covering that one country.
+**What the research does not cover for an international product.** The research was done for a plan whose first customers were in Pakistan. The product is for freelancers and small agencies in any country who work in English (decision 37). Where the research has no data for that case, this document says so and does not stretch what was found. The main gaps:
+
+| Topic | What was read | What was not |
+|---|---|---|
+| Anti-spam law | United States, Canada, the European Union (France in detail), United Kingdom, Australia, Pakistan. The Canada, UK and Australia rules were seen as search snippets only. | Every other country. Whether Canada's law reaches a sender outside Canada. |
+| E-signature law | United States, European Union, United Kingdom, Pakistan. | Every other country, including Canada, Australia, India and the Gulf states. |
+| Privacy law | The GDPR's basic duties, California's thresholds and the status of Pakistan's data-protection bill (search-snippet only). | UK privacy law, the privacy law of any other country, and how EU personal data may be transferred to a company in Pakistan. |
+| Tax on invoices (VAT, GST, sales tax) | Nothing. | All of it. The app lets the user enter tax; it does not decide which tax applies (section 10.4). |
+| Where customers can pay from | Paddle's list of buyer countries (section 7.2). | Buyer countries for Polar and Creem; store price tiers and local-currency prices on Google Play and the App Store. |
+| WhatsApp message prices | How Meta charges (section 6.5). | The rate for any country, checked against Meta's own rate card. |
+| Speed of the Frankfurt database region | Nothing was measured. | Response times from any country (section 9.1). |
+| Automatic sending (Autopilot) | The rules for sending in general. | Any platform's, provider's or lawyer's view of sending by rule. |
+
+Facts about Pakistan as the place the company is run from (payments, payouts, tax, verifications) apply in full and are kept exact.
 
 **What the fact-checkers did.** A separate fact-checker re-opened the cited pages for four of the five passes.
 
 | Research pass | Fact-check result |
 |---|---|
 | Lead sources | The fact-checker reports 54 claims: 41 verified, 10 partly verified, 3 could not be verified, none wrong. Its list holds 53 entries, 40 of them verified. |
-| Messaging and law | About 50 claims checked (51 entries in the list): 40 verified, 8 partly verified, 1 could not be verified, 2 wrong. The two wrong ones were prices (Google's security assessment and WhatsApp's Pakistan rates). The corrected figures are used here. The part on Google Play's AI policy and Anthropic's usage policy was cut off in the fact-checker's copy and was not checked. |
+| Messaging and law | About 50 claims checked (51 entries in the list): 40 verified, 8 partly verified, 1 could not be verified, 2 wrong. The two wrong ones were prices: the cost of Google's security assessment and one vendor's WhatsApp per-message rates. Section 6.3 uses the assessor's prices that the fact-checker read. No WhatsApp rate is used as a planning figure (section 6.5). The part on Google Play's AI policy and Anthropic's usage policy was cut off in the fact-checker's copy and was not checked. |
 | Payments | 35 claims: 31 verified, 3 partly verified, 1 could not be verified, none wrong. The fact-checker's objections are to the recommendations, and they are repeated in section 7. |
 | Backend and AI | 26 claims: 19 verified, 5 partly verified, 2 could not be verified, none wrong. The two that could not be verified are the monthly AI cost total and whether Supabase accepts a card issued in Pakistan. |
 | Hosting and operations | **Not fact-checked.** Every price and limit in section 9 that comes from this pass is the researcher's reading only. |
@@ -174,6 +258,7 @@ Details and sources for every row: sections 8 and 9.
 - There is no independent data on whether marketplaces close accounts for using paste-based tools.
 - No Pakistani founder was found who reports being approved by Paddle, or being paid out by Apple to a Pakistani bank.
 - No lawyer, bank or tax adviser has reviewed anything here.
+- No marketplace, mailbox provider or payment provider has been asked about messages sent by rule (the Autopilot level).
 - Nobody measured how many usable freelance leads each job board carries.
 
 **Terms move.** Six of the cited terms pages changed in the 60 days before 2026-12-24. Each terms entry below carries the date read. Re-read the terms of every connected source every three months and before each store submission (proposal, not tested).
@@ -265,7 +350,7 @@ Three of the API and MCP clauses were not read in v2.5: s.5.12(f), s.6.2 and s.1
 
 **Pasting.** The terms do not mention a user copying one job post into their own notes or tools. They do not permit it either. Terms of Use s.3.5 bars copying, distributing or otherwise using information found on Upwork without consent, and User Agreement s.3.3 makes pre-contract information confidential. Both are broad enough to be read against paste. So the honest description is: **pasting is not expressly permitted by Upwork's terms, and the remaining risk is on the user's Upwork account** (decision 16). There is no independent data on whether Upwork acts against users of paste-based tools. The product keeps the risk low by design: one post at a time, started by the user, stored only in that user's workspace, never shown to another user, never used for training, and no request ever sent to Upwork.
 
-**Forwarded emails.** The word "forward" does not appear in the User Agreement or the Terms of Use. Absence of a rule is not permission; the two clauses above could be read to cover it. The app says so where the user sets up forwarding. Upwork's [job digest email](https://support.upwork.com/hc/en-us/articles/219801168-How-the-Upwork-job-digest-email-works) goes only to Rising Talent and Top Rated freelancers, and [instant job alerts](https://support.upwork.com/hc/en-us/articles/36001273797907-How-to-get-instant-job-alerts) need the paid Freelancer Plus plan. Its price is reported as $19.99 a month (search-snippet only). So a freelancer outside those groups has no Upwork job email to forward.
+**Forwarded emails.** The word "forward" does not appear in the User Agreement or the Terms of Use. Absence of a rule is not permission; the two clauses above could be read to cover it. This holds for one email the user forwards by hand and for a forwarding rule the user creates in their own mailbox. A rule forwards every matching email without a choice each time, so it sits further from the one-at-a-time design than a paste does. The app says so where the user sets up forwarding. The full statement of the remaining risk is in "What may run by itself". Upwork's [job digest email](https://support.upwork.com/hc/en-us/articles/219801168-How-the-Upwork-job-digest-email-works) goes only to Rising Talent and Top Rated freelancers, and [instant job alerts](https://support.upwork.com/hc/en-us/articles/36001273797907-How-to-get-instant-job-alerts) need the paid Freelancer Plus plan. Its price is reported as $19.99 a month (search-snippet only). So a freelancer outside those groups has no Upwork job email to forward.
 
 **Not checked by anyone:** whether sending a client's job text to an AI provider fits the confidentiality clause (User Agreement s.3.3). Section 8 lists what we do to limit this.
 
@@ -306,10 +391,11 @@ How the product respects these rules:
 
 1. Every lead keeps a source label. A lead that came from a marketplace is tagged for life (decision 16).
 2. A marketplace lead shows a short reminder: keep messages and payment on that marketplace.
-3. Before the app helps the user email, invoice or open a portal for a marketplace client, it shows that marketplace's rule and asks the user to confirm that their terms allow it (decision 34).
+3. Before the app helps a user email, invoice or open a portal for a client who came from a marketplace, it shows that marketplace's on-platform rule and asks the user to confirm their terms allow it (decision 34).
 4. For a marketplace lead, the app drafts the message and the user copies it into the marketplace's own message box. The app sends nothing to that client unless the user has confirmed under point 3.
-5. Marketing and help pages never suggest moving a client off a marketplace.
-6. The product has no tool whose purpose is to avoid marketplace fees.
+5. No automatic rule emails, invoices or opens a portal for a marketplace lead, at any automation level. The step goes to Approvals with the on-platform warning, and the user decides (PRD section 6; decision 40).
+6. Marketing and help pages never suggest moving a client off a marketplace.
+7. The product has no tool whose purpose is to avoid marketplace fees.
 
 ### 4.6 The other marketplaces
 
@@ -365,7 +451,7 @@ How the product follows these rules (proposal, not tested):
 - Feed listings arrive as structured data, so the rule engine scores them without any AI call (decision 20). Jobicy's terms expressly allow AI analysis. The Himalayas and Remote OK terms that were read do not mention it for a product like ours. For those two, a listing's text goes to the AI only when the user asks for it for that one listing. Automatic reading and automatic drafting (PRD section 6) skip listings from these two boards.
 - The user can switch any feed off.
 
-**Expect a thin feed.** When the fact-checker fetched it, Remote OK returned about 100 listings, mostly employment roles. The share of freelance and contract work on Jobicy and Himalayas is unknown. Nobody measured lead volume. The feeds are a small extra, not a reason to buy.
+**Expect a thin feed.** When the fact-checker fetched it, Remote OK returned about 100 listings, mostly employment roles. The share of freelance and contract work on Jobicy and Himalayas is unknown. Nobody measured lead volume. Until someone does, plan on the feeds as a small extra.
 
 ### 4.9 Job boards that wait
 
@@ -419,7 +505,7 @@ For the three connected job boards, our reading is that their published terms pe
 
 ### 4.13 Sources nobody researched
 
-Wellfound, FlexJobs, Remote.co, Twine, Bark, Thumbtack, Codeable, 99designs, freelancermap and Truelancer; the Pakistani and regional boards Rozee.pk, Mustakbil and Bayt; job communities on Telegram, Discord and Slack; and the job APIs of hiring systems (Greenhouse, Lever, Ashby, Recruitee, SmartRecruiters, Workable). None has a feed in the product. A user can still paste a post from any of them, and the general risk wording applies.
+Wellfound, FlexJobs, Remote.co, Twine, Bark, Thumbtack, Codeable, 99designs, freelancermap and Truelancer; national job boards in any country (the research named Rozee.pk, Mustakbil and Bayt and read none of them); job communities on Telegram, Discord and Slack; and the job APIs of hiring systems (Greenhouse, Lever, Ashby, Recruitee, SmartRecruiters, Workable). None has a feed in the product. A user can still paste a post from any of them, and the general risk wording applies.
 
 How rival tools get Upwork jobs was not researched. One says it works through an account the agency authorises ([GigRadar blog](https://gigradar.io/blog/upwork-api), search-snippet only).
 
@@ -475,7 +561,15 @@ The measures in the right-hand column are the researcher's engineering recommend
 
 ### 5.4 Data leaving the EU
 
-Our company is in Pakistan. Pakistan is not on the European Commission's [list of countries with an adequacy decision](https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/adequacy-decisions_en) (search-snippet only). The researcher's general understanding is that EU personal data would then need standard contractual clauses. The mechanics were not researched. Whether keeping the database in Frankfurt (decision 42) changes this was not researched either. A lawyer must settle this before we sell to EU customers.
+The recommended database region is Frankfurt (decision 42), so client data would be stored in the EU. That does not settle the question of transfers.
+
+- Our company is in Pakistan, and the service is run from there.
+- Pakistan is not on the European Commission's [list of countries with an adequacy decision](https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/adequacy-decisions_en) (search-snippet only).
+- The researcher's general understanding is that EU personal data would then need standard contractual clauses. The mechanics were not researched.
+- Whether keeping the database in Frankfurt changes what is needed was not researched.
+- Where each sub-processor keeps and handles data was not researched, with one exception: PostHog's EU cloud keeps analytics data in the EU (section 9.4).
+
+A lawyer must settle this before we sell to EU customers. Section 10.3 sets out what is established and what is not.
 
 ## 6. Messaging and calendar
 
@@ -508,7 +602,7 @@ At launch we will send far fewer than 5,000 emails a day. We meet the higher sta
 1. A sending subdomain used for nothing else, with SPF and DKIM records from the sending service and a DMARC record. The DMARC policy starts at "none" with reports on, and is tightened after the reports are clean.
 2. Sign-in emails (codes and links) go through the same service on a separate subdomain, so a problem with user mail cannot block sign-in.
 3. Every automated email (a sequence step, a reminder, an acknowledgement or any other message sent by a rule) carries a visible unsubscribe link and the two one-click headers. An unsubscribe takes effect at once.
-4. Every email shows the user's real name or business name. The postal address field is required before a user can run a sequence (section 10.1).
+4. Every email shows the user's real name or business name. A postal address is required before a user can run a sequence or switch on any rule that sends email, and it is shown in the footer of those emails (section 10.1).
 5. A workspace suppression list blocks all later sends to an address.
 6. A low daily sending limit per workspace, lower still for a new workspace. Sending pauses by itself when bounces or complaints rise.
 7. The first send of every sequence and of every automatic rule is held until the user has reviewed and approved it (PRD section 6). This is the brief's "user review before the first send".
@@ -522,21 +616,22 @@ At launch we will send far fewer than 5,000 emails a day. We meet the higher sta
 Two kinds of mail come in:
 
 - **Replies** to the per-conversation address described above.
-- **Forwarded mail**: each workspace has a private import address. The user forwards a job-alert email or a client enquiry to it, and the app turns it into a lead for the user to review.
+- **Forwarded mail**: each workspace has a private import address. The user forwards a job-alert email or a client enquiry to it, one at a time or through a forwarding rule they create in their own mailbox. The app turns each email into a lead for the user to review.
 
 Rules:
 
 - Inbound mail is untrusted text. It can create a lead or add a message to a conversation. Nothing written in it can send, approve, change or pay anything, and neither the assistant nor an automation rule follows instructions found in it.
 - The arrival of a message is an event, not an instruction. A reply stops that client's follow-ups. At the Autopilot level a new enquiry can trigger the acknowledgement the user approved in advance, which never repeats what the sender wrote (PRD section 6).
 - When a user sets up automatic forwarding in Gmail, Gmail sends a confirmation message to the forwarding address ([Gmail help](https://support.google.com/mail/answer/10957); from the hosting research, not fact-checked). The app must show that message to the user so they can finish the setup.
-- Forwarding a marketplace's emails is not expressly permitted by Upwork's terms (section 4.3). The setup screen says so.
+- Forwarding a marketplace's emails is not expressly permitted by Upwork's terms (section 4.3). Nobody checked whether any other marketplace's terms mention it. The setup screen says so, and says that the risk is on the user's marketplace account ("What may run by itself").
+- We never open a marketplace link found in a forwarded email (decision 5). The lead is made from the text of the email only.
 - **Not researched:** how to detect a forged sender on inbound mail. Until that is designed and tested, a reply is matched to a conversation only by its private address, and nothing in a reply is trusted beyond that.
 
 Service: Cloudflare Email Routing with an Email Worker (section 9.2).
 
 ### 6.3 Sending through Gmail or Outlook, later
 
-Some users will want mail to leave from their own mailbox. Both routes fit behind `EmailSender`. Neither is on at launch.
+A later option is to send mail from the user's own Gmail or Outlook mailbox. Both routes fit behind `EmailSender`. Neither is on at launch.
 
 **Gmail.** Google sorts permissions ("scopes") into classes ([Gmail scopes](https://developers.google.com/workspace/gmail/api/auth/scopes)):
 
@@ -549,13 +644,13 @@ Some users will want mail to leave from their own mailbox. Both routes fit behin
 - **Sensitive-scope verification** needs a homepage, a privacy policy on the same domain, proof of domain ownership, a written reason for each scope and an unlisted demo video. Google says it takes up to 10 days, which is not a guarantee. No fee is mentioned ([Google](https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification)).
 - **Restricted-scope verification** adds a security assessment by an outside firm whenever the data is stored on or passes through a server. It is repeated at least every 12 months and takes several weeks ([Google](https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification), [assessment page](https://support.google.com/cloud/answer/13465431)).
 
-**The corrected cost of the security assessment.** One Google page quotes $500 to $4,500 ([Google](https://developers.google.com/health/app-verification)). That is not a ceiling. One assessor's own price page, opened on 2026-12-24, lists a one-time first-level (AL1) assessment at $675, a premium AL1 plan at $855, an enterprise AL1 plan at $4,500 and an enterprise second-level (AL2) plan at $5,400 ([TAC Security](https://tacsecurity.com/google-casa-cloud-application-security-assessment/), vendor list prices). The research's first figures of $540 and $720 were out of date and are not used. Google's page says apps are assigned to AL1 or AL2 from user count, scopes and other signals, and that the level may rise later. It does not say who assigns it. Which level we would get is not confirmed. Budget only on a written quote.
+**The cost of the security assessment.** One Google page quotes $500 to $4,500 ([Google](https://developers.google.com/health/app-verification)). That is not a ceiling. One assessor's own price page, opened by the fact-checker on 2026-12-24, lists a one-time first-level (AL1) assessment at $675, a premium AL1 plan at $855, an enterprise AL1 plan at $4,500 and an enterprise second-level (AL2) plan at $5,400 ([TAC Security](https://tacsecurity.com/google-casa-cloud-application-security-assessment/), vendor list prices). Google's page says apps are assigned to AL1 or AL2 from user count, scopes and other signals, and that the level may rise later. It does not say who assigns it. Which level we would get is not confirmed. Budget only on a written quote.
 
 **Why we do not ask for Gmail read access** (decision 17):
 
 1. It needs the restricted class: a yearly outside assessment costing from several hundred to several thousand dollars, before any revenue.
 2. We do not need it. The per-conversation reply address already tells us when a client has replied.
-3. Reading a whole mailbox to find a few client emails is more access than the job needs. Users are right to distrust it.
+3. Reading a whole mailbox to find a few client emails is more access than the job needs.
 4. Google's data policy limits what an app may do with mailbox data: no advertising, no selling, no AI training beyond the user's own personal model, tokens encrypted at rest ([policy](https://developers.google.com/workspace/workspace-api-user-data-developer-policy)).
 5. Google's new rule for AI tools (below) makes mailbox data plus AI a moving target.
 
@@ -598,24 +693,14 @@ Design rules for the booking page (researcher's recommendation): show only free 
 
 **Pricing.** Meta has charged per message since 1 July 2025. Replies inside the 24-hour window ("service" messages) are free up to 1,000 delivered per number per month and charged from the 1,001st since 1 October 2026. New rate cards start on 1 January 2027 ([Meta pricing](https://developers.facebook.com/docs/whatsapp/pricing)).
 
-Meta charges by message type and by the recipient's country code. Only the rates for Pakistani numbers were looked up. Users and their clients can be anywhere (decision 37), so the rates for other countries must be read from Meta's own card before this is built.
+Meta charges by message type (marketing, utility, authentication, service) and by the country code of the person who receives the message. So the cost of one reminder depends on where the user's client is.
 
-Rates for messages to Pakistani numbers, per message. **These are third-party figures** that cite Meta's rate card of 1 October 2026. They were not confirmed against Meta's own card, and they change again on 1 January 2027.
-
-| Message type | Rate | Source |
-|---|---|---|
-| Marketing | $0.0473 | [useinvent](https://www.useinvent.com/whatsapp-pricing/pakistan), [TechJuice](https://techjuice.pk/meta-to-charge-pakistani-businesses-11-times-more-than-india-for-whatsapp-messages) |
-| Utility (for example, an invoice reminder) | $0.0150 | same |
-| Authentication | $0.0150 | same |
-| Service (after the free 1,000 a month) | $0.0150 | same |
-| Authentication, international | $0.0750 | same |
-
-The research's first figures were three to four times lower and were wrong; they are not used. Example: 200 invoice reminders in a month to Pakistani numbers = 200 x $0.0150 = $3.00, paid by the user to Meta.
+**No per-message rate is given here, because none was confirmed.** The research looked up rates for Pakistani numbers only. The fact-checker found its figures three to four times too low, and the higher figures come from third-party pages ([useinvent](https://www.useinvent.com/whatsapp-pricing/pakistan), [TechJuice](https://techjuice.pk/meta-to-charge-pakistani-businesses-11-times-more-than-india-for-whatsapp-messages)) that were not checked against Meta's own rate card. Users and their clients can be in any country (decision 37), and all rates change on 1 January 2027. The rates must be read from Meta's own card before this feature is designed or priced.
 
 Other points from the fact-check:
 
 - Marketing templates are reported as not delivered to US (+1) numbers since 1 April 2025 ([Meta page](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/marketing-templates/per-user-limits/), search-snippet only). This matters for any user with clients in the US.
-- A user can keep the WhatsApp Business app and also connect the same number to the platform ("coexistence"); whether this is available in Pakistan is not confirmed ([Meta](https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/onboarding-business-app-users)).
+- A user can keep the WhatsApp Business app and also connect the same number to the platform ("coexistence"). The fact-checker found that the lists of excluded countries differ between providers, so which countries have it is not confirmed ([Meta](https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/onboarding-business-app-users)).
 
 Decision: `ChatNotifier` and `EmailSender` do not cover WhatsApp. A WhatsApp sender is built only after Meta approves us (decision 18), and it would never send marketing messages or bulk messages.
 
@@ -700,6 +785,8 @@ Prices as read on 2026-12-24.
 | Approval | Website review; identity check; business verification "not required for individuals or sole traders" ([verification](https://www.paddle.com/help/start/account-verification/what-is-account-verification)). The site must be live with terms, privacy and refund pages, prices that match, and a contact ([checklist](https://developer.paddle.com/build/go-live-checklist/)). | Automated first review; one appeal per review; a chargeback ceiling of 0.4% ([reviews](https://polar.sh/docs/merchant-of-record/account-reviews)). | Review in 1 to 2 working days; needs a live product on our own domain ([pricing](https://www.creem.io/pricing)). |
 | Works with RevenueCat | Yes, a built-in integration ([RevenueCat](https://www.revenuecat.com/docs/web/integrations/paddle)). | No integration listed ([RevenueCat](https://www.revenuecat.com/docs/web/external-stores/overview)). | No integration, according to the fact-checker. The research did not record what RevenueCat's page says about Creem. |
 
+**Where customers can buy from.** Our customers can be in any country, so the checkout must work for buyers in many countries. Paddle's developer documentation lists more than 200 countries where customers can buy ([Paddle](https://developer.paddle.com/concepts/sell/supported-countries-locales/); read by the researcher, not re-checked by the fact-checker). The buyer countries of Polar and Creem were not researched. Each store's price tiers and local-currency prices were not researched either (section 7.9).
+
 ### 7.3 "Paddle first" is a bet (fact-checker's warning)
 
 - Paddle's approval is at its discretion. The only on-point report found is from one Pakistani founder in April 2026: Paddle gave a final rejection with no reason, and Polar then approved him in about 30 minutes ([his blog post](https://alwaisy.dev/blog/paddle-to-polar/)). He does not say he received a payout.
@@ -719,7 +806,7 @@ Publishing the website and applying in the owner's name are the owner's steps (w
 
 Web billing is not automatically cheaper than the app stores. The fixed 50¢ is heavy on a small price.
 
-Paddle's fee on each of our prices (decision 9; decision 38 keeps one price everywhere). Formula: 5% of the price + $0.50.
+Paddle's fee on each of our prices. The prices are the same in every country (decision 38). Formula: 5% of the price + $0.50.
 
 | Plan | Price | Arithmetic | Fee | Fee as a share |
 |---|---|---|---|---|
@@ -730,7 +817,7 @@ Paddle's fee on each of our prices (decision 9; decision 38 keeps one price ever
 
 For comparison, the stores take 15% under their small-business terms (7.7 and 7.8): on $15 that is $2.25; on $39 it is $5.85.
 
-The fixed 50¢ weighs most on low prices. The fact-checker's example: on a $5 sale the fee is 0.25 + 0.50 = $0.75, which is 15%, the same as the stores. Paddle also asks sellers of products under $10 to contact it. All four of our prices are above $10. The earlier regional price of $6 would have lost 0.30 + 0.50 = $0.80, or 13.3%, to the fee; decision 38 removed it.
+The fixed 50¢ weighs most on low prices. The fact-checker's example: on a $5 sale the fee is 0.25 + 0.50 = $0.75, which is 15%, the same as the stores. Paddle also asks sellers of products under $10 to contact it. All four of our prices are above $10.
 
 The $15 wire fee is charged on every Paddle payout. On a $100 payout it is 15 / 100 = 15%. With the payout threshold raised to $500 it is 15 / 500 = 3%.
 
@@ -745,7 +832,7 @@ The fact-checker's comparison for 100 sales of $10 on cards issued outside the U
 
 What follows:
 
-- Keep every web price at $10 or more, or sell yearly plans (fact-checker's advice). Our prices already do. The yearly plans carry the lowest fee share (5.3% and 5.1%), so they are the efficient ones to put forward on the web. Decision 9 still calls the prices assumptions to test.
+- Keep every web price at $10 or more, or sell yearly plans (fact-checker's advice). Our prices already do. The yearly plans carry the lowest fee share (5.3% and 5.1%), so they are the efficient ones to put forward on the web. The prices themselves are assumptions to test (decision 9, as changed by decisions 38 and 47).
 - Raise Paddle's payout threshold above the $100 minimum once sales allow.
 - Creem is the cheapest on paper, but it has no RevenueCat integration and its payout route is the least certain.
 
@@ -790,7 +877,6 @@ RevenueCat is a service that talks to Apple's and Google's billing systems and t
 | Public address | If the account earns money, Google shows the developer's full legal address publicly. | [identity](https://support.google.com/googleplay/android-developer/answer/13628312?hl=en) |
 | Device | A real Android phone on Android 10 or later is needed to verify the account. | [device](https://support.google.com/googleplay/android-developer/answer/14316361?hl=en) |
 | Service fee | Subscriptions: 10% plus a 5% billing fee in markets on the new fee structure; 15% elsewhere. The page does not say which markets are on the new structure. | [fees](https://support.google.com/googleplay/android-developer/answer/112622?hl=en) |
-| Buyers in Pakistan | Press reports from 2022 say Play purchases in Pakistan became card-only after carrier billing was suspended. The 2026 position is not confirmed. This touches only buyers in Pakistan. (Found by the fact-checker of the idea research.) | [The News](https://thenews.com.pk/print/1014814-dcb-crisis-google-changes-payment-mechanism-to-purchase-apps) |
 
 Practical points from the fact-check:
 
@@ -948,20 +1034,29 @@ How thinking could move the Pro figure. In both cases Haiku readings stay at $0.
 
 The same two cases for Team, where readings stay at $0.60: with doubled output, 150 x 0.064 + 300 x 0.044 + 0.60 = 9.60 + 13.20 + 0.60 = **$23.40**. With the example's ratio, 150 x 0.184 + 300 x 0.094 + 0.60 = 27.60 + 28.20 + 0.60 = **$56.40**.
 
-Set against the monthly prices (decision 9; decision 38 keeps one price everywhere):
+Set against the monthly prices, which are the same in every country (decision 38):
 
 | Plan and price | Floor at full use, no thinking | If thinking doubles the billed output | If thinking is as in Anthropic's example |
 |---|---|---|---|
 | Pro, $15 | $4.47, which is 4.47 / 15 = 30% | $6.23, which is 6.23 / 15 = 42% | $15.03, which is 15.03 / 15 = 100% |
 | Team, $39 | $16.80, which is 16.80 / 39 = 43% | $23.40, which is 23.40 / 39 = 60% | $56.40, which is 56.40 / 39 = 145% |
 
-These are worst cases: a workspace must use every allowance, and nobody knows how many will. But they show five things.
+These are full-use cases: a workspace must use every allowance, and nobody knows how many will. They are not upper limits either. Thinking could be heavier than in Anthropic's example, and the request sizes are guesses. But they show five things.
 
 - If thinking is as heavy as in Anthropic's example, a fully used Pro plan costs as much in AI as its monthly price, and a fully used Team plan costs more than its monthly price. Payment fees come on top (section 7.4).
 - A Free workspace at full use costs $0.55 a month before thinking and pays nothing.
 - The 21-day trial gives full Pro allowances with no payment (decision 10).
 - At the Assisted and Autopilot levels the app prepares drafts for strong leads by itself (PRD section 6). In our judgement this makes full use of the draft allowance more likely than when a user asks for each draft. The daily cap on automatic drafts in the PRD is the control.
 - The cost depends heavily on thinking, which nobody has measured.
+
+**The ceiling the allowances must meet (decision 46).** The allowances in the plan table are provisional. Once the real cost is measured, they are set so that a workspace that uses its whole allowance costs at most 40% of what it pays after payment fees. Our arithmetic for monthly plans paid through Paddle (researcher's estimate; fees from section 7.4):
+
+| Plan | Received after Paddle's fee | Ceiling at 40% | Floor at full use, no thinking |
+|---|---|---|---|
+| Pro | 15 - 1.25 = $13.75 | 0.40 x 13.75 = $5.50 | $4.47, under the ceiling |
+| Team | 39 - 2.45 = $36.55 | 0.40 x 36.55 = $14.62 | $16.80, over the ceiling |
+
+So at the assumed request sizes the Team allowances are already too large before thinking is counted, and the Pro allowances pass only if thinking adds little. Both must be reset after the measurement.
 
 **What to do before any price or limit is final** (fact-checker's recommendation): run 20 to 50 real job posts and proposals through Haiku 5.5, Sonnet 5.6 and Opus 5.6 at low and medium effort, and record the billed tokens. Decision 19 keeps the model names in server settings and the PRD keeps the AI limits in server settings, so both can be changed after the measurement without a new release.
 
@@ -978,7 +1073,7 @@ Anthropic places each account in a tier ([rate limits](https://platform.claude.c
 | Build | $1,000 | |
 | Scale | $200,000 | |
 
-When the cap is reached, the API stops until 00:00 UTC on the first day of the next month, unless Anthropic grants a higher limit. At the research's $3.69 per active user, $500 covers 500 / 3.69 = about 135 active users. At the Pro full-use floor it covers 500 / 4.47 = about 111.
+When the cap is reached, the API stops until 00:00 UTC on the first day of the next month, unless Anthropic grants a higher limit. At the research's $3.69 per active user, $500 covers 500 / 3.69 = 135.5, so 135 active users. At the Pro full-use floor it covers 500 / 4.47 = 111.9, so 111 fully used Pro workspaces. If thinking is as heavy as in Anthropic's example, it covers 500 / 15.03 = 33.3, so 33 (researcher's estimate).
 
 So: check the tier after the first purchase, set our own lower alarm, and ask for a higher tier before launch. If the cap is hit, the app says that AI drafting is paused and keeps everything else working; the rule-based score does not depend on it.
 
@@ -991,11 +1086,11 @@ So: check the tier after the first purchase, set our own lower alarm, and ask fo
 
 ### 8.6 Data: what is sent, how long it is kept
 
-What we send to Anthropic (proposal, not tested). Text is sent in three cases only: when the app reads a lead (by itself for a lead the user shared, pasted or forwarded, and on request for any other lead); when a draft is prepared (a proposal, a reply or a follow-up note), either because the user asked or because the workspace's automation level prepares it (PRD section 6); and when the user writes to the assistant. Nothing is sent before the user has agreed to the AI notice (section 8.9).
+What we send to Anthropic (proposal, not tested). Text is sent in three cases only: when the app reads a new lead into fields (by itself at every level; for Himalayas and Remote OK listings only when the user asks, section 4.8); when a draft is prepared (a proposal, a reply or a follow-up note), either because the user asked or because the workspace's automation level prepares it (PRD section 6); and when the user writes to the assistant. Nothing is sent before the user has agreed to the AI notice (section 8.9).
 
 | Sent | Not sent |
 |---|---|
-| The text of the lead the user pasted, shared or forwarded. This can include a client's name and project details. | Passwords, sign-in tokens, API keys. |
+| The text of the lead: what the user pasted, shared or forwarded, or what a person wrote through the user's own form, booking page or email. This can include a client's name and project details. | Passwords, sign-in tokens, API keys. |
 | The user's own profile: skills, services, rates, portfolio items, past wins. | Payment details and bank details. |
 | For the assistant: the records from the user's own workspace that the question needs. | Any other workspace's data. |
 | | Anything fetched from a user's Google account (section 6.3). |
@@ -1081,11 +1176,24 @@ Source: [Supabase pricing](https://supabase.com/pricing).
 - The plan is set per organisation, and free and paid projects cannot be mixed in one. A free development project plus a paid production project needs two organisations ([billing FAQ](https://supabase.com/docs/guides/platform/billing-faq)). Every extra project inside the paid organisation adds at least $10 a month of compute.
 - A free project that sits quiet for a week is paused. That would break pipeline runs against it (fact-checker's warning).
 - Payment is by credit card in US dollars. Supabase's page names Visa, Mastercard, American Express, JCB, China UnionPay and Cartes Bancaires. It does not mention debit cards.
-- **Not confirmed:** that a card issued in Pakistan is accepted. Adding a card on the Free plan proves nothing; only the first $25 charge settles it. The charge may appear as coming from Singapore, so tell the bank first (fact-checker's advice).
+- **Not confirmed:** that a card issued in Pakistan is accepted. Adding a card on the Free plan proves nothing; only the first $25 charge settles it. Supabase's billing page says its charges are in US dollars and may show as coming from Singapore. Tell the bank first to allow that charge (fact-checker's advice).
 
-**Region (decision 42).** The recommended region is Frankfurt (eu-central-1). The owner chooses when creating the project. The region cannot be changed afterwards ([regions](https://supabase.com/docs/guides/platform/regions)). The decision's reasons are that Frankfurt is central for an international user base and keeps client data in the EU.
+**Region (decision 42).** The recommended region is Frankfurt (eu-central-1). The owner chooses when creating the project. The region cannot be changed afterwards ([regions](https://supabase.com/docs/guides/platform/regions)).
 
-What the research found on regions: Supabase's list includes Mumbai, Singapore, Frankfurt and US East, and has no Middle East region. Supabase publishes no speed figures. The research leaned to Mumbai as the closest listed region to Pakistan. One unofficial test from Punjab measured about 92 ms to Mumbai against about 137 ms to Singapore (search-snippet only). Nobody measured Frankfurt. The fact-checker noted that storing Pakistani users' data in India is a judgement for the owner and found no official source on it. Before creating the project, time Frankfurt, Singapore and Mumbai from the owner's own networks (fact-checker's advice).
+Why Frankfurt. The decision gives two reasons. It is central for a user base spread over several continents. And it keeps client data in the EU, which makes privacy questions from European clients easier to answer.
+
+What the research supports, and what it does not:
+
+| Point | Status |
+|---|---|
+| Frankfurt is on Supabase's list of regions, and the region is fixed once the project exists. | Confirmed by the fact-checker on Supabase's page. |
+| Supabase's list has other regions in Asia and North America and none in the Middle East. | Confirmed by the fact-checker. |
+| Frankfurt is fast enough for users in every country. | **No evidence.** Supabase publishes no speed figures, and nobody measured response times to Frankfurt from any country. "Central" is a judgement from the map. |
+| Hosting in the EU settles the privacy questions. | **Not established.** It answers where the data is stored. Whether it changes what is needed to let a company in Pakistan handle EU personal data was not researched (section 10.3). |
+
+The research compared regions only by distance to the owner's own country. That comparison does not fit a user base in many countries and is not used here.
+
+Before creating the project, time Frankfurt from the owner's own network and from the countries where the first users are expected (proposal, not tested). The fact-checker's advice was to time the candidate regions before choosing, because the choice is permanent.
 
 **Limits that shape the design.**
 
@@ -1191,42 +1299,51 @@ AI usage (section 8.3), payment fees and payout charges (sections 7.4 and 7.11) 
 
 ### 10.1 Anti-spam law
 
+**The conclusion first.** The law that applies depends on the country of the person who receives the email, and our users' clients can be in any country. The product cannot know every country's law, so it does not try to apply a different rule for each one. It applies one list of product rules, built to meet the strictest requirement found in the countries that were read. The table comes first and the list follows it.
+
 Our users send follow-up emails through the product, and at the Autopilot level some messages go out by rule (PRD section 6). Under US law both the business being promoted and the company that sends the mail can be liable, so the rules are built into the product and not left to the user.
 
-| Place | The rule in short | How fast an opt-out must work | Penalty named in the source | Source and confidence |
-|---|---|---|---|---|
-| United States (CAN-SPAM Act) | Applies to business-to-business email as well. Truthful sender and subject. Advertising identified as such. A real postal address. A clear way to opt out. | Within 10 business days. The opt-out link must keep working for 30 days after sending. | Up to $53,088 per email. | [FTC guide](https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business). Verified. |
-| Canada (CASL) | Consent is needed before sending, express or implied. Implied consent lasts 2 years after a purchase and 6 months after an enquiry. Sender must be identified. | Within 10 business days. The unsubscribe must work for 60 days. | Up to C$1 million for a person and C$10 million for a business. | [CRTC FAQ](https://crtc.gc.ca/eng/com500/faq500.htm), [CRTC guide](https://crtc.gc.ca/eng/com500/guide.htm) (search-snippet only; the official pages were blocked). The 2-year and 6-month periods appeared in snippets of the CRTC guidance. The 10 business days, the 60 days and the penalties were seen only in law-firm and university summaries, some from 2015 to 2017. |
-| European Union | Marketing email to an individual needs prior consent, with an exception for a sender's own existing customers. The sender may never hide who they are and must give a valid opt-out address. Rules for business recipients are left to each country. | Not stated in what was read. A person may object to direct marketing at any time (GDPR [Article 21](https://gdpr-info.eu/art-21-gdpr/)). | Not stated in what was read. | [ePrivacy Directive, Article 13](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02002L0058-20091219). Verified on a copy of the text. |
-| EU, country by country | Consent needed even for business recipients: Germany, Austria, Italy, Spain, Netherlands, Poland, Denmark. Opt-out is enough for business recipients: France, Hungary, Estonia, Latvia, Luxembourg, Slovenia, Croatia. | Varies. | Varies. | [Law-firm table, January 2024](https://res.cloudinary.com/fieldfisher/image/upload/v1706627634/PDFs/EU_e-marketing_requirements_-_January_2024_lqpl6s.pdf). A starting map only, not current law for each country. |
-| France | A business message related to the recipient's profession needs no prior consent, if the person was informed and can easily object. | Not stated. | Not stated. | [CNIL](https://www.cnil.fr/fr/la-prospection-commerciale-par-courrier-electronique), page dated 2026-06-10. Verified. |
-| United Kingdom | No consent needed to email a company, but the sender must be identified and offer an opt-out. A sole trader counts as an individual, so consent rules apply. | Not stated in what was read. | Up to £17.5 million or 4% of turnover since 5 February 2026. | [ICO guidance](https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/business-to-business-marketing/), [ICO statement](https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2026/02/statement-on-the-commencement-of-the-data-use-and-access-act-duaa) (search-snippet only; the pages were blocked). |
-| Australia (Spam Act) | Consent is needed. Sender must be identified. Unsubscribe must be free. | Within 5 working days. The unsubscribe must work for 30 days. | Not stated in what was read. | [ACMA fact sheet](https://www.acma.gov.au/sites/default/files/2024-05/Fact%20sheet%20-%20email%20and%20SMS%20unsubscribe%20rules.pdf) (search-snippet only). |
-| Pakistan (Prevention of Electronic Crimes Act 2016, known as PECA, s.25) | Sending harmful, fraudulent, misleading, illegal or unsolicited information without permission is an offence. Direct marketers must offer an unsubscribe. "Unsolicited" means marketing sent after the recipient has explicitly refused it. | Not stated. | First offence: fine up to Rs 50,000. Later offences: Rs 50,000 to Rs 1 million. Harmful or fraudulent spam: up to 3 months in prison or Rs 50,000 to Rs 5 million. | [Copy of the Act](https://nasirlawsite.com/laws/peca1.htm) on a law site, not the official gazette. Not checked against the 2025 amendments. |
+**What each country or region requires.** Only these places were read. Every other country is not researched.
 
-Where a user's client is a sole trader, the UK counts that client as an individual, so the stricter consent rule applies.
+| Country or region | Is consent needed before sending? | What each message must carry | Opt-out: how fast, and how long it must work | Penalty named in the source | Source and how sure |
+|---|---|---|---|---|---|
+| United States (CAN-SPAM Act) | No. It is an opt-out system. It applies to business-to-business email as well, with no exception. | An accurate "From", "Reply-To" and routing; an honest subject line; advertising identified as such; a valid physical postal address; a clear way to opt out, with no fee and no extra data asked for. | Within 10 business days. The opt-out must keep working for 30 days after sending. | Up to $53,088 per email. The business promoted and the company that sends can both be liable. | [FTC guide](https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business). Verified. The fact-checker saw a notice saying the 2026 amount stays at this level (search-snippet only). |
+| Canada (CASL) | Yes, express or implied. Implied consent lasts 2 years after a purchase and 6 months after an enquiry. An address the person published counts only if it carried no "no solicitation" statement and the message relates to their business role. | The sender identified; an unsubscribe. | Within 10 business days. The unsubscribe must work for 60 days. | Up to C$1 million for a person and C$10 million for a business, per violation. | [CRTC FAQ](https://crtc.gc.ca/eng/com500/faq500.htm), [CRTC guide](https://crtc.gc.ca/eng/com500/guide.htm) (search-snippet only; the official pages were blocked). Partly verified. The 2-year and 6-month periods appeared in snippets of the CRTC guidance. The 10 business days, the 60 days and the penalties were seen only in law-firm and university summaries, some from 2015 to 2017. Verify with counsel (a lawyer) before anything is published. |
+| European Union | For an individual: yes, prior consent, with an exception for a sender's own existing customers. For a business recipient: left to each country. | The sender may never hide who they are. A valid address for opting out. The right to object must be pointed out at the latest in the first message (GDPR [Article 21](https://gdpr-info.eu/art-21-gdpr/)). | No number of days in what was read. A person may object to direct marketing at any time, and the processing must then stop (GDPR Article 21). | Not stated in what was read. | [ePrivacy Directive, Article 13](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02002L0058-20091219). Verified on a copy of the text. Article 21 was read by the researcher on an unofficial copy. |
+| Europe, country by country, for business recipients | Consent needed: Germany (double opt-in advised), Austria, Italy, Spain, Netherlands, Poland, Denmark, Belgium (for an individual's address), Switzerland, and others the research does not name. Opt-out is enough: France, Hungary, Estonia, Latvia, Luxembourg, Slovenia, Croatia; and Ireland, Sweden and Finland when the message relates to the person's role. | Varies. | Varies. | Varies. | [Law-firm table, January 2024](https://res.cloudinary.com/fieldfisher/image/upload/v1706627634/PDFs/EU_e-marketing_requirements_-_January_2024_lqpl6s.pdf). The fact-checker's own reading of the file confirmed nine rows: Hungary, Estonia, Latvia, Luxembourg, Slovenia and Croatia (opt-out), and Poland, Denmark and Italy (consent). The other countries rest on the researcher's reading. A starting map only, not current law for each country. |
+| France | No prior consent for a business message related to the recipient's profession, if the person was told their address may be used and can object easily and free of charge. Generic company addresses are outside these rules. | Every message identifies the sender and offers an easy way to refuse. | Not stated. | Not stated. | [CNIL](https://www.cnil.fr/fr/la-prospection-commerciale-par-courrier-electronique), page dated 2026-06-10. Verified. |
+| United Kingdom | To a company: no. To a sole trader or some partnerships: yes, because they count as individuals. | The sender identified; an opt-out address. A named person at a company keeps the right to object. | Not stated in what was read. | Up to £17.5 million or 4% of turnover since 5 February 2026. | [ICO guidance](https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/business-to-business-marketing/), [ICO statement](https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2026/02/statement-on-the-commencement-of-the-data-use-and-access-act-duaa) (search-snippet only; the pages were blocked). |
+| Australia (Spam Act) | Yes, express or inferred. The sender must keep evidence of it. | The sender's identity and contact details; a free unsubscribe. The research adds that no sign-in may be required; the fact-checker did not see that point. | Within 5 working days (the fact-checker notes that the Act itself says 5 business days). The unsubscribe must work for 30 days. | Not stated in what was read. | [ACMA fact sheet](https://www.acma.gov.au/sites/default/files/2024-05/Fact%20sheet%20-%20email%20and%20SMS%20unsubscribe%20rules.pdf) (search-snippet only; the file was blocked). Partly verified. Verify with counsel. |
+| Pakistan, where the company is run from (Prevention of Electronic Crimes Act 2016, known as PECA, s.25) | No prior-consent rule in what was read. Sending harmful, fraudulent, misleading, illegal or unsolicited information without permission is an offence. "Unsolicited" means marketing sent after the recipient has explicitly refused it. | Direct marketers must offer an unsubscribe. | Not stated. | First offence: fine up to Rs 50,000. Later offences: Rs 50,000 to Rs 1 million. Harmful or fraudulent spam: up to 3 months in prison or Rs 50,000 to Rs 5 million. | [Copy of the Act](https://nasirlawsite.com/laws/peca1.htm) on a law site, not the official gazette. The text matches that copy. Not checked against the 2025 amendments. Get the official text before quoting penalties. |
 
-**What kind of email the product sends.** The researcher's reading is that a reply to an enquiry, a proposal the client asked for, an invoice and a payment reminder to an existing client are messages about an existing matter, not marketing, provided no marketing is mixed in. A lawyer must confirm this for each country. The product does not offer cold outreach to strangers (section 7.10).
+Three points to read with the table:
 
-**The features that satisfy the rules.** The first five are the ones the owner's brief requires.
+- **Sole traders.** Where a user's client is a sole trader, the UK counts that client as an individual, so the stricter consent rule applies.
+- **What kind of email the product sends.** The researcher's reading is that a reply to an enquiry, a proposal the client asked for, an invoice and a payment reminder to an existing client are messages about an existing matter, not marketing, provided no marketing is mixed in. A lawyer must confirm this for each country. The product does not offer cold outreach to strangers (section 7.10).
+- **Which law reaches us.** Whether a sender outside a country is bound by that country's law was not researched. For Canada this was named as an open question. The product rules below do not depend on the answer.
 
-| Requirement | Feature | Which rule it answers |
-|---|---|---|
-| Sender identity | Every email shows the user's real name or business name. The subject line is the user's own. A postal address is required before a user can run a sequence, and it is shown in the footer. | US: truthful sender, postal address. EU, UK, Canada, Australia: identify the sender. |
-| Unsubscribe | A visible link in every automated email, plus the one-click headers (section 6.1). It takes effect at once, needs no sign-in and costs nothing. | Every country's opt-out rule. Acting at once meets the shortest deadline found (Yahoo's 2 days, Australia's 5 working days). |
-| Suppression list | One list per workspace. A suppressed address cannot be emailed again, and importing it again does not remove it. | US 10 business days; GDPR Article 21; Pakistan's rule on sending after refusal. |
-| Sending limits | A low daily limit per workspace, lower for new workspaces. Sending pauses by itself when bounces or complaints rise. No list sends. | Mailbox providers' spam-rate ceiling of 0.3% (section 6.1); our payment providers' ban on bulk marketing (section 7.10). |
-| User review before the first send | The first send of every sequence and of every automatic rule is held until the user has read and approved it. Text written by AI is never sent until the user has approved that exact text (decision 40). | The owner's brief; the assistant never sends without confirmation. |
-| Record of source and consent | Each contact keeps where the address came from, when, and the country if known. | Canada's and Australia's consent rules; GDPR Article 14. |
-| Country warnings | Before a sequence starts for a contact in a consent-first country (for example Germany, Canada, Australia), the app warns the user that prior consent is needed. | EU country rules, CASL, Spam Act. |
-| Stop conditions | A sequence stops when the client replies, unsubscribes or objects. | GDPR Article 21; the brief's "stop on reply". |
-| Acceptable-use terms | Our terms ban bought and scraped lists and make the user responsible for having a lawful reason to email each contact. | All of the above. |
+**One list of product rules that meets the strictest requirement found.** Each rule names the requirement it is built to meet. The first five are the ones the owner's brief requires.
 
-These features are the researcher's design (proposal, not tested).
+1. **Sender identity.** Every email shows the user's real name or business name. The subject line is written or approved by the user. A postal address is required before a user can run a sequence or switch on any rule that sends email, and it is shown in the footer. *Strictest requirement met:* the United States (accurate sender, honest subject, a valid postal address). The other countries read ask that the sender be identified; Australia also asks for contact details.
+2. **Unsubscribe.** A visible link in every automated email, plus the one-click headers (section 6.1). It takes effect at once, needs no sign-in, costs nothing and asks for no extra data. The link does not expire. *Strictest requirement met:* for speed, Yahoo's sender rule of 2 days and Australia's 5 working days; for lifetime, Canada's 60 days (search-snippet only).
+3. **Suppression list.** One list per workspace. A suppressed address cannot be emailed again by a sequence or a rule. Importing it again does not remove it, and no rule can remove it. *Strictest requirement met:* GDPR Article 21 (processing must stop); the US 10 business days; Pakistan's rule on sending after an explicit refusal.
+4. **Sending limits.** A low daily limit per workspace, lower for new workspaces, and a limit per recipient. Sending pauses by itself when bounces or complaints rise. No list sends. *Requirement met:* no law in the table sets a number. This answers the mailbox providers' spam-rate ceiling of 0.3% (section 6.1) and our payment providers' ban on bulk marketing (section 7.10).
+5. **User review before the first send.** The first send of every sequence and of every automatic rule is held until the user has read and approved it. Text written by AI is never sent until the user has approved that exact text (decision 40). *Requirement met:* the owner's brief. No law in the table asks for it.
+6. **Only people with a link to the user.** A sequence or a rule sends only to a person who contacted the user first or whom the user added as a client (decision 40). There is no "send to this list". *Strictest requirement met:* the consent-first countries (Canada, Australia, the EU for individuals, and Germany and others for business recipients). An enquiry is the event from which Canada counts 6 months of implied consent (search-snippet only). This rule lowers the risk. It does not prove consent in every case.
+7. **Record of source and consent.** Each contact keeps where the address came from, when, and the country if known. Marketing consent from a form is stored with the text version and the time (section 5.2). *Strictest requirement met:* Australia (evidence of consent must be kept); Canada's time limits on implied consent; GDPR Article 14.
+8. **Warning for consent-first countries.** Before a sequence starts for a contact in a consent-first country, the app warns the user that prior consent is needed and shows the date of the enquiry. Consent-first here means Canada, Australia and the European countries listed under "consent needed" in the table. For a UK contact the warning says that a sole trader counts as an individual. When the country is not known, the app shows the same warning, because it cannot rule out a consent-first country. *Strictest requirement met:* CASL, the Spam Act, the EU country rules.
+9. **First message to a contact who did not write in.** When a contact was imported or added by hand, the first email carries a line saying where the user got the address, and the unsubscribe link is the way to object. *Strictest requirement met:* GDPR Article 14, and Article 21 (the right to object is pointed out at the latest in the first message).
+10. **Stop conditions.** Everything queued for a person stops when they reply, unsubscribe, object or bounce, when the lead is marked Lost, or when the client is marked "do not contact". *Strictest requirement met:* GDPR Article 21; the brief's "stop on reply".
+11. **No marketing mixed into messages about an existing matter.** Acknowledgements, contracts, invoices, reminders and receipts are built from templates that carry no marketing. *Requirement met:* this keeps those messages inside the researcher's reading above, which a lawyer must still confirm.
+12. **Acceptable-use terms.** Our terms ban bought and scraped lists and make the user responsible for having a lawful reason to email each contact. Nothing in the app presents these rules to users as legal advice.
 
-**Not researched:** whether Canada's law reaches a sender outside Canada; Pakistan's 2009 telecom rules on SMS spam; the 2025 amendments to Pakistan's Act; consent rules for tracking whether a client opened a document.
+These rules are the researcher's design, extended here to messages sent by rule (proposal, not tested). Three points go one step beyond the research, so that one list can cover every country in the table: the postal address for every sending rule and not only for sequences (rule 1), the link that does not expire (rule 2), and the warning when the country is not known (rule 8). A lawyer must confirm that the list meets each country's law.
+
+**Not researched:** any country outside the table; whether Canada's law reaches a sender outside Canada; Pakistan's 2009 telecom rules on SMS spam; the 2025 amendments to Pakistan's Act; consent rules for tracking whether a client opened a document.
 
 ### 10.2 E-signature law
+
+**The conclusion first.** Four jurisdictions were read: the United States, the European Union, the United Kingdom and Pakistan. In each, the law read says that a signature on an ordinary business contract is not invalid only because it is electronic. Each excludes some kinds of document. For every other country the research has no answer, so the product tells the signer that acceptance depends on their own law and their client's.
 
 An **electronic signature** here means a typed or drawn signature made by a clear "I agree to sign" action on a document page.
 
@@ -1249,9 +1366,37 @@ An **electronic signature** here means a typed or drawn signature made by a clea
 
 **The audit trail.** No law read gives a list. This is the researcher's engineering inference from the rules on attribution, integrity and retention: signer's name and email; the event that verified them (a link sent to their email, or a one-time code); times in UTC for sent, viewed, consented and signed; IP address; browser details; a SHA-256 fingerprint of the document before and after signing; the version of the consent text; and a certificate page added to the PDF.
 
-**Not researched:** e-signature rules in Canada, Australia, India, the Gulf states or any other country outside the table. Users and their clients can be anywhere (decision 37), so the table is a starting set only. Also not researched: stamp duty on electronic contracts in Pakistan, and whether Pakistan's government has extended the Ordinance to any excluded document.
+**What the research covered, and what it did not.** Users and their clients can be in any country (decision 37), so the table above is a starting set only.
 
-### 10.3 Privacy law basics
+| | Covered | Not covered |
+|---|---|---|
+| Countries | United States (the federal Act, and New Jersey's version of the state law), European Union, United Kingdom, Pakistan. | Every other country. The fact-checker named Canada, Australia, India and the Gulf states as gaps. Inside the EU, each country's own rules on form were not read. |
+| Kind of signature | A simple electronic signature: typed or drawn, made by a clear action. | Advanced and qualified signatures. The product does not offer them. |
+| Document types | Ordinary business documents between a freelancer or agency and a client: proposals, service agreements, non-disclosure agreements and statements of work. | Every other type. That includes contracts with a consumer, for which the US Act adds a consent step before electronic disclosures (15 U.S.C. 7001(c)); employment contracts; and any document that needs a witness, a notary or a stamp. The documents each law excludes are in the table above. |
+| Two parties in different countries | Nothing. | Which country's law decides whether the signature is accepted. |
+| Pakistan, two open points | The Ordinance's text and its list of excluded documents. | Stamp duty on electronic contracts. Whether the government has extended the Ordinance to any excluded document. |
+
+**How sure the table of laws is.** The fact-checker read 15 U.S.C. 7003 and 7006, eIDAS Article 25 (on a copy of the regulation), the UK section, the Law Commission report and the text of Pakistan's Ordinance, and all matched. It did not re-open 15 U.S.C. 7001 or the eIDAS articles that define advanced and qualified signatures. The statement about every US state except New York is (search-snippet only).
+
+### 10.3 Privacy law and where the data is kept
+
+**The conclusion first.** For the leads and clients in a workspace, our user is the controller and we are the processor. We owe each user a written data processing agreement and a public list of sub-processors. The recommended database region is Frankfurt (decision 42), so client data would be stored in the EU. Three questions are open and need a lawyer before we sell to customers in the EU: how EU personal data may lawfully be handled by a company in Pakistan, whether we must appoint a representative in the EU, and what applies in the UK. Nothing below is legal advice.
+
+**What the research establishes, and what it does not.**
+
+| Topic | Established | Not confirmed, or not researched |
+|---|---|---|
+| Who the law reaches | The GDPR applies to a company outside the EU when it offers services to people in the EU ([Article 3](https://gdpr-info.eu/art-3-gdpr/)). | The fact-checker did not re-open Article 3. The privacy law of every country outside the EU, California and Pakistan. |
+| Roles of controller and processor | Our user is the controller for the data in a workspace, and we are the processor. We are the controller for our users' own account, billing and usage data. | This is the researcher's reading; no lawyer has confirmed it. Whether a merchant of record is our processor or a controller in its own right. |
+| Data processing agreement (DPA) | [Article 28](https://gdpr-info.eu/art-28-gdpr/) requires one and says what it must cover. | The agreement is not drafted. The research says counsel must draft it, including any EU standard contractual clauses. |
+| Sub-processors | Article 28 allows them only with the controller's authorisation and with notice of changes. Anthropic's Commercial Terms include a DPA (not fact-checked). Google acts as a processor under the Firebase data terms. PostHog says a DPA is available (not fact-checked). | The data terms of Supabase, Resend, Cloudflare, Sentry, RevenueCat and the payment providers were not read. |
+| Where the data is kept | Frankfurt is on Supabase's list of regions, and the choice is permanent. PostHog's EU cloud keeps analytics data in the EU. | Where every other sub-processor keeps and handles data. Text sent for AI work goes to Anthropic, which keeps it for up to 30 days (section 8.6); where Anthropic handles it was not researched. |
+| Transfers out of the EU | Pakistan is not on the European Commission's list of adequacy decisions (search-snippet only). | Everything else. That standard contractual clauses would be needed is the researcher's general knowledge, not a page that was read. The transfer assessment an EU customer would need, and whether hosting in the EU changes the answer, were not researched. Verify with counsel. |
+| EU representative | [Article 27](https://gdpr-info.eu/art-27-gdpr/) requires one unless the processing is occasional and low-risk. The fact-checker thinks that exception is unlikely to fit us. | What a representative costs. |
+| United Kingdom | Nothing. | UK privacy law as a whole, the UK's own representative rule and the UK regulator's fee. |
+| AI | Apple requires explicit permission before personal data is shared with a third-party AI (section 8.9). | The EU AI Act's transparency duties for an AI assistant. |
+
+The rest of this section gives the detail behind each row.
 
 **Who the law reaches.** The GDPR applies to a company outside the EU when it offers services to people in the EU ([Article 3](https://gdpr-info.eu/art-3-gdpr/)). We will.
 
@@ -1263,6 +1408,19 @@ An **electronic signature** here means a typed or drawn signature made by a clea
 | Our users' accounts, billing records and usage | Us | Our service providers |
 
 **Data processing agreement.** [Article 28](https://gdpr-info.eu/art-28-gdpr/) requires a written contract between each user and us. It must cover: what is processed and why; that we act only on the user's instructions; confidentiality; security; sub-processors only with authorisation and notice of changes; help with requests from individuals; return or deletion at the end; and support for audits. We publish it as part of our terms. A lawyer drafts it.
+
+**Where the data is kept (decision 42).** The recommended Supabase region is Frankfurt (eu-central-1). The owner picks the region when creating the project, and it cannot be changed later (section 9.1). The decision gives two reasons:
+
+1. Frankfurt is central for an international user base.
+2. It keeps client data in the EU, which makes privacy questions from European clients easier to answer.
+
+What this does and does not mean:
+
+- The region sets where the Supabase project is hosted. Whether backups, logs and server functions stay in that region was not researched.
+- Data handled by the other services does not follow the Supabase region: text sent to Anthropic for AI work, email passing through Resend and Cloudflare, push messages through Google, crash reports to Sentry, and subscription status at RevenueCat. Where each keeps data was not researched.
+- So the privacy policy may say where the database is hosted. It may not say that all data stays in the EU.
+
+**Transfers.** Storing the database in Frankfurt does not by itself answer the transfer question, because our company is in Pakistan and the service is run from there. What is known is one line: Pakistan has no adequacy decision (search-snippet only). Section 5.4 lists the open points. A lawyer must settle them before we sell to EU customers.
 
 **Sub-processor list.** A public page, updated before any change. The planned list (proposal):
 
@@ -1283,9 +1441,11 @@ An **electronic signature** here means a typed or drawn signature made by a clea
 
 **Breaches.** A controller must tell the authority within 72 hours where feasible; a processor must tell the controller without undue delay ([Article 33](https://gdpr-info.eu/art-33-gdpr/)). We keep a written procedure to tell affected users quickly enough for them to meet their 72 hours.
 
-**California.** The CCPA applies above $26,625,000 of yearly revenue for 2025 and 2026, and $28,488,750 from 1 January 2027, or at very large data volumes ([California regulator](https://www.cppa.ca.gov/regulations/cpi_adjustment.html)). It will not apply at launch.
+**California.** The CCPA applies to a business above $26,625,000 of yearly revenue for 2025 and 2026, and $28,488,750 from 1 January 2027 ([California regulator](https://www.cppa.ca.gov/regulations/cpi_adjustment.html)). It also applies to a business that buys, sells or shares the personal information of 100,000 or more California consumers or households, or earns 50% or more of its revenue from selling or sharing personal information ([California Attorney General](https://oag.ca.gov/privacy/ccpa)). It will not apply at launch.
 
 **Pakistan.** The Personal Data Protection Bill had not become law according to sources up to about October 2026 ([Chambers guide](https://chambers.com/practice-guides/guides/data-protection-privacy-2026/pakistan/law-and-practice), search-snippet only). November and December 2026 are not confirmed. Re-check before launch.
+
+**Every other country.** Our users and their clients can be in any country (decision 37). The privacy law of no other country was read. This document makes no claim about any of them.
 
 **Store privacy forms.**
 
@@ -1307,7 +1467,34 @@ The product has "Delete account" in Settings on every platform and a public web 
 
 **Sharing with a third-party AI.** Apple's guideline 5.1.2(i) requires clear disclosure and explicit permission before personal data is shared with a third-party AI (section 8.9).
 
-**Not researched:** how EU personal data may lawfully be transferred to a company in Pakistan (section 5.4); the EU AI Act's transparency duties for an AI assistant; the UK representative and fee.
+**Not researched:** how EU personal data may lawfully be transferred to a company in Pakistan (section 5.4); the EU AI Act's transparency duties for an AI assistant; UK privacy law, the UK representative and fee; the privacy law of any country outside the EU, California and Pakistan.
+
+### 10.4 Regional formats and tax on invoices (decision 44)
+
+**The conclusion first.** The app lets a user write an invoice that fits their own country. It does not decide which tax applies, at what rate, or to whom. That is the user's responsibility. The research did not cover tax in any country.
+
+**What the app supports** (decision 44; PRD section 7).
+
+| Item | What the app does |
+|---|---|
+| Dates, numbers, currency, first day of the week, time zone | They follow the user's region, not the language. The app takes the region from the device, and the user can change it. |
+| PDF paper size | Letter for the United States and Canada, A4 elsewhere. The user can change it. |
+| Tax lines | An invoice can carry tax lines (VAT, GST or sales tax) with their rates. The user chooses them. |
+| Tax IDs | An invoice can show a tax ID for each side. |
+| Reverse-charge note | An invoice can carry a reverse-charge note. The user decides when to add it. |
+
+**What the app does not do.** It does not work out which tax applies; the user chooses (PRD section 7). It gives no tax advice.
+
+**What the research has on this: nothing.** No tax rule of any country was read. That includes VAT in the EU and the UK, GST, US sales tax, e-invoicing rules, and the fields a tax invoice must carry. So:
+
+- Nothing in the app, the invoice templates, the website or the help pages may say what tax a user must charge or what makes an invoice valid in a country.
+- The invoice screen carries a plain line (proposal, not tested): "Tapish does not give tax advice. You choose the tax on your invoices. Ask an accountant what applies to you and your client."
+- An invoice sent by an Autopilot rule carries only the tax lines the user set up. A rule does not choose a tax (proposal, not tested).
+
+Two separate matters, so they are not confused with this one:
+
+- **Tax on our own subscription sales.** The merchant of record sells to our customers in its own name and handles sales tax on those sales (section 7).
+- **The owner's own tax in Pakistan** on money received from abroad is in section 7.11.
 
 ## 11. Checklist for the owner: accounts, verifications and approvals
 
@@ -1325,14 +1512,14 @@ Steps that spend money, accept legal terms in the owner's name or publish someth
 | 4 | Google Play Console, personal account. Verify identity and an Android 10 or later phone. | The closed test takes at least 14 days and cannot begin until the app is set up in the console. | Account verification time: not researched. Closed test: 14 days with 12 testers, then a review that "usually takes seven days or less". | $25 once. Prepaid cards are not accepted. |
 | 5 | Recruit 20 or more Android testers | 12 must stay opted in for 14 days without a break. | Depends on the owner. | $0 |
 | 6 | Bank: open an exporter's foreign-currency account. Ask the bank and a tax adviser in writing how a rupee credit from Stripe or Wise is recorded. | Decides whether Polar and Creem are usable fallbacks. | not researched | not researched |
-| 7 | Supabase account and a development project. Choose the region with care: it cannot be changed. Decision 42 recommends Frankfurt. | Phase 1 needs it. | Minutes. | $0. Pro, from $25 a month, before real users. |
+| 7 | Supabase account and a development project. Choose the region with care: it cannot be changed. Decision 42 recommends Frankfurt; nobody has timed it, so time it first (section 9.1). | Phase 1 needs it. | Minutes. | $0. Pro, from $25 a month, before real users. |
 | 8 | Anthropic Console account; buy the $5 minimum credit; note the tier. | Proves that the owner's card works and shows the spending cap. | Minutes. | $5 minimum, not refundable, expires in a year. |
 
 **Start as soon as the website exists**
 
 | # | Item | Why now | Reported time | Cost |
 |---|---|---|---|---|
-| 9 | Website live on our domain: one product, prices, terms, privacy policy, refund policy, contact address. Lawyer's review of those texts first. | Paddle, Polar and Creem all review the live site. Google's and Microsoft's verifications need the homepage and privacy policy too. | Our own work. Lawyer's time: not researched. | Lawyer: not researched. |
+| 9 | Website live on our domain: one product, prices, terms, privacy policy, refund policy, contact address. Lawyer's review of those texts first. The same review covers the open questions of section 10: the data processing agreement, how EU data may be handled from Pakistan, the EU representative, and whether the product rules in section 10.1 meet each country's law. | Paddle, Polar and Creem all review the live site. Google's and Microsoft's verifications need the homepage and privacy policy too. | Our own work. Lawyer's time: not researched. | Lawyer: not researched. |
 | 10 | Paddle application as a sole trader. Ask support to pre-check a seller in Pakistan. Send the real feature list, Autopilot included, and ask for written clearance. | Billing code waits on the answer (section 7.3). | Identity check "typically instant", or 1 to 3 business days if reviewed by hand. Website review time: not stated. | $0 to apply. 5% + 50¢ per sale. |
 | 11 | If Paddle refuses: Polar, then Creem. Do item 6 first. | Fallbacks. | Polar: automated first review; one founder reports about 30 minutes. Creem: 1 to 2 working days. | $0 to apply. |
 | 12 | Resend account; add the sending domain's DNS records (SPF, DKIM, DMARC). Cloudflare Email Routing for the inbound domain. | Sign-in email and all product email depend on it. | Self-service. Time for records to verify: not stated. | $0 on the free tier. |
