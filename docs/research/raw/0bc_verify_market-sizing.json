@@ -1,0 +1,375 @@
+{
+ "verdicts": [
+  {
+   "item": "Upwork Q3 2026 headline numbers",
+   "claim": "Revenue $185.6M (-8%); marketplace $159.3M (-9%); enterprise $26.3M; GSV $914.1M (-10.1%); active clients 717,000 (-10% from 794,000); GSV per active client $5,418 (+8%); FY2026 guidance $742-750M.",
+   "verdict": "verified",
+   "url": "https://investors.upwork.com/news-releases/news-release-details/upwork-reports-third-quarter-2026-financial-results",
+   "correction": "All figures match the company release dated 2026-11-02. Add what the researcher left out: Q4 2026 revenue guidance is $169-177M, a fall of about 11-15% year on year, so the decline is getting steeper (Staffing Industry Analysts, 2026-11-03, https://www.staffingindustry.com/news/global-daily-news/upwork-q3-revenue-falls-80-acquires-eor-provider-workmotion)."
+  },
+  {
+   "item": "Upwork 10-Q Q3 2026 take rate",
+   "claim": "Marketplace take rate 20.0% in Q3 2026 (18.9% a year earlier), 19.7% for nine months; rise attributed to ads and monetization, Business Plus and variable talent fees; nine-month GSV $2,866.5M (-5%).",
+   "verdict": "verified",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001627475/000162747526000055/upwk-20260930.htm",
+   "correction": "Matches the filing's MD&A. The filing also names the causes of the GSV fall: difficulty acquiring and keeping clients, AI affecting some freelance categories, search-engine changes hurting organic client acquisition, and macro uncertainty."
+  },
+  {
+   "item": "Upwork FY2025",
+   "claim": "Revenue $787.8M (+2%); marketplace $682.9M (+3%); enterprise $104.9M; GSV $4,028.4M (+1%); active clients 785,000 (-6% from 832,000); GSV per active client $5,129.",
+   "verdict": "verified",
+   "url": "https://investors.upwork.com/news-releases/news-release-details/upwork-reports-fourth-quarter-and-full-year-2025-financial",
+   "correction": "Confirmed in the 2026-02-09 release and the 10-K."
+  },
+  {
+   "item": "Upwork fee structure and non-disclosures (FY2025 10-K)",
+   "claim": "Take rate 18.7% (2025), 18.0% (2024), 15.4% (2023). Talent fee variable 0-15% on contracts from May 2025 (flat 10% before). Client fee 5% (3% ACH); Business Plus 10% (8% ACH). No dollar figure for ads, Connects or memberships; no talent or agency count.",
+   "verdict": "verified",
+   "url": "https://www.sec.gov/Archives/edgar/data/1627475/000162747526000012/upwk-20251231.htm",
+   "correction": "All confirmed in the 10-K. The variable talent fee is fixed per contract at the time the contract is formed."
+  },
+  {
+   "item": "Upwork ads, Connects and Freelancer Plus growth in 2025",
+   "claim": "Q3 2025: ads and monetization +19%, Connects revenue +18%, Freelancer Plus +24%. Q4 2025 call: ads and monetization +24%, Freelancer Plus +29%; CEO cited 350,000 AI experts who worked with clients in the last year.",
+   "verdict": "verified",
+   "url": "https://investors.upwork.com/news-releases/news-release-details/upwork-reports-third-quarter-2025-financial-results",
+   "correction": "Q3 2025 figures are verbatim in the 2025-11-03 release. Q4 figures and the 350,000 quote are in the Motley Fool transcript (https://www.fool.com/earnings/call-transcripts/2026/02/09/upwork-upwk-q4-2025-earnings-call-transcript). The 350,000 figure is a spoken remark with no definition, so it is a weak floor for 'earning freelancers'."
+  },
+  {
+   "item": "Upwork Q2 2026 snapshot",
+   "claim": "Revenue $191.7M (-2%); GSV $966.4M (-4%); active clients 763,000 (-4%); take rate 19.8%.",
+   "verdict": "verified",
+   "url": "https://investors.upwork.com/news-releases/news-release-details/upwork-reports-second-quarter-2026-financial-results",
+   "correction": "Revenue, GSV and clients are in the company release; the 19.8% take rate is on the Quartr summary (https://quartr.com/events/upwork-inc-upwk-q2-2026_3PcRiM47), not in the release."
+  },
+  {
+   "item": "Connects and talent subscriptions as 15% of Upwork revenue",
+   "claim": "A Nasdaq summary of the Q2 2026 call says Connects and talent subscriptions were 15% of total revenue; that implies about $29M a quarter and $115M a year.",
+   "verdict": "could not verify",
+   "url": "https://www.nasdaq.com/articles/upwork-q2-earnings-call-highlights",
+   "correction": "Search-snippet only. The Nasdaq page would not load for me, the Q2 release does not say it, the Quartr summary does not say it, and the one transcript I reached was cut off at a login wall. The 10-K says Upwork discloses no dollar figure for these lines. The arithmetic (15% of $191.7M = $28.8M) is right, but do not print '$115M a year' in a public document without the transcript."
+  },
+  {
+   "item": "Upwork Q3 2026 Freelancer Plus and MCP Connects",
+   "claim": "Freelancer Plus subscription revenue +25%; Connects revenue still growing; Connects bought through the MCP server above a $3M annualized run rate.",
+   "verdict": "verified",
+   "url": "https://www.webull.com/news/15858144814720000",
+   "correction": "The transcript copy opened and matches. The $3M figure is also in the company release, worded as 'estimated annualized Connects revenue' from AI agents using the MCP server. No Connects growth percentage was given for Q3 2026."
+  },
+  {
+   "item": "Upwork Connects and Freelancer Plus prices",
+   "claim": "Connects $0.15 each; Freelancer Plus $19.99/month with 100 Connects a month versus 10 on Basic.",
+   "verdict": "partly verified",
+   "url": "https://www.upwork.com/resources/how-to-get-more-connects",
+   "correction": "Search-snippet only: Upwork pages are blocked by Cloudflare for me too. Snippets from Upwork's support and resources pages give $0.15 per Connect, $19.99 a month and 100 Connects. Two conflicts: Upwork's Connects Calculator page still describes 80 Connects in total on Plus, and Upwork states the plan costs $27 a month when bought through the Apple App Store. Check inside a logged-in account before quoting."
+  },
+  {
+   "item": "GigRadar Upwork Market Report 2026",
+   "claim": "Connects $0.15; 6-16 Connects per proposal, typical 12 (about $1.80); boosts add 10-20; Freelancer Plus $19.99. Mean reply rate 7.45% (top quartile 12.86%, bottom 3.76%) on 133,872 proposals, Dec 2025-Feb 2026. Q1 2026: 784,000 active clients, GSV $987M.",
+   "verdict": "partly verified",
+   "url": "https://gigradar.io/blog/upwork-market-report-2026",
+   "correction": "Page dated 2026-06-23 confirms all the reply-rate numbers, the Connects range and the Q1 figures. Two points are not on the page as I read it: the '$1.80' is the researcher's arithmetic (12 x $0.15), and I did not see 'boosts add 10-20'. This is a vendor dataset of agency proposals sent through GigRadar, so it is not a platform average. My arithmetic: $1.80 divided by 7.45% is about $24 in Connects per client reply."
+  },
+  {
+   "item": "Last disclosed count of working Upwork freelancers",
+   "claim": "S-1: twelve months to 2018-06-30, $1.56B GSV across 2.0M projects between about 375,000 freelancers and 475,000 clients.",
+   "verdict": "verified",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001627475/000119312518267594/d575528ds1.htm",
+   "correction": "Confirmed in the prospectus summary. It is eight years old. Applying the 2018 ratio to 717,000 clients (about 570,000 freelancers) is an assumption, not a fact: GSV per client has risen from about $3,300 to $5,418 since then, so the ratio has very likely moved."
+  },
+  {
+   "item": "'Over 18 million registered freelancers' on Upwork",
+   "claim": "Appears on statistics blogs; registration count of unknown date; Upwork does not report it to investors.",
+   "verdict": "partly verified",
+   "url": "https://www.demandsage.com/upwork-statistics/",
+   "correction": "DemandSage (dated 2026-08-03) does state it and credits an 'Upwork Q4 2025 report', but the link goes to DemandSage's own page and the same article says Upwork no longer reports registered accounts. The FY2025 10-K has no such number. Treat as unsourced and keep it out of public documents."
+  },
+  {
+   "item": "Fiverr Q3 2026",
+   "claim": "Revenue $90.9M (-15.8%); marketplace $55.4M (-24.7%); services $35.5M (+3.4%); annual active buyers 2.4M (-25.8% from 3.3M); spend per buyer $373 (+12.9%); take rate 28.2%; FY2026 guidance $374-380M.",
+   "verdict": "verified",
+   "url": "https://www.staffingindustry.com/news/global-daily-news/fiverr-q3-revenue-falls-158-amid-downturn-in-marketplace-segment",
+   "correction": "All match the 2026-10-29 article. It also gives Q4 guidance of $80-86M, down 20-25% year on year."
+  },
+  {
+   "item": "Fiverr FY2025",
+   "claim": "Revenue $430.9M (+10.1%); marketplace $297.5M (-1.8%); services $133.4M (+50.9%); annual active buyers 3.1M (-13.6%); spend per buyer $342; take rate 27.7%; no seller count.",
+   "verdict": "verified",
+   "url": "https://investors.fiverr.com/node/9891/html",
+   "correction": "Confirmed in the 6-K."
+  },
+  {
+   "item": "Fiverr sellers and Seller Plus price",
+   "claim": "Aggregators repeat '380,000 active sellers' from 2021 (Backlinko cited). Seller Plus $25 Standard and $49 Premium in help centre, $29 on landing page.",
+   "verdict": "partly verified",
+   "url": "https://backlinko.com/fiverr-users",
+   "correction": "The cited Backlinko page (updated 2025-12-29) contains no seller count at all; it covers buyers only. So the 380,000 figure has no working source here: drop it or find the original. Seller Plus prices are search-snippet only: Fiverr's help centre snippet gives $25 Standard and $49 Premium, and a Fiverr landing page snippet gives $29. Not confirmed on a page I could open."
+  },
+  {
+   "item": "Freelancer.com registered users and H1 2026",
+   "claim": "'More than 90 million registered users have posted over 25 million projects and contests'; marketplace GMV -20.3% to A$42.4M, revenue -23.2% to A$14.9M in H1 2026.",
+   "verdict": "verified",
+   "url": "https://announcements.asx.com.au/asxpdf/20260728/pdf/0723ml7wxlkc9l.pdf",
+   "correction": "I extracted the PDF text (2026-07-28): all three figures match. In constant currency the falls are smaller, 11.7% and 15.0%. The CEO blames integrity controls that blocked real customers, AI scrapers and a payment-gateway migration."
+  },
+  {
+   "item": "Freelancer Limited FY2025",
+   "claim": "Freelancer.com GMV A$133.4M (+2.3%); group GMV A$881.5M; group net revenue A$55.3M; 87.5M registered users seen in search text only.",
+   "verdict": "partly verified",
+   "url": "https://www.staffingindustry.com/news/global-daily-news/freelancer-q4-revenue-ticks-up-12-with-boost-from-escrowcom-0",
+   "correction": "GMV and revenue confirmed (article 2026-02-25; group GMV was down 7.1%). The 87.5M registered users and 7.32M new users are not in this article and I did not confirm them."
+  },
+  {
+   "item": "World Bank online gig workers",
+   "claim": "154-435 million, 4.4%-12.5% of the global workforce; 545 platforms.",
+   "verdict": "verified",
+   "url": "https://www.staffingindustry.com/news/global-daily-news/world-bank-estimates-there-are-435-million-online-gig-workers-globally",
+   "correction": "Confirmed. Source is dated 2023-09-08, so it is over three years old."
+  },
+  {
+   "item": "MBO Partners US independent workers",
+   "claim": "72.9M in 2025 (72.7M in 2024); 27.6M full-time; 7.9M part-time; 37.4M occasional; 5.6M over $100K; survey of 6,474; 2026 edition 74.9M (search text only).",
+   "verdict": "verified",
+   "url": "https://www.staffingindustry.com/news/global-daily-news/number-of-independent-workers-rises-again-mbo-partners",
+   "correction": "2025 figures confirmed (2025-09-09). The 74.9M 2026 figure appears only in secondary coverage dated 2026-09-28 (search-snippet only)."
+  },
+  {
+   "item": "Upwork Future Workforce Index",
+   "claim": "28% of US skilled knowledge workers freelance, over 20 million people earning $1.5 trillion in 2024; 2026 edition reports 38%.",
+   "verdict": "partly verified",
+   "url": "https://investors.upwork.com/news-releases/news-release-details/upwork-study-finds-1-4-us-skilled-knowledge-workers-now-work",
+   "correction": "The 2025 figures (28%, about 20 million, $1.5 trillion, survey of 3,000) are confirmed in search-result text for the 2025-04-23 release. I found nothing supporting a 2026 edition or a 38% figure: remove that until a source is produced."
+  },
+  {
+   "item": "Pakistan freelancer export earnings FY2025-26",
+   "claim": "Record $1.76B, up 78%, $164M in June; 2.5-3 million freelancers; about $53 a month each (about $12 in 2021); per the finance minister's adviser.",
+   "verdict": "verified",
+   "url": "https://www.arabnews.pk/node/2651521/pakistan",
+   "correction": "Confirmed (2026-07-19). The source is the adviser's post on X. The 2.5-3 million headcount is his estimate with no method. Other outlets give the prior-year base as $984M and the split as IT $1.16B (+49%) plus non-IT $592M (+188%) (search-snippet only, https://profit.pakistantoday.com.pk/2026/07/21/pakistans-freelancer-earnings-hit-record-dollar176-billion-in-fy26). A 188% jump in non-IT receipts in one year may partly reflect how remittances are labelled rather than new marketplace work; that is my inference, not a sourced fact."
+  },
+  {
+   "item": "Pakistan IT-freelancer remittances and PSEB registrations",
+   "claim": "$1.16B in FY2025-26 (+49.4% from $779.4M); PSEB 35,300 cumulative freelancer registrations in October 2026 (19,699 a year earlier); IT minister's written reply.",
+   "verdict": "verified",
+   "url": "https://techjuice.pk/pakistans-freelancer-export-remittances-rise-49-4-to-1-16-billion",
+   "correction": "Confirmed. The page shows only '1 week ago', no absolute date. The article says PayPal is among institutions PSEB is 'in ongoing discussions' with."
+  },
+  {
+   "item": "Pakistan Economic Survey 2025-26",
+   "claim": "Freelancer remittances $856.3M, +51% (July-March FY2026); ICT export remittances $3.388B; DigiSkills more than 5.14 million training enrolments.",
+   "verdict": "partly verified",
+   "url": "https://propakistani.pk/2026/06/11/freelancer-earnings-up-51-to-near-900-billion-despite-issues-economic-survey/",
+   "correction": "Search-snippet only: ProPakistani returned 403 to me. Search text from several outlets (INP, Tribune, Phoneworld) agrees on $856.3M (+51%), about $3.38B (+19.7%) and 5.14 million trainings. The $856.3M is nine months and appears to be IT freelancers only, so it must not be compared directly with the $1.76B full-year all-freelancer figure."
+  },
+  {
+   "item": "Pakistan number of freelancers",
+   "claim": "PSEB estimate 'more than 2.3 million'; press and officials say 2.5-3 million or 'nearly three million' (Dawn cited); no method published.",
+   "verdict": "partly verified",
+   "url": "https://www.dawn.com/news/2013247",
+   "correction": "The Dawn article (2026-07-06, an opinion piece by a researcher) says 'nearly three million' with no source and does not mention PSEB or 2.3 million. The PSEB 2.3 million attribution comes from other pieces (SDPI/The News, search-snippet only). The conclusion stands: no method, do not use as market size."
+  },
+  {
+   "item": "Pakistan payout methods and PayPal",
+   "claim": "Government coordinating with Payoneer and Wise; Payoneer integrated with JazzCash and NayaPay; Wise-Raast link in progress; PayPal still unavailable, Sri Lanka launched it first (May 2026).",
+   "verdict": "partly verified",
+   "url": "https://techjuice.pk/pakistans-freelancer-export-remittances-rise-49-4-to-1-16-billion",
+   "correction": "Payoneer, Wise and Raast statements confirmed on TechJuice. The PayPal article (ProPakistani) returned 403; search text from Sri Lankan press says PayPal launched there on 2026-05-15, initially for business-to-business inward payments to exporters via local banks. Search text also indicates Wise accounts are still not open to Pakistani residents (https://www.techjuice.pk/wise-raast-integration-pakistan-freelancers/), not confirmed on a page I opened."
+  },
+  {
+   "item": "LUMS study of Pakistani freelancers",
+   "claim": "16,000+ freelancers on Upwork and Freelancer.com: average hourly rate about $19 men, $16 women; Karachi median total earnings about $1,700; web and software development average total earnings roughly $30,000-35,000.",
+   "verdict": "verified",
+   "url": "https://mhrc.lums.edu.pk/skills-cities-and-gender-what-affects-freelance-earnings-pakistan",
+   "correction": "Confirmed (2026-08-24). The $30,000-35,000 is for the best-paid categories as a group, lifetime totals. The article does not say when the profile data was collected, and these are listed profile rates, not realised income."
+  },
+  {
+   "item": "India gig workers",
+   "claim": "Economic Survey 2025-26: about 12 million gig and platform workers in FY25 (7.7M in FY21); no official freelancer count; 15%/24% share claims trace to content sites.",
+   "verdict": "verified",
+   "url": "https://www.xflowpay.com/blog/gig-economy-india-statistics",
+   "correction": "Confirmed on the Xflow page (a payments vendor's summary, not the Survey itself). The 7.7M FY21 base is from NITI Aayog's 2022 report. The 12 million is mostly ride-hailing and delivery work, so it says little about online freelancers."
+  },
+  {
+   "item": "Bangladesh freelancer counts",
+   "claim": "ICT Division cited for about 650,000 registered and 500,000 active freelancers, earnings $500M+ a year; some put active at 150,000-200,000; dated 2024-2026.",
+   "verdict": "partly verified",
+   "url": "https://www.thedailystar.net/node/3543351",
+   "correction": "Search-snippet only. The 650,000 registered and 500,000 active figures trace to an ICT Division statement reported in 2017, when the earnings figure quoted was $100M, not $500M. The $500M+ figure comes from newer, loosely sourced pages. The 150,000-200,000 active estimate is attributed to the Bangladesh Freelancer Development Society. The source date should read 2017 for the headcounts."
+  },
+  {
+   "item": "Online Labour Index (UNDP paper)",
+   "claim": "December 2025 UNDP paper says OLI shows a significant share of online workers are in India, Bangladesh and Pakistan and warns registrations can include multi-platform and inactive accounts.",
+   "verdict": "verified",
+   "url": "https://www.undp.org/sites/g/files/zskgke326/files/2025-12/lessons-from-online-gig-work-in-india-and-indonesia.pdf",
+   "correction": "Both statements are in the PDF text I extracted. The 2019 country shares (India 25.5% and so on) were not checked; a separate search result gives 2017 shares of India 24%, Bangladesh 16%, US 12%."
+  },
+  {
+   "item": "Payoneer active customers",
+   "claim": "Active ICPs (over $500 a month) 548,000 in Q3 2025, down 2% from 557,000; Q3 2026 volume $25.3B (+13%).",
+   "verdict": "verified",
+   "url": "https://investor.payoneer.com/news-releases/news-release-details/payoneer-reports-third-quarter-2025-financial-results",
+   "correction": "Both confirmed. The Q3 2026 release as reproduced on Finviz (2026-11-05) gives no active ICP count, so 548,000 is a year old."
+  },
+  {
+   "item": "Payoneer freelancer hourly rates",
+   "claim": "2023 report: average $28; North America $44; Western Europe $36; another Payoneer page says $23 for 2022.",
+   "verdict": "partly verified",
+   "url": "https://www.payoneer.com/resources/2023-global-freelancer-income-report/",
+   "correction": "Search-snippet only; all four numbers appear in Payoneer page snippets. Self-selected survey of Payoneer users from 2022-2023. No newer edition found."
+  },
+  {
+   "item": "US nonemployer businesses",
+   "claim": "29.8 million nonemployer establishments in 2022; NAICS 54: 4,013,209 with $229.4B receipts (about $57,000 each).",
+   "verdict": "verified",
+   "url": "https://www.census.gov/library/stories/2025/05/smallest-businesses.html",
+   "correction": "Confirmed (article 2025-05-06, 2022 data). The division gives $57,160."
+  },
+  {
+   "item": "Clutch listed agencies",
+   "claim": "'Over 400,000 service providers' across 'more than 1,900 categories' (press release 2026-11-05).",
+   "verdict": "could not verify",
+   "url": "https://clutch.co/press-releases/fall-global-2026",
+   "correction": "The one successful read of the cited page returned only the awards content (over 300 honorees in 40 categories); a direct fetch was blocked. Search text attributes 400,000 and 1,900 to Clutch press-release boilerplate, but Clutch's own About and home pages say 350K+ providers and 2,000+ categories. Use 'roughly 350,000-400,000 self-listed providers of all kinds' at most."
+  },
+  {
+   "item": "Agencies on Upwork (43%)",
+   "claim": "Upwork's guide cites its own index that 43% of skilled freelancers already work through an agency model.",
+   "verdict": "partly verified",
+   "url": "https://upwork.com/research/future-workforce-index-2025",
+   "correction": "Search-snippet only. The 43% is from Upwork's 2025 Future Workforce Index, a survey of 3,000 US skilled knowledge workers. It is a 'persona' and the personas overlap (43%, 31%, 33% and 33% add to more than 100%), so it is not the share of Upwork accounts that are agencies and should not be used to size agencies."
+  },
+  {
+   "item": "HoneyBook pricing and availability",
+   "claim": "Starter $36, Essentials $59, Premium $129 a month on monthly billing; '100,000+ businesses'; available only in US, Canada, UK and Australia.",
+   "verdict": "partly verified",
+   "url": "https://www.honeybook.com/pricing",
+   "correction": "$36, $59 and $129 appear as struck-through list prices; the page mainly shows annual-billing prices of $30, $38 and $83 a month under a discount, and a second set of $29, $49 and $109. '100,000+ businesses' and the four-country availability are confirmed (blog page modified 2026-05-21). Card fees start at 2.7% + 10 cents by one section and 2.9% + 25 cents by another."
+  },
+  {
+   "item": "HoneyBook revenue",
+   "claim": "$140M annualized recurring revenue as told to TechCrunch; valued at $2.4B in 2021.",
+   "verdict": "verified",
+   "url": "https://techcrunch.com/2025/03/27/why-honeybooks-140m-in-arr-may-finally-justify-its-2-4b-zirp-era-valuation",
+   "correction": "Confirmed (2025-03-27). Company-supplied, now 21 months old."
+  },
+  {
+   "item": "Dubsado pricing and customers",
+   "claim": "Starter $35/month or $335/year; Premier $55/month or $525/year; 21-day trial without card; over 120,000 business owners; about 30,000 paying customers; bootstrapped.",
+   "verdict": "verified",
+   "url": "https://www.dubsado.com/llm-info",
+   "correction": "All confirmed on Dubsado's own page (prices effective 2025-12-01). Customer counts are self-reported."
+  },
+  {
+   "item": "Bonsai pricing and Zoom",
+   "claim": "Per user per month: Basic $15, Essentials $25, Premium $39, Elite $59 (annual $9/$19/$29/$49); 7-day trial; 'over 5,000 agencies and consultancies'; Zoom announced acquisition 2025-11-05.",
+   "verdict": "verified",
+   "url": "https://www.hellobonsai.com/pricing",
+   "correction": "Prices, trial and customer claim confirmed. The page footer reads 'Bonsai, a Zoom company', so the deal has closed. Elite needs at least 3 users. Zoom also announced a Bonsai MCP connector in June 2026 (search-snippet only, https://news.zoom.com/bonsai-by-zoom-mcp-connector/)."
+  },
+  {
+   "item": "Moxie pricing",
+   "claim": "Starter $12, Pro $25, Teams $40 a month (annual $10/$20/$32); Teams up to five members; 14-day trial; no customer count.",
+   "verdict": "verified",
+   "url": "https://www.withmoxie.com/pricing",
+   "correction": "Confirmed."
+  },
+  {
+   "item": "GigRadar pricing and scale",
+   "claim": "Start $129/month ($1,188/year), Unlimited $499/month, Agency Lifetime $2,497 one-time; claims 3,000+ Upwork agencies and $2.5M ARR.",
+   "verdict": "verified",
+   "url": "https://gigradar.io/pricing",
+   "correction": "Prices confirmed. The pricing page itself cites 2,679 subscriptions, which is below '3,000+ agencies served'. Start includes 125 credits a month, about 50-60 AI proposals by my estimate from the stated credit costs. ARR is a self-reported bio line."
+  },
+  {
+   "item": "Vollna pricing and scale",
+   "claim": "Essential $39, Professional $79 (manual); auto-bidding $59-640/month; '4,500+ freelancers and agencies'; 33,241 proposals sent in last 30 days.",
+   "verdict": "verified",
+   "url": "https://www.vollna.com/pricing",
+   "correction": "Confirmed. My arithmetic: 33,241 proposals a month against plans allowing 50-800 proposals implies only a few hundred heavy auto-bidding accounts, so '4,500+' very likely includes free or light users. This weakens the researcher's '7,500 paying customers, 1.3% penetration' cross-check; treat 1.3% as a ceiling."
+  },
+  {
+   "item": "Purchasing-power pricing examples",
+   "claim": "ParityDeals examples: about 50% off India and Nigeria, 40% Indonesia, 21% Brazil; other guides put Pakistan and Bangladesh at 40-70% off; no measured conversion uplift.",
+   "verdict": "partly verified",
+   "url": "https://www.paritydeals.com/solution/saas",
+   "correction": "India 50%, Nigeria 50% (60% in another example), Indonesia 40% and Brazil 21% are on the page as demo values. Pakistan and Bangladesh are not mentioned on the page; the 40-70% range is unsourced. Correct that no uplift data is published."
+  },
+  {
+   "item": "Reddit community sizes",
+   "claim": "r/Upwork 204k; r/Fiverr 82k; r/forhire 711k; r/Freelancers 78k; r/agency 105k; r/Entrepreneur 5.3M (GummySearch); r/freelance about 687k.",
+   "verdict": "could not verify",
+   "url": "https://gummysearch.com/r/Upwork/",
+   "correction": "Reddit and GummySearch pages were blocked for me. GummySearch stopped taking customers on 2025-11-30 after losing Reddit data access and says all data is deleted on 2026-12-01 (search-snippet only, https://gummysearch.com/final-chapter/), so its counts are stale by a year or more. Other trackers in search text show r/Upwork about 190K, r/freelance about 687K and r/forhire about 654K. Use rounded figures and re-check on Reddit itself before publishing."
+  },
+  {
+   "item": "YouTube channel subscriber counts",
+   "claim": "Hisham Sarwar 1.15M; Kashif Majeed 2.04M; GFXMentor 3.72M; Azad Chaiwala 2.12M; Enablers 594K; WsCube Tech 4.52M; Upwork 161K; Fiverr 84.4K.",
+   "verdict": "verified",
+   "url": "https://www.youtube.com/@HishamSarwar",
+   "correction": "I fetched eight channel pages on 2026-12-24: all match, except WsCube Tech shows 4.51M. DigiSkills PK, Satish K Videos and Umar Tazkeer were not checked. Subscriber counts are not reach: no view or audience-fit data was gathered."
+  },
+  {
+   "item": "DigiSkills enrolment",
+   "claim": "Current batch enrolment 297,904 (site text); e-Rozgaar 10,823 graduates in 2023.",
+   "verdict": "partly verified",
+   "url": "https://digiskills.pk/",
+   "correction": "The site today shows 304,757 enrolments for DSTP 3.0 Batch-05 (now closed), 4,763,811 sign-ups and 6,126,650 overall enrolments, so the researcher's number is outdated. Enrolments count course seats, not people. e-Rozgaar figure not checked."
+  },
+  {
+   "item": "ChartMogul conversion funnel",
+   "claim": "Per 1,000 visitors: freemium 90 signups and 5 paying; free trial 45 and 3.6; card-required trial 35 and 10.5. Median conversion 8%; freemium 3-5% median, 8-12% top quartile; 25% of freemium below 2.5%.",
+   "verdict": "verified",
+   "url": "https://chartmogul.com/reports/saas-conversion-report/",
+   "correction": "All confirmed (published 2026-02-04, 200 survey responses, conversion within six months). It is a self-reported survey of established products, so it overstates what a new product with no audience should expect."
+  },
+  {
+   "item": "Lenny Rachitsky / Kyle Poyar conversion benchmarks",
+   "claim": "Freemium self-serve 3-5% good, 6-8% great; free trial 8-12% good, 15-25% great; measured within 6 months; 20% of freemium below 2.5%; 1,000+ products.",
+   "verdict": "verified",
+   "url": "https://www.lennysnewsletter.com/p/what-is-a-good-free-to-paid-conversion",
+   "correction": "Confirmed (2023-08-01, OpenView survey data, B2B SaaS)."
+  },
+  {
+   "item": "RevenueCat 2026, Business category",
+   "claim": "Download-to-trial 9.1%; download-to-paid 2.6% (top quartile 5.0%); revenue per install $0.31 day 14, $0.50 day 60; $35.48 per yearly payer after a year; 113 days to $1K; 14.7% reach $1K monthly revenue in two years, 1.6% reach $10K; first monthly renewal 61%; 6-month monthly retention 40%; first annual renewal 40%.",
+   "verdict": "verified",
+   "url": "https://www.revenuecat.com/state-of-subscription-apps-2026-business",
+   "correction": "All confirmed across the two halves of the page."
+  },
+  {
+   "item": "RevenueCat 2026, regional and plan figures",
+   "claim": "Download-to-paid North America 2.8%, India and Southeast Asia 0.7% (top quartile 1.9%); trial-to-paid 34.2% vs 15.2%; revenue per install $0.38 vs $0.08; web billing 4.9% vs 0.8%; one-year retention 28% yearly, 8% monthly; plan mix 42% monthly, 34% yearly; billing failures 31% of Google Play cancellations vs 14% App Store; hard paywall 10.7% vs freemium 2.1%; long trials 42.5% vs 25.5%.",
+   "verdict": "verified",
+   "url": "https://www.revenuecat.com/state-of-subscription-apps-2026/",
+   "correction": "All confirmed. Regional figures are by user location; by developer location, India and Southeast Asia developers show a 1.4% median. The median monthly price conflict is real: the page says both '$7 to $8' and '$10'. The 34% annual share is across all consumer mobile categories including weekly plans, so it is a loose basis for assuming 35% of this product's payers choose annual."
+  },
+  {
+   "item": "ChartMogul retention for low-price products",
+   "claim": "Products under $25 a month: median yearly customer retention 62% on annual plans, 41% on monthly plans (about 7% churn a month); 98% offer both billing options. Retention report: median net revenue retention 82% B2B, 49% B2C; AI-native under $50 keep 23% of revenue gross.",
+   "verdict": "verified",
+   "url": "https://chartmogul.com/reports/saas-billing-report/",
+   "correction": "Numbers confirmed (2025-05-18 and 2025-12-10). The segment is companies with average revenue per account under $25, not products priced under $25. The retention report only covers businesses above $250K ARR. 41% a year converts to 7.2% monthly churn; correct."
+  },
+  {
+   "item": "Other churn benchmarks",
+   "claim": "Paddle 2022: products under $100 a month show median monthly revenue churn 6-9%; Recurly 2018 about 4.8%. Baremetrics via Vitally: $10-25 products 6.6% monthly user churn; SMB range 3-7%.",
+   "verdict": "partly verified",
+   "url": "https://www.paddle.com/blog/saas-churn-rate",
+   "correction": "Paddle and Recurly figures confirmed (2022-01-17; by ARPU). Vitally page confirms 6.6% user churn and 6.9% revenue churn for the $10-25 band but gives no date for the Baremetrics data and no '3-7% SMB' range (https://www.vitally.io/post/saas-churn-benchmarks)."
+  },
+  {
+   "item": "Conversion by marketing channel",
+   "claim": "First Page Sage visitor-to-lead: SEO 2.1%, LinkedIn 2.2%, email 1.3%, PPC 0.7%.",
+   "verdict": "partly verified",
+   "url": "https://www.cirrusinsight.com/blog/sales-conversion-rate-benchmarks",
+   "correction": "Search-snippet only. SEO 2.1%, LinkedIn 2.2% and PPC 0.7% are repeated by several secondary sites as First Page Sage 2025 figures from about 50 B2B SaaS clients. Email 1.3% was not found. These are visitor-to-lead rates for agency clients, not signup rates for a self-serve app."
+  },
+  {
+   "item": "Year-1 scenario arithmetic",
+   "claim": "Base: 8,000 signups, 144 ever-paid, 115 active, about $1,490 monthly recurring revenue, $15-18K ARR; conservative about $4.7K ARR; optimistic about $75K ARR; SAM about $107M; ceiling $2-5M ARR.",
+   "verdict": "partly verified",
+   "correction": "The arithmetic reproduces from the stated inputs (I recomputed every scenario, the $107 blended annual price and the 89,000-visitor requirement). The inputs are the weak part. (1) 8,000 signups for a solo founder with no audience is unsupported; nothing in the research measures reach. (2) Conversion rates come from surveys of established products. (3) RevenueCat says only 14.7% of Business apps reach $1K monthly revenue in two years, so reaching $1.5K in one year is a top-decile outcome: the 'base' case should be relabelled optimistic and the 'conservative' case used for planning. (4) The 1.0 million seat SAM rests on three stacked assumptions with no source. (5) Fee assumption of 15% is too low for web sales at the $6 price: Paddle's 5% + 50 cents is 13.3% at $6 before currency costs (https://www.paddle.com/pricing), and app-store fees vary by platform and country."
+  }
+ ],
+ "missed": "Everything below was checked today (2026-12-24) unless marked otherwise.\n\n1. UPWORK NOW OFFERS THE CORE FEATURE ITSELF, FREE\n- Upwork launched an official MCP server on 2026-08-10, free for every client and freelancer, working with Claude, ChatGPT, Cursor and other agents. For freelancers it can find and flag best-fit jobs, draft tailored proposals, surface client messages and submit milestone work (company release, page-read: https://investors.upwork.com/news-releases/news-release-details/upwork-talent-now-everywhere-ai-works). The researcher mentions MCP only as a Connects revenue footnote.\n- Upwork's own assistant Uma already drafts proposals, with fuller access on Freelancer Plus (search-snippet only: https://www.upwork.com/blog/updates-summer-2025).\n- This is both the largest competitive threat to lead scoring and proposal drafting for Upwork users, and possibly the only sanctioned integration route. It was not weighed in the market size or the pricing.\n\n2. PLATFORM-RULES RISK WAS NOT RESEARCHED\n- Upwork has a help article, 'Use bots and other automation properly'. Search text says it treats scripts, programs and browser extensions that act faster than a human as bots, that extensions interacting with Upwork can trigger enforcement, and that an API key does not permit automation outside its approved use (search-snippet only; page returned 403: https://support.upwork.com/hc/en-us/articles/43342677368467-Use-bots-and-other-automation-properly).\n- No one has read Upwork's API terms, MCP beta terms or Fiverr's and Freelancer.com's rules on third-party tools. How the product will legally obtain job leads is the main open question and affects whether the 'reachable segment' exists at all.\n\n3. PAYMENT RAILS FOR A PAKISTAN-BASED SELLER\n- Stripe's availability page lists 51 markets; Pakistan, Bangladesh and Sri Lanka are absent and India is invite-only (page-read: https://stripe.com/global).\n- Lemon Squeezy 'is no longer accepting new sign-ups and will shut down on March 31, 2027' (page-read: https://docs.lemonsqueezy.com/help/getting-started/supported-countries).\n- Paddle charges 5% + 50 cents (page-read: https://www.paddle.com/pricing). Its Pakistan page markets to Pakistani businesses but does not confirm seller sign-up or payouts (page-read: https://www.paddle.com/billing/pakistan). Not confirmed.\n- Google Play's new fee model is a 10% service fee on subscriptions plus a 5% billing fee, live from 2026-06-30 in the US, UK and EEA only; other markets come later (page-read: https://android-developers.googleblog.com/2026/06/play-expanded-billing.html). Apple's 15% rate requires enrolment in its Small Business Program (search-snippet only).\n- Upwork itself charges $27 a month for Freelancer Plus through Apple versus $19.99 on the web (search-snippet only), a sign of how store fees are passed on.\n- How South Asian freelancers would pay (cards, wallets, carrier billing) was not researched; I found nothing either.\n\n4. NEWER OR CONTRADICTING DATA\n- Pakistan: a record $210M of freelance exports in October 2026, up 53%, with officials saying the year could pass $2B (search-snippet only: https://radio.gov.pk/18-11-2026/freelancers-earned-record-210m-in-exports-last-month-khurram). The FY26 total splits into IT $1.16B and non-IT $592M (+188%); the non-IT surge needs explaining before it is used to estimate 400,000 active marketplace earners.\n- Upwork Q4 2026 guidance is $169-177M, down about 11-15%, and it is buying an employer-of-record firm (WorkMotion, $129.7M): management is moving toward enterprise while the marketplace shrinks.\n- Fiverr Q4 2026 guidance is down 20-25%.\n- Bangladesh's 650,000/500,000 figures date from 2017.\n- GummySearch, the source for Reddit sizes, has shut down.\n- GigRadar's pricing page cites 2,679 subscriptions; Vollna's proposal volume implies a few hundred heavy users. Paid penetration of Upwork-specific tools is probably well under the 1.3% used as a cross-check.\n\n5. COMPETITORS NOT COVERED\n- Upwork-specific tools visible in today's search results but not priced or sized: Upwex, UpHunt, Snipework, GigUp, UpKit job alerts, and several Chrome auto-apply extensions. I did not check their prices or user counts.\n- Bonsai is now owned by Zoom, which changes its distribution.\n- No free or low-cost invoicing and CRM alternatives used in South Asia were examined.\n\n6. METHOD WEAKNESSES\n- No evidence of willingness to pay among Pakistani or South Asian freelancers was gathered: no survey, no reviews, no pricing-page tests. The $6 regional price and the 1% regional conversion are untested guesses.\n- Benchmarks come from surveys of surviving, established products; none describe a first-year solo product.\n- Community sizes (YouTube subscribers, Reddit members, DigiSkills enrolments) were treated as reachable audience with no data on engagement, self-promotion rules or cost of creator sponsorships.\n- Regional pricing abuse (location spoofing) and refund or chargeback rates were not considered."
+}

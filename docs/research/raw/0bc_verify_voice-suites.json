@@ -1,0 +1,334 @@
+{
+ "verdicts": [
+  {
+   "item": "HATE #3 - HoneyBook Feb 2025 price increase (Fstoppers)",
+   "claim": "Fstoppers reported monthly prices moving from $19 to $36 (Starter), $39 to $59 (Essentials) and $79 to $125 (Premium), effective Feb 4, 2025; exact amounts not confirmed.",
+   "verdict": "partly verified",
+   "correction": "Fstoppers (Jan 24, 2025) does print those figures, but Premium is $129, not $125. HoneyBook's own pricing page (read 2026-12-24) shows list prices of $36 / $59 / $129 month-to-month and $29 / $49 / $109 per month billed yearly. Fstoppers' own '63.2%' only works for $79 to $129. A pricing tracker gives the annual-billing change as $16/$32/$66 to $29/$49/$109. The page currently shows a promotion ($30/$38/$83), a 30-day trial, card fees 'start at 2.7% + 10c' in one place and '2.9% + 25c' in the plan table, and ACH at 1.5%. HoneyBook's help article on the change returned 404.",
+   "url": "https://www.honeybook.com/pricing ; https://fstoppers.com/business/honeybooks-price-hike-coming-heres-what-need-know-and-how-save-690584 ; https://pricingsaas.com/companies/honeybook/diffs/2025Q1"
+  },
+  {
+   "item": "HATE #3 - HoneyBook reviewers' personal price jumps",
+   "claim": "Chelsea Walker: about $200 to over $600, annual plan not grandfathered; Now Sanchez: $35 to $129 a month; Kyle CA: $26 to $178 CAD a month because of team seats; Daniel Bodamer: over 20% with little notice; Gwen: raised days after paying annual fee.",
+   "verdict": "verified",
+   "correction": "All five are on the cited pages (Sep 23 2026, Aug 24 2026, May 22 2025, Jun 1 2025, Nov 28 2025). They are unverified self-reports. Ray (Jan 3, 2026) mentions 'another $10 monthly increase', which the researcher lists but does not explain.",
+   "url": "https://www.trustpilot.com/review/honeybook.com?stars=3 ; https://www.trustpilot.com/review/honeybook.com?stars=1&stars=2&page=4"
+  },
+  {
+   "item": "HATE #1 - HoneyBook chat tickets",
+   "claim": "Chat tickets close if not answered within 4 hours (Micky); no phone support.",
+   "verdict": "verified",
+   "correction": "Micky, US, Jul 29, 2025, 2 stars. One reviewer's account, not a confirmed HoneyBook policy.",
+   "url": "https://www.trustpilot.com/review/honeybook.com?stars=1&stars=2&page=4"
+  },
+  {
+   "item": "HATE #1 - Wave support waits",
+   "claim": "Worst at Wave: waits up to 81 days reported by one reviewer; no phone, only a bot, tickets unanswered for a month or more even on paid support.",
+   "verdict": "verified",
+   "correction": "Jonathon Book, Nov 27, 2026, 2 stars, reports the 81-day wait. Page shows TrustScore 2.9 from 596 reviews, 50% one-star. Most named reviewers (Oct-Dec 2026) match.",
+   "url": "https://www.trustpilot.com/review/waveapps.com?stars=1&stars=2"
+  },
+  {
+   "item": "HATE #3 - Wave bank feeds",
+   "claim": "Wave moved bank feeds off the free plan; Charlene says bank import was discontinued for free plans without notice.",
+   "verdict": "verified",
+   "correction": "Wave's pricing page lists auto-import of bank transactions as Pro only (Pro $19/month or $190/year; Starter $0 with card fees of 2.9% + $0.60). Search-snippet only: Wave's support FAQ says legacy businesses lose bank connections and collaborators on June 1, 2026 unless on Pro. So 'without notice' is the reviewer's view; Wave did publish a dated FAQ. Automated late-payment reminders are also a Pro feature.",
+   "url": "https://www.waveapps.com/pricing ; https://support.waveapps.com/hc/en-us/articles/26449863006612-FAQ-Plans-for-legacy-businesses"
+  },
+  {
+   "item": "HATE #2 - FreshBooks December 2026 outage",
+   "claim": "A cluster of FreshBooks reviews in December 2026 describes users locked out for roughly 30 hours to 5 days and unable to invoice, with little communication.",
+   "verdict": "verified",
+   "correction": "Reviews dated Dec 8-20, 2026 match. The researcher missed the cause: Accounting Today (Dec 21, 2026) reports FreshBooks confirmed an attempted cyberattack and isolated its systems, with service back on Dec 20. Search-snippet only: the status page first called it emergency maintenance, and one report calls it the second major outage in about a month.",
+   "url": "https://www.trustpilot.com/review/freshbooks.com?stars=1&stars=2 ; https://www.accountingtoday.com/news/freshbooks-returns-after-2-day-outage-from-attempted-cyberattack"
+  },
+  {
+   "item": "HATE #6 - FreshBooks payment fees",
+   "claim": "Saved-card fee raised from 2.9% to 3.5% with short notice (Steve Butler, Tony Sova); 1% ACH fee regardless of size (Enzo).",
+   "verdict": "verified",
+   "correction": "Reviews confirmed (Jul 29, Jun 24 and Oct 27, 2026; Enzo paid 1% on $25,555). Official pages were blocked. Search-snippet only: FreshBooks' AutoPay FAQ gives a managed rate of 3.5% + $0.30 for AutoPay, effective June 29, 2026 for new merchants; standard cards 2.9% + $0.30; ACH 1%, with caps on Select plans. Existing-merchant timing not confirmed.",
+   "url": "https://www.trustpilot.com/review/freshbooks.com?stars=1&stars=2 ; https://www.freshbooks.com/autopay-faq"
+  },
+  {
+   "item": "WANT #6 / HATE #3 - Indy price lock",
+   "claim": "Indy reviewers bought on a written price lock that was not honoured: Brandon Begle (about $53 to over $200 a year), Matthew Davis CA; Erika PH ($5.99 to $12 to $25 a month); samjc charged four times; Andrew raised to $25.",
+   "verdict": "verified",
+   "correction": "All present. Indy has only 15 Trustpilot reviews in total (TrustScore 2.1), so this is a very small sample. Indy's pricing page today shows Free (3 proposals, contracts, invoices and clients a month) and Pro at $12.50/month billed $300 every 2 years, with no price-lock statement. The 'unresponsive for six months' detail was not seen.",
+   "url": "https://www.trustpilot.com/review/weareindy.com ; https://weareindy.com/pricing"
+  },
+  {
+   "item": "HATE #4 - Bonsai payment holds",
+   "claim": "Lauren Gibbons: payments took 7-10 business days and about $20K reportedly charged back; Melonie Summers: first payment held two weeks; Cole Howard: $800 held; RJ Harris: held pending verification; Hans: account blocked then closed.",
+   "verdict": "verified",
+   "correction": "All five are on the page (Nov 2024 - Sep 2025). Lauren's wording is closer to 'almost $20K in limbo'. Bonsai's reply to Hans says it only serves professional service firms. Bonsai's overall score is 4.4 from 645 reviews, with 9% one-star.",
+   "url": "https://www.trustpilot.com/review/hellobonsai.com?stars=1&stars=2&stars=3"
+  },
+  {
+   "item": "HATE #6 - Bonsai fees",
+   "claim": "Mathilde Gauvain: Stripe connection cut after a payments update and a fee added on invoices; Ariana: 3% invoice fee, a confused client paid through Bonsai, costing $140.",
+   "verdict": "partly verified",
+   "correction": "Both reviews exist (Feb 10, 2026 and Sep 3, 2025). The official fee schedule could not be opened (help centre 403; pricing page gives no figures). Search-snippet only: Bonsai help text mentions an extra 1% platform fee when using your own Stripe or PayPal where Bonsai Payments is available. Do not publish a Bonsai fee figure without reading the help article.",
+   "url": "https://www.trustpilot.com/review/hellobonsai.com?stars=1&stars=2&stars=3 ; https://help.hellobonsai.com/en/articles/452273-understanding-online-payment-methods-and-fees-at-bonsai"
+  },
+  {
+   "item": "HATE #4 - Payoneer Trustpilot",
+   "claim": "13 Payoneer reviewers (Oct-Dec 2026) report closures, frozen balances and verification loops; Trustpilot withholds Payoneer's score for a guideline breach and says it removed fake reviews; Roman Bykov's $59.74 withdrawal arrived as about 13.63 euros.",
+   "verdict": "verified",
+   "correction": "The page says the rating is unavailable due to a breach of guidelines and that a number of fake reviews were removed. It has 63,585 reviews, 69% five-star and 16% one-star, so the low-star page is a minority view. Ch (PK) says 'closed for suspicious activity'; 'permanently closed' is Refiona Hibroj's wording.",
+   "url": "https://www.trustpilot.com/review/payoneer.com?stars=1&stars=2"
+  },
+  {
+   "item": "HATE #4 - HoneyBook held funds",
+   "claim": "18 HoneyBook reviewers describe holds, frozen funds or closed accounts (Lashay Simmons: flagged, shut, documents lost; ant dog: hold then permanent deactivation, client payments refunded; KEN: about $12K held six days; Kierra: locked out six days; Jean: eight-day wait).",
+   "verdict": "partly verified",
+   "correction": "The named examples are there. Several are weaker than the theme title: Mike CA, Jean and Benjamin Williams describe payouts slower than advertised, not freezes; zo zika could not create an account; Deja is about a changed processing date; Kierra's lockout does not mention funds. 'Frozen or closed' fits about half of the 18.",
+   "url": "https://www.trustpilot.com/review/honeybook.com?stars=1&stars=2&page=2 ; https://www.trustpilot.com/review/honeybook.com?stars=1&stars=2&page=6"
+  },
+  {
+   "item": "WANT #1 - Plutio founder support",
+   "claim": "16 Plutio reviewers (Oct 15 - Nov 17, 2026) praise fast personal support, often naming the founder; fixes in under 24 hours; Carly Cais rates support 3/5.",
+   "verdict": "partly verified",
+   "correction": "The reviews exist and six name 'Leo'. Caveats the researcher did not flag: these are 20 near-all-five-star reviews in five weeks, out of only 32 in the last 12 months, while Trustpilot says the company has no recent history of asking for reviews. A one-star reviewer (JR, updated Nov 2, 2026) alleges fake reviews. Plutio's own replies admit a July 2026 support migration left messages unanswered, and one five-star reviewer mentions a period of founder absence. Treat this as weak evidence.",
+   "url": "https://www.trustpilot.com/review/plutio.com ; https://www.trustpilot.com/review/plutio.com?stars=1&stars=2&stars=3"
+  },
+  {
+   "item": "WANT #1 - Bonsai human support",
+   "claim": "Sherry Moore values that support was not unhelpful AI; Julianne Gauron wished for immediate messaging support; 18 reviewers centre on prompt human help.",
+   "verdict": "verified",
+   "correction": "Sherry Moore (Mar 4, 2026) writes of 'No AI support that didn't know what I was asking'. Julianne Gauron (Jun 1, 2026, 4 stars) wants immediate messaging support. Two five-star 'Bonsai' reviews on the page are about a restaurant, and the profile was merged from other profiles.",
+   "url": "https://www.trustpilot.com/review/hellobonsai.com"
+  },
+  {
+   "item": "HATE #1 - Moxie email support",
+   "claim": "Mallory's two emails got no reply; the company answered that it does not typically do email support and pointed to live chat and an AI bot.",
+   "verdict": "verified",
+   "correction": "Reply text: 'We don't typically do email based support', with live chat Mon-Fri 7 AM-7 PM ET and an AI bot. Mallory, US, Dec 3, 2026, 3 stars.",
+   "url": "https://www.trustpilot.com/review/withmoxie.com?stars=1&stars=2&stars=3"
+  },
+  {
+   "item": "WANT #1 - headline generalisation",
+   "claim": "The single most common reason for a 5-star review across Plutio, Bonsai, Moxie, HoneyBook and FreshBooks is that a person answered fast; distinct_sources_count 45.",
+   "verdict": "partly verified",
+   "correction": "True for the Plutio and Bonsai pages. Not shown for Moxie (about 4 of 15 five-star reviews mention support; most cite price, completeness or ease) or HoneyBook page 6 (about 4 of 14). FreshBooks is 3 reviews. The '45' counts individual reviewers, 34 of them from two vendor pages, not 45 independent sources.",
+   "url": "https://www.trustpilot.com/review/withmoxie.com ; https://www.trustpilot.com/review/honeybook.com?page=6"
+  },
+  {
+   "item": "WANT #3 / HATE #6 / WANT #5 - HN invoicing thread",
+   "claim": "Solo freelancers gregjor, csomar and mariakolumbet want minimal friction (spreadsheet or simple PDF); several refuse to route payments through an invoicing platform that takes a cut; a long-time solo dev says he never needed payment reminders; netspinnr finds FreshBooks overkill and clients ignore payment links.",
+   "verdict": "verified",
+   "correction": "Read in full through the HN API. gregjor wrote that he never had a client who needed payment reminders. 'Several' is two people on fees (csomar, satvikpendem), plus gregjor preferring bank transfer. The thread is tiny: 13 comments, 5 by the original poster, 7 points. Posted Jan 6, 2025.",
+   "url": "https://news.ycombinator.com/item?id=42607269"
+  },
+  {
+   "item": "WANT #10 - HN Freelancer's Dilemma",
+   "claim": "Jul 12, 2024, 142 comments; advice clusters on 50% or full upfront, milestones, late fees in the contract, pausing work, withholding code until final payment.",
+   "verdict": "verified",
+   "correction": "Date, 142 comments and 94 points confirmed via the HN API. One commenter cautions that penalties must be in the original contract and enforceable in the jurisdiction.",
+   "url": "https://news.ycombinator.com/item?id=40943343"
+  },
+  {
+   "item": "WANT #8 - HN 'How to Freelance Now?'",
+   "claim": "Sep 26, 2026: senior dev cannot land platform gigs because AI-generated submissions flood clients; replies stress referrals and direct outreach; an agency owner who hires on Upwork suggests a short on-camera walkthrough.",
+   "verdict": "verified",
+   "correction": "Date confirmed via the HN API (2026-09-26); 20 comments, 18 points. The walkthrough suggestion is from Growtika (a short Loom video); that comment was marked dead and another commenter says not all clients want videos.",
+   "url": "https://news.ycombinator.com/item?id=49856000"
+  },
+  {
+   "item": "WANT #8 - HN India-based consultant",
+   "claim": "India-based consultant says freelance platforms are a dead end and the network went cold; replies recommend a few LinkedIn messages a day, website lead generation and existing contacts.",
+   "verdict": "partly verified",
+   "correction": "The poster calls platforms a dead end 'due to the residency requirements', and is a niche enterprise PLM consultant, not a typical freelancer. It is evidence of residency barriers, not of marketplace quality. Mar 31, 2025, 26 comments.",
+   "url": "https://news.ycombinator.com/item?id=43534185"
+  },
+  {
+   "item": "WANT #7 - HN PEPPOL thread and Belgium mandate",
+   "claim": "Jan 22, 2025: EU small businesses facing mandatory B2B e-invoicing (Belgium) want free or cheap sending and receiving built into their tool; some commenters are vendors.",
+   "verdict": "verified",
+   "correction": "The HN API dates the post 2025-01-21 UTC; 76 comments. The thread is now out of date: search results (Deloitte, Loyens & Loeff, Vertex) say Belgium's B2B Peppol mandate has been in force since 1 January 2026, with a tolerance period to end March 2026 and fines starting around 1,500 euros (sources differ on amounts). I did not read the official FPS Finance text.",
+   "url": "https://news.ycombinator.com/item?id=42777669 ; https://www.deloitte.com/be/en/services/tax/blogs/tax-legal-pulse/belgium-peppol-mandate-what-changes-for-smes.html"
+  },
+  {
+   "item": "WANT #7 / HATE #6 - Express Tribune on Payoneer",
+   "claim": "May 11, 2025: Payoneer started charging for previously free services and raised withdrawal fees by 50%; the Pakistan Freelancers Association chair calls it unfair; PayPal described as unavailable in Pakistan.",
+   "verdict": "verified",
+   "correction": "Confirmed; the chair quoted is Ibrahim Amin. The article implies rather than states that PayPal is unavailable. The '50%' is 2% to 3% on withdrawals to non-local-currency accounts. A May 3, 2025 Tribune piece adds: receiving now costs $1 under $100 and 1% above; Payoneer-to-Payoneer transfers 0.60% over 500 units or a flat 3.00 below. Payoneer had issued no statement then. Current rates not checked.",
+   "url": "https://tribune.com.pk/story/2545137/tech-experts-seek-alternative-payment-channels ; https://tribune.com.pk/story/2543768/payoneer-imposes-3-withdrawal-fee-on-pakistani-users-raising-concerns-among-freelancers"
+  },
+  {
+   "item": "WANT #8 - Upwork active-client figures",
+   "claim": "Upwork active clients fell from about 872,000 in Q1 2024 to about 785,000 at end of 2025 (cited via Vincent Schmalbach, originals not checked).",
+   "verdict": "verified",
+   "correction": "Schmalbach's post (May 7, 2026) has those figures. Search-snippet only for the primaries: Upwork's Q1 2024 release (SEC 8-K exhibit) lists 872 thousand active clients at Mar 31, 2024; Upwork's Q4 2025 release gives 785,000 at year-end 2025, down 6% from 832,000.",
+   "url": "https://www.sec.gov/Archives/edgar/data/1627475/000162747524000020/upwork1q24-pressrelease.htm ; https://investors.upwork.com/news-releases/news-release-details/upwork-reports-fourth-quarter-and-full-year-2025-financial"
+  },
+  {
+   "item": "WANT #5 - DEV late-payment cadence",
+   "claim": "Jul 27, 2026 DEV post proposes an automated reminder on day 1, personal follow-up day 7-14, formal notice day 21-30, pause work after 30; partly promotional.",
+   "verdict": "verified",
+   "correction": "Cadence confirmed. The post has 0 reactions and 2 comments, cites no sourced statistics, and links to Bonsai, FreshBooks and LogicFrame's Payment Chase. It is one author's opinion, not evidence that advice 'converges'.",
+   "url": "https://dev.to/abdullahbaig/the-real-cost-of-late-client-payments-and-how-to-stop-absorbing-it-1a4i"
+  },
+  {
+   "item": "WANT #5 / #10 - DEV Landolio and UK statutory interest",
+   "claim": "Mar 25, 2026: recommends reminders the day before due, then +1, +7, +14, +21; 50% upfront; cite statutory late-payment interest. Promotional.",
+   "verdict": "partly verified",
+   "correction": "Cadence confirmed. The post's interest figure is out of date: it uses a 4.75% base rate (12.75% total). The Bank of England held Bank Rate at 4% on 17 Dec 2026, which gives 12%. gov.uk states statutory interest is 8% plus base rate for business-to-business debts and cannot be claimed if the contract sets a different rate. The post's 'clears 90% of stalled invoices' is unsourced.",
+   "url": "https://dev.to/landolio/the-awkward-truth-about-chasing-unpaid-invoices-and-a-script-that-fixes-it-50o6 ; https://www.gov.uk/late-commercial-payments-interest-debt-recovery/charging-interest-commercial-debt ; https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026"
+  },
+  {
+   "item": "WANT #8 - DEV 'I tried AI tools for freelancing'",
+   "claim": "Apr 23, 2026: proposal generators save time but cannot fix a bad job; job-analysis tools are 'underrated'; the author is building his own scoring tool; one commenter agrees.",
+   "verdict": "verified",
+   "correction": "All confirmed, including the heading 'AI Tools for Job Analysis (Underrated)'. One author with a product interest and one comment.",
+   "url": "https://dev.to/mdrakibur179/i-tried-ai-tools-for-freelancing-heres-what-actually-helped-me-win-clients-2817"
+  },
+  {
+   "item": "WANT #7 - DEV Nigeria payments post",
+   "claim": "May 22, 2026: PayPal costly, Wise/Revolut unavailable or little used, a local processor is domestic-only; author built a custom flow on a local gateway's API; partly promotional; zero comments.",
+   "verdict": "partly verified",
+   "correction": "Matches the page, but it is not usable as evidence. Its figures (PayPal 4.4% + 1.5%, '30% faster', '25% higher acceptance') are unsourced, the body never discusses Stripe, and it praises Flutterwave without disclosure. Stripe's own availability page lists Nigeria as 'Extended network' via Paystack.",
+   "url": "https://dev.to/global-commerce-strategy/collecting-payment-for-freelance-work-in-nigeria-without-relying-on-stripe-5g3e ; https://stripe.com/global"
+  },
+  {
+   "item": "WANT #7 - Pakistan: Wise, Stripe, PayPal (search-snippet claim)",
+   "claim": "Wise Pakistan blog and nsave: Pakistan residents cannot open Wise accounts directly and Stripe and PayPal receiving are not available to Pakistan-based individuals. Not confirmed.",
+   "verdict": "partly verified",
+   "correction": "The substance holds, but not from the Wise URL cited. That page (dated 29 Dec 2022) says PayPal is not available to individuals, freelancers or businesses in Pakistan; it says nothing on Wise sign-up or Stripe. Stripe's availability page does not list Pakistan. nsave (vendor, Dec 8, 2026) says Pakistan-based accounts cannot receive PayPal or open Stripe. TechJuice (Dec 2026) says residents cannot sign up for Wise directly, that a Wise-Raast integration is only under discussion, and that Wise denied any commitment to launch its account in Pakistan.",
+   "url": "https://wise.com/pk/blog/payoneer-pakistan ; https://stripe.com/global ; https://www.techjuice.pk/wise-raast-integration-pakistan-freelancers/ ; https://www.nsave.com/pakistan/get-paid-freelancer-pakistan-without-paypal"
+  },
+  {
+   "item": "WANT #7 - Skydo / Mint on Indian freelancer costs",
+   "claim": "Search text says Indian freelancers lose a few percent per payment on bank transfers and more on PayPal/Stripe; cites a Nov 2025 Mint piece.",
+   "verdict": "wrong",
+   "correction": "The Skydo page (published 26 Nov 2025, updated 22 Dec 2026) cites no Mint article and gives no aggregate 'few percent' figure. It lists wire fees of roughly $5-$75 plus intermediary fees, and PayPal at 4.40% + a fixed fee plus a 3-4% conversion spread; Stripe is not named. It is vendor marketing. Drop the Mint attribution.",
+   "url": "https://www.skydo.com/blog/freelance-payment-methods-india"
+  },
+  {
+   "item": "WANT #7 - Cashfree blog",
+   "claim": "Vendor describes Indian freelancers losing margin to FX spread and wire fees (illustrative figures only) and needing FIRC/e-FIRA for tax and GST evidence; date shown only as '2 months ago'.",
+   "verdict": "verified",
+   "correction": "The page labels 3-5% spread and $25-$50 wire fees as illustrative assumptions. It says a missing FIRC does not automatically make income domestic and advises keeping alternative bank and invoice evidence. Vendor content; no absolute date.",
+   "url": "https://www.cashfree.com/blog/connecting-freelance-platforms-to-indian-bank-accounts/"
+  },
+  {
+   "item": "WANT #10 - IPSE and Remote late-payment statistics",
+   "claim": "IPSE says about one in three freelancers are paid late each year; Remote says most freelancers have invoices paid late at least sometimes. Seen as search text only, not confirmed.",
+   "verdict": "verified",
+   "correction": "Both pages opened. IPSE (15 May 2025): 'one in three freelancers get paid late every year' and nearly one in five waited more than three months; survey year not stated. Remote (19 Feb 2025): 85% of freelancers have invoices paid late at least some of the time and just over 21% are paid late or not at all more than half the time; source is Remote's own Contractor Management Report 2025, sample size not given. IPSE is UK-only; Remote is a vendor survey.",
+   "url": "https://www.ipse.co.uk/articles/why-freelancers-dont-get-paid-and-what-you-can-actually-do-about-it ; https://remote.com/en-au/blog/reversing-late-payment-culture"
+  },
+  {
+   "item": "HATE #4 - Assembly blog on Bonsai",
+   "claim": "Jan 19, 2026 competitor blog says multiple recent reviews mention 7-10 business day delays on first payments and unexplained holds.",
+   "verdict": "verified",
+   "correction": "Confirmed, and it is a competitor selling 'the best Hello Bonsai alternative'. The page is dated Jan 19, 2026 but its title and body say '2027', so the date is unreliable. Its Bonsai prices ($9 Basic annual, $25 Essentials) differ from Bonsai's own page: $15/$25/$39/$59 per user monthly, $9/$19/$29/$49 annual.",
+   "url": "https://assembly.com/blog/hello-bonsai-review ; https://www.hellobonsai.com/pricing"
+  },
+  {
+   "item": "HATE #5 / #6 - Millo HoneyBook vs Dubsado",
+   "claim": "Millo (updated Jan 29, 2024, affiliate links) says Dubsado's steep learning curve may cancel out time saved and lists a 3% commission on HoneyBook payments as a downside.",
+   "verdict": "partly verified",
+   "correction": "Both statements are on the page, but the '3% commission on all payments' is not HoneyBook's fee schedule. HoneyBook's pricing page shows card fees from 2.9% + 25c (also 'start at 2.7% + 10c') and ACH at 1.5%. Millo's prices (HoneyBook $16/$19, Dubsado $350/yr) predate the 2025 increase; Dubsado's page now shows $335/yr Starter and $525/yr Premier.",
+   "url": "https://millo.co/honeybook-vs-dubsado ; https://www.honeybook.com/pricing ; https://www.dubsado.com/pricing"
+  },
+  {
+   "item": "WANT #4 / #9 / HATE #2 - HoneyBook community thread 5183",
+   "claim": "May 16, 2025 thread (replies to Jul 2026): complaints about mobile fund transfers, app glitches, emails in spam, removed features; requests for coupon codes, Afterpay/Klarna, recurring-invoice flexibility; Kristen (Sep 11, 2025) wants a non-card option for e-transfers in Canada.",
+   "verdict": "verified",
+   "correction": "Confirmed (author Summer Roden, 9 replies, latest Jul 17, 2026). The 'will renew only because migrating is too hard' line is the original poster's own statement, not a separate member.",
+   "url": "https://community.honeybook.com/talk-product-7/hb-i-love-you-but-can-we-stop-changing-things-that-arent-broken-5183"
+  },
+  {
+   "item": "HATE #3 / #6 - HoneyBook community threads 4068, 4320, 4051",
+   "claim": "Members call the increase disproportionate, note competitors' 'escape' sales, say the vendor earns more from the business than the owner, ask for proposal-only invoices without a payment processor; one switched to Dubsado on a half-price annual sale plus promo code; another eyes a tool with a free tier.",
+   "verdict": "partly verified",
+   "correction": "Confirmed: 17hats' 'Escape from Honeybook' sale; Reese Roberts' line that HoneyBook is making more money off the business than the owner; Valerie Lindahl's Dubsado switch (50% off annual plus a 20% code, which is her own affiliate-style code); the free tier is CloudSpot, a photo gallery tool, not a CRM. Not found: any request for proposal-only invoices without a payment processor. Thread 4320 has 0 replies and 51 views. The only 'staff' reply in 4068 is from a former community manager.",
+   "url": "https://community.honeybook.com/money-talk-143/honeybook-your-direct-competitors-have-begun-taking-your-users-4068 ; https://community.honeybook.com/honeybook-product-talk-7/other-crm-s-4051 ; https://community.honeybook.com/business-talk-46/disappointed-by-recent-price-hikes-a-tough-blow-for-small-businesses-4320"
+  },
+  {
+   "item": "WANT #7 - HoneyBook multi-currency and non-US threads",
+   "claim": "Canadian member wants invoice currency per client; staff say currency changes must go through support; a May 2026 reply is considering switching; a photographer moving to the UK wants more time zones and a community member suggests a US bank account or VPN.",
+   "verdict": "verified",
+   "correction": "All confirmed (thread 4084: Dec 15, 2024 to May 3, 2026; thread 5304: Jun 3, 2025). The 'go through support' line is from Casey W, whose role is not shown; the labelled employee (Hans S) only asked clarifying questions. The VPN suggestion is from a HoneyBook Pro user, who also states HoneyBook is only supported in North America.",
+   "url": "https://community.honeybook.com/money-talk-143/how-to-charge-clients-in-different-currencies-using-honeybook-4084 ; https://community.honeybook.com/talk-product-7/expand-honeybook-outside-the-us-and-canada-5304"
+  },
+  {
+   "item": "WANT #2 / #4 / #8 - Dubsado App Store reviews",
+   "claim": "J.D. Antell: income nearly doubled (self-reported); Trrww12: closing rate rose; BbonnetE: many website features missing; Jonr80: forms arriving blank, no ticket updates; dates Jul 2024 - 2025.",
+   "verdict": "verified",
+   "correction": "All present (app rated 4.8 from 599 ratings). Trrww12 claims lead conversion rose from 65% to 95%. Three reviews (Jonr80, BbonnetE, smshourds) show no year, so the '2025' dating for those is not confirmed.",
+   "url": "https://apps.apple.com/us/app/dubsado/id6447585549?see-all=reviews"
+  },
+  {
+   "item": "HATE #4 - HoneyBook App Store (JCuddy70)",
+   "claim": "Mar 29, 2023: after a test payment, was asked for the customer's card details and written proof of card ownership within 48 hours and could not reach a human.",
+   "verdict": "verified",
+   "correction": "Confirmed (a $2 test payment; asked for CVV, full name and written proof). It is nearly four years old. The app shows 4.8 from 16K ratings.",
+   "url": "https://apps.apple.com/us/app/honeybook-client-management/id1104772757?see-all=reviews"
+  },
+  {
+   "item": "WANT #2 / #4 / HATE #7 - TrustRadius HoneyBook",
+   "claim": "Jan 7, 2025 reviewer lists price and learning curve as cons; a C-level user says clients had trouble paying and the firm moved payments to Stripe; a CEO (Jun 10, 2021) says the mobile app is less capable than web; a founder says instant deposit fees are high.",
+   "verdict": "verified",
+   "correction": "All four confirmed. TrustRadius shows 9/10 from 38 reviews and ratings but only 12 written reviews, most from 2021.",
+   "url": "https://www.trustradius.com/products/honeybook/reviews"
+  },
+  {
+   "item": "WANT #2 / #10 / HATE #3 - Product Hunt Bonsai",
+   "claim": "Jaimz Hodge (about 2 years old): critical for invoicing and project management; Kelly Kurtz (about 4 years old): late-fee invoices showed a confusing breakdown; expensive compared with Indy.",
+   "verdict": "verified",
+   "correction": "Confirmed, but Product Hunt has only 2 Bonsai reviews in total, both old.",
+   "url": "https://www.producthunt.com/products/bonsai/reviews"
+  },
+  {
+   "item": "HATE #5 - Dubsado setup burden (G2 and Capterra, search-snippet)",
+   "claim": "Dubsado's reputation is power at the cost of weeks of setup or hiring a specialist; seen only as search text because G2 and Capterra returned 403.",
+   "verdict": "partly verified",
+   "correction": "G2 is still blocked. Capterra opened with curl and supports the point: reviewers write of a 'severe learning curve', of people who specialise in Dubsado setup, and of setup being 'a major endeavor'. One is dated Dec 7, 2022; some reviewers received a gift card. 'Weeks of setup' was not seen as a quoted duration.",
+   "url": "https://www.capterra.com/p/206389/Dubsado/reviews/ ; https://www.g2.com/products/dubsado/reviews"
+  },
+  {
+   "item": "WANT #4 - HoneyBook mobile parity",
+   "claim": "Cynthia Nguyen (Nov 2026): sending an invoice from a template needed a phone browser, the app and a laptop; Light U: gaps between desktop and mobile.",
+   "verdict": "verified",
+   "correction": "Cynthia Nguyen, US, Nov 19, 2026, 2 stars; Light U, Sep 18, 2026, 1 star.",
+   "url": "https://www.trustpilot.com/review/honeybook.com?stars=1&stars=2"
+  },
+  {
+   "item": "HATE #2 / WANT #2 - attribution details in HoneyBook reviews",
+   "claim": "Nerissa Shelmidine: errors after nearly every update, services erased after an upgrade; Laura Smith replaced Calendly, Kajabi and a signing tool; Jamie Huff: collaborating clients could see each other's card numbers.",
+   "verdict": "partly verified",
+   "correction": "Jamie Huff confirmed (May 12, 2026). 'Services erased after an upgrade' is Amelia Island Foodie and 'updates keep introducing errors' is dL; Nerissa's review is about price over $60/month, card rates, tip prompts and slow loading. Laura Smith says she tried those tools and prefers HoneyBook; she does not say she replaced them.",
+   "url": "https://www.trustpilot.com/review/honeybook.com?stars=1&stars=2&page=2 ; https://www.trustpilot.com/review/honeybook.com?page=6"
+  },
+  {
+   "item": "WANT #4 / HATE #1 / WANT #6 - Bloom and Dubsado on Trustpilot",
+   "claim": "Bloom: Anna Macneall AU and DC Sabers GB report bugs, slow help desk, clients prompted to download the app; Dubsado: Mike (Nov 8, 2026) 'a good CRM for the price'; Carlos PL (Apr 7, 2025).",
+   "verdict": "verified",
+   "correction": "All present, but Bloom has 3 Trustpilot reviews in total and Dubsado has 2. These cannot support a theme. DC Sabers' review is from Jun 2023.",
+   "url": "https://www.trustpilot.com/review/bloom.io ; https://www.trustpilot.com/review/dubsado.com"
+  },
+  {
+   "item": "WANT #6 - Moxie 'cheapest tier feels complete'",
+   "claim": "Moxie reviewers: Nully (affordable, yearly discount), Sarae's Signature Solutions (cheapest tier feels complete), Tyler (only tool built for a solo operator), Keith (set up in hours, bugs in new features).",
+   "verdict": "verified",
+   "correction": "All present (Aug-Dec 2026). Moxie invites reviews (88% five-star, 555 reviews) and its page includes reviews of unrelated businesses (a salon, a medical records vendor). Moxie's pricing page: Starter $12, Pro $25, Teams $40 monthly; $10/$20/$32 on annual billing.",
+   "url": "https://www.trustpilot.com/review/withmoxie.com ; https://www.withmoxie.com/pricing"
+  },
+  {
+   "item": "WANT #5 / #10 / #8 - Indie Hackers posts and Upwork resource page",
+   "claim": "Indie Hackers posts on late payment and an Upwork resource page on why proposals are discarded, seen as search text only.",
+   "verdict": "could not verify",
+   "correction": "Still blocked (Cloudflare challenge on indiehackers.com and upwork.com). Do not quote them.",
+   "url": "https://www.indiehackers.com/post/why-freelancers-get-paid-late-it-s-not-the-clients-de4db536e9 ; https://www.upwork.com/resources/cant-get-jobs-on-upwork"
+  },
+  {
+   "item": "HATE #7 onward - truncated",
+   "claim": "HATE #7 sources after the TrustRadius/App Store entry, and any later themes.",
+   "verdict": "could not verify",
+   "correction": "The researcher JSON I received is cut off mid-entry at 'Trustpilot - Moxie 1-3 star pa'. Nothing after that point was checked. Within HATE #7, the HoneyBook items I sampled (EB, Twyla Johnson, Luke, Bobbi Moore, Jamie Huff) and the TrustRadius items are confirmed.",
+   "url": "https://www.trustpilot.com/review/honeybook.com?stars=1&stars=2"
+  }
+ ],
+ "missed": "Method note: the JSON was truncated in HATE #7, so I do not know what later sections cover. Trustpilot, App Store, HN and community pages were read today (2026-12-24); official FreshBooks, Wave support and Bonsai help pages were blocked, so those points are search-snippet only.\n\n1. Review-base bias is understated.\n- Totals behind the themes: HoneyBook 4.1 (778 reviews, invites reviews), Bonsai 4.4 (645), Moxie 4.5 (555, invites reviews), Plutio 4.4 (108), FreshBooks 3.7 (1,082), Wave 2.9 (596), Indy 2.1 (15), Bloom 2.8 (3), Dubsado 3.8 (2).\n- Plutio's praise is a five-week burst (20 of its 32 reviews in the last 12 months), with a reviewer alleging fake reviews: https://www.trustpilot.com/review/plutio.com\n- HoneyBook's positive page 6 is also a burst (Jul 30 - Aug 5, 2026).\n- 'distinct_sources_count' counts reviewers, and the same reviewers recur across themes. The same four 'featured' HoneyBook reviews appear on every page.\n- There are no Reddit, Facebook-group or first-hand voices from Pakistan, India or Nigeria. All regional material is vendor blogs or press.\n\n2. Current competitor prices were not captured (all read today).\n- HoneyBook: $36/$59/$129 monthly, $29/$49/$109 billed yearly, 30-day trial, ACH 1.5%, cards from 2.9% + 25c: https://www.honeybook.com/pricing\n- Moxie: $12/$25/$40 monthly: https://www.withmoxie.com/pricing\n- Plutio: $19/$49/$199, Core capped at 9 active clients, 'No transaction fees', 7-day trial: https://www.plutio.com/pricing\n- Bonsai: per user, $15/$25/$39/$59 monthly, 7-day trial: https://www.hellobonsai.com/pricing\n- Indy: free tier of 3 documents a month; Pro $12.50/month billed $300 per 2 years: https://weareindy.com/pricing\n- Dubsado: $335/yr and $525/yr: https://www.dubsado.com/pricing\n- Wave: Pro $19/month; Starter card fee 2.9% + $0.60: https://www.waveapps.com/pricing\n\n3. The FreshBooks December 2026 outage was a security incident. FreshBooks confirmed an attempted cyberattack and isolated its systems; service returned Dec 20: https://www.accountingtoday.com/news/freshbooks-returns-after-2-day-outage-from-attempted-cyberattack. This is a concrete lesson on incident communication and data export, and a reason not to promise uptime in public documents.\n\n4. Payments facts for non-US users.\n- Stripe's availability list has no Pakistan, Egypt or Bangladesh; India is 'Preview'; Nigeria, Kenya, Ghana and South Africa are 'Extended network' via Paystack: https://stripe.com/global\n- Wise: Pakistan residents cannot sign up directly; a Wise-Raast integration is only under discussion; Wise said in Sept 2026 it has made no commitment to launch its account there: https://www.techjuice.pk/wise-raast-integration-pakistan-freelancers/\n- PayPal in Pakistan: search results conflict (a government pilot was announced; other 2026 pieces say not available). Not confirmed.\n- Payoneer's May 2025 schedule for Pakistan: 3% withdrawals to foreign-currency accounts, $1 or 1% to receive: https://tribune.com.pk/story/2543768/payoneer-imposes-3-withdrawal-fee-on-pakistani-users-raising-concerns-among-freelancers. Current rates not checked.\n- Any 'pay by card' feature built on Stripe will not work for a Pakistan-based seller.\n\n5. Legal points a late-fee or e-invoice feature depends on.\n- UK statutory interest is 8% plus Bank of England base rate, and cannot be claimed if the contract sets another rate: https://www.gov.uk/late-commercial-payments-interest-debt-recovery/charging-interest-commercial-debt\n- Bank Rate is 4% as of 17 Dec 2026, so the rate must be looked up, not hard-coded: https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026\n- Belgium's B2B Peppol mandate has been live since 1 Jan 2026 (search-snippet; fine amounts differ by source): https://www.deloitte.com/be/en/services/tax/blogs/tax-legal-pulse/belgium-peppol-mandate-what-changes-for-smes.html\n- Not researched by anyone: e-invoicing mandates in other countries, US state limits on late fees, e-signature law, tax-invoice rules in Pakistan or India. These need a proper check before any public claim of compliance.\n\n6. Embedded-payments risk is structural. The holds and closures in HATE #4 come from processor risk reviews; HoneyBook's reply to one reviewer cites its risk and compliance process. Search-snippet only: Bonsai's payments terms name Stripe as processor and FreshBooks Payments runs on Stripe Connect. A new suite that processes payments inherits the same failure mode. Plutio's 'no transaction fees, bring your own processor' model is the counter-example.\n\n7. Counter-evidence to weigh.\n- The HN freelancers who reject suites are few (13 comments) but pointed: B2B clients ignore pay links and want a PDF sent to accounts payable.\n- A trusted-client solo dev never needed reminders.\n- The India-based consultant's barrier was residency rules, which no CRM fixes.\n- Several positive claims are self-reported and unverifiable (income 'nearly doubled', conversion 65% to 95%, '10-12 hours a week').\n\n8. Competitors named in the researcher's own sources but not analysed: 17hats (ran an 'Escape from Honeybook' sale), Sprout Studio, CloudSpot, Assembly, HubSpot (netspinnr's replacement), QuickBooks, Skydo, Cashfree, nsave, Deel, Flutterwave and Paystack.\n\n9. Stale or unreliable dates. Many App Store and TrustRadius items are 2017-2023. Three Dubsado App Store reviews show no year. The Assembly article is dated Jan 2026 but titled '2027'. Millo's fee and price claims are from 2024 and wrong for today."
+}

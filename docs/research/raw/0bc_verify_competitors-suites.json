@@ -1,0 +1,292 @@
+{
+ "verdicts": [
+  {
+   "item": "HoneyBook",
+   "claim": "Monthly prices Starter $36, Essentials $59, Premium $129; annual promo display $30/$38/$83; regular annual list $29/$49/$109; no free plan.",
+   "verdict": "verified",
+   "url": "https://www.honeybook.com/pricing",
+   "correction": "Page read 2026-12-24 shows $30/$38/$83 'billed annually' beside struck-through $36/$59/$129, and another section of the same page shows $29/$49/$109 billed yearly. The $30/$38/$83 figures are a temporary promo (PricingSaaS logged it from Nov 2026). For public documents quote list prices with a date, not the promo."
+  },
+  {
+   "item": "HoneyBook",
+   "claim": "Free trial is 30 days, no card.",
+   "verdict": "partly verified",
+   "url": "https://www.honeybook.com/pricing",
+   "correction": "The pricing-page FAQ and the UK/Australia blog post say 30 days, no card. Search snippets of other HoneyBook pages (pricing variant, contact page) say 7-day trial. HoneyBook's own pages disagree, so do not state one figure as fact; say '7 to 30 days depending on the page or promo'. No-card part is consistent across pages."
+  },
+  {
+   "item": "HoneyBook",
+   "claim": "60-day money-back guarantee; card fees shown as 2.7% + 10c in one place and 2.9% + 25c in another; bank transfer 1.5%; Starter 2 lead forms, Essentials 10 lead forms + 2 team members, Premium unlimited.",
+   "verdict": "verified",
+   "url": "https://www.honeybook.com/pricing",
+   "correction": "All seen on the page. PricingSaaS dates the cut to 2.7% + 10c to May 2026, so the 2.9% + 25c table text is probably stale. 'HoneyBook AI on every plan' is only partly clear: each plan lists HoneyBook AI, but the comparison table shows some AI features as tier-specific."
+  },
+  {
+   "item": "HoneyBook",
+   "claim": "Available only in US, Canada, UK and Australia; UK and Australia added 2026-05-28, first markets beyond North America.",
+   "verdict": "partly verified",
+   "url": "https://www.honeybook.com/blog/honeybook-now-available-uk-australia",
+   "correction": "Four-country limit confirmed on the pricing page and blog. Launch date: HoneyBook's blog post shows 'Last Modified: May 21, 2026'; the Business Wire release dated May 28, 2026 returned 403 and was seen as a search snippet only. Safer wording: 'launched in the UK and Australia in May 2026'. Subscriptions there are priced in GBP/AUD (amounts not shown). Some HoneyBook pop-ups still say US and Canada only."
+  },
+  {
+   "item": "HoneyBook",
+   "claim": "Gmail lead finder: scans connected Gmail (30 days back, then continuous), creates contact + Inquiry-stage project with summary, cap 50 projects per member per day, recognises The Knot, WeddingWire, Zola, PartySlate by sender domain; Upwork/Fiverr not mentioned.",
+   "verdict": "verified",
+   "url": "https://help.honeybook.com/en/articles/10412831-use-gmail-suggestions-to-import-leads-and-projects",
+   "correction": "Matches the help article. Extra detail: auto-created projects do not trigger automations, and inquiries over the daily cap are dropped without notification. 'Not Upwork/Fiverr' is an absence in the article, not an explicit statement by HoneyBook."
+  },
+  {
+   "item": "HoneyBook",
+   "claim": "Priority-lead alerts need 20+ form inquiries, use lead source, project type, budget, date and past conversion; no visible numeric score or reasons described.",
+   "verdict": "verified",
+   "url": "https://help.honeybook.com/en/articles/6613042-understanding-priority-lead-insights",
+   "correction": "Confirmed. The article only describes a notification (bell icon / push). It is silent on scores, which is weaker than 'HoneyBook has no score' - word it as 'not documented'."
+  },
+  {
+   "item": "HoneyBook",
+   "claim": "$140M ARR told to TechCrunch (2025-03-27); last valued $2.4B in late 2021; $250M Series E led by Tiger Global.",
+   "verdict": "verified",
+   "url": "https://techcrunch.com/2025/03/27/why-honeybooks-140m-in-arr-may-finally-justify-its-2-4b-zirp-era-valuation",
+   "correction": "Article dated March 27, 2025 confirms all three numbers. It says the Series E came from Tiger Global; the word 'led' was not confirmed in the text I read. ARR is a company-supplied figure, now 21 months old."
+  },
+  {
+   "item": "HoneyBook",
+   "claim": "Price increase effective Feb 4 2025 (annual: Starter +81%, Essentials +53%, Premium +65%); monthly moved $19->$36, $39->$59, $79->~$125-129; most-cited complaint in reviews.",
+   "verdict": "partly verified",
+   "url": "https://pricingsaas.com/companies/honeybook",
+   "correction": "PricingSaaS confirms the Feb 4 2025 date and the three percentages. Monthly before/after figures are search-snippet only: Fstoppers gives $79->$125 for Premium while other sources and the live page give $129. HoneyBook's own help article on the change (help.honeybook.com/en/articles/10112611) now returns 404. Trustpilot (search-snippet only, ~3.8 from ~622-628 reviews) does show the price rise as a recurring complaint; 'most-cited' is a judgement, not a measured statistic."
+  },
+  {
+   "item": "HoneyBook",
+   "claim": "Stripe case study: $8.4B processed via Stripe; 100K+ members.",
+   "verdict": "partly verified",
+   "url": "https://stripe.com/en-es/customers/honeybook",
+   "correction": "Search-snippet only: the Stripe customer-story headline reads 'HoneyBook processes $8.4 billion in payments with Stripe' and mentions more than 100,000 small businesses. Both are vendor claims with no date visible. HoneyBook's own May 2026 blog says 'hundreds of thousands of independent service providers'."
+  },
+  {
+   "item": "App ratings (all competitors)",
+   "claim": "iOS and Android ratings: HoneyBook 4.77/16,451 and 4.4/2.33K/100K+; Dubsado 4.82/599 and 4.4/80/5K+; Bonsai 4.29/311 and 4.0/108/10K+; Moxie 4.57/21 and 4.0/31/5K+; Plutio 3.54/39 and 4.2/50/10K+; Paymo 4.33/60 and 3.9/206/10K+; FreshBooks 4.70/10,992 and 4.1/5.98K/1M+; Wave 4.37/6,703 and 3.3/23.7K/500K+; Bigin 4.75/1,018 and 4.7/2.67K/500K+; Zoho Invoice 4.86/15,595 and 4.8/33.4K/1M+; Notion 4.77/90,994 and 4.6/416K/10M+; ClickUp 4.68/10,322 and 4.0/21.5K/1M+; Flowlu 4.34/50 and 3.6/165/10K+; Refrens 4.64/53 and 4.6/3.76K/100K+; Bookipi 4.89/16,483 and 4.6/66.1K/1M+; Bloom iOS 3.66/41.",
+   "verdict": "verified",
+   "url": "https://itunes.apple.com/lookup?id=1104772757&country=us",
+   "correction": "Re-pulled 2026-12-24 from the iTunes lookup/search API and Google Play US pages; every figure matches (Wave iOS now 6,702, Notion 91,004, ClickUp 10,323 - normal drift). These are US-storefront numbers only. Moxie seller is Struxture Technologies, Inc.; Bonsai seller is Zoom Communications, Inc."
+  },
+  {
+   "item": "Bloom",
+   "claim": "No Android app found in Play search.",
+   "verdict": "wrong",
+   "url": "https://play.google.com/store/apps/details?id=io.bloom&hl=en_US&gl=US",
+   "correction": "Bloom has an Android app (package io.bloom): rated 2.9 from 49 reviews, 10K+ downloads on Google Play US, seen 2026-12-24. bloom.io also lists web, iOS and Android."
+  },
+  {
+   "item": "Bloom",
+   "claim": "Starter $10 (list $20), Standard $20 (list $40), Plus $38 (list $76) at 50% off for 12 months; platform fees Starter 1.5%/3%, Standard 0.5%/1%, Plus 0%/0.5%; custom website $17, extra 1TB $10/mo; 7-day trial; no free plan.",
+   "verdict": "verified",
+   "url": "https://bloom.io/pricing",
+   "correction": "Confirmed. My read maps the fees as card first, ACH second (Starter 1.5% card / 3% ACH; Standard 0.5% / 1%; Plus 0% / 0.5%). ACH costing more than card is unusual, so confirm by eye before publishing. These are Bloom's platform fees on top of processor fees. Discounted prices are a promo; list prices are $20/$40/$76."
+  },
+  {
+   "item": "Dubsado",
+   "claim": "Starter $335/yr, Premier $525/yr; monthly $35/$55 (tracker); extra brand $10/mo; user packs $25/$45/$60; Starter limited to 1 lead capture form with no scheduling, workflows, public proposals, Zapier or bookkeeping integration; 21-day Premier trial, no card.",
+   "verdict": "partly verified",
+   "url": "https://www.dubsado.com/pricing",
+   "correction": "Annual prices, Starter exclusions, MCP and Notetaker 'free while in Labs' confirmed on the page. $35/$55 monthly confirmed on PricingSaaS (dated 2026-12-14), not on Dubsado's page. Trial terms confirmed via search snippet of Dubsado's help article (help.dubsado.com/en/articles/13473237-start-your-free-trial): 21 days, Premier features, up to 3 team members. The tiered user packs ($45 for 11-20, $60 for 21-30) were not visible in my read; PricingSaaS lists only 'Users $25/mo'. Some third-party pages still show the old $20/$40 prices."
+  },
+  {
+   "item": "Dubsado",
+   "claim": "Homepage claims $8 billion payments processed and 2.5 million contracts signed; user counts not found.",
+   "verdict": "partly verified",
+   "url": "https://www.dubsado.com/",
+   "correction": "Both figures confirmed as vendor claims. 'User counts not found' is wrong: the same homepage says 'Trusted by over 30,000 creative businesses worldwide'."
+  },
+  {
+   "item": "Dubsado",
+   "claim": "Dubsado Payments supports merchants in roughly 38-40 countries; some Stripe countries are not supported.",
+   "verdict": "partly verified",
+   "url": "https://help.dubsado.com/en/articles/15920230-connect-with-dubsado-payments",
+   "correction": "Search-snippet only. Dubsado help articles variously say 37, 38, 39 and 40 countries, and state that some Stripe-supported countries are not supported. The full country list was not read, so no specific country (for example Pakistan) is confirmed either way."
+  },
+  {
+   "item": "Bonsai",
+   "claim": "Per user: Basic $15 monthly / $9 annual; Essentials $25 / $19; Premium $39 / $29; Elite $59 / $49 with 3-user minimum; invoices, proposals, contracts, forms, scheduling and portal start at Essentials; 7-day trial; no free plan.",
+   "verdict": "verified",
+   "url": "https://www.hellobonsai.com/pricing",
+   "correction": "All confirmed on the page read 2026-12-24. The real entry price for a proposal-to-invoice flow is therefore $19-25 per user per month."
+  },
+  {
+   "item": "Bonsai",
+   "claim": "Bonsai Payments only in US, Canada, UK, Australia (instant payouts US only); Stripe in all Stripe countries except India; PayPal available; fees 2.9% + $0.30 cards, 1% ACH; article dated 2026-11-03.",
+   "verdict": "verified",
+   "url": "https://help.hellobonsai.com/en/articles/1867512-integrated-payment-methods-bonsai-supports",
+   "correction": "Confirmed word for word, article dated November 3, 2026."
+  },
+  {
+   "item": "Stripe",
+   "claim": "Stripe's own country list does not include Pakistan.",
+   "verdict": "verified",
+   "url": "https://stripe.com/global",
+   "correction": "Stripe's global page lists 51 countries/regions; Pakistan is not among them. India and Indonesia are 'Preview'; Nigeria, Kenya, Ghana, South Africa and Cote d'Ivoire are 'Extended network'. Any suite whose payments depend on Stripe cannot pay out to a Pakistan-registered freelancer."
+  },
+  {
+   "item": "Bonsai",
+   "claim": "Zoom announced an agreement to acquire Bonsai in Nov 2025, terms undisclosed.",
+   "verdict": "partly verified",
+   "url": "https://www.zoom.com/en/blog/zoom-acquires-bonsai/",
+   "correction": "Zoom's blog post is dated November 5, 2025 and discloses no terms. The page now also says the deal closed in December 2025, and the App Store seller is Zoom Communications, Inc. Say 'acquired by Zoom (announced Nov 2025, closed Dec 2025)', not just 'announced an agreement'. Bonsai stays a standalone brand for now."
+  },
+  {
+   "item": "Moxie",
+   "claim": "Starter $12 monthly / $10 annual ($120/yr); Pro $25 / $20 ($240/yr); Teams $40 / $32 ($385/yr, up to 5 members); automations, white-label, custom domain, API/Zapier, QuickBooks and phone line start at Pro; 14-day trial; AI assistant on all plans but not described.",
+   "verdict": "partly verified",
+   "url": "https://www.withmoxie.com/pricing",
+   "correction": "Prices, limits and Pro gating confirmed. The '14-day free trial' appears only in the page title. 'Not described' is incomplete: Moxie has an assistant product page and help article (search-snippet only: withmoxie.com/product-pages/assistant, help.withmoxie.com/en/articles/16180243) describing an email composer, template builder, summaries and chat-based creation of invoices, forms and projects (beta). No evidence it drafts proposals against a job post."
+  },
+  {
+   "item": "Moxie",
+   "claim": "Formerly Hectic; seller Struxture Technologies; CB Insights lists $1.3M raised, latest a convertible note in May 2025.",
+   "verdict": "partly verified",
+   "url": "https://www.cbinsights.com/company/struxture-technologies/financials",
+   "correction": "Rebrand from Hectic (2023) and Struxture Technologies as trademark owner and App Store seller are confirmed. The funding figure is search-snippet only: about $1.3M across four rounds, last a convertible note dated May 14, 2025 with Fin Capital listed. Third-party database, not company-confirmed."
+  },
+  {
+   "item": "Plutio",
+   "claim": "Core $19/mo or $190/yr (9 active clients, 500 AI credits); Pro $49 or $490 (30 contributors, 2,500 credits); Max $199 or $1,990; white-label $9/mo add-on; 7-day trial without card limited to 3 active clients. Homepage: 17,800+ businesses, 100+ countries, $334M invoiced, bootstrapped, est. 2017.",
+   "verdict": "verified",
+   "url": "https://www.plutio.com/pricing",
+   "correction": "All confirmed on plutio.com/pricing and plutio.com. Homepage figures are vendor claims with no date or method."
+  },
+  {
+   "item": "Indy",
+   "claim": "Free: 3 proposals, 3 contracts, 3 invoices, 3 clients per month, 10GB; Pro Bundle $25/mo monthly, $12.50/mo on 2-year billing ($300); 7-day trial; charges non-refundable; no mobile app found.",
+   "verdict": "verified",
+   "url": "https://weareindy.com/pricing",
+   "correction": "Confirmed. The $25.00/month figure comes from the page's meta description, not a visible price card; the 1-year price is not shown. Trial auto-enrols into the selected Pro plan if not cancelled. No app is mentioned on the site and none was found in an App Store search. Trustpilot (search-snippet only) shows 12 reviews, TrustScore about 2.8."
+  },
+  {
+   "item": "Fiverr Workspace (AND.CO)",
+   "claim": "Closed on March 1 2026; last billing month January 2026; refunds for unused months on yearly plans; displaced users are an acquisition opportunity.",
+   "verdict": "partly verified",
+   "url": "https://www.plutio.com/blog/and-co-shutting-down-migration-guide",
+   "correction": "Closure date and billing details confirmed by a page read of Plutio's guide (dated January 13, 2026) and by search snippets of Fiverr's help article (help.fiverr.com/hc/en-us/articles/4410092851345-Fiverr-Workspace, 403 when opened). The 'opportunity' is stale: the shutdown was nearly ten months ago, Fiverr's own page offered Workspace members one free year of HoneyBook (valid through March 5, search snippet), and Plutio and others ran migration campaigns."
+  },
+  {
+   "item": "Paymo",
+   "claim": "Free (1 user, 1 client, 2 projects); Solo $9.9 monthly / $5.9 annual; Plus $15.9 / $10.9 per user; Pro $23.9 / $16.9 per user with proposals and contracts only on Pro; 15-day trial; no refunds.",
+   "verdict": "verified",
+   "url": "https://help.paymoapp.com/en/articles/11340-howmuchdoespaymocost",
+   "correction": "Confirmed on the pricing page (annual-view prices) and help article (monthly prices, 'We don't offer refunds'). Help article shows 'Last updated 3 months ago'."
+  },
+  {
+   "item": "Zoho Bigin + Zoho Invoice",
+   "claim": "Bigin Free (1 user, 500 records, 1 pipeline); Express $9 / $7; Premier $15 / $12 with AI tools and 1,000 credits; Bigin 360 $21 / $18; lead-ads integrations from Express. Zoho Invoice free, 2 users, 3 projects, 500 invoices per year, Zoho branding; Pakistan not among named country editions.",
+   "verdict": "verified",
+   "url": "https://www.bigin.com/pricing.html",
+   "correction": "All confirmed (Zoho Invoice at https://www.zoho.com/invoice/pricing/). Caution on the Pakistan point: the page also links a Global edition, so 'no Pakistan edition' does not mean 'not usable in Pakistan'. Whether any Zoho Invoice payment gateway pays out in Pakistan was not confirmed."
+  },
+  {
+   "item": "FreshBooks",
+   "claim": "Lite $23/mo (5 billable clients), Plus $43 (50), Premium $70 (unlimited); annual totals $276, $516, $756; team members $11/user; Advanced Payments $20; Payroll $40 + $6/user; promo 80% off for 3 months.",
+   "verdict": "partly verified",
+   "url": "https://tech.co/accounting-software/freshbooks-pricing",
+   "correction": "Official page still returns 403, so this rests on third parties. Tech.co (updated December 22, 2026) and PricingSaaS (2026-12-14) agree on $23/$43/$70, client caps and add-ons. The annual totals are inconsistent: $276 and $516 are just 12x monthly while $756 is 10% off. PricingSaaS says annual billing is 10% off, which would be about $248.40, $464.40 and $756. Promo length also conflicts: PricingSaaS says 80% off for 3 months since Dec 6 2026, Tech.co shows the same promo prices for 4 months. Do not publish annual or promo figures without a manual check."
+  },
+  {
+   "item": "FreshBooks / Wave",
+   "claim": "FreshBooks: $1B+ valuation with $130.75M raised in Aug 2021. Wave: acquired by H&R Block in 2019 for $405M.",
+   "verdict": "verified",
+   "url": "https://www.globenewswire.com/news-release/2021/08/10/2277573/0/en/FreshBooks-Secures-130M-in-Funding-Another-Unicorn-is-Born.html",
+   "correction": "Search-snippet confirmation. FreshBooks: $80.75M Series E plus $50M debt, announced August 10, 2021. Wave: $405M cash announced June 2019; H&R Block's 10-Q records $407.0M at close on June 28, 2019 (sec.gov). The '30M users' figure for FreshBooks was not checked."
+  },
+  {
+   "item": "Wave",
+   "claim": "Starter $0 with card fee 2.9% + $0.60 (Amex 3.4% + $0.60); Pro $19/mo or $190/yr (C$25 / C$250), first 10 card transactions a month at 2.9% + $0; receipts add-on $11/mo or $96/yr ($8 / $72 on Pro); available only to US and Canada, sign-ups elsewhere ended 2020-11-30.",
+   "verdict": "verified",
+   "url": "https://www.waveapps.com/pricing",
+   "correction": "Pricing and fees confirmed on the page. The pricing page itself only shows USD and CAD; the US/Canada-only restriction since November 30, 2020 is confirmed by search snippets of Wave's support article and BetaKit (Wave support page blocked by a bot challenge)."
+  },
+  {
+   "item": "Notion / ClickUp",
+   "claim": "Notion Free $0, Plus $10/seat/mo, Business $20/seat/mo; ClickUp Free Forever (60MB, 1 form, 100 automation actions), Core $9 yearly (regular $12), Business $17 (regular $25), Max $100 (regular $120), AI credits $10 per 10K.",
+   "verdict": "partly verified",
+   "url": "https://www.notion.com/pricing",
+   "correction": "All figures appear on the pages (ClickUp at https://clickup.com/pricing). Notion's page shows $10 and $20 next to 'Save up to 20% with yearly' without saying which billing period those prices are for, so the monthly-billed prices are not confirmed. State them as 'from $10 / $20 per seat per month'."
+  },
+  {
+   "item": "Assembly (formerly Copilot)",
+   "claim": "Free (5 contacts); Starter $39/mo billed yearly or $69 monthly (50 contacts); Professional $149 (500 contacts, 3 users); Advanced $399; Enterprise from $2,000/mo; renamed from Copilot 2025-09-29; $10M Series A; no dedicated mobile app.",
+   "verdict": "verified",
+   "url": "https://assembly.com/pricing",
+   "correction": "Pricing and the $69 monthly Starter figure confirmed. Rename confirmed on Assembly's blog ('Published Sep 29, 2025'). Series A: TechCrunch, January 19, 2023, led by YC Continuity and Lachy Groom (search snippet). No app found in an App Store search, and G2 reviewers (snippet) say there is no client mobile app, only mobile web."
+  },
+  {
+   "item": "SuiteDash",
+   "claim": "Start $19/mo or $180/yr; Thrive $49 or $480; Pinnacle $99 or $960; Century one-time $2,240 / $3,940 / $6,840; SuiteDreams $49/mo + $1,499; unlimited staff and clients; 30-day Pinnacle trial, no card.",
+   "verdict": "verified",
+   "url": "https://suitedash.com/pricing/",
+   "correction": "All confirmed on the page. Proposals toolkit and deal pipelines start at Thrive."
+  },
+  {
+   "item": "Ignition",
+   "claim": "Solo $49 / $39; Core $169 / $109; Pro $289 / $239; Pro+ $549 / $439; per-active-client charges; add-ons $49/mo; 14-day trial; 8,500+ businesses; payments not supported in South Africa.",
+   "verdict": "partly verified",
+   "url": "https://pricingsaas.com/companies/ignitionapp",
+   "correction": "Prices come only from the PricingSaaS tracker (plan details dated 2026-12-14); Ignition's own pricing page renders no amounts, so treat them as third-party. '8500+ service-based businesses' and the South Africa payments notice are both in the homepage HTML (https://www.ignitionapp.com/). The cited https://www.ignitionapp.com/payments URL returned 404 when I opened it."
+  },
+  {
+   "item": "Kosmo",
+   "claim": "Free (2 clients, 2 projects, 1 invoice, 1 contract, 2 proposals per month); Level Up $15/mo; /pricing returns 404; 4,500+ business owners.",
+   "verdict": "verified",
+   "url": "https://www.joinkosmo.com/",
+   "correction": "Confirmed on the homepage; https://www.joinkosmo.com/pricing returns HTTP 404."
+  },
+  {
+   "item": "Flowlu",
+   "claim": "Free (two-user workspace, 100 contacts, 1 pipeline); Essential $12 / $9; Advanced $22 / $17 with client portal; Ultimate $32 / $24 with white-label; 7-day trial; 25,000+ companies.",
+   "verdict": "verified",
+   "url": "https://www.flowlu.com/pricing/",
+   "correction": "Confirmed. Prices are per user per month. The homepage shows a rating of 4.8 (387) without naming the platform."
+  },
+  {
+   "item": "Clientjoy",
+   "claim": "One plan at $19 per member per month or $199 per year; 14-day trial needs a card; 5 GiB storage, 1,000 email recipients per month; AppSumo deal ended; MCP connector examples; acquired by Synup in Jan 2024; ratings Capterra 4.7 and G2 4.6.",
+   "verdict": "partly verified",
+   "url": "https://www.clientjoy.io/pricing",
+   "correction": "Pricing, trial, limits, AppSumo status and connector examples confirmed. Synup acquisition confirmed (PRWeb release dated January 19, 2024, search snippet). Review counts cannot be trusted: Clientjoy's homepage shows G2 4.6 (558) and Capterra 4.7 (579), while the Agiled review (June 25, 2026) reports 56 and 78. Do not quote counts. Payment gateways (Stripe, PayPal, Payoneer, Razorpay) come only from Agiled, a competitor, and are not named on Clientjoy's site."
+  },
+  {
+   "item": "Refrens",
+   "claim": "15 free documents; Essential Rs 5,900/yr, Growth Rs 16,900/yr, Suite Rs 30,900/yr excluding 18% GST; extra users Rs 1,500-2,500; IndiaMART, TradeIndia, Facebook/Instagram integrations; charges a sales commission on customers obtained through Refrens; no USD pricing.",
+   "verdict": "verified",
+   "url": "https://www.refrens.com/refrens-premium",
+   "correction": "Confirmed across refrens.com/refrens-premium and refrens.com/pricing. Which tier includes each integration could not be read from the table. The FAQ still says there is no downloadable app while the footer links to iOS and Android apps."
+  },
+  {
+   "item": "Bookipi",
+   "claim": "Free (3 invoices, 3 e-signatures a month); Starter $9.99 or $7.60 annual ($91.20/yr), 2 proposals a month; Professional $52 or $39 annual ($468/yr), unlimited proposals; e-sign capped at 3 a month on all plans without an add-on; AI Receptionist $199.99/mo in US, UK, Australia only; 1M+ users claimed.",
+   "verdict": "verified",
+   "url": "https://bookipi.com/pricing/",
+   "correction": "Confirmed. Contract Pro add-ons are $6.99/mo ($64.99/yr) and $19.99/mo ($184.99/yr). The '1M+ freelancers and small businesses' line is a vendor claim on the homepage."
+  },
+  {
+   "item": "Agiled",
+   "claim": "Starter $24, Pro $59, Business $99, Scale $199 per month billed annually; extra seats $20; 14-day trial and 14-day refund; mobile app status not checked.",
+   "verdict": "partly verified",
+   "url": "https://agiled.app/pricing",
+   "correction": "Pricing confirmed; the trial needs no card and includes Business features. Mobile app does exist: App Store id 1567033923 'Agiled', seller ZTABS PRIVATE LIMITED, rated 1.8 from 5 ratings (iTunes API, 2026-12-24). App Store listing snippets give the developer an Abbottabad, Pakistan address. Note Agiled's blog is the source for several rivals' weaknesses in this research."
+  },
+  {
+   "item": "Harlow / 17hats",
+   "claim": "Harlow: Solo $19/mo or $209/yr, Professional $29 or $319, Advanced $39 or $429. 17hats: $60/mo, $600/yr, $800 per two years, sale $300/$400; document caps 20/35/unlimited; lead forms 1/3/20; free CRM with four invoices per quarter; 7-day trial.",
+   "verdict": "verified",
+   "url": "https://www.17hats.com/pricing/",
+   "correction": "Both confirmed (Harlow at https://www.meetharlow.com/pricing; no trial length is stated there). Addition for 17hats: iOS app rated 3.06 from 35 ratings (iTunes API, seller Isomnio, Inc) and a 30-day money-back guarantee."
+  },
+  {
+   "item": "Review-site statistics (Capterra, G2, Trustpilot)",
+   "claim": "Counts and scores such as Dubsado Capterra 4.2/61, Plutio 4.6/166, Paymo 686 reviews 97% positive, SuiteDash 631 reviews, Bigin 4.7/720+, Flowlu 4.8/385, Refrens 4.9/292, Assembly G2 4.7/310, Bloom G2 4.5/83 and Trustpilot 3.3, Moxie Trustpilot 4.8/520-530.",
+   "verdict": "could not verify",
+   "url": "https://www.capterra.com/p/206389/Dubsado/reviews/",
+   "correction": "Capterra and G2 return 403 from this session, so none of these were seen first-hand. Only Trustpilot snippets were corroborated: Bonsai about 4.2 from 615-624 reviews, Moxie 524-533 reviews, Indy 12 reviews. Treat all other review counts as unconfirmed and do not print them in public documents without a manual check."
+  }
+ ],
+ "missed": "1. The gap_summary arrived cut off mid-sentence, so the headline conclusion (\"what none of the 24 suites does\") could not be checked at all. Every \"missing_features\" entry is an absence inferred from pricing or help pages, not a vendor statement; word them as \"not documented\".\n\n2. The real competition for lead intake, scoring and AI proposals is not in this list. Dedicated Upwork tools already do it (search-snippet only, mostly vendor or competitor blogs): Vollna (job alerts, AI cover letters, auto-bidding), GigRadar (AI bidder with CRM automation, reported about $200-470+/mo, pricing unpublished), Upwex (Chrome extension with a \"Check Fit\" job rating, AI proposals, Pipedrive sync; https://chromewebstore.google.com/detail/upwex-ai-tools-for-upwork/pmipgiahphnifpajbfnpahjfkanpfabf), plus UpHunt, SnipeWork and Getmany. A \"nobody scores leads or drafts proposals against a job post\" claim would be false if stated about the market rather than about suites. Third-party sources also flag some of these as a risky Upwork terms-of-service posture; Upwork's actual terms were not read here.\n\n3. Upwork discontinued RSS job feeds after August 20, 2024 (Upwork support article \"RSS deprecation\", https://support.upwork.com/hc/en-us/articles/52052528243731-RSS-deprecation, search-snippet only; page returned 403). This matters for any \"public job-board feed\" intake idea. A vendor blog says an official GraphQL API exists; access terms not confirmed.\n\n4. Zoho Solo is a closer comparison than Bigin + Zoho Invoice: a mobile-first, single-user app for solopreneurs with contacts, tasks, expenses, invoices, a Free plan and a Pro plan (https://www.zoho.com/solo/pricing.html, page read; no prices rendered). Launch price reported as $9.99/mo and launch availability as US and Canada only (search snippets, not confirmed as current).\n\n5. Payment rails for Pakistan are the biggest unresearched limit. Stripe does not list Pakistan (verified at https://stripe.com/global), and Bonsai, HoneyBook, Dubsado, Moxie and Indy all route payments through Stripe, PayPal or their own four-country processors. No one checked which suites support Payoneer, Wise, bank transfer or local wallets; the only Payoneer mention (Clientjoy) comes from a competitor blog. PayPal availability in Pakistan was not checked in this session either.\n\n6. Agiled appears to be built by a Pakistan-based company (ZTABS (Private) Limited, Abbottabad address in App Store listing snippets) and has an iOS app rated 1.8 from 5 ratings. That makes it both a local competitor and an interested party: its blog is the source for negative claims about Clientjoy, Bloom, Moxie and Indy. Those weaknesses need an independent source before being repeated.\n\n7. Corrections the researcher got wrong or left out: Bloom has an Android app (2.9 stars, 49 reviews, 10K+); Dubsado claims 30,000+ businesses; Zoom's Bonsai deal has closed; 17hats iOS is 3.06 from 35 ratings; the Fiverr Workspace \"opportunity\" is ten months old and Fiverr itself steered users to HoneyBook with a free year.\n\n8. Several quoted prices are temporary promos, not list prices: HoneyBook (35% off annual), Bloom (50% off), 17hats ($300/$400 sale), FreshBooks (80% off), Dubsado (Black Friday just ended). HoneyBook's trial length (7 vs 30 days), FreshBooks annual totals and Notion's billing basis are internally inconsistent in the sources. Public comparison tables should carry list prices, a date and a \"promo excluded\" note.\n\n9. Competitors not covered at all (not researched by me either, so no claims about them): HubSpot free CRM and Pipedrive (lead scoring exists in mainstream CRMs), Invoice Ninja and other free/open-source invoicing, QuickBooks/Xero/Zoho Books, proposal specialists (PandaDoc, Better Proposals, Proposify, Qwilr), and Upwork's and Fiverr's own built-in AI proposal and CRM features.\n\n10. Evidence quality: Capterra and G2 could not be opened by the researcher or by me, so nearly all review scores and \"most common complaint\" statements are search-snippet only. App ratings are US storefront only; no Pakistan or India storefront was checked. news.honeybook.com is outside this session's allowed network domains and businesswire.com returned 403, so the HoneyBook UK/Australia press release was not read directly."
+}
