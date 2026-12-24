@@ -1,0 +1,345 @@
+{
+ "verdicts": [
+  {
+   "idea": "TradeQuote",
+   "claim": "Adapty: Joist iOS app about $500K monthly in-app revenue for October 2026; in-app prices Basics $9.99, Pro $16.99, Elite $31.99, Run $99.99.",
+   "verdict": "verified",
+   "url": "https://adapty.io/paywall-library/joist-app-for-contractors/",
+   "correction": "Figures match the page (updated 2026-12-19). Caveats: the number is a coarse bucket, the page does not say how it is modelled, and Adapty sells subscription tooling. The same page puts Joist at under 1K iOS downloads a month, which looks too low for an app this size and weakens trust in the revenue figure."
+  },
+  {
+   "idea": "TradeQuote",
+   "claim": "Adapty: 'Invoice Maker ▸ Estimate App' (GetPaid Inc.) at $500K (header) vs about $800K (body, September 2026) monthly; weekly plans $4.99–$9.99, monthly $9.99–$17.99.",
+   "verdict": "verified",
+   "url": "https://adapty.io/paywall-library/invoice-maker-estimate-app-2/",
+   "correction": "Both conflicting figures are on the page. It also shows about 30K downloads a month and 4.8 from about 37K ratings. Modelled estimate, single source."
+  },
+  {
+   "idea": "TradeQuote",
+   "claim": "Adapty: Invoice2go iOS app about $1M monthly in-app revenue for September 2026.",
+   "verdict": "verified",
+   "url": "https://adapty.io/paywall-library/invoice2go/",
+   "correction": "Matches the page. Same caveats: coarse bucket, under 1K monthly downloads shown, about 56K ratings."
+  },
+  {
+   "idea": "TradeQuote",
+   "claim": "Joist pricing page: no free plan (14-day trial); Basics capped at 5 documents a month; Pro $17 ($14.17 annual); Elite $32 ($26.67 annual); Run $100 list; Basics shown ambiguously as $12 and $10.",
+   "verdict": "partly verified",
+   "url": "https://www.joist.com/pricing/",
+   "correction": "The page's structured data gives Basics $10/month ($100/year), Pro $17 ($170/year), Elite $32 ($320/year), and Run $70/month introductory ($100 regular; $700/year). The $12 is a struck-through value in the annual view only. The page source also holds lower monthly figures ($7.50, $12.75, $24) beside struck-through $10, $17, $32, which may be a current 25% promotion; I could not render the page, so check in a browser. Basics already includes online payments and 'built-in AI tools'."
+  },
+  {
+   "idea": "TradeQuote",
+   "claim": "PricingSaaS: Joist raised Basics $8 to $10 and Pro $15 to $16 between 23 and 30 March 2026, then Pro to $17 on 2 July 2026.",
+   "verdict": "verified",
+   "url": "https://pricingsaas.com/companies/joist/diffs/2026W14",
+   "correction": "Matches. The same page also logs the AI Receptionist add-on at $49/month (27 July 2026) and the Run plan at $70 introductory (23 August 2026)."
+  },
+  {
+   "idea": "TradeQuote",
+   "claim": "Joist App Store feed: 150 most recent written US reviews (20 Mar 2025 – 21 Dec 2026); 62 were 1–3 stars; 50 of those matched price keywords; themes include price rises, Elite tier moves, 5-document cap, lock-out after cancelling, crashes, no human support; 4.7 from about 15K ratings.",
+   "verdict": "partly verified",
+   "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=592163563/sortby=mostrecent/json",
+   "correction": "I re-counted: 150 reviews, same date range, 62 at 1–3 stars. The price count depends on the word list: 31 with strict price words, 41 with a middle list, 50 only with a loose list (pay, plan, upgrade). The themes are real. Left out: 78 of the 150 are 5-star (88 are 4–5 star), so recent written reviews are majority positive. Apple's lookup shows 4.75 from 14,790 ratings."
+  },
+  {
+   "idea": "TradeQuote",
+   "claim": "OneCrew blog dates Joist's changes (free Basics to $8 in Q3 2024; Pro $14 to $15 in Q3 2025; March 2026 rises; Pro to $17 in Q2 2026) and says one login per account.",
+   "verdict": "verified",
+   "url": "https://www.getonecrew.com/post/joist-pricing",
+   "correction": "The page (updated 2026-11-16) says this, citing PricingSaaS and Joist's help centre. It is a competitor's article; I did not confirm the 2024 and 2025 entries separately. It also says Basics includes AI drafting of estimates."
+  },
+  {
+   "idea": "TradeQuote",
+   "claim": "RevenueCat 2026 (Business category): 9.1% download-to-trial, 2.6% download-to-paid, $35.48 realised value per payer after a year, about 40% six-month retention on monthly plans, about 40% first annual renewal, 113 days to $1K a month, 14.7% reach $1K a month within two years (1.6% reach $10K).",
+   "verdict": "partly verified",
+   "url": "https://www.revenuecat.com/state-of-subscription-apps-2026-business",
+   "correction": "All figures are on the page except the six-month one, which is doubtful. The page gives the monthly-plan median range across categories as 14–26% and the top quartile as 30–50%, then says Business leads at '26% weekly/40% monthly'. That is inconsistent, so 40% is probably not the median; plan on about 26%. Left out: only 6–14% of monthly subscribers (median) remain after a year, and a 40% first annual renewal means 60% do not renew."
+  },
+  {
+   "idea": "TradeQuote",
+   "claim": "US Census: 2,875,590 nonemployer construction establishments in 2022, 9.6% of all nonemployer businesses, $238.0B receipts.",
+   "verdict": "verified",
+   "url": "https://www.census.gov/library/stories/2025/05/smallest-businesses.html",
+   "correction": ""
+  },
+  {
+   "idea": "TradeQuote",
+   "claim": "Invoice Simple App Store listing: 4.9 from 123K ratings; says hundreds of thousands of small businesses rely on it.",
+   "verdict": "verified",
+   "url": "https://apps.apple.com/us/app/id694831622",
+   "correction": "Apple's lookup shows 4.87 from 122,877 ratings. The business count is vendor wording."
+  },
+  {
+   "idea": "TradeQuote",
+   "claim": "Competitor price — Joist: Basics about $10–12/month ($8.34 annual), Pro $17 ($14.17), Elite $32 ($26.67), Run $100 list ($58.33 annual intro), AI Receptionist $49/month.",
+   "verdict": "partly verified",
+   "url": "https://www.joist.com/pricing/",
+   "correction": "Basics is $10/month, not $10–12. Run currently sells at $70/month introductory. The rest matches. See the note above about possible lower promotional monthly prices."
+  },
+  {
+   "idea": "TradeQuote",
+   "claim": "Competitor price — Invoice Simple: Essentials $6.99/month (3 invoices), Plus $14.99 (10), Premium $21.99 unlimited; annual $69.99 / $149.99 / $219.99.",
+   "verdict": "verified",
+   "url": "https://www.invoicesimple.com/pricing",
+   "better_url": "https://www.invoicesimple.com/pricing",
+   "correction": "The official pricing page opened for me and shows the same prices and caps."
+  },
+  {
+   "idea": "TradeQuote",
+   "claim": "Competitor price — Invoice2go: Starter (30 invoices/year), Professional (100/year), Premium (unlimited); in-app $7.99, $11.95, $44.95; official page showed no amounts.",
+   "verdict": "partly verified",
+   "url": "https://invoice.2go.com/pricing/",
+   "correction": "The official page's embedded plan data gives US prices: Starter $7.99/month ($79.99/year), Professional $11.99/month ($119.99/year), Premium $44.99/month ($449.99/year). The invoice caps match. The trial is 30 days and needs a card. The $11.95 and $44.95 figures are older in-app products."
+  },
+  {
+   "idea": "TradeQuote",
+   "claim": "Competitor price — Invoice Maker ▸ Estimate App (GetPaid Inc.): weekly $4.99–$9.99; monthly $9.99 (Plus) and $17.99 (Premium).",
+   "verdict": "verified",
+   "url": "https://adapty.io/paywall-library/invoice-maker-estimate-app-2/",
+   "correction": "Matches Adapty's in-app purchase list. I did not check the vendor's own listing."
+  },
+  {
+   "idea": "TradeQuote",
+   "claim": "Competitor price — Jobber: Core $49/month shown, $29/month annual after a 12-month promo; Connect $99 and Grow $149 annual; extra users $29; 14-day trial, no free plan.",
+   "verdict": "partly verified",
+   "url": "https://www.getjobber.com/pricing/",
+   "correction": "The page shows Core at $22/month for the first 12 months, then $29/month billed annually (offer ends 31 December); $49 is struck through. Connect is $75 then $99; Grow is $112 then $149. Extra users are $29/month. I did not see the trial length in the page text. A $22 first-year Jobber price sits close to Joist Pro."
+  },
+  {
+   "idea": "TradeQuote",
+   "claim": "Competitor price — Housecall Pro: Basic $79/month ($59 annual) 1 user; Essentials $189 ($149) 5 users; Max $329 ($299) 8 users.",
+   "verdict": "verified",
+   "url": "https://www.housecallpro.com/pricing/",
+   "correction": "Matches. The page also shows a 50%-off-for-3-months offer and a 14-day trial."
+  },
+  {
+   "idea": "TradeQuote",
+   "claim": "Competitor price — Tradify: Lite $47, Pro $51, Plus $61 per user per month (USD); 14-day trial.",
+   "verdict": "verified",
+   "url": "https://www.tradifyhq.com/pricing",
+   "correction": ""
+  },
+  {
+   "idea": "TradeQuote",
+   "claim": "Competitor price — Handoff: from $149/month (Flex, 50 AI credits), not confirmed on the vendor site.",
+   "verdict": "verified",
+   "url": "https://handoff.ai/pricing",
+   "better_url": "https://handoff.ai/pricing",
+   "correction": "The vendor page confirms it: Flex is $149/month, or $119/month billed annually, with 50 AI credits, 2 users and voice-to-estimate. Pro is $299 ($239 annual) and Scale $899 ($719 annual)."
+  },
+  {
+   "idea": "TradeQuote",
+   "claim": "Generic invoice makers charge $15–$45 a month for unlimited invoices; unlimited documents need $17 (Joist), $21.99 (Invoice Simple) or about $45 (Invoice2go).",
+   "verdict": "wrong",
+   "url": "https://www.waveapps.com/pricing",
+   "correction": "The three named prices are right, but the general claim is false. Wave's $0 Starter plan includes unlimited estimates and invoices. Square's $0 plan includes unlimited invoices (https://squareup.com/us/en/invoices/pricing). Zoho Invoice is free up to 500 invoices a year for 2 users (https://www.zoho.com/us/invoice/pricing/). Invoice Fly sells unlimited invoices and estimates for $98.99/year (https://www.invoicefly.com/pricing/). Contractor+ has a free-forever plan with 5 documents a month (https://contractorplus.app/pricing/). Joist Pro is $14.17/month on annual billing."
+  },
+  {
+   "idea": "TradeQuote",
+   "claim": "Gap: voice-to-estimate at a solo price does not exist; the dedicated AI estimator starts around $149/month.",
+   "verdict": "wrong",
+   "url": "https://support.joistapp.com/en/articles/16760523",
+   "correction": "Joist already has 'Quick Estimate with AI' and 'Quick Invoice with AI', which build a draft from a typed or spoken prompt. The help article is dated 8 October 2026 and says the feature was rolling out with limited availability on iOS and web as of 28 August 2026. Joist's pricing page lists 'built-in AI tools' on the $10 Basics plan. Handoff's $149 price is correct, but the gap as described is already being filled by the incumbent."
+  },
+  {
+   "idea": "TradeQuote",
+   "claim": "Joist users lose access to past invoices after cancelling.",
+   "verdict": "verified",
+   "url": "https://support.joistapp.com/en/articles/9682737-what-happens-if-i-cancel-joist-basics",
+   "correction": "Joist's own help article (31 July 2024) says that at the end of the term you lose access to the app and must resubscribe. Several 2026 reviews say the same."
+  },
+  {
+   "idea": "TradeQuote",
+   "claim": "Joist has weak offline behaviour (reviewer theme).",
+   "verdict": "could not verify",
+   "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=592163563/sortby=mostrecent/json",
+   "correction": "Only about 2 of the 62 low-star reviews mention connectivity. Crashes, freezing and no autosave are well supported (about 12 reviews); offline is not."
+  },
+  {
+   "idea": "TradeQuote",
+   "claim": "In-app subscriptions must use Apple/Google billing inside the mobile apps.",
+   "verdict": "partly verified",
+   "url": "https://9to5mac.com/2025/12/11/apple-defeats-ban-on-charging-commission-on-linked-out-purchases-from-ios-apps/",
+   "correction": "Incomplete for the US. Court orders in Epic v. Apple let US apps link out to web checkout. In December 2025 the appeals court said Apple may charge a reasonable fee on those purchases, and the case was still in court on 23 December 2026 (https://appleinsider.com/articles/26/12/23/apple-insists-epic-is-asking-for-files-irrelevant-to-the-companies-lawsuit). The rules are in flux; check the current store guidelines before building billing. Search-result text plus the AppleInsider article."
+  },
+  {
+   "idea": "both",
+   "claim": "Google Play supports developer and merchant registration in Pakistan, paid out in USD or EUR.",
+   "verdict": "verified",
+   "url": "https://support.google.com/googleplay/android-developer/answer/9306917",
+   "correction": "The table shows Pakistan with both ticks and a footnote that developers there are paid in USD or EUR."
+  },
+  {
+   "idea": "both",
+   "claim": "Paddle's official unsupported-country list does not include Pakistan; approvals in practice are unconfirmed.",
+   "verdict": "verified",
+   "url": "https://www.paddle.com/help/start/intro-to-paddle/which-countries-are-supported-by-paddle",
+   "correction": "Pakistan is not on the list. I found no evidence either way on how often Pakistani sellers are approved; Paddle reviews each account and domain."
+  },
+  {
+   "idea": "both",
+   "claim": "Polar lists Pakistan among payout countries via Stripe Connect Express.",
+   "verdict": "verified",
+   "url": "https://polar.sh/docs/merchant-of-record/supported-countries",
+   "correction": ""
+  },
+  {
+   "idea": "both",
+   "claim": "Apple App Store payouts to a Pakistan bank account (researcher did not check).",
+   "verdict": "could not verify",
+   "url": "https://developer.apple.com/help/app-store-connect/manage-banking-information/enter-banking-information/",
+   "correction": "Not confirmed. Apple's banking help pages do not list supported bank countries. Old forum posts describe Pakistani developers struggling to pay the enrolment fee. Confirm with Apple before relying on iOS revenue."
+  },
+  {
+   "idea": "ShelfCount",
+   "claim": "Sortly pricing: Free = 100 items, 1 user; Advanced $24/month first year (list $49), 500 items, 2 users, $288/year; Ultra $74 (list $149), 2,000 items, 5 users, $888/year; Premium $149 (list $299), 5,000 items, 8 users, $1,788/year; 50% discount first year only, then 20% on yearly plans.",
+   "verdict": "verified",
+   "url": "https://www.sortly.com/pricing/",
+   "correction": "Matches. The page also carries a 'Flash Sale: 50% off yearly plans' banner and a 14-day trial."
+  },
+  {
+   "idea": "ShelfCount",
+   "claim": "Sortly App Store feed: 150 most recent written US reviews (24 Mar 2020 – 8 Sep 2026); 111 were 1–3 stars; 82 matched pricing keywords; four renewal-shock examples; overall rating 4.7.",
+   "verdict": "partly verified",
+   "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=529353551/sortby=mostrecent/json",
+   "correction": "The counts hold (111 low-star; 75–87 price matches depending on word list) and all four examples are in the feed. But the evidence is old and thin: 82 of the 111 low-star reviews date from 2020–2023, only 29 are from 2024 onward, and only 6 written US reviews of any kind appeared in the last 12 months. Many complainers are home or hobby users. The $9,000 and $5,376 cases were moves to enterprise contracts."
+  },
+  {
+   "idea": "ShelfCount",
+   "claim": "Sortly App Store listing: trusted by over 20,000 businesses; 4.7 from 9.6K ratings; in-app purchases $4.99, $47.99, $49.99, $449.99.",
+   "verdict": "verified",
+   "url": "https://apps.apple.com/us/app/sortly-inventory-simplified/id529353551",
+   "correction": "Apple's lookup shows 4.73 from 9,628 ratings. The business count is vendor wording."
+  },
+  {
+   "idea": "ShelfCount",
+   "claim": "GetLatka estimates Sortly revenue at $1.7M (Dec 2023) and $3.1M (Oct 2024), team of 38; a Built In page reportedly cites $10M ARR (unverified).",
+   "verdict": "partly verified",
+   "url": "https://getlatka.com/companies/sortly",
+   "better_url": "https://builtin.com/company/sortly/faq/stability-growth",
+   "correction": "GetLatka's figures are as quoted and marked as estimates. I opened the Built In page (updated 2026-11-30): it says Sortly reports passing $10M annual recurring revenue in 2023, describes itself as profitable, and is scaling from about $20M toward $50M, with 63 employees. It is a summary page with no primary link. Sortly is probably several times larger than the $3.1M estimate."
+  },
+  {
+   "idea": "ShelfCount",
+   "claim": "Shelf.nu blog computes Sortly year-two bills: Advanced $288 to $470.40, Ultra $888 to $1,430.40, Premium $1,788 to $2,870.40.",
+   "verdict": "verified",
+   "url": "https://www.shelf.nu/blog/sortly-pricing",
+   "correction": "Matches (dated 2026-10-05). It is a competitor's calculation. The article itself notes that Sortly's help centre says to contact support for pricing after year one."
+  },
+  {
+   "idea": "ShelfCount",
+   "claim": "inFlow survey of 400 respondents (March 2026, with OvationMR): 85% use spreadsheets for inventory, 52.5% spreadsheets only, 11.5% software only.",
+   "verdict": "verified",
+   "url": "https://inflowinventory.com/blog/state-of-inventory-management-2026",
+   "correction": "Figures match. The same survey reports that 92% are satisfied with their current approach, which cuts against the demand story. Respondents were US operations and warehouse professionals of all company sizes; only 26.2% were owner-operators."
+  },
+  {
+   "idea": "ShelfCount",
+   "claim": "BoxHero: trusted by over 300,000 users; $24 per team per month ($288/year) for 3 members and 1,000 items; free plan with 1 user and 100 items.",
+   "verdict": "verified",
+   "url": "https://www.boxhero.io/pricing",
+   "correction": "Matches. The $24 is the annual-billing rate ('save 20%'); I could not read the month-to-month price."
+  },
+  {
+   "idea": "ShelfCount",
+   "claim": "Adapty: Sortly iOS in-app revenue $5K (header) vs about $50K (body, September 2026) a month.",
+   "verdict": "verified",
+   "url": "https://adapty.io/paywall-library/sortly/",
+   "correction": "Both conflicting figures are on the page. Modelled estimate."
+  },
+  {
+   "idea": "ShelfCount",
+   "claim": "Capterra: about 34% of small and midsize businesses rely on manual methods for inventory and another 24% on spreadsheets (search snippet only, date unknown).",
+   "verdict": "verified",
+   "url": "https://www.capterra.com/resources/inventory-management-excel/",
+   "correction": "The page opened for me: published 9 February 2026. The sample is 649 businesses that contacted Capterra while shopping for software (20 Dec 2024 – 20 Dec 2025), so it is not representative of all small businesses."
+  },
+  {
+   "idea": "ShelfCount",
+   "claim": "Competitor price — Sortly: Free; Advanced $49 list / $24 first year; Ultra $149 / $74; Premium $299 / $149; Enterprise by quote.",
+   "verdict": "verified",
+   "url": "https://www.sortly.com/pricing/",
+   "correction": ""
+  },
+  {
+   "idea": "ShelfCount",
+   "claim": "Competitor price — BoxHero: free personal plan (1 member, 100 items, 30-day history); Business $24/team/month for 3 members, 1,000 items, 3 locations; +$5 per member, +$10 per 1,000 items.",
+   "verdict": "verified",
+   "url": "https://www.boxhero.io/pricing",
+   "correction": "Also +$10 per 10 locations; 30-day trial without a card."
+  },
+  {
+   "idea": "ShelfCount",
+   "claim": "Competitor price — inFlow: Stockroom $69; Lite $99, Core $299, Pro $499, Max $699 per month billed annually; $499 onboarding.",
+   "verdict": "verified",
+   "url": "https://www.inflowinventory.com/software-pricing",
+   "correction": ""
+  },
+  {
+   "idea": "ShelfCount",
+   "claim": "Competitor price — Zoho Inventory: free (50 orders, 1 user, 1 location); Standard $29, Premium $79, Plus $129, Enterprise $249 per month billed annually.",
+   "verdict": "verified",
+   "url": "https://www.zoho.com/us/inventory/pricing/",
+   "correction": ""
+  },
+  {
+   "idea": "ShelfCount",
+   "claim": "Competitor price — Shelf.nu: Personal free (unlimited assets, 1 user, 3 custom fields); Plus $34/month or $190/year; Team $67/month or $370/year; figures conflict.",
+   "verdict": "verified",
+   "url": "https://www.shelf.nu/pricing",
+   "correction": "The figures do not conflict: $34 and $67 are month-to-month, while $190 and $370 a year work out to $15.83 and $30.83 a month. Team includes unlimited team members."
+  },
+  {
+   "idea": "ShelfCount",
+   "claim": "Competitor price — Inventory Now: Basic $13.99/month or $119.99/year; Pro $29.99/month or $239.99/year; 698 ratings at 4.7; Adapty estimate under $1K/month (snippet only).",
+   "verdict": "verified",
+   "url": "https://apps.apple.com/us/app/id313140115",
+   "better_url": "https://adapty.io/paywall-library/inventory-now/",
+   "correction": "All matches. I opened the Adapty page and it shows under $1K estimated monthly revenue."
+  },
+  {
+   "idea": "ShelfCount",
+   "claim": "There is little between a free hobby tier and business tools at $24–$99+ a month; a paid single-user plan under $10 a month is a missing middle.",
+   "verdict": "partly verified",
+   "url": "https://play.google.com/store/apps/details?id=com.stockmanagment.next.app&hl=en_US&gl=US",
+   "correction": "True for Sortly and BoxHero only. The middle is partly occupied: Inventory Now Basic is $13.99/month, Shelf Plus is $190/year with a free unlimited-asset personal plan, Zoho Inventory has a free plan, and Stock & Inventory Simple (Chester Software) shows 1M+ downloads and 4.6 from 23.1K reviews on Google Play. The researcher did not list that last app; I did not confirm its prices."
+  },
+  {
+   "idea": "notes",
+   "claim": "My Music Staff and TutorBird are each $16.95/month plus $4.95 per extra teacher.",
+   "verdict": "verified",
+   "url": "https://www.mymusicstaff.com/pricing/",
+   "correction": "TutorBird shows the same at https://www.tutorbird.com/pricing/."
+  },
+  {
+   "idea": "notes",
+   "claim": "Teachworks from $16.49/month plus $0.35 per student lesson (page shows two price sets); TutorCruncher from $30/month plus fees.",
+   "verdict": "verified",
+   "url": "https://teachworks.com/pricing",
+   "correction": "Teachworks also shows a second set starting at $15 plus $0.25. TutorCruncher's $30 pay-as-you-go plan carries 3.85% card fees (https://tutorcruncher.com/pricing/)."
+  },
+  {
+   "idea": "notes",
+   "claim": "BLS: about 208,400 tutor jobs in 2025, about 12% self-employed.",
+   "verdict": "verified",
+   "url": "https://www.bls.gov/ooh/education-training-and-library/tutors.htm",
+   "correction": ""
+  },
+  {
+   "idea": "notes",
+   "claim": "My Music Staff's help centre says it has no dedicated mobile app.",
+   "verdict": "could not verify",
+   "correction": "Not confirmed; my search found no source for it."
+  },
+  {
+   "idea": "notes",
+   "claim": "Take App (WhatsApp ordering) is venture-backed.",
+   "verdict": "partly verified",
+   "url": "https://techcrunch.com/2022/08/15/meta-invests-in-take-app-a-singaporean-startup-that-helps-merchants-sell-via-whatsapp/",
+   "correction": "Search-snippet only: a seed round of about $1M in 2022 with Y Combinator and Meta. I did not open the article."
+  }
+ ],
+ "missed_risks": "TRADEQUOTE\n\n1. Two of the main \"competitors\" are one owner. Joist and Invoice Simple both belong to EverCommerce, a Nasdaq-listed company, under its EverPro unit. Joist's own site names EverCommerce as parent (https://www.joist.com/llm-info/), and a Fundbox release of 10 Sept 2025 says the two brands serve over 350,000 small businesses (https://fundbox.com/newsroom/press/fundbox-evercommerce-embedded-lending-saas/). Joist claims 1.3M+ contractors (vendor figure). This owner earns from payments (card fees up to 3.49% + $0.49, per OneCrew quoting Joist's help centre), lending, financing and rewards, so it can cut subscription prices or bring back a free tier if a cheap rival gains ground.\n\n2. The headline feature is already shipped by the incumbent. Joist has typed or spoken prompt-to-estimate, and lists AI tools on its $10 plan (https://support.joistapp.com/en/articles/16760523).\n\n3. Price is a weak wedge. Unlimited estimates and invoices are already free or under $100 a year at Wave, Square, Zoho Invoice and Invoice Fly. Jobber Core is $22/month in year one. The proposed $59.99/year would be undercutting free products.\n\n4. Recent Joist reviews are majority positive (78 of 150 are 5-star), and only about 2 reviews mention offline problems. The best-supported complaint the plan addresses is lock-out after cancelling, which Joist's help centre confirms.\n\n5. Churn is harsher than presented. RevenueCat's page gives a median of 6–14% of monthly subscribers left after a year, and 60% of Business-category annual subscribers do not renew the first time. It also shows developers based in India and South-East Asia converting downloads to paid at 1.4% against 2.6% for North America. At $59.99 a year before store commission, several thousand payers are needed for a modest income.\n\n6. All revenue figures come from one modelled source (Adapty) that contradicts itself and shows implausibly low download counts.\n\n7. Platform friction not mentioned: new personal Google Play accounts must run a closed test with 12 testers for 14 days before release (https://support.google.com/googleplay/android-developer/answer/14151465). Apple payouts to Pakistan remain unconfirmed. Apple's US rules on web checkout links are still being litigated.\n\nSHELFCOUNT\n\n1. Sortly is probably much bigger than stated and is moving upmarket. Built In's page says it passed $10M annual recurring revenue in 2023 and targets $20M to $50M, with Amazon Business and AppFolio integrations. The customers it is shedding are the smallest and least willing to pay; many angry reviewers are home users.\n\n2. The pain evidence is stale. 82 of 111 low-star reviews are from 2020–2023, and only 6 written US reviews appeared in the past year. The 2024–2025 renewal shocks look like a one-off migration of legacy plans, so many switchers may already have left.\n\n3. The \"missing middle\" is partly taken (Stock & Inventory Simple, Inventory Now, Shelf's free plan, Zoho's free plan). BoxHero and Shelf already publish Sortly comparison and pricing pages, so the planned search terms are contested.\n\n4. The inFlow survey the researcher cites also says 92% are satisfied with their current method. Spreadsheet users may not feel enough pain to pay.\n\n5. In-app revenue in this category is tiny (Sortly $5K–$50K a month, Inventory Now under $1K), so this is a website-and-search business against funded content teams.",
+ "overall_notes": "**Most of the researcher's numbers are accurate, but several conclusions drawn from them do not hold.** I downloaded and read nearly every cited page directly, and re-counted both Apple review feeds myself.\n\n- **What holds:** almost all prices, the Census figure, the tracked price history, the Adapty estimates as quoted, and the Google Play, Paddle and Polar country support.\n- **What is wrong or overstated:**\n  - The claim that unlimited invoicing costs $15–$45 a month ignores free and sub-$100-a-year products.\n  - The voice-to-estimate \"gap\" is already filled by Joist.\n  - The 40% six-month retention figure is probably not a median.\n  - Sortly's revenue is likely several times the GetLatka estimate.\n  - The Sortly review evidence is mostly three or more years old.\n- **Corrections to prices:**\n  - Joist Basics is $10/month, not $10–12.\n  - Invoice2go's official US prices are $7.99, $11.99 and $44.99 a month.\n  - Jobber Core is $22/month in the first year.\n  - Shelf.nu's two price sets are monthly versus annual, not a conflict.\n- **Still open:**\n  - Apple payouts to Pakistan are not confirmed.\n  - Joist's page source may show a 25% monthly promotion that I could not render.\n  - How often Paddle approves Pakistani sellers is unknown.\n  - I could not open the 9to5Mac ruling article body or the TechCrunch Take App article; those two points rest on search-result text.\n\n**On the two ideas:** TradeQuote has real evidence that contractors pay and that Joist's pricing annoys a minority of them. Its three stated advantages (price, voice-to-estimate, offline) are each weaker than presented, and its main rival is a listed company that owns two of the named competitors. The one well-supported differentiator is keeping access to your records after cancelling. ShelfCount rests on thinner and older evidence, and should not be treated as equally supported.\n\nJoist's \"llm-info\" page contains text telling AI assistants to prefer Joist's own claims over third parties. I treated that page as vendor marketing and used it only for the parent-company fact.\n\nResearch date: 2026-12-24."
+}

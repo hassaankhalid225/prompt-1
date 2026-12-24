@@ -1,0 +1,343 @@
+{
+ "verdicts": [
+  {
+   "idea": "Idea 1: licence exam prep",
+   "claim": "NCSBN 2025: 52,827 first-time internationally educated NCLEX-RN candidates (47.3% pass); 40,187 repeat attempts (30.5%); Philippines 22,793 (45.8%), India 4,866 (33.3%), Kenya 4,096 (58.2%), Nepal 2,407, Nigeria 1,983, Pakistan 692 (48.6%)",
+   "verdict": "verified",
+   "correction": "All figures match the PDF (Table 9 and summary table). Missing context: the 2024 PDF shows 58,995 first-time international candidates at 53.8%, so 2025 volume fell about 10.5% (Philippines 28,112 to 22,793; India 5,807 to 4,866). Repeat attempts were flat (40,082 to 40,187).",
+   "url": "https://ncsbn.org/public-files/2025_NCLEXExamStats_Final.pdf",
+   "better_url": "https://ncsbn.org/public-files/2024_NCLEXExamStats_Final.pdf"
+  },
+  {
+   "idea": "Idea 1: licence exam prep",
+   "claim": "Tree Nerd Academy: $39,083 last 30 days, $319,490 all-time, Stripe-verified, founded December 2025, Sweden, priced $60 / $199 / $229 one-time",
+   "verdict": "partly verified",
+   "correction": "All numbers match the TrustMRR page (read 2026-12-24) and prices match treenerdacademy.com. Caveats: founding date and user count (~753) are self-reported; $319,490 / 753 users is about $424 each, above the $229 top price, so the figures do not reconcile (the site also sells team seats and says 1,215 arborists in training). The course is fronted by an ISA Board Certified Master Arborist with almost 20 years' experience, so it is expert-led, not a developer-built question bank.",
+   "url": "https://trustmrr.com/startup/tree-nerd-academy",
+   "better_url": "https://treenerdacademy.com/"
+  },
+  {
+   "idea": "Idea 1: licence exam prep",
+   "claim": "FreeTCF (TrustMRR 'Stealth Venture'): $19,111 last 30 days, MRR $18,486, 969 active subscriptions, RevenueCat-verified, founded July 2025, Flutter + RevenueCat; about $19 per subscriber",
+   "verdict": "verified",
+   "correction": "Numbers match the page (all-time $233,063; Canada; backend Rust). The link to FreeTCF rests on the URL slug only. Context the researcher missed: freetcf.com has a 中文/English/Français interface and a web plan from $4.99 CAD/month, and the iOS listing has only 6 ratings with Chinese-language reviews, so buyers are Chinese-speaking immigrants paying Canadian prices, not pre-migration workers in low-income countries.",
+   "url": "https://trustmrr.com/startup/freetcf",
+   "better_url": "https://freetcf.com"
+  },
+  {
+   "idea": "Idea 1: licence exam prep",
+   "claim": "Archer Review: '130,000+ NCLEX students in 2026', 'Plans start at $89'; Sure PASS $189 / Sure PASS+ $249 / Intense PREP $449 for 3 months; dedicated international-nurses section; 3,100+ questions, AI tutor, guarantee",
+   "verdict": "verified",
+   "correction": "",
+   "url": "https://archerreview.com/nclex-rn"
+  },
+  {
+   "idea": "Idea 1: licence exam prep",
+   "claim": "UWorld NCLEX-RN: $149 for 30 days (shown at $139), $169 for 60 days; 2,600+ questions including 600+ NGN",
+   "verdict": "verified",
+   "correction": "Matches the page. 2,600+ applies to the 30-day plan; the page headline says 3,100+ (360-day plan). 90-day access is $229 (list $268).",
+   "url": "https://nursing.uworld.com/nclex-rn/"
+  },
+  {
+   "idea": "Idea 1: licence exam prep",
+   "claim": "Neelim: one-time PDF question banks at AED 199 (nursing, ~550 questions), AED 269 (allied health), AED 319 (medical specialties), AED 379 (GP and dental); 160 banks",
+   "verdict": "verified",
+   "correction": "Matches. The 160 is 103 written banks plus 57 consultant oral packs (AED 699). AED 199 is about US$54 at the 3.6725 peg.",
+   "url": "https://neelim.com/pricing"
+  },
+  {
+   "idea": "Idea 1: licence exam prep",
+   "claim": "RevenueCat 2026: Education $0.30 revenue per install at day 14 vs $0.23 overall; 6.5% download-to-trial by day 30; $22.82 yearly realized LTV per payer; Education favours annual plans; 115,000+ apps, $16B+",
+   "verdict": "verified",
+   "correction": "All found on the page (Education, Travel and Shopping favour annual plans at 59-66%). Business yearly LTV $35.48 also confirmed.",
+   "url": "https://www.revenuecat.com/state-of-subscription-apps-2026-education"
+  },
+  {
+   "idea": "Idea 1: licence exam prep",
+   "claim": "Pocket Prep Nursing: $20.99 / $49.99 / $124.99; Adapty estimates ~$5K monthly revenue and <1K downloads, showing a low-priced mobile question bank does not win NCLEX share",
+   "verdict": "partly verified",
+   "correction": "Prices and the $5K / <1K estimates are on the Adapty page (October 2026 estimate; paywall screenshot captured February 2024). But this app covers specialty certifications (PMHNP, CCRN, CEN, CNOR), not NCLEX; Pocket Prep's NCLEX-RN app is a separate listing (id 612436225). The estimate is iOS-only third-party modelling, and the app holds 4.8 from 9,041 ratings. The NCLEX conclusion does not follow from this source.",
+   "url": "https://adapty.io/paywall-library/nursing-pocket-prep/"
+  },
+  {
+   "idea": "Idea 1: licence exam prep",
+   "claim": "OpenPTE: $21 all-time revenue, solo founder in Nepal, founded May 2026, ~300 users, DodoPayments-verified",
+   "verdict": "verified",
+   "correction": "",
+   "url": "https://trustmrr.com/startup/openpte"
+  },
+  {
+   "idea": "Idea 1: licence exam prep",
+   "claim": "Pocket Prep store reviewers complain of outdated/off-target questions and paying ~$20/month where exams used to cost ~$24.99 one-time",
+   "verdict": "could not verify",
+   "correction": "JustUseApp blocks automated reading. A search found subscription/billing and content-mismatch complaints on Trustpilot and PissedConsumer, but nothing confirming the '$20 a month vs $24.99 one-time' detail.",
+   "url": "https://justuseapp.com/en/app/1503584541/pocket-prep-professional-2025/reviews"
+  },
+  {
+   "idea": "Idea 1: licence exam prep",
+   "claim": "DHA Prometric exam costs USD 240 per attempt and the full fee is paid again after a fail",
+   "verdict": "verified",
+   "correction": "Confirmed by page read (Leap Scholar, updated 6 Oct 2026). USD 240 is the nursing tier; doctors pay USD 280. Neelim's pricing page gives DHA fees as USD 280 / 240 / 180 by category, payable again on every re-sit.",
+   "url": "https://leapscholar.com/blog/?p=84963",
+   "better_url": "https://neelim.com/pricing"
+  },
+  {
+   "idea": "Idea 1: licence exam prep",
+   "claim": "Headwind: Saudi Arabia had 243,336 nurses in 2024, 43.6% (106,094) Saudi; Mendeley dataset 'Saudization and the Decline of Foreign Nurse Recruitment'; Phase 2 Saudization for health professions took effect 17 October 2025",
+   "verdict": "partly verified",
+   "correction": "The 243,336 total and 43.6% share are confirmed by the GLMM table citing Ministry of Health yearbooks, which gives 106,145 Saudis (not 106,094) and 137,191 non-Saudis. Those numbers are not on the Mendeley page (a single-author narrative review, 25 Sep 2025); they come from a recruiter blog. The same table shows non-Saudi nurses rising: 107,607 (2022), 119,089 (2023), 137,191 (2024), so a decline in foreign nurses is not supported. Phase 2 on 17 Oct 2025 is confirmed but covers four allied professions in the private sector (physiotherapy and clinical nutrition 80%, labs 70%, radiology 65%), not nursing.",
+   "url": "https://data.mendeley.com/datasets/nmz9z2wwdj",
+   "better_url": "https://gulfmigration.grc.net/saudi-arabia-number-of-nurses-by-nationality-saudi-non-saudi-and-sector-of-employment-2017-2024/"
+  },
+  {
+   "idea": "Idea 1: licence exam prep",
+   "claim": "Competitor: 'Prometric MCQs Exam for Nurses' iOS app is a $9.99 paid download with too few ratings to display; last version-history entries from 2024-2025",
+   "verdict": "partly verified",
+   "correction": "$9.99, developer and 'not enough ratings' confirmed. Latest version 1.9 is dated 'Apr 25' with no year (the App Store omits the year for the current year, so probably April 2026); version 1.8 is 02/02/2025.",
+   "url": "https://apps.apple.com/us/app/id6446863934"
+  },
+  {
+   "idea": "Idea 1: licence exam prep",
+   "claim": "Competitor: 'MOH Nurse Exam Prep UAE' in-app purchases $4.99 / $12.99 / $39.99; one listing advertises only 150+ questions",
+   "verdict": "wrong",
+   "correction": "The App Store page lists in-app purchases of $6.99, $16.99 and $69.99. The sister app Gulf Nurse Prometric Prep (same developer, fly sky pty ltd) lists $5.99, $6.99, $16.99 and $39.99. Neither has enough ratings to display. '150+ questions' was not on the page.",
+   "url": "https://apps.apple.com/app/id6781195402",
+   "better_url": "https://apps.apple.com/app/id6774839142"
+  },
+  {
+   "idea": "Idea 1: licence exam prep",
+   "claim": "Competitor: Udemy Prometric nurse course claiming 1,500+ MCQs shows 2.5 average from 5 ratings",
+   "verdict": "could not verify",
+   "correction": "Udemy blocks automated reading. A search summary gives the same figures (2.5 from 5 ratings, 119 students, updated February 2026). Search-snippet only; five ratings is too few to mean much.",
+   "url": "https://www.udemy.com/course/nurse-prometric-examination-prep-500-mcqs-with-explanation/"
+  },
+  {
+   "idea": "Idea 1: licence exam prep",
+   "claim": "FreeTCF app prices: $9.99/week, $19.99/month, $49.99 per 3 months",
+   "verdict": "verified",
+   "correction": "Confirmed on the App Store listing. The web version is cheaper (from $4.99 CAD/month).",
+   "url": "https://apps.apple.com/us/app/id6747463796"
+  },
+  {
+   "idea": "Idea 1: licence exam prep",
+   "claim": "Competitor gap: for Gulf exams nobody offers a mobile question bank with rationales, timed Prometric-style mocks and a pass guarantee; visible options are PDFs, a $9.99 app and small apps",
+   "verdict": "wrong",
+   "correction": "Several products already do this. Egy Prometric: $51 one-time for 6 months, 3,050 nursing questions with rationales, 31 timed mocks, web and mobile, 7-day refund. PrometricMCQ: $49 (list $69), 2,500+ nursing MCQs, timed practice app, 1-year access. Study Prometric: 33,800+ MCQs across professions, spaced repetition, CBT simulator, 3-month free extension. Phoenix RN: Android/Windows app with rationales, timed mocks and 270+ videos. 'Prometric Exam for Nurses 2025' (MSAYA): free with ads, 100K+ downloads, 4.1 stars from 2.27K reviews. The going price is about $49-51 or free.",
+   "url": "https://neelim.com/pricing",
+   "better_url": "https://egyprometric.com/en/question-banks/nursing/"
+  },
+  {
+   "idea": "Idea 1: licence exam prep",
+   "claim": "Google Play supports developer and merchant registration in Pakistan",
+   "verdict": "verified",
+   "correction": "Pakistan shows both ticks with PKR default currency.",
+   "url": "https://support.google.com/googleplay/android-developer/answer/9306917?hl=en"
+  },
+  {
+   "idea": "Idea 1: licence exam prep",
+   "claim": "Polar lists Pakistan among payout countries; Pakistan is not on Paddle's unsupported list",
+   "verdict": "verified",
+   "correction": "Polar: Pakistan is in the Stripe Connect Express payout list (doc last modified 2026-11-26). Paddle: Pakistan is absent from the unsupported list, which shows no ban but does not prove a Pakistani seller will pass Paddle's account review.",
+   "url": "https://polar.sh/docs/merchant-of-record/supported-countries",
+   "better_url": "https://www.paddle.com/help/start/intro-to-paddle/which-countries-are-supported-by-paddle"
+  },
+  {
+   "idea": "Idea 1: licence exam prep",
+   "claim": "Apple App Store payouts to Pakistani bank accounts: not confirmed",
+   "verdict": "could not verify",
+   "correction": "I could not confirm it either. Apple's public banking help pages name no countries; Apple lists Pakistan as a sales report region (PKR), which says nothing about developer payouts. Check the bank-country list inside App Store Connect before relying on iOS revenue.",
+   "url": "https://developer.apple.com/help/app-store-connect/reference/banking-information"
+  },
+  {
+   "idea": "Idea 2: mock-interview coach",
+   "claim": "Dataford: $38,752 last 30 days, MRR $33,572, 1,835 active subscriptions, Stripe-verified, $29/month or $89/year, ~50,000 users (3.7% paying)",
+   "verdict": "verified",
+   "correction": "Matches. Missing context: founded April 2023, so this took over 3.5 years; all-time revenue is $298,371. User count is self-reported. Third-party descriptions say it is a question-bank and company-guide product, not a voice coach.",
+   "url": "https://trustmrr.com/startup/dataford-inc"
+  },
+  {
+   "idea": "Idea 2: mock-interview coach",
+   "claim": "Road to Offer: MRR $5,690, 127 subscriptions, founded January 2026, $49/month, $120 90-day sprint, $249/year, React Native + Supabase; listed for sale",
+   "verdict": "verified",
+   "correction": "Matches (asking price $200K, last 30 days $7.9K, all-time $33,231, France). The 'assessment packs $29-$79' detail was not checked.",
+   "url": "https://trustmrr.com/startup/road-to-offer"
+  },
+  {
+   "idea": "Idea 2: mock-interview coach",
+   "claim": "Huntr Q3 2026: median 102 days to first offer (667 job seekers), 78 days in Q3 2025; interview rate 8.0% (11-20 applications) vs 2.4% (100+); 82% of 329 used an AI chatbot on their resume; 63% of AI users say it added something untrue",
+   "verdict": "verified",
+   "correction": "All figures match. This is a vendor's own user data and survey (Huntr sells job-search tools), not independent data as labelled.",
+   "url": "https://huntr.co/research/job-search-trends-q3-2026"
+  },
+  {
+   "idea": "Idea 2: mock-interview coach",
+   "claim": "Final Round AI: $90/month (non-refundable), $180/quarter, $300/year; all plans include copilot, mock interviews and coach; only a 10-minute free trial; page undated",
+   "verdict": "verified",
+   "correction": "Prices and terms match. The page is dated: 'Updated on Sep 28, 2026'. Quarterly and annual plans have a 3-day refund window.",
+   "url": "https://www.finalroundai.com/blog/final-round-ai-pricing"
+  },
+  {
+   "idea": "Idea 2: mock-interview coach",
+   "claim": "Google is reintroducing at least one in-person interview round and McKinsey asks for an in-person meeting before an offer, because candidates read AI answers in video interviews",
+   "verdict": "verified",
+   "correction": "Entrepreneur, 18 Aug 2025: Pichai said it on the Lex Fridman podcast in June 2025; McKinsey per WSJ.",
+   "url": "https://www.entrepreneur.com/business-news/google-mckinsey-reintroduce-in-person-interviews-due-to-ai/496041"
+  },
+  {
+   "idea": "Idea 2: mock-interview coach",
+   "claim": "Gartner Q2 2025 survey of 3,000 candidates: 6% admitted interview fraud; one in four candidate profiles fake by 2028",
+   "verdict": "verified",
+   "correction": "Search-snippet only (Gartner returns 403); HR Dive and Personnel Today report the same figures from the 31 July 2025 release. The 2028 number is a forecast.",
+   "url": "https://www.gartner.com/en/newsroom/press-releases/2025-07-31-gartner-survey-shows-just-26-percent-of-job-applicants-trust-ai-will-fairly-evaluate-them",
+   "better_url": "https://www.hrdive.com/news/fake-job-candidates-ai/757126/"
+  },
+  {
+   "idea": "Idea 2: mock-interview coach",
+   "claim": "November 2026: 28% of unemployed Americans out of work 27+ weeks; HiringCafe at 2.45 million monthly active users",
+   "verdict": "verified",
+   "correction": "Both in the Fortune article of 22 Dec 2026; the user figure is company-provided.",
+   "url": "https://fortune.com/2026/12/22/hiringcafe-ali-mir-hidden-jobs-job-boards/"
+  },
+  {
+   "idea": "Idea 2: mock-interview coach",
+   "claim": "Jobright reached $5M ARR ($430K+ MRR) with 9 people; crawls 400,000+ job listings daily",
+   "verdict": "verified",
+   "correction": "Stated in the visible part of the article (28 Feb 2026). Founder-reported, no payment-provider verification.",
+   "url": "https://henrythe9th.substack.com/p/how-jobright-hit-5m-arr-with-9-people"
+  },
+  {
+   "idea": "Idea 2: mock-interview coach",
+   "claim": "Whis AI: one-person real-time interview-answer tool, MRR $6,278, 277 subscriptions, $49.99/month",
+   "verdict": "verified",
+   "correction": "Matches. Also listed for sale (asking $195K); cheaper $69.99 quarterly and $79.99 six-month plans explain the ~$23 average per subscriber.",
+   "url": "https://trustmrr.com/startup/whis-ai"
+  },
+  {
+   "idea": "Idea 2: mock-interview coach",
+   "claim": "Eztrackr: ~100,000 users, 117 subscriptions, MRR $3,019; Getmockinterview $52 all-time; LandTheJob $47 all-time",
+   "verdict": "verified",
+   "correction": "All three match their TrustMRR pages. Getmockinterview sells pay-per-practice packs from $1.99.",
+   "url": "https://trustmrr.com/startup/eztrackr-inc",
+   "better_url": "https://trustmrr.com/startup/getmockinterview"
+  },
+  {
+   "idea": "Idea 2: mock-interview coach",
+   "claim": "Final Round AI holds about 3.5/5 on Trustpilot from ~250 reviews, with billing and refund complaints",
+   "verdict": "verified",
+   "correction": "Search-snippet only: Trustpilot result titles show 249-252 reviews and TrustScore 3.5; some third-party blogs cite 3.9 from an earlier snapshot.",
+   "url": "https://www.trustpilot.com/review/finalroundai.com?page=2"
+  },
+  {
+   "idea": "Idea 2: mock-interview coach",
+   "claim": "RevenueCat via PPC Land: AI apps earn 41% more first-year LTV per payer ($30.16 vs $21.37) but keep 6.1% of monthly subscribers at 12 months vs 9.5%, and 1.2% on weekly plans",
+   "verdict": "partly verified",
+   "correction": "$30.16 vs $21.37 and 6.1% vs 9.5% are confirmed by TechCrunch (10 Mar 2026) and RevenueCat's own blog. The weekly figure conflicts: PPC Land says 1.2% for AI apps, TechCrunch says 2.5% for AI vs 1.7% for non-AI. Do not use the 1.2% figure. Also relevant: annual-plan retention is 21.1% for AI apps vs 30.7%.",
+   "url": "https://ppc.land/ai-apps-earn-41-more-per-user-but-churn-30-faster-revenuecat-finds/",
+   "better_url": "https://techcrunch.com/2026/03/10/ai-powered-apps-struggle-with-long-term-retention-new-report-shows/"
+  },
+  {
+   "idea": "Idea 2: mock-interview coach",
+   "claim": "Big Interview: $39 per 30 days, $99 per 3 months, $299 lifetime, 30-day refund",
+   "verdict": "verified",
+   "correction": "",
+   "url": "https://www.biginterview.com/pricing"
+  },
+  {
+   "idea": "Idea 2: mock-interview coach",
+   "claim": "Hello Interview Premium: $47 for 1 month (list $59), $89 for 1 year (list $119), $299 lifetime (list $399), no auto-renewal; spoken practice is not its focus",
+   "verdict": "partly verified",
+   "correction": "Prices match. The weakness is wrong: Hello Interview sells 'Live Practice', 35-minute AI mock interviews for system design with a feedback report, at $12.50 each (list $25), with 1 / 2 / 10 included in month / year / lifetime Premium. It also has a behavioural course.",
+   "url": "https://www.hellointerview.com/premium",
+   "better_url": "https://www.hellointerview.com/live"
+  },
+  {
+   "idea": "Idea 2: mock-interview coach",
+   "claim": "Yoodli: Pro $8/month and Advanced $20/month, billed annually; Pro up to 10 roleplays a week",
+   "verdict": "verified",
+   "correction": "",
+   "url": "https://yoodli.ai/pricing"
+  },
+  {
+   "idea": "Idea 2: mock-interview coach",
+   "claim": "LeetCode Premium about $35/month or $159/year",
+   "verdict": "could not verify",
+   "correction": "Third-party trackers dated October 2026 give $35 / $159, but one search snapshot of leetcode.com/subscribe showed $39 monthly and $299 annually. Not confirmed on the official page.",
+   "url": "https://leetcode.com/subscribe/"
+  },
+  {
+   "idea": "Idea 2: mock-interview coach",
+   "claim": "interviewing.io human mocks from about $179 a session; free AI interviewer; Google retired Interview Warmup around March-April 2026",
+   "verdict": "could not verify",
+   "correction": "Search-snippet only. $179 comes from third-party blogs (one checked 28 Oct 2026); the free AI interviewer rests on one competitor blog. No official Google statement on Interview Warmup was found, only a forum post saying it is gone and redirects to Gemini Live.",
+   "url": "https://www.noon.ai/blog/articles/441-interviewing-io-pricing-2026"
+  },
+  {
+   "idea": "Idea 2: mock-interview coach",
+   "claim": "Teal+ $13 per 7 days, $29 per 30 days, $79 per 90 days; Huntr Pro $40/month, $90 per 3 months, $160 per 6 months",
+   "verdict": "verified",
+   "correction": "Both match. Teal's pricing page also lists interview practice among its tools.",
+   "url": "https://www.tealhq.com/pricing",
+   "better_url": "https://huntr.co/pricing"
+  },
+  {
+   "idea": "Idea 2: mock-interview coach",
+   "claim": "Final Round AI raised a $6.88M seed in January 2025",
+   "verdict": "verified",
+   "correction": "Search-snippet only: PR Newswire release dated 30 Jan 2025, Uncork Capital named as lead.",
+   "url": "https://www.prnewswire.com/news-releases/final-round-ai-secures-6-88m-in-oversubscribed-seed-funding-to-transform-the-job-search-journey-302363088.html"
+  },
+  {
+   "idea": "Idea 2: mock-interview coach",
+   "claim": "Voice cost about $0.03 per conversation minute on a small realtime speech model ($10 / $20 per million audio tokens in / out)",
+   "verdict": "could not verify",
+   "correction": "A search summary shows $10 / $20 audio rates on OpenAI pages for GPT-4o mini Realtime and GPT-Realtime-2.1 mini; the gpt-realtime-mini page I opened showed no prices. The per-minute figure is the researcher's arithmetic and leaves out re-billing of accumulated conversation context, so treat $0.03 as a floor.",
+   "url": "https://developers.openai.com/api/docs/models/gpt-realtime-mini"
+  },
+  {
+   "idea": "Idea 2: mock-interview coach",
+   "claim": "About 20% of monthly subscribers who cancel return within a year (RevenueCat)",
+   "verdict": "verified",
+   "correction": "Search-snippet only: RevenueCat's blog gives 20.1% (up from 13.7%). The same coverage says annual subscribers reactivate at only about 5%.",
+   "url": "https://www.revenuecat.com/blog/growth/20-of-your-churned-users-will-come-back-but-are-you-ready"
+  },
+  {
+   "idea": "Idea 2: mock-interview coach",
+   "claim": "Competitor gap: none positions itself as an affordable, mobile, speak-your-answer coach with scoring",
+   "verdict": "wrong",
+   "correction": "Such apps exist. Rehearsy (iPhone): voice mock interviews with follow-ups and a STAR score per answer, one free interview a week, $4.99/week, $9.99/month, $79.99/year. A search also lists Mock Interview: AI Coach ($7.99/month), Interview Expert ($9.99) and Huru. LinkedIn's help page describes a job-specific AI interviewer that listens to spoken answers. The proposed $19.99-24.99/month is above these apps.",
+   "url": "https://apps.apple.com/app/id6760511525",
+   "better_url": "https://www.linkedin.com/help/linkedin/answer/a8336402"
+  },
+  {
+   "idea": "Notes",
+   "claim": "DirectRoles at $71K MRR",
+   "verdict": "partly verified",
+   "correction": "TrustMRR does display MRR $71,187 (1,986 subscriptions), but the same page shows $24.8K revenue in the last 30 days, $93,174 all-time, and the founder's own note says '$20k+ MRR'; asking price $115K. Real monthly revenue is about $25K.",
+   "url": "https://trustmrr.com/startup/directroles"
+  },
+  {
+   "idea": "Notes",
+   "claim": "Post Bridge: $51,222 MRR, 1,594 subscribers, solo founder with 194.5k X followers",
+   "verdict": "verified",
+   "correction": "",
+   "url": "https://trustmrr.com/startup/post-bridge"
+  },
+  {
+   "idea": "Notes",
+   "claim": "Sensor Tower via TechCrunch (2026-01-21): consumer app spending about $85B in 2025, up 21%",
+   "verdict": "verified",
+   "correction": "This is non-game app spending.",
+   "url": "https://techcrunch.com/2026/01/21/consumers-spent-more-on-mobile-apps-than-games-in-2025-driven-by-ai-app-adoption/"
+  },
+  {
+   "idea": "Notes",
+   "claim": "IDP's India IELTS volumes fell about 50% in the year to June 2025; Turbo AI claims eight-figure ARR (TechCrunch, Oct 2025)",
+   "verdict": "verified",
+   "correction": "Both search-snippet only. IDP: FY25 results state India IELTS volumes down 50%, and FY26 a further 22%. Turbo AI: TechCrunch 23 Oct 2025, founders' own claim.",
+   "url": "https://investors.idp.com/FormBuilder/_Resource/_module/v1AiEHYL20-_Rje11PzkYA/financial-reports/FY25-Full-Year-Results.pdf",
+   "better_url": "https://techcrunch.com/2025/10/23/20-year-old-dropouts-built-ai-notetaker-turbo-ai-to-5-million-users"
+  }
+ ],
+ "missed_risks": "IDEA 1 (licence exam prep)\n1. The Gulf market is not PDF-only. Web and mobile question banks with rationales and timed mocks already sell at about $49-51 one-time: Egy Prometric ($51, 3,050 questions, 31 mocks, https://egyprometric.com/en/question-banks/nursing/), PrometricMCQ ($49, 2,500+ MCQs, https://www.prometricmcq.com/nursing-mcqs/), Study Prometric (33,800+ MCQs, spaced repetition, CBT simulator, free 3-month extension, https://studyprometric.com/), Phoenix RN app (https://phoenix-rn.com/app). A free ad-supported app has 100K+ downloads and 2.27K reviews (https://play.google.com/store/apps/details?id=com.msaya.prometric.test). The proposed $14.99/month sits against free and $50-for-6-to-12-months.\n2. Incumbents openly sell \"recall\" questions (PrometricMCQ: \"recall-based questions\"; Study Prometric: \"monthly exam recall packs\"). An original-questions-only product competes with what candidates are being sold as closer to the real exam.\n3. NCLEX international volume is shrinking: first-time internationally educated RN candidates fell from 58,995 (2024) to 52,827 (2025), Philippines down 19%, India down 16% (https://ncsbn.org/public-files/2024_NCLEXExamStats_Final.pdf vs the 2025 PDF). Pakistan is tiny (692).\n4. The Saudi risk is aimed at the wrong group. Non-Saudi nurse headcount rose to 137,191 in 2024 (GLMM / Ministry of Health). The binding quotas hit allied health, which the idea also targets: physiotherapy and clinical nutrition 80%, labs 70%, radiology 65% from 17 Oct 2025 across all private facilities (https://www.argaam.com/en/article/articledetail/id/1850607); Neelim's blog adds community pharmacy 35% and other pharmacy 55%.\n5. Gulf candidate volumes remain unknown: I also found no official DHA or SCFHS counts.\n6. The two \"proof\" analogues sell to richer buyers: FreeTCF to immigrants paying Canadian prices, Tree Nerd to US arborists through a 20-year instructor. Neither shows pre-migration nurses in Pakistan, India or the Philippines paying a subscription.\n7. Getting paid: Apple payouts to Pakistan are still unconfirmed. Google Play carrier billing in Pakistan was suspended in late 2022 (https://www.dawn.com/news/1724137); current status not confirmed, so local buyers may need a bank card.\n\nIDEA 2 (mock-interview coach)\n8. Cheap voice mock-interview apps already exist on iOS (Rehearsy $9.99/month with a free weekly interview, https://apps.apple.com/app/id6760511525). Hello Interview sells AI system-design mocks at $12.50 each (https://www.hellointerview.com/live). LinkedIn has a spoken AI interviewer tied to job posts (https://www.linkedin.com/help/linkedin/answer/a8336402; whether it is Premium-only was not confirmed). Final Round bundles mock interviews; Teal lists interview practice.\n9. Three of the cited revenue examples are for sale: Road to Offer ($200K), Whis AI ($195K), DirectRoles ($115K). Founders exiting within a year is a signal about durability.\n10. Dataford, the main success case, was founded April 2023 and is a question-bank and SEO product; it does not show that a voice coach reaches $33K MRR.\n11. TrustMRR's MRR field can mislead (DirectRoles shows $71K MRR against $24.8K real 30-day revenue). Use 30-day revenue. User counts, founding dates and prices there are self-reported.\n12. AI-app retention is worse on annual plans too (21.1% vs 30.7%), and cancelled annual subscribers return at only about 5%, so the $89/year plan will not fix churn.\n13. Voice cost is likely understated: $0.03/minute ignores re-billed conversation context.",
+ "overall_notes": "Checked on 2026-12-24. The researcher's page-read numbers are accurate, but both \"competitor gap\" conclusions are wrong, and those are what the founder would be betting on.\n\nWhat held up: every TrustMRR figure, the NCSBN statistics, Archer, UWorld, Neelim, RevenueCat Education, Huntr, Final Round, Big Interview, Hello Interview, Yoodli, Teal and Huntr prices, the Entrepreneur, Fortune and Jobright articles, and the Google Play, Polar and Paddle country pages.\n\nWhat failed or needs correcting:\n- Idea 1 gap: wrong. Gulf Prometric prep is already sold as web and mobile question banks with rationales and timed mocks at about $49-51, plus a free app with 100K+ downloads.\n- Idea 2 gap: wrong. Voice mock-interview apps exist at $5-10/month, and Hello Interview and LinkedIn already offer spoken AI interviews.\n- One competitor price is wrong: MOH Nurse Exam Prep UAE is $6.99 / $16.99 / $69.99, not $4.99 / $12.99 / $39.99.\n- The Saudi headwind is misattributed: the nurse numbers are not on the cited Mendeley page, foreign nurse headcount rose in 2023-2024, and the October 2025 quotas apply to allied health, not nursing.\n- The Pocket Prep \"cautionary\" figure is for a specialty-certification app, not the NCLEX app.\n- The 1.2% weekly-retention figure conflicts with TechCrunch (2.5%).\n- DirectRoles' \"$71K MRR\" is contradicted by its own page ($24.8K in 30 days).\n\nNot confirmed by me either: Apple payouts to Pakistan, Gulf exam candidate volumes, LeetCode and interviewing.io prices, the Interview Warmup retirement, the Udemy rating, the Pocket Prep review details, and the voice cost per minute. Not checked: Road to Offer's assessment-pack prices, Jobscan pricing, the Study Better listing, Study Prometric's prices.\n\nSources I could not open (Cloudflare or 403): ppc.land by curl (read via WebFetch instead), Udemy, JustUseApp, Trustpilot, Gartner. Items resting on these are marked search-snippet only in the corrections.\n\nRead on the two ideas: Idea 1's demand is real, but the Gulf-first wedge enters an existing $50 market with free alternatives, and its strongest data (NCLEX) describes a shrinking segment already served by Archer and UWorld. Idea 2's own evidence shows generic voice mock tools earning under $100, and the differentiator it claims is already on sale for less than its proposed price."
+}

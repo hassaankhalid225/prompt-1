@@ -1,0 +1,381 @@
+{
+ "verdicts": [
+  {
+   "idea": "AI phone receptionist",
+   "claim": "Invoca: 56% of calls to businesses answered by a live person across 70M+ calls (so ~44% not); home services 52%, healthcare 54%; 'missed' not defined.",
+   "verdict": "verified",
+   "url": "https://www.invoca.com/blog/fix-your-call-answer-rate",
+   "correction": "Numbers match the page (dated 2026-08-19). Caveat: the page does not say any of these calls were to 1-10 person businesses, and 'did not speak to a human' is not the same as 'missed'. CallRail's own platform data gives a much lower figure (28% unanswered on average, July 2026: https://www.cmswire.com/the-wire/callrail-opens-voice-assist-to-every-business-now-with-contextual-ai-texting/)."
+  },
+  {
+   "idea": "AI phone receptionist",
+   "claim": "Quo: 38.9M inbound small-business calls (Aug-Oct 2026), 47% unanswered; healthcare more than 1.5M of 3.6M unanswered.",
+   "verdict": "verified",
+   "url": "https://www.quo.com/blog/business-call-answer-rate/",
+   "correction": "Slight wording fix: 38.9M is the whole dataset; the 47% applies to the subset 'that rang through to a person' (53% answered live). Page dated 2026-12-15. Vendor data."
+  },
+  {
+   "idea": "AI phone receptionist",
+   "claim": "Quo: of 16.7M missed calls over three months, 31% got a callback, 69% none within 48 hours; 15% of callers left a voicemail.",
+   "verdict": "verified",
+   "url": "https://www.quo.com/blog/small-business-callback-statistics/",
+   "correction": ""
+  },
+  {
+   "idea": "AI phone receptionist",
+   "claim": "CallRail survey of 1,000 US consumers: 78% abandoned a business after an unanswered call, 21% immediately call another, 50% would use AI to book, 13% would not use AI for any task.",
+   "verdict": "verified",
+   "url": "https://www.callrail.com/blog/missed-calls-cost-businesses-more-than-ever",
+   "correction": "All four figures match (page dated 2025-09-25). The 50% is driven by Gen Z at 91%, so older customers of trades businesses are likely well below 50%."
+  },
+  {
+   "idea": "AI phone receptionist",
+   "claim": "Beside raised $32M total incl. $20M Series A led by EQT Ventures; 20,000+ paying customers and $4M ARR; about $200 per customer per year.",
+   "verdict": "verified",
+   "url": "https://fortune.com/2025/11/11/beside-ai-voice-startup-raises-32-million-ai-receptionist-for-small-business/",
+   "correction": "Figures and the $200/yr arithmetic are right. Context (search-snippet only, Beside's own blog): the $4M ARR / 20,000 customers were reached by the earlier product 'M1' before public launch, so it is not evidence about the current $99-$249.99 plans. Company-reported, not independently audited."
+  },
+  {
+   "idea": "AI phone receptionist",
+   "claim": "Avoca raised more than $125M across three rounds at about a $1B valuation; 800+ customers.",
+   "verdict": "verified",
+   "url": "https://fortune.com/2026/04/27/avoca-ai-agents-missed-calls-hvac-plumbing-roofing-kleiner-perkins-chen-shrivastava-braswell/",
+   "correction": ""
+  },
+  {
+   "idea": "AI phone receptionist",
+   "claim": "Newo raised a $25M Series A ($32M total); 15,000+ AI agents created; 200+ certified partners.",
+   "verdict": "verified",
+   "url": "https://siliconangle.com/2026/02/10/newo-lands-25m-bring-production-ready-ai-receptionists-small-businesses/",
+   "correction": "$25M new funding, $32M total, 15,000+ agents and 200+ partners all match. I did not see the label 'Series A' confirmed in my read of the page."
+  },
+  {
+   "idea": "AI phone receptionist",
+   "claim": "RingCentral AI Receptionist: 16,400 customers in Q2 2026, up from 11,800 the prior quarter and 400% year over year.",
+   "verdict": "verified",
+   "url": "https://www.nojitter.com/contact-centers/ringcentral-strong-2q-2026-powered-by-customer-growth-across-several-products",
+   "correction": ""
+  },
+  {
+   "idea": "AI phone receptionist",
+   "claim": "Yelp Receptionist starts at $99/month; Yelp Host for restaurants from $149/month (Oct 2025).",
+   "verdict": "verified",
+   "url": "https://www.yelp-ir.com/news/press-releases/news-release-details/2025/Yelp-Expands-AI-Features-to-Make-Local-Discovery-More-Conversational-Visual-and-Seamless/default.aspx",
+   "correction": "Launch prices match (Host is $99 for Guest Manager customers). Current price not confirmed; a third-party article (search-snippet only) says Yelp Host was later listed at $249: https://ppc.land/yelp-charges-30-a-month-for-ai-agent-that-answers-and-qualifies-leads-2/"
+  },
+  {
+   "idea": "AI phone receptionist",
+   "claim": "Share of Y Combinator batches building with voice technology: 13% (W24), 14% (S24), 22% (F24), per Cartesia as cited by AWS.",
+   "verdict": "verified",
+   "url": "https://aws.amazon.com/aws-startups/learn/ai-has-found-its-voice-and-startups-are-listening/",
+   "correction": "Matches. This is all voice technology, not AI receptionists, and the data is from 2024. The later phrasing 'voice startups were 22% of a late-2024 YC batch' is acceptable only with that caveat."
+  },
+  {
+   "idea": "AI phone receptionist",
+   "claim": "OnePoll survey of 6,000 adults (US/UK/Canada) for AnswerConnect: 31% would hang up on an AI agent; 55% less likely to become a customer.",
+   "verdict": "verified",
+   "url": "https://cxtoday.com/in-brief/55-of-consumers-say-a-bot-answering-the-phone-makes-them-less-likely-to-buy",
+   "correction": ""
+  },
+  {
+   "idea": "AI phone receptionist",
+   "claim": "Market.us: AI receptionist market $2.7B in 2025, about $31.3B by 2035, 27.8% CAGR; source date unknown; search-snippet only.",
+   "verdict": "verified",
+   "url": "https://scoop.market.us/ai-receptionist-market-news/",
+   "correction": "I could open the page: figures match and it is dated 'Updated Aug 20, 2026' (not unknown). The page is internally inconsistent ($31.3B vs $31.38B). Paid-report publisher; treat as marketing, not data."
+  },
+  {
+   "idea": "AI phone receptionist",
+   "claim": "US has 36.2 million small businesses, 99.9% of US firms (SBA Office of Advocacy 2025 profile).",
+   "verdict": "partly verified",
+   "url": "https://advocacy.sba.gov/2025/06/30/2025-small-business-profiles-for-the-states-territories-and-nation",
+   "better_url": "https://advocacy.sba.gov/wp-content/uploads/2025/06/United_States_2025-State-Profile.pdf",
+   "correction": "Search-snippet only for me too (both the page and the PDF return 403). The snippet confirms 36.2M and 99.9%. I did not verify how many of these have employees or a business phone line, so it is not an addressable-market number."
+  },
+  {
+   "idea": "AI phone receptionist",
+   "claim": "Trustpilot: My AI Front Desk 3.4/5 from 15 reviews; negative reviews Mar-Aug 2026 about billing after cancellation, refused refunds, slow support.",
+   "verdict": "verified",
+   "url": "https://www.trustpilot.com/review/myaifrontdesk.com",
+   "correction": "Matches: 3.4 from 15 reviews; five negative reviews dated 2026-03-11 to 2026-08-20 on refunds, post-cancellation billing, support and a partner-payment dispute."
+  },
+  {
+   "idea": "AI phone receptionist",
+   "claim": "Competitor price - Smith.ai AI Receptionist: $50/25 calls, $150/75, $270/150, $500/300, $800/500; overage $2.10-$3.00 per call.",
+   "verdict": "verified",
+   "url": "https://smith.ai/pricing/ai-receptionist",
+   "correction": "Matches the official page. Also on the page: 30 days' notice to cancel. Trustpilot overall is about 4.5/5 from roughly 340 reviews (search-snippet only), so the single complaint cited is not representative."
+  },
+  {
+   "idea": "AI phone receptionist",
+   "claim": "Competitor price - Ruby: $255/50 min, $405/100, $740/200, $1,770/500; AI enhancements included at no extra cost.",
+   "verdict": "verified",
+   "url": "https://www.ruby.com/plans-and-pricing/",
+   "correction": "Matches, but the page also shows a second, unlabeled price set ($250 / $395 / $720 / $1,725). Per-minute works out to $3.54-$5.10."
+  },
+  {
+   "idea": "AI phone receptionist",
+   "claim": "Competitor price - Goodcall: $79 (100 unique callers), $129 (500), $299 (2,000); no per-minute charges; Starter 1 tool, 30 days history.",
+   "verdict": "verified",
+   "url": "https://www.goodcall.com/pricing",
+   "correction": "Matches. Omitted: overage per extra unique customer is 79 cents / 26 cents / 15 cents by tier."
+  },
+  {
+   "idea": "AI phone receptionist",
+   "claim": "Competitor price - Rosie: $49 (250 min), $149 (1,000), $299 (2,000); 7-day trial; overage not shown; almost no independent reviews per CloudTalk.",
+   "verdict": "verified",
+   "url": "https://heyrosie.com/pricing",
+   "correction": "Prices match. The 'no independent reviews' point comes from CloudTalk, a competitor (search-snippet only): https://www.cloudtalk.io/blog/rosie-ai-review/"
+  },
+  {
+   "idea": "AI phone receptionist",
+   "claim": "Competitor price - Dialzara: $29 (60 min), $99 (220), $199 (500), $349 (1,000); overage $0.35-$0.48/min; done-for-you from $1,500+/mo; 7-day trial.",
+   "verdict": "verified",
+   "url": "https://dialzara.com/pricing",
+   "correction": ""
+  },
+  {
+   "idea": "AI phone receptionist",
+   "claim": "Competitor price - My AI Front Desk: $99/mo or $79 billed annually for 200 min; extra minutes $0.25; partner/enterprise as low as about $0.07/min.",
+   "verdict": "verified",
+   "url": "https://www.myaifrontdesk.com/pricing",
+   "correction": ""
+  },
+  {
+   "idea": "AI phone receptionist",
+   "claim": "Competitor price - Quo: plans $19-$47/user/mo; Sona included with 10 calls free, then $25 (40 calls), $49 (100), $99 (250), $199 (600); per-call cost $0.33-$1.00.",
+   "verdict": "verified",
+   "url": "https://www.quo.com/pricing/",
+   "correction": "Matches ($19/$33/$47 monthly billing; $15/$23/$35 annual). Overage per call is $1.00 down to $0.45 by tier."
+  },
+  {
+   "idea": "AI phone receptionist",
+   "claim": "Competitor price - Jobber AI Receptionist: $99/mo add-on on Core/Connect/Grow; included in Plus ($399/mo); limits and overage not stated.",
+   "verdict": "verified",
+   "url": "https://www.getjobber.com/pricing/",
+   "correction": "Matches. $399/mo for Plus is the annual-billing figure from the page FAQ."
+  },
+  {
+   "idea": "AI phone receptionist",
+   "claim": "Competitor price - Beside: $99/mo (5,000 credits) or $249.99/mo (12,500 credits).",
+   "verdict": "verified",
+   "url": "https://www.beside.com/pricing",
+   "correction": ""
+  },
+  {
+   "idea": "AI phone receptionist",
+   "claim": "Competitor - RingCentral AI Receptionist: price 'Not confirmed'; weakness 'Requires RingCentral'.",
+   "verdict": "wrong",
+   "url": "https://www.ringcentral.com/pricing/ai-receptionist",
+   "correction": "RingCentral's own pricing page lists AI Receptionist as a standalone plan at $49/month with 100 minutes, or $39/month as a RingEX add-on, with $0.50/min overage. It does not require a RingCentral phone plan."
+  },
+  {
+   "idea": "AI phone receptionist",
+   "claim": "Competitor - Avoca: price not public; partnership with ServiceTitan.",
+   "verdict": "partly verified",
+   "url": "https://marketplace.servicetitan.com/partner/avoca-ai",
+   "correction": "Search-snippet only: Avoca is a listed ServiceTitan Marketplace integration, not an announced partnership deal. ServiceTitan also sells its own AI voice agent, reported as from $2.75 per call (snippet: https://www.servicetitan.com/blog/webinar-recap-ai-voice-agents-call-booking), so the platform is also a competitor."
+  },
+  {
+   "idea": "AI phone receptionist",
+   "claim": "Competitor price - Retell AI: $0.07-$0.44/min; page examples $0.105-$0.134/min; number $2/mo; 20 concurrent calls free.",
+   "verdict": "verified",
+   "url": "https://www.retellai.com/pricing",
+   "correction": "Matches. The $0.105 example assumes you bring your own telephony, so add carrier cost."
+  },
+  {
+   "idea": "AI phone receptionist",
+   "claim": "Competitor price - Vapi: $0.05/min hosting plus pass-through; calculator $82-$129 for 1,000 min; HIPAA add-on $2,000/mo.",
+   "verdict": "verified",
+   "url": "https://vapi.ai/pricing",
+   "correction": ""
+  },
+  {
+   "idea": "AI phone receptionist",
+   "claim": "Competitor price - Bland AI: Start $0 platform fee + $0.14/min; Build $299/mo + $0.12/min; BAA, warm transfers and SMS Enterprise-only; phone billed separately.",
+   "verdict": "verified",
+   "url": "https://www.bland.ai/pricing",
+   "correction": ""
+  },
+  {
+   "idea": "AI phone receptionist",
+   "claim": "Competitor price - Synthflow: no public price, annual enterprise agreements only; old monthly plans no longer sold to new customers; white-label inside enterprise deals.",
+   "verdict": "verified",
+   "url": "https://synthflow.ai/pricing",
+   "correction": ""
+  },
+  {
+   "idea": "AI phone receptionist",
+   "claim": "White-label platforms: Trillet about $99-$299/mo + $0.12/min; Autocalls $419/mo with 3,500 min; echowin $149.99-$499.99/mo + $0.20/min; GoHighLevel voice engine $0.045-$0.06/min.",
+   "verdict": "partly verified",
+   "url": "https://newo.ai/insights/white-label-ai-receptionist",
+   "better_url": "https://autocalls.ai/pricing",
+   "correction": "The cited Newo page only has Trillet and echowin (both match; vendor prices as of 2026-11-16). Autocalls is confirmed on its own page: White Label $419/mo, 3,500 min, $0.09 per extra minute; Starter $34/120 min. GoHighLevel $0.06/min plus LLM tokens is search-snippet only; $0.045 comes from a third party."
+  },
+  {
+   "idea": "AI phone receptionist",
+   "claim": "Cost side: Twilio US local number $1.15/mo, inbound $0.0085/min, recording $0.0025/min; ElevenLabs agents $0.08/min.",
+   "verdict": "verified",
+   "url": "https://www.twilio.com/en-us/voice/pricing/us",
+   "correction": "Twilio figures match. ElevenLabs $0.08/min matches (https://elevenlabs.io/pricing/api), but the page does not say LLM cost is included."
+  },
+  {
+   "idea": "AI phone receptionist",
+   "claim": "Margin arithmetic: rented stack $0.11-$0.14/min; a $49 plan with 250 minutes costs $28-$36 to serve, about $3 payment fee, leaving roughly $10-$18.",
+   "verdict": "partly verified",
+   "url": "https://www.retellai.com/pricing",
+   "correction": "Arithmetic is right ($27.50-$35 voice cost, $2.95 fee, $11-$18.50 left) before support, numbers and refunds. But it assumes a 5% + $0.50 merchant of record will accept the product, which is doubtful (see Polar and Paddle verdicts). White-label rivals also buy cheaper: Autocalls $0.09/min, My AI Front Desk partners from $0.07/min."
+  },
+  {
+   "idea": "AI phone receptionist",
+   "claim": "Going rate for a tiny business is about $29-$149/month, roughly $0.15-$0.50 per minute or $1-$3 per call.",
+   "verdict": "partly verified",
+   "url": "https://www.quo.com/pricing/",
+   "correction": "Monthly and per-minute ranges fit the verified price pages. Per-call floor is lower than $1: Quo works out to $0.33-$0.63 per included call, and Goodcall charges 15-79 cents per extra unique caller (https://www.goodcall.com/pricing)."
+  },
+  {
+   "idea": "AI phone receptionist",
+   "claim": "FCC Feb 2024 ruling: AI voices are 'artificial' under the TCPA; AI-voice calls need prior consent (written for marketing), caller ID and opt-out; not a ban; aimed at outbound calls.",
+   "verdict": "verified",
+   "url": "https://www.orrick.com/en/Insights/2024/02/Did-the-FCC-Really-Ban-AI-Generated-Voice-Calls-No-But-Restrictions-Apply",
+   "correction": "Matches. Two nuances: the article frames consent around calls to cellular and residential lines, and it does not discuss inbound calls at all, so 'inbound answering is outside the ruling' is the researcher's inference, not a statement in the source."
+  },
+  {
+   "idea": "AI phone receptionist",
+   "claim": "State AI disclosure (Retell blog 2026-12-09): Maine notice in force since 2025-09-24; Utah disclosure when asked, fines up to $2,500; California AB 1609 from 2027-01-01 for businesses over $500M revenue.",
+   "verdict": "partly verified",
+   "url": "https://www.retellai.com/blog/state-ai-disclosure-laws-voice-agents",
+   "correction": "The three items match the page, and AB 1609 is independently confirmed (search-snippet: https://legiscan.com/CA/bill/AB1609/2172). The summary leaves out other laws on the same page: California SB 1001 (in force since 2019, no revenue threshold), Texas TRAIGA (effective 2026-01-01), Colorado SB 26-189 (effective 2027-01-01, up to $20,000 per violation) and an FCC TCPA opt-out rule effective 2026-11-25. Vendor blog, not legal advice."
+  },
+  {
+   "idea": "AI phone receptionist",
+   "claim": "CIPA wiretap class actions allowed to proceed against AI call vendors: Ambriz v. Google (Feb 2025) and Taylor v. ConverseNow (Aug 2025).",
+   "verdict": "partly verified",
+   "url": "https://www.wsgr.com/en/insights/us-federal-court-allows-cipa-class-action-against-ai-customer-service-provider-to-proceed.html",
+   "better_url": "https://www.duanemorris.com/alerts/northern_district_california_allows_cipa_claims_against_ai_pizza_ordering_assistant_0825.html",
+   "correction": "The cited WSGR page returns 403. Both cases confirmed by search-snippet from law-firm sources: Ambriz (N.D. Cal., 2025-02-10) and Taylor (N.D. Cal., 2025-08-11), both denials of motions to dismiss only. Ambriz source: https://www.goodwinlaw.com/en/insights/publications/2025/02/alerts-practices-dpc-ftec-ai-voice-products-subject-to-california-invasion-of-privacy-claims"
+  },
+  {
+   "idea": "AI phone receptionist",
+   "claim": "Unregistered US 10DLC texts fully blocked since 2023-09-01; a software vendor must register a separate Brand and Campaign per customer using that customer's details.",
+   "verdict": "verified",
+   "url": "https://www.twilio.com/docs/messaging/compliance/a2p-10dlc/onboarding-isv",
+   "better_url": "https://www.twilio.com/en-us/changelog/-u-s--a2p-10dlc--full-blocking-of-traffic-sent-from-unregistered",
+   "correction": "Both confirmed on Twilio pages (the help-center URL the researcher cited returns 403; the changelog URL works)."
+  },
+  {
+   "idea": "AI phone receptionist",
+   "claim": "10DLC fees: $4.50 per brand, $41.50 Standard brand vetting; about $15 campaign vetting and $1.50-$10/mo per campaign.",
+   "verdict": "partly verified",
+   "url": "https://www.twilio.com/docs/trust-hub/registrations/a2p-10dlc-brand",
+   "correction": "$4.50 and $41.50 are on the Twilio page. $15 campaign vetting is search-snippet only. Monthly campaign fee: third-party pages show $2 (low-volume or sole proprietor) and $10 (standard); $1.50 appears in one third-party source only (https://help.gohighlevel.com/support/solutions/articles/155000005200-a2p-10dlc-messaging-fees-registration-monthly-and-carr)."
+  },
+  {
+   "idea": "AI phone receptionist",
+   "claim": "Sole Proprietor 10DLC path is for US/Canadian businesses and needs a US/Canadian mobile number; Twilio's tax-ID list names US, Canada, UK, Australia, India, Israel, a few EU countries plus 'Other'; Pakistan not named.",
+   "verdict": "verified",
+   "url": "https://www.twilio.com/docs/messaging/compliance/a2p-10dlc/collect-business-info",
+   "correction": "Matches. The 'few EU countries' are Estonia and Romania. The page does not say outright that sole-proprietor brands are limited to the US and Canada, only that the mobile number must be US or Canadian."
+  },
+  {
+   "idea": "AI phone receptionist",
+   "claim": "HIPAA: Retell BAA self-serve on pay-as-you-go; Vapi $2,000/mo; Bland BAA Enterprise-only; Twilio needs Security or Enterprise Edition.",
+   "verdict": "verified",
+   "url": "https://www.retellai.com/blog/hipaa-compliant-voice-ai-without-enterprise-contract",
+   "correction": "All four confirmed (Retell blog dated 2026-05-08; Twilio: https://www.twilio.com/docs/iam/twilio-editions/hippa says HIPAA accounts require Security or Enterprise Edition)."
+  },
+  {
+   "idea": "AI phone receptionist",
+   "claim": "Paddle's prohibited list includes 'Phone services' and 'Telemarketing' under advertising and marketing.",
+   "verdict": "verified",
+   "url": "https://www.paddle.com/help/start/intro-to-paddle/what-am-i-not-allowed-to-sell-on-paddle",
+   "correction": "Matches (category 7). The same page also restricts 'Voice Impersonations' under content generation."
+  },
+  {
+   "idea": "AI phone receptionist",
+   "claim": "Breezy AI's receptionist service shut down on 2026-07-25 and unported numbers went dead.",
+   "verdict": "verified",
+   "url": "https://moneypenny.com/us/resources/blog/breezy-ai-shutting-down-what-to-do/",
+   "correction": "Matches. Source is a competitor and gives no reason for the shutdown; I found no reason elsewhere."
+  },
+  {
+   "idea": "AI phone receptionist",
+   "claim": "Twilio UK local and mobile numbers accept an address anywhere in the world.",
+   "verdict": "wrong",
+   "url": "https://www.twilio.com/en-us/guidelines/gb/regulatory",
+   "correction": "Only UK mobile and toll-free numbers accept an address anywhere in the world. UK local and national numbers require a valid United Kingdom address (plus proof of address for individuals). A Pakistan-based founder cannot buy UK local (01/02) numbers on their own address."
+  },
+  {
+   "idea": "AI phone receptionist",
+   "claim": "Twilio Australian local numbers need an in-country address.",
+   "verdict": "verified",
+   "url": "https://www.twilio.com/en-us/guidelines/au/regulatory",
+   "correction": ""
+  },
+  {
+   "idea": "AI phone receptionist",
+   "claim": "One small vendor reported cutting p95 latency from about 1,800 ms to 650 ms raised 'caller stayed on the line' from 72% to 91%; multilingual calls harder than expected.",
+   "verdict": "verified",
+   "url": "https://dev.to/voicefleet/6-months-of-ai-receptionists-in-production-what-we-learned-2g74",
+   "correction": "Matches (published 2026-04-04). Self-reported by a vendor, no data shown."
+  },
+  {
+   "idea": "AI phone receptionist",
+   "claim": "Hard churn data not found; no vendor publishes churn; only an unsourced Trillet blog claim of double-digit annual churn with 'no visible ROI' the top reason, which the article calls directional.",
+   "verdict": "partly verified",
+   "url": "https://www.trillet.ai/blogs/voice-agent-client-churn-reduction",
+   "correction": "Trillet wording matches, but its 'directional' caveat covers only the cancellation-reason ranking, not the churn figure. Some retention data does exist: an Upfirst survey (Aug 2026) found 68 of 80 owners who had used an AI receptionist still use one, 85% retention, small vendor sample (https://upfirst.ai/blog/state-of-voice-ai-2026). Vendor blogs quote 5-8% monthly churn, unsourced (search-snippet only)."
+  },
+  {
+   "idea": "AI phone receptionist",
+   "claim": "Owners stop reviewing transcripts after the first weeks so scripts go stale (consultant's account).",
+   "verdict": "verified",
+   "url": "https://www.lilachbullock.com/ai-phone-receptionist-small-business/",
+   "correction": "Matches; opinion piece with no date and no data."
+  },
+  {
+   "idea": "AI phone receptionist",
+   "claim": "Payments from Pakistan (getpaidatlas, checked 2026-12-18): Stripe no; PayPal cannot receive; Paddle 5% + $0.50, software only, subject to review; Lemon Squeezy closed sign-ups 2026-11-16; Stripe Atlas $500 + $100/yr; Mercury not available; Payoneer and Wise unclear.",
+   "verdict": "verified",
+   "url": "https://getpaidatlas.com/country/pakistan",
+   "correction": "All items match the tracker (individual check dates run from 2026-10-30 to 2026-12-18). Independently confirmed: Atlas $500 + $100/yr (https://stripe.com/atlas). Lemon Squeezy is not just closed to sign-ups, it stops processing payments on 2027-03-31."
+  },
+  {
+   "idea": "AI phone receptionist",
+   "claim": "Polar lists Pakistan for payouts at 5% + $0.50, plus 1.5% on non-US cards (presented as a possible payment route).",
+   "verdict": "partly verified",
+   "url": "https://polar.sh/docs/merchant-of-record/supported-countries",
+   "better_url": "https://polar.sh/docs/merchant-of-record/acceptable-use",
+   "correction": "Pakistan is on Polar's payout list and the fees match the tracker. But Polar's acceptable-use page lists 'Telecommunication and eSIM Services' and 'Human services' as prohibited, and AI voice tools as restricted (I read the page text directly). An AI phone receptionist, and especially paid done-for-you setup, may be refused. The researcher flagged this risk only for Paddle."
+  },
+  {
+   "idea": "AI phone receptionist",
+   "claim": "The widely repeated '62% of calls go unanswered' figure traces to a 2016 study of 85 businesses.",
+   "verdict": "verified",
+   "url": "https://www.cloudtalk.io/blog/missed-call-statistics/",
+   "correction": "Search-snippet only: secondary sources attribute it to 411 Locals, January 2016, 85 businesses over 30 days, counting voicemail as unanswered. Original not opened."
+  },
+  {
+   "idea": "AI phone receptionist",
+   "claim": "Cold email is not covered by the phone-call rules, so personalised cold email to prospects is a safe first channel (including UK niches).",
+   "verdict": "partly verified",
+   "url": "https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/business-to-business-marketing/",
+   "correction": "True for the US phone rules, but for the UK the ICO treats sole traders and some partnerships as individuals: marketing email to them needs consent or a prior customer relationship (search-snippet only; ICO page returned 403). Most 1-3 person UK targets are sole traders. Canada and Australia email rules not checked."
+  },
+  {
+   "idea": "AI phone receptionist",
+   "claim": "Whether Twilio, Telnyx or Retell accept a Pakistan-based account, and whether a Pakistani tax ID passes A2P vetting: not confirmed.",
+   "verdict": "could not verify",
+   "url": "https://www.twilio.com/en-us/guidelines/pk/sms",
+   "correction": "Still not confirmed. My searches found no Twilio, Telnyx or Retell statement either way."
+  },
+  {
+   "idea": "AI phone receptionist",
+   "claim": "'More than 40 named vendors' seen in one research session (researcher's own tally).",
+   "verdict": "could not verify",
+   "correction": "Own tally, cannot be checked. Direction is consistent with what I saw: every search returned a different set of vendors, plus many Fiverr sellers."
+  }
+ ],
+ "missed_risks": "1. Payments may be a hard blocker, not just a risk. Polar, the second processor the researcher treats as open to Pakistan, lists \"Telecommunication and eSIM Services\" and \"Human services\" as prohibited and AI voice tools as restricted (https://polar.sh/docs/merchant-of-record/acceptable-use). Paddle lists \"Phone services\" (https://www.paddle.com/help/start/intro-to-paddle/what-am-i-not-allowed-to-sell-on-paddle). Dodo Payments says it does not onboard Pakistan-based merchants (search-snippet only: https://dodopayments.com/blogs/sell-software-from-pakistan). Lemon Squeezy stops processing on 2027-03-31. Every margin figure assumes one of these says yes.\n\n2. The Urdu/bilingual niche is not empty.\n- Awaaz by OMA Tech Studio (Lahore) is an Urdu and English AI receptionist (https://www.designrush.com/agency/profile/oma-tech-studio).\n- CallSphere markets Urdu-English agents to Pakistani small businesses, quoting both about Rs 5,320 and Rs 14,000 a month on the same page (https://callsphere.ai/blog/smb-pakistan-state-of-ai-voice-2026).\n- Retell has its own Urdu landing page (https://www.retellai.com/languages-ai/urdu-ai).\n- Search results showed many Pakistan-based Fiverr sellers offering AI receptionist builds on Vapi, Retell and ElevenLabs, so the Fiverr/Upwork channel is contested by same-country freelancers.\n- I found no data on demand from diaspora-run businesses in the UK, Canada or US, in either direction.\n\n3. The missed-call problem may be about half the size claimed, and smallest for the target user.\n- CallRail's own platform data says 28% of business calls go unanswered on average (2026-07-28: https://www.cmswire.com/the-wire/callrail-opens-voice-assist-to-every-business-now-with-contextual-ai-texting/).\n- Its January 2025 benchmark of 1.1M conversations put home services at 14%, real estate 9%, legal 28% and healthcare 32% (https://www.silicon.co.uk/press-release/callrail-releases-report-benchmarking-marketing-efforts-for-small-businesses).\n- Upfirst's August 2026 survey: only 2.4% of solo operators use an AI receptionist against 41.5% of firms with 50+ staff, and only 14% of solo operators miss four or more calls a week against 76% at 10-49 staff (https://upfirst.ai/blog/state-of-voice-ai-2026). Vendor survey, 262 owners.\n\n4. More incumbents sell this than listed.\n- CallRail Voice Assist opened to every business on 2026-07-28; its pricing page shows from $95/month plus Lead Tracking from $55, $1 per call after 50 (https://www.callrail.com/pricing).\n- RingCentral sells its AI Receptionist standalone at $49/month with 100 minutes (https://www.ringcentral.com/pricing/ai-receptionist).\n- ServiceTitan sells its own AI voice agent, reported from $2.75 per call (search-snippet only).\n\n5. Wholesale prices undercut the founder's cost. Autocalls sells all-in minutes at $0.09 to agencies and a $34/120-minute starter plan (https://autocalls.ai/pricing); My AI Front Desk offers partners from $0.07/min. A founder paying Retell $0.105-$0.134/min starts with a higher cost than white-label resellers.\n\n6. Wiretap litigation is spreading to exactly this product type. Thompson v. SoundHound (filed July 2026) targets a restaurant phone AI under CIPA § 632.7, which does not require the call to be confidential; Holland & Knight says early rulings \"largely favored plaintiffs\" (https://www.hklaw.com/en/insights/publications/2026/08/the-wave-continues-to-build). Statutory damage amounts were not confirmed in any source I opened.\n\n7. Two go-to-market steps have legal or practical holes.\n- UK cold email to sole traders needs consent under ICO guidance (search-snippet only).\n- UK local numbers need a UK address on Twilio (https://www.twilio.com/en-us/guidelines/gb/regulatory), so the UK diaspora niche needs a UK entity or address, or the customer's own number.\n\n8. Counter-evidence on retention the researcher did not report: Upfirst found 85% of 80 owners who tried an AI receptionist still use one (small vendor sample, same URL as item 3). This cuts against the \"weak retention\" reading, though it says nothing about retention with a small unknown vendor.\n\n9. Not confirmed: several marketing blogs say Google's AI now phones businesses on behalf of consumers and that I/O 2026 announced agentic booking for local services (e.g. https://freistyle.ai/blog/google-ai-calling-your-business). I found no Google source. If true, it changes what a receptionist has to handle.",
+ "overall_notes": "The researcher's numbers are mostly accurate: of 53 checks, 37 verified, 12 partly verified, 2 wrong and 2 could not be verified. The bearish conclusion stands, and the gaps I found make it more bearish, not less.\n\nThe two errors:\n- UK local numbers: Twilio requires a UK address for UK local and national numbers; only mobile and toll-free accept an address anywhere.\n- RingCentral: its AI Receptionist has a public price ($49/month standalone, 100 minutes) and does not require a RingCentral phone plan.\n\nThe three gaps that matter most for the decision:\n- Payments: Polar's acceptable-use policy prohibits telecommunication services and human services, so both merchant-of-record routes open to Pakistan list this product category as prohibited or doubtful. Written approval is needed before any build.\n- The proposed wedge: Urdu-English AI receptionists already exist (Awaaz in Lahore, CallSphere, Retell's Urdu offering, many Fiverr sellers), and I found no demand data for diaspora-run businesses.\n- Problem size: the 44-47% \"not answered\" figures are the high end. CallRail's own data says 28% on average and 14% for home services, and solo operators report the fewest missed calls.\n\nHow I checked: I opened every cited URL that would load. Most pages were read through a fetch tool that uses a small summarising model, the same limitation the researcher noted; only the Polar policy text was read directly. Six pages returned 403 (advocacy.sba.gov page and PDF, wsgr.com, the Twilio help-center article, businesswire.com, ico.org.uk); claims resting on those are marked search-snippet only. Reddit and G2 were not attempted. All sources are dated 2025-2026 except the 2024 FCC and Cartesia items.\n\nStill open after my checks: whether Twilio, Telnyx or Retell accept a Pakistan-based account; whether a missed-call text-back needs TCPA consent; the current Yelp Receptionist price; and real churn for small independent vendors."
+}

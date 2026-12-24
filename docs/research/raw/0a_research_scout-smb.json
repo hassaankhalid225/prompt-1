@@ -1,0 +1,293 @@
+{
+ "ideas": [
+  {
+   "name": "TradeQuote (working name) — fair-priced, offline-first estimate-to-invoice app for solo trades contractors",
+   "one_line": "A phone-first estimate → signature → invoice app for handymen, painters, remodelers and other 1–5 person trades, priced as one flat low tier with unlimited documents, permanent read access to your own records, and optional voice/photo-to-estimate.",
+   "target_user": "Solo and 1–5 person trades businesses (handyman, painting, remodeling, landscaping, cleaning, electrical, plumbing) in the US, Canada, UK and Australia who write estimates on site from a phone. Today they use Joist, Invoice Simple, Invoice2go, a generic invoice-maker app, or Word/paper templates. US scale reference: 2,875,590 nonemployer construction establishments in 2022 (Census).",
+   "painful_problem": "The app these users standardised on (Joist) went from free to paid, then raised prices several times, capped the entry plan at 5 documents a month, and moved features such as reports up to dearer tiers. Recent App Store reviewers also describe losing access to their past invoices after cancelling, crashes and lost work with no autosave, weak offline behaviour, upsell pop-ups and no human support. The next step up (Jobber, Housecall Pro, Tradify) costs roughly $29–$79+ per month and is scheduling/dispatch software a one-person operator does not need. Generic invoice makers charge $15–$45 per month for unlimited invoices and are not built around estimates, deposits, change orders or job photos.",
+   "demand_evidence": [
+    {
+     "claim": "Joist's iOS app is estimated at about $500K monthly in-app revenue for October 2026 (third-party modelled estimate, not company-reported). Listed in-app prices: Basics $9.99/mo, Pro $16.99/mo, Elite $31.99/mo, Run $99.99/mo.",
+     "url": "https://adapty.io/paywall-library/joist-app-for-contractors/",
+     "source_name": "Adapty Paywall Library — Joist",
+     "how_seen": "page-read",
+     "source_type": "independent data",
+     "source_date": "Page updated 2026-12-19; estimate for October 2026"
+    },
+    {
+     "claim": "'Invoice Maker ▸ Estimate App' by GetPaid Inc. is estimated at $500K (page header) to about $800K (body text, for September 2026) monthly in-app revenue; the two figures on the same page conflict. It sells weekly plans at $4.99–$9.99 and monthly plans at $9.99–$17.99.",
+     "url": "https://adapty.io/paywall-library/invoice-maker-estimate-app-2/",
+     "source_name": "Adapty Paywall Library — Invoice Maker ▸ Estimate App",
+     "how_seen": "page-read",
+     "source_type": "independent data",
+     "source_date": "Page updated 2026-12-19; estimate for September 2026"
+    },
+    {
+     "claim": "Invoice2go's iOS app is estimated at about $1M monthly in-app revenue for September 2026 (modelled estimate).",
+     "url": "https://adapty.io/paywall-library/invoice2go/",
+     "source_name": "Adapty Paywall Library — Invoice2go",
+     "how_seen": "page-read",
+     "source_type": "independent data",
+     "source_date": "Page updated 2026-12-19; estimate for September 2026"
+    },
+    {
+     "claim": "Joist's own pricing page states its free plan is no longer available (14-day trial instead) and lists Basics, Pro ($17/mo monthly, $14.17/mo annual), Elite ($32/mo, $26.67 annual) and a new Run tier ($100/mo list). Basics is capped at 5 documents per month. The Basics monthly price was displayed ambiguously ($12 and $10 both appear; the App Store lists $9.99).",
+     "url": "https://www.joist.com/pricing/",
+     "source_name": "Joist pricing page",
+     "how_seen": "page-read",
+     "source_type": "official docs",
+     "source_date": "Read 2026-12-24"
+    },
+    {
+     "claim": "A pricing tracker recorded Joist raising Basics from $8 to $10/mo (+25%) and Pro from $15 to $16/mo between 23 and 30 March 2026, then Pro to $17/mo on 2 July 2026.",
+     "url": "https://pricingsaas.com/companies/joist/diffs/2026W14",
+     "source_name": "PricingSaaS — Joist pricing diffs",
+     "how_seen": "page-read",
+     "source_type": "independent data",
+     "source_date": "2026-03-31 (later entries 2026-04-02 and 2026-07-02)"
+    },
+    {
+     "claim": "In the 150 most recent written US App Store reviews of Joist (20 Mar 2025 – 21 Dec 2026, Apple's public review feed), 62 were 1–3 stars and 50 of those matched price/fee/subscription keywords (coarse keyword match; includes some payment-processing complaints). Paraphrased themes: repeated price rises after it stopped being free, features moved to the Elite tier, the 5-documents cap, past invoices unreadable after cancelling, crashes and lost work, no human support. The app still holds 4.7 from about 15K ratings overall.",
+     "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=592163563/sortby=mostrecent/json",
+     "source_name": "Apple App Store customer reviews feed — Joist (pages 1–3)",
+     "how_seen": "page-read",
+     "source_type": "user review or forum",
+     "source_date": "Reviews dated 2025-03-20 to 2026-12-21"
+    },
+    {
+     "claim": "A competitor's write-up dates Joist's changes: free Basics became $8/mo in Q3 2024, Pro went $14→$15 in Q3 2025, Basics $8→$10 and Pro $15→$16 in March 2026, Pro →$17 in Q2 2026; one login per account, so no team access.",
+     "url": "https://www.getonecrew.com/post/joist-pricing",
+     "source_name": "OneCrew blog — Joist pricing",
+     "how_seen": "page-read",
+     "source_type": "news or analysis",
+     "source_date": "Updated 2026-11-16"
+    },
+    {
+     "claim": "RevenueCat's 2026 report (115,000+ apps, $16B+ revenue): Business apps have the highest median download-to-trial rate (9.1%), 2.6% download-to-paid, about $35.48 median realised value per payer after one year, about 40% six-month retention on monthly plans and about 40% first annual renewal (highest of any category). But median time to $1K monthly revenue is 113 days (slowest), and only 14.7% of new Business apps reach $1K/month within two years (1.6% reach $10K).",
+     "url": "https://www.revenuecat.com/state-of-subscription-apps-2026-business",
+     "source_name": "RevenueCat State of Subscription Apps 2026 — Business",
+     "how_seen": "page-read",
+     "source_type": "independent data",
+     "source_date": "2026 edition (covered by 9to5Mac on 2026-03-04)"
+    },
+    {
+     "claim": "The US had 2,875,590 nonemployer (no-employee) construction establishments in 2022, 9.6% of all nonemployer businesses, with $238.0B in receipts.",
+     "url": "https://www.census.gov/library/stories/2025/05/smallest-businesses.html",
+     "source_name": "US Census Bureau",
+     "how_seen": "page-read",
+     "source_type": "independent data",
+     "source_date": "2025-05-06 (2022 data)"
+    },
+    {
+     "claim": "Invoice Simple's App Store listing shows a 4.9 rating from 123K ratings and says hundreds of thousands of small businesses rely on it (vendor wording).",
+     "url": "https://apps.apple.com/us/app/id694831622",
+     "source_name": "Apple App Store — Invoice Simple",
+     "how_seen": "page-read",
+     "source_type": "vendor claim",
+     "source_date": "Read 2026-12-24"
+    }
+   ],
+   "who_pays_and_how_much": "Solo contractors already pay monthly for this job. Joist: Basics about $10–12/mo (5 documents), Pro $17/mo, Elite $32/mo, Run $100/mo list — https://www.joist.com/pricing/ . Invoice Simple: Essentials $6.99/mo (3 invoices/mo), Plus $14.99/mo (10), Premium $21.99/mo unlimited; annual $69.99/$149.99/$219.99 — official page https://www.invoicesimple.com/pricing returned 403 to me, prices read from https://apps.apple.com/us/app/id694831622 . Invoice2go: Starter (30 invoices/yr), Professional (100/yr), Premium (unlimited); the official page https://invoice.2go.com/pricing/ showed limits but no amounts in the text I could read; in-app prices listed elsewhere are $7.99, $11.95 and $44.95. Jobber: Core $49/mo shown, $29/mo on annual billing after a 12-month promo; Connect $99 and Grow $149 annual; extra users $29/mo — https://www.getjobber.com/pricing/ (the page shows two prices per plan without clear labels; this is my reading plus its FAQ). Housecall Pro: Basic $79/mo monthly or $59/mo annual for 1 user; Essentials $189/$149; Max $329/$299 — https://www.housecallpro.com/pricing/ . Tradify: $47/$51/$61 per user per month — https://www.tradifyhq.com/pricing .",
+   "competitors": [
+    {
+     "name": "Joist",
+     "price": "Basics about $10–12/mo (5 docs/mo; $8.34/mo annual), Pro $17/mo ($14.17 annual), Elite $32/mo ($26.67 annual), Run $100/mo list ($58.33 annual intro). No free plan; 14-day trial. AI Receptionist add-on $49/mo.",
+     "pricing_url": "https://www.joist.com/pricing/",
+     "strengths": "Category default for US contractors; 4.7 from ~15K App Store ratings; estimate→invoice flow, client payments, homeowner financing, QuickBooks sync.",
+     "weaknesses": "Repeated price rises and tier reshuffles; 5-document cap on entry plan; one login per account; reviewers report record lock-out after cancelling, crashes and lost work, no phone support."
+    },
+    {
+     "name": "Invoice Simple",
+     "price": "Essentials $6.99/mo (3 invoices/mo), Plus $14.99/mo (10/mo), Premium $21.99/mo unlimited; annual $69.99/$149.99/$219.99 (App Store listing).",
+     "pricing_url": "https://www.invoicesimple.com/pricing",
+     "strengths": "Huge install base (4.9 from 123K ratings); very simple; strong store ranking.",
+     "weaknesses": "Hard monthly invoice caps on cheaper plans; generic, not built for trades (no change orders, price book or job photos workflow)."
+    },
+    {
+     "name": "Invoice2go (a BILL company)",
+     "price": "Starter (30 invoices/year), Professional (100/year), Premium (unlimited). In-app prices listed as $7.99, $11.95 and $44.95; third-party sites give $7.99/$11.99/$44.99 per month (official page showed no amounts in the text I could read).",
+     "pricing_url": "https://invoice.2go.com/pricing/",
+     "strengths": "Well-known brand, ~56K App Store ratings, card payments and banking built in, estimated ~$1M/month in-app revenue.",
+     "weaknesses": "Unlimited invoicing only on the ~$45/mo tier; annual invoice caps; card required for trial."
+    },
+    {
+     "name": "Invoice Maker ▸ Estimate App (GetPaid Inc.)",
+     "price": "Weekly plans $4.99–$9.99; monthly $9.99 (Plus) and $17.99 (Premium), per in-app purchase list.",
+     "pricing_url": "https://adapty.io/paywall-library/invoice-maker-estimate-app-2/",
+     "strengths": "Estimated $500K–$800K/month in-app revenue; 4.8 from ~37K ratings; aggressive store acquisition.",
+     "weaknesses": "Weekly billing is expensive over a year ($4.99/week is about $260/year); generic invoice maker rather than a trades workflow."
+    },
+    {
+     "name": "Jobber",
+     "price": "Core $49/mo shown ($29/mo annual after promo), Connect $99/mo annual, Grow $149/mo annual, extra users $29/mo; 14-day trial, no free plan.",
+     "pricing_url": "https://www.getjobber.com/pricing/",
+     "strengths": "Full field-service suite: scheduling, dispatch, client hub, payments, automations.",
+     "weaknesses": "Priced and scoped for crews; overkill and costly for a one-person business; per-user add-on costs."
+    },
+    {
+     "name": "Housecall Pro",
+     "price": "Basic $79/mo ($59 annual) 1 user; Essentials $189/mo ($149 annual) 5 users; Max $329/mo ($299 annual) 8 users.",
+     "pricing_url": "https://www.housecallpro.com/pricing/",
+     "strengths": "Deep home-service feature set, dispatch, online booking, payments.",
+     "weaknesses": "Entry price is 5–8x what a solo contractor pays for an invoice app."
+    },
+    {
+     "name": "Tradify",
+     "price": "Lite $47, Pro $51, Plus $61 per user per month (USD); 14-day trial.",
+     "pricing_url": "https://www.tradifyhq.com/pricing",
+     "strengths": "Strong in UK/AU/NZ trades; job tracking, quoting, timesheets.",
+     "weaknesses": "Per-user pricing well above a simple estimate/invoice app."
+    },
+    {
+     "name": "Handoff (AI estimating)",
+     "price": "From $149/mo (Flex plan with 50 AI credits) per GetApp/Software Advice listings — search-snippet only, not confirmed on vendor site.",
+     "pricing_url": "https://www.getapp.com/construction-software/a/handoff/",
+     "strengths": "AI estimates from voice, photos and drawings; venture funded.",
+     "weaknesses": "Priced for remodeling firms, far above a solo budget."
+    }
+   ],
+   "how_it_earns": "Proposed (my suggestion, not tested): 14-day full trial, then a free tier of 3 documents a month with permanent read and export access to everything already created. Solo plan about $7.99/month or $59.99/year with unlimited estimates and invoices, logo, e-signature, photos and deposits. Crew plan about $14.99/month for up to 3 logins. Voice/photo-to-estimate included with a monthly fair-use allowance on paid plans. Sold through App Store and Google Play subscriptions, with a web checkout through a merchant of record for desktop sign-ups. The app does not process customer payments: contractors attach their own payment link, bank details or QR code, so there is no money transmission.",
+   "first_100_users": "1) Store search: build listing pages and screenshots around long-tail terms by trade (painter estimate, handyman invoice, landscaping quote) rather than the head term 'invoice maker'. 2) Comparison and switching pages on the website ('Joist pricing', 'Joist alternative') with a real import of Joist client and item exports. 3) Free web tools as search magnets: one estimate template generator per trade that outputs a PDF and invites install. 4) Short phone-recorded demos on YouTube Shorts, TikTok and Instagram Reels showing a spoken job description becoming an estimate. 5) Helpful, non-promotional answers in contractor communities (Facebook groups for handymen and painters, ContractorTalk, trade subreddits) and a founder offer of free lifetime Solo for the first 100 in exchange for feedback. 6) Spanish interface from day one for Spanish-speaking US contractors. All of this can be done from Pakistan with no ad budget; expect it to be slow (see RevenueCat's 113-day median to $1K/month).",
+   "legal_platform_risk": "Low if the app never holds or moves client money. Main points: (a) invoice and tax formats differ by country — start with US/Canada/UK/Australia and avoid EU countries with mandatory structured e-invoicing; (b) in-app subscriptions must use Apple/Google billing inside the mobile apps; (c) client names, addresses and job photos are personal data, so a privacy policy, deletion and export are needed (GDPR/CCPA basics); (d) drawn or typed signatures are a simple e-signature — say so plainly and do not market it as a legal guarantee; (e) comparative pages about Joist must stay factual and competitor brand names should stay out of store metadata; (f) AI estimate features add per-use model cost and must be labelled as drafts the contractor checks. No scraping and no dependence on a third-party platform that bans tools.",
+   "build_difficulty": "Easy: clients, price-book items, estimates, invoices, deposits, PDF output, signature capture, photos, sharing by SMS/WhatsApp/email, store subscriptions. Medium: offline-first storage with reliable sync and autosave (the incumbent's visible weak spot), a client-facing web link to view/approve/sign, tax and multi-currency settings, email deliverability, import from Joist exports. Hard: voice/photo-to-estimate that is accurate enough against the contractor's own price book, and winning store ranking against apps with 15K–123K ratings. Rough size for a Flutter + Supabase team of two: 8–12 weeks to a solid MVP, 4–5 months including AI drafting, web approval link and import.",
+   "retention_pattern": "Opened several times a week in the working season: once per estimate, again to convert to an invoice, again to chase payment. Client and job history accumulates, which makes switching painful (Joist reviewers describe 4–10 years of use before leaving over price). Benchmarks for the store 'Business' category: about 40% six-month retention on monthly plans and about 40% first annual renewal, the highest of any category (RevenueCat 2026). Churn drivers to expect: seasonal trades, people who write fewer than 5 documents a month, and business closures.",
+   "competitor_gap": "1) Unlimited documents at a solo price: Joist needs $17/mo, Invoice Simple $21.99/mo, Invoice2go about $45/mo for unlimited. 2) Trust terms incumbents have broken: a published price-lock for existing subscribers and permanent read/export access to your own records after cancelling. 3) Reliability: true offline mode and autosave. 4) No upsell pop-ups. 5) Voice-to-estimate at a solo price, where the dedicated AI estimator starts around $149/mo. 6) Proper multi-language support, starting with Spanish.",
+   "reach_from_pakistan": "Reach: yes — acquisition is store search, website search and short video, none of which needs a local presence; support can be chat/email in English, though US evening hours fall overnight in Pakistan. Getting paid: Google Play lists Pakistan as supported for both developer and merchant registration, paid out in USD or EUR (https://support.google.com/googleplay/android-developer/answer/9306917). Paddle's official list of unsupported seller countries does not include Pakistan (https://www.paddle.com/help/start/intro-to-paddle/which-countries-are-supported-by-paddle), though some 2026 blog posts claim approvals for Pakistani sellers are inconsistent — not confirmed. Polar's docs list Pakistan among payout countries via Stripe Connect Express (https://polar.sh/docs/merchant-of-record/supported-countries). Apple App Store payouts to a Pakistan bank account were not checked in this research.",
+   "honest_weak_points": "This is the most crowded shelf in the Business category: incumbents with 15K–123K ratings and paid acquisition budgets, plus a 2026 wave of small 'Joist alternative' products, some advertising free unlimited plans (seen in search results only). Only 14.7% of new Business-category apps reach $1K/month within two years. All revenue figures here are third-party modelled estimates and one source contradicts itself ($500K vs $800K). Joist still rates 4.7 overall, so the angry reviewers are a minority. Contractors increasingly expect built-in card payments and financing, which a Pakistan-based company cannot easily offer without becoming a payments platform; relying on the contractor's own payment link is weaker and less sticky. A price-led position caps revenue per user at roughly $60–$120 a year, so volume is required. Reddit could not be read in this environment, so pain evidence rests on App Store reviews rather than forum threads."
+  },
+  {
+   "name": "ShelfCount (working name) — simple photo-and-barcode inventory app with a fair middle tier for micro-businesses",
+   "one_line": "A visual inventory app (photos, folders/locations, QR and barcode labels, low-stock alerts, check-in/out) for businesses with a few hundred to a few thousand items, priced between 'free for 100 items' and the $288–$1,430+ a year that the category leader now charges, with a written price-lock and full export.",
+   "target_user": "Owner-operated and small-team businesses that hold stock or equipment but do not run it through a point-of-sale system: home stagers, salons, event and rental companies, contractors tracking tools and materials, craft sellers and home bakers, small stockrooms, schools, churches and IT closets. These exact user types appear in Sortly's low-star reviews. Typical size: 1–5 people, 100–5,000 items.",
+   "painful_problem": "Sortly's free plan stops at 100 items and one user. The next step lists at $49/month ($24/month in the first year only), and Sortly's own terms cut the discount from 50% to 20% after year one. Long-time customers report renewal notices of two to four times their previous bill with two to four weeks' warning, after years of entering data and photos. Most small operators otherwise stay on spreadsheets and paper. There is little between a free hobby tier and business tools at $24–$99+ a month.",
+   "demand_evidence": [
+    {
+     "claim": "Sortly's pricing page: Free = 100 items, 1 user. Advanced $24/mo first year (list $49), 500 items, 2 users, billed $288/yr. Ultra $74/mo (list $149), 2,000 items, 5 users, billed $888/yr. Premium $149/mo (list $299), 5,000 items, 8 users, billed $1,788/yr. The 50% discount applies to the first year only; after that a 20% discount applies to yearly plans.",
+     "url": "https://www.sortly.com/pricing/",
+     "source_name": "Sortly pricing page",
+     "how_seen": "page-read",
+     "source_type": "official docs",
+     "source_date": "Read 2026-12-24"
+    },
+    {
+     "claim": "In the 150 most recent written US App Store reviews of Sortly (24 Mar 2020 – 8 Sep 2026), 111 were 1–3 stars and 82 of those matched pricing keywords (coarse match). Paraphrased examples: a three-year customer told their annual rate would go from $468 to $1,428 (Sep 2025); a 5–6 year Ultra customer notified of a jump from $1,180 to about $2,800 a year (Aug 2025); a small business whose contract went from about $2,000 to almost $9,000 a year (Jul 2025); another moved from under $500 to a $5,376 notice (Oct 2024). Written reviews skew negative; the overall rating is 4.7.",
+     "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=529353551/sortby=mostrecent/json",
+     "source_name": "Apple App Store customer reviews feed — Sortly (pages 1–3)",
+     "how_seen": "page-read",
+     "source_type": "user review or forum",
+     "source_date": "Reviews dated 2020-03-24 to 2026-09-08"
+    },
+    {
+     "claim": "Sortly's App Store listing says it is trusted by over 20,000 businesses; 4.7 rating from 9.6K ratings; in-app purchases listed at $4.99, $47.99, $49.99 and $449.99.",
+     "url": "https://apps.apple.com/us/app/sortly-inventory-simplified/id529353551",
+     "source_name": "Apple App Store — Sortly",
+     "how_seen": "page-read",
+     "source_type": "vendor claim",
+     "source_date": "Read 2026-12-24"
+    },
+    {
+     "claim": "GetLatka estimates Sortly's revenue at $1.7M (Dec 2023) and $3.1M (Oct 2024) with a team of 38; these are GetLatka estimates, not company-reported. A separate Built In page reportedly cites founder-announced $10M ARR — seen in a search snippet only and not verified.",
+     "url": "https://getlatka.com/companies/sortly",
+     "source_name": "GetLatka — Sortly",
+     "how_seen": "page-read",
+     "source_type": "independent data",
+     "source_date": "Latest data point October 2024"
+    },
+    {
+     "claim": "A competitor's analysis computes Sortly's year-two yearly bills from Sortly's published terms: Advanced $288 → $470.40, Ultra $888 → $1,430.40, Premium $1,788 → $2,870.40. The Ultra figure matches the roughly $1,428 renewals several reviewers report.",
+     "url": "https://www.shelf.nu/blog/sortly-pricing",
+     "source_name": "Shelf.nu blog — Sortly pricing in 2026",
+     "how_seen": "page-read",
+     "source_type": "news or analysis",
+     "source_date": "2026-10-05"
+    },
+    {
+     "claim": "A vendor-commissioned survey of 400 operations respondents (March 2026, inFlow with OvationMR) found 85% use spreadsheets to track inventory, 52.5% use spreadsheets only, and 11.5% use software only. The sample includes large companies, not only small ones.",
+     "url": "https://inflowinventory.com/blog/state-of-inventory-management-2026",
+     "source_name": "inFlow — State of Inventory Management 2026",
+     "how_seen": "page-read",
+     "source_type": "vendor claim",
+     "source_date": "Survey March 2026; page updated 2026-11-25"
+    },
+    {
+     "claim": "BoxHero, a lower-priced rival, says it is trusted by over 300,000 users and charges $24 per team per month ($288/yr) for 3 members and 1,000 items, with a free 1-user, 100-item plan.",
+     "url": "https://www.boxhero.io/pricing",
+     "source_name": "BoxHero pricing page",
+     "how_seen": "page-read",
+     "source_type": "vendor claim",
+     "source_date": "Read 2026-12-24"
+    },
+    {
+     "claim": "Sortly's iOS in-app revenue is estimated at only $5K (page header) to about $50K (body text, September 2026) a month — the page contradicts itself. Either way it is small next to the company-level estimates, which suggests most buyers pay on the web, not in the app.",
+     "url": "https://adapty.io/paywall-library/sortly/",
+     "source_name": "Adapty Paywall Library — Sortly",
+     "how_seen": "page-read",
+     "source_type": "independent data",
+     "source_date": "Page updated 2026-12-19"
+    },
+    {
+     "claim": "Capterra buyer data reportedly shows about 34% of small and midsize businesses rely on manual methods for inventory and another 24% on spreadsheets.",
+     "url": "https://www.capterra.com/resources/inventory-management-excel/",
+     "source_name": "Capterra",
+     "how_seen": "search-snippet only",
+     "source_type": "independent data",
+     "source_date": "unknown"
+    }
+   ],
+   "who_pays_and_how_much": "Sortly: Advanced $49/mo list ($288 first year), Ultra $149/mo list ($888 first year), Premium $299/mo list ($1,788 first year) — https://www.sortly.com/pricing/ . BoxHero: Business $24/team/month ($288/yr), extra member $5/mo, extra 1,000 items $10/mo — https://www.boxhero.io/pricing . inFlow: Stockroom $69/mo, Lite $99/mo, Core $299/mo (billed annually) — https://www.inflowinventory.com/software-pricing . Zoho Inventory: free plan (50 orders, 1 user), Standard $29/mo, Premium $79/mo (billed annually) — https://www.zoho.com/us/inventory/pricing/ . Shelf.nu: free personal plan, Plus $34/mo or $190/yr, Team $67/mo or $370/yr (the page shows two sets of figures) — https://www.shelf.nu/pricing . Inventory Now: Basic $13.99/mo, Pro $29.99/mo, yearly $119.99/$239.99 — https://apps.apple.com/us/app/id313140115 .",
+   "competitors": [
+    {
+     "name": "Sortly",
+     "price": "Free (100 items, 1 user). Advanced $49/mo list, $24/mo first year (500 items, 2 users). Ultra $149/mo list, $74 first year (2,000 items, 5 users). Premium $299/mo list, $149 first year (5,000 items, 8 users). Enterprise by quote.",
+     "pricing_url": "https://www.sortly.com/pricing/",
+     "strengths": "Best-known visual inventory app; 4.7 from 9.6K ratings; polished photo-first design, QR/barcode labels, claims 20,000+ businesses.",
+     "weaknesses": "Item-count pricing with steep steps; first-year discount drops from 50% to 20%; many reviewers report 2–4x renewal jumps; nothing between free and about $288 a year."
+    },
+    {
+     "name": "BoxHero",
+     "price": "Free personal plan (1 member, 100 items, 30-day history). Business $24/team/month ($288/yr) for 3 members, 1,000 items, 3 locations; +$5/member, +$10 per 1,000 items per month.",
+     "pricing_url": "https://www.boxhero.io/pricing",
+     "strengths": "Clean product, transparent add-on pricing, claims 300,000+ users, 30-day trial without card.",
+     "weaknesses": "No cheap single-user paid tier; item add-ons raise the bill for large catalogues."
+    },
+    {
+     "name": "inFlow",
+     "price": "Stockroom $69/mo; Inventory Lite $99, Core $299, Pro $499, Max $699 per month billed annually; $499 onboarding package on most tiers.",
+     "pricing_url": "https://www.inflowinventory.com/software-pricing",
+     "strengths": "Full purchasing, sales orders and barcode workflows for product businesses.",
+     "weaknesses": "Far too expensive and heavy for a micro-business; no free plan."
+    },
+    {
+     "name": "Zoho Inventory",
+     "price": "Free (50 orders/month, 1 user, 1 location); Standard $29, Premium $79, Plus $129, Enterprise $249 per month billed annually.",
+     "pricing_url": "https://www.zoho.com/us/inventory/pricing/",
+     "strengths": "Real free plan; order management and e-commerce integrations; Zoho ecosystem.",
+     "weaknesses": "Built around sales orders and channels, not simple photo-and-location stock; steeper learning curve."
+    },
+    {
+     "name": "Shelf.nu",
+     "price": "Personal free (unlimited assets, 1 user, 3 custom fields); Plus $34/mo or $190/yr; Team $67/mo or $370/yr (page shows conflicting figures).",
+     "pricing_url": "https://www.shelf.nu/pricing",
+     "strengths": "Generous free tier with unlimited assets; open-source; bookings and custody for equipment.",
+     "weaknesses": "Asset-tracking focus (equipment custody) rather than consumable stock quantities; team features start at $370/yr."
+    },
+    {
+     "name": "Inventory Now",
+     "price": "Basic $13.99/mo or $119.99/yr; Pro $29.99/mo or $239.99/yr (App Store in-app purchases).",
+     "pricing_url": "https://apps.apple.com/us/app/id313140115",
+     "strengths": "Simple app aimed at small resellers; 4.7 rating.",
+     "weaknesses": "Small (698 ratings); Adapty's estimate of under $1K/month in-app revenue was seen in a search snippet only."
+    }
+   ],
+   "how_it_earns": "Proposed (my suggestion, not tested): free up to 100 items on one device. Solo about $6.99/month or $59/year for one user and up to 2,000 items. Team about $19/month or $179/year for 5 users and 10,000 items, extra users about $4/month. A written promise that an existing subscriber's price never rises by more than a small fixed percentage a year, and that export stays free forever. Sold through App Store and Google Play subscriptions and a web checkout via a merchant of record, since evidence suggests inventory buyers often purchase on the web. No payments, lending or regulated data involved.",
+   "first_100_users": "1) Search pages aimed at people already shopping for a replacement ('Sortly pricing', 'Sortly alternative', 'Sortly renewal price'), backed by a working importer for Sortly's export file. 2) Store listings and landing pages per use case named in the reviews: home staging inventory, salon product stock, tool and equipment tracking, craft supplies, event rental stock. 3) Free Google Sheets inventory templates that carry a one-click import into the app. 4) Short how-to videos (labelling a stockroom with QR codes from a phone). 5) Helpful answers in small-business, home-staging, event-rental and maker communities on Facebook and forums. 6) Product Hunt launch and a founder offer to the first 100 teams (free year for feedback and a testimonial). 7) Usability testing with local shops in Pakistan to harden the scanning and offline flows, without expecting them to pay.",
+   "legal_platform_risk": "Low. No payments, health, lending or regulated records. No scraping and no dependence on another company's platform; barcode and QR scanning run on the device camera. Things to handle: ordinary privacy duties for business data and staff accounts (GDPR/CCPA basics), backups and a clear data-loss policy because customers rely on it as their record, store billing rules for in-app subscriptions, and keeping competitor names out of store metadata while keeping comparison pages factual. The price-lock promise becomes a commitment that must be honoured.",
+   "build_difficulty": "Easy: items with photos, folders/locations, tags, custom fields, camera barcode/QR scanning, label PDF sheets, CSV import/export, low-stock push alerts, per-team data isolation with Supabase row-level security. Medium: offline-first operation with safe sync (model stock changes as an append-only movement log so two phones cannot overwrite each other's counts), image compression and upload queue, roles and activity history, a fast web table view. Hard: migrating large Sortly exports including photos, supporting the variety of Bluetooth scanners and label printers, and keeping big catalogues fast. Photo storage and bandwidth are the main running cost. Rough size for a Flutter + Supabase team of two: 10–12 weeks to MVP, about 4 months with import, team roles and web dashboard.",
+   "retention_pattern": "Opened daily or weekly whenever stock moves, plus periodic counts. It becomes the record of what the business owns and where, built up over months of data entry, so switching cost is high — Sortly reviewers describe staying 3–6 years and leaving only when the bill multiplied. Store-category benchmark: about 40% six-month retention on monthly plans and about 40% first annual renewal for Business apps (RevenueCat 2026). Risks: free-tier users who never pass 100 items, and household users who are vocal but rarely pay business prices.",
+   "competitor_gap": "1) The missing middle: a paid single-user plan for a few thousand items at well under $10 a month; Sortly jumps from free to $288+ a year and BoxHero's only paid plan is $288 a year. 2) Pricing trust: a published price-lock and free export, aimed directly at the renewal-shock complaints. 3) Offline-first reliability on phones and tablets. 4) Ready-made setups for the niches that show up in the complaints (staging, salon, tools, crafts, rentals). 5) A one-step import from Sortly. The gap is real but narrower against BoxHero and Shelf.nu, which already undercut Sortly.",
+   "reach_from_pakistan": "Reach: yes — buyers find these tools by searching stores and the web, so no local sales team is needed; English chat/email support is enough to start. Because much of the buying appears to happen on the web rather than in-app, the website and search content matter as much as store listings. Getting paid: same position as the first idea — Google Play supports merchant registration in Pakistan (https://support.google.com/googleplay/android-developer/answer/9306917); Paddle's official unsupported-country list does not include Pakistan (https://www.paddle.com/help/start/intro-to-paddle/which-countries-are-supported-by-paddle), with unconfirmed blog reports of inconsistent approvals; Polar lists Pakistan as a payout country (https://polar.sh/docs/merchant-of-record/supported-countries). Apple payouts to Pakistan were not checked.",
+   "honest_weak_points": "The market is horizontal, with no single community to work, so zero-budget growth depends on search and will be slow. BoxHero, Shelf.nu and Zoho's free plan already serve part of the gap. Measured in-app revenue for inventory apps is modest (Sortly's iOS estimate is $5K–$50K a month and self-contradictory), far below invoice apps, so the App Store alone will not carry this. Sortly's revenue figures are third-party estimates that disagree widely ($3.1M vs an unverified $10M claim). I found no revenue-verified indie inventory app to copy. Many of the loudest price complaints come from home users who will not pay business prices. A sync bug that loses stock counts would destroy trust. A cheap-and-fair position limits revenue per customer, and photo storage costs grow with success. The spreadsheet survey is vendor-commissioned and not limited to small firms."
+  }
+ ],
+ "notes": "Selection: I compared about ten angles and kept the two with the most checkable evidence that people already pay and that the leading product is pushing customers away on price. Both sit in the app stores' Business category, need no payments handling, no scraping and no third-party platform permission.\n\nConsidered and not chosen:\n- Tutor / music-teacher studio management. Real paid products exist: My Music Staff and TutorBird are each $16.95/month plus $4.95 per extra teacher (https://www.mymusicstaff.com/pricing/, https://www.tutorbird.com/pricing/), Teachworks from $16.49/month plus $0.35 per student lesson (https://teachworks.com/pricing — the page shows two conflicting price sets), TutorCruncher from $30/month plus fees (https://tutorcruncher.com/pricing/). My Music Staff's help centre reportedly says it has no dedicated mobile app (search snippet only; the article body did not load). I dropped it because the paying base looks small (US: about 208,400 tutor jobs in 2025, about 12% self-employed — https://www.bls.gov/ooh/education-training-and-library/tutors.htm), the leader bundles a lot for $16.95, and search results show many new small entrants. It remains a reasonable third option.\n- WhatsApp ordering/catalogue for small sellers: the best-known example (Take App) is venture-backed and I found no revenue figure; not pursued.\n- Review management, appointment booking, staff scheduling: not researched in depth; set aside because of free incumbents or reliance on local sales and SMS rules.\n\nLimits of this research:\n- Reddit could not be read (the search tool refuses reddit.com and old.reddit.com returned an empty shell), and Capterra, Software Advice and one Invoice Simple page returned 403. User-pain evidence therefore comes from Apple's public review feed, which only returns written reviews and skews negative. My keyword counts are coarse.\n- Pages marked page-read were read through an automated page reader that summarises long pages; spot-check key figures before relying on them. The RevenueCat page is about 208K characters and I read the first 200K.\n- Revenue figures from Adapty and GetLatka are modelled estimates; two Adapty pages contradict themselves (header vs body text).\n- Several pricing pages were ambiguous: Joist Basics showed $12 and $10 (App Store $9.99), Jobber shows two unlabeled prices per plan, Invoice2go's page showed no amounts in the readable text, Shelf.nu and Teachworks each show two sets of figures.\n- Suggested prices under how_it_earns are my proposals, not market-tested.\n- Apple App Store payouts to Pakistan and Apple/Google commission rates were not checked. Paddle's official page does not exclude Pakistan, but third-party posts disagree about approvals in practice.\n- In both niches, 2026 search results are full of small new competitor sites, so distribution rather than building is the hard part."
+}

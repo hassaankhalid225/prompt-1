@@ -1,0 +1,184 @@
+{
+ "facts": [
+  {
+   "fact": "RevenueCat State of Subscription Apps 2026 (115,000+ apps): only 17% of new apps reached $1,000 monthly revenue within two years; 4.6% reached $10,000.",
+   "status": "confirmed",
+   "corrected_statement": "RevenueCat's own report (over 115,000 apps, more than $16 billion in revenue, data timeframe 2025) says 17.3% of newly launched apps hit $1K monthly revenue in their first 2 years (rounded to 17%, down from 19% the year before) and 4.6% hit $10K (down from 5.3%). For the Business category specifically it is lower: 14.7% hit $1K and only 1.6% hit $10K. Median time to $1K is 113 days for Business vs 58 days for all categories.",
+   "url": "https://www.revenuecat.com/state-of-subscription-apps-2026/",
+   "how_seen": "page-read",
+   "notes": "Also stated on https://www.revenuecat.com/sosa-26-insights (19% -> 17%, 5.3% -> 4.6%). RevenueCat pages carry no publication date; ppc.land article byline is March 6, 2026. The URL https://www.revenuecat.com/state-of-subscription-apps-2026-business serves the identical report page. First-party vendor data from RevenueCat's own customer base, not an independent sample."
+  },
+  {
+   "fact": "RevenueCat 2026: Business apps had the highest top-quartile revenue one year after launch: $4,554/month vs $429 across all categories.",
+   "status": "contradicted",
+   "corrected_statement": "This is a ppc.land misreading. In RevenueCat's chart 'Monthly revenue 1 year after launch by category', $4,554 is the top-10% (90th percentile) figure for GAMING, not the top quartile for Business. Business apps: median about $90/month, top quartile about $452/month, top 10% about $1,606/month. All categories: median about $72, top quartile $429, top 10% $2,574. So Business is only slightly above average at the top quartile ($452 vs $429) and below average at the top 10% ($1,606 vs $2,574). The highest top quartile is Photo & Video (about $614); the highest top 10% is Gaming ($4,554).",
+   "url": "https://www.revenuecat.com/state-of-subscription-apps-2026/",
+   "how_seen": "page-read",
+   "notes": "Read from the chart dataset embedded in the RevenueCat page (values per category as p10|p25|p50|p75|p90; Business = 7.35|22.00|89.97|451.62|1605.64; Gaming = 3.44|9.96|55.71|552.35|4554.21; All = 5.15|15.98|71.93|428.97|2574.48) and RevenueCat's own text: \"Gaming's top 10% reaches $4,554, nearly 2x the all-category top 10%\". ppc.land (https://ppc.land/the-app-middle-class-is-dying-and-revenuecats-data-shows-exactly-how-fast/, March 6, 2026) wrote that Business shows \"$4,554 at the 75th percentile\"; its other category numbers are also mislabeled ($3,614 is Photo & Video's top 10%, $1,250 is Shopping's top 10%, $822 is Travel's top 10%). Do not use the '10x Business premium' claim."
+  },
+  {
+   "fact": "RevenueCat 2026: AI apps earned ~41% more per payer in year one but retained fewer subscribers: 21.1% annual retention vs 30.7%.",
+   "status": "confirmed",
+   "corrected_statement": "RevenueCat: median realized lifetime value per payer after 1 year is $30.16 for AI apps vs $21.37 for non-AI (+41%); month one is $18.92 vs $13.59 (+39%). Subscribers retained after 12 months on annual plans: 21.1% AI vs 30.7% non-AI; on monthly plans 6.1% vs 9.5%. Median refund rate 4.2% AI vs 3.5% non-AI. RevenueCat's headline: AI apps make 41% more per payer but churn 30% faster.",
+   "url": "https://www.revenuecat.com/state-of-subscription-apps-2026/",
+   "how_seen": "page-read",
+   "notes": "Matches ppc.land (https://ppc.land/ai-apps-earn-41-more-per-user-but-churn-30-faster-revenuecat-finds/, March 14, 2026). RevenueCat's own page is inconsistent on weekly-plan retention (1.2% vs 1.7% in one place, 2.5% vs 3.4% in another); the annual and monthly figures are consistent throughout."
+  },
+  {
+   "fact": "RevenueCat 2026: Trials of 17+ days converted at 42.5% vs 25.5% for short trials.",
+   "status": "confirmed",
+   "corrected_statement": "Median trial-to-paid conversion: 17-32 day trials 42.5% (top quartile above 59.4%); trials of 4 days or less 25.5% (top quartile above 38.5%); 5-9 day trials 37.4%; 10-16 day trials 35.4%. RevenueCat summarises this as trials of 17+ days converting 70% better than short trials.",
+   "url": "https://www.revenuecat.com/state-of-subscription-apps-2026/",
+   "how_seen": "page-read",
+   "notes": "'Short trials' means 4 days or less. This is trial-to-paid conversion among users who started a trial, not download-to-paid. Correlational vendor data."
+  },
+  {
+   "fact": "freelancermap 2026 survey: finding clients is the top freelancer challenge (62%), then uncertain income (43%).",
+   "status": "confirmed",
+   "corrected_statement": "freelancermap's Freelancer-Kompass 2026: project acquisition 62%, uncertain income 43%, lack of planning certainty 28%, fluctuating income 23%, bureaucracy and admin 25%, self-marketing 23%, isolation 15%, payment delays 11%, time management 9%. The study surveyed 5,412 freelancers in total across four surveys between 17 Nov 2025 and 8 Feb 2026 (the first survey had 1,326 participants).",
+   "url": "https://www.freelancermap.com/blog/major-challenges-survey/",
+   "how_seen": "page-read",
+   "notes": "Confirmed in the primary study PDF (German): https://freelancermap.de/files/survey/freelancer-kompass-2026.pdf. Blog page was first published June 15, 2023 and last modified July 27, 2026. Important limit: this is a survey of freelancers in the German-speaking region (the PDF says only 6% of respondents live outside it) on an IT-heavy platform, run by a freelance marketplace. It is not a global or Upwork-specific sample."
+  },
+  {
+   "fact": "UpHunt (a vendor): freelancers spent about $53M on Upwork Connects for 2025 jobs, over half on jobs that never hired; clients with 80%+ hire rate hired on 63.8% of jobs vs 14.2% for clients under 20%.",
+   "status": "confirmed",
+   "corrected_statement": "UpHunt's post (published 2026-12-14) estimates about $53.3 million spent on Connects for proposals to Upwork jobs posted in 2025, of which $28.1 million (52.7%) went to jobs that closed without a hire; 61.5% of 2025 jobs never hired. In a separate set of 1,720,074 jobs (Sept 2025 to Aug 2026), jobs from clients with an 80%+ hire rate (5+ jobs posted) hired 63.8% of the time vs 14.2% for clients under 20%.",
+   "url": "https://uphunt.io/blog/upwork-connects-spend-2025-data",
+   "how_seen": "page-read",
+   "notes": "The source says what the statement says, but it is a vendor's modeled estimate, not a measured or independent figure. Method: paid proposals x 14 Connects x $0.15. The 14-Connect median comes from only 108 proposals sent by UpHunt users in one week of December 2026; at 10 Connects the total falls to $38.1M ($20.0M on no-hire jobs). Proposal counts on no-hire jobs are estimated with a ratio (0.906), boosts are excluded, and Connects that Upwork refunds on cancelled jobs are not subtracted. Based on 2,297,968 scraped public jobs. UpHunt sells a tool that scores clients, so it benefits from this framing. Cite as 'vendor estimate'."
+  },
+  {
+   "fact": "Lemon Squeezy closed to new sellers in November 2026.",
+   "status": "confirmed",
+   "corrected_statement": "Lemon Squeezy stopped accepting new users and new store sign-ups on November 16, 2026. It stops processing all transactions, including subscription renewals, on March 31, 2027. Migration tooling to Stripe Managed Payments launched December 2, 2026. Stripe Managed Payments (the suggested replacement) supports businesses based in only 35 listed locations (US, Canada, most of Europe, UK, Australia, Hong Kong, Japan, Singapore); Pakistan is not among them.",
+   "url": "https://docs.lemonsqueezy.com/migration",
+   "how_seen": "page-read",
+   "notes": "Also confirmed by the CEO's post dated November 16, 2026 (https://www.lemonsqueezy.com/blog/saying-goodbye-to-lemon-squeezy) and the homepage banner (https://www.lemonsqueezy.com/). Managed Payments country list read at https://docs.stripe.com/payments/managed-payments/eligibility."
+  },
+  {
+   "fact": "Stripe does not support businesses based in Pakistan.",
+   "status": "confirmed",
+   "corrected_statement": "Stripe's official global availability page lists the countries where a business can open a Stripe account; Pakistan is not on the list (read 2026-12-24). The nearest listed markets include United Arab Emirates, India (preview), Singapore and Malaysia. For unsupported countries Stripe only offers Stripe Treasury with stablecoins ('Payments not supported yet') and Stripe Atlas (incorporating a US company).",
+   "url": "https://stripe.com/global",
+   "how_seen": "page-read",
+   "notes": "No Stripe announcement of a Pakistan launch was found. One third-party page (learnwithhasan.com) claims Pakistan is listed; that is contradicted by Stripe's own page. A Payoneer and Stripe checkout partnership covering Pakistan was reported by Business Recorder, but that is a Payoneer product, not a Stripe merchant account (search-snippet only)."
+  },
+  {
+   "fact": "Upwork API: official help page says API is for personal/internal use, commercial use not supported, requires $25,000 lifetime earnings or spend and 90% Job Success Score.",
+   "status": "confirmed",
+   "corrected_statement": "Upwork's help article 'How to request an API key from Upwork' (last updated 2026-10-28) says: 'Upwork API is available for personal and internal use only. Commercial use isn't supported.' Requirements include at least $25,000 in lifetime earnings, spend, or a combination of both; a Job Success Score of at least 90% (freelancers and agencies); verified identity, payment method, name, address and profile photo; an account in good standing; a daily limit of 40,000 API requests; no use of the Upwork name, logo or brand colors; no sandbox or test accounts. Applicants must state whether the app is internal or public. Review takes about one week.",
+   "url": "https://support.upwork.com/hc/en-us/articles/115015857647-How-to-request-an-API-key-from-Upwork",
+   "how_seen": "page-read",
+   "notes": "The HTML page returns 403 to scripts; the article text was read through Upwork's public help-center API for the same article ID. Tension to be aware of: commercial tools (UpHunt, GigRadar, GetMany) advertise that they send proposals 'through Upwork's official API' despite the 'commercial use isn't supported' line; how they are authorised was not verified. New since October 2026: Upwork has an official MCP server for connecting AI agents to a user's own account, governed by the 'Upwork API and MCP Terms of Use' with rate limits (https://support.upwork.com/hc/en-us/articles/55446516654611-How-to-use-Upwork-with-AI-agents-through-MCP, updated 2026-10-28)."
+  },
+  {
+   "fact": "Upwork automation policy treats background polling, scraping and page-reading extensions as bots.",
+   "status": "confirmed",
+   "corrected_statement": "Upwork's article 'Use bots and other automation properly' (updated 2026-11-02) defines a bot, scraper or crawler as any script, program, browser extension, or third-party service that automatically sends requests to Upwork, collects data, or performs actions faster or more frequently than a human could. It says an extension that reads or changes Upwork pages or automates actions 'could trigger a restriction or block', and lists job alert or watcher tools that scrape or run searches, auto-refresh tools, page monitors that poll pages, macro recorders, user-script managers, and any tool that sends requests to Upwork when the tab is idle or in the background. No exceptions are granted for productivity tools. Even with an API key, scraping public or private data and spamming proposals stay off-limits, and 'background polling that resembles scraping', reusing browser session cookies or tokens, and calling website pages instead of API endpoints are listed as reasons API users get flagged. Penalty: temporary restriction or permanent block.",
+   "url": "https://support.upwork.com/hc/en-us/articles/43342677368467-Use-bots-and-other-automation-properly",
+   "how_seen": "page-read",
+   "notes": "Nuance: page-reading extensions are described as something that can trigger enforcement rather than being banned by name in every case, but the bot definition explicitly includes browser extensions that collect data, and Upwork says a tool 'created for Upwork' is not thereby allowed. Article created 2025-07-28. Read through Upwork's public help-center API (the HTML page returns 403 to scripts)."
+  }
+ ],
+ "competitor_prices": [
+  {
+   "product": "Moxie (withmoxie.com)",
+   "plans": "Starter: $12/month, or $10/month billed annually ($120/year). Pro: $25/month, or $20/month billed annually ($240/year). Teams: $40/month, or $32/month billed annually ($385/year), up to five team members. Flat price per workspace, not per seat. 14-day free trial.",
+   "pricing_url": "https://www.withmoxie.com/pricing",
+   "checked": "page-read",
+   "notes": "Read 2026-12-24. Moxie offers location-based and need-based scholarships (discounts), which matters for users in lower-income countries. No recent price increase found: third-party listings more than a year old already show Pro at $25/month (search-snippet only)."
+  },
+  {
+   "product": "HoneyBook",
+   "plans": "Monthly billing: Starter $36/month, Essentials $59/month, Premium $129/month. Annual billing as displayed today under a 'Fall savings' promotion: Starter $30/month (15% off), Essentials $38/month (35% off), Premium $83/month (35% off). Regular annual list prices per HoneyBook's own blog: Starter $29, Essentials $49, Premium $109 per month billed yearly. Monthly promo shown today: Essentials $50.15 and Premium $109.65 per month for the first 3 months. Payment fees: cards starting at 2.9% + 25 cents, bank transfer 1.5%, instant deposit 1%. Free trial on all plans; 60-day money-back guarantee.",
+   "pricing_url": "https://www.honeybook.com/pricing",
+   "checked": "page-read",
+   "notes": "Read 2026-12-24 (US version, rendered with both billing toggles). HoneyBook is only available to businesses in the US, Canada, UK and Australia; its own country form lists Pakistan among unsupported countries. Price change: the Starter/Essentials/Premium structure dates from February 2025 (https://www.honeybook.com/blog/honeybook-plans). Third-party blogs say prices rose on February 4, 2025 and that a one-year discount for existing members ended February 4, 2026 (search-snippet only, e.g. https://workspace369.com/blog/honeybook-price-increase/). The page runs frequent promotions, so displayed annual prices change often."
+  },
+  {
+   "product": "Upwex",
+   "plans": "One plan only, Flex: $7.99/month, or $89.99/year (about 6% less). Includes 50 AI credits per seat per month and every feature (job fit scoring, AI cover letters, auto-bidding, Pipedrive sync, analytics). Team seats billed per seat at the same rate. Users can connect their own OpenRouter key to remove credit limits. 7-day free trial with 20 credits, no card.",
+   "pricing_url": "https://upwex.io/pricing/",
+   "checked": "page-read",
+   "notes": "Read 2026-12-24. Credit pack prices are not shown on the page. No source found documenting earlier plan prices or a price change. Upwex is a browser extension with auto-bidding, which is the kind of tool Upwork's automation policy warns about."
+  },
+  {
+   "product": "UpHunt",
+   "plans": "Pro: $27/month, month to month, no annual price listed. Free: $0 for 7 days with everything in Pro and 20 free apply credits, no card. Done For You (agencies): quoted after a call; the comparison table on the homepage shows a 'business developer in your agency' option at $89/month with Pro included.",
+   "pricing_url": "https://uphunt.io/",
+   "checked": "page-read",
+   "notes": "Read 2026-12-24. There is no separate pricing page (uphunt.io/pricing returns 404); prices are on the homepage and https://uphunt.io/done-for-you. UpHunt says it auto-applies through the official Upwork API. Upwork Connects cost extra."
+  },
+  {
+   "product": "Bonsai (hellobonsai.com)",
+   "plans": "Per user. Basic: $15/month, or $9/month billed annually. Essentials: $25/month, or $19/month billed annually. Premium: $39/month, or $29/month billed annually. Elite: $59/month, or $49/month billed annually, 3 users minimum. Invoices, proposals, contracts and client portal start at Essentials. 7-day free trial.",
+   "pricing_url": "https://www.hellobonsai.com/pricing",
+   "checked": "page-read",
+   "notes": "Read 2026-12-24 (rendered with both toggles). Zoom announced it was acquiring Bonsai on November 5, 2025 (https://www.zoom.com/en/blog/zoom-acquires-bonsai/, search-snippet only). A third-party tracker says the top plan was cut from $79 to $49 in February 2026 (https://costbench.com/changelog/bonsai-price-decrease-2026-02/, search-snippet only, not confirmed on Bonsai's site)."
+  },
+  {
+   "product": "Dubsado",
+   "plans": "Starter: $35/month, or $335/year. Premier: $55/month, or $525/year. Add-ons: extra brand $10/month each; 3 additional users free, then 4-10 users $25/month, 11-20 users $45/month, 21-30 users $60/month. 21-day free trial with full Premier access, no card.",
+   "pricing_url": "https://www.dubsado.com/pricing",
+   "checked": "page-read",
+   "notes": "Read 2026-12-24. Recent price increase, confirmed by Dubsado: new pricing applies to new subscriptions from December 1, 2025; existing paid users keep their old pricing (https://www.dubsado.com/blog/introducing-dubsado-three-point-o, published 2025-10-15, and https://www.dubsado.com/llm-info). The earlier prices were $20 and $40 per month according to third parties, including Plutio's pricing page; Dubsado's own pages do not state the old numbers."
+  },
+  {
+   "product": "Plutio",
+   "plans": "Core: $19/month, or $190/year (9 active clients, solo only). Pro: $49/month, or $490/year (unlimited clients, 30 contributors). Max: $199/month, or $1,990/year (unlimited contributors). Add-ons: white-label $9/month on Core and Pro (included on Max); single sign-on $5/month on Pro. 7-day free trial, no card.",
+   "pricing_url": "https://www.plutio.com/pricing",
+   "checked": "page-read",
+   "notes": "Read 2026-12-24 (rendered with both toggles; yearly is 2 months free). No recent price increase found; third-party pages say legacy plans are closed to new sign-ups (search-snippet only)."
+  },
+  {
+   "product": "Bloom (bloom.io)",
+   "plans": "List prices: Starter $24/month, or $240/year ($20/month). Standard $50/month, or $480/year ($40/month). Plus $88/month, or $912/year ($76/month). Promotion shown today (50% off): monthly billing $12, $25 and $44 per month for the first 3 months; yearly billing $10, $20 and $38 per month for 12 months. Bloom adds its own processing fee on top of Stripe's: Starter 1.5% cards and 3% bank transfer; Standard 0.5% and 1%; Plus 0% and 0.5%. 7-day free trial. No free plan listed.",
+   "pricing_url": "https://bloom.io/pricing",
+   "checked": "page-read",
+   "notes": "Read 2026-12-24. List prices taken from Bloom's own machine-readable page https://bloom.io/pricing.md, promo prices from the rendered pricing page. Aimed mainly at photographers and creatives. No price-increase source found."
+  },
+  {
+   "product": "Paymo",
+   "plans": "Free: $0 (1 user, 1 client, 2 projects). Solo: $9.9/month, or $5.9/month billed annually (1 user, 3 clients, 5 projects). Plus: $15.9 per user/month, or $10.9 billed annually. Pro: $23.9 per user/month, or $16.9 billed annually. 15-day free trial.",
+   "pricing_url": "https://www.paymoapp.com/pricing/",
+   "checked": "page-read",
+   "notes": "Read 2026-12-24 (rendered; the page opens on the annual toggle). The page says paying yearly saves up to 40%. One third-party blog claims the lower figures are a first-three-months offer for new accounts; Paymo's page does not say that (search-snippet only, https://www.lilachbullock.com/paymo-pricing/). No price-increase source found."
+  },
+  {
+   "product": "GigRadar",
+   "plans": "Start: $129/month, or $99/month billed $1,188 once a year (125 credits per month, 1 freelancer profile, 7 days free). Unlimited: $499/month, $5,988/year, no annual discount (unlimited credits and profiles). Agency Lifetime: $2,497 one-time (6,000 credits that never expire, 2 profiles, extra profiles $159/month each). An AI proposal costs 2 to 11 credits depending on the model; a template proposal costs 1.25 credits.",
+   "pricing_url": "https://gigradar.io/pricing",
+   "checked": "page-read",
+   "notes": "Read 2026-12-24. Pricing changed within the last month: a competitor's review dated from a 30/11/2026 check says GigRadar's page then sold only one-time lifetime deals (START $1,697 for 4,200 credits; large $2,497 for 7,000 credits) and that an Upwork Agency Plus subscription ($20/month, paid to Upwork) is required (https://uphunt.io/blog/gigradar-pricing-2026-lifetime-deal, page-read, but written by a competitor). Treat GigRadar pricing as unstable."
+  },
+  {
+   "product": "Vollna",
+   "plans": "Essential: $39/month (5 job filters, 250 AI cover letters, 1 profile). Professional: $79/month (30 filters, 800 AI cover letters, 10 team members, API). Annual prices for these two are not shown; the page only says 'Save up to 35% with annual billing'. Auto-Bidding tiers: Auto 50 $59/month or $45/month billed yearly; Auto 150 $149 or $120; Auto 250 $230 or $185; Auto 400 $344 or $276; Auto 800+ $640 or $512. Essential add-ons: Slack and Discord alerts $10/month, webhooks and Google Sheets $10/month, API $10/month. 14-day free trial on Essential and Professional, no card.",
+   "pricing_url": "https://www.vollna.com/pricing",
+   "checked": "page-read",
+   "notes": "Read 2026-12-24. Christmas sale shown: 50% off the first month on monthly plans until December 27 ($19.50 and $39.50). The page's comparison table says auto-bidding is 'from $149' although an Auto 50 tier at $59 is listed. An aggregator lists much older, lower prices ($4, $19, $49), undated (search-snippet only); no dated price-increase source found."
+  },
+  {
+   "product": "PouncerAI",
+   "plans": "No current official pricing available. Last third-party snapshots (March to May 2026): Free with 10 proposals per month; Pro $35/month or $12/month billed annually; Agency $50/month or $30/month billed annually. These are unverified.",
+   "pricing_url": "https://pouncer.ai/pouncerai-pricing",
+   "checked": "not found",
+   "notes": "On 2026-12-24 pouncer.ai redirects to a Sedo page offering the domain for sale at 25,000 USD, and pouncerai.com is a parking page. The product's website appears to be gone. Third-party prices come from search snippets only (e.g. https://freelanceaidaily.com/blog/best-ai-proposal-generator-for-freelancers/) and conflict with older figures. One directory says its profile optimizer was acquired by GigRadar in January 2026 (search-snippet only, not confirmed)."
+  },
+  {
+   "product": "GetMany (extra Upwork tool)",
+   "plans": "Easy Start: $149/month, monthly only (125 credits, 5 job scans, 1 seat). Growth: $349/month on a 6-month commitment, or $279/month billed annually ($3,350). Scale: $499/month on a 6-month commitment, or $399/month billed annually ($4,790). Maximum: $1,200/month on a 6-month commitment, or $960/month billed annually ($11,520). A 3-month pilot is billed quarterly from $1,047.",
+   "pricing_url": "https://getmany.com/pricing",
+   "checked": "page-read",
+   "notes": "Read 2026-12-24. Agency-focused; full plans require 6 or 12 month commitments."
+  },
+  {
+   "product": "Indy (extra freelancer CRM, weareindy.com)",
+   "plans": "Free: $0 (proposals, contracts, invoices and clients limited to 3 per month). Pro Bundle: $25/month on monthly billing; $18.75/month billed $225 every year; $12.50/month billed $300 every 2 years. 7-day Pro trial.",
+   "pricing_url": "https://weareindy.com/pricing",
+   "checked": "page-read",
+   "notes": "Read 2026-12-24 (rendered with all three billing toggles). The only tool in this list with a permanent free plan besides Paymo."
+  }
+ ]
+}

@@ -1,0 +1,389 @@
+{
+ "verdicts": [
+  {
+   "idea": "Freelancer client acquisition + business system",
+   "claim": "Freelancer Study 2026 (freelancermap, 5,412 freelancers, 84% male, not representative): client acquisition is the biggest challenge (62%), unpredictable income 43%; 20% spend more than 20% of time on non-billable work.",
+   "verdict": "verified",
+   "correction": "All figures match the page. Add: 83% of respondents are in Germany and most are IT/consulting contractors averaging EUR 103/hour, so this says little about Pakistani marketplace freelancers. Page shows 'August 6' with no year.",
+   "url": "https://freelancing.eu/news/freelancer-study-2026-report/"
+  },
+  {
+   "idea": "Freelancer client acquisition + business system",
+   "claim": "iHire survey of 2,250 US workers (Jan 2026): pay-fit clients 34.5%, ghosted 33.1%, competition 23.9%; channels LinkedIn-type 51.5%, word of mouth 49.7%, job boards 47.4%, marketplaces 21.5%; 25.8% cite getting paid on time.",
+   "verdict": "verified",
+   "correction": "Figures match the charts. The page's own text gives slightly different numbers for two items (49.5% word of mouth, 26.3% paid on time). US sample, not the target market. Page says 'Last Updated: June 02, 2026'.",
+   "url": "https://www.ihire.com/resourcecenter/employer/pages/the-freelance-revolution-insights-into-the-2026-us-workforce"
+  },
+  {
+   "idea": "Freelancer client acquisition + business system",
+   "claim": "Upwork Q3 2025: Connects revenue +18% YoY, Freelancer Plus +24%, Ads & Monetization +19%, active clients down 7% to 794,000; Uma Proposal Writer gave a 15% uplift.",
+   "verdict": "verified",
+   "correction": "",
+   "url": "https://www.sec.gov/Archives/edgar/data/1627475/000162747525000055/upwork3q25-pressrelease.htm"
+  },
+  {
+   "idea": "Freelancer client acquisition + business system",
+   "claim": "Upwork Q3 2026: revenue $185.6M (vs $201.7M), marketplace revenue $159.3M (-9%), GSV $914.1M (-10.1%), active clients 717,000 (-10%); MCP server nearly 50M requests, more than $3M estimated annualized Connects revenue.",
+   "verdict": "verified",
+   "correction": "All match. Also in the release: Q4 2026 revenue guidance is $169M-$177M, so the decline is expected to continue.",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001627475/000162747526000053/upwork3q26-pressrelease_3q.htm"
+  },
+  {
+   "idea": "Freelancer client acquisition + business system",
+   "claim": "Q3 2026 call: Freelancer Plus revenue +25% YoY; marketplace take rate 20.0%, up 110 bps; freelancer count and Connects revenue in dollars not disclosed.",
+   "verdict": "verified",
+   "correction": "",
+   "url": "https://www.fool.com/earnings/call-transcripts/2026/11/02/upwork-upwk-q3-2026-earnings-call-transcript/"
+  },
+  {
+   "idea": "Freelancer client acquisition + business system",
+   "claim": "Fiverr Q3 2026: revenue $90.9M (-15.8%), marketplace revenue $55.4M (-24.7%), annual active buyers 2.4M (-25.8% from 3.3M); management warned AI-driven discovery will cut marketplace traffic more than expected through 2027.",
+   "verdict": "verified",
+   "correction": "",
+   "url": "https://www.staffingindustry.com/news/global-daily-news/fiverr-q3-revenue-falls-158-amid-downturn-in-marketplace-segment"
+  },
+  {
+   "idea": "Freelancer client acquisition + business system",
+   "claim": "Pakistan freelancers earned a record $1.76B in FY26 per SBP, up 78% from $984M (IT $1.16B, non-IT $592M); 'nearly three million' freelancers is an industry estimate.",
+   "verdict": "verified",
+   "correction": "Matches. Note the non-IT part jumped 188% in one year ($205M to $592M), which may partly reflect reclassification or better reporting rather than real growth; the article does not explain it.",
+   "url": "https://www.thenews.pk/print/1427151-freelancers-earn-record-1-76bn-in-fy26"
+  },
+  {
+   "idea": "Freelancer client acquisition + business system",
+   "claim": "PSEB freelancer registrations 35,300 in Oct 2026 vs 19,699 a year earlier (+79%); 135 co-working centres in 71 cities with about 10,000 workstations.",
+   "verdict": "verified",
+   "correction": "Matches. Page shows only '1 week ago', so the exact date is not confirmed.",
+   "url": "https://www.techjuice.pk/pakistans-freelancer-export-remittances-rise-49-4-to-1-16-billion/"
+  },
+  {
+   "idea": "Freelancer client acquisition + business system",
+   "claim": "Payoneer Pakistan guide cites Economic Survey 2025-26: tech freelancers earned $856.3M in Jul 2025-Mar 2026, up 51%.",
+   "verdict": "partly verified",
+   "correction": "Payoneer page returns 403; seen in search-snippet only. The same figure is reported independently by ProPakistani (2026-06-11) and Express Tribune, so the number is sound. It covers computer/IT-services freelancers only.",
+   "url": "https://www.payoneer.com/resources/country-guides/freelancer-payments-pakistan/",
+   "better_url": "https://propakistani.pk/2026/06/11/freelancer-earnings-up-51-to-near-900-billion-despite-issues-economic-survey/"
+  },
+  {
+   "idea": "Freelancer client acquisition + business system",
+   "claim": "Connects cost $0.15 each (min 10); vendor's illustrative 'active month' is 400 Connects = $60 (about Rs 16,656); 6-Connect proposal = $0.90; many searchers are in Pakistan, India, Bangladesh.",
+   "verdict": "verified",
+   "correction": "Matches the UpHunt page (vendor illustration, not Upwork data). Upwork's own resources page also states $0.15 per Connect (search-snippet only).",
+   "url": "https://uphunt.io/blog/upwork-connects-pricing-2026-how-many-you-need"
+  },
+  {
+   "idea": "Freelancer client acquisition + business system",
+   "claim": "r/Upwork anecdote via SnipeWork: 102 proposals, about 1,000 Connects over six months, near-zero view rate, no genuine client.",
+   "verdict": "partly verified",
+   "correction": "The SnipeWork summary says exactly this (published 2026-07-29) and links the thread, but Reddit blocked me as well, so the original post is unread. One person's story told by a vendor that sells an Upwork tool; treat as colour, not evidence.",
+   "url": "https://snipework.com/news/upwork-proposal-views-decline"
+  },
+  {
+   "idea": "Freelancer client acquisition + business system",
+   "claim": "A G2 reviewer says jobs in their field need 15 to 30 Connects at 15 cents each, so they avoid applying.",
+   "verdict": "partly verified",
+   "correction": "Search-snippet only (G2 returns 403). The snippet text matches (15-30 Connects, i.e. $2.25-$4.50 per job) but appeared against G2's Upwork reviews listing page, so the specific review URL and its date are not confirmed.",
+   "url": "https://www.g2.com/survey_responses/upwork-review-2921643",
+   "better_url": "https://g2.com/products/upwork/reviews?page=2"
+  },
+  {
+   "idea": "Freelancer client acquisition + business system",
+   "claim": "GigRadar: template-only proposals get 2-5% replies, personalised 8-30%, 15% platform average for 2025, one agency batch 81 bids / 5 replies.",
+   "verdict": "verified",
+   "correction": "The page says this, but it is a vendor claim with no sample sizes or method. No official Upwork benchmark found.",
+   "url": "https://gigradar.io/blog/upwork-proposal-response-rate"
+  },
+  {
+   "idea": "Freelancer client acquisition + business system",
+   "claim": "Remote's Contractor Management Report 2025: 85% of freelancers paid late at least sometimes; just over 21% paid late or not at all more than half the time; 49% of companies use in-house tools.",
+   "verdict": "verified",
+   "correction": "Matches. Vendor report, sample size not stated, published 2025-02-19.",
+   "url": "https://remote.com/blog/contractor-management/reversing-late-payment-culture"
+  },
+  {
+   "idea": "Freelancer client acquisition + business system",
+   "claim": "Vollna claims 'Trusted by 4,500+ freelancers and agencies' and 33,241 proposals sent in the last 30 days, with plans from $39 to $640/mo.",
+   "verdict": "verified",
+   "correction": "Matches the pricing page (vendor claim; 'trusted by' is not the same as paying customers).",
+   "url": "https://www.vollna.com/pricing"
+  },
+  {
+   "idea": "Freelancer client acquisition + business system",
+   "claim": "GigRadar cites 2,679 subscriptions and sells $129/mo, $499/mo, $2,497 lifetime; Getmany claims 300+ agencies at $149-$1,200/mo.",
+   "verdict": "verified",
+   "correction": "Matches both pages. The 2,679 figure is the sample quoted in a GigRadar FAQ about annual billing, not a stated count of current paying customers.",
+   "url": "https://gigradar.io/pricing"
+  },
+  {
+   "idea": "Freelancer client acquisition + business system",
+   "claim": "HoneyBook told TechCrunch it hit $140M ARR; last valued $2.4B in 2021; pricing page claims 100,000+ businesses.",
+   "verdict": "verified",
+   "correction": "Matches (ARR is company-reported, article dated 2025-03-27).",
+   "url": "https://techcrunch.com/2025/03/27/why-honeybooks-140m-in-arr-may-finally-justify-its-2-4b-zirp-era-valuation"
+  },
+  {
+   "idea": "Freelancer client acquisition + business system",
+   "claim": "Sacra estimates HoneyBook ARR at $121M (2023) and $135M (2024), about 12% growth, over 100,000 customers.",
+   "verdict": "verified",
+   "correction": "",
+   "url": "https://sacra.com/c/honeybook/"
+  },
+  {
+   "idea": "Freelancer client acquisition + business system",
+   "claim": "SolidGigs sells leads from $29/mo (billed annually) and claims 'Trusted by 30,800+ freelancers since 2017' (footnoted as estimates).",
+   "verdict": "partly verified",
+   "correction": "Price and the 30,800+ line are on the page. The footnote ('Statistics estimated based on user input', 'Results not typical') is a general one and is not attached to the 30,800+ number. The page shows struck-through $49 / $149 / $1,399 beside the annual prices.",
+   "url": "https://solidgigs.com/"
+  },
+  {
+   "idea": "Freelancer client acquisition + business system",
+   "claim": "ChartMogul: under-$25 ARPA products have 6.0% median monthly customer churn and 53.4% 12-month retention (980 companies, Nov 2026 data), the lowest annual retention of any band.",
+   "verdict": "verified",
+   "correction": "Matches. Small nuance: the $25-$100 band has higher monthly churn (7.1%); under-$25 is worst only on 12-month retention. This is all SaaS, not freelancer tools.",
+   "url": "https://chartmogul.com/benchmarks/"
+  },
+  {
+   "idea": "Freelancer client acquisition + business system",
+   "claim": "Upwork launched a free official MCP server on 2026-08-10; a freelancer's AI agent can flag best-fit jobs and draft proposals; this is a direct free substitute for third-party job scoring and proposal drafting.",
+   "verdict": "partly verified",
+   "correction": "Launch date, free-for-all and the listed capabilities are confirmed. 'Direct substitute for job scoring' is overstated: Upwork's API & MCP Terms (s.4.1) bar continuous monitoring of job content and (s.5.9) bar an agent from independently ranking or scoring postings using its own criteria. Basic (free) accounts also get only a limited weekly Uma allowance.",
+   "url": "https://www.stocktitan.net/news/UPWK/upwork-talent-is-now-everywhere-ai-jiuq2rt3x07b.html",
+   "better_url": "https://upwork.pactsafe.io/versions/6a7de807acdc47dbc84c4892.pdf"
+  },
+  {
+   "idea": "Freelancer client acquisition + business system",
+   "claim": "Upwork help article defines bots broadly (scripts, programs, browser extensions, third-party services that send requests, collect data or act faster than a human); unauthorized use can lead to warnings or bans; compliant route is an approved API key.",
+   "verdict": "partly verified",
+   "correction": "Page returns 403; search-snippet only. The snippet confirms 'scripts, programs, or browser extensions' acting faster than a human, warnings/bans, and that holding an API key does not authorize automation beyond the approved use. The 'third-party services' and 'collect data' wording was not visible to me.",
+   "url": "https://support.upwork.com/hc/en-us/articles/43342677368467-Use-bots-and-other-automation-properly"
+  },
+  {
+   "idea": "Freelancer client acquisition + business system",
+   "claim": "Upwork discontinued RSS job feeds after 2024-08-20; instant job alerts need Freelancer Plus plus at least one submitted proposal.",
+   "verdict": "verified",
+   "correction": "Both confirmed from search-snippet text of Upwork's help articles (pages return 403); the RSS date is also in a Hacker News thread quoting Upwork's email.",
+   "url": "https://support.upwork.com/hc/en-us/articles/52052528243731-RSS-deprecation",
+   "better_url": "https://hn.svelte.dev/item/41174888"
+  },
+  {
+   "idea": "Freelancer client acquisition + business system",
+   "claim": "Upwork ToS update effective 2025-09-10: generative AI not banned; cannot pass AI content off as original where the client prohibited AI; sharing contact details or moving off-platform before a contract is circumvention with possible permanent suspension.",
+   "verdict": "verified",
+   "correction": "Matches the Eurofound record, which is itself a summary of an Upwork support page, not the ToS text.",
+   "url": "https://apps.eurofound.europa.eu/platformeconomydb/upwork-rolls-out-ai-agent-and-updates-its-global-tos-110274"
+  },
+  {
+   "idea": "Freelancer client acquisition + business system",
+   "claim": "r/Upwork (about 205K members) bans promotion of outside tools or extensions and off-site guides/videos.",
+   "verdict": "verified",
+   "correction": "Matches the tracker (last checked 2026-12-23). The tracker adds that enforcement 'varies' and that a text post mentioning your site is tolerated while direct links are not. Reddit itself could not be opened.",
+   "url": "https://willitstay.com/r/upwork"
+  },
+  {
+   "idea": "Freelancer client acquisition + business system",
+   "claim": "DigiSkills.pk homepage claims over 5.8 million trainings since 2018; Hisham Sarwar's channel has about 1.14M subscribers per vidIQ.",
+   "verdict": "partly verified",
+   "correction": "The DigiSkills homepage I opened says 'Over 5.5 Million + trainings have been imparted since 2018', not 5.8 million (5.8M appears only on a secondary site, result.pk). 'Trainings' are course enrolments, not people. The 1.14M subscriber figure matches vidIQ's snippet, which also shows zero subscriber growth in the last 30 days.",
+   "url": "https://www.digiskills.pk/"
+  },
+  {
+   "idea": "Freelancer client acquisition + business system",
+   "claim": "Fiverr Workspace (formerly AND.CO) was set to stop operating on 2026-03-01; pouncer.ai returns a domain-parking server.",
+   "verdict": "verified",
+   "correction": "Fiverr help page returns 403, but its search snippet and a Plutio post (2026-01-13) both give 1 March 2026. I confirmed pouncer.ai and pouncer.ai/pricing redirect to a Sedo domain-sale page.",
+   "url": "https://help.fiverr.com/hc/en-us/articles/4410092851345-Fiverr-Workspace",
+   "better_url": "https://www.plutio.com/blog/and-co-shutting-down-migration-guide"
+  },
+  {
+   "idea": "Freelancer client acquisition + business system",
+   "claim": "Google Play lists Pakistan as supported for developer and merchant registration; developers there are paid in USD or EUR.",
+   "verdict": "verified",
+   "correction": "",
+   "url": "https://support.google.com/googleplay/android-developer/answer/9306917"
+  },
+  {
+   "idea": "Freelancer client acquisition + business system",
+   "claim": "Stripe does not list Pakistan; Paddle (5% + 50c, wire or Payoneer payout, $100 minimum) and Polar accept Pakistan-based sellers; Lemon Squeezy closed new sign-ups on 2026-11-16.",
+   "verdict": "verified",
+   "correction": "Confirmed on the providers' own pages: Pakistan is absent from stripe.com/global; Pakistan is not on Paddle's list of 28 unsupported countries/regions; Polar's docs list Pakistan among 118 payout countries (via Stripe Connect Express; individual eligibility in Pakistan still needs checking). Lemon Squeezy is not only closed to sign-ups, it stops processing payments on 2027-03-31. Paddle's fee and payout details come from the third-party guide only.",
+   "url": "https://founderpayouts.com/guides/receive-international-payments-pakistan/",
+   "better_url": "https://polar.sh/docs/merchant-of-record/supported-countries"
+  },
+  {
+   "idea": "Freelancer client acquisition + business system",
+   "claim": "GigRadar price: Start $129/mo (or $1,188/yr), Unlimited $499/mo, Agency Lifetime $2,497 one-time; 7-day trial on Start.",
+   "verdict": "verified",
+   "correction": "Matches the live page. GigRadar also says its CRM is free for all GigRadar users.",
+   "url": "https://gigradar.io/pricing"
+  },
+  {
+   "idea": "Freelancer client acquisition + business system",
+   "claim": "Vollna price: Essential $39/mo, Professional $79/mo, auto-bidding $59 to $640/mo ($45-$512 billed yearly); 14-day trial without card.",
+   "verdict": "verified",
+   "correction": "Matches. A Christmas promo (50% off first month, ends Dec 27) was showing. The trial does not include auto-bidding.",
+   "url": "https://www.vollna.com/pricing"
+  },
+  {
+   "idea": "Freelancer client acquisition + business system",
+   "claim": "Getmany price: Easy Start $149/mo; Growth $349, Scale $499, Maximum $1,200/mo on monthly billing with 6-12 month commitments.",
+   "verdict": "verified",
+   "correction": "Matches (the $349/$499/$1,200 rates are the 6-month-commitment prices; 12-month prices are $279/$399/$960).",
+   "url": "https://getmany.com/pricing"
+  },
+  {
+   "idea": "Freelancer client acquisition + business system",
+   "claim": "UpHunt price: entry plan $89/mo for 50 credits, no commitment (from /compare; /pricing returned 404).",
+   "verdict": "verified",
+   "correction": "Matches; /pricing still returns 404.",
+   "url": "https://uphunt.io/compare"
+  },
+  {
+   "idea": "Freelancer client acquisition + business system",
+   "claim": "Upwex price: Flex $7.99/mo or $89.99/yr per seat, 50 AI credits per seat; 7-day trial.",
+   "verdict": "verified",
+   "correction": "",
+   "url": "https://upwex.io/pricing"
+  },
+  {
+   "idea": "Freelancer client acquisition + business system",
+   "claim": "SnipeWork price: Free (60-minute delayed feed), Starter $15, Pro $29, Ultra $59/mo; says it uses the official Upwork API.",
+   "verdict": "verified",
+   "correction": "",
+   "url": "https://snipework.com/pricing"
+  },
+  {
+   "idea": "Freelancer client acquisition + business system",
+   "claim": "Workup: Free; Pro $9/mo ($90/yr); Unlimited $19/mo ($190/yr) with 5 seats. Has mobile push and WhatsApp/Telegram alerts; Upwork coverage not confirmed; automations and calendar marked 'Soon'.",
+   "verdict": "partly verified",
+   "correction": "Prices and seats are right. Feature details need fixing: (1) the homepage marks the MOBILE APP as 'Soon' (mobile push is 'through the Workup mobile app'), and Automations as 'Soon'; Calendar is listed without 'Soon'. (2) Upwork IS listed as a source: 'Official API, needs setup', and the Chrome extension 'can analyze an Upwork job page you open yourself'. (3) The homepage says 'Live since Dec 8', so the product launched about two weeks before this research.",
+   "url": "https://useworkup.com/pricing",
+   "better_url": "https://useworkup.com/"
+  },
+  {
+   "idea": "Freelancer client acquisition + business system",
+   "claim": "Lead To Client: $149 one-time lifetime deal, closed 2026-12-16; 14 listed sources, only 2 live at its latest check.",
+   "verdict": "partly verified",
+   "correction": "Price, closure date and '2 sources responded' (We Work Remotely, Jobicy) are confirmed. I could count roughly 12-14 sources named on the page, so '14' is approximate. The page still shows '10 of 10 left at $149', which suggests it sold few or none.",
+   "url": "https://leadtoclient.app/"
+  },
+  {
+   "idea": "Freelancer client acquisition + business system",
+   "claim": "LeadLoq: Free up to 25 active leads; Pro EUR 9/mo or EUR 79/yr; lifetime EUR 149.",
+   "verdict": "verified",
+   "correction": "",
+   "url": "https://leadloq.com/"
+  },
+  {
+   "idea": "Freelancer client acquisition + business system",
+   "claim": "HoneyBook: Starter about $29-36, Essentials about $49-59, Premium about $109-129/mo; card fees 2.7-2.9%; 30-day trial; US, UK, Canada, Australia only.",
+   "verdict": "verified",
+   "correction": "Monthly billing is $36 / $59 / $129. Annual shows two conflicting sets ($29/$49/$109 and $30/$38/$83). Card fees are 2.7% + 10c in one place and 2.9% + 25c in another. Four countries confirmed (one pop-up says US and Canada only).",
+   "url": "https://www.honeybook.com/pricing"
+  },
+  {
+   "idea": "Freelancer client acquisition + business system",
+   "claim": "Dubsado: Starter $335/yr, Premier $525/yr; 21-day trial of Premier; 1 lead form on Starter.",
+   "verdict": "verified",
+   "correction": "",
+   "url": "https://www.dubsado.com/pricing"
+  },
+  {
+   "idea": "Freelancer client acquisition + business system",
+   "claim": "Bonsai (Zoom): $9/$19/$29/$49 per user per month annual, $15/$25/$39/$59 monthly; 7-day trial; invoices and proposals from the Essentials tier; claims 5,000+ agencies; acquisition announced Nov 2025, closed Dec 2025.",
+   "verdict": "verified",
+   "correction": "All confirmed (pricing page and Zoom's blog dated 2025-11-05). Elite has a 3-user minimum.",
+   "url": "https://www.hellobonsai.com/pricing",
+   "better_url": "https://www.zoom.com/en/blog/zoom-acquires-bonsai/"
+  },
+  {
+   "idea": "Freelancer client acquisition + business system",
+   "claim": "Moxie: Starter $12, Pro $25, Teams $40 monthly ($10/$20/$32 annual); 14-day trial.",
+   "verdict": "verified",
+   "correction": "Prices match. The 14-day trial appears only in the page title, not in the body.",
+   "url": "https://www.withmoxie.com/pricing"
+  },
+  {
+   "idea": "Freelancer client acquisition + business system",
+   "claim": "Plutio: Core $19, Pro $49, Max $199/mo ($190/$490/$1,990 yearly); 7-day trial; Core limited to 9 active clients.",
+   "verdict": "verified",
+   "correction": "",
+   "url": "https://www.plutio.com/pricing"
+  },
+  {
+   "idea": "Freelancer client acquisition + business system",
+   "claim": "Indy: Free (3 proposals, contracts, invoices and clients per month); Pro $12.50/mo billed $300 every 2 years.",
+   "verdict": "verified",
+   "correction": "",
+   "url": "https://weareindy.com/pricing"
+  },
+  {
+   "idea": "Freelancer client acquisition + business system",
+   "claim": "Upwork Freelancer Plus is $19.99/mo with 100 Connects and unlimited Uma (vendor blog; not confirmed on Upwork's page).",
+   "verdict": "partly verified",
+   "correction": "Upwork's own resources article states 100 Connects a month with Freelancer Plus for $19.99/month (search-snippet only; page returns 403). Upwork words it as 'full access to Uma'; free Basic accounts get a limited weekly Uma allowance and 10 Connects a month. One third-party guide says the price is $27/mo if bought through Apple's App Store (not confirmed).",
+   "url": "https://www.upwork.com/work/freelancerplus",
+   "better_url": "https://www.upwork.com/resources/how-to-get-more-connects"
+  },
+  {
+   "idea": "Freelancer client acquisition + business system",
+   "claim": "PouncerAI: directories listed a free tier and Pro at about $35/user/mo or $12/user/mo annually.",
+   "verdict": "could not verify",
+   "correction": "Aggregators disagree: xpay.sh shows $35 / $12; SaaSWorthy shows $49 / $99 / $299 and no free plan. The official site is gone (domain for sale), so no price can be confirmed. Do not use this as a price anchor.",
+   "url": "https://pouncer.ai/pricing"
+  },
+  {
+   "idea": "Freelancer client acquisition + business system",
+   "claim": "Upwork laid off about 25% of staff in May 2026 (per Wikipedia).",
+   "verdict": "partly verified",
+   "correction": "Upwork's 8-K of 2026-05-07 said about 24%. An 8-K/A filed 2026-11-12 expanded this to about 37% of the total workforce (including a subsidiary's cut), to finish in Q1 2027, with $27M-$37M in charges.",
+   "url": "https://www.sec.gov/Archives/edgar/data/1627475/000162747526000058/0001627475-26-000058.txt"
+  },
+  {
+   "idea": "Freelancer client acquisition + business system",
+   "claim": "HoneyBook had about 255 staff and cut about 14% in October 2026.",
+   "verdict": "verified",
+   "correction": "Calcalist (dated 08.10.26): about 14%, 30-35 people, from 255 employees.",
+   "url": "https://www.calcalistech.com/ctechnews/article/syg9pbhizx"
+  },
+  {
+   "idea": "Freelancer client acquisition + business system",
+   "claim": "'More freelancers are paying more to chase fewer clients' (inferred from Connects revenue +18% while active clients fell).",
+   "verdict": "partly verified",
+   "correction": "Fewer clients and higher Connects revenue are confirmed. 'More freelancers' is not: Upwork does not disclose freelancer counts, and higher Connects revenue can come from more Connects required per job or boosted proposals. Also, the +18% figure is from Q3 2025; no Connects growth rate was given for Q3 2026 (CFO only said it 'continues to grow').",
+   "url": "https://www.sec.gov/Archives/edgar/data/1627475/000162747525000055/upwork3q25-pressrelease.htm"
+  },
+  {
+   "idea": "Freelancer client acquisition + business system",
+   "claim": "A vendor blog says Upwork's API and MCP terms allow user-directed search and drafting but prohibit continuous monitoring, auto-confirmed proposals and sharing tokens (not verified against Upwork's text).",
+   "verdict": "verified",
+   "correction": "I read Upwork's API & MCP Terms PDF. s.4.1: search permission 'does not authorize activity designed to enumerate or continuously monitor' Upwork content. s.6.2: credentials may not be shared without Upwork's written approval. s.17.3: suspension 'immediately and without prior notice'. The terms go further than the blog says; see missed risks.",
+   "url": "https://uphunt.io/blog/upwork-mcp-auto-apply-allowed-2026",
+   "better_url": "https://upwork.pactsafe.io/versions/6a7de807acdc47dbc84c4892.pdf"
+  },
+  {
+   "idea": "Freelancer client acquisition + business system",
+   "claim": "Digital subscriptions sold in the mobile apps must use Google Play Billing and Apple in-app purchase; store fee is 15%.",
+   "verdict": "partly verified",
+   "correction": "Out of date for Google in some regions. Google's new fee model and 'expanded billing choice' (alternative billing, external links) went live in the EEA, UK and US on 2026-06-30, Australia and Japan on 2026-09-30, South Korea, Turkiye and South Africa on 2026-12-31, and 'Rest of World' on 2027-09-30. New-model subscription fee is 10% plus a 5% billing fee if Google's billing is used. Pakistan is not named, so it presumably stays on the old model (15% on subscriptions, Play Billing required) until September 2027. Apple's rules were not checked.",
+   "url": "https://support.google.com/googleplay/android-developer/answer/16954621",
+   "better_url": "https://support.google.com/googleplay/android-developer/answer/112622"
+  },
+  {
+   "idea": "Freelancer client acquisition + business system",
+   "claim": "Unit economics: at $8/mo and 6.0% monthly churn, customer life is about 17 months, lifetime revenue about $133; 1,000 payers = $8k MRR and needs about 60 new payers a month to stand still.",
+   "verdict": "verified",
+   "correction": "Arithmetic is right (1/0.06 = 16.7 months; 16.7 x $8 = $133; 6% of 1,000 = 60). The churn input is an all-SaaS median, not freelancer-tool data.",
+   "url": "https://chartmogul.com/benchmarks/"
+  },
+  {
+   "idea": "Freelancer client acquisition + business system",
+   "claim": "RemoteOK and Remotive require attribution with a link back; one Make-forum user reports three Upwork API rejections.",
+   "verdict": "verified",
+   "correction": "Both confirmed at the cited third-party pages (dev.to article dated 2026-07-05; Make forum post dated 2025-08-23). The boards' own terms were not read; We Work Remotely's terms were not checked.",
+   "url": "https://dev.to/scrapemint/four-remote-job-boards-have-free-public-apis-here-is-one-schema-for-all-of-them-j1f",
+   "better_url": "https://community.make.com/t/upwork-api-where-to-start/90247"
+  }
+ ],
+ "missed_risks": "1) Upwork's official API & MCP Terms are stricter than the research assumed (primary text read at https://upwork.pactsafe.io/versions/6a7de807acdc47dbc84c4892.pdf; no effective date visible in the text). They bind anyone who uses Upwork's API or MCP server, so they matter the moment the app connects to either:\n- s.5.9 bars an agent from 'independently selecting, ranking, scoring, or recommending among candidates, postings, proposals, or contracts using criteria the Agent itself determines'. AI lead scoring of Upwork jobs through the API/MCP is therefore restricted to criteria the user sets.\n- s.5.2 bars storing or using Upwork content obtained through 'web-browser plug-ins', OCR or screen-based extraction, and bars combining official API content with such 'Non-Official Content'.\n- s.5.12(a) bars using the tools or data to build a product that 'competes with' or is 'a functional substitute for' Upwork; s.5.12(e) bars using Upwork content or user data to 'identify, contact, solicit, recruit, or transact with any Upwork User outside the Upwork Site'; s.5.12(f) bars any tool whose 'purpose or substantial effect' is to help users avoid Upwork fees. A CRM plus invoicing product fed with Upwork leads sits close to all three.\n- s.5.3 bars using Upwork content (job descriptions included) to 'train, fine-tune, retrieval-augment, evaluate' any AI model without a licence, which makes LLM drafting from API-sourced job text a grey area.\nWhether user-pasted job text is covered by Upwork's general Terms of Service is still not confirmed (upwork.com/legal returns 403).\n\n2) The closest competitor is two weeks old and already ahead on Upwork. Workup's homepage says 'Live since Dec 8', lists Upwork as 'Official API, needs setup', and ships a Chrome extension that analyses an Upwork job page the user opens (https://useworkup.com/). Free / $9 / $19. Its mobile app is still 'Soon', so native mobile is a real but short-lived gap. This shows the acquisition half is quick to build and others are entering now.\n\n3) The money half has strong free substitutes the research did not list. Payoneer, which Pakistani freelancers already use, promotes a free invoice builder with 'Request a payment' so the client can actually pay (vendor pages, search-snippet only: https://www.payoneer.com/resources/invoice-payment/). Zoho Invoice's free plan lists estimates, client portal, payment reminders and a mobile app (search-snippet only: https://www.zoho.com/invoice/features/). Refrens (India) is listed with free lead forms and a sales CRM at about $70/yr (Capterra snippet, not confirmed on refrens.com). An invoice tool with no pay button will be compared with these.\n\n4) Upwork is shrinking faster than stated: workforce cut expanded to about 37% (8-K/A, 2026-11-12, https://www.sec.gov/Archives/edgar/data/1627475/000162747526000058/0001627475-26-000058.txt) and Q4 2026 revenue is guided to $169M-$177M (https://www.sec.gov/Archives/edgar/data/0001627475/000162747526000053/upwork3q26-pressrelease_3q.htm). Fewer clients means fewer wins per user, which the research already links to churn.\n\n5) No evidence comes from the target user. The two surveys are German IT contractors (83% Germany, EUR 103/hour) and US workers. I found no data on how Pakistani freelancers find clients, what tools they pay for, or the split between Fiverr and Upwork (blogs say Fiverr is the most used in Pakistan; not confirmed). Fiverr is not a bidding marketplace, so a lead inbox plus proposal writer is worth less to Fiverr-first sellers. All willingness-to-pay evidence is vendor-published and comes from agency tools.\n\n6) Billing facts have moved. Google Play's fee model and billing rules are changing by region through September 2027 (https://support.google.com/googleplay/android-developer/answer/16954621); Pakistan appears to stay on the old model until then. Since December 2022 Pakistani users have paid on Google Play by card only after carrier billing was suspended (2022 reports, e.g. https://thenews.com.pk/print/1014814-dcb-crisis-google-changes-payment-mechanism-to-purchase-apps; 2026 status not confirmed), which adds friction for a $5-9 subscription. Lemon Squeezy shuts down fully on 2027-03-31 (https://techstartups.com/2026/11/16/stripe-shuts-down-lemon-squeezy-just-two-years-after-acquisition-giving-businesses-until-march-2027-to-migrate), a reminder that a merchant of record can disappear. Polar pays out through Stripe Connect Express; eligibility for individuals in Pakistan is not confirmed. Apple's developer forums carry reports of failed individual enrolments from Pakistan (anecdotes: https://developer.apple.com/forums/thread/853504).\n\n7) Reach figures are softer than presented. DigiSkills' own homepage says 5.5 million+ trainings (enrolments, not people), not 5.8 million. PSEB's 35,300 registered freelancers is the only hard count. The largest Urdu freelancing channel cited shows zero subscriber growth in the last 30 days (vidIQ snippet).\n\n8) Upwork-specific rivals already give away the pieces: SnipeWork has a free tier on the official API, GigRadar's CRM is free for its users, and Upwork's free Basic plan includes limited Uma use. Lead To Client's page still shows '10 of 10 left at $149' after its lifetime deal closed, a sign that multi-source lead tools are hard to sell.",
+ "overall_notes": "Checked on 2026-12-24. The research is unusually careful: of about 50 claims checked, almost all numbers match their sources, and the researcher's own caveats are fair. Nothing was fabricated.\n\nCorrections that matter:\n- DigiSkills homepage says 5.5 million+ trainings, not 5.8 million.\n- Workup: the mobile app is 'Soon' (not the calendar), Upwork is offered through the official API plus a Chrome extension, and the product only launched on 2026-12-08.\n- Upwork's layoff is about 24% (May 2026), expanded to about 37% (November 2026), not 'about 25%'.\n- 'More freelancers are paying more' is an inference; Upwork publishes no freelancer count.\n- The app-store billing statement is partly out of date for Google Play.\n- PouncerAI's price cannot be confirmed (sources conflict; site is gone).\n- Freelancer Plus at $19.99 with 100 Connects is now confirmed from Upwork's own article (snippet).\n\nBiggest gap: the researcher did not read Upwork's API & MCP Terms. I did (PDF on Upwork's Pactsafe host). They restrict agent-side scoring of job posts, mixing API data with extension or screen-captured data, building anything that substitutes for Upwork, and using Upwork data to transact with Upwork users off-platform. This strengthens the researcher's own conclusion: keep Upwork at arm's length (user paste/forward only, no API/MCP link, no invoicing for marketplace-sourced clients) and do not position the product as an Upwork tool.\n\nLimits of this check: Reddit, G2, Upwork's help centre and legal pages, Fiverr's help centre and Payoneer returned 403 or a login wall, so those items rest on search-snippet text. Upwork's general Terms of Service and Apple's App Store rules were not read. Prices are as shown on vendor pages today; several had holiday promotions running.\n\nBottom line: the facts hold up, but the evidence shows separate pains among German and US freelancers and spending by agencies on Upwork tools. There is still no direct evidence that Pakistani freelancers will pay for this bundle, and both halves now face free or near-free substitutes."
+}
