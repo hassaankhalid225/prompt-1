@@ -3,6 +3,9 @@
 Project rules for any Claude session working in this repository. Read this file and
 `docs/PROGRESS.md` first, then resume from the "Next" section of `docs/PROGRESS.md`.
 
+The owner's original brief is kept word for word in `docs/00_BRIEF.md`. It is the final
+authority on scope, phases and gates. Re-read the section for a phase before starting it.
+
 ## What this project is
 
 A Flutter product (Android, iOS, web from one codebase) with a Supabase backend, built
