@@ -1,0 +1,376 @@
+{
+ "verdicts": [
+  {
+   "claim": "Knab survey of 600 Dutch freelancers: 48% experience late payment, on average 18 days late; 19% sometimes have financial problems because of it (NL Times, 2025-10-26).",
+   "verdict": "verified",
+   "correction": "Page read; Knab's own release (Oct 2025, search-snippet only) says 'ruim 600' (just over 600) zzp'ers, 48% paid late in the past year, 18 days average, 16% more than a month late, 19% sometimes liquidity problems. Bank-run survey, Netherlands only; do not present it as global or Pakistani data.",
+   "item": "Theme: Protection from late and non-paying clients",
+   "url": "https://nltimes.nl/2025/10/26/nearly-fifth-freelancers-face-financial-problems-due-late-payments"
+  },
+  {
+   "claim": "Freelancer-Kompass 2026 (n=5,412): 62% name client acquisition as their biggest obstacle (second-hand via 9am.works).",
+   "verdict": "partly verified",
+   "correction": "I opened the original PDF: 5,412 is the TOTAL across four separate focus surveys run 17.11.2025-08.02.2026 (individual surveys had about 1,310-1,392 respondents each), so the 62% rests on one sub-survey, not on n=5,412. The PDF says Auftragsakquise is 'an erster Stelle' at 62% (next: bureaucracy 25%, self-marketing 23%). Respondents are registered freelancermap users, 83% in Germany; platform-run survey. Cite as 'DACH freelancers on freelancermap', not freelancers in general.",
+   "item": "Theme: A client pipeline they own",
+   "url": "https://freelancermap.de/files/survey/freelancer-kompass-2026.pdf"
+  },
+  {
+   "claim": "YunoJuno: over 80% of contractor bookings come through direct networks (second-hand via 9am.works).",
+   "verdict": "partly verified",
+   "correction": "YunoJuno's own blog says 'More than 80% of contractor bookings were made through organizations' existing contractor networks' (2026 report, 182,000+ data points from 2024-2025, UK/US). This is YunoJuno platform data about how client organisations book on that platform, published by a vendor that sells a 'Direct Sourcing' product. It is not a survey of how freelancers find work and must not be worded that way.",
+   "item": "Theme: A client pipeline they own",
+   "url": "https://www.yunojuno.com/blogs/contractor-rates-in-2026-ai-cloud-and-product-skills-continue-to-command-premium-rates"
+  },
+  {
+   "claim": "A Vollna reviewer (GB) says analytics took their reply rate from 5.3% to over 11% (self-reported).",
+   "verdict": "verified",
+   "correction": "Trustpilot review dated Apr 2, 2026 (GB) states 5.3% to over 11% (and 18.2% in January). Self-reported, on a vendor profile with only 34 reviews in total (TrustScore 4.6). Anecdote, not a benchmark.",
+   "item": "Theme: See what converts",
+   "url": "https://www.trustpilot.com/review/vollna.com"
+  },
+  {
+   "claim": "Chrome Web Store: Upwork Copilot by Vollna shows 4.8 from 44 ratings and 6K users; reviews mention switching from RSS, '70% less search time', no free version, cost per lead dropping.",
+   "verdict": "verified",
+   "correction": "All seen on the page (reviews dated Dec 2024-Aug 2026). The Vollna developer reply (Aug 12, 2026) says there is a 14-day free trial with no card.",
+   "item": "Theme: Fast, well-filtered job alerts",
+   "url": "https://chromewebstore.google.com/detail/ogkpippnjeanpefmaahcmokejkaeipjo/reviews?hl=en"
+  },
+  {
+   "claim": "UpHunt (vendor) claims 60% of 44,863 sampled closed Upwork postings had no hire, and 25.9% of clients with 5+ posts and no hire later hired.",
+   "verdict": "verified",
+   "correction": "The page says exactly this (posted about 24 days before 2026-12-24). The 25.9% is 154 of 595 clients who 'first showed up with 5+ posts and no hire and then posted again' in Jul-Sep 2026. Unaudited vendor data from a company selling auto-apply; how it re-reads closed Upwork jobs is not explained. Use only as 'a vendor claims'.",
+   "item": "Theme: Fake, ghost and scam job posts",
+   "url": "https://uphunt.io/blog/upwork-ghost-jobs-2026"
+  },
+  {
+   "claim": "Upwork does not return Connects when a job expires without a hire.",
+   "verdict": "verified",
+   "correction": "Confirmed on Upwork's own help article (updated 2026-12-15; read through the help-centre JSON API because the HTML page blocks bots). Missing nuance: the base proposal cost IS returned when the client cancels the job before a contract is made or Upwork removes the post for a Terms of Service violation. Returns are Connects, not cash; purchased Connects are generally non-refundable. Do not write 'Upwork never refunds Connects'.",
+   "item": "Theme: Paying to apply and hearing nothing",
+   "url": "https://support.upwork.com/hc/en-us/articles/57221525626643-Connects-charges-returns-refunds-and-transaction-history"
+  },
+  {
+   "claim": "A Connect costs 0.15 USD (basis of the 187.50 USD illustration); a reviewer says unused Connects were removed without warning.",
+   "verdict": "verified",
+   "correction": "Upwork help (updated 2026-12-17): 'Connects cost $0.15 USD each'; 'Every Connect expires one year after the date it was issued'; 'Upwork does not send email reminders before Connects expire.' Bundles may start at 100 Connects for some users. The 187.50 figure is only an illustration (50 x 25 x 0.15), not a measurement.",
+   "item": "Theme: Paying to apply and hearing nothing",
+   "url": "https://support.upwork.com/hc/en-us/articles/211062898-About-Connects-costs-uses-balances-and-expiration"
+  },
+  {
+   "claim": "Upwork commission is 'reported as 10-15%'; a Pakistani reviewer says the fee rose from 10% to 15% (researcher: not verified against official fee schedules).",
+   "verdict": "partly verified",
+   "correction": "Official Upwork help (edited 2026-01-22): the Freelancer Service Fee 'ranges from 0% to 15% per contract', shown before you submit a proposal and locked for that contract. So 15% is the maximum, not a universal rate, and the old flat 10% no longer applies. The review exists (PK, Nov 19, 2026). Write '0-15% variable per contract', never 'Upwork takes 15%'.",
+   "item": "Theme: Rising platform fees",
+   "url": "https://support.upwork.com/hc/en-us/articles/211062538-Learn-about-the-Freelancer-Service-Fee"
+  },
+  {
+   "claim": "Fiverr takes a 20% commission from sellers, including 20% of tips (as reported by reviewers).",
+   "verdict": "could not verify",
+   "correction": "Fiverr's official seller-fee page could not be opened (403). Third-party guides in search results consistently say 20% including tips (search-snippet only). The two Fiverr seller reviews cited are on a page I did not open. Check help.fiverr.com before printing the figure.",
+   "item": "Theme: Rising platform fees",
+   "url": "https://www.trustpilot.com/review/www.fiverr.com?stars=1&stars=2&stars=3&sort=recency&page=2"
+  },
+  {
+   "claim": "A 2.99 USD fee for Direct to U.S. Bank withdrawals for freelancers with non-US tax addresses from Sept 1 (researcher: 'Not confirmed on Upwork's site').",
+   "verdict": "verified",
+   "correction": "It IS confirmed on Upwork's site (article edited 2026-08-03): 'Starting September 1, 2026, a $2.99 fee will apply to each Direct to U.S. Bank withdrawal if your tax address is outside of the United States.' US-tax-address freelancers stay free. This directly affects Pakistani freelancers who withdraw to a US account.",
+   "item": "Theme: Rising platform fees",
+   "url": "https://support.upwork.com/hc/en-us/articles/227022468-Direct-to-U-S-Bank-timing-and-fees-explained"
+  },
+  {
+   "claim": "SnipeWork (vendor): client fees on long-term contracts reportedly rose from 5% to 10-15%.",
+   "verdict": "partly verified",
+   "correction": "The SnipeWork page (Aug 4, 2026) does say this, but it does not match Upwork's fee pages. The 0-15% range is the FREELANCER fee. The CLIENT Marketplace Fee is 5% for most clients (3% by US bank/ACH, 7.99% in some locations) and, per a notice on the page (updated 2026-12-10), rises on January 14, 2027 to 5% ACH / 7% card for new Basic-plan contracts. Do not repeat the SnipeWork wording.",
+   "item": "Theme: Rising platform fees",
+   "url": "https://support.upwork.com/hc/en-us/articles/4660220468499-What-is-the-Client-Marketplace-Fee"
+  },
+  {
+   "claim": "Upwork dropped RSS feeds (a reviewer switched to a tool for that reason).",
+   "verdict": "verified",
+   "correction": "Upwork 'RSS deprecation' article: 'Upwork officially discontinued support for RSS feeds after August 20, 2024.' Its suggested replacements are saved searches, notification settings and job digest emails.",
+   "item": "Theme: Fast, well-filtered job alerts",
+   "url": "https://support.upwork.com/hc/en-us/articles/52052528243731-RSS-deprecation"
+  },
+  {
+   "claim": "Upwork published a help article on 27/10/2026 naming 'ghost' job posts as a client violation (via UpHunt's summary).",
+   "verdict": "verified",
+   "correction": "Official article exists, created 2026-10-27: lists 'Ghost job posts (job posts that don't represent a real intent to hire)', misrepresentation, duplicate jobs, unilateral contract changes and nonpayment as not allowed. This is new official acknowledgement of the complaint and should be cited directly instead of via the vendor.",
+   "item": "Theme: Fake, ghost and scam job posts",
+   "url": "https://support.upwork.com/hc/en-us/articles/56862117008659-Working-with-Clients-on-Upwork-Expectations-for-Job-Posts-Scope-and-Payments"
+  },
+  {
+   "claim": "Upwork's own guidance (per search results) says scams are not common.",
+   "verdict": "could not verify",
+   "correction": "I found no Upwork page saying this. Upwork's Scams FAQ (read) does not contain it, and the upwork.com resources pages are blocked (403). The only 'scams are rare' wording in search results is from a third party (Skydo). Do not attribute this statement to Upwork.",
+   "item": "Theme: Fake, ghost and scam job posts",
+   "url": "https://support.upwork.com/hc/en-us/articles/34385274054547-Scams-Frequently-Asked-Questions"
+  },
+  {
+   "claim": "Auto-bidding and scraping-style Upwork helpers carry account risk and conflict with platform rules (the product will not serve this want).",
+   "verdict": "verified",
+   "correction": "Stronger than stated. Upwork's bots article (edited 2026-10-29): any script, extension or third-party service that automatically sends requests, collects data or acts faster than a human is covered; unapproved automation leads to 'a temporary account restriction or a permanent block'; 'We are not able to approve or make exceptions'; even with an API key, 'spamming proposals or invites or scraping public or private data' stays off-limits. 'Job alert or watcher tools that scrape or run searches' are listed by name. Independent user reports: GigRadar Trustpilot review Oct 29, 2026 (account restricted) and five Chrome 'Upwork toolkit' reviews Sep 2025-Oct 2026 reporting restrictions.",
+   "item": "Theme: Hands-off auto-bidding",
+   "url": "https://support.upwork.com/hc/en-us/articles/43342677368467-Use-bots-and-other-automation-properly"
+  },
+  {
+   "claim": "HN 'Upwork warned me to stop using browser extensions' (2025-11-14): account restricted; poster is building a tool to reduce reliance on Upwork; a commenter advises another platform.",
+   "verdict": "verified",
+   "correction": "Confirmed via HN API (5 points, 6 nodes). Detail worth keeping: the extensions were a read-only 'Upwork Search Enhancements' and a LinkedIn equivalent, not an auto-bidder, and Upwork's message cited 'bots or scrapers without our permission'. Even passive page-reading extensions can trigger restrictions.",
+   "item": "Theme: A client pipeline they own",
+   "url": "https://news.ycombinator.com/item?id=45931298"
+  },
+  {
+   "claim": "Vincent Schmalbach blog (2026-05-07) cites Upwork active clients falling from about 872,000 to about 785,000.",
+   "verdict": "verified",
+   "correction": "Blog read: 872,000 in Q1 2024, 812,000 Q1 2025, 796,000 Q2 2025, 785,000 at end of 2025. Upwork's releases support the endpoints (search-snippet only; investor site blocked): 'over 872,000' in Q1 2024 and 785 thousand at Dec 31, 2025 versus 832 thousand a year earlier (-6%). State the periods when quoting.",
+   "item": "Theme: The AI-proposal flood",
+   "url": "https://www.vincentschmalbach.com/why-no-one-reads-your-upwork-proposals-anymore/"
+  },
+  {
+   "claim": "GigRadar blog (vendor, 2026-05-17) quotes r/Upwork: a client says 80-90% of proposals are AI-generated and used a hidden 'banana' instruction; an agency owner gets 50+ responses within 30 minutes.",
+   "verdict": "partly verified",
+   "correction": "The GigRadar page says this. The Reddit threads could not be opened (Reddit blocked), so the quotes are second-hand through a vendor. The 80-90% is one client's guess, not data. The Tyler Willis blog (2026-06-24) turns it into '80-90% of proposals trigger spam filters' and attributes it to 'GigRadar data'; that is unsupported and must not be used.",
+   "item": "Theme: The AI-proposal flood",
+   "url": "https://gigradar.io/blog/ai-proposals-upwork"
+  },
+  {
+   "claim": "SnipeWork (vendor) summaries of r/Upwork posts: 102 proposals and about 1,000 Connects with no genuine client; a 97% JSS / 70K+ USD Shopify specialist sent 66 proposals, 5 viewed, 1 interview; some companies spend over 3,000 Connects a week.",
+   "verdict": "partly verified",
+   "correction": "All three SnipeWork pages say this (July 2026). The original Reddit posts were not verifiable. SnipeWork states 'we do not reproduce source text', the pages read like automated summaries and each ends with a product pitch. In the 102-proposal case the freelancer's only completed job was a fabricated hire with an acquaintance. Treat as unverified anecdotes; do not quote the numbers as facts.",
+   "item": "Theme: Paying to apply and hearing nothing",
+   "url": "https://snipework.com/news/upwork-proposal-views-decline"
+  },
+  {
+   "claim": "DEV post (2026-03-30) cites a Reddit user's 90-day stats: 49 proposals, 7 viewed, 3 interviews, 2 hires.",
+   "verdict": "verified",
+   "correction": "Text on page: '49 proposals sent in 90 days. Only 7 were even viewed. 3 interviews. 2 hires. $1,500 earned'. Second-hand from r/Upwork (shown as an image in the post). One user's stats.",
+   "item": "Theme: Paying to apply and hearing nothing",
+   "url": "https://dev.to/mxomasuku/the-people-on-the-other-side-of-your-upwork-proposal-4pno"
+  },
+  {
+   "claim": "DEV '6-month Upwork journey' (2025-11-10): tracks every proposal by hand in a sheet; clients see only the first 1-2 sentences; a tool's Unicode bold looks AI-styled; affiliate links present.",
+   "verdict": "verified",
+   "correction": "All on the page. Extra price data in the post: each proposal costs the author 1.50-2.50 USD; FreelanceHustle.ai listed at 30 USD and Pouncer.ai at 35 USD (author's figures, affiliate links disclosed).",
+   "item": "Theme: See what converts / Proposal help",
+   "url": "https://dev.to/itsmstfbysl/my-6-month-upwork-journey-what-i-learned-becoming-top-rated-g8j"
+  },
+  {
+   "claim": "DEV 'I tried AI tools for freelancing' (2026-04-23): went from about 20 applications a day to 5-7 by filtering; author is building a job-scoring tool.",
+   "verdict": "verified",
+   "correction": "On the page. The author (Jashore, Bangladesh) is promoting their own tool, so this is a maker's account, not an independent user.",
+   "item": "Theme: Know which jobs and clients are worth pursuing",
+   "url": "https://dev.to/mdrakibur179/i-tried-ai-tools-for-freelancing-heres-what-actually-helped-me-win-clients-2817"
+  },
+  {
+   "claim": "Product Hunt BidPilot maker post: free 3 proposals/day and a 14.99 USD/month plan; says competitors cost more than many freelancers earn in a month.",
+   "verdict": "verified",
+   "correction": "Confirmed through WebFetch (direct curl got 403). Only relative dates are shown (about 7-8 months ago); the one reply is the maker's own. Maker claim, no competitor prices given.",
+   "item": "Theme: Pricing a solo freelancer can afford",
+   "url": "https://www.producthunt.com/p/bidpilot-2/bidpilot-2"
+  },
+  {
+   "claim": "Chrome Web Store: Upwork Job Scorer & Spam Detector has about 3,000 users; Copalat has 1K users; Upwork Search Enhancements review asks for more job-page data.",
+   "verdict": "verified",
+   "correction": "Job Scorer: 3K users, 4.0 from 10 ratings, last updated Nov 30, 2023 (stale; one reviewer calls the rating 'totally random'). Copalat: 1K users, 4.6 from 19 ratings. Search Enhancements: only 93 users, 4 ratings. These are tiny samples.",
+   "item": "Theme: Know which jobs and clients are worth pursuing",
+   "url": "https://chromewebstore.google.com/detail/upwork-job-scorer-spam-de/fijfnmejolpffhlacgonlnmhdbpnndjk/reviews"
+  },
+  {
+   "claim": "Chrome Web Store 'Upwork toolkit': alerts arrive 2-10 hours late; alerts only work while the PC is on; a user alleges 5 jobs were posted from their account the day after install (2026-10-07).",
+   "verdict": "verified",
+   "correction": "All three reviews are on the page (10K users, 4.1 from 502 ratings). The page also carries at least five reviews (Sep 2025, Oct 2025, Dec 2025, Feb 2026, Oct 13, 2026) saying Upwork restricted or banned the account after using the extension; the developer denies a link. That is the more decision-relevant evidence on this page.",
+   "item": "Theme: Fast alerts / Control of data and account",
+   "url": "https://chromewebstore.google.com/detail/gcjmekbfkkmaccloaoccfiohjnmgkddm/reviews?hl=en"
+  },
+  {
+   "claim": "Trustpilot GigRadar low-star reviews: about 1,000 Connects produced one reply (BD); about 600 Connects in four days (US; company says 654 Connects across 44 proposals); card details could not be removed; objection to granting agency access before a demo.",
+   "verdict": "verified",
+   "correction": "All four seen (May 21, 2025; Sep 9, 2026; May 25, 2025). Also on the page: a reviewer charged 399 USD after asking to stop auto-renewal (May 2025), a 550 USD plan mentioned by the company, and the Oct 29, 2026 review of a 10-year Upwork account restricted after weeks of use. GigRadar overall: TrustScore 4.4 from 214 reviews (90% five-star, 8% one-star).",
+   "item": "Theme: Paying to apply / Control of data and account",
+   "url": "https://www.trustpilot.com/review/gigradar.io?stars=1&stars=2&stars=3&stars=4"
+  },
+  {
+   "claim": "Trustpilot GigRadar page 2: a Panama freelancer had months of weak ROI until support fixed settings; automation saves 1-2 hours a day; a 3-year user in Portugal values the AI job-fit filter; two agency reviewers (IL, US) say personalised proposals raised reply rates.",
+   "verdict": "partly verified",
+   "correction": "PA (Jul 24, 2026), EG 1-2 hours (Mar 17, 2026), PT (Mar 17, 2026) and IL (Mar 23, 2026) confirmed. The US review of March 2026 talks about consistent lead flow, not personalised proposals or reply rates. 'Cheaper than hiring a bidder' is on page 1 (US, Nov 14, 2026). Trustpilot pages shift as new reviews arrive, so page numbers will not reproduce.",
+   "item": "Theme: A human who helps / Hands-off auto-bidding",
+   "url": "https://www.trustpilot.com/review/gigradar.io?page=2"
+  },
+  {
+   "claim": "Trustpilot Upwork low-star reviews: a Pakistani reviewer spent over 400 Connects for one job; a Top Rated Plus freelancer (PA) sent 100 proposals with no job; up to 130+ Connects per job; blocked over slow ID verification after 40K+ USD (NG); refund to client over a missing memo (PH); about 12% including GST.",
+   "verdict": "verified",
+   "correction": "All seen on filtered pages 3 and 5 (reviews dated Nov 19-Dec 7, 2026). Context the summary needs: this is a 1-3 star filter; Upwork's overall TrustScore is 4.2 from 17,632 reviews. Say 'among unhappy reviewers', never 'most freelancers'.",
+   "item": "Theme: Paying to apply / Platform risk / Rising fees",
+   "url": "https://www.trustpilot.com/review/www.upwork.com?stars=1&stars=2&stars=3&sort=recency&page=5"
+  },
+  {
+   "claim": "Trustpilot Upwork: banned after one completed job (US); 4,718 USD pending with a shifting withdrawal date (PH); escalation requires a paid premium account.",
+   "verdict": "could not verify",
+   "correction": "Not found on the two filtered pages I opened (3 and 5). They may be on pages 1, 2 or 4, which I did not open, or may have moved. Page 3 has escalation complaints but none mentioning a paid tier. Re-check before quoting.",
+   "item": "Theme: Platform risk / Bot-like support",
+   "url": "https://www.trustpilot.com/review/www.upwork.com?stars=1&stars=2&stars=3&sort=recency&page=3"
+  },
+  {
+   "claim": "Trustpilot Fiverr seller reviews: a Pakistani seller cannot withdraw 318.62 USD after the stated 90 days; a Polish seller has 4,000 USD withheld; accounts permanently disabled; AI/template support.",
+   "verdict": "partly verified",
+   "correction": "PK 318.62 USD (Dec 10, 2026), permanent bans (FR, TR, VN, CZ) and template/AI support confirmed on page 1. The Polish 4,000 USD review is not on page 1 (page 2 not opened). Fiverr overall TrustScore 3.3 from 16,336 reviews; sample is 1-3 stars only.",
+   "item": "Theme: Platform risk",
+   "url": "https://www.trustpilot.com/review/www.fiverr.com?stars=1&stars=2&stars=3&sort=recency"
+  },
+  {
+   "claim": "Trustpilot HoneyBook: time tracking removed with logged hours at risk; account shutdown after a payment flag with lost documents (2026-12-22); bouncing between phone browser, app and desktop; AI bot unhelpful; no outstanding-balance report; a 5-star review (2026-07-18) on contracts, e-signatures and payment.",
+   "verdict": "verified",
+   "correction": "All seen. Extra: two reviewers report price rises (about 200 to 600+ USD; 35 to 129 USD/month). HoneyBook overall TrustScore 4.1 from 778 reviews; the cited list is a 1-3 star filter.",
+   "item": "Theme: Bloated, glitchy business tools / Control of data",
+   "url": "https://www.trustpilot.com/review/honeybook.com?stars=1&stars=2&stars=3&sort=recency"
+  },
+  {
+   "claim": "Trustpilot Moxie: support emails unanswered (company says it has no email support); paid app did not work on an older Android app version, refunded (2026-09-17); client portal slow and agreement signing errors; price called reasonable.",
+   "verdict": "verified",
+   "correction": "All seen. Date nit: the Android review header shows Sep 20, 2026 (updated), not Sep 17. Three of the 22 visible reviews are about unrelated businesses also called Moxie. Overall TrustScore 4.5 from 555 reviews.",
+   "item": "Theme: Bot-like support / Works on the phone",
+   "url": "https://www.trustpilot.com/review/withmoxie.com?sort=recency"
+  },
+  {
+   "claim": "Trustpilot Contra: payments cancelled or reversed after completed work; funds held for review; AI-driven interview collecting personal data (2026-12-21); a Turkey reviewer likes contracts/invoicing/milestones (2026-12-10); no applicant counts shown (2026-01-13).",
+   "verdict": "verified",
+   "correction": "All seen (one reviewer reports 1,500 USD reversed, Nov 7, 2026). Contra's overall TrustScore is 2.1 from only 80 reviews.",
+   "item": "Theme: Platform risk / Know which jobs are worth pursuing",
+   "url": "https://www.trustpilot.com/review/contra.com?sort=recency"
+  },
+  {
+   "claim": "Trustpilot OnlineJobs.ph: PayPal held a worker's first client payment for 180 days (2026-10-28); suggestion to partner with Wise (2026-10-12); rates as low as 2 USD/hour; scam and duplicate posts; chatbot-like support.",
+   "verdict": "verified",
+   "correction": "All seen. The PayPal hold is PayPal's action, not the platform's (company reply says it has no control). Overall TrustScore 3.5 from 300 reviews.",
+   "item": "Theme: Getting paid across borders / Platform risk",
+   "url": "https://www.trustpilot.com/review/onlinejobs.ph?sort=recency"
+  },
+  {
+   "claim": "Trustpilot Freelancer.com: video verification for every withdrawal; a 67 USD payout took 17-18 days; support requires a paid plan; paid upgrade or deposit needed to bid; most bid projects never hire.",
+   "verdict": "verified",
+   "correction": "All seen (Sep-Dec 2026). The 'most never hire' claim is one reviewer's estimate (about 90% of projects he applied to). Overall TrustScore 4.4 from 20,346 reviews (82% five-star); the cited list is a 1-2 star filter.",
+   "item": "Theme: Platform risk / Paying to apply",
+   "url": "https://www.trustpilot.com/review/www.freelancer.com?stars=1&stars=2&sort=recency"
+  },
+  {
+   "claim": "Trustpilot Bonsai and Plutio: reviews mostly praise quick human support, direct access to the founder, and all-in-one tools replacing several subscriptions at lower cost.",
+   "verdict": "verified",
+   "correction": "Confirmed (Bonsai 4.4 from 645 reviews; Plutio 4.4 from 108). Caution on Plutio: all 20 visible reviews are 4-5 stars and were posted between Oct 15 and Nov 17, 2026, about a fifth of its lifetime reviews in one month, which looks like a review drive even though each is labelled 'Unprompted'. Two Bonsai reviews are about a restaurant.",
+   "item": "Theme: A human who helps / One light place for the post-win workflow",
+   "url": "https://www.trustpilot.com/review/plutio.com?sort=recency"
+  },
+  {
+   "claim": "Caveat in the summary: these vendor review pages are 'often vendor-invited'.",
+   "verdict": "could not verify",
+   "correction": "On the pages I opened, GigRadar and Plutio reviews are labelled 'Unprompted review', Bonsai's profile says it has not recently invited customers, and Moxie's are mostly 'Verified'. The bias warning is still fair (self-selected, vendor-hosted, clustered dates), but 'vendor-invited' is not shown by the labels. Reword to 'self-selected reviews on vendor profiles'.",
+   "item": "Theme: A human who helps",
+   "url": "https://www.trustpilot.com/review/gigradar.io"
+  },
+  {
+   "claim": "The field 'distinct_sources_count' (44, 54, 48, 44, 29 ...) for each theme.",
+   "verdict": "wrong",
+   "correction": "These numbers count individual reviews and comments, not distinct sources (the researcher says so in two summaries). Example: the first theme's 44 comes from 7 Trustpilot URLs covering 6 vendors. If a public document says '44 sources' it will be false. Relabel as 'individual reviews/comments' and also report the number of independent sources (pages/vendors).",
+   "item": "All themes",
+   "url": "https://www.trustpilot.com/review/gigradar.io"
+  },
+  {
+   "claim": "Arab News Pakistan (2026-11-21): firms lose high-value Western clients who expect PayPal/Stripe; local banks hold incoming payments for days; the P@SHA chairman says freelancers who find clients independently have the hardest time collecting.",
+   "verdict": "verified",
+   "correction": "Page read. Speakers: Akhtar Sharif (Veroke), Uzair Janjua (Eurus Technologies), Shoab Khan (P@SHA chairman). Khan also says Upwork/Fiverr freelancers do have alternatives such as Payoneer. Industry-representative statements, not measured data.",
+   "item": "Theme: Getting paid across borders",
+   "url": "https://www.arabnews.pk/pakistan/pakistani-freelancers-small-tech-firms-lose-clients-over-payment-gateway-restrictions-3007653"
+  },
+  {
+   "claim": "Nukta (2026-05-13) reports 985 million USD freelancer earnings in FY25, attributed to a State Bank of Pakistan report.",
+   "verdict": "verified",
+   "correction": "On the page. Other outlets citing SBP give 984 million USD for FY25, and the figure is already out of date: ProPakistani (Jul 20, 2026) and Profit (Jul 21, 2026) report SBP data of 1.76 billion USD for FY26 (+78%). Arab News (Nov 20, 2025) quotes an IT-ministry official giving a different series (about 350 million to 710 million USD in two years). Name the source and year each time.",
+   "item": "Theme: Getting paid across borders",
+   "url": "https://nukta.com/pakistan-freelancers-payment-hurdles-paypal"
+  },
+  {
+   "claim": "In 2024 Fiverr marked some Pakistani freelancers 'unavailable' during internet disruption; one freelancer missed deadlines and lost orders (Express Tribune, 2024-08-16).",
+   "verdict": "verified",
+   "correction": "Page read. Nuance: Fiverr's message presented it as a temporary protective step so delays would not hurt ratings; reports were mixed (two freelancers worked normally, one said the status could be switched back, an overseas client saw no flag). Do not frame it as a punitive ban.",
+   "item": "Theme: Platform risk",
+   "url": "https://tribune.com.pk/story/2488471/pak-e-lancers-in-a-quandary"
+  },
+  {
+   "claim": "Hacker News threads exist with the stated titles, dates and scores (e.g. 'How did you land your first projects as a solo engineer/consultant?' 302 points, 2026-04-19; 'How to Freelance Now?' 2026-09-26).",
+   "verdict": "verified",
+   "correction": "Checked 20 item IDs through the HN Algolia API; all titles and dates match (47822940 has 302 points; 49856000 has 18 points; 43354115 has 224). Three of the cited IDs are single comments, as the researcher said. Many cited threads are very small (1-9 points, 4-14 comments).",
+   "item": "All HN sources",
+   "url": "https://hn.algolia.com/api/v1/items/47822940"
+  },
+  {
+   "claim": "HN 48038988: advice to ask up to half of the first milestone upfront; 'the poster replies that getting paid is the hard part'. Summary: 'Getting paid is described as harder than finding work by some.'",
+   "verdict": "partly verified",
+   "correction": "The upfront advice is there. The second part is a misreading: the poster's reply ('Convincing them to pay you for it is hard!!') answers a comment that finding people with real problems is harder than it looks. It is about winning a paying client, not about collecting money owed. The summary sentence that getting paid is harder than finding work is not supported by this thread; remove it or find another source.",
+   "item": "Theme: Protection from late and non-paying clients",
+   "url": "https://news.ycombinator.com/item?id=48038988"
+  },
+  {
+   "claim": "HN 45330198 (2025-09-22): one freelancer uses 50% upfront; another says cross-border contracts are mostly good intentions because enforcement costs more than the dispute; clients dispute the definition of done.",
+   "verdict": "partly verified",
+   "correction": "The 50% upfront comment and the 'little more than good intentions ... especially as soon as you cross borders' comment are there. I could not find a comment about clients disputing the definition of done by keyword search; drop that part unless re-located.",
+   "item": "Theme: Protection from late and non-paying clients",
+   "url": "https://news.ycombinator.com/item?id=45330198"
+  },
+  {
+   "claim": "HN 47822940: kill fee, reverse sign-off clause, small milestones; a consultant wrote Upwork proposals as free mini-consultations and got five reviews in six weeks.",
+   "verdict": "verified",
+   "correction": "Kill fee and 'reverse signoff' (accepted unless rejected within x days) are in comments by one user; the mini-consultation comment says it took about 6 weeks to get 5 reviews and the rate then went from 70 to 95 USD/hour. Single anecdotes.",
+   "item": "Theme: Protection from late payers / Proposal help",
+   "url": "https://news.ycombinator.com/item?id=47822940"
+  },
+  {
+   "claim": "HN 49856000: an agency owner hiring on Upwork says short Loom videos stood out; another notes some clients prefer text; a client says the answer is less noise, not more automation; one person quit over very low rates.",
+   "verdict": "verified",
+   "correction": "All four comments read via the API (Sep 26-27, 2026). The thread has 18 points and about 20 comments.",
+   "item": "Theme: Proposal help / AI-proposal flood",
+   "url": "https://news.ycombinator.com/item?id=49856000"
+  },
+  {
+   "claim": "HN 42607269 (2025-01-06): a 1% payment fee per invoice is a dealbreaker; one commenter would not pay at all; advice is a paid product with a trial rather than a free plan.",
+   "verdict": "verified",
+   "correction": "Confirmed. Nuance: the '1% per invoice' was the commenter's description of Stripe invoicing, and the thread starter complains of payment methods that 'take 4%'. Three of the four experienced commenters say a spreadsheet/PDF is enough, which is counter-evidence for the invoicing module.",
+   "item": "Theme: Pricing a solo freelancer can afford",
+   "url": "https://news.ycombinator.com/item?id=42607269"
+  },
+  {
+   "claim": "HN 43386745 (EnkiTask, 2025-03-17): several commenters praise pay-as-you-go top-ups because freelance income is bursty; others dislike per-task pricing.",
+   "verdict": "verified",
+   "correction": "Confirmed (68 points). At least four commenters like pay-as-you-go; two object to per-task pricing. One supporter also warns the model is hard for the vendor to run (forecasting).",
+   "item": "Theme: Pricing a solo freelancer can afford",
+   "url": "https://news.ycombinator.com/item?id=43386745"
+  },
+  {
+   "claim": "HN 43746782: a 19-year-old Bangladeshi developer's Fiverr account has been suspended for months.",
+   "verdict": "partly verified",
+   "correction": "The post says the account has 'been in abeyance for months'. It does not say suspended or why. Use the poster's wording.",
+   "item": "Theme: Platform risk",
+   "url": "https://news.ycombinator.com/item?id=43746782"
+  },
+  {
+   "claim": "AppSumo Vollna review (2022-05-01) from an India-based freelancer asks for client filters; another review (Feb 2022) says support is absent. Apple App Store Upwork reviews: 'gambling for peanuts', fake postings 'out of control', a 1,000 USD chargeback, missing lock-screen alerts.",
+   "verdict": "verified",
+   "correction": "All seen. These are old (2020-2024). The Vollna founder replied in May 2024 that almost all requested filters were since added, so the AppSumo request is not evidence of a current gap.",
+   "item": "Themes: Know which jobs are worth pursuing / Paying to apply / Works on the phone",
+   "url": "https://appsumo.com/products/vollna/reviews/"
+  },
+  {
+   "claim": "Indie Hackers maker post (AiLancerX): freelancers feared wasting Connects more than writing; Upwork Community thread on fake jobs with Connects returned for removed posts.",
+   "verdict": "could not verify",
+   "correction": "Both URLs return 403 to curl and WebFetch. The researcher already marked them search-snippet only. Do not quote them.",
+   "item": "Theme: Know which jobs and clients are worth pursuing / Fake jobs",
+   "url": "https://www.indiehackers.com/post/scaling-ailancerx-why-i-stopped-focusing-on-ai-writing-and-started-focusing-on-connect-conservation-826b1a2991"
+  },
+  {
+   "claim": "Tools at roughly 15-35 USD a month are described as reasonable by their users; agency lead-gen tools costing hundreds are called pricey even by fans.",
+   "verdict": "partly verified",
+   "correction": "Review evidence fits, but anchor it to prices seen on vendor pages on 2026-12-24: SnipeWork Free/15/29/59 USD; UpHunt Pro 27 USD; BidPilot 14.99 USD; Vollna 39 and 79 USD (auto-bidding add-on 59-640 USD/month); GigRadar Start 129 USD/month, Unlimited 499 USD/month, lifetime 2,497 USD; Moxie 12/25/40 USD; Bonsai 15/25/39/59 USD per user; Plutio 19/49/199 USD. So the cheapest serious Upwork tools start at 15-39 USD, and 'hundreds' applies to GigRadar's top tiers and Vollna's auto-bid volumes, not to every agency tool.",
+   "item": "Theme: Pricing a solo freelancer can afford",
+   "url": "https://gigradar.io/pricing"
+  }
+ ],
+ "missed": "SCOPE NOTE: the researcher JSON I received was cut off inside the theme 'Bloated, glitchy business tools' (at the Plutio source). Later themes and the 'do not care' list were not reviewable. Upwork help pages block browsers/bots (403); I read them through Upwork's help-centre JSON endpoint (support.upwork.com/api/v2/help_center/en-us/articles/<id>.json). upwork.com/legal, upwork.com/resources, Reddit, Indie Hackers, Fiverr help and Upwork investor pages could not be opened.\n\n1) UPWORK'S OWN AI CHANNEL (biggest gap). Upwork now has a first-party MCP server and a ChatGPT app. Help article 'How to use Upwork with AI agents through MCP' (created 2026-09-15): an AI agent can draft a proposal and the user must 'explicitly confirm the submission'. 'How to use Upwork in ChatGPT' (created 2026-01-30, edited 2026-09-04): submit/manage proposals, messages, contracts from ChatGPT; anything involving money finishes on upwork.com. This is a free first-party substitute for 'proposal help' and it sets the compliant pattern (human confirms every send) that matches this product's rules. Per UpHunt (vendor, quoting the API & MCP Terms I could not open) the terms forbid continuous monitoring of the job feed. https://support.upwork.com/hc/en-us/articles/55446516654611-How-to-use-Upwork-with-AI-agents-through-MCP , https://support.upwork.com/hc/en-us/articles/48662546612883-How-to-use-Upwork-in-ChatGPT , https://uphunt.io/blog/upwork-mcp-auto-apply-allowed-2026\n\n2) UPWORK API IS NOT A PRODUCT ROUTE. 'How to request an API key' (edited 2026-10-19): needs at least 25,000 USD lifetime earnings/spend, Job Success Score 90%+, identity verification; 'Upwork API is available for personal and internal use only. Commercial use isn't supported.' An older article (2024-01) says commercial use is only for select partners with prior written permission (partnerships@upwork.com). So a third-party app cannot plan on an official Upwork job feed, and vendor claims such as SnipeWork's 'official API' are unverified marketing. https://support.upwork.com/hc/en-us/articles/115015857647-How-to-request-an-API-key-from-Upwork , https://support.upwork.com/hc/en-us/articles/17995890765459--Commercial-API-use\n\n3) OFF-PLATFORM PAYMENT RULE. Upwork Scams FAQ: 'Taking payments off-platform is a violation of Upwork's Terms of Service. This can lead to suspension or termination of your account.' A contracts/invoice module must not encourage moving Upwork-sourced clients to direct invoices. The fee article mentions official routes (Direct Contracts at a reduced fee, 'Any Hire' with a conversion fee). Not covered by the researcher. https://support.upwork.com/hc/en-us/articles/34385274054547-Scams-Frequently-Asked-Questions\n\n4) FIRST-PARTY ALERTS AND NEW FEES. Upwork sells instant job alerts inside Freelancer Plus (with 100 Connects/month, proposal insights, 0% fee on Direct Contracts); the help page does not publish the price (search snippets say 19.99 USD/month, not confirmed). Client Marketplace Fee rises on 2027-01-14 (5% ACH / 7% card for new Basic contracts). Boosted proposals are a top-four first-price auction; the ID badge costs 35 Connects. https://support.upwork.com/hc/en-us/articles/211062888-What-is-Freelancer-Plus , https://support.upwork.com/hc/en-us/articles/4660220468499-What-is-the-Client-Marketplace-Fee\n\n5) COMPETITORS USED AS SOURCES BUT NOT ASSESSED AS COMPETITORS. UpHunt (job/client scoring, Slack/Telegram alerts, 'auto-apply' through a managed Agency Plus account, 27 USD/month), SnipeWork (free tier with 60-minute delay, 15/29/59 USD, Telegram alerts, client score), BidPilot (14.99 USD, 'Job Score'), FreelanceHustle.ai (voice dictation in native language, about 30 USD), Pouncer.ai (about 35 USD), AiProposer, GigUp, upworkalerts.com, Winfast, ApeiroCraft (proposal read receipts + e-signature + one-click invoice, free plan: very close to the post-win flow), 9am.works (freelancer CRM + job aggregator), Elevate Pay (USD accounts for Pakistani/Bangladeshi/Egyptian freelancers). GigRadar's author line claims 2.5M USD ARR and 3,000+ agencies (vendor claim). 'Job scoring' and 'proposals in your voice' are already crowded at 15-39 USD/month.\n\n6) SAMPLE BIAS / COUNTER-EVIDENCE. The 'hate' themes come from 1-3 star filters, while overall Trustpilot scores are Upwork 4.2 (17,632 reviews) and Freelancer.com 4.4 (20,346); Fiverr 3.3 (16,336). HN voices are mainly senior Western developers, several of whom say a spreadsheet and a PDF invoice are enough and that client portals go unused. There are almost no first-hand Pakistani freelancer voices: three news articles and a handful of PK-flagged reviews; no Urdu sources, Facebook/WhatsApp groups, YouTube comments or Pakistani forums. All r/Upwork evidence is second-hand through vendor blogs (GigRadar, SnipeWork). No client-side research beyond 3-4 comments. No evidence on willingness to pay in Pakistan (PKR price points, how users would pay a subscription without PayPal/Stripe).\n\n7) PAKISTAN FACTS MISSED. SBP data reported July 2026: freelancer earnings 1.76 billion USD in FY26 (+78% from 984 million; IT 1.16 billion, non-IT 592 million). https://propakistani.pk/2026/07/20/pakistani-freelancers-earn-record-1-76-billion-in-fy26/ . Nukta (citing SBP): only PSEB-registered freelancers get the 0.25% export tax and 100% tax credit (verify with FBR/PSEB before any public tax statement); Payoneer, Wise, Xoom and Skrill can be linked to local banks and wallets; HBL Freelancer Digital Current Account and SadaPay SadaBiz exist; a survey puts average earnings near 5,000 USD a year, which matters for pricing. Upwork's new 2.99 USD Direct-to-US-Bank fee since 2026-09-01 hits non-US freelancers.\n\n8) NOT RESEARCHED AT ALL (needed before public documents): legal validity of e-signatures and contract templates by jurisdiction; privacy/consent rules for proposal open-tracking and client data; Google Play / App Store rules for apps that interact with third-party marketplaces; Fiverr, Freelancer.com and LinkedIn automation terms (only Upwork's were checked, by me).\n\n9) REPRODUCIBILITY. Trustpilot page numbers drift as reviews arrive; cite reviewer name + date instead. Vollna's Trustpilot base is 34 reviews; Contra's is 80. Several 'sources' are makers promoting their own tools (two DEV authors, UpHunt, SnipeWork, GigRadar, Tyler Willis, 9am.works)."
+}
