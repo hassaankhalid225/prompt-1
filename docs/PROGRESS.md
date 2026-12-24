@@ -56,7 +56,9 @@ to 44. Every document is being brought into line with it.
 
 ## Next
 
-1. Review the revised documents. Add the module index to `docs/04_PRD.md` Part 2.
+1. Done: the PRD modules are revised, audited and indexed in `docs/04_PRD.md` Part 2, and the
+   market, users and integrations documents are revised and audited. Open: choose a daily
+   exchange-rate feed in Phase 3 (a fixed table is used until then).
 2. Review the reference design board and `docs/06_DESIGN.md`. Known defect to fix in that
    review: the "why" ledger on the board uses sample data that does not follow the scoring
    model in `docs/prd/02_leads_inbox_scoring.md` (it shows a base of 10 and parts above their

@@ -1793,11 +1793,11 @@ marketplace's terms allow the user to work with one client outside that marketpl
 opened from the marketplace reminder in LEAD-02 ("My terms allow direct work"), from the
 same link on the client (module 4) and on an item in Approvals, and whenever a person
 starts an action of any module that would email, invoice or open a portal for a client who
-came from a marketplace. Module 5's screen INV-14 writes the same record.
+came from a marketplace. Module 5's step INV-14 opens this dialog.
 
 **One record.** There is one record for each client and marketplace, and the server
 enforces it: a second record for the same pair cannot be made, and every module reads this
-one. Recording it here or on INV-14 counts for both. A lead reads the record of its linked
+one. It counts the same wherever the dialog was opened from. A lead reads the record of its linked
 client, so a later lead from the same marketplace for the same client is covered by it.
 
 **When it is offered.** Only when the lead is Won, because only then does it have a client
@@ -4467,8 +4467,8 @@ made up.
 
   Given the record is made, then the contact fields and the email, invoice and portal
   actions appear for the client and its leads from that marketplace, and the timeline
-  records who, when and why. Given a record made on INV-14 for the same client and
-  marketplace, then LEAD-08 shows it as recorded and a second record cannot be made; the
+  records who, when and why. Given a record made after opening the dialog from INV-14 for
+  the same client and marketplace, then LEAD-08 shows it as recorded and a second record cannot be made; the
   server holds exactly one.
 - **CAP-AC-31** Given a lead with link `https://www.example.com/jobs/42/?utm_source=x#top`,
   when the user pastes text with link `https://example.com/jobs/42`, then CAP-06 shows the

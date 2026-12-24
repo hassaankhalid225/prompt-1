@@ -3078,7 +3078,9 @@ once, on the server:
 "Undo" within 8 seconds reverses all of it. After that only an Owner or Admin can press
 "Allow contact again". Nothing that was stopped starts again by itself. Logging a call or
 a message stays possible, and so does reading the history. An import can never clear the
-mark: an imported row with the same address joins the marked person and keeps the mark.
+mark: an imported row with the same address joins the marked person and keeps the mark. A
+request through the public API is treated the same way: it can never set or clear the mark
+(module 1, section 4.10).
 
 **Rule C8. "Open in WhatsApp".** WhatsApp is offered as a click-to-chat link only
 (decision 18). The link opens a chat on the user's own device. Tapish has no connection to
@@ -3372,7 +3374,8 @@ sent by a rule) ends with a footer the user cannot remove:
 
 1. The sender's name and business name.
 2. The sender's real email.
-3. The workspace's postal address, when one is set.
+3. The workspace's postal address. A sequence cannot be started and a rule that sends email
+   cannot be switched on without one (decision 50).
 4. The link "Unsubscribe from follow-up emails", which opens MAIL-08. On an automatic
    email that is not from a sequence the link reads "Stop automatic emails from
    {workspace}".
@@ -3930,7 +3933,7 @@ the trigger are offered.
 | Step | What it does | Settings | Needs |
 |---|---|---|---|
 | Create task | Adds a task to the lead, client or project of the main record | Title (values allowed), due in N days at a time, assignee | Nothing |
-| Notify | Tells workspace members | Words (values allowed); who: the assignee, one member, or everyone; where: in the app (always), push, Slack, Telegram | Slack and Telegram only when connected in Settings |
+| Notify | Tells workspace members | Words (values allowed); who: the assignee, one member, or everyone; where: in the app (always), push, Slack, Telegram | Slack and Telegram only when connected in Settings. A value that came from outside the workspace is shown as plain text under module 1, section 4.9, rule 8 |
 | Send a message | Sends one approved template to the one person on the main record (Rule A5). At most one such step in an automation | An approved "Message" template. Nothing else: no address, no CC, no typed words | A person who is an allowed recipient (Rule M3) and is not on a marketplace lead or client |
 | Start a sequence | Starts a sequence for the lead, the client or the invoice (Rule A5) | Sequence; "Ask me before it starts"; "Move them over if they are in another sequence" | A sequence of the right kind that is on |
 | Move stage | Moves the lead to an open stage, or to Lost with a reason chosen in the step. Never to Won | Stage; for Lost, the reason | A lead |
@@ -4896,7 +4899,7 @@ date.
 
 | Record | Important fields | Notes |
 |---|---|---|
-| Task | title; notes; belongs to (lead, client, project or nothing); due date; due time (may be empty); time zone it was set in; reminder choice; repeat rule and its end; series it belongs to; assignee; done time and by whom; next-step mark; kind (ordinary, review email, review follow-ups, review message, booking, marketplace follow-up, email problem); created by (member, sequence, automation, booking); closed as cancelled, with the reason | Can be created and changed offline |
+| Task | title; notes; belongs to (lead, client, project or nothing); due date; due time (may be empty); time zone it was set in; reminder choice; repeat rule and its end; series it belongs to; assignee; done time and by whom; next-step mark; kind (ordinary, review email, review follow-ups, review message, booking, marketplace follow-up, email problem); created by (member, sequence, automation, booking); closed as cancelled, with the reason | Can be created and changed offline. For a task that belongs to a project, module 5 adds four fields to this same record: milestone, status, position, billable |
 
 ### 5.4 Email
 

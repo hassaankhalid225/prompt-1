@@ -485,3 +485,12 @@ Each module below lists its screens with an ID. Each screen gives: who can open 
 shows, what the user can do, its loading, empty, error and offline states, and edge cases.
 Each module ends with numbered acceptance tests in the form "Given, When, Then".
 
+| Module | File | What it covers |
+|---|---|---|
+| 1 | [Starting, account and settings](prd/01_start_account_settings.md) | Welcome, sign-in, onboarding, profile, workspaces, team, settings, plans and billing, notifications, help |
+| 2 | [Leads, inbox and scoring](prd/02_leads_inbox_scoring.md) | Today, capture, forms, import, job-board suggestions, inbox, lead detail, scoring, search |
+| 3 | [Proposals and contracts](prd/03_proposals_contracts.md) | Proposal studio, proposals, contracts, signing, templates, public client pages |
+| 4 | [Pipeline, clients and follow-ups](prd/04_pipeline_clients_followups.md) | Pipeline, clients, tasks, email, sequences, automations, Approvals, "Done for you", calendar, booking |
+| 5 | [Projects, time, invoices and portal](prd/05_projects_time_invoices_portal.md) | Projects, time, invoices, payments, recurring invoices, client portal |
+| 6 | [Analytics, assistant, admin and platform](prd/06_analytics_assistant_admin_platform.md) | Analytics, assistant, admin panel, Demo Mode, AI service, regional formats, sync, exchange rates |
+
