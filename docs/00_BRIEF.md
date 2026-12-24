@@ -290,3 +290,16 @@ What this changes (recorded as decisions 36 to 44 in `docs/DECISIONS.md`):
   untrusted text never triggers actions.
 - The owner is still spoken to in simple Urdu, and `SETUP_FOR_OWNER.md` stays in simple Urdu,
   because those are for the owner and not for customers.
+
+### 2026-12-24, second message
+
+Owner's words (Roman Urdu):
+
+> Jo jo kam hota rhy to ss bana ky bhjty rhna work Ky
+
+In English: "As each piece of work gets done, keep making screenshots of the work and sending
+them to me."
+
+What this changes: after each visible piece of work, screenshots are sent to the owner with a
+short caption in simple Urdu. This is a standing rule in `CLAUDE.md`.
+

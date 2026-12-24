@@ -27,6 +27,10 @@ routine work runs by itself (Autopilot). Why this idea: `docs/01_IDEAS.md`. Ever
   (owner's instruction, 2026-12-24). Do not add Urdu or right-to-left work to the product.
 - Later owner instructions are kept word for word at the end of `docs/00_BRIEF.md`. They
   override the brief where they differ.
+- **Send the owner screenshots of the work as it gets done** (owner's instruction,
+  2026-12-24): after each visible piece of work (a design board, a screen, a flow, a gate),
+  take screenshots and send them with a one-line caption in simple Urdu that says what it is
+  and whether it is a design mock-up or the real app running.
 
 ## Working rules
 
