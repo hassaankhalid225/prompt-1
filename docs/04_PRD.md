@@ -75,6 +75,8 @@ exactly one workspace and is invisible to every other workspace.
 | Pipeline | Leads from Contacted onward |
 | Score | A number from 0 to 100 with the list of reasons that produced it. Bands: Cold 0-39, Mild 40-59, Warm 60-79, Hot 80-100 |
 | Scoring rules | The weights, limits and deal-breakers the user sets. The score is calculated from these, on the device |
+| Draft line | The score at or above which the app prepares a proposal draft by itself. It is 80 (Hot) until the user changes it |
+| Dismiss line | The score below which the app dismisses a lead that arrived by itself. It is off until the user sets it, and it is always lower than the draft line |
 | Client | A person or company the user works for. Created by hand or when a lead is won |
 | Proposal | A document offering work for a price. Draft, Sent, Viewed, Accepted, Declined or Expired |
 | Contract | An agreement both sides sign. Draft, Sent, Viewed, Signed by client, Fully signed, Declined or Voided |
@@ -163,16 +165,31 @@ Autopilot switch (shows the level and pauses all automatic work with one tap).
 | 1600 and over | Sidebar, list, detail and a third pane (assistant or activity) |
 
 Every screen must be usable at 320, 390, 768, 1024, 1440 and 1920 wide, and with text at
-200%.
+200% (test COMMON-AC-01, section 7).
 
 **Addresses.** Every screen has its own address so it can be linked, bookmarked and opened
-from a notification. Signed-in addresses: `/today`, `/leads`, `/leads/:id`,
-`/leads/:id/proposal`, `/pipeline`, `/clients`, `/clients/:id`, `/proposals`,
-`/proposals/:id`, `/contracts`, `/contracts/:id`, `/projects`, `/projects/:id`, `/time`,
-`/money`, `/money/invoices/:id`, `/money/recurring`, `/approvals`, `/automations`,
-`/automations/:id`, `/automations/activity`, `/analytics`, `/assistant`, `/settings/...`. Public addresses that need no account:
-`/p/:token` (proposal), `/c/:token` (contract), `/i/:token` (invoice), `/portal/:token`
-(client portal), `/f/:formId` (lead form), `/b/:slug` (booking page). Staff: `/admin/...`.
+from a notification. Each module's screen table gives the exact address of every screen. A
+record's panels and steps sit under the record's address, for example `/leads/:id/messages`
+and `/money/invoices/:id/send`.
+
+- Signed in, the main places: `/today`, `/today/tasks`, `/today/calendar`, `/leads`,
+  `/leads/new`, `/leads/import`, `/leads/held`, `/leads/suggestions`, `/leads/:id`,
+  `/leads/:id/proposal`, `/pipeline`, `/pipeline/forecast`, `/money`,
+  `/money/invoices/:id`, `/money/payments`, `/money/recurring`.
+- Signed in, the other places: `/clients`, `/clients/:id`, `/proposals`, `/proposals/:id`,
+  `/contracts`, `/contracts/:id`, `/projects`, `/projects/:id`, `/time`, `/approvals`,
+  `/approvals/:itemId`, `/automations`, `/automations/:id`, `/automations/built-in/:key`,
+  `/automations/sequences`, `/automations/activity`, `/analytics/...`, `/assistant`,
+  `/search`, `/notifications`, `/settings/...` (templates are at `/settings/templates`),
+  `/workspaces/...`, `/onboarding/...`, `/getting-ready`.
+- No account needed, for starting and help: `/welcome`, `/sign-up`, `/sign-in/...`,
+  `/auth/callback`, `/reset-password/...`, `/invite/:token`, `/help/...`,
+  `/email-preferences/:token`, `/delete-account`. Demo Mode uses the signed-in addresses
+  with `/demo` in front.
+- No account needed, for clients and visitors: `/p/:token` (proposal), `/c/:token`
+  (contract), `/i/:token` (invoice), `/portal/:token` (client portal), `/f/:formId` (lead
+  form), `/b/:slug` (booking page), `/u/:token` (stop follow-up emails).
+- Staff: `/admin/...`.
 
 ## 6. Autopilot: what the app does by itself
 
@@ -208,21 +225,25 @@ change it at any time.
 
 Sorting, done at once inside the workspace, listed in "Done for you" with one-tap Undo:
 
-- A lead that scores below the user's lower line is moved to Dismissed with the reason
-  shown. This is off until the user sets a lower line.
+- A lead that scores below the user's dismiss line is moved to Dismissed with the reason
+  shown. This is off until the user sets a dismiss line.
 - Team: a new lead is assigned by the workspace's rule (round robin, by skill, or by source).
 
 Preparing, which then waits in Approvals for one tap:
 
 | When | The app prepares |
 |---|---|
-| A lead scores at or above the user's line (default: Hot, 80) | A proposal draft, within the daily cap |
+| A lead scores at or above the user's draft line (default: Hot, 80) | A proposal draft, within the daily cap |
 | A new enquiry arrives from the form, booking page or email | A reply draft |
 | A follow-up is due and the step is "write a personal note" | The note, as a draft |
 | A proposal is accepted | The contract, filled from the proposal |
 | A contract is fully signed | The project with its milestones, and the first invoice |
 | A milestone is marked done | The invoice for that milestone |
 | A project is marked finished | A request for a testimonial |
+
+Pro and Team: a rule the user built in the rule builder follows the same split. It runs its
+steps that stay inside the workspace. Each message it would send, and each sequence it would
+start, waits in Approvals.
 
 **What Autopilot adds.** Messages and documents built from approved templates go out by
 rule, without a tap:
@@ -235,7 +256,7 @@ rule, without a tap:
 | A contract is fully signed | Creates the project and sends the first invoice, with the amounts from the signed contract |
 | An invoice is sent | Turns on the workspace's reminder schedule for it |
 | A payment is recorded in full | Sends a receipt and thank-you |
-| A rule the user built in the rule builder fires | Runs the steps of that rule |
+| A rule the user built fires | Its messages from approved templates go out without a tap |
 
 The user's own signature is never applied by a rule. When a client signs, the user
 countersigns with one tap.
@@ -264,19 +285,37 @@ countersigns with one tap.
   "Scheduled", where it can be stopped.
 - **Limits.** Each workspace has a daily limit for automatic emails and a limit per
   recipient. Hitting a limit pauses the rule and tells the user.
+- **Public routes.** A form entry, a booking, an email to the capture address, an acceptance
+  or a payment notice on a client page, and a portal message can come from anyone. Four
+  rules stop an outsider from using them against the workspace. Modules 2 and 4 set the
+  numbers.
+  1. An address typed on a public page is unverified until that person replies, passes an
+     email code, or a member confirms it.
+  2. The app sends only two kinds of email by itself to an unverified address: an email
+     code the person asked for, and the fixed acknowledgement or one booking confirmation,
+     once for each address in 30 days.
+  3. These emails, and the rule runs, AI drafts and notifications that public-route events
+     cause, have their own daily caps, apart from the daily limit for automatic emails.
+     Reaching one never pauses another rule and never holds back an invoice, a receipt or a
+     reminder.
+  4. Bounces and spam reports on these emails switch off acknowledgements only, never all
+     sending.
 - **Quiet hours.** Nothing is sent to a client at night or at the weekend in the client's
   time zone when known, otherwise the workspace's. It waits for the next allowed hour.
 - **Stop conditions.** A reply, an unsubscribe, an objection, a bounce, a lead marked Lost
   or a client marked "do not contact" stops everything queued for that person. A suppression
   list blocks future automatic sends and cannot be bypassed by an import.
-- **Sender identity.** Every email shows the user's real name or business and a way to stop
-  further messages. The stop link never expires. A postal address for the business is needed
-  before the user can start a sequence or switch on any rule that sends email, and it is
-  shown in the footer of those emails (decision 50). It is the same address the workspace
-  puts on its invoices.
+- **Sender identity.** Every automatic and sequence email carries the sender's name, the
+  business name, the sender's real email, the workspace's postal address and a way to stop
+  further messages. The stop link never expires. While the workspace has no postal address,
+  the user cannot start a sequence or switch on anything that sends email by itself. That
+  includes the Autopilot level, the mark "May be sent automatically" and a "Send
+  automatically" step (decision 50). It is the same address the workspace puts on its
+  invoices.
 - **Pause.** One switch pauses all automatic sending for the workspace. The app pauses it by
   itself if bounces or complaints pass a safe level, if the AI spending cap is reached, or
-  if the plan ends, and says why.
+  if the plan ends, and says why. Bounces and complaints on public-route emails are counted
+  apart (see "Public routes").
 - **Record.** Every automatic action is written to "Done for you" with what was done, which
   rule did it and why. Undo is offered wherever it is possible. A sent email cannot be
   unsent; the log says so.
@@ -324,6 +363,12 @@ twice.
 **Saving.** Edits save by themselves. The screen shows "Saved" or "Waiting to sync". There
 is no Save button except on forms that send something.
 
+**Changes show at once.** A change the user makes is shown immediately, before the server
+answers, on phone and web. If the server refuses it, the screen goes back to the stored
+value and says why (SYNC-07, Module 6). The exceptions are actions the server must do
+first: issuing a number, sending, signing and recording a payment. These show progress
+until the server answers.
+
 **Permissions.** An action the role may not do is hidden. If a link leads to something the
 user may not see, the screen says so and offers to go back; it never shows a blank page.
 
@@ -351,14 +396,43 @@ the user's region, which the app takes from the device and the user can change. 
 size is Letter for the United States and Canada and A4 elsewhere, and can be changed.
 
 **Money and time.** An amount always shows its currency. Each lead, proposal and invoice has
-its own currency. Totals across currencies are shown per currency, or converted to the
-workspace currency with the rate and its date shown. Times are shown in the user's time
+its own currency. Totals across currencies are shown per currency. Money is converted in
+three places only, always marked "about" with the date of the rates: the money parts of the
+score (budget fit and a client's total spent), the Value sort of the inbox, and the optional
+pipeline total in the workspace currency (Module 6, "Exchange rates for comparisons").
+Documents, payments and reports are never converted. Times are shown in the user's time
 zone; a client page shows the client's time zone. An invoice can carry tax lines (VAT, GST
 or sales tax) with their rates, a tax ID for each side and a reverse-charge note. The app
 does not work out which tax applies; the user chooses.
 
 **Privacy.** Client pages show only what was shared. Notifications on a locked phone never
 show amounts or client names unless the user turns that on.
+
+### Tests every screen must pass
+
+These tests apply to every screen of every module, client pages and dialogs included. Each
+module's acceptance section lists them as applying to every one of its screen IDs. The gate
+of Phase 7 runs them on every screen ID of every module, and one failing screen blocks the
+gate.
+
+- **COMMON-AC-01** Given any screen, when it is shown at each of the widths 320, 390, 768,
+  1024, 1440 and 1920, at 100% and 200% text, in light and in dark, then nothing is cut off
+  and nothing scrolls sideways, and a signed-in screen has the panes that the "Window sizes"
+  table of section 5 gives for that width.
+- **COMMON-AC-02** Given a keyboard and no pointer, when the user moves through the screen,
+  then every action can be reached and done, the focus moves in a logical order, and the
+  focus ring is always visible and never under a floating bar.
+- **COMMON-AC-03** Given a screen reader, when it reads the screen, then every control,
+  icon, chart and state has a spoken name, role and state.
+- **COMMON-AC-04** Given the design gallery, when the automated contrast check runs on every
+  screen in it, in light and in dark, then text contrast is at least 4.5:1 and controls and
+  focus rings are at least 3:1.
+- **COMMON-AC-05** Given any screen, then every touch target is at least 48 by 48.
+- **COMMON-AC-06** Given any screen, then no information is given by colour alone.
+- **COMMON-AC-07** Given "reduce motion" is on, when anything on the screen changes, then
+  the change shows at once or with a short fade, and nothing else moves.
+- **COMMON-AC-08** Given any screen, then each of its loading, empty, error, offline and
+  no-permission states exists and can be opened in the design gallery.
 
 ## 8. Priorities
 
@@ -377,13 +451,18 @@ The full list with evidence is in `docs/03_USERS.md`. In short:
 - **Should** (asked for in the brief or by the owner): the Autopilot level (automatic sending
   from approved templates) and the visual rule builder; team workspaces and roles; reports
   on what converts; the assistant; projects and time; the client portal; recurring invoices;
-  booking page; CSV import; alerts to Slack and Telegram; the admin panel.
-- **Could** (built last, kept quiet): job-board feeds; "viewed" tracking; webhooks and API;
-  Zapier and Make; Google Calendar sync; sending through Gmail or Outlook; passkeys.
+  booking page; CSV import; alerts to Slack and Telegram; the admin panel. Four more are
+  required by the brief: "viewed" tracking on client pages, built in Phase 5; and inbound
+  and outgoing webhooks with a documented public API, Zapier and Make through those
+  webhooks, and passkey sign-in, built in Phase 7.
+- **Could** (built last and kept quiet, because each depends on an approval from outside):
+  job-board feeds, board by board; Google Calendar sync; sending through Gmail or Outlook.
 - **Will not build:** automatic bidding; scraping or any browser extension; connections to
   marketplace accounts; sending AI-written text without approval; holding or moving client
   money; bulk or cold outreach; prospect lists from maps or purchased lists; client "health
   scores"; heavy project planning; Urdu or any second language at launch.
+
+Every Must and Should item is on for all users at launch, within their plan (section 4).
 
 ## 9. Build order
 
