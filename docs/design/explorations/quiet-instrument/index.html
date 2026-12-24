@@ -1,0 +1,1365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1600">
+<title>Tapish · Quiet Instrument · design exploration</title>
+<style>
+/* =====================================================================
+   Tapish — visual direction "Quiet Instrument"
+   Static exploration board. Plain HTML + CSS, no network requests.
+   ===================================================================== */
+@font-face{font-family:"Instrument Sans";src:url("fonts/InstrumentSans-VF.ttf") format("truetype");font-weight:400 700;font-stretch:75% 100%;font-display:block}
+/* ss09 = Geist Mono's plain (non-slashed) zero: friendlier for people who are not developers */
+@font-face{font-family:"Geist Mono";src:url("fonts/GeistMono-VF.ttf") format("truetype");font-weight:100 900;font-display:block;font-feature-settings:"ss09" 1}
+@font-face{font-family:"Vazirmatn";src:url("fonts/Vazirmatn-VF.ttf") format("truetype");font-weight:100 900;font-display:block}
+
+:root{
+  --ui:"Instrument Sans",system-ui,sans-serif;
+  --mono:"Geist Mono",ui-monospace,monospace;
+  --ur:"Vazirmatn","Instrument Sans",sans-serif;
+}
+
+/* ---------- theme tokens ---------- */
+.t-light{
+  --bg:#F8FAFC;--raised:#FFFFFF;--sunken:#EEF2F5;--side:#F2F5F8;
+  --line:#DCE2E7;--line2:#C5CDD3;--edge:#77838A;
+  --text:#12191F;--muted:#565F65;
+  --accent:#116F81;--accent-h:#0D5E6E;--accent-p:#094D5A;--on-accent:#FFFFFF;--wash:#E1EFF2;
+  --amber:#F4A437;--on-amber:#12191F;--amber-edge:#A9650A;--amber-wash:#FDF2DD;
+  --danger:#B3261E;--on-danger:#FFFFFF;--danger-wash:#FBECEA;
+  --meter-off:#C5CDD3;--skel:#E3E8EC;--press:#E2E7EB;
+  --disabled-bg:#E9EDF0;--disabled-fg:#8A959B;
+  --float:0 1px 2px rgba(18,25,31,.06),0 10px 24px -14px rgba(18,25,31,.28);
+  color:var(--text);background:var(--bg);
+}
+.t-dark{
+  --bg:#0A0E10;--raised:#12181B;--sunken:#060809;--side:#080B0D;
+  --line:#222B30;--line2:#333F45;--edge:#66757D;
+  --text:#E8ECEE;--muted:#9AA5AB;
+  --accent:#43D5DC;--accent-h:#74E2E7;--accent-p:#2CB9C0;--on-accent:#04262A;--wash:#0F2B30;
+  --amber:#F9B64F;--on-amber:#1B1203;--amber-edge:#F9B64F;--amber-wash:#2B200D;
+  --danger:#FF8F80;--on-danger:#2B0703;--danger-wash:#34130F;
+  --meter-off:#333F45;--skel:#1A2226;--press:#1D262A;
+  --disabled-bg:#161C1F;--disabled-fg:#5E6B72;
+  --float:0 0 0 1px rgba(255,255,255,.03),0 14px 28px -14px rgba(0,0,0,.9);
+  color:var(--text);background:var(--bg);
+}
+
+/* ---------- reset ---------- */
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--ui);font-size:14px;line-height:20px;color:#12191F;background:#E4E8EC;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-synthesis:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
+ul,ol{list-style:none}
+table{border-collapse:collapse}
+svg{display:block}
+a{color:inherit;text-decoration:none}
+
+/* ---------- primitives ---------- */
+/* Every Geist Mono element gets the plain zero. !important because the `font` shorthand resets feature settings. */
+.mono,kbd,.budget b,.tag .sg,.b-eyebrow,.fno,.score-n,.tab .badge,.sc-num,.sc-of,.pts,.ws-tile,.cnt,.draft-b sup,.cite b,.sh-no,.items td.n,.rail-amt,.kit-title span,.field label span,.scores small,.scale b,.spec-mono,.pal .hx,.pal .cr,.pal-note code,.input .pre{font-feature-settings:"ss09" 1!important}
+.mono{font-family:var(--mono);letter-spacing:-.01em;font-variant-ligatures:none}
+.caps{font-size:11px;line-height:16px;font-weight:600;font-stretch:80%;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.muted{color:var(--muted)}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.ic.s22{width:22px;height:22px;stroke-width:1.36}
+.ic.s16{width:16px;height:16px;stroke-width:1.875}
+.ic.s14{width:14px;height:14px;stroke-width:2.14}
+.ic.s12{width:12px;height:12px;stroke-width:2.5}
+[dir="rtl"] .flip{transform:scaleX(-1)}
+
+kbd{font:500 11px/14px var(--mono);min-width:18px;height:18px;padding:0 4px;border-radius:4px;border:1px solid var(--line2);border-bottom-width:2px;background:var(--raised);color:var(--muted);display:inline-flex;align-items:center;justify-content:center;flex:none;letter-spacing:0}
+.keys{display:inline-flex;gap:3px}
+
+/* ---------- the score meter: four bands, Cold | Mild | Warm | Hot ---------- */
+.meter{display:flex;gap:2px;height:4px;width:46px;flex:none}
+.meter i{display:block;flex:1;background:var(--meter-off);border-radius:1px}
+.meter i.on{background:var(--text)}
+.meter i.on.hot{background:var(--amber);box-shadow:inset 0 0 0 1px var(--amber-edge)}
+.meter.md{width:96px;height:6px;gap:4px}
+.meter.lg{width:100%;height:8px;gap:4px}
+.meter.lg i{border-radius:1.5px}
+
+/* ---------- buttons ---------- */
+.btn{height:36px;padding:0 12px;border-radius:8px;border:1px solid transparent;font:600 13px/20px var(--ui);display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;color:var(--text);background:transparent}
+.btn kbd{background:transparent;color:inherit;border-color:color-mix(in srgb,currentColor 38%,transparent)}
+.btn-primary{background:var(--accent);color:var(--on-accent)}
+.btn-primary.is-hover{background:var(--accent-h)}
+.btn-primary.is-pressed{background:var(--accent-p);box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}
+.btn-secondary{background:var(--raised);border-color:var(--edge)}
+.btn-secondary.is-hover{background:var(--sunken)}
+.btn-secondary.is-pressed{background:var(--press);box-shadow:inset 0 1px 2px rgba(0,0,0,.12)}
+.btn-ghost.is-hover{background:var(--sunken)}
+.t-dark .btn-ghost.is-hover,.t-dark .btn-secondary.is-hover{background:var(--press)}
+.btn-ghost.is-pressed{background:var(--press)}
+.t-dark .btn-ghost.is-pressed,.t-dark .btn-secondary.is-pressed{background:var(--line2)}
+.btn-danger{color:var(--danger);border-color:var(--danger)}
+.btn-danger.is-hover{background:var(--danger-wash)}
+.btn-danger.is-pressed{background:var(--danger);color:var(--on-danger)}
+.is-focus{outline:2px solid var(--accent);outline-offset:2px}
+.btn.is-disabled{background:var(--disabled-bg);color:var(--disabled-fg);border-color:transparent;cursor:not-allowed}
+.btn-secondary.is-disabled,.btn-danger.is-disabled{background:transparent;border-color:var(--line2)}
+.btn-ghost.is-disabled{background:transparent}
+.btn.sm{height:28px;padding:0 8px;font-size:12px;border-radius:6px;gap:6px}
+.btn.lg{height:56px;padding:0 16px;border-radius:14px;font-size:15px}
+.spinner{width:14px;height:14px;margin:2px;border-radius:50%;border:1.5px solid color-mix(in srgb,currentColor 28%,transparent);border-top-color:currentColor;animation:spin .8s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spinner{animation:none}}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ---------- status tags ---------- */
+.status{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 8px 0 6px;border-radius:6px;border:1px solid var(--line2);background:var(--raised);font:500 12px/16px var(--ui);color:var(--text);white-space:nowrap}
+.status.s-solid{background:var(--text);color:var(--bg);border-color:var(--text)}
+.status.s-muted{color:var(--muted);border-style:dashed;border-color:var(--edge);background:transparent}
+.status.s-amber{background:var(--amber);color:var(--on-amber);border-color:var(--amber-edge);font-weight:600}
+
+/* ---------- reason tags ---------- */
+.tag{display:inline-flex;align-items:center;gap:3px;height:20px;padding:0 5px;border-radius:4px;border:1px solid var(--line2);font:500 12px/18px var(--ui);color:var(--text);white-space:nowrap;flex:none}
+.tag .sg{font:500 12px/18px var(--mono);color:var(--muted)}
+.tag.neg{color:var(--muted)}
+.tag.warn{background:var(--amber-wash);border-color:var(--amber-edge);color:var(--text)}
+.tag.warn .sg{color:var(--text);font-weight:700}
+
+/* =====================================================================
+   Board chrome
+   ===================================================================== */
+.board{width:1600px;padding:72px 80px 96px;margin:0 auto}
+.b-eyebrow{font:500 12px/16px var(--mono);color:#565F65;letter-spacing:0}
+.b-head{display:grid;grid-template-columns:560px 1fr;column-gap:80px;align-items:end;padding-bottom:32px;border-bottom:1px solid #C5CDD3}
+.b-head h1{font-size:56px;line-height:60px;font-weight:600;letter-spacing:-.03em;margin-top:12px}
+.b-mood{font-size:17px;line-height:26px;color:#12191F;max-width:800px}
+.b-mood b{font-weight:600}
+.b-sig{margin-top:16px;font-size:14px;line-height:22px;color:#565F65;max-width:800px}
+.b-sig b{color:#12191F;font-weight:600}
+
+.anno,.anno-type{background:none}
+.anno{display:grid;grid-template-columns:1fr 1fr;column-gap:48px;padding:28px 0 0}
+.anno h2{font-size:11px;line-height:16px;font-weight:600;font-stretch:80%;letter-spacing:.08em;text-transform:uppercase;color:var(--text);padding-bottom:8px;display:flex;justify-content:space-between;align-items:baseline}
+.anno h2 span{font-stretch:100%;letter-spacing:0;text-transform:none;font-weight:400;font-size:12px;color:var(--muted)}
+.anno h2 span b{font-weight:500;font-size:11.5px;color:var(--text)}
+.pal{width:100%;border-top:1px solid var(--line2)}
+.pal li{display:grid;grid-template-columns:28px 112px 68px 78px 118px 1fr;align-items:center;column-gap:12px;height:30px;border-bottom:1px solid #D3D9DE;font-size:12px;line-height:16px}
+.pal li.ph{height:24px;font-size:10.5px;font-weight:600;font-stretch:80%;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pal .sw{width:28px;height:18px;border-radius:3px;border:1px solid rgba(18,25,31,.2)}
+.pal .nm{font-weight:600;font-size:12.5px}
+.pal .hx,.pal .cr{font-family:var(--mono);font-feature-settings:"ss09" 1;font-size:11.5px;letter-spacing:-.01em}
+.pal .cr{font-weight:600}
+.pal .cr.na{font-weight:400;color:var(--muted)}
+.pal .cr em{font-style:normal;font-family:var(--ui);font-weight:400;font-size:11.5px;color:var(--muted);margin-inline-start:6px;letter-spacing:0}
+.pal .use{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.anno-type{display:grid;grid-template-columns:repeat(4,1fr);column-gap:48px;padding:32px 0 72px}
+.type-row{border-top:1px solid var(--line2);padding-top:8px}
+.type-row .lbl{font-size:12px;line-height:16px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;white-space:nowrap}
+.type-row .lbl span:first-child{color:var(--text);font-weight:600}
+.type-row .spec{margin-top:10px}
+.spec-ui{font-size:26px;line-height:32px;font-weight:600;letter-spacing:-.02em}
+.spec-sub{margin-top:8px;font-size:12.5px;line-height:18px;color:var(--muted)}
+.spec-th{font-size:11px;line-height:16px;font-weight:600;font-stretch:80%;letter-spacing:.08em;text-transform:uppercase;margin-top:12px;display:flex;gap:20px}
+.spec-th.wide{font-stretch:100%;color:var(--muted);margin-top:4px}
+.spec-mono{font:500 22px/32px var(--mono);font-feature-settings:"ss09" 1;letter-spacing:-.03em;display:flex;align-items:baseline;gap:14px}
+.spec-ur{font:700 24px/40px var(--ur);margin-top:6px!important}
+.pal-note{grid-column:1/-1;margin-top:24px;font-size:12.5px;line-height:20px;color:var(--muted);max-width:1120px}
+.pal-note b{color:var(--text);font-weight:600}
+.pal-note code{font-family:var(--mono);font-size:11.5px;color:var(--text)}
+
+.row-phones{display:grid;grid-template-columns:repeat(3,390px);justify-content:space-between;margin-bottom:88px}
+.frame{margin:0 0 88px}
+.row-phones .frame{margin:0}
+.frame figcaption{display:grid;grid-template-columns:auto 1fr;column-gap:12px;row-gap:2px;margin-bottom:16px;align-items:baseline}
+.fno{font:500 12px/20px var(--mono);color:#565F65;grid-row:span 2}
+.ftitle{font-size:15px;line-height:20px;font-weight:600;color:#12191F}
+.ftitle span{font-weight:400;color:#565F65;margin-inline-start:8px;font-size:13px}
+.fnote{font-size:12.5px;line-height:18px;color:#565F65;grid-column:2;max-width:760px}
+.device{position:relative;overflow:hidden;font-family:var(--ui)}
+.phone{width:390px;height:844px;border-radius:44px;box-shadow:0 0 0 1px rgba(18,25,31,.22),0 0 0 9px #12191F,0 0 0 10px rgba(18,25,31,.4),0 40px 60px -30px rgba(18,25,31,.45)}
+.desktop{width:1440px;height:900px;border-radius:10px;box-shadow:0 0 0 1px rgba(18,25,31,.22),0 40px 60px -36px rgba(18,25,31,.4)}
+.row-phones{padding:10px 10px 0}
+
+/* =====================================================================
+   Phone
+   ===================================================================== */
+.statusbar{height:44px;padding:10px 30px 0 34px;display:flex;align-items:center;justify-content:space-between;font:600 15px/20px var(--ui);direction:ltr}
+.statusbar svg{fill:currentColor;flex:none}
+.statusbar .sb-r{display:flex;gap:6px;align-items:center}
+
+.ph-head{height:64px;padding:0 16px 6px;display:flex;align-items:flex-end;justify-content:space-between}
+.greet{font-size:15px;line-height:20px;font-weight:500;color:var(--muted)}
+.summary{font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.02em}
+.summary .mono{font-weight:500;letter-spacing:-.03em;margin-inline-end:2px}
+.avatar{width:40px;height:40px;margin-bottom:6px;border-radius:50%;border:1px solid var(--edge);background:var(--raised);font:600 13px/1 var(--ui);display:grid;place-items:center;position:relative;flex:none}
+.avatar::after{content:"";position:absolute;inset:-5px}
+
+/* band filter: a segmented control that speaks the meter's vocabulary */
+.bands{height:44px;padding:6px 16px}
+.seg{height:32px;display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--edge);border-radius:8px;background:var(--raised)}
+.seg button{position:relative;display:flex;align-items:center;justify-content:center;gap:5px;font-size:13px;line-height:20px;font-weight:500;color:var(--text);border-inline-start:1px solid var(--line)}
+.seg button:first-child{border-inline-start:0;border-start-start-radius:7px;border-end-start-radius:7px}
+.seg button:last-child{border-start-end-radius:7px;border-end-end-radius:7px}
+.seg button .mono{font-size:11.5px;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--wash);font-weight:700;box-shadow:inset 0 -2px 0 var(--accent)}
+.seg button[aria-pressed="true"] .mono{color:var(--text)}
+.phone .seg button::after{content:"";position:absolute;inset:-8px 0}
+
+/* lead rows */
+.rows{border-top:1px solid var(--line)}
+.lead{position:relative;display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:12px;align-items:start;height:92px;padding:12px 16px 0;border-bottom:1px solid var(--line)}
+.lead-score{display:flex;flex-direction:column;align-items:flex-start}
+.score-n{font:500 20px/20px var(--mono);letter-spacing:-.03em;margin-top:-2px}
+.score-w{font-size:12px;line-height:16px;font-weight:600;margin-top:6px}
+.lead-score .meter{margin-top:15px}
+.lead-title{font-size:15px;line-height:20px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lead-l2,.lead-l3{display:flex;align-items:center;justify-content:space-between;gap:8px;white-space:nowrap}
+.lead-l2{margin-top:2px;font-size:13px;line-height:20px;color:var(--muted)}
+.lead-l3{margin-top:5px;height:20px}
+.src{display:inline-flex;align-items:center;gap:5px;flex:none}
+.age{flex:none}
+.tags{display:flex;gap:6px;min-width:0;overflow:hidden}
+.budget{font-size:12px;line-height:20px;color:var(--muted);flex:none}
+.budget b{font:500 12.5px/20px var(--mono);letter-spacing:-.02em;color:var(--text)}
+.budget b i,.amt b i{font-style:normal;margin-inline:-.1em}
+.lead.is-selected{background:var(--wash)}
+.lead.is-selected::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:3px;background:var(--accent)}
+.lead.is-selected .tag{border-color:color-mix(in srgb,var(--edge) 55%,transparent)}
+.lead.is-selected .meter i:not(.on){background:color-mix(in srgb,var(--edge) 45%,transparent)}
+
+/* command line — same place on every phone screen */
+.cmd{position:absolute;inset-inline:16px;bottom:76px;height:48px;border-radius:14px;border:1px solid var(--edge);background:var(--raised);box-shadow:var(--float);display:flex;align-items:center;gap:10px;padding-inline:14px 6px;font-size:15px;line-height:20px;z-index:3}
+.cmd>.ic{color:var(--muted)}
+.cmd-text{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted)}
+.cmd-text b{font-weight:600;color:var(--text)}
+.cmd-text .dot{margin-inline:6px}
+.cmd-go{width:36px;height:36px;border-radius:9px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;position:relative;flex:none}
+.cmd-go::after{content:"";position:absolute;inset:-6px}
+.cmd.is-idle{padding-inline:14px}
+
+/* floating navigation — the only glass on the board */
+.tabbar{position:absolute;inset-inline:16px;bottom:12px;height:56px;border-radius:18px;display:grid;grid-template-columns:repeat(5,1fr);z-index:3;
+  background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);
+  border:1px solid rgba(18,25,31,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 12px 28px -14px rgba(18,25,31,.35)}
+.tab{position:relative;z-index:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;line-height:14px;font-weight:500;color:var(--muted)}
+.tab[aria-current="page"]{color:var(--accent);font-weight:700}
+.tab[aria-current="page"]::before{content:"";position:absolute;inset:5px 5px;border-radius:13px;background:color-mix(in srgb,var(--accent) 11%,transparent);z-index:-1}
+.tab .badge{position:absolute;top:7px;inset-inline-start:calc(50% + 6px);min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--text);color:var(--bg);font:600 10px/16px var(--mono);text-align:center;letter-spacing:0}
+
+/* ---------- Urdu (RTL) ---------- */
+.ur{font-family:var(--ur)}
+.ur *{letter-spacing:0}
+.ur .mono{font-family:var(--mono);letter-spacing:-.01em}
+.ur .greet{font-family:var(--ur);font-size:15px;line-height:24px}
+.ur .summary{font-family:var(--ur);font-size:23px;line-height:38px;font-weight:700}
+.ur .summary .mono{font-size:22px;margin-inline:3px}
+.ur .ph-head{padding-bottom:2px}
+.ur .avatar{font:700 15px/1 var(--ur);margin-bottom:10px}
+.ur .seg button{font-family:var(--ur);font-size:13px;line-height:22px}
+.ur .lead{padding-top:9px}
+.ur .lead-title{font-size:16px;line-height:24px;font-weight:600}
+.ur .lead-l2{margin-top:0;font-size:13px;line-height:22px}
+.ur .lead-l3{margin-top:4px;height:22px}
+.ur .tag{height:22px;font:500 12px/20px var(--ur);padding:0 6px}
+.ur .budget{font:400 12.5px/22px var(--ur)}
+.ur .score-n{margin-top:0}
+.ur .score-w{font-size:12px;line-height:20px;margin-top:3px}
+.ur .lead-score .meter{margin-top:12px}
+.ur .cmd{font-size:15px;line-height:26px}
+.ur .cmd-text b{font-weight:700}
+.ur .tab{font-family:var(--ur);font-size:11px;line-height:18px;gap:1px}
+
+/* ---------- phone detail ---------- */
+.appbar{height:48px;display:flex;align-items:center;padding:0 4px}
+.iconbtn{width:48px;height:48px;display:grid;place-items:center;border-radius:12px;color:var(--text)}
+.appbar-t{font-size:15px;line-height:20px;font-weight:600}
+.appbar-pos{margin-inline-start:auto;font-size:12.5px;line-height:16px;color:var(--muted)}
+.appbar-pos b,.pane-bar b{font-weight:500;font-size:12px}
+.detail{padding:4px 16px 0}
+.d-title{font-size:22px;line-height:28px;font-weight:600;letter-spacing:-.02em}
+.d-meta{margin-top:8px;display:flex;align-items:center;gap:6px;font-size:13px;line-height:20px;color:var(--muted);white-space:nowrap}
+.d-meta .amt b{font-weight:500;color:var(--text);font-size:12.5px}
+
+.scorecard{margin-top:16px;padding:16px 16px 12px;border:1px solid var(--line);border-radius:14px;background:var(--raised)}
+.sc-top{display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:start}
+.sc-num{font:500 56px/56px var(--mono);font-feature-settings:"ss09" 1;letter-spacing:-.06em;display:flex;align-items:baseline;gap:3px}
+.sc-of{font:400 12px/16px var(--mono);letter-spacing:0;color:var(--muted)}
+.sc-word{font-size:17px;line-height:24px;font-weight:600;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+.sc-verdict{font-size:13px;line-height:18px;color:var(--muted);margin-top:2px;text-wrap:balance}
+.sc-meter{position:relative;margin-top:14px}
+.scale{display:flex;gap:4px;margin-top:8px}
+.scale span{flex:1;font-size:11px;line-height:16px;font-weight:600;font-stretch:80%;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);display:flex;align-items:baseline;gap:5px;white-space:nowrap}
+.scale span b{font:400 10.5px/16px var(--mono);font-feature-settings:"ss09" 1;letter-spacing:-.02em;text-transform:none}
+.scale span.on{color:var(--text)}
+
+.reasons{margin-top:16px}
+.colhead{height:28px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line2)}
+.reason{height:36px;display:grid;grid-template-columns:104px 1fr 40px;align-items:center;column-gap:8px;border-bottom:1px solid var(--line);font-size:13px;line-height:20px}
+.reason .k{font-weight:600}
+.reason .why{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.reason .pts{font:500 13px/20px var(--mono);text-align:end;letter-spacing:-.01em}
+.reason .pts.zero{color:var(--muted)}
+.reason.sum{height:40px;border-bottom:0;grid-template-columns:1fr auto}
+.reason.sum .k{display:flex;align-items:baseline;gap:8px}
+.reason.sum .k>span{font-weight:400;font-size:12.5px;color:var(--muted)}
+.reason.sum .k b{font-weight:500;font-size:12px}
+.reason.sum .pts{font-size:15px;font-weight:600}
+
+.banner{margin-top:12px;display:grid;grid-template-columns:20px 1fr;column-gap:10px;padding:11px 12px;border-radius:10px;background:var(--amber-wash);border:1px solid color-mix(in srgb,var(--amber-edge) 55%,transparent);font-size:13px;line-height:18px;color:var(--text)}
+.banner .ic{color:var(--amber-edge);margin-top:-1px}
+.banner p{text-wrap:pretty}
+
+.dock{position:absolute;inset-inline:0;bottom:0;height:132px;background:var(--bg);border-top:1px solid var(--line);z-index:2}
+.actions{position:absolute;inset-inline:16px;bottom:12px;height:56px;display:grid;grid-template-columns:1fr 1fr;gap:8px;z-index:3}
+.t-dark .cmd{box-shadow:none}
+
+/* =====================================================================
+   Desktop
+   ===================================================================== */
+.desktop{font-size:13px;line-height:20px}
+.topbar{position:relative;height:52px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:var(--bg);padding-inline-end:16px}
+.ws{width:232px;height:51px;display:flex;align-items:center;gap:10px;padding:0 12px 0 16px;border-inline-end:1px solid var(--line);background:var(--side);font-size:14px;font-weight:600}
+.ws .ic{margin-inline-start:auto;color:var(--muted)}
+.ws-tile{width:24px;height:24px;border-radius:6px;background:var(--text);color:var(--bg);font:600 10.5px/24px var(--mono);text-align:center;letter-spacing:0;flex:none}
+.cmdk{position:absolute;left:50%;top:8px;transform:translateX(-50%);width:520px;height:36px;border:1px solid var(--edge);border-radius:8px;background:var(--raised);display:flex;align-items:center;gap:10px;padding:0 8px 0 12px;color:var(--muted);font-size:13px}
+.cmdk .keys{margin-inline-start:auto}
+.cmdk .ic{color:var(--muted)}
+.topbar-r{display:flex;align-items:center;gap:8px}
+.topbar-r .iconbtn{width:36px;height:36px;border-radius:8px;color:var(--muted)}
+.avatar.sm{width:28px;height:28px;margin:0;font-size:11px}
+
+.panes{display:grid;grid-template-columns:232px 624px 1fr;height:848px}
+.side{background:var(--side);border-inline-end:1px solid var(--line);padding:12px 8px 0;display:flex;flex-direction:column}
+.nav-i{height:32px;display:grid;grid-template-columns:20px 1fr auto 18px;align-items:center;column-gap:10px;padding:0 8px;border-radius:6px;font-weight:500;color:var(--text);margin-bottom:2px}
+.nav-i .ic{color:var(--muted)}
+.nav-i .cnt{font:400 12px/16px var(--mono);color:var(--muted);text-align:end}
+.nav-i.is-current{background:var(--wash);font-weight:700;box-shadow:inset 2px 0 0 var(--accent)}
+.nav-i.is-current .ic{color:var(--accent)}
+.nav-i.is-current .cnt{color:var(--text);font-weight:600}
+.nav-i .due{display:inline-flex;align-items:center;gap:4px;height:18px;padding:0 5px;border-radius:4px;background:var(--amber);color:var(--on-amber);font:600 11px/16px var(--ui)}
+.side-h{margin:20px 8px 6px;display:flex;justify-content:space-between;align-items:center}
+.nav-i.saved{grid-template-columns:20px 1fr auto;font-weight:400}
+.side-foot{margin-top:auto;margin-inline:-8px;height:52px;border-top:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:0 16px}
+.side-foot .who{line-height:16px}
+.side-foot .who b{display:block;font-weight:600;font-size:13px}
+.side-foot .who span{font-size:12px;color:var(--muted)}
+.side-foot .ic{margin-inline-start:auto;color:var(--muted)}
+
+.list{display:flex;flex-direction:column;border-inline-end:1px solid var(--line);min-width:0}
+.list-head{height:56px;padding:0 16px;display:flex;align-items:center;justify-content:space-between}
+.list-head h2{font-size:17px;line-height:24px;font-weight:600;letter-spacing:-.01em;display:flex;align-items:baseline;gap:10px}
+.list-head h2 span{font-size:13px;font-weight:400;color:var(--muted);letter-spacing:0}
+.list-head .tools{display:flex;gap:4px}
+.chips{display:flex;gap:6px;align-items:center;padding:0 16px;height:40px}
+.chip{height:28px;padding:0 9px;border-radius:7px;border:1px solid var(--edge);background:var(--raised);display:inline-flex;align-items:center;gap:6px;font-size:12.5px;line-height:18px;font-weight:500;color:var(--text);white-space:nowrap}
+.chip .mono{font-size:11.5px;color:var(--muted)}
+.chip.is-on{background:var(--wash);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);font-weight:700}
+.chip.is-on .ic{color:var(--accent)}
+.chip.is-on .mono{color:var(--text)}
+.chip.add{border-style:dashed;color:var(--muted)}
+.chip .x{margin-inline-end:-3px;color:var(--muted)}
+.chips .hint{margin-inline-start:auto;display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12px}
+
+.thead,.drow{display:grid;grid-template-columns:72px minmax(0,1fr) 116px;column-gap:12px;padding:0 16px}
+.thead{height:28px;align-items:center;background:var(--sunken);border-block:1px solid var(--line)}
+.thead .caps:last-child{text-align:end}
+.group{height:28px;display:flex;align-items:center;gap:8px;padding:0 16px;border-bottom:1px solid var(--line);font-size:12px;font-weight:600;color:var(--muted)}
+.group .mono{font-weight:400}
+.drow{position:relative;height:60px;padding-top:9px;border-bottom:1px solid var(--line);align-items:start}
+.drow .sc1{display:flex;align-items:baseline;gap:6px;height:20px}
+.drow .sc1 .mono{font-size:15px;font-weight:600;letter-spacing:-.03em}
+.drow .sc1 span:last-child{font-size:12px;font-weight:600}
+.drow .sc2{height:20px;margin-top:2px;display:flex;align-items:center}
+.drow .t{font-size:13.5px;line-height:20px;font-weight:600;letter-spacing:-.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.drow .l2{margin-top:2px;height:20px;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden}
+.drow .l2 .tag{height:18px;font-size:11.5px;line-height:16px}
+.drow .l2 .tag .sg{font-size:11.5px;line-height:16px}
+.drow .r{text-align:end}
+.drow .r .budget{display:block}
+.drow .r .age{display:block;margin-top:2px;font-size:12px;line-height:20px;color:var(--muted)}
+.drow.is-selected{background:var(--wash);outline:2px solid var(--accent);outline-offset:-2px;border-radius:6px;border-bottom-color:transparent}
+.drow.is-selected .tag{border-color:color-mix(in srgb,var(--edge) 55%,transparent)}
+.drow.is-selected .meter i:not(.on){background:color-mix(in srgb,var(--edge) 45%,transparent)}
+.list-end{padding:20px 16px 0 100px;max-width:520px}
+.list-end p{font-size:13px;line-height:20px;color:var(--muted)}
+.list-end p b{display:block;color:var(--text);font-weight:600}
+.list-end .btn{margin-top:12px}
+.legend{margin-top:auto;height:52px;border-top:1px solid var(--line);background:var(--sunken);display:flex;align-items:center;gap:16px;padding:0 16px;font-size:12px;color:var(--muted);white-space:nowrap}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend .end{margin-inline-start:auto}
+
+.pane{display:flex;flex-direction:column;min-width:0;background:var(--bg)}
+.pane-bar{height:44px;flex:none;display:flex;align-items:center;gap:8px;padding:0 16px 0 24px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
+.pane-bar .sp{margin-inline-start:auto}
+.pane-body{padding:20px 32px 0;flex:1;min-height:0}
+.pane .d-title{font-size:22px;line-height:28px}
+.pane .d-meta{margin-top:6px}
+.pane .scorecard{padding:16px 20px 12px;border-radius:10px}
+.pane .sc-top{column-gap:20px}
+.pane .sc-num{font-size:48px;line-height:48px}
+.pane .sc-word{font-size:15px;line-height:20px}
+.pane .sc-verdict{font-size:13px;line-height:20px;margin-top:2px}
+.pane .reasons{margin-top:12px}
+.pane .reason{height:32px;grid-template-columns:132px 1fr 48px}
+.pane .reason.sum{height:36px;grid-template-columns:1fr auto}
+.pane .banner{margin-top:8px;border-radius:8px;padding:9px 12px}
+.draft{margin-top:16px;border:1px solid var(--line2);border-radius:10px;background:var(--raised)}
+.draft-h{height:40px;display:flex;align-items:center;gap:8px;padding:0 12px 0 14px;border-bottom:1px solid var(--line);font-weight:600}
+.draft-h .ic{color:var(--muted)}
+.draft-h .note{margin-inline-start:auto;font-weight:400;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.draft-b{padding:12px 16px 10px;font-size:14px;line-height:22px}
+.draft-b sup{font:500 10px/1 var(--mono);color:var(--muted);margin-inline-start:1px;vertical-align:top;position:relative;top:3px}
+.draft-b .fact{text-decoration:underline dotted var(--edge);text-underline-offset:4px;text-decoration-thickness:1px}
+.draft-b .more{display:block;margin-top:6px;font-size:12px;line-height:18px;color:var(--muted)}
+.draft-f{display:flex;align-items:center;gap:6px;padding:8px 12px 8px 14px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);white-space:nowrap}
+.draft-f .srcs{display:flex;gap:6px;margin-inline-start:6px}
+.cite{display:inline-flex;align-items:center;gap:5px;height:20px;padding:0 6px;border-radius:4px;border:1px solid var(--line2);font-size:11.5px;color:var(--text)}
+.cite b{font:500 10.5px/1 var(--mono);color:var(--muted)}
+.pane-foot{height:52px;flex:none;border-top:1px solid var(--line);background:var(--sunken);display:flex;align-items:center;gap:8px;padding:0 16px 0 32px}
+.pane-foot .sp{margin-inline-start:auto}
+
+/* =====================================================================
+   Invoice (client portal)
+   ===================================================================== */
+.portal{background:var(--sunken)}
+.portal .topbar{background:var(--bg)}
+.portal .ws{background:var(--bg);border:0;width:auto;font-weight:600;gap:10px}
+.portal .ws span.sub{font-weight:400;color:var(--muted);display:inline-flex;align-items:center;gap:6px;margin-inline-start:6px;font-size:12.5px}
+.portal-body{display:grid;grid-template-columns:760px 336px;column-gap:32px;justify-content:center;padding-top:24px}
+.sheet{position:relative;height:800px;padding:44px 48px 0;border-radius:3px;background:#F3F5F6;color:#12191F;font-size:13px;line-height:20px;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 30px 60px -30px #000}
+.sh-head{display:flex;justify-content:space-between;align-items:flex-start}
+.sh-brand{display:flex;align-items:center;gap:10px;font-size:17px;line-height:24px;font-weight:600;letter-spacing:-.01em}
+.sh-from{margin-top:8px;color:var(--muted)}
+.sh-id{text-align:end}
+.sh-no{font:500 28px/32px var(--mono);letter-spacing:-.04em;margin-top:4px}
+.sh-meta{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;column-gap:24px;margin-top:28px;padding:14px 0;border-block:1px solid var(--line2)}
+.sh-meta dt{margin-bottom:4px}
+.sh-meta dd{font-weight:600}
+.sh-meta dd span{display:block;font-weight:400;color:var(--muted)}
+.sh-meta dd.mono{font-weight:500;font-size:12.5px}
+.sheet,.rail{font-variant-numeric:tabular-nums}
+.items{width:100%;margin-top:20px}
+.items th{height:28px;text-align:start;border-bottom:1px solid var(--text);font-weight:600}
+.items th.n,.items td.n{text-align:end}
+.items td{height:44px;border-bottom:1px solid var(--line);font-size:14px}
+.items td.n{font:400 13px/20px var(--mono);letter-spacing:-.01em}
+.items td.n.amt{font-weight:500}
+.items td:first-child{font-weight:500}
+.items col.c-q{width:64px}.items col.c-r{width:120px}.items col.c-a{width:132px}
+.sh-lower{display:grid;grid-template-columns:1fr 300px;column-gap:40px;margin-top:20px;align-items:start}
+.tot{width:100%}
+.tot div{display:flex;justify-content:space-between;align-items:baseline;height:30px;gap:12px}
+.tot div span:first-child{color:var(--muted)}
+.tot div span small{font-size:12px;display:inline}
+.tot .mono{font-size:13px}
+.tot .total{border-top:1px solid var(--line2);height:36px}
+.tot .total span{color:var(--text)!important;font-weight:600}
+.tot .due{margin-top:6px;height:52px;border-top:1.5px solid var(--text);border-bottom:1.5px solid var(--text);align-items:center}
+.tot .due span:first-child{color:var(--text);font-weight:600;font-size:14px;line-height:18px}
+.tot .due span:first-child em{display:block;font-style:normal;font-weight:400;font-size:12px;color:var(--muted)}
+.tot .due .mono{font-size:20px;font-weight:600;letter-spacing:-.03em}
+.sh-pay p.note{font-size:13.5px;line-height:20px;font-weight:500;white-space:nowrap}
+.sh-pay dl{margin-top:12px;display:grid;grid-template-columns:auto 1fr;column-gap:16px;row-gap:4px;font-size:12.5px}
+.sh-pay dt{color:var(--muted)}
+.sh-pay dd.mono{font-size:12px}
+.sh-pay h4{margin-top:16px}
+.sh-pay h4:first-of-type{margin-top:14px}
+.sh-foot{position:absolute;inset-inline:48px;bottom:24px;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.sh-foot .mono{font-size:11.5px}
+
+.rail{display:flex;flex-direction:column;gap:16px}
+.rail-card{border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:20px}
+.rail-amt{font:500 36px/40px var(--mono);letter-spacing:-.04em;margin-top:6px}
+.mono i,.items td.n i{font-style:normal;margin-inline:-.1em}
+.rail-amt i,.tot .due .mono i{font-style:normal;margin-inline:-.13em}
+.rail-due{margin-top:4px;color:var(--muted)}
+.rail-due b{color:var(--text);font-weight:600}
+.paid{margin-top:16px}
+.paid .marks{display:grid;grid-template-columns:repeat(9,1fr);gap:3px;height:6px}
+.paid .marks i{background:var(--meter-off);border-radius:1px}
+.paid .marks i.on{background:var(--text)}
+.paid p{margin-top:8px;display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.paid p .mono{color:var(--text)}
+.rail-status{margin-top:16px;padding-top:16px;border-top:1px solid var(--line);display:flex;gap:8px;align-items:center}
+.rail-status .caps{margin-inline-end:auto}
+.rail-btns{margin-top:16px;display:grid;gap:8px}
+.rail-btns .btn{height:40px;justify-content:space-between;padding:0 12px 0 14px}
+.log li{display:grid;grid-template-columns:16px 1fr auto;column-gap:10px;align-items:center;height:36px;border-bottom:1px solid var(--line);font-size:13px}
+.log li:last-child{border-bottom:0}
+.log li time{font-size:12.5px;color:var(--muted)}
+.log li b{font-weight:500;font-size:12.5px}
+.log li.next{color:var(--muted)}
+.log li.next .ic{color:var(--amber)}
+.rail-card h3{margin-bottom:6px}
+.rail-help{font-size:12.5px;line-height:18px;color:var(--muted);padding:0 4px}
+
+/* =====================================================================
+   Component strip
+   ===================================================================== */
+.strip{width:1440px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px rgba(18,25,31,.22),0 40px 60px -36px rgba(18,25,31,.4)}
+.kit{padding:28px 28px 36px;font-size:13px;line-height:20px;min-width:0}
+.kit-title{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:20px}
+.kit-title b{font-size:15px;font-weight:600}
+.kit-title span{font:400 11.5px/16px var(--mono);color:var(--muted)}
+.kit h3{margin-top:22px;padding-bottom:6px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+.kit h3 em{font-style:normal;font-stretch:100%;font-weight:400;font-size:12px;letter-spacing:0;text-transform:none}
+.bgrid{display:grid;grid-template-columns:72px repeat(6,minmax(0,1fr));column-gap:8px;align-items:center}
+.bgrid .h{height:28px;display:flex;align-items:center}
+.bgrid .v{font-size:12.5px;font-weight:600}
+.bgrid .c{height:48px;display:flex;align-items:center}
+.bgrid .c .btn{width:100%;padding:0 8px;gap:6px}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);column-gap:16px;margin-top:14px}
+.field label{display:flex;justify-content:space-between;font-size:12.5px;line-height:16px;font-weight:600;margin-bottom:6px}
+.field label span{font:400 11px/16px var(--mono);color:var(--muted)}
+.input{height:40px;border:1px solid var(--edge);border-radius:8px;background:var(--raised);display:flex;align-items:center;gap:8px;padding:0 12px;font-size:14px;color:var(--text)}
+.input .ph{color:var(--muted)}
+.input .pre{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.input .suf{margin-inline-start:auto;color:var(--muted);font-size:12.5px}
+.input .caret{width:1.5px;height:18px;background:var(--accent);margin-inline-start:-7px}
+.input.is-focus{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:1px}
+.input.is-error{border-color:var(--danger);box-shadow:inset 0 0 0 1px var(--danger)}
+.input.is-error .ic{color:var(--danger);margin-inline-start:auto}
+.help{margin-top:6px;font-size:12px;line-height:16px;color:var(--muted)}
+.help.err{color:var(--danger);font-weight:500}
+.wrap{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.sgrid{display:grid;grid-template-columns:repeat(4,max-content);gap:8px 8px;margin-top:14px;justify-items:start}
+.scores{display:grid;grid-template-columns:repeat(4,1fr);column-gap:16px;margin-top:14px}
+.scores>div{border-inline-start:1px solid var(--line);padding-inline-start:12px}
+.scores .n{display:flex;align-items:baseline;gap:8px}
+.scores .n .mono{font-size:28px;line-height:32px;font-weight:500;letter-spacing:-.04em}
+.scores .n b{font-size:13px;font-weight:600}
+.scores .meter{margin-top:8px}
+.scores small{display:block;margin-top:8px;font:400 11px/16px var(--mono);color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
+.skel-wrap{margin-top:14px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.skel-wrap .lead{border-bottom:0;height:91px}
+.sk{display:block;background:var(--skel);border-radius:4px}
+.empty{margin-top:14px;border:1px dashed var(--edge);border-radius:12px;padding:24px;display:grid;grid-template-columns:176px 1fr;column-gap:24px;align-items:center}
+.empty-art{border:1px solid var(--line);border-radius:8px;background:var(--raised);overflow:hidden}
+.empty-art div{height:36px;display:grid;grid-template-columns:28px 1fr;column-gap:10px;align-items:center;padding:0 12px;border-bottom:1px solid var(--line)}
+.empty-art div:last-child{border-bottom:0}
+.empty-art .mono{font-size:13px;color:var(--muted);letter-spacing:.08em}
+.empty-art .meter{width:100%}
+.empty h4{font-size:17px;line-height:24px;font-weight:600;letter-spacing:-.01em}
+.empty p{margin-top:4px;color:var(--muted);font-size:13.5px;line-height:20px;max-width:400px}
+.empty .btn{margin-top:14px}
+.snack-stage{margin-top:14px;height:72px;border-radius:10px;background:var(--sunken);border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+.snack{height:44px;min-width:320px;border-radius:10px;padding:0 6px 0 14px;display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:500;box-shadow:0 12px 24px -12px rgba(0,0,0,.5)}
+.snack .ic{color:var(--muted)}
+.snack .btn{margin-inline-start:auto;height:32px;color:var(--accent)}
+</style>
+</head>
+<body>
+
+<!-- ============ icon sprite: 20px grid, 1.5px strokes ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-inbox" viewBox="0 0 20 20"><path d="M3 11.5 5.2 5a1.2 1.2 0 0 1 1.1-.8h7.4a1.2 1.2 0 0 1 1.1.8L17 11.5"/><path d="M3 11.5h3.6l.9 2h5l.9-2H17v3.3a1.2 1.2 0 0 1-1.2 1.2H4.2A1.2 1.2 0 0 1 3 14.8z"/></symbol>
+  <symbol id="i-pipeline" viewBox="0 0 20 20"><rect x="3" y="4" width="3.6" height="12" rx="1"/><rect x="8.2" y="4" width="3.6" height="8" rx="1"/><rect x="13.4" y="4" width="3.6" height="5" rx="1"/></symbol>
+  <symbol id="i-proposal" viewBox="0 0 20 20"><path d="M6 3h5.5L15 6.5V16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M11.5 3v3.5H15"/><path d="M7.5 10.5h5M7.5 13.5h3"/></symbol>
+  <symbol id="i-money" viewBox="0 0 20 20"><rect x="2.5" y="5" width="15" height="10" rx="1.5"/><circle cx="10" cy="10" r="2.2"/><path d="M5.3 8v.01M14.7 12v.01"/></symbol>
+  <symbol id="i-more" viewBox="0 0 20 20"><circle cx="4.5" cy="10" r="1.1" fill="currentColor" stroke="none"/><circle cx="10" cy="10" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="10" r="1.1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-search" viewBox="0 0 20 20"><circle cx="9" cy="9" r="5"/><path d="m16.5 16.5-3.9-3.9"/></symbol>
+  <symbol id="i-back" viewBox="0 0 20 20"><path d="M12 4.5 6.5 10l5.5 5.5"/></symbol>
+  <symbol id="i-up" viewBox="0 0 20 20"><path d="M10 15.5v-11M5.5 9 10 4.5 14.5 9"/></symbol>
+  <symbol id="i-down" viewBox="0 0 20 20"><path d="M10 4.5v11M5.5 11 10 15.5 14.5 11"/></symbol>
+  <symbol id="i-chev-ud" viewBox="0 0 20 20"><path d="m6.5 8 3.5-3.5L13.5 8M6.5 12l3.5 3.5 3.5-3.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5"/></symbol>
+  <symbol id="i-share" viewBox="0 0 20 20"><path d="M10 12V3.5M7 6l3-3 3 3"/><path d="M5 9.5v5.3A1.2 1.2 0 0 0 6.2 16h7.6a1.2 1.2 0 0 0 1.2-1.2V9.5"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 20 20"><rect x="2.5" y="4.5" width="15" height="11" rx="1.5"/><path d="m3 6 7 5.2L17 6"/></symbol>
+  <symbol id="i-form" viewBox="0 0 20 20"><rect x="3" y="3.5" width="14" height="13" rx="1.5"/><path d="M3 7.5h14M6 11h5M6 13.8h3"/></symbol>
+  <symbol id="i-board" viewBox="0 0 20 20"><rect x="2.5" y="6.5" width="15" height="10" rx="1.5"/><path d="M7.5 6.5V5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v1.5M2.5 11h15"/></symbol>
+  <symbol id="i-referral" viewBox="0 0 20 20"><circle cx="7.5" cy="7" r="2.8"/><path d="M2.5 16.5c.5-2.8 2.5-4.3 5-4.3s4.5 1.5 5 4.3"/><path d="M13.5 7h4M15.7 4.8 17.9 7l-2.2 2.2"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.8"/><path d="M10 6.2V10l2.6 1.7"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 20 20"><path d="M6 3.5h8a.6.6 0 0 1 .6.6v12.4L10 13.6l-4.6 2.9V4.1a.6.6 0 0 1 .6-.6z"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 20 20"><path d="m4 16 .7-3.2 8.4-8.4a1.3 1.3 0 0 1 1.8 0l.7.7a1.3 1.3 0 0 1 0 1.8l-8.4 8.4L4 16z"/><path d="m12 5.5 2.5 2.5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M10 9.2v4.3M10 6.6v.01"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 20 20"><path d="M10 3.5 17.2 16H2.8z"/><path d="M10 8.2v3.6M10 13.9v.01"/></symbol>
+  <symbol id="i-check" viewBox="0 0 20 20"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></symbol>
+  <symbol id="i-check2" viewBox="0 0 20 20"><path d="m2.5 10.5 3.2 3.5 6.3-8"/><path d="m9.6 12.8 1.1 1.2 6.8-8"/></symbol>
+  <symbol id="i-x" viewBox="0 0 20 20"><path d="m5.5 5.5 9 9M14.5 5.5l-9 9"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 20 20"><path d="M10 4.5v11M4.5 10h11"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 20 20"><path d="M2 10s2.9-5.5 8-5.5S18 10 18 10s-2.9 5.5-8 5.5S2 10 2 10z"/><circle cx="10" cy="10" r="2.2"/></symbol>
+  <symbol id="i-download" viewBox="0 0 20 20"><path d="M10 3.5v9M6.3 9 10 12.7 13.7 9M4 16.5h12"/></symbol>
+  <symbol id="i-print" viewBox="0 0 20 20"><path d="M6 7.5V3.5h8v4"/><rect x="3" y="7.5" width="14" height="6.5" rx="1.2"/><path d="M6 12h8v4.5H6z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 20 20"><rect x="7" y="7" width="9.5" height="9.5" rx="1.5"/><path d="M13 7V5a1.5 1.5 0 0 0-1.5-1.5H5A1.5 1.5 0 0 0 3.5 5v6.5A1.5 1.5 0 0 0 5 13h2"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 20 20"><path d="M5.5 13.5V9a4.5 4.5 0 0 1 9 0v4.5l1.3 1.5H4.2z"/><path d="M8.5 16.8a1.6 1.6 0 0 0 3 0"/></symbol>
+  <symbol id="i-archive" viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="3.5" rx="1"/><path d="M4.2 7.5v7.3A1.2 1.2 0 0 0 5.4 16h9.2a1.2 1.2 0 0 0 1.2-1.2V7.5M8 11h4"/></symbol>
+  <symbol id="i-half" viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.5"/><path d="M10 3.5a6.5 6.5 0 0 1 0 13z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-dot" viewBox="0 0 20 20"><circle cx="10" cy="10" r="4.2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-send" viewBox="0 0 20 20"><path d="M17 3 9 11M17 3l-5 14-3-6-6-3z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 20 20"><path d="M4.2 4.5h11.6a1.2 1.2 0 0 1 1.2 1.2v6.6a1.2 1.2 0 0 1-1.2 1.2H9.5L6 16.5v-3H4.2A1.2 1.2 0 0 1 3 12.3V5.7a1.2 1.2 0 0 1 1.2-1.2z"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 20 20"><path d="M4 6h7M15 6h1M4 14h1M9 14h7"/><circle cx="13" cy="6" r="2"/><circle cx="7" cy="14" r="2"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 20 20"><path d="M3.5 5.5h13M6 10h8M8.5 14.5h3"/></symbol>
+  <symbol id="i-contract" viewBox="0 0 20 20"><path d="M5 3.5h10v13H5z"/><path d="M7.5 7h5M7.5 10h5M7.5 13.6c1-.9 1.6-.9 2.2 0s1.4.8 2.3-.2"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 20 20"><rect x="4.5" y="9" width="11" height="7.5" rx="1.5"/><path d="M7 9V6.8a3 3 0 0 1 6 0V9"/></symbol>
+  <symbol id="i-ring" viewBox="0 0 20 20"><circle cx="10" cy="10" r="5"/></symbol>
+  <symbol id="sb-signal" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></symbol>
+  <symbol id="sb-wifi" viewBox="0 0 17 12"><path d="M8.5 2.6c2.2 0 4.2.9 5.7 2.3l1.2-1.3A10 10 0 0 0 8.500.8 10 10 0 0 0 1.600 3.6l1.2 1.3a8.200 8.200 0 0 1 5.700-2.300zm0 3.500c1.300 0 2.400.5 3.300 1.300l1.200-1.300a6.600 6.600 0 0 0-9 0l1.200 1.300c.9-.8 2-1.300 3.300-1.300zm0 3.300c-.7 0-1.300.3-1.800.7l1.800 1.900 1.800-1.900c-.5-.4-1.100-.7-1.800-.7z"/></symbol>
+  <symbol id="sb-batt" viewBox="0 0 27 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="16" height="8" rx="1.6"/><path d="M24.500 4v4c.800-.300 1.500-1 1.500-2s-.700-1.700-1.500-2z" opacity=".5"/></symbol>
+</svg>
+
+<main class="board">
+
+<!-- ================= annotation panel ================= -->
+<header class="b-head">
+  <div>
+    <p class="b-eyebrow">TAPISH · VISUAL DIRECTION · quiet-instrument</p>
+    <h1>Quiet Instrument</h1>
+  </div>
+  <div>
+    <p class="b-mood"><b>Mood:</b> precise, fast, unobtrusive. A measuring instrument for incoming work: everything aligned, nothing decorative. The warmth is in the spacing, the wording and one amber light.</p>
+    <p class="b-sig"><b>Signature — one row, one command line.</b> Every lead, reason, invoice line and payment is a row on the same hairline grid, and one command bar sits in the same place on every screen (above the navigation on phone, centre-top on desktop) with each action’s key printed beside it. Warmth is read like a gauge: a monospaced score, a plain word, and a thin four-band meter whose last band lights amber only when a lead is hot.</p>
+  </div>
+</header>
+
+<section class="anno t-light" aria-label="Palette and type">
+  <div>
+    <h2>Light palette <span>measured against Surface <b class="mono">#F8FAFC</b></span></h2>
+    <ul class="pal">
+      <li class="ph"><i></i><span>Role</span><span>Hex</span><span>On surface</span><span>Label on it</span><span>Used for</span></li>
+      <li><i class="sw" style="background:#F8FAFC"></i><span class="nm">Surface</span><span class="hx">#F8FAFC</span><span class="cr na">—</span><span class="cr">16.94:1<em>text</em></span><span class="use">App background</span></li>
+      <li><i class="sw" style="background:#FFFFFF"></i><span class="nm">Raised</span><span class="hx">#FFFFFF</span><span class="cr na">—</span><span class="cr">17.73:1<em>text</em></span><span class="use">Fields, command bar, cards</span></li>
+      <li><i class="sw" style="background:#EEF2F5"></i><span class="nm">Sunken</span><span class="hx">#EEF2F5</span><span class="cr na">—</span><span class="cr">15.75:1<em>text</em></span><span class="use">Table heads, footers, wells</span></li>
+      <li><i class="sw" style="background:#12191F"></i><span class="nm">Text</span><span class="hx">#12191F</span><span class="cr">16.94:1</span><span class="cr na">—</span><span class="use">Body, scores, lit meter bands</span></li>
+      <li><i class="sw" style="background:#565F65"></i><span class="nm">Muted</span><span class="hx">#565F65</span><span class="cr">6.23:1</span><span class="cr na">—</span><span class="use">Meta text · 5.54:1 on selection wash</span></li>
+      <li><i class="sw" style="background:#116F81"></i><span class="nm">Petrol accent</span><span class="hx">#116F81</span><span class="cr">5.55:1</span><span class="cr">5.81:1<em>white</em></span><span class="use">Focus ring, selection, primary action</span></li>
+      <li><i class="sw" style="background:#E1EFF2"></i><span class="nm">Selection wash</span><span class="hx">#E1EFF2</span><span class="cr na">—</span><span class="cr">15.05:1<em>text</em></span><span class="use">Selected row and current nav item</span></li>
+      <li><i class="sw" style="background:#F4A437"></i><span class="nm">Amber</span><span class="hx">#F4A437</span><span class="cr">1.97:1</span><span class="cr">8.62:1<em>text</em></span><span class="use">Needs attention only · never bare</span></li>
+      <li><i class="sw" style="background:#A9650A"></i><span class="nm">Amber edge</span><span class="hx">#A9650A</span><span class="cr">4.41:1</span><span class="cr na">—</span><span class="use">Outline of amber marks, banner icon</span></li>
+      <li><i class="sw" style="background:#FDF2DD"></i><span class="nm">Amber wash</span><span class="hx">#FDF2DD</span><span class="cr na">—</span><span class="cr">15.97:1<em>text</em></span><span class="use">Reminder banner, red-flag tag</span></li>
+      <li><i class="sw" style="background:#B3261E"></i><span class="nm">Danger</span><span class="hx">#B3261E</span><span class="cr">6.25:1</span><span class="cr">6.54:1<em>white</em></span><span class="use">Destructive action, field error</span></li>
+      <li><i class="sw" style="background:#77838A"></i><span class="nm">Edge</span><span class="hx">#77838A</span><span class="cr">3.72:1</span><span class="cr na">—</span><span class="use">Control borders · 3.89:1 on Raised</span></li>
+      <li><i class="sw" style="background:#DCE2E7"></i><span class="nm">Hairline</span><span class="hx">#DCE2E7</span><span class="cr">1.25:1</span><span class="cr na">—</span><span class="use">Row rules · decorative, no minimum</span></li>
+    </ul>
+  </div>
+  <div>
+    <h2>Dark palette <span>measured against Surface <b class="mono">#0A0E10</b></span></h2>
+    <ul class="pal">
+      <li class="ph"><i></i><span>Role</span><span>Hex</span><span>On surface</span><span>Label on it</span><span>Used for</span></li>
+      <li><i class="sw" style="background:#0A0E10"></i><span class="nm">Surface</span><span class="hx">#0A0E10</span><span class="cr na">—</span><span class="cr">16.31:1<em>text</em></span><span class="use">App background</span></li>
+      <li><i class="sw" style="background:#12181B"></i><span class="nm">Raised</span><span class="hx">#12181B</span><span class="cr na">—</span><span class="cr">15.07:1<em>text</em></span><span class="use">Cards, command bar, fields</span></li>
+      <li><i class="sw" style="background:#060809"></i><span class="nm">Sunken</span><span class="hx">#060809</span><span class="cr na">—</span><span class="cr">16.88:1<em>text</em></span><span class="use">Wells, the room around a document</span></li>
+      <li><i class="sw" style="background:#E8ECEE"></i><span class="nm">Text</span><span class="hx">#E8ECEE</span><span class="cr">16.31:1</span><span class="cr na">—</span><span class="use">Body, scores, lit meter bands</span></li>
+      <li><i class="sw" style="background:#9AA5AB"></i><span class="nm">Muted</span><span class="hx">#9AA5AB</span><span class="cr">7.70:1</span><span class="cr na">—</span><span class="use">Meta text · 7.12:1 on Raised</span></li>
+      <li><i class="sw" style="background:#43D5DC"></i><span class="nm">Petrol accent</span><span class="hx">#43D5DC</span><span class="cr">10.88:1</span><span class="cr">8.96:1<em>#04262A</em></span><span class="use">Focus ring, selection, primary action</span></li>
+      <li><i class="sw" style="background:#0F2B30"></i><span class="nm">Selection wash</span><span class="hx">#0F2B30</span><span class="cr na">—</span><span class="cr">12.54:1<em>text</em></span><span class="use">Selected row and current nav item</span></li>
+      <li><i class="sw" style="background:#F9B64F"></i><span class="nm">Amber</span><span class="hx">#F9B64F</span><span class="cr">10.92:1</span><span class="cr">10.43:1<em>#1B1203</em></span><span class="use">Needs attention only · can stand alone</span></li>
+      <li><i class="sw" style="background:#F9B64F"></i><span class="nm">Amber edge</span><span class="hx">#F9B64F</span><span class="cr">10.92:1</span><span class="cr na">—</span><span class="use">Same as Amber in dark; no outline needed</span></li>
+      <li><i class="sw" style="background:#2B200D"></i><span class="nm">Amber wash</span><span class="hx">#2B200D</span><span class="cr na">—</span><span class="cr">13.43:1<em>text</em></span><span class="use">Reminder banner, red-flag tag</span></li>
+      <li><i class="sw" style="background:#FF8F80"></i><span class="nm">Danger</span><span class="hx">#FF8F80</span><span class="cr">8.76:1</span><span class="cr">8.37:1<em>#2B0703</em></span><span class="use">Destructive action, field error</span></li>
+      <li><i class="sw" style="background:#66757D"></i><span class="nm">Edge</span><span class="hx">#66757D</span><span class="cr">4.07:1</span><span class="cr na">—</span><span class="use">Control borders · 3.76:1 on Raised</span></li>
+      <li><i class="sw" style="background:#222B30"></i><span class="nm">Hairline</span><span class="hx">#222B30</span><span class="cr">1.34:1</span><span class="cr na">—</span><span class="use">Row rules · decorative, no minimum</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="anno-type t-light" aria-label="Type pairing">
+  <div class="type-row">
+    <p class="lbl"><span>Instrument Sans · all UI text</span><span>wght 400–700</span></p>
+    <p class="spec spec-ui">4 warm leads today</p>
+    <p class="spec-sub">Good morning, Ayesha · 15/20 medium</p>
+  </div>
+  <div class="type-row">
+    <p class="lbl"><span>Its width axis · table headers only</span><span>wdth 80 vs 100</span></p>
+    <p class="spec-th"><span>Score</span><span>Lead</span><span>Budget · age</span><span>Points</span></p>
+    <p class="spec-th wide"><span>Score</span><span>Lead</span><span>Budget · age</span><span>Points</span></p>
+    <p class="spec-sub">Narrower headers leave the columns to the data.</p>
+  </div>
+  <div class="type-row">
+    <p class="lbl"><span>Geist Mono · amounts, IDs, scores, keys</span><span>plain zero (ss09)</span></p>
+    <p class="spec spec-mono">91 <span class="mono" style="letter-spacing:inherit">$1<i>,</i>200</span> <span>INV-0042</span> <span class="keys" style="vertical-align:4px"><kbd>Ctrl</kbd><kbd>K</kbd></span></p>
+    <p class="spec-sub">Words next to a number stay in the sans: <span class="budget"><b>$1<i>,</i>200</b> fixed</span></p>
+  </div>
+  <div class="type-row">
+    <p class="lbl"><span>Vazirmatn · Urdu, everything</span><span>line-height 1.5–1.7</span></p>
+    <p class="spec spec-ur" lang="ur" dir="rtl">آج <bdi class="mono" dir="ltr" style="font-weight:500">4</bdi> گرم لیڈز</p>
+    <p class="spec-sub">Digits stay Western and left-to-right, in Geist Mono.</p>
+  </div>
+  <p class="pal-note"><b>How the numbers were measured.</b> WCAG 2.x relative-luminance contrast, computed by <code>contrast.js</code> in this folder: 30 pairs per theme plus the invoice paper (64 checks), all at or above target (4.5:1 text, 3:1 control borders and marks). Light Amber alone is 1.97:1 on Surface, so it never appears without its 4.41:1 edge or dark text on top. Unlit meter bands and hairlines are the only other sub-3:1 elements and never carry information alone. <b>Type scale</b> on a 4 px grid, size/line: 11/16 · 12/16 · 13/20 · 15/20 · 17/24 · 22/28 · 24/32 · score 56/56.</p>
+</section>
+
+<!-- ================= phones ================= -->
+<div class="row-phones">
+
+<!-- ---------- FRAME 1 ---------- -->
+<figure class="frame" id="frame-1">
+  <figcaption><span class="fno">01</span><p class="ftitle">Lead inbox <span>Phone 390 × 844 · light</span></p><p class="fnote">Pressing a row puts its top command on the command line. Glass is used on the navigation only.</p></figcaption>
+  <div class="device phone t-light" id="f1">
+    <div class="statusbar"><span>9:41</span><span class="sb-r"><svg width="18" height="12" viewBox="0 0 18 12"><use href="#sb-signal"/></svg><svg width="17" height="12" viewBox="0 0 17 12"><use href="#sb-wifi"/></svg><svg width="27" height="12" viewBox="0 0 27 12"><use href="#sb-batt"/></svg></span></div>
+    <header class="ph-head">
+      <div>
+        <p class="greet">Good morning, Ayesha</p>
+        <h3 class="summary"><span class="mono">4</span> warm leads today</h3>
+      </div>
+      <button class="avatar" aria-label="Account, Ayesha Khan">AK</button>
+    </header>
+    <div class="bands">
+      <div class="seg" role="group" aria-label="Filter by warmth">
+        <button aria-pressed="true">All <span class="mono">6</span></button>
+        <button aria-pressed="false">Hot <span class="mono">2</span></button>
+        <button aria-pressed="false">Warm <span class="mono">1</span></button>
+        <button aria-pressed="false">Mild <span class="mono">2</span></button>
+        <button aria-pressed="false">Cold <span class="mono">1</span></button>
+      </div>
+    </div>
+    <ul class="rows">
+      <li class="lead is-selected" aria-selected="true">
+        <div class="lead-score" role="img" aria-label="Score 91 of 100, hot"><span class="score-n">91</span><span class="score-w">Hot</span><span class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on hot"></i></span></div>
+        <div>
+          <p class="lead-title">Speed up a Shopify store (Core Web Vitals)</p>
+          <p class="lead-l2"><span class="src"><svg class="ic s14"><use href="#i-share"/></svg>Shared from marketplace</span><span class="age">12 min ago</span></p>
+          <p class="lead-l3"><span class="tags"><span class="tag"><span class="sg">+</span>Budget fits</span><span class="tag"><span class="sg">+</span>4 of 5 skills</span></span><span class="budget"><b>$1<i>,</i>200</b> fixed</span></p>
+        </div>
+      </li>
+      <li class="lead">
+        <div class="lead-score" role="img" aria-label="Score 84 of 100, hot"><span class="score-n">84</span><span class="score-w">Hot</span><span class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on hot"></i></span></div>
+        <div>
+          <p class="lead-title">Website for a real-estate agency</p>
+          <p class="lead-l2"><span class="src"><svg class="ic s14"><use href="#i-form"/></svg>Website form</span><span class="age">1 h ago</span></p>
+          <p class="lead-l3"><span class="tags"><span class="tag"><span class="sg">+</span>Above minimum</span><span class="tag"><span class="sg">+</span>Referral</span></span><span class="budget"><b>$3<i>,</i>500–5<i>,</i>000</b></span></p>
+        </div>
+      </li>
+      <li class="lead">
+        <div class="lead-score" role="img" aria-label="Score 72 of 100, warm"><span class="score-n">72</span><span class="score-w">Warm</span><span class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="hot"></i></span></div>
+        <div>
+          <p class="lead-title">Mobile app UI design (12 screens)</p>
+          <p class="lead-l2"><span class="src"><svg class="ic s14"><use href="#i-mail"/></svg>Email forward</span><span class="age">3 h ago</span></p>
+          <p class="lead-l3"><span class="tags"><span class="tag"><span class="sg">+</span>Good rate</span><span class="tag neg">New client</span></span><span class="budget"><b>$40</b>/h, 3 months</span></p>
+        </div>
+      </li>
+      <li class="lead">
+        <div class="lead-score" role="img" aria-label="Score 46 of 100, mild"><span class="score-n">46</span><span class="score-w">Mild</span><span class="meter"><i class="on"></i><i class="on"></i><i></i><i class="hot"></i></span></div>
+        <div>
+          <p class="lead-title">Monthly SEO reporting</p>
+          <p class="lead-l2"><span class="src"><svg class="ic s14"><use href="#i-board"/></svg>Job board</span><span class="age">5 h ago</span></p>
+          <p class="lead-l3"><span class="tags"><span class="tag neg"><span class="sg">−</span>Below minimum</span><span class="tag neg"><span class="sg">−</span>Vague scope</span></span><span class="budget"><b>$300</b>/month</span></p>
+        </div>
+      </li>
+      <li class="lead">
+        <div class="lead-score" role="img" aria-label="Score 58 of 100, mild"><span class="score-n">58</span><span class="score-w">Mild</span><span class="meter"><i class="on"></i><i class="on"></i><i></i><i class="hot"></i></span></div>
+        <div>
+          <p class="lead-title">Logo and brand guide</p>
+          <p class="lead-l2"><span class="src"><svg class="ic s14"><use href="#i-referral"/></svg>Referral</span><span class="age">Yesterday</span></p>
+          <p class="lead-l3"><span class="tags"><span class="tag"><span class="sg">+</span>Fits a free week</span><span class="tag neg"><span class="sg">−</span>Outside skills</span></span><span class="budget"><b>$600</b> fixed</span></p>
+        </div>
+      </li>
+      <li class="lead">
+        <div class="lead-score" role="img" aria-label="Score 18 of 100, cold"><span class="score-n">18</span><span class="score-w">Cold</span><span class="meter"><i class="on"></i><i></i><i></i><i class="hot"></i></span></div>
+        <div>
+          <p class="lead-title">Data entry task, 5,000 rows</p>
+          <p class="lead-l2"><span class="src"><svg class="ic s14"><use href="#i-share"/></svg>Shared from marketplace</span><span class="age">Yesterday</span></p>
+          <p class="lead-l3"><span class="tags"><span class="tag neg"><span class="sg">−</span>Far below rate</span><span class="tag warn"><span class="sg">!</span>Free sample</span></span><span class="budget"><b>$50</b> fixed</span></p>
+        </div>
+      </li>
+    </ul>
+    <div class="cmd" role="group" aria-label="Command line">
+      <svg class="ic"><use href="#i-pen"/></svg>
+      <p class="cmd-text"><b>Draft proposal</b><span class="dot">·</span>Speed up a Shopify store (Core Web Vitals)</p>
+      <button class="cmd-go" aria-label="Run: draft proposal"><svg class="ic flip"><use href="#i-arrow"/></svg></button>
+    </div>
+    <nav class="tabbar" aria-label="Main">
+      <a class="tab" aria-current="page"><svg class="ic s22"><use href="#i-inbox"/></svg>Inbox</a>
+      <a class="tab"><svg class="ic s22"><use href="#i-pipeline"/></svg>Pipeline</a>
+      <a class="tab"><svg class="ic s22"><use href="#i-proposal"/></svg>Proposals</a>
+      <a class="tab"><svg class="ic s22"><use href="#i-money"/></svg>Money</a>
+      <a class="tab"><svg class="ic s22"><use href="#i-more"/></svg>More</a>
+    </nav>
+  </div>
+</figure>
+
+<!-- ---------- FRAME 2 ---------- -->
+<figure class="frame" id="frame-2">
+  <figcaption><span class="fno">02</span><p class="ftitle">Lead detail <span>Phone 390 × 844 · dark</span></p><p class="fnote">Same command line, same place; navigation gives way to the two actions. The score adds up in the open.</p></figcaption>
+  <div class="device phone t-dark" id="f2">
+    <div class="statusbar"><span>9:41</span><span class="sb-r"><svg width="18" height="12" viewBox="0 0 18 12"><use href="#sb-signal"/></svg><svg width="17" height="12" viewBox="0 0 17 12"><use href="#sb-wifi"/></svg><svg width="27" height="12" viewBox="0 0 27 12"><use href="#sb-batt"/></svg></span></div>
+    <div class="appbar">
+      <button class="iconbtn" aria-label="Back to inbox"><svg class="ic s22"><use href="#i-back"/></svg></button>
+      <span class="appbar-t">Inbox</span>
+      <span class="appbar-pos"><b class="mono">1</b> of <b class="mono">6</b></span>
+      <button class="iconbtn" aria-label="More actions"><svg class="ic s22"><use href="#i-more"/></svg></button>
+    </div>
+    <div class="detail">
+      <h3 class="d-title">Speed up a Shopify store <span style="white-space:nowrap">(Core Web Vitals)</span></h3>
+      <p class="d-meta"><svg class="ic s14"><use href="#i-share"/></svg>Shared from marketplace<span>·</span>12 min ago<span>·</span><span class="amt"><b class="mono">$1<i>,</i>200</b> fixed</span></p>
+
+      <section class="scorecard" aria-label="Score">
+        <div class="sc-top">
+          <p class="sc-num" role="img" aria-label="91 out of 100">91<span class="sc-of">/100</span></p>
+          <div>
+            <p class="sc-word">Hot — reply today</p>
+            <p class="sc-verdict">Fits your rate and 4 of your 5 skills. Payment-verified client, 23 hires.</p>
+          </div>
+        </div>
+        <div class="sc-meter">
+          <div class="meter lg"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on hot"></i></div>
+        </div>
+        <p class="scale" aria-hidden="true"><span>Cold <b>0–39</b></span><span>Mild <b>40–59</b></span><span>Warm <b>60–79</b></span><span class="on">Hot <b>80–100</b></span></p>
+      </section>
+
+      <section class="reasons" aria-label="Why this score">
+        <div class="colhead"><span class="caps">Why this score</span><span class="caps">Points</span></div>
+        <div class="reason"><span class="k">Budget</span><span class="why">Fits your rate</span><span class="pts">+22</span></div>
+        <div class="reason"><span class="k">Fit</span><span class="why">4 of 5 skills match</span><span class="pts">+24</span></div>
+        <div class="reason"><span class="k">Client history</span><span class="why">Payment verified, 23 hires</span><span class="pts">+21</span></div>
+        <div class="reason"><span class="k">Urgency</span><span class="why">Wants to start this week</span><span class="pts">+14</span></div>
+        <div class="reason"><span class="k">Red flags</span><span class="why">None found</span><span class="pts zero">0</span></div>
+        <div class="reason sum"><span class="k">Score <span>base <b class="mono">10</b> + reasons <b class="mono">81</b></span></span><span class="pts">91</span></div>
+      </section>
+
+      <aside class="banner" role="note">
+        <svg class="ic"><use href="#i-info"/></svg>
+        <p>This lead came from a marketplace. Keep messages and payment on that marketplace, as its terms require.</p>
+      </aside>
+    </div>
+    <div class="dock"></div>
+    <div class="cmd is-idle" role="search">
+      <svg class="ic"><use href="#i-search"/></svg>
+      <p class="cmd-text">Ask about this lead, or search</p>
+    </div>
+    <div class="actions">
+      <button class="btn btn-secondary lg">Save to pipeline</button>
+      <button class="btn btn-primary lg">Draft proposal</button>
+    </div>
+  </div>
+</figure>
+
+<!-- ---------- FRAME 6 ---------- -->
+<figure class="frame" id="frame-6">
+  <figcaption><span class="fno">06</span><p class="ftitle">Lead inbox, Urdu <span>Phone 390 × 844 · light · RTL</span></p><p class="fnote">Mirrored layout in Vazirmatn. Scores and amounts stay in Western digits, isolated left-to-right.</p></figcaption>
+  <div class="device phone t-light ur" id="f6" lang="ur" dir="rtl">
+    <div class="statusbar" lang="en"><span>9:41</span><span class="sb-r"><svg width="18" height="12" viewBox="0 0 18 12"><use href="#sb-signal"/></svg><svg width="17" height="12" viewBox="0 0 17 12"><use href="#sb-wifi"/></svg><svg width="27" height="12" viewBox="0 0 27 12"><use href="#sb-batt"/></svg></span></div>
+    <header class="ph-head">
+      <div>
+        <p class="greet">السلام علیکم، عائشہ</p>
+        <h3 class="summary">آج <bdi class="mono" dir="ltr">4</bdi> گرم لیڈز</h3>
+      </div>
+      <button class="avatar" aria-label="اکاؤنٹ">ع</button>
+    </header>
+    <div class="bands">
+      <div class="seg" role="group">
+        <button aria-pressed="true">سب <bdi class="mono" dir="ltr">6</bdi></button>
+        <button aria-pressed="false">بہت گرم <bdi class="mono" dir="ltr">2</bdi></button>
+        <button aria-pressed="false">گرم <bdi class="mono" dir="ltr">1</bdi></button>
+        <button aria-pressed="false">ہلکی <bdi class="mono" dir="ltr">2</bdi></button>
+        <button aria-pressed="false">ٹھنڈی <bdi class="mono" dir="ltr">1</bdi></button>
+      </div>
+    </div>
+    <ul class="rows">
+      <li class="lead is-selected" aria-selected="true">
+        <div class="lead-score"><bdi class="score-n mono" dir="ltr">91</bdi><span class="score-w">بہت گرم</span><span class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on hot"></i></span></div>
+        <div>
+          <p class="lead-title">شاپیفائی اسٹور کی رفتار بہتر بنانا</p>
+          <p class="lead-l2"><span class="src"><svg class="ic s14"><use href="#i-share"/></svg>شیئر کیا گیا</span><span class="age"><bdi class="mono" dir="ltr">12</bdi> منٹ پہلے</span></p>
+          <p class="lead-l3"><span class="tags"><span class="tag"><bdi class="sg" dir="ltr">+</bdi>بجٹ مناسب</span><span class="tag"><bdi class="sg" dir="ltr">+</bdi>مہارت ملتی ہے</span></span><span class="budget"><bdi dir="ltr"><b>$1<i>,</i>200</b></bdi> مقررہ</span></p>
+        </div>
+      </li>
+      <li class="lead">
+        <div class="lead-score"><bdi class="score-n mono" dir="ltr">84</bdi><span class="score-w">بہت گرم</span><span class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on hot"></i></span></div>
+        <div>
+          <p class="lead-title">رئیل اسٹیٹ ایجنسی کے لیے ویب سائٹ</p>
+          <p class="lead-l2"><span class="src"><svg class="ic s14"><use href="#i-form"/></svg>ویب فارم</span><span class="age"><bdi class="mono" dir="ltr">1</bdi> گھنٹہ پہلے</span></p>
+          <p class="lead-l3"><span class="tags"><span class="tag"><bdi class="sg" dir="ltr">+</bdi>بجٹ مناسب</span><span class="tag"><bdi class="sg" dir="ltr">+</bdi>ریفرل</span></span><span class="budget"><bdi dir="ltr"><b>$3<i>,</i>500–5<i>,</i>000</b></bdi></span></p>
+        </div>
+      </li>
+      <li class="lead">
+        <div class="lead-score"><bdi class="score-n mono" dir="ltr">72</bdi><span class="score-w">گرم</span><span class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="hot"></i></span></div>
+        <div>
+          <p class="lead-title">موبائل ایپ کا UI ڈیزائن</p>
+          <p class="lead-l2"><span class="src"><svg class="ic s14"><use href="#i-mail"/></svg>ای میل</span><span class="age"><bdi class="mono" dir="ltr">3</bdi> گھنٹے پہلے</span></p>
+          <p class="lead-l3"><span class="tags"><span class="tag"><bdi class="sg" dir="ltr">+</bdi>بجٹ مناسب</span><span class="tag neg">نیا کلائنٹ</span></span><span class="budget"><bdi dir="ltr"><b>$40</b></bdi> فی گھنٹہ، <bdi class="mono" dir="ltr">3</bdi> ماہ</span></p>
+        </div>
+      </li>
+      <li class="lead">
+        <div class="lead-score"><bdi class="score-n mono" dir="ltr">46</bdi><span class="score-w">ہلکی</span><span class="meter"><i class="on"></i><i class="on"></i><i></i><i class="hot"></i></span></div>
+        <div>
+          <p class="lead-title">ماہانہ SEO رپورٹنگ</p>
+          <p class="lead-l2"><span class="src"><svg class="ic s14"><use href="#i-board"/></svg>جاب بورڈ</span><span class="age"><bdi class="mono" dir="ltr">5</bdi> گھنٹے پہلے</span></p>
+          <p class="lead-l3"><span class="tags"><span class="tag neg"><bdi class="sg" dir="ltr">−</bdi>کم بجٹ</span></span><span class="budget"><bdi dir="ltr"><b>$300</b></bdi> ماہانہ</span></p>
+        </div>
+      </li>
+      <li class="lead">
+        <div class="lead-score"><bdi class="score-n mono" dir="ltr">58</bdi><span class="score-w">ہلکی</span><span class="meter"><i class="on"></i><i class="on"></i><i></i><i class="hot"></i></span></div>
+        <div>
+          <p class="lead-title">لوگو اور برانڈ گائیڈ</p>
+          <p class="lead-l2"><span class="src"><svg class="ic s14"><use href="#i-referral"/></svg>ریفرل</span><span class="age">کل</span></p>
+          <p class="lead-l3"><span class="tags"><span class="tag neg"><bdi class="sg" dir="ltr">−</bdi>مہارت سے باہر</span></span><span class="budget"><bdi dir="ltr"><b>$600</b></bdi> مقررہ</span></p>
+        </div>
+      </li>
+      <li class="lead">
+        <div class="lead-score"><bdi class="score-n mono" dir="ltr">18</bdi><span class="score-w">ٹھنڈی</span><span class="meter"><i class="on"></i><i></i><i></i><i class="hot"></i></span></div>
+        <div>
+          <p class="lead-title">ڈیٹا انٹری کا کام</p>
+          <p class="lead-l2"><span class="src"><svg class="ic s14"><use href="#i-share"/></svg>شیئر کیا گیا</span><span class="age">کل</span></p>
+          <p class="lead-l3"><span class="tags"><span class="tag neg"><bdi class="sg" dir="ltr">−</bdi>کم بجٹ</span><span class="tag warn"><bdi class="sg" dir="ltr">!</bdi>مفت نمونہ</span></span><span class="budget"><bdi dir="ltr"><b>$50</b></bdi> مقررہ</span></p>
+        </div>
+      </li>
+    </ul>
+    <div class="cmd" role="group">
+      <svg class="ic"><use href="#i-pen"/></svg>
+      <p class="cmd-text"><b>پروپوزل لکھیں</b><span class="dot">·</span>شاپیفائی اسٹور کی رفتار بہتر بنانا</p>
+      <button class="cmd-go" aria-label="پروپوزل لکھیں"><svg class="ic flip"><use href="#i-arrow"/></svg></button>
+    </div>
+    <nav class="tabbar">
+      <a class="tab" aria-current="page"><svg class="ic s22"><use href="#i-inbox"/></svg>ان باکس</a>
+      <a class="tab"><svg class="ic s22"><use href="#i-pipeline"/></svg>پائپ لائن</a>
+      <a class="tab"><svg class="ic s22"><use href="#i-proposal"/></svg>پروپوزل</a>
+      <a class="tab"><svg class="ic s22"><use href="#i-money"/></svg>رقم</a>
+      <a class="tab"><svg class="ic s22"><use href="#i-more"/></svg>مزید</a>
+    </nav>
+  </div>
+</figure>
+</div>
+
+<!-- ---------- FRAME 3 ---------- -->
+<figure class="frame" id="frame-3">
+  <figcaption><span class="fno">03</span><p class="ftitle">Inbox, three panes <span>Desktop 1440 × 900 · light</span></p><p class="fnote">The command bar is centre-top; every action carries its key. The focused row is the same object as on the phone, laid on the same grid.</p></figcaption>
+  <div class="device desktop t-light" id="f3">
+    <header class="topbar">
+      <button class="ws" aria-label="Workspace: Khan Studio. Switch workspace"><span class="ws-tile">KS</span>Khan Studio<svg class="ic s16"><use href="#i-chev-ud"/></svg></button>
+      <div class="cmdk" role="search"><svg class="ic s16"><use href="#i-search"/></svg>Search leads, or type a command — try “draft for Shopify”<span class="keys"><kbd>Ctrl</kbd><kbd>K</kbd></span></div>
+      <div class="topbar-r">
+        <button class="btn btn-secondary sm" style="height:32px;padding:0 10px"><svg class="ic s16"><use href="#i-plus"/></svg>Add lead <kbd>N</kbd></button>
+        <button class="iconbtn" aria-label="Notifications"><svg class="ic"><use href="#i-bell"/></svg></button>
+        <button class="avatar sm" aria-label="Ayesha Khan">AK</button>
+      </div>
+    </header>
+    <div class="panes">
+      <nav class="side" aria-label="Workspace">
+        <a class="nav-i is-current" aria-current="page"><svg class="ic s16"><use href="#i-inbox"/></svg>Inbox<span class="cnt">6</span><kbd>1</kbd></a>
+        <a class="nav-i"><svg class="ic s16"><use href="#i-pipeline"/></svg>Pipeline<span class="cnt">9</span><kbd>2</kbd></a>
+        <a class="nav-i"><svg class="ic s16"><use href="#i-proposal"/></svg>Proposals<span class="cnt">3</span><kbd>3</kbd></a>
+        <a class="nav-i"><svg class="ic s16"><use href="#i-clock"/></svg>Follow-ups<span class="due">2 today</span><kbd>4</kbd></a>
+        <a class="nav-i"><svg class="ic s16"><use href="#i-contract"/></svg>Contracts<span class="cnt">1</span><kbd>5</kbd></a>
+        <a class="nav-i"><svg class="ic s16"><use href="#i-money"/></svg>Money<span class="cnt">4</span><kbd>6</kbd></a>
+        <p class="side-h"><span class="caps">Saved searches</span><svg class="ic s14" style="color:var(--muted)"><use href="#i-plus"/></svg></p>
+        <a class="nav-i saved"><svg class="ic s16"><use href="#i-search"/></svg>Hot, not answered<span class="cnt">2</span></a>
+        <a class="nav-i saved"><svg class="ic s16"><use href="#i-search"/></svg>Budget over $1,000<span class="cnt">2</span></a>
+        <a class="nav-i saved"><svg class="ic s16"><use href="#i-search"/></svg>Referrals<span class="cnt">2</span></a>
+        <a class="nav-i saved"><svg class="ic s16"><use href="#i-search"/></svg>From marketplaces<span class="cnt">2</span></a>
+        <div class="side-foot"><span class="avatar sm">AK</span><p class="who"><b>Ayesha Khan</b><span>Full-stack developer</span></p><svg class="ic s16"><use href="#i-sliders"/></svg></div>
+      </nav>
+
+      <section class="list" aria-label="Leads">
+        <div class="list-head">
+          <h2>Inbox <span>4 warm leads today</span></h2>
+          <div class="tools"><button class="btn btn-ghost sm"><svg class="ic s16"><use href="#i-down"/></svg>Newest first</button></div>
+        </div>
+        <div class="chips">
+          <button class="chip is-on" aria-pressed="true"><svg class="ic s14"><use href="#i-check"/></svg>All <span class="mono">6</span></button>
+          <button class="chip">Hot <span class="mono">2</span></button>
+          <button class="chip">Warm <span class="mono">1</span></button>
+          <button class="chip">Mild <span class="mono">2</span></button>
+          <button class="chip">Cold <span class="mono">1</span></button>
+          <span class="hint"><kbd>/</kbd>Filter</span>
+        </div>
+        <div class="thead"><span class="caps">Score</span><span class="caps">Lead</span><span class="caps">Budget · age</span></div>
+        <p class="group">Today <span class="mono">4</span></p>
+        <div class="drow is-selected" aria-selected="true">
+          <div><p class="sc1"><span class="mono">91</span><span>Hot</span></p><p class="sc2"><span class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on hot"></i></span></p></div>
+          <div style="min-width:0"><p class="t">Speed up a Shopify store (Core Web Vitals)</p><p class="l2"><span class="src"><svg class="ic s14"><use href="#i-share"/></svg>Shared from marketplace</span><span class="tag"><span class="sg">+</span>Budget fits</span><span class="tag"><span class="sg">+</span>4 of 5 skills</span></p></div>
+          <div class="r"><span class="budget"><b>$1<i>,</i>200</b> fixed</span><span class="age">12 min ago</span></div>
+        </div>
+        <div class="drow">
+          <div><p class="sc1"><span class="mono">84</span><span>Hot</span></p><p class="sc2"><span class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on hot"></i></span></p></div>
+          <div style="min-width:0"><p class="t">Website for a real-estate agency</p><p class="l2"><span class="src"><svg class="ic s14"><use href="#i-form"/></svg>Website form</span><span class="tag"><span class="sg">+</span>Above minimum</span><span class="tag"><span class="sg">+</span>Referral from Bilal Ahmed</span></p></div>
+          <div class="r"><span class="budget"><b>$3<i>,</i>500–5<i>,</i>000</b></span><span class="age">1 h ago</span></div>
+        </div>
+        <div class="drow">
+          <div><p class="sc1"><span class="mono">72</span><span>Warm</span></p><p class="sc2"><span class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="hot"></i></span></p></div>
+          <div style="min-width:0"><p class="t">Mobile app UI design (12 screens)</p><p class="l2"><span class="src"><svg class="ic s14"><use href="#i-mail"/></svg>Email forward</span><span class="tag"><span class="sg">+</span>Good rate</span><span class="tag neg">New client, no history</span></p></div>
+          <div class="r"><span class="budget"><b>$40</b>/h, 3 months</span><span class="age">3 h ago</span></div>
+        </div>
+        <div class="drow">
+          <div><p class="sc1"><span class="mono">46</span><span>Mild</span></p><p class="sc2"><span class="meter"><i class="on"></i><i class="on"></i><i></i><i class="hot"></i></span></p></div>
+          <div style="min-width:0"><p class="t">Monthly SEO reporting</p><p class="l2"><span class="src"><svg class="ic s14"><use href="#i-board"/></svg>Job board</span><span class="tag neg"><span class="sg">−</span>Below your minimum</span><span class="tag neg"><span class="sg">−</span>Vague scope</span></p></div>
+          <div class="r"><span class="budget"><b>$300</b>/month</span><span class="age">5 h ago</span></div>
+        </div>
+        <p class="group">Yesterday <span class="mono">2</span></p>
+        <div class="drow">
+          <div><p class="sc1"><span class="mono">58</span><span>Mild</span></p><p class="sc2"><span class="meter"><i class="on"></i><i class="on"></i><i></i><i class="hot"></i></span></p></div>
+          <div style="min-width:0"><p class="t">Logo and brand guide</p><p class="l2"><span class="src"><svg class="ic s14"><use href="#i-referral"/></svg>Referral</span><span class="tag"><span class="sg">+</span>Fits a free week</span><span class="tag neg"><span class="sg">−</span>Outside core skills</span></p></div>
+          <div class="r"><span class="budget"><b>$600</b> fixed</span><span class="age">Yesterday</span></div>
+        </div>
+        <div class="drow">
+          <div><p class="sc1"><span class="mono">18</span><span>Cold</span></p><p class="sc2"><span class="meter"><i class="on"></i><i></i><i></i><i class="hot"></i></span></p></div>
+          <div style="min-width:0"><p class="t">Data entry task, 5,000 rows</p><p class="l2"><span class="src"><svg class="ic s14"><use href="#i-share"/></svg>Shared from marketplace</span><span class="tag neg"><span class="sg">−</span>Far below rate</span><span class="tag warn"><span class="sg">!</span>Free sample</span></p></div>
+          <div class="r"><span class="budget"><b>$50</b> fixed</span><span class="age">Yesterday</span></div>
+        </div>
+        <div class="list-end">
+          <p><b>That’s everything for now.</b>New leads land here the moment you share a job post or forward an email, already scored.</p>
+        </div>
+        <div class="legend">
+          <span><span class="keys"><kbd>J</kbd><kbd>K</kbd></span>Move</span>
+          <span><kbd>↵</kbd>Open</span>
+          <span><kbd>D</kbd>Draft</span>
+          <span><kbd>S</kbd>Save</span>
+          <span><kbd>E</kbd>Archive</span>
+          <span><kbd>H</kbd>Snooze</span>
+          <span class="end"><kbd>?</kbd>All shortcuts</span>
+        </div>
+      </section>
+
+      <section class="pane" aria-label="Lead detail">
+        <div class="pane-bar">
+          <span class="keys"><kbd>K</kbd><kbd>J</kbd></span><span><b class="mono">1</b> of <b class="mono">6</b></span>
+          <span class="sp"></span>
+          <button class="btn btn-ghost sm"><svg class="ic s16"><use href="#i-clock"/></svg>Snooze <kbd>H</kbd></button>
+          <button class="btn btn-ghost sm"><svg class="ic s16"><use href="#i-archive"/></svg>Archive <kbd>E</kbd></button>
+        </div>
+        <div class="pane-body">
+          <h3 class="d-title">Speed up a Shopify store (Core Web Vitals)</h3>
+          <p class="d-meta"><svg class="ic s14"><use href="#i-share"/></svg>Shared from marketplace<span>·</span>12 min ago<span>·</span><span class="amt"><b class="mono">$1<i>,</i>200</b> fixed</span></p>
+
+          <section class="scorecard">
+            <div class="sc-top">
+              <p class="sc-num" role="img" aria-label="91 out of 100">91<span class="sc-of">/100</span></p>
+              <div>
+                <p class="sc-word">Hot — reply today</p>
+                <p class="sc-verdict">Fits your rate and 4 of your 5 skills. Payment-verified client, 23 hires.</p>
+              </div>
+            </div>
+            <div class="sc-meter">
+              <div class="meter lg"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on hot"></i></div>
+            </div>
+            <p class="scale" aria-hidden="true"><span>Cold <b>0–39</b></span><span>Mild <b>40–59</b></span><span>Warm <b>60–79</b></span><span class="on">Hot <b>80–100</b></span></p>
+          </section>
+
+          <section class="reasons">
+            <div class="colhead"><span class="caps">Why this score</span><span class="caps">Points</span></div>
+            <div class="reason"><span class="k">Budget</span><span class="why">Budget fits your rate</span><span class="pts">+22</span></div>
+            <div class="reason"><span class="k">Fit</span><span class="why">4 of 5 skills match</span><span class="pts">+24</span></div>
+            <div class="reason"><span class="k">Client history</span><span class="why">Payment verified, 23 hires</span><span class="pts">+21</span></div>
+            <div class="reason"><span class="k">Urgency</span><span class="why">Wants to start this week</span><span class="pts">+14</span></div>
+            <div class="reason"><span class="k">Red flags</span><span class="why">None found</span><span class="pts zero">0</span></div>
+            <div class="reason sum"><span class="k">Score <span>base <b class="mono">10</b> + reasons <b class="mono">81</b></span></span><span class="pts">91</span></div>
+          </section>
+
+          <aside class="banner" role="note">
+            <svg class="ic"><use href="#i-info"/></svg>
+            <p>This lead came from a marketplace. Keep messages and payment on that marketplace, as its terms require.</p>
+          </aside>
+
+          <section class="draft" aria-label="Proposal draft preview">
+            <div class="draft-h"><svg class="ic s16"><use href="#i-pen"/></svg>Proposal draft<span class="status" style="height:20px;font-size:11.5px;padding:0 6px">Preview</span><span class="note"><svg class="ic s14"><use href="#i-lock"/></svg>Nothing is sent until you approve it</span></div>
+            <div class="draft-b">
+              <p>Hi Daniel – your product pages take <span class="fact">6.8 s to become usable on mobile</span><sup>1</sup>. I fixed the same problem for <span class="fact">Noor Apparel last year (LCP 5.9 s to 1.8 s)</span><sup>2</sup> and can do it for your store in <span class="fact">about two weeks</span><sup>3</sup>.</p>
+              <span class="more">Then: what I’d fix first · timeline · fixed price</span>
+            </div>
+            <div class="draft-f">Grounded in<span class="srcs"><span class="cite"><b>1</b>The job post</span><span class="cite"><b>2</b>Your portfolio · Noor Apparel</span><span class="cite"><b>3</b>Your availability</span></span></div>
+          </section>
+        </div>
+        <div class="pane-foot">
+          <button class="btn btn-primary">Draft proposal <kbd>D</kbd></button>
+          <button class="btn btn-secondary">Save to pipeline <kbd>S</kbd></button>
+          <span class="sp"></span>
+          <button class="btn btn-ghost">Not a fit <kbd>X</kbd></button>
+        </div>
+      </section>
+    </div>
+  </div>
+</figure>
+
+<!-- ---------- FRAME 4 ---------- -->
+<figure class="frame" id="frame-4">
+  <figcaption><span class="fno">04</span><p class="ftitle">Invoice INV-0042, client portal <span>Desktop 1440 × 900 · dark room, paper sheet</span></p><p class="fnote">What Meridian Realty sees. In dark, the document stays paper; only the room dims. The bar at centre-top is the same command line, here a question line to Ayesha.</p></figcaption>
+  <div class="device desktop t-dark portal" id="f4">
+    <header class="topbar">
+      <div class="ws"><span class="ws-tile">KS</span>Khan Studio<span class="sub"><svg class="ic s14"><use href="#i-lock"/></svg>Private link for Meridian Realty</span></div>
+      <div class="cmdk" role="search"><svg class="ic s16"><use href="#i-chat"/></svg>Ask Ayesha about this invoice<span class="keys"><kbd>Ctrl</kbd><kbd>K</kbd></span></div>
+      <div class="topbar-r">
+        <button class="btn btn-ghost sm" style="height:32px"><svg class="ic s16"><use href="#i-print"/></svg>Print <kbd>P</kbd></button>
+        <button class="btn btn-secondary sm" style="height:32px;padding:0 10px"><svg class="ic s16"><use href="#i-download"/></svg>Download PDF <kbd>D</kbd></button>
+      </div>
+    </header>
+    <div class="portal-body">
+      <article class="sheet t-light" aria-label="Invoice INV-0042" style="background:#F3F5F6">
+        <header class="sh-head">
+          <div>
+            <p class="sh-brand"><span class="ws-tile">KS</span>Khan Studio</p>
+            <p class="sh-from">Ayesha Khan · Full-stack developer<br>Lahore, Pakistan</p>
+          </div>
+          <div class="sh-id">
+            <p class="caps">Invoice</p>
+            <p class="sh-no">INV-0042</p>
+          </div>
+        </header>
+        <dl class="sh-meta">
+          <div><dt class="caps">Billed to</dt><dd>Meridian Realty<span>Dubai, United Arab Emirates</span></dd></div>
+          <div><dt class="caps">Issued</dt><dd>1 Dec 2026</dd></div>
+          <div><dt class="caps">Due</dt><dd>10 Jan 2027</dd></div>
+          <div><dt class="caps">Currency</dt><dd class="mono">USD</dd></div>
+        </dl>
+        <table class="items">
+          <colgroup><col><col class="c-q"><col class="c-r"><col class="c-a"></colgroup>
+          <thead><tr><th class="caps">Description</th><th class="caps n">Qty</th><th class="caps n">Rate</th><th class="caps n">Amount</th></tr></thead>
+          <tbody>
+            <tr><td>Discovery and sitemap</td><td class="n">1</td><td class="n">$600<i>.</i>00</td><td class="n amt">$600<i>.</i>00</td></tr>
+            <tr><td>Design, 8 pages</td><td class="n">1</td><td class="n">$1<i>,</i>800<i>.</i>00</td><td class="n amt">$1<i>,</i>800<i>.</i>00</td></tr>
+            <tr><td>Development and CMS setup</td><td class="n">1</td><td class="n">$2<i>,</i>100<i>.</i>00</td><td class="n amt">$2<i>,</i>100<i>.</i>00</td></tr>
+          </tbody>
+        </table>
+        <div class="sh-lower">
+          <div class="sh-pay">
+            <p class="caps">How to pay</p>
+            <p class="note" style="margin-top:6px">Pay by bank transfer or Payoneer. Details below.</p>
+            <h4 class="caps">Bank transfer</h4>
+            <dl style="margin-top:6px"><dt>Account title</dt><dd>Ayesha Khan</dd><dt>IBAN</dt><dd class="mono">PK•• •••• •••• •••• •••• 4471</dd><dt>Reference</dt><dd class="mono">INV-0042</dd></dl>
+            <h4 class="caps">Payoneer</h4>
+            <dl style="margin-top:6px"><dt>Pay to</dt><dd class="mono">billing@khanstudio.example</dd></dl>
+          </div>
+          <div class="tot">
+            <div><span>Subtotal</span><span class="mono">$4<i>,</i>500<i>.</i>00</span></div>
+            <div><span>VAT 0% <small>(export of services)</small></span><span class="mono">$0<i>.</i>00</span></div>
+            <div class="total"><span>Total</span><span class="mono">$4<i>,</i>500<i>.</i>00</span></div>
+            <div><span>Paid 15 Dec 2026</span><span class="mono">−$2<i>,</i>000<i>.</i>00</span></div>
+            <div class="due"><span>Balance due<em>by 10 Jan 2027</em></span><span class="mono">$2<i>,</i>500<i>.</i>00</span></div>
+          </div>
+        </div>
+        <footer class="sh-foot"><span>Thank you — it was a pleasure building the new Meridian site.</span><span><span class="mono">INV-0042</span> · Page 1 of 1</span></footer>
+      </article>
+
+      <aside class="rail">
+        <section class="rail-card">
+          <p class="caps">Balance due</p>
+          <p class="rail-amt">$2<i>,</i>500<i>.</i>00</p>
+          <p class="rail-due">Due <b>10 Jan 2027</b> · in 17 days</p>
+          <div class="paid" role="img" aria-label="$2,000 of $4,500 paid">
+            <div class="marks"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+            <p><span><span class="mono">$2<i>,</i>000</span> of <span class="mono">$4<i>,</i>500</span> paid</span><span>one mark = <span class="mono" style="color:inherit">$500</span></span></p>
+          </div>
+          <div class="rail-status"><span class="caps">Status</span><span class="status"><svg class="ic s14"><use href="#i-eye"/></svg>Viewed</span><span class="status"><svg class="ic s14"><use href="#i-half"/></svg>Partially paid</span></div>
+          <div class="rail-btns">
+            <button class="btn btn-primary"><span style="display:inline-flex;gap:8px;align-items:center"><svg class="ic s16"><use href="#i-copy"/></svg>Copy payment details</span><kbd>C</kbd></button>
+            <button class="btn btn-secondary"><span style="display:inline-flex;gap:8px;align-items:center"><svg class="ic s16"><use href="#i-check"/></svg>I’ve sent the payment</span><kbd>M</kbd></button>
+          </div>
+        </section>
+        <section class="rail-card" style="padding-bottom:10px">
+          <h3 class="caps">Activity</h3>
+          <ul class="log">
+            <li><svg class="ic s16"><use href="#i-send"/></svg><span>Invoice sent</span><time>1 Dec 2026</time></li>
+            <li><svg class="ic s16"><use href="#i-eye"/></svg><span>Viewed by you</span><time>2 Dec 2026</time></li>
+            <li><svg class="ic s16"><use href="#i-check"/></svg><span>Payment received, <b class="mono">$2<i>,</i>000</b></span><time>15 Dec 2026</time></li>
+            <li class="next"><svg class="ic s16"><use href="#i-ring"/></svg><span>Balance of <b class="mono">$2<i>,</i>500</b> due</span><time>10 Jan 2027</time></li>
+          </ul>
+        </section>
+        <p class="rail-help">A reminder goes to you three days before the due date. Nothing is charged automatically.</p>
+      </aside>
+    </div>
+  </div>
+</figure>
+
+<!-- ---------- FRAME 5 ---------- -->
+<figure class="frame" id="frame-5" style="margin-bottom:0">
+  <figcaption><span class="fno">05</span><p class="ftitle">Component strip <span>light and dark, side by side</span></p><p class="fnote">Each theme is tuned on its own: light uses a deep petrol with white labels and borders for depth; dark uses a bright petrol with dark labels and lighter layers for depth.</p></figcaption>
+  <div class="strip" id="f5">
+
+    <!-- ===== LIGHT ===== -->
+    <section class="kit t-light">
+      <p class="kit-title"><b>Light</b><span>surface #F8FAFC · accent #116F81</span></p>
+
+      <h3 class="caps" style="margin-top:8px">Buttons <em>36 px · key shown beside the action</em></h3>
+      <div class="bgrid">
+        <span class="h"></span><span class="h caps">Default</span><span class="h caps">Hover</span><span class="h caps">Focus-visible</span><span class="h caps">Pressed</span><span class="h caps">Disabled</span><span class="h caps">Loading</span>
+        <span class="v">Primary</span>
+        <span class="c"><button class="btn btn-primary">Draft <kbd>D</kbd></button></span>
+        <span class="c"><button class="btn btn-primary is-hover">Draft <kbd>D</kbd></button></span>
+        <span class="c"><button class="btn btn-primary is-focus">Draft <kbd>D</kbd></button></span>
+        <span class="c"><button class="btn btn-primary is-pressed">Draft <kbd>D</kbd></button></span>
+        <span class="c"><button class="btn btn-primary is-disabled" aria-disabled="true">Draft <kbd>D</kbd></button></span>
+        <span class="c"><button class="btn btn-primary" aria-busy="true" aria-label="Drafting">Draft <i class="spinner"></i></button></span>
+        <span class="v">Secondary</span>
+        <span class="c"><button class="btn btn-secondary">Save <kbd>S</kbd></button></span>
+        <span class="c"><button class="btn btn-secondary is-hover">Save <kbd>S</kbd></button></span>
+        <span class="c"><button class="btn btn-secondary is-focus">Save <kbd>S</kbd></button></span>
+        <span class="c"><button class="btn btn-secondary is-pressed">Save <kbd>S</kbd></button></span>
+        <span class="c"><button class="btn btn-secondary is-disabled" aria-disabled="true">Save <kbd>S</kbd></button></span>
+        <span class="c"><button class="btn btn-secondary" aria-busy="true" aria-label="Saving">Save <i class="spinner"></i></button></span>
+        <span class="v">Ghost</span>
+        <span class="c"><button class="btn btn-ghost">Snooze <kbd>H</kbd></button></span>
+        <span class="c"><button class="btn btn-ghost is-hover">Snooze <kbd>H</kbd></button></span>
+        <span class="c"><button class="btn btn-ghost is-focus">Snooze <kbd>H</kbd></button></span>
+        <span class="c"><button class="btn btn-ghost is-pressed">Snooze <kbd>H</kbd></button></span>
+        <span class="c"><button class="btn btn-ghost is-disabled" aria-disabled="true">Snooze <kbd>H</kbd></button></span>
+        <span class="c"><button class="btn btn-ghost" aria-busy="true" aria-label="Snoozing">Snooze <i class="spinner"></i></button></span>
+        <span class="v">Destructive</span>
+        <span class="c"><button class="btn btn-danger">Delete <kbd>Del</kbd></button></span>
+        <span class="c"><button class="btn btn-danger is-hover">Delete <kbd>Del</kbd></button></span>
+        <span class="c"><button class="btn btn-danger is-focus">Delete <kbd>Del</kbd></button></span>
+        <span class="c"><button class="btn btn-danger is-pressed">Delete <kbd>Del</kbd></button></span>
+        <span class="c"><button class="btn btn-danger is-disabled" aria-disabled="true">Delete <kbd>Del</kbd></button></span>
+        <span class="c"><button class="btn btn-danger" aria-busy="true" aria-label="Deleting">Delete <i class="spinner"></i></button></span>
+      </div>
+
+      <h3 class="caps">Text field <em>40 px · 2 px focus ring</em></h3>
+      <div class="fields">
+        <div class="field"><label>Client email <span>default</span></label><div class="input"><span class="ph">name@company.com</span></div><p class="help">We only use it for this lead.</p></div>
+        <div class="field"><label>Lead title <span>focus</span></label><div class="input is-focus">Shopify speed fix<i class="caret"></i></div><p class="help">A short name you’ll recognise.</p></div>
+        <div class="field"><label>Your hourly rate <span>error</span></label><div class="input is-error"><span class="pre">$</span>forty<svg class="ic s16"><use href="#i-alert"/></svg></div><p class="help err">Use numbers only, for example 40.</p></div>
+      </div>
+
+      <h3 class="caps">Chips and filters <em>28 px desktop · 48 px touch area on phone</em></h3>
+      <div class="wrap">
+        <button class="chip is-on" aria-pressed="true"><svg class="ic s14"><use href="#i-check"/></svg>All <span class="mono">6</span></button>
+        <button class="chip">Hot <span class="mono">2</span></button>
+        <button class="chip">Warm <span class="mono">1</span></button>
+        <button class="chip is-on"><svg class="ic s14"><use href="#i-check"/></svg>Budget over $1,000<svg class="ic s14 x"><use href="#i-x"/></svg></button>
+        <button class="chip">Marketplace<svg class="ic s14 x"><use href="#i-x"/></svg></button>
+        <button class="chip add"><svg class="ic s14"><use href="#i-plus"/></svg>Add filter</button>
+      </div>
+
+      <h3 class="caps">Status <em>shape + word, never colour alone</em></h3>
+      <div class="wrap">
+        <span class="status"><svg class="ic s14"><use href="#i-dot"/></svg>New</span>
+        <span class="status"><svg class="ic s14"><use href="#i-chat"/></svg>Contacted</span>
+        <span class="status"><svg class="ic s14"><use href="#i-send"/></svg>Proposal sent</span>
+        <span class="status"><svg class="ic s14"><use href="#i-eye"/></svg>Viewed</span>
+      </div>
+      <div class="wrap" style="margin-top:8px">
+        <span class="status s-solid"><svg class="ic s14"><use href="#i-check"/></svg>Won</span>
+        <span class="status s-muted"><svg class="ic s14"><use href="#i-x"/></svg>Lost</span>
+        <span class="status s-solid"><svg class="ic s14"><use href="#i-check2"/></svg>Paid</span>
+        <span class="status s-amber"><svg class="ic s14"><use href="#i-alert"/></svg>Overdue</span>
+      </div>
+
+      <h3 class="caps">Score <em>number + word + four-band meter</em></h3>
+      <div class="scores">
+        <div><p class="n"><span class="mono">18</span><b>Cold</b></p><span class="meter md"><i class="on"></i><i></i><i></i><i class="hot"></i></span><small>0–39</small></div>
+        <div><p class="n"><span class="mono">46</span><b>Mild</b></p><span class="meter md"><i class="on"></i><i class="on"></i><i></i><i class="hot"></i></span><small>40–59</small></div>
+        <div><p class="n"><span class="mono">72</span><b>Warm</b></p><span class="meter md"><i class="on"></i><i class="on"></i><i class="on"></i><i class="hot"></i></span><small>60–79</small></div>
+        <div><p class="n"><span class="mono">91</span><b>Hot</b></p><span class="meter md"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on hot"></i></span><small>80–100</small></div>
+      </div>
+
+      <h3 class="caps">Skeleton row <em>same grid as a lead row</em></h3>
+      <div class="skel-wrap" aria-busy="true" aria-label="Loading lead">
+        <div class="lead">
+          <div class="lead-score"><i class="sk" style="width:26px;height:18px"></i><i class="sk" style="width:34px;height:10px;margin-top:11px"></i><span class="meter" style="margin-top:16px"><i></i><i></i><i></i><i></i></span></div>
+          <div><i class="sk" style="width:62%;height:12px;margin-top:4px"></i><span style="display:flex;justify-content:space-between;margin-top:12px"><i class="sk" style="width:38%;height:10px"></i><i class="sk" style="width:56px;height:10px"></i></span><span style="display:flex;justify-content:space-between;margin-top:12px"><span style="display:flex;gap:6px"><i class="sk" style="width:84px;height:18px"></i><i class="sk" style="width:72px;height:18px"></i></span><i class="sk" style="width:80px;height:10px;margin-top:4px"></i></span></div>
+        </div>
+      </div>
+
+      <h3 class="caps">Empty state <em>one action</em></h3>
+      <div class="empty">
+        <div class="empty-art" aria-hidden="true">
+          <div><span class="mono">––</span><span class="meter"><i></i><i></i><i></i><i></i></span></div>
+          <div><span class="mono">––</span><span class="meter"><i></i><i></i><i></i><i></i></span></div>
+          <div><span class="mono">––</span><span class="meter"><i></i><i></i><i></i><i></i></span></div>
+        </div>
+        <div>
+          <h4>No leads yet</h4>
+          <p>Share a job post from any app, forward an enquiry email, or type one in. Tapish reads it and tells you how warm it is, and why.</p>
+          <button class="btn btn-primary"><svg class="ic s16"><use href="#i-plus"/></svg>Add your first lead <kbd>N</kbd></button>
+        </div>
+      </div>
+
+      <h3 class="caps">Snackbar <em>inverse surface · undo for 6 s</em></h3>
+      <div class="snack-stage">
+        <div class="snack t-dark" role="status"><svg class="ic s16"><use href="#i-archive"/></svg>Lead archived<button class="btn btn-ghost sm">Undo <kbd>Z</kbd></button></div>
+      </div>
+    </section>
+
+    <!-- ===== DARK ===== -->
+    <section class="kit t-dark">
+      <p class="kit-title"><b>Dark</b><span>surface #0A0E10 · accent #43D5DC</span></p>
+
+      <h3 class="caps" style="margin-top:8px">Buttons <em>36 px · key shown beside the action</em></h3>
+      <div class="bgrid">
+        <span class="h"></span><span class="h caps">Default</span><span class="h caps">Hover</span><span class="h caps">Focus-visible</span><span class="h caps">Pressed</span><span class="h caps">Disabled</span><span class="h caps">Loading</span>
+        <span class="v">Primary</span>
+        <span class="c"><button class="btn btn-primary">Draft <kbd>D</kbd></button></span>
+        <span class="c"><button class="btn btn-primary is-hover">Draft <kbd>D</kbd></button></span>
+        <span class="c"><button class="btn btn-primary is-focus">Draft <kbd>D</kbd></button></span>
+        <span class="c"><button class="btn btn-primary is-pressed">Draft <kbd>D</kbd></button></span>
+        <span class="c"><button class="btn btn-primary is-disabled" aria-disabled="true">Draft <kbd>D</kbd></button></span>
+        <span class="c"><button class="btn btn-primary" aria-busy="true" aria-label="Drafting">Draft <i class="spinner"></i></button></span>
+        <span class="v">Secondary</span>
+        <span class="c"><button class="btn btn-secondary">Save <kbd>S</kbd></button></span>
+        <span class="c"><button class="btn btn-secondary is-hover">Save <kbd>S</kbd></button></span>
+        <span class="c"><button class="btn btn-secondary is-focus">Save <kbd>S</kbd></button></span>
+        <span class="c"><button class="btn btn-secondary is-pressed">Save <kbd>S</kbd></button></span>
+        <span class="c"><button class="btn btn-secondary is-disabled" aria-disabled="true">Save <kbd>S</kbd></button></span>
+        <span class="c"><button class="btn btn-secondary" aria-busy="true" aria-label="Saving">Save <i class="spinner"></i></button></span>
+        <span class="v">Ghost</span>
+        <span class="c"><button class="btn btn-ghost">Snooze <kbd>H</kbd></button></span>
+        <span class="c"><button class="btn btn-ghost is-hover">Snooze <kbd>H</kbd></button></span>
+        <span class="c"><button class="btn btn-ghost is-focus">Snooze <kbd>H</kbd></button></span>
+        <span class="c"><button class="btn btn-ghost is-pressed">Snooze <kbd>H</kbd></button></span>
+        <span class="c"><button class="btn btn-ghost is-disabled" aria-disabled="true">Snooze <kbd>H</kbd></button></span>
+        <span class="c"><button class="btn btn-ghost" aria-busy="true" aria-label="Snoozing">Snooze <i class="spinner"></i></button></span>
+        <span class="v">Destructive</span>
+        <span class="c"><button class="btn btn-danger">Delete <kbd>Del</kbd></button></span>
+        <span class="c"><button class="btn btn-danger is-hover">Delete <kbd>Del</kbd></button></span>
+        <span class="c"><button class="btn btn-danger is-focus">Delete <kbd>Del</kbd></button></span>
+        <span class="c"><button class="btn btn-danger is-pressed">Delete <kbd>Del</kbd></button></span>
+        <span class="c"><button class="btn btn-danger is-disabled" aria-disabled="true">Delete <kbd>Del</kbd></button></span>
+        <span class="c"><button class="btn btn-danger" aria-busy="true" aria-label="Deleting">Delete <i class="spinner"></i></button></span>
+      </div>
+
+      <h3 class="caps">Text field <em>40 px · 2 px focus ring</em></h3>
+      <div class="fields">
+        <div class="field"><label>Client email <span>default</span></label><div class="input"><span class="ph">name@company.com</span></div><p class="help">We only use it for this lead.</p></div>
+        <div class="field"><label>Lead title <span>focus</span></label><div class="input is-focus">Shopify speed fix<i class="caret"></i></div><p class="help">A short name you’ll recognise.</p></div>
+        <div class="field"><label>Your hourly rate <span>error</span></label><div class="input is-error"><span class="pre">$</span>forty<svg class="ic s16"><use href="#i-alert"/></svg></div><p class="help err">Use numbers only, for example 40.</p></div>
+      </div>
+
+      <h3 class="caps">Chips and filters <em>28 px desktop · 48 px touch area on phone</em></h3>
+      <div class="wrap">
+        <button class="chip is-on" aria-pressed="true"><svg class="ic s14"><use href="#i-check"/></svg>All <span class="mono">6</span></button>
+        <button class="chip">Hot <span class="mono">2</span></button>
+        <button class="chip">Warm <span class="mono">1</span></button>
+        <button class="chip is-on"><svg class="ic s14"><use href="#i-check"/></svg>Budget over $1,000<svg class="ic s14 x"><use href="#i-x"/></svg></button>
+        <button class="chip">Marketplace<svg class="ic s14 x"><use href="#i-x"/></svg></button>
+        <button class="chip add"><svg class="ic s14"><use href="#i-plus"/></svg>Add filter</button>
+      </div>
+
+      <h3 class="caps">Status <em>shape + word, never colour alone</em></h3>
+      <div class="wrap">
+        <span class="status"><svg class="ic s14"><use href="#i-dot"/></svg>New</span>
+        <span class="status"><svg class="ic s14"><use href="#i-chat"/></svg>Contacted</span>
+        <span class="status"><svg class="ic s14"><use href="#i-send"/></svg>Proposal sent</span>
+        <span class="status"><svg class="ic s14"><use href="#i-eye"/></svg>Viewed</span>
+      </div>
+      <div class="wrap" style="margin-top:8px">
+        <span class="status s-solid"><svg class="ic s14"><use href="#i-check"/></svg>Won</span>
+        <span class="status s-muted"><svg class="ic s14"><use href="#i-x"/></svg>Lost</span>
+        <span class="status s-solid"><svg class="ic s14"><use href="#i-check2"/></svg>Paid</span>
+        <span class="status s-amber"><svg class="ic s14"><use href="#i-alert"/></svg>Overdue</span>
+      </div>
+
+      <h3 class="caps">Score <em>number + word + four-band meter</em></h3>
+      <div class="scores">
+        <div><p class="n"><span class="mono">18</span><b>Cold</b></p><span class="meter md"><i class="on"></i><i></i><i></i><i class="hot"></i></span><small>0–39</small></div>
+        <div><p class="n"><span class="mono">46</span><b>Mild</b></p><span class="meter md"><i class="on"></i><i class="on"></i><i></i><i class="hot"></i></span><small>40–59</small></div>
+        <div><p class="n"><span class="mono">72</span><b>Warm</b></p><span class="meter md"><i class="on"></i><i class="on"></i><i class="on"></i><i class="hot"></i></span><small>60–79</small></div>
+        <div><p class="n"><span class="mono">91</span><b>Hot</b></p><span class="meter md"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on hot"></i></span><small>80–100</small></div>
+      </div>
+
+      <h3 class="caps">Skeleton row <em>same grid as a lead row</em></h3>
+      <div class="skel-wrap" aria-busy="true" aria-label="Loading lead">
+        <div class="lead">
+          <div class="lead-score"><i class="sk" style="width:26px;height:18px"></i><i class="sk" style="width:34px;height:10px;margin-top:11px"></i><span class="meter" style="margin-top:16px"><i></i><i></i><i></i><i></i></span></div>
+          <div><i class="sk" style="width:62%;height:12px;margin-top:4px"></i><span style="display:flex;justify-content:space-between;margin-top:12px"><i class="sk" style="width:38%;height:10px"></i><i class="sk" style="width:56px;height:10px"></i></span><span style="display:flex;justify-content:space-between;margin-top:12px"><span style="display:flex;gap:6px"><i class="sk" style="width:84px;height:18px"></i><i class="sk" style="width:72px;height:18px"></i></span><i class="sk" style="width:80px;height:10px;margin-top:4px"></i></span></div>
+        </div>
+      </div>
+
+      <h3 class="caps">Empty state <em>one action</em></h3>
+      <div class="empty">
+        <div class="empty-art" aria-hidden="true">
+          <div><span class="mono">––</span><span class="meter"><i></i><i></i><i></i><i></i></span></div>
+          <div><span class="mono">––</span><span class="meter"><i></i><i></i><i></i><i></i></span></div>
+          <div><span class="mono">––</span><span class="meter"><i></i><i></i><i></i><i></i></span></div>
+        </div>
+        <div>
+          <h4>No leads yet</h4>
+          <p>Share a job post from any app, forward an enquiry email, or type one in. Tapish reads it and tells you how warm it is, and why.</p>
+          <button class="btn btn-primary"><svg class="ic s16"><use href="#i-plus"/></svg>Add your first lead <kbd>N</kbd></button>
+        </div>
+      </div>
+
+      <h3 class="caps">Snackbar <em>inverse surface · undo for 6 s</em></h3>
+      <div class="snack-stage">
+        <div class="snack t-light" role="status"><svg class="ic s16"><use href="#i-archive"/></svg>Lead archived<button class="btn btn-ghost sm">Undo <kbd>Z</kbd></button></div>
+      </div>
+    </section>
+  </div>
+</figure>
+
+</main>
+</body>
+</html>

@@ -27,14 +27,16 @@ const paper = {
   mild: '#8F8056', mildText: '#695C33',
   warm: '#B87400', warmText: '#845400',
   hot: '#E2540A', hotText: '#B03D06',
-  crimson: '#9B1B30',
+  crimson: '#9B1B30', dangerHover: '#84152A', dangerPressed: '#6E1022',
+  btnHover: '#2B313C', btnPressed: '#05070A',
 };
 const coal = {
   bg: '#121110', surface: '#1B1A18', surface2: '#252320',
   ink: '#EDEAE3', ink2: '#ADA89E', ink3: '#918C83',
   rule: '#2F2D29', ruleStrong: '#6F6B63',
   cold: '#8E9BAA', mild: '#C6B283', warm: '#F2AC3D', hot: '#FF6A1F',
-  crimson: '#F2707F', btnInk: '#14181F',
+  crimson: '#F2707F', dangerBg: '#C02942', dangerHover: '#CE334D', dangerPressed: '#A41F36',
+  onDanger: '#FFF6F3', btnInk: '#14181F', btnHover: '#FFFFFF', btnPressed: '#CFCBC2',
 };
 
 // [label, foreground, background, minimum required]
@@ -100,7 +102,28 @@ const checks = [
   // Coal: error
   ['Coal   crimson / bg', coal.crimson, coal.bg, 4.5],
   ['Coal   crimson / surface', coal.crimson, coal.surface, 4.5],
-  ['Coal   ink text / crimson (destructive)', coal.btnInk, coal.crimson, 4.5],
+  ['Coal   destructive button: text / fill', coal.onDanger, coal.dangerBg, 4.5],
+  ['Coal   destructive fill / bg (edge)', coal.dangerBg, coal.bg, 3],
+  ['Coal   destructive fill / surface (edge)', coal.dangerBg, coal.surface, 3],
+  // Large numerals (24px and up) use the line colour on Paper: 3:1
+  ['Paper  cold numeral / surface (selected card)', paper.cold, paper.surface, 3],
+  ['Paper  mild numeral / surface (selected card)', paper.mild, paper.surface, 3],
+  ['Paper  warm numeral / surface (selected card)', paper.warm, paper.surface, 3],
+  ['Paper  hot numeral / surface (selected card)', paper.hot, paper.surface, 3],
+  ['Paper  ink-2 / surface (glass nav over paper)', paper.ink2, paper.surface, 4.5],
+  ['Paper  ink-3 / surface', paper.ink3, paper.surface, 4.5],
+  ['Paper  hot small text / surface', paper.hotText, paper.surface, 4.5],
+  // Button hover and pressed fills keep their label contrast
+  ['Paper  primary hover: paper text / fill', paper.bg, paper.btnHover, 4.5],
+  ['Paper  primary pressed: paper text / fill', paper.bg, paper.btnPressed, 4.5],
+  ['Paper  secondary hover: ink / bg-2', paper.ink, paper.bg2, 4.5],
+  ['Paper  secondary pressed: ink / pressed', paper.ink, paper.pressed, 4.5],
+  ['Paper  destructive hover: text / fill', paper.surface, paper.dangerHover, 4.5],
+  ['Paper  destructive pressed: text / fill', paper.surface, paper.dangerPressed, 4.5],
+  ['Coal   primary hover: ink text / fill', coal.btnInk, coal.btnHover, 4.5],
+  ['Coal   primary pressed: ink text / fill', coal.btnInk, coal.btnPressed, 4.5],
+  ['Coal   destructive hover: text / fill', coal.onDanger, coal.dangerHover, 4.5],
+  ['Coal   destructive pressed: text / fill', coal.onDanger, coal.dangerPressed, 4.5],
 ];
 
 const rows = checks.map(([label, fg, bg, min]) => {
