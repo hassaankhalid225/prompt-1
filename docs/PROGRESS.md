@@ -57,7 +57,11 @@ to 44. Every document is being brought into line with it.
 ## Next
 
 1. Review the revised documents. Add the module index to `docs/04_PRD.md` Part 2.
-2. Review the reference design board and `docs/06_DESIGN.md`.
+2. Review the reference design board and `docs/06_DESIGN.md`. Known defect to fix in that
+   review: the "why" ledger on the board uses sample data that does not follow the scoring
+   model in `docs/prd/02_leads_inbox_scoring.md` (it shows a base of 10 and parts above their
+   weights). The model is six parts (Budget fit 25, Skill fit 25, Client quality 20, Clarity
+   of scope 10, Timing and freshness 10, Relationship 10) minus red flags, with no base.
 3. Phase 0 gate: every document complete with sources linked; update this file and
    `CLAUDE.md`; commit and push; send the owner a five-line summary in Urdu.
 4. Start Phase 1.
