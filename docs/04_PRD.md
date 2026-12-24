@@ -124,7 +124,11 @@ Rules for limits:
 - When a paid plan ends, nothing is deleted. Running automations and recurring invoices are
   paused, and the user is told which ones.
 - AI limits are values in server settings, so they can change without an app update. The
-  numbers in the table are provisional until the real cost is measured (decision 46).
+  numbers in the table are provisional until the real cost is measured (decision 46). At the
+  request sizes assumed so far, the Team numbers are already above the cost ceiling and the
+  Pro numbers pass only if reasoning adds little (`docs/02_MARKET.md`, unit economics), so
+  expect them to fall. No screen, store listing or page shows an allowance as a promise
+  before that measurement.
 - Work the app does by itself uses the same limits as work the user starts. The user sets a
   daily cap for automatic drafts, and automatic drafting stops, with a notice, when the
   month's allowance is nearly used (the last 20% is kept for drafts the user asks for).
@@ -188,7 +192,11 @@ change it at any time.
 
 - Capture from every connected source: the private forwarding address, the web form, the
   booking page, webhooks and the API, job-board searches, imports.
-- Reading a lead into fields, finding duplicates, scoring, red flags.
+- Reading a lead into fields, finding duplicates, scoring, red flags. One exception: the text
+  of a job-board listing is sent to the AI only when that board's terms allow it. At launch
+  that is Jobicy. Listings from Himalayas and Remote OK arrive as fields and are scored
+  without AI; their text goes to the AI only when the user asks for that one listing, and
+  automatic drafting skips them (decision 49).
 - Matching a reply to its lead, and stopping that lead's follow-ups when a reply arrives.
 - Status changes that are facts: an invoice becomes Overdue on its due date, a proposal
   becomes Expired, a share link that was opened becomes Viewed.
@@ -250,7 +258,8 @@ countersigns with one tap.
 
 - **First-send review.** The first time any rule would send, the message is held in
   Approvals so the user sees a real example. After the user approves it the rule runs by
-  itself.
+  itself. The review shows a short note when the recipient's country asks for consent before
+  such a message, or when the country is not known (decision 50).
 - **Cancel window.** Each automatic send waits 10 minutes (the user can set 0 to 60) in
   "Scheduled", where it can be stopped.
 - **Limits.** Each workspace has a daily limit for automatic emails and a limit per
@@ -261,7 +270,10 @@ countersigns with one tap.
   or a client marked "do not contact" stops everything queued for that person. A suppression
   list blocks future automatic sends and cannot be bypassed by an import.
 - **Sender identity.** Every email shows the user's real name or business and a way to stop
-  further messages.
+  further messages. The stop link never expires. A postal address for the business is needed
+  before the user can start a sequence or switch on any rule that sends email, and it is
+  shown in the footer of those emails (decision 50). It is the same address the workspace
+  puts on its invoices.
 - **Pause.** One switch pauses all automatic sending for the workspace. The app pauses it by
   itself if bounces or complaints pass a safe level, if the AI spending cap is reached, or
   if the plan ends, and says why.

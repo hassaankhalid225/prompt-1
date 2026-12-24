@@ -83,7 +83,7 @@ One mobile and web workspace. Leads from any source go in. The user scores them 
 
 #### Target user
 
-- First segment: established freelancers and 2 to 10 person agencies with a mixed lead flow (marketplaces, LinkedIn, referrals, inbound enquiries). Start in Pakistan and South Asia, where reach is cheap for this founder.
+- First segment: established freelancers and 2 to 10 person agencies with a mixed lead flow (marketplaces, LinkedIn, referrals, inbound enquiries). Start in Pakistan and South Asia, where reach is cheap for this founder. (Changed on 2026-12-24: the first segment is now international. See "Update after the owner's instruction of 2026-12-24" at the end.)
 - Next: freelancers in countries the large suites do not serve. HoneyBook serves only the US, Canada, UK and Australia ([HoneyBook pricing](https://www.honeybook.com/pricing)).
 - Not beginners with no wins yet. They are likely to leave fastest and pay least (researcher's estimate).
 
@@ -628,7 +628,7 @@ The arithmetic, shown once for idea 1:
 1. **It is a source-agnostic "lead to paid" pipeline, not an Upwork tool.** Upwork's API & MCP Terms (s.14.2, s.4.1, s.5.9, s.5.2, s.5.3, s.5.12 and s.8.3, as the fact-checkers read them) forbid monetising Upwork-dependent features, continuous monitoring, scoring criteria chosen by an agent, content taken by plug-in or OCR, AI training on Upwork content without a licence, and off-platform contact with Upwork users. They also limit caching to 24 hours. We will never connect to Upwork's API or MCP server, never ship a browser extension and never fetch marketplace URLs from our servers. Leads enter only when the user pastes, shares or forwards them, or from sources whose terms allow it.
 2. **The user sets the scoring.** Scoring criteria and weights are set and adjustable by the user. Every score comes with plain reasons.
 3. **Marketplace leads stay on the marketplace.** Marketplace-sourced leads are tagged. They carry a visible reminder to keep communication and payment on the marketplace. A summary of Upwork's terms says moving off-platform before a contract starts can lead to permanent suspension; Fiverr's rules were not read. The product must never nudge users to take marketplace clients off-platform.
-4. **Best first segment.** Established freelancers and 2 to 10 person agencies with a mixed lead flow: marketplaces, LinkedIn, referrals and inbound enquiries. Start in Pakistan and South Asia, where reach is cheap. Then freelancers worldwide in countries the large suites do not serve.
+4. **Best first segment.** Established freelancers and 2 to 10 person agencies with a mixed lead flow: marketplaces, LinkedIn, referrals and inbound enquiries. Start in Pakistan and South Asia, where reach is cheap. Then freelancers worldwide in countries the large suites do not serve. (Changed on 2026-12-24: see the update at the end.)
 5. **We never touch client money.** Invoices carry the user's own payment details or payment link. The product never holds or moves client money.
 
 ### Weak points we accept
