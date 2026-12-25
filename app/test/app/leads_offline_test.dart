@@ -15,7 +15,7 @@ import 'package:tapish/core/sync/domain/sync_server.dart';
 import 'package:tapish/features/auth/data/sample_auth.dart';
 
 import '../helpers.dart';
-import 'onboarding_test.dart' show field, press, tap, type;
+import 'onboarding_test.dart' show field, openForm, press, tap, type;
 
 /// Rows of a server that cannot be reached.
 class _NoRows implements RowServer {
@@ -69,7 +69,7 @@ void main() {
       backend.tables[table]!.values;
 
   Future<void> addLead(WidgetTester tester, String title) async {
-    await press(tester, 'Add lead');
+    await openForm(tester);
     await type(tester, 'Title', title);
     // In a wide window the empty list has a button with the same words.
     await tap(tester, find.widgetWithText(TapishButton, 'Add lead').last);
@@ -83,7 +83,7 @@ void main() {
     await go(tester, online: false);
     expect(find.text("You're offline."), findsOne);
 
-    await press(tester, 'Add lead');
+    await openForm(tester);
     expect(pathOf(app), '/leads/new/type');
     await type(tester, 'Title', 'Website for a bakery');
     await type(tester, 'Client name (optional)', 'Rosa Lind');
@@ -156,7 +156,7 @@ void main() {
     tester,
   ) async {
     final app = await open(tester);
-    await press(tester, 'Add lead');
+    await openForm(tester);
     await type(tester, 'Title', 'Logo');
     await type(tester, 'Budget (optional)', 'a lot');
     await type(tester, 'Link', 'nowhere');
@@ -183,7 +183,7 @@ void main() {
 
   testWidgets('a marketplace lead keeps no contact details', (tester) async {
     await open(tester);
-    await press(tester, 'Add lead');
+    await openForm(tester);
     await type(tester, 'Title', 'Landing page');
     await press(tester, 'More details');
     await type(tester, 'Email', 'rosa@example.com');

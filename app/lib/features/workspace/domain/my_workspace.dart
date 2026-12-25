@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:lead_engine/lead_engine.dart';
 import 'package:tapish/core/format/formats.dart';
 
 /// The groups of the profile that onboarding fills. The names are the ones of
@@ -60,6 +61,8 @@ class MyWorkspace {
     required this.goals,
     required this.facts,
     required this.sample,
+    this.savedRules,
+    this.rulesVersion = 0,
   });
 
   factory MyWorkspace.fromJson(Map<String, Object?> json) => MyWorkspace(
@@ -84,9 +87,13 @@ class MyWorkspace {
       [final String id, final String body] => (id: id, body: body),
       _ => null,
     },
+    savedRules: json['rules'] as Map<String, Object?>?,
+    rulesVersion: json['rulesVersion'] as int? ?? 0,
   );
 
   Map<String, Object?> toJson() => {
+    'rules': savedRules,
+    'rulesVersion': rulesVersion,
     'person': person,
     'workspace': workspace,
     'trialEndsAt': trialEndsAt.toUtc().toIso8601String(),
@@ -111,9 +118,34 @@ class MyWorkspace {
   /// The writing sample that drafts use by default.
   final ({String id, String body})? sample;
 
+  /// The scoring rules as they were saved last. Null until the first time.
+  final Map<String, Object?>? savedRules;
+  final int rulesVersion;
+
+  /// The rules that score leads. The minimums are the rates of the profile, so
+  /// that they are entered in one place.
+  ScoringRules get scoringRules {
+    int? amount(FactKind kind) => switch (fact(kind)?.amount) {
+      Money(currency: final held, :final minor) when held == currency => minor,
+      _ => null,
+    };
+    final rules = ScoringRules.fromJson({...?savedRules, 'currency': currency})
+        .copyWith(
+          minimumFixed: () => amount(FactKind.minimumProject),
+          minimumHourly: () => amount(FactKind.hourlyRate),
+        );
+    // Targets in the currency from before say nothing in this one.
+    return savedRules?['currency'] == currency
+        ? rules
+        : rules.copyWith(targetFixed: () => null, targetHourly: () => null);
+  }
+
   String get accountName => person['name']! as String;
   Formats get formats => Formats.fromRow(person);
   String? get region => person['region'] as String?;
+
+  /// Which version of the notice about marketplaces this person accepted.
+  int get noticeAccepted => person['marketplace_notice_version'] as int? ?? 0;
 
   String get id => workspace['id']! as String;
   String get name => workspace['name']! as String;
@@ -179,6 +211,8 @@ class MyWorkspace {
     Map<String, Object?>? goals,
     List<Fact>? facts,
     ({String id, String body})? Function()? sample,
+    Map<String, Object?>? savedRules,
+    int? rulesVersion,
   }) => MyWorkspace(
     person: {...this.person, ...?person},
     workspace: {...this.workspace, ...?workspace},
@@ -187,6 +221,8 @@ class MyWorkspace {
     goals: {...this.goals, ...?goals},
     facts: facts ?? this.facts,
     sample: sample == null ? this.sample : sample(),
+    savedRules: savedRules ?? this.savedRules,
+    rulesVersion: rulesVersion ?? this.rulesVersion,
   );
 }
 

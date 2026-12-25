@@ -115,7 +115,20 @@ class MemoryRows implements RowServer {
   @override
   Future<void> insert(String table, Map<String, Object?> row) async {
     _start();
-    _table(table).add({'deleted_at': null, ...row});
+    // The key of the rules is their version.
+    if (table == 'scoring_rules' &&
+        _table(table).any(
+          (held) =>
+              held['workspace_id'] == row['workspace_id'] &&
+              held['version'] == row['version'],
+        )) {
+      throw const ValueRefused();
+    }
+    _table(table).add({
+      'deleted_at': null,
+      'created_at': _now().toUtc().toIso8601String(),
+      ...row,
+    });
   }
 
   @override

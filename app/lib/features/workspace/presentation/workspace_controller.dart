@@ -4,6 +4,7 @@ import 'dart:ui';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
+import 'package:lead_engine/lead_engine.dart';
 import 'package:tapish/core/format/formats.dart';
 import 'package:tapish/core/network/online.dart';
 import 'package:tapish/core/server/row_server.dart';
@@ -122,6 +123,30 @@ class MyWorkspaceNotifier extends AsyncNotifier<MyWorkspace> {
         await _repository.saveWorkspace(now.id, fields);
         return (now.copyWith(workspace: fields), null);
       });
+
+  /// Saves new scoring rules as the next version. When somebody saved one in
+  /// the meantime it throws [ValueRefused] and takes theirs over.
+  Future<void> setRules(ScoringRules rules) => _change((now) async {
+    final version = now.rulesVersion + 1;
+    final row = rules.toJson();
+    await _repository.saveRules(now.id, version, row);
+    return (now.copyWith(savedRules: row, rulesVersion: version), null);
+  });
+
+  Future<void> takeRules() => _change((now) async {
+    final latest = (await _repository.rulesHistory(now.id)).firstOrNull;
+    if (latest == null) return (now, null);
+    return (
+      now.copyWith(
+        savedRules: latest['rules']! as Map<String, Object?>,
+        rulesVersion: latest['version']! as int,
+      ),
+      null,
+    );
+  });
+
+  Future<List<Map<String, Object?>>> rulesHistory() =>
+      _repository.rulesHistory(state.requireValue.id);
 
   Future<void> setGoals(Map<String, Object?> fields) => _change((now) async {
     await _repository.saveGoals(now.id, fields);

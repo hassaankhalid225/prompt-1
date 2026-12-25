@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lead_engine/lead_engine.dart' show Relationship;
 import 'package:material_ui/material_ui.dart';
 import 'package:tapish/core/design/components/controls.dart';
 import 'package:tapish/core/design/components/status.dart';
@@ -7,10 +8,12 @@ import 'package:tapish/core/design/components/surfaces.dart';
 import 'package:tapish/core/design/components/text.dart';
 import 'package:tapish/core/design/theme.dart';
 import 'package:tapish/core/format/formats.dart';
+import 'package:tapish/core/format/regions.g.dart';
 import 'package:tapish/core/format/text_diff.dart';
 import 'package:tapish/core/router/router.dart';
 import 'package:tapish/core/sync/domain/sync_server.dart';
 import 'package:tapish/features/auth/presentation/auth_controller.dart';
+import 'package:tapish/features/my_leads/presentation/lead_words.dart';
 import 'package:tapish/features/sync/domain/conflict.dart';
 import 'package:tapish/features/sync/presentation/device.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
@@ -62,6 +65,10 @@ extension ConflictWords on Conflict {
     'client_phone' => s.fieldPhone,
     'value' => s.fieldBudget,
     'deadline' => s.fieldDeadline,
+    'skills' => s.fieldSkills,
+    'tags' => s.fieldTags,
+    'relationship' => s.fieldRelationship,
+    'client_country' => s.fieldCountry,
     _ => s.fieldOther,
   };
 
@@ -79,6 +86,10 @@ extension ConflictWords on Conflict {
       final String stage when field == 'stage' =>
         LeadStage.values.asNameMap()[stage]?.word(s) ?? stage,
       final String day when field == 'deadline' => f.day(DateTime.parse(day)),
+      final String known when field == 'relationship' =>
+        Relationship.values.asNameMap()[known]?.word(s) ?? known,
+      final String code when field == 'client_country' =>
+        regions[code]?.$1 ?? code,
       final List<Object?> items => items.join(', '),
       _ => '$value',
     };

@@ -431,97 +431,107 @@ class TapishCheck extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    return Pressable(
-      button: false,
-      checked: value,
-      onPressed: onChanged == null ? null : () => onChanged!(!value),
-      builder: (context, s) {
-        final on = s.disabled ? c.inkDisabled : c.ink;
-        final edge = s.disabled
-            ? c.disabledRule
-            : value
-            ? c.ink
-            : s.hover
-            ? c.ink2
-            : c.ruleStrong;
-        final mark = switch (kind) {
-          CheckKind.toggle => AnimatedContainer(
-            duration: TapishMotion.of(context, TapishMotion.base),
-            curve: TapishMotion.curve,
-            width: TapishSize.switchWidth,
-            height: TapishSize.switchHeight,
-            padding: const EdgeInsets.symmetric(horizontal: TapishSpace.s1),
-            alignment: value
-                ? AlignmentDirectional.centerEnd
-                : AlignmentDirectional.centerStart,
-            decoration: BoxDecoration(
-              color: value ? on : c.surfaceRaised,
-              border: Border.all(color: edge),
-              borderRadius: BorderRadius.circular(TapishRadius.full),
-            ),
-            child: Container(
-              width: TapishSize.switchThumb,
-              height: TapishSize.switchThumb,
+    // In a stretched column it stays at the start of the line.
+    return Align(
+      alignment: AlignmentDirectional.centerStart,
+      widthFactor: 1,
+      heightFactor: 1,
+      child: Pressable(
+        button: false,
+        checked: value,
+        onPressed: onChanged == null ? null : () => onChanged!(!value),
+        builder: (context, s) {
+          final on = s.disabled ? c.inkDisabled : c.ink;
+          final edge = s.disabled
+              ? c.disabledRule
+              : value
+              ? c.ink
+              : s.hover
+              ? c.ink2
+              : c.ruleStrong;
+          final mark = switch (kind) {
+            CheckKind.toggle => AnimatedContainer(
+              duration: TapishMotion.of(context, TapishMotion.base),
+              curve: TapishMotion.curve,
+              width: TapishSize.switchWidth,
+              height: TapishSize.switchHeight,
+              padding: const EdgeInsets.symmetric(horizontal: TapishSpace.s1),
+              alignment: value
+                  ? AlignmentDirectional.centerEnd
+                  : AlignmentDirectional.centerStart,
               decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: value ? c.onInk : edge,
+                color: value ? on : c.surfaceRaised,
+                border: Border.all(color: edge),
+                borderRadius: BorderRadius.circular(TapishRadius.full),
               ),
-            ),
-          ),
-          _ => Container(
-            width: TapishSize.check,
-            height: TapishSize.check,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: value && kind == CheckKind.checkbox ? on : c.surfaceRaised,
-              border: Border.all(
-                color: edge,
-                width: value ? TapishStroke.emphasis : TapishStroke.control,
-              ),
-              borderRadius: BorderRadius.circular(
-                kind == CheckKind.radio ? TapishRadius.full : TapishRadius.sm,
-              ),
-            ),
-            child: !value
-                ? null
-                : kind == CheckKind.radio
-                ? Container(
-                    width: TapishSpace.s2h,
-                    height: TapishSpace.s2h,
-                    decoration: BoxDecoration(
-                      color: on,
-                      shape: BoxShape.circle,
-                    ),
-                  )
-                : TapishIcon(TapishIcons.glyphCheck, color: c.onInk),
-          ),
-        };
-        return Row(
-          mainAxisSize: MainAxisSize.min,
-          spacing: TapishSpace.s2h,
-          children: [
-            // A pressed mark darkens; the ring stays clear of the last letter.
-            ColorFiltered(
-              colorFilter: ColorFilter.mode(
-                s.pressed ? c.statePressed : Colors.transparent,
-                BlendMode.srcATop,
-              ),
-              child: mark,
-            ),
-            Flexible(
-              child: Padding(
-                padding: const EdgeInsetsDirectional.only(end: TapishSpace.s1),
-                child: Text(
-                  label,
-                  style: TapishType.body.copyWith(
-                    color: s.disabled ? c.inkDisabled : c.ink,
-                  ),
+              child: Container(
+                width: TapishSize.switchThumb,
+                height: TapishSize.switchThumb,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: value ? c.onInk : edge,
                 ),
               ),
             ),
-          ],
-        );
-      },
+            _ => Container(
+              width: TapishSize.check,
+              height: TapishSize.check,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: value && kind == CheckKind.checkbox
+                    ? on
+                    : c.surfaceRaised,
+                border: Border.all(
+                  color: edge,
+                  width: value ? TapishStroke.emphasis : TapishStroke.control,
+                ),
+                borderRadius: BorderRadius.circular(
+                  kind == CheckKind.radio ? TapishRadius.full : TapishRadius.sm,
+                ),
+              ),
+              child: !value
+                  ? null
+                  : kind == CheckKind.radio
+                  ? Container(
+                      width: TapishSpace.s2h,
+                      height: TapishSpace.s2h,
+                      decoration: BoxDecoration(
+                        color: on,
+                        shape: BoxShape.circle,
+                      ),
+                    )
+                  : TapishIcon(TapishIcons.glyphCheck, color: c.onInk),
+            ),
+          };
+          return Row(
+            mainAxisSize: MainAxisSize.min,
+            spacing: TapishSpace.s2h,
+            children: [
+              // A pressed mark darkens; the ring stays clear of the last letter.
+              ColorFiltered(
+                colorFilter: ColorFilter.mode(
+                  s.pressed ? c.statePressed : Colors.transparent,
+                  BlendMode.srcATop,
+                ),
+                child: mark,
+              ),
+              Flexible(
+                child: Padding(
+                  padding: const EdgeInsetsDirectional.only(
+                    end: TapishSpace.s1,
+                  ),
+                  child: Text(
+                    label,
+                    style: TapishType.body.copyWith(
+                      color: s.disabled ? c.inkDisabled : c.ink,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          );
+        },
+      ),
     );
   }
 }

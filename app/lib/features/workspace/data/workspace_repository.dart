@@ -37,14 +37,18 @@ class WorkspaceRepository {
       id = await _create(account, person['name']! as String, place);
     }
     final own = {'workspace_id': id};
-    final [workspaces, entitlements, setup, goals, facts, samples] = await (
-      _server.read('workspaces', where: {'id': id}),
-      _server.read('entitlements', where: own),
-      _server.read('onboarding', where: own),
-      _server.read('goals', where: own),
-      _server.read('profile_facts', where: own),
-      _server.read('writing_samples', where: {...own, 'is_default': true}),
-    ).wait.then((all) => [all.$1, all.$2, all.$3, all.$4, all.$5, all.$6]);
+    final [workspaces, entitlements, setup, goals, facts, samples, rules] =
+        await (
+          _server.read('workspaces', where: {'id': id}),
+          _server.read('entitlements', where: own),
+          _server.read('onboarding', where: own),
+          _server.read('goals', where: own),
+          _server.read('profile_facts', where: own),
+          _server.read('writing_samples', where: {...own, 'is_default': true}),
+          _server.read('scoring_rules', where: own),
+        ).wait.then(
+          (all) => [all.$1, all.$2, all.$3, all.$4, all.$5, all.$6, all.$7],
+        );
     // Access can end between the two reads.
     if (workspaces.isEmpty) throw const AccessEnded();
     final kinds = FactKind.values.asNameMap();
@@ -67,7 +71,10 @@ class WorkspaceRepository {
     final sample = samples
         .where((row) => row['deleted_at'] == null)
         .firstOrNull;
+    final latest = rules.isEmpty ? null : latestRules(rules);
     return MyWorkspace(
+      savedRules: latest?['rules'] as Map<String, Object?>?,
+      rulesVersion: latest?['version'] as int? ?? 0,
       person: person,
       workspace: workspaces.single,
       trialEndsAt: DateTime.parse(
@@ -131,6 +138,31 @@ class WorkspaceRepository {
     }
     return id;
   }
+
+  static Map<String, Object?> latestRules(List<Map<String, Object?>> rows) =>
+      rows.reduce(
+        (a, b) => (b['version']! as int) > (a['version']! as int) ? b : a,
+      );
+
+  /// Every kept version of the scoring rules, the newest first.
+  Future<List<Map<String, Object?>>> rulesHistory(String workspaceId) async =>
+      (await _server.read(
+        'scoring_rules',
+        where: {'workspace_id': workspaceId},
+      ))..sort(
+        (a, b) => (b['version']! as int).compareTo(a['version']! as int),
+      );
+
+  /// Throws [ValueRefused] when somebody else saved this version first.
+  Future<void> saveRules(
+    String workspaceId,
+    int version,
+    Map<String, Object?> rules,
+  ) => _server.insert('scoring_rules', {
+    'workspace_id': workspaceId,
+    'version': version,
+    'rules': rules,
+  });
 
   // Saving -----------------------------------------------------------------
 

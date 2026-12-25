@@ -72,7 +72,20 @@ Phase 2 gate: CI run 51863401684 green for commit bfb80b5 (tests, web build, And
 run on an emulator), and the database run 51863401897 (access and sync tests). Not tested: a
 hosted Supabase project, iOS, a real phone, sign-in and sync on Android against a server.
 
-1. Phase 2. Done so far:
+1. Phase 3. Done so far:
+   - `packages/lead_engine`: reads a post with simple rules, scores it, finds duplicates.
+     Tested alone and against a second calculation in Python.
+   - Migration 5: the fields of reading and scoring, saved rule versions, the notice's answer.
+   - In the app: CAP-01, CAP-02, CAP-03 in full, CAP-05, CAP-06, scores in the list and in the
+     lead with every reason, SCORE-02 (rules, preview, earlier versions). Checked in a browser
+     on the local Supabase: a pasted post, the notice, a duplicate, red flags, the rules;
+     phone and desktop size, light and dark.
+   - The reader knows English posts with common wording. What it misses is "not stated".
+
+   Next in Phase 3: reading by AI, then the proposal studio (`docs/prd/03_proposals_contracts.md`),
+   then a new demo and the gate. No AI key exists, so real AI answers cannot be tested yet.
+
+2. Phase 2, for reference:
    - Migration 1: accounts, workspaces, roles, trial, onboarding, goals, profile, history.
    - Migration 2: leads, notes, conflicts, `push_changes` and `pull_changes`.
    - In the app: the device database and the sync engine (`lib/core/sync`), tested against a
@@ -94,8 +107,6 @@ hosted Supabase project, iOS, a real phone, sign-in and sync on Android against 
      seconds; an offline edit met another edit, both saw the notice, one restored their text.
      The wording for two different people is tested only with the server in memory, because
      nobody can invite a teammate before Phase 6.
-   - Of CAP-03 not built yet: "How do you know them?", Fixed or Hourly, skills, country, tags,
-     the duplicate check. They come with scoring in Phase 3.
    - Checked on a local Supabase (`supabase start`, settings in `supabase/config.jsonc`):
      both migrations, the web API as a signed-out, signed-in and foreign person, and the
      whole email sign-in in a browser with real emails in the local mailbox. That browser

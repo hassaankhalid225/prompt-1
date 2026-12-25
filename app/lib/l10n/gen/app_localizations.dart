@@ -387,7 +387,7 @@ abstract class Strings {
   /// A lead with no budget.
   ///
   /// In en, this message translates to:
-  /// **'Not stated'**
+  /// **'Budget not stated'**
   String get valueUnknown;
 
   /// A monthly amount.
@@ -2819,6 +2819,1392 @@ abstract class Strings {
   /// In en, this message translates to:
   /// **'Keep my account'**
   String get keepAccount;
+
+  /// Points of one part of the score, and the most it could give.
+  ///
+  /// In en, this message translates to:
+  /// **'+{points} of {most}'**
+  String pointsOf(int points, int most);
+
+  /// Reason for a score.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget at or above your target'**
+  String get reasonBudgetAtTarget;
+
+  /// Reason for a score.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget above your minimum'**
+  String get reasonBudgetAboveMinimum;
+
+  /// Reason for a score.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget below your minimum'**
+  String get reasonBudgetBelowMinimum;
+
+  /// Reason for a score, and a red flag.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget far below your minimum'**
+  String get reasonBudgetFarBelow;
+
+  /// Reason for a score.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget not confirmed'**
+  String get reasonBudgetNotConfirmed;
+
+  /// Reason for a score.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget not stated'**
+  String get reasonBudgetNotStated;
+
+  /// Reason for a score.
+  ///
+  /// In en, this message translates to:
+  /// **'No minimum set'**
+  String get reasonBudgetNoMinimum;
+
+  /// Reason for a score.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget could not be compared'**
+  String get reasonBudgetNotCompared;
+
+  /// Reason for a score.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{The skill matches} other{All {n} skills match}}'**
+  String reasonSkillsAll(int n);
+
+  /// Reason for a score.
+  ///
+  /// In en, this message translates to:
+  /// **'{m} of {n} skills match'**
+  String reasonSkillsSome(int m, int n);
+
+  /// Reason for a score.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{The skill does not match} other{None of the {n} skills match}}'**
+  String reasonSkillsNone(int n);
+
+  /// Reason for a score.
+  ///
+  /// In en, this message translates to:
+  /// **'Skills not stated'**
+  String get reasonSkillsNotStated;
+
+  /// Reason for a score.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your skills to compare'**
+  String get reasonSkillsNoProfile;
+
+  /// Reason for a score.
+  ///
+  /// In en, this message translates to:
+  /// **'Strong client history'**
+  String get reasonClientStrong;
+
+  /// Reason for a score.
+  ///
+  /// In en, this message translates to:
+  /// **'Mixed client signals'**
+  String get reasonClientMixed;
+
+  /// Reason for a score.
+  ///
+  /// In en, this message translates to:
+  /// **'Weak client signals'**
+  String get reasonClientWeak;
+
+  /// Reason for a score.
+  ///
+  /// In en, this message translates to:
+  /// **'Client details not stated'**
+  String get reasonClientNotStated;
+
+  /// Reason for a score.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear scope'**
+  String get reasonClarityClear;
+
+  /// Reason for a score.
+  ///
+  /// In en, this message translates to:
+  /// **'Partly clear scope'**
+  String get reasonClarityPartly;
+
+  /// Reason for a score.
+  ///
+  /// In en, this message translates to:
+  /// **'Unclear scope'**
+  String get reasonClarityUnclear;
+
+  /// Reason for a score.
+  ///
+  /// In en, this message translates to:
+  /// **'No description to judge'**
+  String get reasonClarityNoText;
+
+  /// Reason for a score.
+  ///
+  /// In en, this message translates to:
+  /// **'Fresh and open'**
+  String get reasonTimingFresh;
+
+  /// Reason for a score.
+  ///
+  /// In en, this message translates to:
+  /// **'Timing is fair'**
+  String get reasonTimingFair;
+
+  /// Reason for a score.
+  ///
+  /// In en, this message translates to:
+  /// **'Late or crowded'**
+  String get reasonTimingLate;
+
+  /// Reason for a score.
+  ///
+  /// In en, this message translates to:
+  /// **'Past client with an overdue invoice'**
+  String get reasonOverdue;
+
+  /// Reason for a score, and how the user knows a client.
+  ///
+  /// In en, this message translates to:
+  /// **'Past client'**
+  String get reasonPastClient;
+
+  /// Reason for a score, and how the user knows a client.
+  ///
+  /// In en, this message translates to:
+  /// **'Referral'**
+  String get reasonReferral;
+
+  /// Reason for a score.
+  ///
+  /// In en, this message translates to:
+  /// **'You know this client'**
+  String get reasonKnown;
+
+  /// Reason for a score.
+  ///
+  /// In en, this message translates to:
+  /// **'They contacted you'**
+  String get reasonContactedMe;
+
+  /// Reason for a score.
+  ///
+  /// In en, this message translates to:
+  /// **'They invited you'**
+  String get reasonInvitedMe;
+
+  /// Reason for a score.
+  ///
+  /// In en, this message translates to:
+  /// **'Public post'**
+  String get reasonPublic;
+
+  /// Reason for a score.
+  ///
+  /// In en, this message translates to:
+  /// **'Relationship not stated'**
+  String get reasonNotStated;
+
+  /// After a value that is not stated, in the explanation of a score.
+  ///
+  /// In en, this message translates to:
+  /// **'This counts as half.'**
+  String get countsHalf;
+
+  /// After a list of values that are not stated.
+  ///
+  /// In en, this message translates to:
+  /// **'Each counts as half.'**
+  String get eachCountsHalf;
+
+  /// Full reason for a score.
+  ///
+  /// In en, this message translates to:
+  /// **'{budget} is at or above your target of {target}.'**
+  String fullAtTarget(String budget, String target);
+
+  /// Full reason for a score.
+  ///
+  /// In en, this message translates to:
+  /// **'{budget} is above your minimum of {least} and below your target of {target}.'**
+  String fullAboveMinimum(String budget, String least, String target);
+
+  /// Full reason for a score.
+  ///
+  /// In en, this message translates to:
+  /// **'{budget} is below your minimum of {least}.'**
+  String fullBelowMinimum(String budget, String least);
+
+  /// Full reason for a score.
+  ///
+  /// In en, this message translates to:
+  /// **'{budget} is less than half your minimum of {least}.'**
+  String fullFarBelow(String budget, String least);
+
+  /// Full reason for a score.
+  ///
+  /// In en, this message translates to:
+  /// **'{budget} is not confirmed, so it was counted as {counted}. Confirm the budget to count it in full.'**
+  String fullNotConfirmed(String budget, String counted);
+
+  /// Full reason for a score, beside the name of the part.
+  ///
+  /// In en, this message translates to:
+  /// **'Not stated.'**
+  String get fullBudgetNotStated;
+
+  /// Full reason for a score.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, hourly{You have not set an hourly rate, so the budget was not compared.} other{You have not set a minimum for a project, so the budget was not compared.}}'**
+  String fullNoMinimum(String kind);
+
+  /// Full reason for a score.
+  ///
+  /// In en, this message translates to:
+  /// **'The budget is in {currency}, and there is no exchange rate for it on this device, so it was not compared.'**
+  String fullNotCompared(String currency);
+
+  /// Full reason for a score.
+  ///
+  /// In en, this message translates to:
+  /// **'You have what is asked for: {list}.'**
+  String fullSkillsAll(String list);
+
+  /// Full reason for a score.
+  ///
+  /// In en, this message translates to:
+  /// **'You have {m} of the {n} skills asked for. Missing: {list}.'**
+  String fullSkillsSome(int m, int n, String list);
+
+  /// Full reason for a score.
+  ///
+  /// In en, this message translates to:
+  /// **'You have none of the skills asked for: {list}.'**
+  String fullSkillsNone(String list);
+
+  /// Full reason for a score.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile has no skills yet, so skills were not compared.'**
+  String get fullNoProfile;
+
+  /// Added to the reason about skills.
+  ///
+  /// In en, this message translates to:
+  /// **'Mentions your preferred keywords: {list}.'**
+  String mentionsKeywords(String list);
+
+  /// What is known about a client.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment verified.'**
+  String get paymentVerified;
+
+  /// What is known about a client.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment not verified.'**
+  String get paymentNotVerified;
+
+  /// What is known about a client.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{No past hires.} =1{1 past hire.} other{{n} past hires.}}'**
+  String pastHires(int n);
+
+  /// What is known about a client.
+  ///
+  /// In en, this message translates to:
+  /// **'Hire rate {n}%.'**
+  String hireRateIs(int n);
+
+  /// What is known about a client.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} spent.'**
+  String spentAbout(String amount);
+
+  /// What is known about a client.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating {rating} of 5.'**
+  String ratingIs(String rating);
+
+  /// What is not known.
+  ///
+  /// In en, this message translates to:
+  /// **'Not stated: {list}.'**
+  String notStatedList(String list);
+
+  /// In a list of what is not stated about a client.
+  ///
+  /// In en, this message translates to:
+  /// **'payment'**
+  String get itemPayment;
+
+  /// In a list of what is not stated about a client.
+  ///
+  /// In en, this message translates to:
+  /// **'past hires'**
+  String get itemHires;
+
+  /// In a list of what is not stated about a client.
+  ///
+  /// In en, this message translates to:
+  /// **'total spent'**
+  String get itemSpent;
+
+  /// In a list of what is not stated about a client.
+  ///
+  /// In en, this message translates to:
+  /// **'rating'**
+  String get itemRating;
+
+  /// What a post has.
+  ///
+  /// In en, this message translates to:
+  /// **'Has: {list}.'**
+  String hasList(String list);
+
+  /// What a post does not have.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing: {list}.'**
+  String missingList(String list);
+
+  /// In a list of what a post has.
+  ///
+  /// In en, this message translates to:
+  /// **'enough detail'**
+  String get itemDetail;
+
+  /// In a list of what a post has.
+  ///
+  /// In en, this message translates to:
+  /// **'a budget'**
+  String get itemBudget;
+
+  /// In a list of what a post has.
+  ///
+  /// In en, this message translates to:
+  /// **'a deadline'**
+  String get itemDeadline;
+
+  /// In a list of what a post has.
+  ///
+  /// In en, this message translates to:
+  /// **'named skills'**
+  String get itemSkills;
+
+  /// In a list of what a post has.
+  ///
+  /// In en, this message translates to:
+  /// **'clear deliverables'**
+  String get itemDeliverables;
+
+  /// Full reason for a score.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no description to judge.'**
+  String get fullNoText;
+
+  /// In the reason about timing.
+  ///
+  /// In en, this message translates to:
+  /// **'Posted: {when}.'**
+  String postedIs(String when);
+
+  /// In the reason about timing.
+  ///
+  /// In en, this message translates to:
+  /// **'Deadline: {when}.'**
+  String deadlineIs(String when);
+
+  /// In the reason about timing.
+  ///
+  /// In en, this message translates to:
+  /// **'Applicants so far: {n}.'**
+  String applicantsIs(String n);
+
+  /// In place of a value that is not known, inside a sentence.
+  ///
+  /// In en, this message translates to:
+  /// **'not stated'**
+  String get notStatedWord;
+
+  /// Full reason for a score.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no link to this client yet.'**
+  String get fullPublic;
+
+  /// Red flag, and a deal-breaker.
+  ///
+  /// In en, this message translates to:
+  /// **'Asks for free work'**
+  String get flagFreeWork;
+
+  /// Red flag.
+  ///
+  /// In en, this message translates to:
+  /// **'Wants to move off {name}'**
+  String flagOffMarketplace(String name);
+
+  /// Red flag, in the list of rules.
+  ///
+  /// In en, this message translates to:
+  /// **'Wants to move off the marketplace'**
+  String get flagOffAny;
+
+  /// Red flag.
+  ///
+  /// In en, this message translates to:
+  /// **'Deadline too close'**
+  String get flagDeadline;
+
+  /// Red flag.
+  ///
+  /// In en, this message translates to:
+  /// **'Very little detail'**
+  String get flagLittle;
+
+  /// Red flag.
+  ///
+  /// In en, this message translates to:
+  /// **'Contains instructions aimed at AI tools'**
+  String get flagAi;
+
+  /// Red flag.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspicious payment method'**
+  String get flagPayment;
+
+  /// A red flag with the words that caused it.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: “{quote}”'**
+  String flagQuote(String name, String quote);
+
+  /// A red flag with its number.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{Deadline too close: it is today.} =1{Deadline too close: 1 day left.} other{Deadline too close: {n} days left.}}'**
+  String flagDeadlineText(int n);
+
+  /// Button that clears a red flag.
+  ///
+  /// In en, this message translates to:
+  /// **'Not a problem'**
+  String get notProblem;
+
+  /// A cleared red flag.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}. You said this is not a problem.'**
+  String flagCleared(String name);
+
+  /// Button that counts a cleared red flag again.
+  ///
+  /// In en, this message translates to:
+  /// **'Count it again'**
+  String get bringFlagBack;
+
+  /// Deal-breaker.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget is below my minimum'**
+  String get breakBelow;
+
+  /// Deal-breaker.
+  ///
+  /// In en, this message translates to:
+  /// **'Hourly work'**
+  String get breakHourly;
+
+  /// Deal-breaker.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed-price work'**
+  String get breakFixed;
+
+  /// Deal-breaker.
+  ///
+  /// In en, this message translates to:
+  /// **'Client’s payment method is not verified'**
+  String get breakPayment;
+
+  /// Deal-breaker.
+  ///
+  /// In en, this message translates to:
+  /// **'Contains one of my blocked keywords'**
+  String get breakKeyword;
+
+  /// Deal-breaker.
+  ///
+  /// In en, this message translates to:
+  /// **'Client is in a country on my list'**
+  String get breakCountry;
+
+  /// Deal-breaker.
+  ///
+  /// In en, this message translates to:
+  /// **'Deadline has passed'**
+  String get breakPassed;
+
+  /// Reason for a low score.
+  ///
+  /// In en, this message translates to:
+  /// **'Deal-breaker: {name}'**
+  String dealBreakerIs(String name);
+
+  /// Heading.
+  ///
+  /// In en, this message translates to:
+  /// **'What holds this score back'**
+  String get holdsBack;
+
+  /// When there is no large loss.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing important is holding this lead back.'**
+  String get nothingHoldsBack;
+
+  /// One thing that keeps a score down.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 point} other{{n} points}}: {what}.'**
+  String lostPoints(int n, String what);
+
+  /// What the user can do about a loss of points.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the budget if you know it.'**
+  String get adviceBudget;
+
+  /// What the user can do about a loss of points.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the budget, then tap “Confirm budget”.'**
+  String get adviceConfirm;
+
+  /// What the user can do about a loss of points.
+  ///
+  /// In en, this message translates to:
+  /// **'Set your minimum in your rates.'**
+  String get adviceMinimum;
+
+  /// What the user can do about a loss of points.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the skills this work needs.'**
+  String get adviceSkills;
+
+  /// What the user can do about a loss of points.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your skills to your profile.'**
+  String get adviceProfile;
+
+  /// What the user can do about a loss of points.
+  ///
+  /// In en, this message translates to:
+  /// **'Add what you know about the client.'**
+  String get adviceClient;
+
+  /// What the user can do about a loss of points.
+  ///
+  /// In en, this message translates to:
+  /// **'Say how you know this client.'**
+  String get adviceRelationship;
+
+  /// What the user can do about a loss of points.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a short description.'**
+  String get adviceDescription;
+
+  /// What the user can do about a loss of points.
+  ///
+  /// In en, this message translates to:
+  /// **'If this is not a problem here, tap “Not a problem”.'**
+  String get adviceFlag;
+
+  /// What the user can do about a loss of points.
+  ///
+  /// In en, this message translates to:
+  /// **'This comes from your own rules. You can change them in Scoring rules.'**
+  String get adviceBreaker;
+
+  /// Name of a screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Scoring rules'**
+  String get scoringRules;
+
+  /// How a score adds up.
+  ///
+  /// In en, this message translates to:
+  /// **'{parts} from the six parts, minus {flags} for red flags.'**
+  String sumFlags(int parts, int flags);
+
+  /// A budget with two amounts.
+  ///
+  /// In en, this message translates to:
+  /// **'{low} to {high}'**
+  String amountRange(String low, String high);
+
+  /// Title of the menu to add a lead.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a lead'**
+  String get addLeadTitle;
+
+  /// In the menu to add a lead.
+  ///
+  /// In en, this message translates to:
+  /// **'Share or paste any job post or enquiry.'**
+  String get addLeadText;
+
+  /// Way to add a lead, and title of its screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste a lead'**
+  String get pasteLead;
+
+  /// Help for a way to add a lead.
+  ///
+  /// In en, this message translates to:
+  /// **'A job post, a message or an email. Tapish reads the budget, skills and dates.'**
+  String get pasteLeadHelp;
+
+  /// Way to add a lead.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a lead'**
+  String get typeLead;
+
+  /// Help for a way to add a lead.
+  ///
+  /// In en, this message translates to:
+  /// **'For work you heard about in person or by phone.'**
+  String get typeLeadHelp;
+
+  /// Label of the large text field.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste the job post, message or email here'**
+  String get pasteHint;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste from clipboard'**
+  String get pasteButton;
+
+  /// The clipboard holds no text.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no text to paste.'**
+  String get clipboardEmpty;
+
+  /// Count under a long text.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} of 20,000 characters'**
+  String charsOf(String n);
+
+  /// Notice under the text field.
+  ///
+  /// In en, this message translates to:
+  /// **'This text was longer than 20,000 characters. Tapish kept the first 20,000.'**
+  String get textCut;
+
+  /// Tick box.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay here to add another'**
+  String get stayHere;
+
+  /// Button on a short message: opens the new lead.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get openIt;
+
+  /// Title of a lead made from a link only.
+  ///
+  /// In en, this message translates to:
+  /// **'Lead from {site}'**
+  String leadFrom(String site);
+
+  /// On a lead that has a link and no text.
+  ///
+  /// In en, this message translates to:
+  /// **'Tapish does not open links. Paste the text of the post, or type the details.'**
+  String get linkNotOpened;
+
+  /// Label of a lead with little information.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs details'**
+  String get needsDetails;
+
+  /// On a lead with little information.
+  ///
+  /// In en, this message translates to:
+  /// **'Tapish found no budget and no skills in the text. Add what you know, and the score gets better.'**
+  String get needsDetailsText;
+
+  /// Text from a site that forbids copying.
+  ///
+  /// In en, this message translates to:
+  /// **'Tapish cannot take content from {site} because its terms forbid it. You can type a lead in your own words.'**
+  String refusedSite(String site);
+
+  /// Title of the one-time notice about marketplaces.
+  ///
+  /// In en, this message translates to:
+  /// **'Before you save leads from {site}'**
+  String noticeTitle(String site);
+
+  /// One-time notice about marketplaces.
+  ///
+  /// In en, this message translates to:
+  /// **'You are saving text you copied from {site}. Tapish keeps it private to your workspace. It is never shown to other users and never used to train AI. Tapish never logs in to {site}, never reads its pages and never sends anything there.'**
+  String noticePrivate(String site);
+
+  /// One-time notice about marketplaces.
+  ///
+  /// In en, this message translates to:
+  /// **'One risk remains. {site}’s terms do not clearly say that copying a post into your own tool is allowed. The choice is yours.'**
+  String noticeRisk(String site);
+
+  /// One-time notice about marketplaces.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep all messages and payment with this client on {site}.'**
+  String noticeKeep(String site);
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'I understand, save the lead'**
+  String get noticeAccept;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Don’t save'**
+  String get noticeRefuse;
+
+  /// Title of the question about a duplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'You may already have this lead'**
+  String get haveLeadTitle;
+
+  /// Where a similar lead is and when it came.
+  ///
+  /// In en, this message translates to:
+  /// **'{stage} · {when}'**
+  String haveLeadLine(String stage, String when);
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Open existing lead'**
+  String get openExisting;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Save as new lead'**
+  String get saveAsNew;
+
+  /// Field of a lead.
+  ///
+  /// In en, this message translates to:
+  /// **'How do you know them?'**
+  String get howKnow;
+
+  /// Choice: how the user knows a client.
+  ///
+  /// In en, this message translates to:
+  /// **'Past client'**
+  String get knowPast;
+
+  /// Choice: how the user knows a client.
+  ///
+  /// In en, this message translates to:
+  /// **'They contacted me'**
+  String get knowContacted;
+
+  /// Choice: how the user knows a client.
+  ///
+  /// In en, this message translates to:
+  /// **'They invited me'**
+  String get knowInvited;
+
+  /// Choice: how the user knows a client.
+  ///
+  /// In en, this message translates to:
+  /// **'I found a public post'**
+  String get knowPublic;
+
+  /// Choice: how the user knows a client.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sure'**
+  String get knowUnsure;
+
+  /// Field of a lead.
+  ///
+  /// In en, this message translates to:
+  /// **'How it is paid'**
+  String get budgetKind;
+
+  /// Kind of budget.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed price'**
+  String get fixedPrice;
+
+  /// Kind of budget.
+  ///
+  /// In en, this message translates to:
+  /// **'Hourly'**
+  String get hourly;
+
+  /// Upper end of a budget.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to (optional)'**
+  String get budgetUpTo;
+
+  /// Error: the upper end of a budget is below its start.
+  ///
+  /// In en, this message translates to:
+  /// **'This must be more than the first amount.'**
+  String get budgetOrder;
+
+  /// Field of a lead.
+  ///
+  /// In en, this message translates to:
+  /// **'Skills it needs'**
+  String get skillsNeeded;
+
+  /// Label of a field.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a skill'**
+  String get addSkillNeeded;
+
+  /// Field of a lead.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get tags;
+
+  /// Label of a field.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a tag'**
+  String get addTag;
+
+  /// Heading of a group of fields.
+  ///
+  /// In en, this message translates to:
+  /// **'What the post says about the client'**
+  String get clientHistory;
+
+  /// Field of a lead.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment method verified'**
+  String get paymentField;
+
+  /// Answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get yes;
+
+  /// Answer.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get no;
+
+  /// Field of a lead.
+  ///
+  /// In en, this message translates to:
+  /// **'Past hires'**
+  String get hiresField;
+
+  /// Field of a lead.
+  ///
+  /// In en, this message translates to:
+  /// **'Total spent'**
+  String get spentField;
+
+  /// Field of a lead.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating, 0 to 5'**
+  String get ratingField;
+
+  /// Field of a lead.
+  ///
+  /// In en, this message translates to:
+  /// **'Applicants so far'**
+  String get applicantsField;
+
+  /// Error under a field.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number.'**
+  String get wholeNumber;
+
+  /// Error under a field.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a rating from 0 to 5, for example {example}.'**
+  String ratingWrong(String example);
+
+  /// In place of a value that is not known.
+  ///
+  /// In en, this message translates to:
+  /// **'Not stated'**
+  String get notStated;
+
+  /// Mark on a value that Tapish found in the text.
+  ///
+  /// In en, this message translates to:
+  /// **'Read from the text'**
+  String get readByRules;
+
+  /// Mark on a budget whose sign several currencies share.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency assumed: {code}'**
+  String currencyAssumed(String code);
+
+  /// Mark on a date that can be read two ways.
+  ///
+  /// In en, this message translates to:
+  /// **'Check this date'**
+  String get checkDate;
+
+  /// Heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Original text'**
+  String get originalText;
+
+  /// Under the heading of the original text.
+  ///
+  /// In en, this message translates to:
+  /// **'Exactly as it came in. Links here do not open.'**
+  String get originalHelp;
+
+  /// Button that opens a long text.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all'**
+  String get showAll;
+
+  /// Button that closes a long text.
+  ///
+  /// In en, this message translates to:
+  /// **'Show less'**
+  String get showLess;
+
+  /// Heading of the fields of a lead.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get detailsTitle;
+
+  /// Button that opens the link of a lead.
+  ///
+  /// In en, this message translates to:
+  /// **'Open {site} in your browser'**
+  String openSite(String site);
+
+  /// How a lead came in.
+  ///
+  /// In en, this message translates to:
+  /// **'Pasted'**
+  String get capturedPasted;
+
+  /// How a lead came in.
+  ///
+  /// In en, this message translates to:
+  /// **'Typed'**
+  String get capturedTyped;
+
+  /// How a lead came in.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared'**
+  String get capturedShared;
+
+  /// How and when a lead came in, for example: Pasted · 2 h ago.
+  ///
+  /// In en, this message translates to:
+  /// **'{how} · {when}'**
+  String addedAgo(String how, String when);
+
+  /// Link under a score.
+  ///
+  /// In en, this message translates to:
+  /// **'Change your scoring rules'**
+  String get changeRules;
+
+  /// Order of the leads.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest score first'**
+  String get sortScore;
+
+  /// Order of the leads.
+  ///
+  /// In en, this message translates to:
+  /// **'Newest first'**
+  String get sortNewest;
+
+  /// Screen reader: how the leads are sorted.
+  ///
+  /// In en, this message translates to:
+  /// **'Order: {order}. Tap to change.'**
+  String sortIs(String order);
+
+  /// Field: the budget that earns full points.
+  ///
+  /// In en, this message translates to:
+  /// **'Target for a project (optional)'**
+  String get targetFixedField;
+
+  /// Field: the rate that earns full points.
+  ///
+  /// In en, this message translates to:
+  /// **'Target for an hour (optional)'**
+  String get targetHourlyField;
+
+  /// What happens without a target.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty means {amount}.'**
+  String targetHelp(String amount);
+
+  /// Under the target when there is no minimum.
+  ///
+  /// In en, this message translates to:
+  /// **'Set your minimum first, so budgets can be compared.'**
+  String get targetNoMinimum;
+
+  /// Error under a target.
+  ///
+  /// In en, this message translates to:
+  /// **'Your target must be higher than your minimum.'**
+  String get targetTooLow;
+
+  /// Part of the scoring rules.
+  ///
+  /// In en, this message translates to:
+  /// **'Your numbers'**
+  String get numbersTitle;
+
+  /// The minimums from the profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Smallest project: {project}. Lowest rate: {rate}.'**
+  String numbersText(String project, String rate);
+
+  /// Button to the rates in the profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Change your rates'**
+  String get changeRates;
+
+  /// Under the title of the scoring rules.
+  ///
+  /// In en, this message translates to:
+  /// **'You decide what makes a good lead. A change counts after you save.'**
+  String get rulesText;
+
+  /// Under the name of the scoring rules in the settings list.
+  ///
+  /// In en, this message translates to:
+  /// **'What makes a good lead for you'**
+  String get rulesLine;
+
+  /// Part of the scoring rules.
+  ///
+  /// In en, this message translates to:
+  /// **'What matters most'**
+  String get weightsTitle;
+
+  /// Part of the scoring rules.
+  ///
+  /// In en, this message translates to:
+  /// **'The six parts always add up to 100.'**
+  String get weightsText;
+
+  /// Screen reader: a weight.
+  ///
+  /// In en, this message translates to:
+  /// **'{part}, {n} of 100'**
+  String weightSpoken(String part, int n);
+
+  /// Button: this weight does not change when another one does.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep {part} as it is'**
+  String lockWeight(String part);
+
+  /// Button: this weight changes again when another one does.
+  ///
+  /// In en, this message translates to:
+  /// **'Let {part} change'**
+  String unlockWeight(String part);
+
+  /// When a weight cannot move.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock another part to change this one.'**
+  String get allLocked;
+
+  /// Field of the scoring rules.
+  ///
+  /// In en, this message translates to:
+  /// **'Shortest notice I accept, in days'**
+  String get noticeField;
+
+  /// Error under a field.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number of days from 0 to 60.'**
+  String get noticeWrong;
+
+  /// Part of the scoring rules.
+  ///
+  /// In en, this message translates to:
+  /// **'Keywords'**
+  String get keywordsTitle;
+
+  /// List of words.
+  ///
+  /// In en, this message translates to:
+  /// **'Keywords I like'**
+  String get preferredTitle;
+
+  /// List of words.
+  ///
+  /// In en, this message translates to:
+  /// **'Keywords I do not want'**
+  String get blockedTitle;
+
+  /// Label of a field.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a keyword'**
+  String get addKeyword;
+
+  /// Part of the scoring rules.
+  ///
+  /// In en, this message translates to:
+  /// **'Red flags'**
+  String get flagsTitle;
+
+  /// Part of the scoring rules.
+  ///
+  /// In en, this message translates to:
+  /// **'Each one takes points away.'**
+  String get flagsText;
+
+  /// A red flag with its points.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (−{points})'**
+  String flagChoice(String name, int points);
+
+  /// Part of the scoring rules.
+  ///
+  /// In en, this message translates to:
+  /// **'Deal-breakers'**
+  String get breakersTitle;
+
+  /// Part of the scoring rules.
+  ///
+  /// In en, this message translates to:
+  /// **'A lead that hits one cannot score above 20.'**
+  String get breakersText;
+
+  /// List for a deal-breaker.
+  ///
+  /// In en, this message translates to:
+  /// **'Countries on my list'**
+  String get countriesTitle;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a country'**
+  String get addCountry;
+
+  /// Part of the scoring rules.
+  ///
+  /// In en, this message translates to:
+  /// **'What would change'**
+  String get previewTitle;
+
+  /// Result of new scoring rules.
+  ///
+  /// In en, this message translates to:
+  /// **'Your last {n, plural, =1{lead} other{{n} leads}}: {up} would move up a band, {down} would move down, {same} would stay.'**
+  String previewText(int n, int up, int down, int same);
+
+  /// When there is no lead to try the rules on.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a lead to see what your rules do.'**
+  String get previewEmpty;
+
+  /// Screen reader: a score with two sets of rules.
+  ///
+  /// In en, this message translates to:
+  /// **'Now {before}, then {after}'**
+  String previewRow(int before, int after);
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Save rules'**
+  String get saveRules;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset to defaults'**
+  String get resetRules;
+
+  /// After saving the scoring rules.
+  ///
+  /// In en, this message translates to:
+  /// **'Rules saved. {n, plural, =1{1 lead} other{{n} leads}} scored again.'**
+  String rulesSaved(int n);
+
+  /// When two people save rules at the same time.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone else changed the rules while you were editing. Their version is saved now. Save again to replace it with yours.'**
+  String get rulesTaken;
+
+  /// When the rules cannot be saved now.
+  ///
+  /// In en, this message translates to:
+  /// **'Your changes are kept on this screen. Save when you are back online.'**
+  String get rulesOffline;
+
+  /// State of a form.
+  ///
+  /// In en, this message translates to:
+  /// **'Unsaved changes'**
+  String get unsavedChanges;
+
+  /// Heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier versions'**
+  String get rulesHistory;
+
+  /// An earlier version of the rules.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {n}, {when}'**
+  String rulesVersion(int n, String when);
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this version'**
+  String get useVersion;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Show earlier versions'**
+  String get showVersions;
+
+  /// Part of the scoring rules.
+  ///
+  /// In en, this message translates to:
+  /// **'Skills come from your profile: {list}'**
+  String yourSkillsAre(String list);
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Change your skills'**
+  String get changeSkills;
+
+  /// In place of an empty list.
+  ///
+  /// In en, this message translates to:
+  /// **'none yet'**
+  String get noneYet;
+
+  /// Name of a field in the middle of a sentence about a change.
+  ///
+  /// In en, this message translates to:
+  /// **'skills'**
+  String get fieldSkills;
+
+  /// Name of a field in the middle of a sentence about a change.
+  ///
+  /// In en, this message translates to:
+  /// **'tags'**
+  String get fieldTags;
+
+  /// Name of a field in the middle of a sentence about a change.
+  ///
+  /// In en, this message translates to:
+  /// **'relationship'**
+  String get fieldRelationship;
+
+  /// Name of a field in the middle of a sentence about a change.
+  ///
+  /// In en, this message translates to:
+  /// **'country'**
+  String get fieldCountry;
+
+  /// The browser of the device did not open.
+  ///
+  /// In en, this message translates to:
+  /// **'This link could not be opened.'**
+  String get linkNotShown;
+
+  /// Chip beside a weight: it does not change when another one does.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep'**
+  String get keepWord;
 }
 
 class _StringsDelegate extends LocalizationsDelegate<Strings> {

@@ -198,7 +198,7 @@ class StringsEn extends Strings {
   String get backToLeads => 'Back to Leads';
 
   @override
-  String get valueUnknown => 'Not stated';
+  String get valueUnknown => 'Budget not stated';
 
   @override
   String perMonth(String amount) {
@@ -1703,4 +1703,871 @@ class StringsEn extends Strings {
 
   @override
   String get keepAccount => 'Keep my account';
+
+  @override
+  String pointsOf(int points, int most) {
+    return '+$points of $most';
+  }
+
+  @override
+  String get reasonBudgetAtTarget => 'Budget at or above your target';
+
+  @override
+  String get reasonBudgetAboveMinimum => 'Budget above your minimum';
+
+  @override
+  String get reasonBudgetBelowMinimum => 'Budget below your minimum';
+
+  @override
+  String get reasonBudgetFarBelow => 'Budget far below your minimum';
+
+  @override
+  String get reasonBudgetNotConfirmed => 'Budget not confirmed';
+
+  @override
+  String get reasonBudgetNotStated => 'Budget not stated';
+
+  @override
+  String get reasonBudgetNoMinimum => 'No minimum set';
+
+  @override
+  String get reasonBudgetNotCompared => 'Budget could not be compared';
+
+  @override
+  String reasonSkillsAll(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'All $n skills match',
+      one: 'The skill matches',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reasonSkillsSome(int m, int n) {
+    return '$m of $n skills match';
+  }
+
+  @override
+  String reasonSkillsNone(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'None of the $n skills match',
+      one: 'The skill does not match',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reasonSkillsNotStated => 'Skills not stated';
+
+  @override
+  String get reasonSkillsNoProfile => 'Add your skills to compare';
+
+  @override
+  String get reasonClientStrong => 'Strong client history';
+
+  @override
+  String get reasonClientMixed => 'Mixed client signals';
+
+  @override
+  String get reasonClientWeak => 'Weak client signals';
+
+  @override
+  String get reasonClientNotStated => 'Client details not stated';
+
+  @override
+  String get reasonClarityClear => 'Clear scope';
+
+  @override
+  String get reasonClarityPartly => 'Partly clear scope';
+
+  @override
+  String get reasonClarityUnclear => 'Unclear scope';
+
+  @override
+  String get reasonClarityNoText => 'No description to judge';
+
+  @override
+  String get reasonTimingFresh => 'Fresh and open';
+
+  @override
+  String get reasonTimingFair => 'Timing is fair';
+
+  @override
+  String get reasonTimingLate => 'Late or crowded';
+
+  @override
+  String get reasonOverdue => 'Past client with an overdue invoice';
+
+  @override
+  String get reasonPastClient => 'Past client';
+
+  @override
+  String get reasonReferral => 'Referral';
+
+  @override
+  String get reasonKnown => 'You know this client';
+
+  @override
+  String get reasonContactedMe => 'They contacted you';
+
+  @override
+  String get reasonInvitedMe => 'They invited you';
+
+  @override
+  String get reasonPublic => 'Public post';
+
+  @override
+  String get reasonNotStated => 'Relationship not stated';
+
+  @override
+  String get countsHalf => 'This counts as half.';
+
+  @override
+  String get eachCountsHalf => 'Each counts as half.';
+
+  @override
+  String fullAtTarget(String budget, String target) {
+    return '$budget is at or above your target of $target.';
+  }
+
+  @override
+  String fullAboveMinimum(String budget, String least, String target) {
+    return '$budget is above your minimum of $least and below your target of $target.';
+  }
+
+  @override
+  String fullBelowMinimum(String budget, String least) {
+    return '$budget is below your minimum of $least.';
+  }
+
+  @override
+  String fullFarBelow(String budget, String least) {
+    return '$budget is less than half your minimum of $least.';
+  }
+
+  @override
+  String fullNotConfirmed(String budget, String counted) {
+    return '$budget is not confirmed, so it was counted as $counted. Confirm the budget to count it in full.';
+  }
+
+  @override
+  String get fullBudgetNotStated => 'Not stated.';
+
+  @override
+  String fullNoMinimum(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'hourly':
+          'You have not set an hourly rate, so the budget was not compared.',
+      'other': 'You have not set a minimum for a project, so the budget was not compared.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String fullNotCompared(String currency) {
+    return 'The budget is in $currency, and there is no exchange rate for it on this device, so it was not compared.';
+  }
+
+  @override
+  String fullSkillsAll(String list) {
+    return 'You have what is asked for: $list.';
+  }
+
+  @override
+  String fullSkillsSome(int m, int n, String list) {
+    return 'You have $m of the $n skills asked for. Missing: $list.';
+  }
+
+  @override
+  String fullSkillsNone(String list) {
+    return 'You have none of the skills asked for: $list.';
+  }
+
+  @override
+  String get fullNoProfile =>
+      'Your profile has no skills yet, so skills were not compared.';
+
+  @override
+  String mentionsKeywords(String list) {
+    return 'Mentions your preferred keywords: $list.';
+  }
+
+  @override
+  String get paymentVerified => 'Payment verified.';
+
+  @override
+  String get paymentNotVerified => 'Payment not verified.';
+
+  @override
+  String pastHires(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n past hires.',
+      one: '1 past hire.',
+      zero: 'No past hires.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hireRateIs(int n) {
+    return 'Hire rate $n%.';
+  }
+
+  @override
+  String spentAbout(String amount) {
+    return '$amount spent.';
+  }
+
+  @override
+  String ratingIs(String rating) {
+    return 'Rating $rating of 5.';
+  }
+
+  @override
+  String notStatedList(String list) {
+    return 'Not stated: $list.';
+  }
+
+  @override
+  String get itemPayment => 'payment';
+
+  @override
+  String get itemHires => 'past hires';
+
+  @override
+  String get itemSpent => 'total spent';
+
+  @override
+  String get itemRating => 'rating';
+
+  @override
+  String hasList(String list) {
+    return 'Has: $list.';
+  }
+
+  @override
+  String missingList(String list) {
+    return 'Missing: $list.';
+  }
+
+  @override
+  String get itemDetail => 'enough detail';
+
+  @override
+  String get itemBudget => 'a budget';
+
+  @override
+  String get itemDeadline => 'a deadline';
+
+  @override
+  String get itemSkills => 'named skills';
+
+  @override
+  String get itemDeliverables => 'clear deliverables';
+
+  @override
+  String get fullNoText => 'There is no description to judge.';
+
+  @override
+  String postedIs(String when) {
+    return 'Posted: $when.';
+  }
+
+  @override
+  String deadlineIs(String when) {
+    return 'Deadline: $when.';
+  }
+
+  @override
+  String applicantsIs(String n) {
+    return 'Applicants so far: $n.';
+  }
+
+  @override
+  String get notStatedWord => 'not stated';
+
+  @override
+  String get fullPublic => 'You have no link to this client yet.';
+
+  @override
+  String get flagFreeWork => 'Asks for free work';
+
+  @override
+  String flagOffMarketplace(String name) {
+    return 'Wants to move off $name';
+  }
+
+  @override
+  String get flagOffAny => 'Wants to move off the marketplace';
+
+  @override
+  String get flagDeadline => 'Deadline too close';
+
+  @override
+  String get flagLittle => 'Very little detail';
+
+  @override
+  String get flagAi => 'Contains instructions aimed at AI tools';
+
+  @override
+  String get flagPayment => 'Suspicious payment method';
+
+  @override
+  String flagQuote(String name, String quote) {
+    return '$name: “$quote”';
+  }
+
+  @override
+  String flagDeadlineText(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Deadline too close: $n days left.',
+      one: 'Deadline too close: 1 day left.',
+      zero: 'Deadline too close: it is today.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notProblem => 'Not a problem';
+
+  @override
+  String flagCleared(String name) {
+    return '$name. You said this is not a problem.';
+  }
+
+  @override
+  String get bringFlagBack => 'Count it again';
+
+  @override
+  String get breakBelow => 'Budget is below my minimum';
+
+  @override
+  String get breakHourly => 'Hourly work';
+
+  @override
+  String get breakFixed => 'Fixed-price work';
+
+  @override
+  String get breakPayment => 'Client’s payment method is not verified';
+
+  @override
+  String get breakKeyword => 'Contains one of my blocked keywords';
+
+  @override
+  String get breakCountry => 'Client is in a country on my list';
+
+  @override
+  String get breakPassed => 'Deadline has passed';
+
+  @override
+  String dealBreakerIs(String name) {
+    return 'Deal-breaker: $name';
+  }
+
+  @override
+  String get holdsBack => 'What holds this score back';
+
+  @override
+  String get nothingHoldsBack => 'Nothing important is holding this lead back.';
+
+  @override
+  String lostPoints(int n, String what) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n points',
+      one: '1 point',
+    );
+    return '$_temp0: $what.';
+  }
+
+  @override
+  String get adviceBudget => 'Add the budget if you know it.';
+
+  @override
+  String get adviceConfirm => 'Check the budget, then tap “Confirm budget”.';
+
+  @override
+  String get adviceMinimum => 'Set your minimum in your rates.';
+
+  @override
+  String get adviceSkills => 'Add the skills this work needs.';
+
+  @override
+  String get adviceProfile => 'Add your skills to your profile.';
+
+  @override
+  String get adviceClient => 'Add what you know about the client.';
+
+  @override
+  String get adviceRelationship => 'Say how you know this client.';
+
+  @override
+  String get adviceDescription => 'Add a short description.';
+
+  @override
+  String get adviceFlag =>
+      'If this is not a problem here, tap “Not a problem”.';
+
+  @override
+  String get adviceBreaker =>
+      'This comes from your own rules. You can change them in Scoring rules.';
+
+  @override
+  String get scoringRules => 'Scoring rules';
+
+  @override
+  String sumFlags(int parts, int flags) {
+    return '$parts from the six parts, minus $flags for red flags.';
+  }
+
+  @override
+  String amountRange(String low, String high) {
+    return '$low to $high';
+  }
+
+  @override
+  String get addLeadTitle => 'Add a lead';
+
+  @override
+  String get addLeadText => 'Share or paste any job post or enquiry.';
+
+  @override
+  String get pasteLead => 'Paste a lead';
+
+  @override
+  String get pasteLeadHelp =>
+      'A job post, a message or an email. Tapish reads the budget, skills and dates.';
+
+  @override
+  String get typeLead => 'Type a lead';
+
+  @override
+  String get typeLeadHelp => 'For work you heard about in person or by phone.';
+
+  @override
+  String get pasteHint => 'Paste the job post, message or email here';
+
+  @override
+  String get pasteButton => 'Paste from clipboard';
+
+  @override
+  String get clipboardEmpty => 'There is no text to paste.';
+
+  @override
+  String charsOf(String n) {
+    return '$n of 20,000 characters';
+  }
+
+  @override
+  String get textCut =>
+      'This text was longer than 20,000 characters. Tapish kept the first 20,000.';
+
+  @override
+  String get stayHere => 'Stay here to add another';
+
+  @override
+  String get openIt => 'Open';
+
+  @override
+  String leadFrom(String site) {
+    return 'Lead from $site';
+  }
+
+  @override
+  String get linkNotOpened =>
+      'Tapish does not open links. Paste the text of the post, or type the details.';
+
+  @override
+  String get needsDetails => 'Needs details';
+
+  @override
+  String get needsDetailsText =>
+      'Tapish found no budget and no skills in the text. Add what you know, and the score gets better.';
+
+  @override
+  String refusedSite(String site) {
+    return 'Tapish cannot take content from $site because its terms forbid it. You can type a lead in your own words.';
+  }
+
+  @override
+  String noticeTitle(String site) {
+    return 'Before you save leads from $site';
+  }
+
+  @override
+  String noticePrivate(String site) {
+    return 'You are saving text you copied from $site. Tapish keeps it private to your workspace. It is never shown to other users and never used to train AI. Tapish never logs in to $site, never reads its pages and never sends anything there.';
+  }
+
+  @override
+  String noticeRisk(String site) {
+    return 'One risk remains. $site’s terms do not clearly say that copying a post into your own tool is allowed. The choice is yours.';
+  }
+
+  @override
+  String noticeKeep(String site) {
+    return 'Keep all messages and payment with this client on $site.';
+  }
+
+  @override
+  String get noticeAccept => 'I understand, save the lead';
+
+  @override
+  String get noticeRefuse => 'Don’t save';
+
+  @override
+  String get haveLeadTitle => 'You may already have this lead';
+
+  @override
+  String haveLeadLine(String stage, String when) {
+    return '$stage · $when';
+  }
+
+  @override
+  String get openExisting => 'Open existing lead';
+
+  @override
+  String get saveAsNew => 'Save as new lead';
+
+  @override
+  String get howKnow => 'How do you know them?';
+
+  @override
+  String get knowPast => 'Past client';
+
+  @override
+  String get knowContacted => 'They contacted me';
+
+  @override
+  String get knowInvited => 'They invited me';
+
+  @override
+  String get knowPublic => 'I found a public post';
+
+  @override
+  String get knowUnsure => 'Not sure';
+
+  @override
+  String get budgetKind => 'How it is paid';
+
+  @override
+  String get fixedPrice => 'Fixed price';
+
+  @override
+  String get hourly => 'Hourly';
+
+  @override
+  String get budgetUpTo => 'Up to (optional)';
+
+  @override
+  String get budgetOrder => 'This must be more than the first amount.';
+
+  @override
+  String get skillsNeeded => 'Skills it needs';
+
+  @override
+  String get addSkillNeeded => 'Add a skill';
+
+  @override
+  String get tags => 'Tags';
+
+  @override
+  String get addTag => 'Add a tag';
+
+  @override
+  String get clientHistory => 'What the post says about the client';
+
+  @override
+  String get paymentField => 'Payment method verified';
+
+  @override
+  String get yes => 'Yes';
+
+  @override
+  String get no => 'No';
+
+  @override
+  String get hiresField => 'Past hires';
+
+  @override
+  String get spentField => 'Total spent';
+
+  @override
+  String get ratingField => 'Rating, 0 to 5';
+
+  @override
+  String get applicantsField => 'Applicants so far';
+
+  @override
+  String get wholeNumber => 'Enter a whole number.';
+
+  @override
+  String ratingWrong(String example) {
+    return 'Enter a rating from 0 to 5, for example $example.';
+  }
+
+  @override
+  String get notStated => 'Not stated';
+
+  @override
+  String get readByRules => 'Read from the text';
+
+  @override
+  String currencyAssumed(String code) {
+    return 'Currency assumed: $code';
+  }
+
+  @override
+  String get checkDate => 'Check this date';
+
+  @override
+  String get originalText => 'Original text';
+
+  @override
+  String get originalHelp => 'Exactly as it came in. Links here do not open.';
+
+  @override
+  String get showAll => 'Show all';
+
+  @override
+  String get showLess => 'Show less';
+
+  @override
+  String get detailsTitle => 'Details';
+
+  @override
+  String openSite(String site) {
+    return 'Open $site in your browser';
+  }
+
+  @override
+  String get capturedPasted => 'Pasted';
+
+  @override
+  String get capturedTyped => 'Typed';
+
+  @override
+  String get capturedShared => 'Shared';
+
+  @override
+  String addedAgo(String how, String when) {
+    return '$how · $when';
+  }
+
+  @override
+  String get changeRules => 'Change your scoring rules';
+
+  @override
+  String get sortScore => 'Highest score first';
+
+  @override
+  String get sortNewest => 'Newest first';
+
+  @override
+  String sortIs(String order) {
+    return 'Order: $order. Tap to change.';
+  }
+
+  @override
+  String get targetFixedField => 'Target for a project (optional)';
+
+  @override
+  String get targetHourlyField => 'Target for an hour (optional)';
+
+  @override
+  String targetHelp(String amount) {
+    return 'Empty means $amount.';
+  }
+
+  @override
+  String get targetNoMinimum =>
+      'Set your minimum first, so budgets can be compared.';
+
+  @override
+  String get targetTooLow => 'Your target must be higher than your minimum.';
+
+  @override
+  String get numbersTitle => 'Your numbers';
+
+  @override
+  String numbersText(String project, String rate) {
+    return 'Smallest project: $project. Lowest rate: $rate.';
+  }
+
+  @override
+  String get changeRates => 'Change your rates';
+
+  @override
+  String get rulesText =>
+      'You decide what makes a good lead. A change counts after you save.';
+
+  @override
+  String get rulesLine => 'What makes a good lead for you';
+
+  @override
+  String get weightsTitle => 'What matters most';
+
+  @override
+  String get weightsText => 'The six parts always add up to 100.';
+
+  @override
+  String weightSpoken(String part, int n) {
+    return '$part, $n of 100';
+  }
+
+  @override
+  String lockWeight(String part) {
+    return 'Keep $part as it is';
+  }
+
+  @override
+  String unlockWeight(String part) {
+    return 'Let $part change';
+  }
+
+  @override
+  String get allLocked => 'Unlock another part to change this one.';
+
+  @override
+  String get noticeField => 'Shortest notice I accept, in days';
+
+  @override
+  String get noticeWrong => 'Enter a number of days from 0 to 60.';
+
+  @override
+  String get keywordsTitle => 'Keywords';
+
+  @override
+  String get preferredTitle => 'Keywords I like';
+
+  @override
+  String get blockedTitle => 'Keywords I do not want';
+
+  @override
+  String get addKeyword => 'Add a keyword';
+
+  @override
+  String get flagsTitle => 'Red flags';
+
+  @override
+  String get flagsText => 'Each one takes points away.';
+
+  @override
+  String flagChoice(String name, int points) {
+    return '$name (−$points)';
+  }
+
+  @override
+  String get breakersTitle => 'Deal-breakers';
+
+  @override
+  String get breakersText => 'A lead that hits one cannot score above 20.';
+
+  @override
+  String get countriesTitle => 'Countries on my list';
+
+  @override
+  String get addCountry => 'Add a country';
+
+  @override
+  String get previewTitle => 'What would change';
+
+  @override
+  String previewText(int n, int up, int down, int same) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n leads',
+      one: 'lead',
+    );
+    return 'Your last $_temp0: $up would move up a band, $down would move down, $same would stay.';
+  }
+
+  @override
+  String get previewEmpty => 'Add a lead to see what your rules do.';
+
+  @override
+  String previewRow(int before, int after) {
+    return 'Now $before, then $after';
+  }
+
+  @override
+  String get saveRules => 'Save rules';
+
+  @override
+  String get resetRules => 'Reset to defaults';
+
+  @override
+  String rulesSaved(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n leads',
+      one: '1 lead',
+    );
+    return 'Rules saved. $_temp0 scored again.';
+  }
+
+  @override
+  String get rulesTaken =>
+      'Someone else changed the rules while you were editing. Their version is saved now. Save again to replace it with yours.';
+
+  @override
+  String get rulesOffline =>
+      'Your changes are kept on this screen. Save when you are back online.';
+
+  @override
+  String get unsavedChanges => 'Unsaved changes';
+
+  @override
+  String get rulesHistory => 'Earlier versions';
+
+  @override
+  String rulesVersion(int n, String when) {
+    return 'Version $n, $when';
+  }
+
+  @override
+  String get useVersion => 'Use this version';
+
+  @override
+  String get showVersions => 'Show earlier versions';
+
+  @override
+  String yourSkillsAre(String list) {
+    return 'Skills come from your profile: $list';
+  }
+
+  @override
+  String get changeSkills => 'Change your skills';
+
+  @override
+  String get noneYet => 'none yet';
+
+  @override
+  String get fieldSkills => 'skills';
+
+  @override
+  String get fieldTags => 'tags';
+
+  @override
+  String get fieldRelationship => 'relationship';
+
+  @override
+  String get fieldCountry => 'country';
+
+  @override
+  String get linkNotShown => 'This link could not be opened.';
+
+  @override
+  String get keepWord => 'Keep';
 }

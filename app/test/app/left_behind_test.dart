@@ -11,7 +11,7 @@ import 'package:tapish/core/sync/domain/sync_server.dart';
 import 'package:tapish/features/auth/data/sample_auth.dart';
 
 import '../helpers.dart';
-import 'onboarding_test.dart' show field, press, tap, type;
+import 'onboarding_test.dart' show field, openForm, press, tap, type;
 
 void main() {
   late SampleAuth auth;
@@ -50,7 +50,7 @@ void main() {
   Future<ProviderContainer> leaveOne(WidgetTester tester) async {
     final app = await open(tester);
     server.offline = true;
-    await press(tester, 'Add lead');
+    await openForm(tester);
     await type(tester, 'Title', 'Clinic app');
     await press(tester, 'Add lead');
     await tester.pump(const Duration(seconds: 9));

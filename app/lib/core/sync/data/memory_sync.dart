@@ -84,7 +84,7 @@ class MemoryServer implements SyncServer {
     final conflicts = <String>[];
     final now = DateTime.now().toUtc().toIso8601String();
     for (final MapEntry(key: field, :value) in change.fields.entries) {
-      if (present != null && present[field] == value) continue;
+      if (present != null && _same(present[field], value)) continue;
       final held = (versions[field] as Map<String, Object?>?)?['v'] as int?;
       if (present != null &&
           field != 'deleted_at' &&
@@ -116,6 +116,16 @@ class MemoryServer implements SyncServer {
     );
   }
 
+  static bool _same(Object? a, Object? b) =>
+      a == b || (a is! num && jsonEncode(a) == jsonEncode(b));
+
+  /// Fields that no person writes as such, so nobody is told about them.
+  static const _silent = {
+    'field_sources', 'doubts', 'needs_details', 'cleared_flags', //
+    'timeline_stated', 'deliverables_stated', 'marketplace_from',
+    'client_signals', 'budget_kind', 'budget_max_minor', 'posted_at',
+  };
+
   void _noteConflicts(
     OutgoingChange change,
     Map<String, Object?>? before,
@@ -128,7 +138,7 @@ class MemoryServer implements SyncServer {
     final noted = <String>{};
     for (final name in fields) {
       final field = name.startsWith('value_') ? 'value' : name;
-      if (!noted.add(field)) continue;
+      if (_silent.contains(field) || !noted.add(field)) continue;
       final last =
           (before!['versions']! as Map<String, Object?>)[name]!
               as Map<String, Object?>;

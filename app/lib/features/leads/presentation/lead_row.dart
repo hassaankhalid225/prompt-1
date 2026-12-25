@@ -46,16 +46,66 @@ class LeadRow extends StatelessWidget {
   final bool showReasons;
 
   @override
+  Widget build(BuildContext context) => LeadCard(
+    title: lead.title,
+    icon: note == null ? sourceIcon(lead.source) : TapishIcons.calendar,
+    line:
+        note ??
+        '${lead.origin} · '
+            '${Formats.of(context).age(Strings.of(context), lead.age)}',
+    value: leadValue(context, lead),
+    valueKnown: lead.value != null,
+    score: lead.score,
+    quiet: lead.stage == LeadStage.dismissed,
+    selected: selected,
+    onPressed: onPressed,
+    tags: [
+      StageTag(lead.stage),
+      if (showReasons)
+        if (lead.flags.where((f) => f.points > 0).firstOrNull case final flag?)
+          ReasonTag(flag.name, sign: ReasonSign.flag)
+        else
+          ReasonTag(lead.topReason.text),
+    ],
+  );
+}
+
+/// How every lead looks in a list, in the demo and in the real app.
+class LeadCard extends StatelessWidget {
+  const LeadCard({
+    required this.title,
+    required this.icon,
+    required this.line,
+    required this.value,
+    required this.valueKnown,
+    required this.score,
+    required this.tags,
+    required this.selected,
+    required this.onPressed,
+    super.key,
+    this.quiet = false,
+  });
+
+  final String title;
+  final TapishIconData icon;
+  final String line;
+  final String value;
+  final bool valueKnown;
+  final int score;
+  final List<Widget> tags;
+  final bool selected;
+  final bool quiet;
+  final VoidCallback onPressed;
+
+  @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final s = Strings.of(context);
     final large = MediaQuery.textScalerOf(context).scale(10) > 15;
-    final quiet = lead.stage == LeadStage.dismissed;
     final words = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          lead.title,
+          title,
           style: TapishType.headingSm.copyWith(color: quiet ? c.ink2 : c.ink),
         ),
         const SizedBox(height: TapishSpace.half),
@@ -65,39 +115,26 @@ class LeadRow extends StatelessWidget {
           children: [
             Padding(
               padding: const EdgeInsets.only(top: TapishSpace.half),
-              child: TapishIcon(
-                note == null ? sourceIcon(lead.source) : TapishIcons.calendar,
-                size: TapishSize.iconSm,
-                color: c.ink3,
-              ),
+              child: TapishIcon(icon, size: TapishSize.iconSm, color: c.ink3),
             ),
             Flexible(
               child: Text(
-                note ??
-                    '${lead.origin} · ${Formats.of(context).age(s, lead.age)}',
+                line,
                 style: TapishType.bodySm.copyWith(color: c.ink2),
               ),
             ),
           ],
         ),
         TabularText(
-          leadValue(context, lead),
-          style: TextStyle(color: lead.value == null ? c.ink3 : c.ink),
+          value,
+          style: TextStyle(color: valueKnown ? c.ink : c.ink3),
         ),
         const SizedBox(height: TapishSpace.s2),
         Wrap(
           spacing: TapishSpace.s2,
           runSpacing: TapishSpace.s1h,
           crossAxisAlignment: WrapCrossAlignment.center,
-          children: [
-            StageTag(lead.stage),
-            if (showReasons)
-              if (lead.flags.where((f) => f.points > 0).firstOrNull
-                  case final flag?)
-                ReasonTag(flag.name, sign: ReasonSign.flag)
-              else
-                ReasonTag(lead.topReason.text),
-          ],
+          children: tags,
         ),
       ],
     );
@@ -128,7 +165,7 @@ class LeadRow extends StatelessWidget {
               if (large) ...[
                 Align(
                   alignment: AlignmentDirectional.centerStart,
-                  child: ScoreMark(lead.score, size: ScoreSize.card),
+                  child: ScoreMark(score, size: ScoreSize.card),
                 ),
                 words,
               ] else
@@ -137,11 +174,11 @@ class LeadRow extends StatelessWidget {
                   spacing: TapishSpace.s4,
                   children: [
                     Expanded(child: words),
-                    ScoreMark(lead.score),
+                    ScoreMark(score),
                   ],
                 ),
               const SizedBox(height: TapishSpace.s2h),
-              ScoreLine(lead.score),
+              ScoreLine(score),
             ],
           ),
         ),

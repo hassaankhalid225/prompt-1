@@ -167,6 +167,12 @@ class SettingsHome extends ConsumerWidget {
                         workspace.all(FactKind.service).length,
                       ),
               ),
+              row(
+                s.scoringRules,
+                TapishIcons.leads,
+                Routes.scoring,
+                s.rulesLine,
+              ),
               heading(
                 workspace == null
                     ? s.workspace

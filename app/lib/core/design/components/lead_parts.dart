@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
+import 'package:tapish/core/design/components/controls.dart';
 import 'package:tapish/core/design/components/pressable.dart';
 import 'package:tapish/core/design/components/text.dart';
 import 'package:tapish/core/design/theme.dart';
@@ -282,7 +283,14 @@ class ScoreScale extends StatelessWidget {
 /// One row of the "why" ledger.
 @immutable
 class LedgerEntry {
-  const LedgerEntry(this.label, this.reason, this.points, {this.value});
+  const LedgerEntry(
+    this.label,
+    this.reason,
+    this.points, {
+    this.value,
+    this.action,
+    this.onAction,
+  });
 
   final String label;
   final String reason;
@@ -292,6 +300,10 @@ class LedgerEntry {
 
   /// Shown in place of the points, for example "Capped at 20".
   final String? value;
+
+  /// The words of a button under the reason.
+  final String? action;
+  final VoidCallback? onAction;
 }
 
 /// How the score adds up. Each bar starts where the last one ended.
@@ -328,12 +340,12 @@ class Ledger extends StatelessWidget {
         style: TapishType.body.copyWith(color: c.ink2),
       );
       rows.add(
-        MergeSemantics(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const SizedBox(height: TapishSpace.s2h),
-              Row(
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const SizedBox(height: TapishSpace.s2h),
+            MergeSemantics(
+              child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 spacing: TapishSpace.s3,
                 children: [
@@ -357,21 +369,30 @@ class Ledger extends StatelessWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: TapishSpace.s2h),
-              CustomPaint(
-                size: const Size(double.infinity, TapishStroke.ledger),
-                painter: _LinePainter(
-                  from: math.max(0, math.min(from, at)) / 100,
-                  to: math.max(from, at) / 100,
-                  weight: e.points == 0 ? 0 : TapishStroke.ledger,
-                  color: minus ? c.crimson : c.ink,
-                  rule: c.rule,
-                  rtl: Directionality.of(context) == TextDirection.rtl,
-                  hatched: minus,
+            ),
+            if (e.action case final action?)
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: TapishButton(
+                  label: action,
+                  kind: ButtonKind.secondary,
+                  onPressed: e.onAction,
                 ),
               ),
-            ],
-          ),
+            const SizedBox(height: TapishSpace.s2h),
+            CustomPaint(
+              size: const Size(double.infinity, TapishStroke.ledger),
+              painter: _LinePainter(
+                from: math.max(0, math.min(from, at)) / 100,
+                to: math.max(from, at) / 100,
+                weight: e.points == 0 ? 0 : TapishStroke.ledger,
+                color: minus ? c.crimson : c.ink,
+                rule: c.rule,
+                rtl: Directionality.of(context) == TextDirection.rtl,
+                hatched: minus,
+              ),
+            ),
+          ],
         ),
       );
     }

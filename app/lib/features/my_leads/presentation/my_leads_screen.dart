@@ -1,20 +1,27 @@
+import 'package:collection/collection.dart' show mergeSort;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lead_engine/lead_engine.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tapish/core/design/components/controls.dart';
-import 'package:tapish/core/design/components/pressable.dart';
+import 'package:tapish/core/design/components/lead_parts.dart';
 import 'package:tapish/core/design/components/status.dart';
 import 'package:tapish/core/design/components/surfaces.dart';
-import 'package:tapish/core/design/components/text.dart';
 import 'package:tapish/core/design/theme.dart';
 import 'package:tapish/core/format/formats.dart';
 import 'package:tapish/core/network/online.dart';
 import 'package:tapish/core/router/router.dart';
 import 'package:tapish/core/sync/data/sync_engine.dart';
+import 'package:tapish/features/leads/presentation/lead_row.dart';
 import 'package:tapish/features/my_leads/data/my_leads.dart';
 import 'package:tapish/features/my_leads/domain/my_lead.dart';
+import 'package:tapish/features/my_leads/presentation/add_lead.dart';
 import 'package:tapish/features/my_leads/presentation/lead_form.dart';
+import 'package:tapish/features/my_leads/presentation/lead_words.dart';
 import 'package:tapish/features/my_leads/presentation/my_lead_detail.dart';
+import 'package:tapish/features/my_leads/presentation/paste_lead.dart';
+import 'package:tapish/features/scoring/data/scores.dart';
+import 'package:tapish/features/scoring/presentation/score_words.dart';
 import 'package:tapish/features/shell/presentation/screen_header.dart';
 import 'package:tapish/features/shell/presentation/shell.dart';
 import 'package:tapish/features/sync/presentation/conflicts.dart';
@@ -23,7 +30,7 @@ import 'package:tapish/features/sync/presentation/sync_mark.dart';
 import 'package:tapish/features/workspace/presentation/workspace_controller.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
 
-enum LeadTask { read, edit, add }
+enum LeadTask { read, edit, add, paste }
 
 /// The leads of the signed-in person. The open lead, or a form, is beside the
 /// list or in its place.
@@ -40,6 +47,8 @@ class MyLeadsScreen extends ConsumerStatefulWidget {
 class _MyLeadsScreenState extends ConsumerState<MyLeadsScreen> {
   final _search = TextEditingController();
   final GlobalKey _listKey = GlobalKey();
+  HeatBand? _band;
+  bool _newest = false;
 
   @override
   void dispose() {
@@ -110,6 +119,7 @@ class _MyLeadsScreenState extends ConsumerState<MyLeadsScreen> {
 
   Widget? _pane(Strings s, List<MyLead> leads, {required bool twoPane}) {
     if (widget.task == LeadTask.add) return const LeadForm();
+    if (widget.task == LeadTask.paste) return const PasteLead();
     final id = widget.openId;
     if (id == null) return null;
     final lead = leads.where((l) => l.id == id).firstOrNull;
@@ -135,10 +145,23 @@ class _MyLeadsScreenState extends ConsumerState<MyLeadsScreen> {
   Widget _list(BuildContext context, List<MyLead> all) {
     final s = Strings.of(context);
     final online = ref.watch(onlineProvider).value ?? true;
-    final shown = [
+    final basis = ref.watch(scoreBasisProvider);
+    final scores = ref.watch(scoresProvider);
+    LeadScore of(MyLead lead) => scores[lead.id] ?? basis.score(lead);
+    final found = [
       for (final lead in all)
-        if (lead.matches(_search.text.trim())) lead,
+        if (lead.matches(_search.text.trim())) (lead, of(lead)),
     ];
+    final counts = {
+      for (final band in HeatBand.values)
+        band: found.where((l) => HeatBand.of(l.$2.score) == band).length,
+    };
+    final shown = [
+      for (final row in found)
+        if (_band == null || HeatBand.of(row.$2.score) == _band) row,
+    ];
+    // The list comes newest first, which decides between equal scores.
+    if (!_newest) mergeSort(shown, compare: (a, b) => b.$2.score - a.$2.score);
     // Until everything was here once, an empty list says nothing.
     final loaded = ref.watch(leadsLoadedProvider).value ?? false;
     final loading =
@@ -148,7 +171,8 @@ class _MyLeadsScreenState extends ConsumerState<MyLeadsScreen> {
           SyncPhase.idle || SyncPhase.syncing => true,
           _ => false,
         };
-    void add() => context.go(Routes.newLead);
+    void add() => showAddLead(context);
+    final order = _newest ? s.sortNewest : s.sortScore;
     return CustomScrollView(
       slivers: [
         SliverToBoxAdapter(
@@ -191,6 +215,17 @@ class _MyLeadsScreenState extends ConsumerState<MyLeadsScreen> {
                     controller: _search,
                     onChanged: (_) => setState(() {}),
                   ),
+                  BandFilter(
+                    counts: counts,
+                    value: _band,
+                    onChanged: (band) => setState(() => _band = band),
+                  ),
+                  WordChip(
+                    text: order,
+                    spoken: s.sortIs(order),
+                    icon: TapishIcons.sort,
+                    onPressed: () => setState(() => _newest = !_newest),
+                  ),
                 ],
               ],
             ),
@@ -212,8 +247,11 @@ class _MyLeadsScreenState extends ConsumerState<MyLeadsScreen> {
           SliverToBoxAdapter(
             child: StateMessage(
               title: s.noMatch,
-              action: s.clearSearch,
-              onAction: () => setState(_search.clear),
+              action: _band == null ? s.clearSearch : s.clearFilters,
+              onAction: () => setState(() {
+                _search.clear();
+                _band = null;
+              }),
             ),
           )
         else
@@ -221,8 +259,12 @@ class _MyLeadsScreenState extends ConsumerState<MyLeadsScreen> {
             padding: const EdgeInsets.only(top: TapishSpace.s3),
             sliver: SliverList.builder(
               itemCount: shown.length,
-              itemBuilder: (context, i) =>
-                  _Row(lead: shown[i], selected: shown[i].id == widget.openId),
+              itemBuilder: (context, i) => _Row(
+                lead: shown[i].$1,
+                score: shown[i].$2,
+                rules: basis.rules,
+                selected: shown[i].$1.id == widget.openId,
+              ),
             ),
           ),
         SliverPadding(
@@ -236,64 +278,51 @@ class _MyLeadsScreenState extends ConsumerState<MyLeadsScreen> {
 }
 
 class _Row extends StatelessWidget {
-  const _Row({required this.lead, required this.selected});
+  const _Row({
+    required this.lead,
+    required this.score,
+    required this.rules,
+    required this.selected,
+  });
 
   final MyLead lead;
+  final LeadScore score;
+  final ScoringRules rules;
   final bool selected;
 
   @override
   Widget build(BuildContext context) {
-    final c = context.colors;
     final s = Strings.of(context);
     final f = Formats.of(context);
-    final age = f.age(s, DateTime.now().difference(lead.addedAt));
-    return Pressable(
-      onPressed: () => context.go(Routes.myLead(lead.id)),
+    final budget = lead.budget;
+    final (reason, good, flag) = ScoreWords(s, f, lead.facts, score, rules).top;
+    return LeadCard(
+      title: lead.title,
+      icon: lead.source.icon,
+      line: [
+        ?lead.clientName,
+        ?lead.marketplace,
+        f.age(s, DateTime.now().difference(lead.addedAt)),
+      ].join(' · '),
+      value: budget == null ? s.valueUnknown : budgetWords(s, f, budget),
+      valueKnown: budget != null,
+      score: score.score,
       selected: selected,
-      minTarget: false,
-      insetRing: true,
-      builder: (context, state) => DecoratedBox(
-        decoration: BoxDecoration(
-          color: selected ? c.selectedWash : stateLayer(c, state),
-          border: BorderDirectional(
-            start: BorderSide(
-              color: selected ? c.selectedBar : Colors.transparent,
-              width: TapishStroke.selected,
-            ),
-            bottom: BorderSide(color: c.rule),
-          ),
+      onPressed: () => context.go(Routes.myLead(lead.id)),
+      tags: [
+        StageTag(lead.stage),
+        ReasonTag(
+          reason,
+          sign: flag
+              ? ReasonSign.flag
+              : good
+              ? ReasonSign.plus
+              : ReasonSign.minus,
         ),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: TapishSpace.s4,
-            vertical: TapishSpace.s3,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(
-                lead.title,
-                style: TapishType.headingSm.copyWith(color: c.ink),
-              ),
-              Text(
-                [?lead.clientName, age].join(' · '),
-                style: TapishType.bodySm.copyWith(color: c.ink2),
-              ),
-              if (lead.value case final value?) TabularText(f.money(value)),
-              const SizedBox(height: TapishSpace.s2),
-              Wrap(
-                spacing: TapishSpace.s4,
-                runSpacing: TapishSpace.s1,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: [
-                  StageTag(lead.stage),
-                  if (lead.waiting) const WaitingTag(),
-                ],
-              ),
-            ],
-          ),
-        ),
-      ),
+        if (lead.needsDetails)
+          ReasonTag(s.needsDetails, sign: ReasonSign.minus),
+        if (lead.waiting) const WaitingTag(),
+      ],
     );
   }
 }

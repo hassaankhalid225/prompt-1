@@ -31,6 +31,12 @@ Future<void> press(WidgetTester tester, String label) => tap(
   find.byWidgetPredicate((w) => w is TapishButton && w.label == label),
 );
 
+/// Opens the form for a typed lead.
+Future<void> openForm(WidgetTester tester) async {
+  await press(tester, 'Add lead');
+  await tap(tester, find.text('Type a lead'));
+}
+
 Future<void> type(WidgetTester tester, String label, String text) async {
   await tester.ensureVisible(field(label));
   await tester.enterText(field(label), text);

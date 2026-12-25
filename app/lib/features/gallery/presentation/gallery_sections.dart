@@ -9,6 +9,7 @@ import 'package:tapish/core/design/components/pressable.dart';
 import 'package:tapish/core/design/components/status.dart';
 import 'package:tapish/core/design/components/surfaces.dart';
 import 'package:tapish/core/design/components/text.dart';
+import 'package:tapish/core/design/components/word_list.dart';
 import 'package:tapish/core/design/theme.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
 
@@ -216,6 +217,27 @@ class GallerySections extends StatelessWidget {
               ),
             ),
         ]),
+        GallerySection('Word list', [
+          SizedBox(
+            width: 240,
+            child: WordList(
+              title: 'With words',
+              addLabel: s.addKeyword,
+              words: const ['Flutter', 'Figma'],
+              suggestions: const ['Firebase'],
+              onChanged: (_) {},
+            ),
+          ),
+          SizedBox(
+            width: 240,
+            child: WordList(
+              title: 'Off',
+              addLabel: s.addKeyword,
+              words: const ['Flutter'],
+              onChanged: null,
+            ),
+          ),
+        ]),
         GallerySection('Menu row', [
           for (final MapEntry(:key, :value) in _states.entries)
             SizedBox(
@@ -256,7 +278,13 @@ class GallerySections extends StatelessWidget {
               LedgerEntry(s.partTiming, 'Fresh and open', 9),
               LedgerEntry(s.partRelationship, 'Public post', 3),
               LedgerEntry(s.redFlag, 'Wants to move off Upwork', -25),
-              LedgerEntry(s.redFlag, 'Far below your minimum', -15),
+              LedgerEntry(
+                s.redFlag,
+                'Far below your minimum',
+                -15,
+                action: 'Not a problem',
+                onAction: _nothing,
+              ),
               LedgerEntry(s.redFlag, 'Text aimed at AI tools', -5),
             ],
           ),

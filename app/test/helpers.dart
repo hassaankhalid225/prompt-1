@@ -13,6 +13,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tapish/app.dart';
 import 'package:tapish/core/design/theme.dart';
 import 'package:tapish/core/network/online.dart';
+import 'package:tapish/core/platform/open_link.dart';
 import 'package:tapish/core/router/router.dart';
 import 'package:tapish/core/server/memory_rows.dart';
 import 'package:tapish/core/server/row_server.dart';
@@ -57,6 +58,7 @@ Future<ProviderContainer> openApp(
   QueryExecutor Function(String name)? databases,
   Future<String?> Function()? version,
   Future<void> Function(String name, Uint8List bytes, String type)? saveFile,
+  Future<bool> Function(Uri address)? openLink,
 }) async {
   // Each opening of the app has its own database.
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
@@ -79,6 +81,7 @@ Future<ProviderContainer> openApp(
       rowServerProvider.overrideWithValue(
         rows ?? MemoryRows(() => auth?.account?.id),
       ),
+      if (openLink != null) openLinkProvider.overrideWithValue(openLink),
       if (saveFile != null) saveFileProvider.overrideWithValue(saveFile),
       devicePlaceProvider.overrideWith(
         (ref) => (timeZone: 'Asia/Karachi', country: 'PK'),

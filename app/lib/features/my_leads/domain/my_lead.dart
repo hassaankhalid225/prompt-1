@@ -1,7 +1,9 @@
+import 'dart:convert';
+
 import 'package:flutter/foundation.dart';
+import 'package:lead_engine/lead_engine.dart';
 import 'package:tapish/core/design/components/status.dart';
 import 'package:tapish/core/format/formats.dart';
-import 'package:tapish/core/format/web_address.dart';
 import 'package:tapish/core/sync/data/local_store.dart';
 
 /// A lead of the signed-in person, as it is on the device.
@@ -33,15 +35,95 @@ class MyLead {
   LeadStage get stage =>
       LeadStage.values.asNameMap()[_fields['stage']] ?? LeadStage.fresh;
   DateTime get addedAt => DateTime.parse(_fields['created_at']! as String);
-  String? get marketplace =>
-      link == null ? null : WebAddress.marketplace(link!);
 
-  Money? get value {
+  /// From the link when the tag was not stored: leads from before there were
+  /// tags.
+  String? get marketplace => _text('marketplace') ?? Marketplaces.ofLink(link);
+  LeadSource get source =>
+      LeadSource.values.asNameMap()[_fields['source']] ?? LeadSource.typed;
+
+  /// The text as it came in.
+  String? get captured => _text('captured_text');
+  String? get country => _text('client_country');
+  List<String> get skills => _words('skills');
+  List<String> get tags => _words('tags');
+  Relationship? get relationship =>
+      Relationship.values.asNameMap()[_fields['relationship']];
+  ClientSignals get client => ClientSignals.fromJson(_map('client_signals'));
+  Set<String> get clearedFlags => _words('cleared_flags').toSet();
+  bool get needsDetails => _fields['needs_details'] as bool? ?? false;
+
+  /// Who gave a value, when it was not a person.
+  Map<String, Object?> get fieldSources => _map('field_sources');
+  List<String> get doubts => _words('doubts');
+
+  List<String> _words(String field) =>
+      (_fields[field] as List<Object?>? ?? const []).cast<String>();
+  Map<String, Object?> _map(String field) =>
+      _fields[field] as Map<String, Object?>? ?? const {};
+
+  Budget? get budget {
     final minor = _fields['value_minor'] as int?;
-    return minor == null
-        ? null
-        : Money(minor, _fields['value_currency']! as String);
+    final currency = _text('value_currency');
+    if (minor == null || currency == null) return null;
+    return Budget(
+      minor,
+      currency,
+      maxMinor: _fields['budget_max_minor'] as int?,
+      kind: BudgetKind.values.asNameMap()[_fields['budget_kind']],
+    );
   }
+
+  Money? get value => switch (budget) {
+    final budget? => Money(budget.minor, budget.currency),
+    null => null,
+  };
+
+  LeadFacts get facts => LeadFacts(
+    title: title,
+    source: source,
+    captured: captured ?? '',
+    description: description ?? '',
+    budget: budget,
+    skills: skills,
+    client: client,
+    clientCountry: country,
+    relationship: relationship,
+    postedAt: switch (_text('posted_at')) {
+      final time? => DateTime.parse(time),
+      null => null,
+    },
+    deadline: deadline,
+    timelineStated: _fields['timeline_stated'] as bool? ?? false,
+    deliverablesStated: _fields['deliverables_stated'] as bool?,
+    marketplace: marketplace,
+    flags: {
+      for (final MapEntry(:key, :value) in _map('flags').entries)
+        ?TextFlag.values.asNameMap()[key]: '$value',
+    },
+    cleared: clearedFlags,
+  );
+
+  LeadIdentity get identity => LeadIdentity(
+    title: title,
+    capturedAt: addedAt,
+    link: link,
+    client: clientName,
+    company: company,
+    email: email,
+    budget: budget == null ? null : '${budget!.minor} ${budget!.currency}',
+  );
+
+  /// Whether nothing differs that a score or a list row shows.
+  bool sameAs(MyLead other) =>
+      _fields.length == other._fields.length &&
+      _fields.entries.every((field) {
+        final value = other._fields[field.key];
+        return field.value == value ||
+            (value is! String &&
+                value is! num &&
+                jsonEncode(field.value) == jsonEncode(value));
+      });
 
   DateTime? get deadline {
     final day = _text('deadline');
@@ -57,6 +139,9 @@ class MyLead {
       ?company,
       ?email,
       ?description,
+      ?captured,
+      ...skills,
+      ...tags,
     ].join(' ').toLowerCase();
     return words.every(text.contains);
   }

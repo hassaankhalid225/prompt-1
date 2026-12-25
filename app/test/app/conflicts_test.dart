@@ -7,7 +7,7 @@ import 'package:tapish/core/sync/domain/sync_server.dart';
 import 'package:tapish/features/auth/data/sample_auth.dart';
 
 import '../helpers.dart';
-import 'onboarding_test.dart' show press, tap, type;
+import 'onboarding_test.dart' show openForm, press, tap, type;
 
 void main() {
   late SampleAuth auth;
@@ -59,7 +59,7 @@ void main() {
   }
 
   Future<void> addLead(WidgetTester tester) async {
-    await press(tester, 'Add lead');
+    await openForm(tester);
     await type(tester, 'Title', 'Clinic app');
     await press(tester, 'Add lead');
     // Let the message with Undo go.

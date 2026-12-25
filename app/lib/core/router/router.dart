@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:tapish/core/design/components/unsaved.dart';
 import 'package:tapish/core/design/theme.dart';
 import 'package:tapish/features/auth/domain/auth_rules.dart';
 import 'package:tapish/features/auth/presentation/auth_controller.dart';
@@ -11,12 +12,12 @@ import 'package:tapish/features/auth/presentation/link_screens.dart';
 import 'package:tapish/features/gallery/presentation/gallery_screen.dart';
 import 'package:tapish/features/gallery/presentation/text_page.dart';
 import 'package:tapish/features/leads/presentation/leads_screen.dart';
-import 'package:tapish/features/my_leads/presentation/lead_form.dart';
 import 'package:tapish/features/my_leads/presentation/my_leads_screen.dart';
 import 'package:tapish/features/onboarding/presentation/about_you_screen.dart';
 import 'package:tapish/features/onboarding/presentation/origins_screen.dart';
 import 'package:tapish/features/onboarding/presentation/rates_screen.dart';
 import 'package:tapish/features/pipeline/presentation/pipeline_screen.dart';
+import 'package:tapish/features/scoring/presentation/rules_screen.dart';
 import 'package:tapish/features/settings/presentation/account_settings.dart';
 import 'package:tapish/features/settings/presentation/appearance_screen.dart';
 import 'package:tapish/features/settings/presentation/data_screen.dart';
@@ -63,9 +64,11 @@ abstract final class Routes {
   static const workspace = '/settings/workspace';
   static const data = '/settings/data';
   static const sync = '/settings/sync';
+  static const scoring = '/settings/scoring';
   static const otherChanges = '/other-changes';
   static const myLeads = '/leads';
   static const newLead = '/leads/new/type';
+  static const pasteLead = '/leads/new/paste';
 
   /// Where signing in leads: it decides what comes next.
   static const home = '/home';
@@ -161,7 +164,7 @@ final routerProvider = Provider<GoRouter>((ref) {
     });
   // Someone who was signed out has nothing left to be asked about.
   Future<bool> mayLeave(BuildContext context, GoRouterState _) async =>
-      ref.read(accountProvider) == null || await mayLeaveLeadForm(context);
+      ref.read(accountProvider) == null || await mayLeaveForm(context);
   final router = GoRouter(
     initialLocation: '/',
     refreshListenable: accountChanged,
@@ -271,6 +274,11 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               _myLeads(Routes.myLeads, (_) => const MyLeadsScreen()),
               _myLeads(
+                Routes.pasteLead,
+                (_) => const MyLeadsScreen(task: LeadTask.paste),
+                onExit: mayLeave,
+              ),
+              _myLeads(
                 Routes.newLead,
                 (_) => const MyLeadsScreen(task: LeadTask.add),
                 onExit: mayLeave,
@@ -307,6 +315,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                 Routes.profilePart('sources'),
                 const OriginsScreen(inSettings: true),
               ),
+              _settings(Routes.scoring, const RulesScreen(), onExit: mayLeave),
               _settings(Routes.workspace, const WorkspaceScreen()),
               _settings(Routes.data, const DataScreen()),
             ],
@@ -388,13 +397,15 @@ GoRoute _myLeads(
 );
 
 /// The list of settings and the open screen are one page, as with leads.
-GoRoute _settings(String path, Widget? screen) => GoRoute(
-  path: path,
-  pageBuilder: (_, _) => _page(
-    const ValueKey('settings'),
-    SettingsFrame(path: path, child: screen),
-  ),
-);
+GoRoute _settings(String path, Widget? screen, {ExitCallback? onExit}) =>
+    GoRoute(
+      path: path,
+      onExit: onExit,
+      pageBuilder: (_, _) => _page(
+        const ValueKey('settings'),
+        SettingsFrame(path: path, child: screen),
+      ),
+    );
 
 String? _next(GoRouterState state) =>
     AuthRules.safeNext(state.uri.queryParameters['next']);
