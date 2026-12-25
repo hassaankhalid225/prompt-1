@@ -95,7 +95,11 @@ class GallerySections extends StatelessWidget {
               onPressed: _nothing,
             ),
             if (kind == ButtonKind.primary)
-              TapishButton(label: s.tryDemo, large: true, onPressed: _nothing),
+              TapishButton(
+                label: s.trySample,
+                large: true,
+                onPressed: _nothing,
+              ),
           ]),
         GallerySection('Icon button', [
           for (final MapEntry(:key, :value) in _states.entries)

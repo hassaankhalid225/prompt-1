@@ -3,6 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tapish/core/design/theme.dart';
+import 'package:tapish/features/account/presentation/account_screen.dart';
+import 'package:tapish/features/auth/domain/auth_rules.dart';
+import 'package:tapish/features/auth/presentation/auth_controller.dart';
+import 'package:tapish/features/auth/presentation/code_screen.dart';
+import 'package:tapish/features/auth/presentation/email_screens.dart';
+import 'package:tapish/features/auth/presentation/link_screens.dart';
 import 'package:tapish/features/gallery/presentation/gallery_screen.dart';
 import 'package:tapish/features/gallery/presentation/text_page.dart';
 import 'package:tapish/features/leads/presentation/leads_screen.dart';
@@ -24,14 +30,149 @@ abstract final class Routes {
   static const gallery = '/gallery';
   static const galleryText = '/gallery/text';
 
+  static const createAccount = '/create-account';
+  static const signIn = '/sign-in';
+  static const signedOut = '/sign-in?signed-out=1';
+  static const checkEmail = '/check-email';
+  static const forgotPassword = '/forgot-password';
+  static const setPassword = '/set-password';
+  static const link = '/auth/link';
+  static const account = '/settings/account';
+
+  /// Screens for a person who is not signed in.
+  static const Set<String> _signedOutOnly = {
+    createAccount,
+    signIn,
+    checkEmail,
+    forgotPassword,
+    link,
+  };
+
+  static String withNext(String path, String? next) =>
+      next == null ? path : '$path?next=${Uri.encodeQueryComponent(next)}';
+
+  static String after(AfterSignIn step, String? next) => switch (step) {
+    AfterSignIn.goOn => next ?? account,
+    AfterSignIn.choosePassword => withNext(setPassword, next),
+  };
+
   static String lead(String id) => '$leads/$id';
 }
 
+/// Where a request really goes, by whether there is a server and who is signed
+/// in. Null leaves it as it is.
+String? _guard(Ref ref, Uri uri) {
+  final path = uri.path;
+  final withAccounts = ref.read(authServiceProvider) != null;
+  final signedIn = ref.read(accountProvider) != null;
+  final flow = ref.read(signInFlowProvider.notifier);
+  final next = AuthRules.safeNext(uri.queryParameters['next']);
+  final forAccounts =
+      Routes._signedOutOnly.contains(path) ||
+      path == Routes.setPassword ||
+      path.startsWith('/settings/');
+  if (!withAccounts) {
+    return path == '/' || forAccounts ? Routes.welcome : null;
+  }
+  if (path == '/') {
+    if (signedIn) return Routes.account;
+    if (flow.waiting) return Routes.checkEmail;
+    return flow.signedInBefore ? Routes.signIn : Routes.welcome;
+  }
+  if (signedIn) {
+    return path == Routes.welcome || Routes._signedOutOnly.contains(path)
+        ? next ?? Routes.account
+        : null;
+  }
+  if (path == Routes.checkEmail && !flow.waiting) {
+    return Routes.withNext(Routes.signIn, next);
+  }
+  if (path == Routes.setPassword && !uri.queryParameters.containsKey('token')) {
+    return Routes.signIn;
+  }
+  return path.startsWith('/settings/')
+      ? Routes.withNext(Routes.signIn, '$uri')
+      : null;
+}
+
 final routerProvider = Provider<GoRouter>((ref) {
+  final accountChanged = ValueNotifier(0);
+  ref
+    ..onDispose(accountChanged.dispose)
+    ..listen(accountProvider, (_, account) {
+      // Only losing the account moves the person: after signing in, the
+      // screen that did it knows where to go.
+      if (account == null) accountChanged.value++;
+    });
   final router = GoRouter(
-    initialLocation: Routes.welcome,
+    initialLocation: '/',
+    refreshListenable: accountChanged,
+    redirect: (_, state) => _guard(ref, state.uri),
     routes: [
       GoRoute(path: '/', redirect: (_, _) => Routes.welcome),
+      GoRoute(
+        path: Routes.createAccount,
+        pageBuilder: (_, state) => _page(
+          state.pageKey,
+          EmailScreen(task: EmailTask.createAccount, next: _next(state)),
+        ),
+      ),
+      GoRoute(
+        path: Routes.signIn,
+        pageBuilder: (_, state) {
+          final next = _next(state);
+          return _page(
+            state.pageKey,
+            EmailScreen(
+              task: EmailTask.signIn,
+              next: next,
+              notice: state.uri.queryParameters.containsKey('signed-out')
+                  ? SignInNotice.signedOut
+                  : next != null
+                  ? SignInNotice.page
+                  : null,
+            ),
+          );
+        },
+      ),
+      GoRoute(
+        path: Routes.checkEmail,
+        pageBuilder: (_, state) =>
+            _page(state.pageKey, CodeScreen(next: _next(state))),
+      ),
+      GoRoute(
+        path: Routes.forgotPassword,
+        pageBuilder: (_, state) => _page(
+          state.pageKey,
+          const EmailScreen(task: EmailTask.resetPassword),
+        ),
+      ),
+      GoRoute(
+        path: Routes.setPassword,
+        pageBuilder: (_, state) => _page(
+          state.pageKey,
+          PasswordScreen(
+            token: state.uri.queryParameters['token'],
+            next: _next(state),
+          ),
+        ),
+      ),
+      GoRoute(
+        path: Routes.link,
+        pageBuilder: (_, state) => _page(
+          state.pageKey,
+          LinkScreen(
+            token: state.uri.queryParameters['token'] ?? '',
+            email: AuthRules.cleanEmail(
+              state.uri.queryParameters['email'] ?? '',
+            ),
+          ),
+        ),
+      ),
+      GoRoute(
+        path: Routes.account,
+        pageBuilder: (_, state) => _page(state.pageKey, const AccountScreen()),
+      ),
       GoRoute(
         path: Routes.welcome,
         pageBuilder: (_, state) => _page(state.pageKey, const WelcomeScreen()),
@@ -109,6 +250,9 @@ final routerProvider = Provider<GoRouter>((ref) {
   ref.onDispose(router.dispose);
   return router;
 });
+
+String? _next(GoRouterState state) =>
+    AuthRules.safeNext(state.uri.queryParameters['next']);
 
 /// Pages change with a short fade, or at once under reduced motion.
 Page<void> _page(LocalKey key, Widget child) => CustomTransitionPage(

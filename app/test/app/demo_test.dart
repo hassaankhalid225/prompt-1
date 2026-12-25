@@ -20,7 +20,7 @@ void main() {
     tester,
   ) async {
     final app = await openApp(tester, '/welcome');
-    await tester.tap(find.text('Try the demo'));
+    await tester.tap(find.text('Try with sample data'));
     await tester.pumpAndSettle();
     expect(pathOf(app), '/demo/today');
     expect(find.text('3 things need you today.'), findsOne);
@@ -244,12 +244,13 @@ void main() {
     semantics.dispose();
   });
 
-  test('the app holds no code that can reach the network', () {
+  test('only the sign-in service can reach the network', () {
     final network = RegExp(
-      'HttpClient|package:http|dart:html|WebSocket|package:dio',
+      'HttpClient|package:http|dart:html|WebSocket|package:dio|package:supabase',
     );
+    const allowed = 'lib/features/auth/data/supabase_auth.dart';
     for (final f in Directory('lib').listSync(recursive: true)) {
-      if (f is File && f.path.endsWith('.dart')) {
+      if (f is File && f.path.endsWith('.dart') && f.path != allowed) {
         expect(network.hasMatch(f.readAsStringSync()), isFalse, reason: f.path);
       }
     }

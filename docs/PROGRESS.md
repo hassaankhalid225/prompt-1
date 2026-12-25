@@ -34,7 +34,7 @@ to 44. Every document is being brought into line with it.
   checked). `docs/01_IDEAS.md`, with a note on the change of direction.
 - Research for market, users, integrations, payments, stack, backend, hosting and design is
   finished and fact-checked. Raw output and fact-checks are in `docs/research/raw/`.
-- Decisions 1 to 66 recorded in `docs/DECISIONS.md`.
+- Decisions 1 to 69 recorded in `docs/DECISIONS.md`.
 - Technical spikes run in a scratch folder (not in the repository): the planned package set
   resolves, generates code, passes analysis, builds for web with WebAssembly and builds an
   Android debug APK; the web build ran with cross-origin isolation in headless Chromium; a
@@ -73,11 +73,17 @@ emulator). Not tested: iOS, a real phone.
    - Migration 2: leads, notes, conflicts, `push_changes` and `pull_changes`.
    - In the app: the device database and the sync engine (`lib/core/sync`), tested against a
      server in memory and against the real database functions. Not connected to any screen.
-   - All of this runs on plain Postgres only, not yet on a Supabase project. The device
-     database has run in tests only, not yet in a browser or on Android.
+   - Sign-in by email: create an account, code, link, password, reset, sign out
+     (`lib/features/auth`). With no keys the app has the demo only;
+     `--dart-define=SAMPLE_ACCOUNTS=true` gives sign-in without a server.
+   - Checked on a local Supabase (`supabase start`, settings in `supabase/config.jsonc`):
+     both migrations, the web API as a signed-out, signed-in and foreign person, and the
+     whole email sign-in in a browser with real emails in the local mailbox. That browser
+     run was done by hand; CI does not repeat it yet.
+   - Not yet: a hosted Supabase project; sign-in on Android against a server; Google and
+     Apple; two-step verification; the device database in a browser or on Android.
 
-   Next, in this order: accounts and sign-in (interface, fake, Supabase); workspaces and
-   trial; onboarding steps 1 to 3; adding and editing a lead and a note offline; the sync
+   Next, in this order: the Supabase sync server and the workspace made at first sign-in; onboarding steps 1 to 3; adding and editing a lead and a note offline; the sync
    screens SYNC-01 to SYNC-07; then the screens that decision 60 moved to Phase 2.
 
 Open: choose a daily exchange-rate feed in Phase 3 (a fixed table is used until then).

@@ -102,12 +102,6 @@ abstract class Strings {
   /// **'From first message to paid invoice.'**
   String get tagline;
 
-  /// Welcome screen, main button.
-  ///
-  /// In en, this message translates to:
-  /// **'Try the demo'**
-  String get tryDemo;
-
   /// Welcome screen, under the demo button.
   ///
   /// In en, this message translates to:
@@ -659,6 +653,414 @@ abstract class Strings {
   /// In en, this message translates to:
   /// **'Go back'**
   String get goBack;
+
+  /// Welcome screen, heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Every lead in one place.'**
+  String get welcomeHeading;
+
+  /// Welcome screen, under the heading.
+  ///
+  /// In en, this message translates to:
+  /// **'See which leads are worth your time.'**
+  String get welcomeLine1;
+
+  /// Welcome screen, under the heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Tapish prepares the proposals, follow-ups and invoices. You approve what goes out.'**
+  String get welcomeLine2;
+
+  /// Welcome screen, button.
+  ///
+  /// In en, this message translates to:
+  /// **'Create free account'**
+  String get createFree;
+
+  /// Welcome screen, under the button.
+  ///
+  /// In en, this message translates to:
+  /// **'Pro features are free for 21 days. No card needed. After that you stay on the Free plan unless you choose to pay.'**
+  String get createFreeLine;
+
+  /// Link, title and button.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get signIn;
+
+  /// Welcome screen without a connection.
+  ///
+  /// In en, this message translates to:
+  /// **'You are offline. You can still try the sample data.'**
+  String get welcomeOffline;
+
+  /// Welcome screen of a build without a server.
+  ///
+  /// In en, this message translates to:
+  /// **'This build runs on sample data only. Accounts are not set up in it.'**
+  String get welcomeNoBackend;
+
+  /// Why a button is off.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs a connection'**
+  String get needsConnection;
+
+  /// Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your account'**
+  String get createTitle;
+
+  /// Field.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get email;
+
+  /// Field.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get password;
+
+  /// Field.
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get newPassword;
+
+  /// Under a new password field.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 10 characters.'**
+  String get passwordHelp;
+
+  /// Shows the password.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get show;
+
+  /// Hides the password.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide'**
+  String get hide;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get createAccount;
+
+  /// Link.
+  ///
+  /// In en, this message translates to:
+  /// **'Email me a sign-in link instead'**
+  String get emailLinkInstead;
+
+  /// Link.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account? Sign in'**
+  String get haveAccount;
+
+  /// Link.
+  ///
+  /// In en, this message translates to:
+  /// **'New here? Create an account'**
+  String get newHere;
+
+  /// Button and link that open the demo.
+  ///
+  /// In en, this message translates to:
+  /// **'Try with sample data'**
+  String get trySample;
+
+  /// Link.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get forgotPassword;
+
+  /// Link.
+  ///
+  /// In en, this message translates to:
+  /// **'Email me a sign-in link'**
+  String get emailLink;
+
+  /// Sign in: the address needs an account.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to open that page.'**
+  String get noticePage;
+
+  /// Sign in: after signing out.
+  ///
+  /// In en, this message translates to:
+  /// **'You are signed out.'**
+  String get noticeSignedOut;
+
+  /// Field message.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email address.'**
+  String get emailEmpty;
+
+  /// Field message.
+  ///
+  /// In en, this message translates to:
+  /// **'This does not look like an email address.'**
+  String get emailInvalid;
+
+  /// Field message.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password.'**
+  String get passwordEmpty;
+
+  /// Field message.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least 10 characters.'**
+  String get passwordShort;
+
+  /// Field message.
+  ///
+  /// In en, this message translates to:
+  /// **'Use 72 characters or fewer.'**
+  String get passwordLong;
+
+  /// Field message.
+  ///
+  /// In en, this message translates to:
+  /// **'This password has appeared in a data leak, so it is not safe. Please choose another.'**
+  String get passwordLeaked;
+
+  /// Under a password field.
+  ///
+  /// In en, this message translates to:
+  /// **'Caps Lock is on.'**
+  String get capsLock;
+
+  /// Error.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not reach Tapish. Check your connection and try again.'**
+  String get noServer;
+
+  /// Error.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong on our side. Try again in a few minutes.'**
+  String get somethingWrong;
+
+  /// Error.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many tries. Please wait a few minutes and try again.'**
+  String get tooMany;
+
+  /// Error.
+  ///
+  /// In en, this message translates to:
+  /// **'The email or password is not right. Try again, or use an email link.'**
+  String get wrongPassword;
+
+  /// Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your email'**
+  String get checkEmail;
+
+  /// Under the title.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent a 6-digit code and a link to {email}. Enter the code here, or open the link on this device. Both work for 15 minutes.'**
+  String checkEmailText(String email);
+
+  /// Field.
+  ///
+  /// In en, this message translates to:
+  /// **'Code'**
+  String get code;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get continueLabel;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Send again'**
+  String get sendAgain;
+
+  /// Button while it is off.
+  ///
+  /// In en, this message translates to:
+  /// **'Send again in {time}'**
+  String sendAgainIn(String time);
+
+  /// After sending again.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent a new email.'**
+  String get sentAgain;
+
+  /// Link.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a different email'**
+  String get differentEmail;
+
+  /// Field message.
+  ///
+  /// In en, this message translates to:
+  /// **'That code is not right. Check it and try again.'**
+  String get codeWrong;
+
+  /// Field message.
+  ///
+  /// In en, this message translates to:
+  /// **'That code has expired.'**
+  String get codeExpired;
+
+  /// Field message.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many wrong codes. Ask for a new one.'**
+  String get codeCancelled;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a new code'**
+  String get sendNewCode;
+
+  /// Error.
+  ///
+  /// In en, this message translates to:
+  /// **'We have sent several emails already. Please wait an hour before asking again.'**
+  String get emailLimit;
+
+  /// Only in a build with the sample sign-in.
+  ///
+  /// In en, this message translates to:
+  /// **'This build has no email service. The code is {code}.'**
+  String sampleMail(String code);
+
+  /// Under the title, after opening a link.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in as {email}?'**
+  String signInAs(String email);
+
+  /// Error.
+  ///
+  /// In en, this message translates to:
+  /// **'This link has expired or was already used. A link works once and for 15 minutes.'**
+  String get linkExpired;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a new link'**
+  String get sendNewLink;
+
+  /// Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset your password'**
+  String get resetTitle;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Send reset email'**
+  String get sendReset;
+
+  /// After sending.
+  ///
+  /// In en, this message translates to:
+  /// **'If there is an account for {email}, we have sent an email with a link to set a new password. The link works for 15 minutes.'**
+  String resetSent(String email);
+
+  /// Link.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to sign in'**
+  String get backToSignIn;
+
+  /// Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a new password'**
+  String get setPasswordTitle;
+
+  /// Title, for a new account.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your password'**
+  String get choosePasswordTitle;
+
+  /// Under the title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account is ready. Choose a password to sign in with, or skip this and use an email code each time.'**
+  String get choosePasswordText;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Save and sign in'**
+  String get saveAndSignIn;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Save password'**
+  String get savePassword;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip for now'**
+  String get skip;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a new reset email'**
+  String get sendNewReset;
+
+  /// Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get account;
+
+  /// Account screen.
+  ///
+  /// In en, this message translates to:
+  /// **'You are signed in as {email}.'**
+  String signedInAs(String email);
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get signOut;
+
+  /// Screen reader: a button is busy.
+  ///
+  /// In en, this message translates to:
+  /// **'Working…'**
+  String get working;
 }
 
 class _StringsDelegate extends LocalizationsDelegate<Strings> {

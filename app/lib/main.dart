@@ -6,7 +6,27 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tapish/app.dart';
 import 'package:tapish/core/errors/error_reporter.dart';
+import 'package:tapish/features/auth/data/sample_auth.dart';
+import 'package:tapish/features/auth/data/supabase_auth.dart';
+import 'package:tapish/features/auth/domain/auth_service.dart';
+import 'package:tapish/features/auth/presentation/auth_controller.dart';
 import 'package:tapish/features/demo/data/demo_providers.dart';
+
+/// The project's address and its publishable key. Both are public by design;
+/// row-level security protects the data. Without them the app has the demo
+/// only.
+const _url = String.fromEnvironment('SUPABASE_URL');
+const _key = String.fromEnvironment('SUPABASE_PUBLISHABLE_KEY');
+
+/// For developers and testers: sign-in that works without a server.
+const _sample = bool.fromEnvironment('SAMPLE_ACCOUNTS');
+
+Future<AuthService?> _connect() async {
+  if (_url.isNotEmpty && _key.isNotEmpty) {
+    return await SupabaseAuth.connect(url: _url, publishableKey: _key);
+  }
+  return _sample ? SampleAuth() : null;
+}
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -29,12 +49,16 @@ Future<void> main() async {
     }
   });
   final preferences = await SharedPreferences.getInstance();
+  final auth = await _connect();
   runApp(
     ProviderScope(
       // A failed read is shown with a "Try again" button, not retried in the
       // background.
       retry: (_, _) => null,
-      overrides: [preferencesProvider.overrideWithValue(preferences)],
+      overrides: [
+        preferencesProvider.overrideWithValue(preferences),
+        authServiceProvider.overrideWithValue(auth),
+      ],
       child: const TapishApp(),
     ),
   );

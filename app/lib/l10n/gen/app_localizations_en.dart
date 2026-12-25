@@ -16,9 +16,6 @@ class StringsEn extends Strings {
   String get tagline => 'From first message to paid invoice.';
 
   @override
-  String get tryDemo => 'Try the demo';
-
-  @override
   String get tryDemoLine =>
       'No account. Sample data. Nothing leaves this device.';
 
@@ -364,4 +361,232 @@ class StringsEn extends Strings {
 
   @override
   String get goBack => 'Go back';
+
+  @override
+  String get welcomeHeading => 'Every lead in one place.';
+
+  @override
+  String get welcomeLine1 => 'See which leads are worth your time.';
+
+  @override
+  String get welcomeLine2 =>
+      'Tapish prepares the proposals, follow-ups and invoices. You approve what goes out.';
+
+  @override
+  String get createFree => 'Create free account';
+
+  @override
+  String get createFreeLine =>
+      'Pro features are free for 21 days. No card needed. After that you stay on the Free plan unless you choose to pay.';
+
+  @override
+  String get signIn => 'Sign in';
+
+  @override
+  String get welcomeOffline =>
+      'You are offline. You can still try the sample data.';
+
+  @override
+  String get welcomeNoBackend =>
+      'This build runs on sample data only. Accounts are not set up in it.';
+
+  @override
+  String get needsConnection => 'Needs a connection';
+
+  @override
+  String get createTitle => 'Create your account';
+
+  @override
+  String get email => 'Email';
+
+  @override
+  String get password => 'Password';
+
+  @override
+  String get newPassword => 'New password';
+
+  @override
+  String get passwordHelp => 'At least 10 characters.';
+
+  @override
+  String get show => 'Show';
+
+  @override
+  String get hide => 'Hide';
+
+  @override
+  String get createAccount => 'Create account';
+
+  @override
+  String get emailLinkInstead => 'Email me a sign-in link instead';
+
+  @override
+  String get haveAccount => 'Already have an account? Sign in';
+
+  @override
+  String get newHere => 'New here? Create an account';
+
+  @override
+  String get trySample => 'Try with sample data';
+
+  @override
+  String get forgotPassword => 'Forgot password?';
+
+  @override
+  String get emailLink => 'Email me a sign-in link';
+
+  @override
+  String get noticePage => 'Sign in to open that page.';
+
+  @override
+  String get noticeSignedOut => 'You are signed out.';
+
+  @override
+  String get emailEmpty => 'Enter your email address.';
+
+  @override
+  String get emailInvalid => 'This does not look like an email address.';
+
+  @override
+  String get passwordEmpty => 'Enter your password.';
+
+  @override
+  String get passwordShort => 'Use at least 10 characters.';
+
+  @override
+  String get passwordLong => 'Use 72 characters or fewer.';
+
+  @override
+  String get passwordLeaked =>
+      'This password has appeared in a data leak, so it is not safe. Please choose another.';
+
+  @override
+  String get capsLock => 'Caps Lock is on.';
+
+  @override
+  String get noServer =>
+      'We could not reach Tapish. Check your connection and try again.';
+
+  @override
+  String get somethingWrong =>
+      'Something went wrong on our side. Try again in a few minutes.';
+
+  @override
+  String get tooMany =>
+      'Too many tries. Please wait a few minutes and try again.';
+
+  @override
+  String get wrongPassword =>
+      'The email or password is not right. Try again, or use an email link.';
+
+  @override
+  String get checkEmail => 'Check your email';
+
+  @override
+  String checkEmailText(String email) {
+    return 'We sent a 6-digit code and a link to $email. Enter the code here, or open the link on this device. Both work for 15 minutes.';
+  }
+
+  @override
+  String get code => 'Code';
+
+  @override
+  String get continueLabel => 'Continue';
+
+  @override
+  String get sendAgain => 'Send again';
+
+  @override
+  String sendAgainIn(String time) {
+    return 'Send again in $time';
+  }
+
+  @override
+  String get sentAgain => 'We sent a new email.';
+
+  @override
+  String get differentEmail => 'Use a different email';
+
+  @override
+  String get codeWrong => 'That code is not right. Check it and try again.';
+
+  @override
+  String get codeExpired => 'That code has expired.';
+
+  @override
+  String get codeCancelled => 'Too many wrong codes. Ask for a new one.';
+
+  @override
+  String get sendNewCode => 'Send a new code';
+
+  @override
+  String get emailLimit =>
+      'We have sent several emails already. Please wait an hour before asking again.';
+
+  @override
+  String sampleMail(String code) {
+    return 'This build has no email service. The code is $code.';
+  }
+
+  @override
+  String signInAs(String email) {
+    return 'Sign in as $email?';
+  }
+
+  @override
+  String get linkExpired =>
+      'This link has expired or was already used. A link works once and for 15 minutes.';
+
+  @override
+  String get sendNewLink => 'Send a new link';
+
+  @override
+  String get resetTitle => 'Reset your password';
+
+  @override
+  String get sendReset => 'Send reset email';
+
+  @override
+  String resetSent(String email) {
+    return 'If there is an account for $email, we have sent an email with a link to set a new password. The link works for 15 minutes.';
+  }
+
+  @override
+  String get backToSignIn => 'Back to sign in';
+
+  @override
+  String get setPasswordTitle => 'Set a new password';
+
+  @override
+  String get choosePasswordTitle => 'Choose your password';
+
+  @override
+  String get choosePasswordText =>
+      'Your account is ready. Choose a password to sign in with, or skip this and use an email code each time.';
+
+  @override
+  String get saveAndSignIn => 'Save and sign in';
+
+  @override
+  String get savePassword => 'Save password';
+
+  @override
+  String get skip => 'Skip for now';
+
+  @override
+  String get sendNewReset => 'Send a new reset email';
+
+  @override
+  String get account => 'Account';
+
+  @override
+  String signedInAs(String email) {
+    return 'You are signed in as $email.';
+  }
+
+  @override
+  String get signOut => 'Sign out';
+
+  @override
+  String get working => 'Working…';
 }

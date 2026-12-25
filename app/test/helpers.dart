@@ -8,7 +8,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tapish/app.dart';
 import 'package:tapish/core/design/theme.dart';
+import 'package:tapish/core/network/online.dart';
 import 'package:tapish/core/router/router.dart';
+import 'package:tapish/features/auth/domain/auth_service.dart';
+import 'package:tapish/features/auth/presentation/auth_controller.dart';
 import 'package:tapish/features/demo/data/demo_providers.dart';
 import 'package:tapish/features/demo/domain/workspace.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
@@ -34,6 +37,8 @@ Future<ProviderContainer> openApp(
   double textScale = 1,
   Map<String, Object> stored = const {},
   FutureOr<Workspace> Function()? load,
+  AuthService? auth,
+  Stream<bool>? online,
 }) async {
   setWindow(tester, width, height);
   tester.platformDispatcher
@@ -50,6 +55,8 @@ Future<ProviderContainer> openApp(
         await SharedPreferences.getInstance(),
       ),
       workspaceProvider.overrideWith((ref) => (load ?? readWorkspace)()),
+      authServiceProvider.overrideWithValue(auth),
+      onlineProvider.overrideWith((ref) => online ?? Stream.value(true)),
     ],
   );
   addTearDown(container.dispose);

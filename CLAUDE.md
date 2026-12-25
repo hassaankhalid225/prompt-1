@@ -99,6 +99,11 @@ Run from `/app` (setup of a fresh machine: `tool/cloud_setup.sh`). Details: `app
   cross-workspace test there. `supabase/tests/run.sh flutter test test_server` runs the
   app's sync against those functions.
 
+- Local Supabase: start Docker, then `npx supabase@3.8.0 start -x
+  studio,imgproxy,logflare,vector,supavisor,edge-runtime,postgres-meta` from the root. Emails
+  arrive at `http://127.0.0.1:54324`. Build the app with `SUPABASE_URL` and
+  `SUPABASE_PUBLISHABLE_KEY` as dart-defines (`.env.example`).
+
 Rules in the code, checked by tests:
 
 - Every word a user sees is in `lib/l10n/app_en.arb`, and every entry there is used.

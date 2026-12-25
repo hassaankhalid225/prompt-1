@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tapish/core/design/components/pressable.dart';
 import 'package:tapish/core/design/theme.dart';
@@ -258,6 +259,15 @@ class TapishField extends StatefulWidget {
     this.showLabel = true,
     this.lines = 1,
     this.onChanged,
+    this.onSubmitted,
+    this.focusNode,
+    this.keyboard,
+    this.autofill,
+    this.obscured = false,
+    this.trailing,
+    this.style,
+    this.inputFormatters,
+    this.textInputAction,
   });
 
   final String label;
@@ -270,6 +280,19 @@ class TapishField extends StatefulWidget {
   final bool showLabel;
   final int lines;
   final ValueChanged<String>? onChanged;
+  final ValueChanged<String>? onSubmitted;
+  final FocusNode? focusNode;
+  final TextInputType? keyboard;
+  final Iterable<String>? autofill;
+
+  /// Hides what is typed, for passwords.
+  final bool obscured;
+
+  /// A small control inside the field, at its end.
+  final Widget? trailing;
+  final TextStyle? style;
+  final List<TextInputFormatter>? inputFormatters;
+  final TextInputAction? textInputAction;
 
   @override
   State<TapishField> createState() => _TapishFieldState();
@@ -308,9 +331,18 @@ class _TapishFieldState extends State<TapishField> {
             controller: widget.controller,
             enabled: widget.enabled,
             onChanged: widget.onChanged,
+            onSubmitted: widget.onSubmitted,
+            focusNode: widget.focusNode,
+            keyboardType: widget.keyboard,
+            autofillHints: widget.enabled ? widget.autofill : null,
+            obscureText: widget.obscured,
+            autocorrect: !widget.obscured && widget.autofill == null,
+            enableSuggestions: !widget.obscured && widget.autofill == null,
+            inputFormatters: widget.inputFormatters,
+            textInputAction: widget.textInputAction,
             minLines: widget.lines,
             maxLines: widget.lines,
-            style: TapishType.bodyLg.copyWith(
+            style: (widget.style ?? TapishType.bodyLg).copyWith(
               color: widget.enabled ? c.ink : c.inkDisabled,
             ),
             decoration: InputDecoration(
@@ -340,6 +372,8 @@ class _TapishFieldState extends State<TapishField> {
                       ),
                     ),
               prefixIconConstraints: const BoxConstraints(),
+              suffixIcon: widget.trailing,
+              suffixIconConstraints: const BoxConstraints(),
               enabledBorder: edge,
               disabledBorder: border(c.disabledRule),
               focusedBorder: border(
