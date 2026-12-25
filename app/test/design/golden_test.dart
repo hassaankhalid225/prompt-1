@@ -13,7 +13,7 @@ void main() {
   for (final dark in [false, true]) {
     final name = dark ? 'coal' : 'paper';
     testWidgets('gallery, $name', (tester) async {
-      setWindow(tester, 1100, 6000);
+      setWindow(tester, 1100, 7000);
       await tester.pumpWidget(
         page(
           dark: dark,
@@ -52,7 +52,7 @@ void main() {
   }
 
   testWidgets('long text at 320, text at 200%', (tester) async {
-    setWindow(tester, 330, 16000);
+    setWindow(tester, 330, 17000);
     await tester.pumpWidget(
       page(
         const SingleChildScrollView(
