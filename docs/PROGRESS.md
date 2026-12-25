@@ -34,7 +34,7 @@ to 44. Every document is being brought into line with it.
   checked). `docs/01_IDEAS.md`, with a note on the change of direction.
 - Research for market, users, integrations, payments, stack, backend, hosting and design is
   finished and fact-checked. Raw output and fact-checks are in `docs/research/raw/`.
-- Decisions 1 to 77 recorded in `docs/DECISIONS.md`.
+- Decisions 1 to 81 recorded in `docs/DECISIONS.md`.
 - Technical spikes run in a scratch folder (not in the repository): the planned package set
   resolves, generates code, passes analysis, builds for web with WebAssembly and builds an
   Android debug APK; the web build ran with cross-origin isolation in headless Chromium; a
@@ -82,9 +82,14 @@ emulator). Not tested: iOS, a real phone.
      formats do not follow their region yet (SET-14).
    - Real leads and notes that work offline (`lib/features/my_leads`): list, search, add, edit,
      stage, delete with undo. Sync with Supabase (`lib/features/sync`): SYNC-01, SYNC-02 without
-     storage and conflicts, SYNC-03, and the choices of SYNC-07 on the rows of SYNC-02. Checked
+     storage, SYNC-03, SYNC-04, and the choices of SYNC-07 on the rows of SYNC-02. Checked
      in a browser on the local Supabase: written offline, sent when back online, seen on a
      second device, opened while the server was away.
+   - Migration 3: a conflict notice for each person, and a sign to other open devices. Checked
+     with two browsers on the local Supabase: a new lead showed on the second one in 0.2
+     seconds; an offline edit met another edit, both saw the notice, one restored their text.
+     The wording for two different people is tested only with the server in memory, because
+     nobody can invite a teammate before Phase 6.
    - Of CAP-03 not built yet: "How do you know them?", Fixed or Hourly, skills, country, tags,
      the duplicate check. They come with scoring in Phase 3.
    - Checked on a local Supabase (`supabase start`, settings in `supabase/config.jsonc`):
@@ -95,9 +100,8 @@ emulator). Not tested: iOS, a real phone.
      Apple; two-step verification; the device database on Android (the emulator in CI runs the demo
      only).
 
-   Next, in this order: conflict notices (SYNC-04), changes pushed by the
-   server while the app is open, first sync (SYNC-05), web notices (SYNC-06) and the "Leave
-   site?" warning; then the screens that decision 60 moved to Phase 2.
+   Next, in this order: web notices (SYNC-06), a sign-in that ran out and
+   changes left by another account; then the screens that decision 60 moved to Phase 2.
 
 Open: choose a daily exchange-rate feed in Phase 3 (a fixed table is used until then).
 

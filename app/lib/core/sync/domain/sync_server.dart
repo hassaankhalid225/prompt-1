@@ -1,5 +1,6 @@
-/// Records that can be made and edited offline.
-enum SyncTable { leads, notes }
+/// Records that are kept on the device. Leads and notes can be made and edited
+/// offline; a conflict notice comes from the server and can only be closed.
+enum SyncTable { leads, notes, conflicts }
 
 /// Whether a change makes a record or edits one.
 enum ChangeKind { insert, update }
@@ -132,6 +133,10 @@ abstract interface class SyncServer {
     SyncTable table,
     PullPosition position,
   );
+
+  /// Says when something in the workspace may have changed, for as long as it
+  /// is listened to. Never fails: without a connection it is silent.
+  Stream<void> changes(String workspaceId);
 }
 
 /// Why a call did not work. Nothing is lost in any of these cases.

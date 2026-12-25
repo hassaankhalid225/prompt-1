@@ -10,12 +10,14 @@ import 'package:tapish/core/design/theme.dart';
 import 'package:tapish/core/format/formats.dart';
 import 'package:tapish/core/network/online.dart';
 import 'package:tapish/core/router/router.dart';
+import 'package:tapish/core/sync/data/sync_engine.dart';
 import 'package:tapish/features/my_leads/data/my_leads.dart';
 import 'package:tapish/features/my_leads/domain/my_lead.dart';
 import 'package:tapish/features/my_leads/presentation/lead_form.dart';
 import 'package:tapish/features/my_leads/presentation/my_lead_detail.dart';
 import 'package:tapish/features/shell/presentation/screen_header.dart';
 import 'package:tapish/features/shell/presentation/shell.dart';
+import 'package:tapish/features/sync/presentation/conflicts.dart';
 import 'package:tapish/features/sync/presentation/device.dart';
 import 'package:tapish/features/sync/presentation/sync_mark.dart';
 import 'package:tapish/features/workspace/presentation/workspace_controller.dart';
@@ -49,6 +51,7 @@ class _MyLeadsScreenState extends ConsumerState<MyLeadsScreen> {
   Widget build(BuildContext context) {
     final s = Strings.of(context);
     final leads = ref.watch(myLeadsProvider);
+    ref.watch(leadsLoadedProvider);
     if (!leads.hasValue) return _opening(s, failed: leads.hasError);
     final twoPane = WindowSize.of(context).twoPane;
     final list = KeyedSubtree(
@@ -136,6 +139,15 @@ class _MyLeadsScreenState extends ConsumerState<MyLeadsScreen> {
       for (final lead in all)
         if (lead.matches(_search.text.trim())) lead,
     ];
+    // Until everything was here once, an empty list says nothing.
+    final loaded = ref.watch(leadsLoadedProvider).value ?? false;
+    final loading =
+        !loaded &&
+        online &&
+        switch (ref.watch(syncStatusProvider).phase) {
+          SyncPhase.idle || SyncPhase.syncing => true,
+          _ => false,
+        };
     void add() => context.go(Routes.newLead);
     return CustomScrollView(
       slivers: [
@@ -144,6 +156,12 @@ class _MyLeadsScreenState extends ConsumerState<MyLeadsScreen> {
             title: s.leads,
             subtitle: all.isEmpty ? null : s.leadCount(all.length),
             mark: const SyncMark(),
+          ),
+        ),
+        SliverPadding(
+          padding: const EdgeInsets.symmetric(horizontal: TapishSpace.s4),
+          sliver: SliverToBoxAdapter(
+            child: ConflictsLine(besides: widget.openId),
           ),
         ),
         SliverPadding(
@@ -178,12 +196,14 @@ class _MyLeadsScreenState extends ConsumerState<MyLeadsScreen> {
             ),
           ),
         ),
-        if (all.isEmpty)
+        if (all.isEmpty && loading)
+          SliverToBoxAdapter(child: ListSkeleton(label: s.startLoading))
+        else if (all.isEmpty)
           SliverToBoxAdapter(
             child: StateMessage(
               icon: TapishIcons.leads,
-              title: s.noLeadsTitle,
-              text: s.noLeadsText,
+              title: loaded ? s.noLeadsTitle : s.notLoadedTitle,
+              text: loaded ? s.noLeadsText : s.notLoadedText,
               action: s.addLead,
               onAction: add,
             ),

@@ -1,6 +1,8 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:tapish/core/sync/domain/sync_server.dart';
+import 'package:uuid/uuid.dart';
 
 /// What the server holds, for several people: for tests, and for a build with
 /// sample accounts. Follows the same rules as supabase/migrations;
@@ -11,6 +13,10 @@ class MemoryBackend {
   };
   final Map<String, ChangeAnswer> answers = {};
   int clock = 1;
+
+  /// The names of the people, by their id.
+  final Map<String, String> names = {};
+  final StreamController<String> _signs = StreamController.broadcast();
 
   MemoryServer signIn(String person) => MemoryServer(this, person);
 }
@@ -64,6 +70,10 @@ class MemoryServer implements SyncServer {
     }
     if (change.kind == ChangeKind.update) {
       if (present == null) return refuse(RefusalReason.noPermission);
+      if (change.table == SyncTable.conflicts &&
+          present['account_id'] != person) {
+        return refuse(RefusalReason.noPermission);
+      }
       if (present['deleted_at'] != null &&
           !change.fields.containsKey('deleted_at')) {
         return refuse(RefusalReason.recordDeleted, present);
@@ -72,17 +82,21 @@ class MemoryServer implements SyncServer {
     final version = (present?['version'] as int? ?? 0) + 1;
     final versions = {...?present?['versions'] as Map<String, Object?>?};
     final conflicts = <String>[];
+    final now = DateTime.now().toUtc().toIso8601String();
     for (final MapEntry(key: field, :value) in change.fields.entries) {
       if (present != null && present[field] == value) continue;
       final held = (versions[field] as Map<String, Object?>?)?['v'] as int?;
-      if (present != null && (held ?? 0) > (change.seen[field] ?? 0)) {
+      if (present != null &&
+          field != 'deleted_at' &&
+          change.table != SyncTable.conflicts &&
+          (held ?? 0) > (change.seen[field] ?? 0)) {
         conflicts.add(field);
       }
-      versions[field] = {'v': version, 'by': person};
+      versions[field] = {'v': version, 'by': person, 'at': now};
     }
     final record = <String, Object?>{
       'deleted_at': null,
-      'created_at': DateTime.now().toUtc().toIso8601String(),
+      'created_at': now,
       'created_by': person,
       ...?present,
       ...change.fields,
@@ -93,12 +107,62 @@ class MemoryServer implements SyncServer {
       'sync_id': backend.clock++,
     };
     table[change.recordId] = record;
+    _noteConflicts(change, present, record, conflicts);
+    backend._signs.add(change.workspaceId);
     return ChangeAnswer(
       key: change.key,
       record: jsonDecode(jsonEncode(record)) as Map<String, Object?>,
       conflicts: conflicts,
     );
   }
+
+  void _noteConflicts(
+    OutgoingChange change,
+    Map<String, Object?>? before,
+    Map<String, Object?> after,
+    List<String> fields,
+  ) {
+    Object? held(Map<String, Object?> record, String field) => field == 'value'
+        ? {'minor': record['value_minor'], 'currency': record['value_currency']}
+        : record[field];
+    final noted = <String>{};
+    for (final name in fields) {
+      final field = name.startsWith('value_') ? 'value' : name;
+      if (!noted.add(field)) continue;
+      final last =
+          (before!['versions']! as Map<String, Object?>)[name]!
+              as Map<String, Object?>;
+      final loser = last['by']! as String;
+      for (final account in {person, loser}) {
+        final id = const Uuid().v4();
+        backend.tables[SyncTable.conflicts]![id] = {
+          'id': id,
+          'workspace_id': change.workspaceId,
+          'account_id': account,
+          'record_table': change.table.name,
+          'record_id': change.recordId,
+          'field': field,
+          'lost_value': held(before, field),
+          'lost_by': loser,
+          'lost_name': backend.names[loser],
+          'lost_at': last['at'],
+          'kept_value': held(after, field),
+          'kept_by': person,
+          'kept_name': backend.names[person],
+          'created_at': DateTime.now().toUtc().toIso8601String(),
+          'closed_at': null,
+          'version': 1,
+          'versions': <String, Object?>{},
+          'sync_id': backend.clock++,
+        };
+      }
+    }
+  }
+
+  @override
+  Stream<void> changes(String workspaceId) => backend._signs.stream.where(
+    (changed) => changed == workspaceId && !offline,
+  );
 
   @override
   Future<PullPage> pull(
@@ -112,6 +176,7 @@ class MemoryServer implements SyncServer {
         backend.tables[table]!.values.where((row) {
           final id = row['sync_id']! as int;
           return row['workspace_id'] == workspaceId &&
+              (table != SyncTable.conflicts || row['account_id'] == person) &&
               id >= position.since &&
               id < until &&
               id > (position.afterSync ?? -1);

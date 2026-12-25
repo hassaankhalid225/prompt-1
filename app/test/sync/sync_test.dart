@@ -199,6 +199,9 @@ class _FailingServer implements SyncServer {
     onCall();
     throw const ServerTrouble();
   }
+
+  @override
+  Stream<void> changes(String workspaceId) => const Stream.empty();
 }
 
 /// An empty database that answers at once, for a test with a fake clock.

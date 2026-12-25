@@ -2021,6 +2021,240 @@ abstract class Strings {
   /// In en, this message translates to:
   /// **'Next month'**
   String get nextMonth;
+
+  /// A change that met another one: notice and details.
+  ///
+  /// In en, this message translates to:
+  /// **'You changed {what} on two devices. The later one was kept.'**
+  String conflictTwoDevices(String what);
+
+  /// A change that met another one: notice and details.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} changed {what} after you did. {name}\'s change was kept.'**
+  String conflictLost(String name, String what);
+
+  /// A change that met another one: notice and details.
+  ///
+  /// In en, this message translates to:
+  /// **'You and {name} both changed {what}. Yours was kept.'**
+  String conflictWon(String name, String what);
+
+  /// A change that met another one: notice and details.
+  ///
+  /// In en, this message translates to:
+  /// **'the {field} of “{title}”'**
+  String conflictField(String field, String title);
+
+  /// A change that met another one: notice and details.
+  ///
+  /// In en, this message translates to:
+  /// **'a note on “{title}”'**
+  String conflictNote(String title);
+
+  /// A change that met another one: notice and details.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone'**
+  String get someone;
+
+  /// A change that met another one: notice and details.
+  ///
+  /// In en, this message translates to:
+  /// **'someone else'**
+  String get someoneElse;
+
+  /// A change that met another one: notice and details.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 change} other{{count} changes}} met a change made somewhere else.'**
+  String conflictsOpen(int count);
+
+  /// A change that met another one: notice and details.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get conflictView;
+
+  /// A change that met another one: notice and details.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore mine'**
+  String get restoreMine;
+
+  /// A change that met another one: notice and details.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore {name}\'s'**
+  String restoreTheirs(String name);
+
+  /// A change that met another one: notice and details.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore the earlier one'**
+  String get restoreEarlier;
+
+  /// A change that met another one: notice and details.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore this value'**
+  String get restoreThis;
+
+  /// A change that met another one: notice and details.
+  ///
+  /// In en, this message translates to:
+  /// **'Restored.'**
+  String get restored;
+
+  /// A change that met another one: notice and details.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore lead'**
+  String get restoreLead;
+
+  /// A change that met another one: notice and details.
+  ///
+  /// In en, this message translates to:
+  /// **'This lead has since been deleted.'**
+  String get leadSinceDeleted;
+
+  /// A change that met another one: notice and details.
+  ///
+  /// In en, this message translates to:
+  /// **'Kept'**
+  String get conflictKept;
+
+  /// A change that met another one: notice and details.
+  ///
+  /// In en, this message translates to:
+  /// **'Replaced'**
+  String get conflictReplaced;
+
+  /// A change that met another one: notice and details.
+  ///
+  /// In en, this message translates to:
+  /// **'Current value'**
+  String get conflictCurrent;
+
+  /// A change that met another one: notice and details.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {time}'**
+  String conflictBy(String name, String time);
+
+  /// A change that met another one: notice and details.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get you;
+
+  /// A change that met another one: notice and details.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty'**
+  String get emptyValue;
+
+  /// A change that met another one: notice and details.
+  ///
+  /// In en, this message translates to:
+  /// **'Underlined words were added.'**
+  String get addedWords;
+
+  /// A change that met another one: notice and details.
+  ///
+  /// In en, this message translates to:
+  /// **'Struck words were removed.'**
+  String get removedWords;
+
+  /// A change that met another one: notice and details.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes that met'**
+  String get recentConflicts;
+
+  /// A change that met another one: notice and details.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get closeWord;
+
+  /// Name of a field inside "the ... of (title)".
+  ///
+  /// In en, this message translates to:
+  /// **'title'**
+  String get fieldTitle;
+
+  /// Name of a field inside "the ... of (title)".
+  ///
+  /// In en, this message translates to:
+  /// **'stage'**
+  String get fieldStage;
+
+  /// Name of a field inside "the ... of (title)".
+  ///
+  /// In en, this message translates to:
+  /// **'link'**
+  String get fieldLink;
+
+  /// Name of a field inside "the ... of (title)".
+  ///
+  /// In en, this message translates to:
+  /// **'description'**
+  String get fieldAbout;
+
+  /// Name of a field inside "the ... of (title)".
+  ///
+  /// In en, this message translates to:
+  /// **'client name'**
+  String get fieldClient;
+
+  /// Name of a field inside "the ... of (title)".
+  ///
+  /// In en, this message translates to:
+  /// **'company'**
+  String get fieldCompany;
+
+  /// Name of a field inside "the ... of (title)".
+  ///
+  /// In en, this message translates to:
+  /// **'email'**
+  String get fieldEmail;
+
+  /// Name of a field inside "the ... of (title)".
+  ///
+  /// In en, this message translates to:
+  /// **'phone'**
+  String get fieldPhone;
+
+  /// Name of a field inside "the ... of (title)".
+  ///
+  /// In en, this message translates to:
+  /// **'budget'**
+  String get fieldBudget;
+
+  /// Name of a field inside "the ... of (title)".
+  ///
+  /// In en, this message translates to:
+  /// **'deadline'**
+  String get fieldDeadline;
+
+  /// Name of a field inside "the ... of (title)".
+  ///
+  /// In en, this message translates to:
+  /// **'details'**
+  String get fieldOther;
+
+  /// Leads: first opening without a connection.
+  ///
+  /// In en, this message translates to:
+  /// **'Your leads are not on this device yet'**
+  String get notLoadedTitle;
+
+  /// Leads: first opening without a connection.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect once to load your workspace. You can already add a lead.'**
+  String get notLoadedText;
 }
 
 class _StringsDelegate extends LocalizationsDelegate<Strings> {

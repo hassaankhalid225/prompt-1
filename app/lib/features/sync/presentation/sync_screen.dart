@@ -17,6 +17,7 @@ import 'package:tapish/core/sync/data/local_store.dart';
 import 'package:tapish/core/sync/data/sync_engine.dart';
 import 'package:tapish/core/sync/domain/sync_server.dart';
 import 'package:tapish/features/shell/presentation/screen_header.dart';
+import 'package:tapish/features/sync/presentation/conflicts.dart';
 import 'package:tapish/features/sync/presentation/device.dart';
 import 'package:tapish/features/sync/presentation/sync_mark.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
@@ -101,6 +102,7 @@ class SyncScreen extends ConsumerWidget {
                   else
                     for (final change in changes)
                       _ChangeRow(change, device: device!),
+                  const RecentConflicts(),
                   if (kIsWeb) ...[
                     const SizedBox(height: TapishSpace.s8),
                     Text(
@@ -135,6 +137,8 @@ String changeWords(Strings s, WaitingChange change) {
     SyncTable.leads => s.changeLead(title),
     SyncTable.notes when deletes => s.changeNoteDeleted(title),
     SyncTable.notes => s.changeNote(title),
+    // Closing a notice is not in the list.
+    SyncTable.conflicts => '',
   };
 }
 

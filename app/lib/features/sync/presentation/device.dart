@@ -5,6 +5,7 @@ import 'package:drift_flutter/drift_flutter.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tapish/core/network/online.dart';
+import 'package:tapish/core/platform/leave_warning.dart';
 import 'package:tapish/core/sync/data/local_store.dart';
 import 'package:tapish/core/sync/data/sync_engine.dart';
 import 'package:tapish/core/sync/domain/sync_server.dart';
@@ -57,7 +58,6 @@ class Device {
   /// Before signing out: nothing of the account stays on the device.
   Future<void> clear() async {
     await engine.close();
-
     await store.wipe();
   }
 
@@ -86,7 +86,18 @@ final Provider<Device?> deviceProvider = Provider.autoDispose<Device?>((ref) {
   );
   void sync() => unawaited(engine.sync());
   final life = AppLifecycleListener(onResume: sync);
+  final signs = server.changes(workspace).listen((_) => sync());
+  final unsent = store
+      .watchCount(workspace)
+      .listen(
+        (count) => warnBeforeLeaving(on: count.waiting + count.problems > 0),
+      );
   ref
+    ..onDispose(() {
+      unawaited(signs.cancel());
+      unawaited(unsent.cancel());
+      warnBeforeLeaving(on: false);
+    })
     ..onDispose(life.dispose)
     ..onDispose(() => unawaited(device.close()))
     ..listen(onlineProvider, (before, now) {

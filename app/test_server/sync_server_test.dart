@@ -57,6 +57,9 @@ select $expression;
   }
 
   @override
+  Stream<void> changes(String workspaceId) => const Stream.empty();
+
+  @override
   Future<PullPage> pull(
     String workspaceId,
     SyncTable table,
@@ -113,6 +116,7 @@ insert into public.memberships (workspace_id, account_id, role)
     await second.edit(id, {'title': 'From Mia'});
     await first.engine.sync();
     await second.engine.sync();
-    expect(await conflictsOf(first), 1);
+    // One notice for each of the two people.
+    expect(await conflictsOf(first), 2);
   });
 }

@@ -51,6 +51,15 @@ select test.is((select before ->> 'title' from public.change_history where befor
 select test.is(test.push('update', 'leads', :lead, '{"stage":"contacted"}', '{"stage":1}') -> 'conflicts', '[]'::jsonb, 'the same value twice is no conflict');
 select test.sign_in(:ana);
 select test.is((select count(*) from public.conflicts), 1::bigint, 'the person who lost sees the notice');
+select test.is((select kept_value #>> '{}' from public.conflicts where lost_by = :ana and kept_by = :mia and lost_at is not null), 'Bakery shop', 'with the kept value, both people and the time');
+select id as notice from public.conflicts \gset
+select test.is(test.push('update', 'conflicts', :'notice', '{"closed_at":"2026-12-25T10:00:00Z"}') ->> 'status', 'applied', 'a notice can be closed');
+select test.is(test.push('update', 'conflicts', :'notice', '{"lost_value":"x"}') ->> 'reason', 'no_permission', 'and not changed');
+select test.is(test.push('insert', 'conflicts', gen_random_uuid(), '{"field":"title"}') ->> 'reason', 'no_permission', 'nobody writes a notice');
+select test.is(jsonb_array_length(public.pull_changes(:a, 'conflicts', 0) -> 'rows'), 1, 'a person pulls their own notices only');
+select test.sign_in(:mia);
+select test.is((select count(*) from public.conflicts where closed_at is null), 1::bigint, 'closing it leaves the notice of the other person open');
+select test.is(test.push('update', 'conflicts', :'notice', '{"closed_at":null}') ->> 'reason', 'no_permission', 'the notice of another person cannot be touched');
 select test.sign_in(:vic);
 select test.is((select count(*) from public.conflicts), 0::bigint, 'nobody else gets the notice');
 
@@ -100,5 +109,20 @@ select test.is(jsonb_array_length(public.pull_changes(:a, 'leads', 0, (:'page'::
 select test.is(jsonb_array_length(public.pull_changes(:a, 'leads', (:'page'::jsonb ->> 'until')::bigint) -> 'rows'), 0, 'nothing is new after a complete sync');
 select test.push('update', 'leads', :lead, '{"title":"Newest"}') \g /dev/null
 select test.is(public.pull_changes(:a, 'leads', (:'page'::jsonb ->> 'until')::bigint) #>> '{rows,0,title}', 'Newest', 'a later change comes with the next sync');
+
+-- One person on two devices, and an amount with its currency.
+select test.push('update', 'leads', :lead, '{"value_minor":100,"value_currency":"USD"}', '{"value_minor":1,"value_currency":1}') \g /dev/null
+select test.push('update', 'leads', :lead, '{"value_minor":200,"value_currency":"EUR"}', '{"value_minor":1,"value_currency":1}') \g /dev/null
+select test.is((select jsonb_agg(jsonb_build_array(lost_value, kept_value)) from public.conflicts where field = 'value'),
+  '[[{"minor":100,"currency":"USD"},{"minor":200,"currency":"EUR"}]]'::jsonb, 'one notice for the person and for the amount with its currency');
+
+-- The sign to other devices.
+select set_config('realtime.topic', 'workspace:aaaaaaaa-0000-0000-0000-000000000000', false) \g /dev/null
+select test.is((select count(*) > 0 from realtime.messages), true, 'a member hears the workspace');
+select test.is((select bool_and(payload = '{}' and private) from realtime.messages), true, 'the sign carries no data');
+select test.sign_in(:ben);
+select test.is((select count(*) from realtime.messages), 0::bigint, 'a stranger does not');
+select set_config('realtime.topic', 'something else', false) \g /dev/null
+select test.is((select count(*) from realtime.messages), 0::bigint, 'another topic is closed to everyone');
 select test.sign_in(null);
 select test.refused($$select public.push_changes('[]')$$, '{42501}', 'nobody pushes without signing in');

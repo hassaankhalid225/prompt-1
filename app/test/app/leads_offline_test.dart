@@ -260,6 +260,18 @@ void main() {
     expect(stored(SyncTable.leads), hasLength(1));
   });
 
+  testWidgets('an empty list is not called empty before the first sync', (
+    tester,
+  ) async {
+    server.failBefore.add(const NoConnection());
+    await open(tester);
+    expect(find.text('Your leads are not on this device yet'), findsOne);
+    expect(find.text('No leads yet'), findsNothing);
+    await go(tester, online: false);
+    await go(tester, online: true);
+    expect(find.text('No leads yet'), findsOne);
+  });
+
   testWidgets('signing out leaves nothing on the device', (tester) async {
     final database = NativeDatabase.memory();
     final app = await openApp(

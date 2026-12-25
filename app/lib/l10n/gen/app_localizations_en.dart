@@ -1201,4 +1201,144 @@ class StringsEn extends Strings {
 
   @override
   String get nextMonth => 'Next month';
+
+  @override
+  String conflictTwoDevices(String what) {
+    return 'You changed $what on two devices. The later one was kept.';
+  }
+
+  @override
+  String conflictLost(String name, String what) {
+    return '$name changed $what after you did. $name\'s change was kept.';
+  }
+
+  @override
+  String conflictWon(String name, String what) {
+    return 'You and $name both changed $what. Yours was kept.';
+  }
+
+  @override
+  String conflictField(String field, String title) {
+    return 'the $field of “$title”';
+  }
+
+  @override
+  String conflictNote(String title) {
+    return 'a note on “$title”';
+  }
+
+  @override
+  String get someone => 'Someone';
+
+  @override
+  String get someoneElse => 'someone else';
+
+  @override
+  String conflictsOpen(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count changes',
+      one: '1 change',
+    );
+    return '$_temp0 met a change made somewhere else.';
+  }
+
+  @override
+  String get conflictView => 'View';
+
+  @override
+  String get restoreMine => 'Restore mine';
+
+  @override
+  String restoreTheirs(String name) {
+    return 'Restore $name\'s';
+  }
+
+  @override
+  String get restoreEarlier => 'Restore the earlier one';
+
+  @override
+  String get restoreThis => 'Restore this value';
+
+  @override
+  String get restored => 'Restored.';
+
+  @override
+  String get restoreLead => 'Restore lead';
+
+  @override
+  String get leadSinceDeleted => 'This lead has since been deleted.';
+
+  @override
+  String get conflictKept => 'Kept';
+
+  @override
+  String get conflictReplaced => 'Replaced';
+
+  @override
+  String get conflictCurrent => 'Current value';
+
+  @override
+  String conflictBy(String name, String time) {
+    return '$name, $time';
+  }
+
+  @override
+  String get you => 'You';
+
+  @override
+  String get emptyValue => 'Empty';
+
+  @override
+  String get addedWords => 'Underlined words were added.';
+
+  @override
+  String get removedWords => 'Struck words were removed.';
+
+  @override
+  String get recentConflicts => 'Changes that met';
+
+  @override
+  String get closeWord => 'Close';
+
+  @override
+  String get fieldTitle => 'title';
+
+  @override
+  String get fieldStage => 'stage';
+
+  @override
+  String get fieldLink => 'link';
+
+  @override
+  String get fieldAbout => 'description';
+
+  @override
+  String get fieldClient => 'client name';
+
+  @override
+  String get fieldCompany => 'company';
+
+  @override
+  String get fieldEmail => 'email';
+
+  @override
+  String get fieldPhone => 'phone';
+
+  @override
+  String get fieldBudget => 'budget';
+
+  @override
+  String get fieldDeadline => 'deadline';
+
+  @override
+  String get fieldOther => 'details';
+
+  @override
+  String get notLoadedTitle => 'Your leads are not on this device yet';
+
+  @override
+  String get notLoadedText =>
+      'Connect once to load your workspace. You can already add a lead.';
 }

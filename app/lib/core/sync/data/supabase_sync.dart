@@ -1,9 +1,11 @@
+import 'dart:async';
+
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:tapish/core/server/supabase_call.dart';
 import 'package:tapish/core/sync/domain/sync_server.dart';
 
-/// Sync with a Supabase project, through the two functions of
-/// supabase/migrations/20261225000002_sync.sql.
+/// Sync with a Supabase project, through the functions and the
+/// sign to other devices in supabase/migrations.
 class SupabaseSync implements SyncServer {
   SupabaseSync(this._client);
 
@@ -48,4 +50,31 @@ class SupabaseSync implements SyncServer {
       ),
     ),
   );
+
+  @override
+  Stream<void> changes(String workspaceId) {
+    late final RealtimeChannel channel;
+    late final StreamController<void> signs;
+    void tell() {
+      if (!signs.isClosed) signs.add(null);
+    }
+
+    signs = StreamController<void>(
+      onListen: () => channel =
+          _client.channel(
+              'workspace:$workspaceId',
+              opts: const RealtimeChannelConfig(private: true),
+            )
+            ..onBroadcast(event: 'changed', callback: (_) => tell())
+            // After a gap, something may have been missed.
+            ..subscribe((status, _) {
+              if (status == RealtimeSubscribeStatus.subscribed) tell();
+            }),
+      onCancel: () async {
+        unawaited(signs.close());
+        await _client.removeChannel(channel);
+      },
+    );
+    return signs.stream;
+  }
 }

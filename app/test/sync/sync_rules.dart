@@ -165,6 +165,54 @@ void syncRules(Future<Device> Function({bool second}) connect) {
     expect(await ana.field('title'), 'Three');
     expect(await conflictsOf(ana), 0);
   });
+
+  test('each of two people gets a notice and closes only their own', () async {
+    final ana = await connect();
+    final mia = await connect(second: true);
+    final id = await ana.addLead('One');
+    await ana.engine.sync();
+    await mia.engine.sync();
+    await ana.edit(id, {'title': 'Two'});
+    await mia.edit(id, {'title': 'Three'});
+    await ana.engine.sync();
+    await mia.engine.sync();
+    await ana.engine.sync();
+    final notice = (await ana.store.watchConflicts(ana.workspace).first).single;
+    expect(notice.title, 'Three');
+    expect(notice.fields['lost_value'], 'Two');
+    expect(notice.fields['kept_value'], 'Three');
+    expect(notice.fields['lost_at'], isNotNull);
+    await ana.store.updateRecord(SyncTable.conflicts, notice.id, {
+      'closed_at': '2026-12-25T10:00:00Z',
+    });
+    // Closing is no work that could be lost.
+    expect(await ana.store.countUnsent(ana.workspace), 0);
+    await ana.engine.sync();
+    expect(await ana.outbox(), isEmpty);
+    final hers = await mia.store.watchConflicts(mia.workspace).first;
+    expect(hers.single.id, isNot(notice.id));
+    expect(hers.single.fields['closed_at'], isNull);
+  });
+
+  test(
+    'two devices of one person give one notice, also for a budget',
+    () async {
+      final phone = await connect();
+      final laptop = await connect();
+      final id = await phone.addLead('One');
+      await phone.engine.sync();
+      await laptop.engine.sync();
+      await phone.edit(id, {'value_minor': 100, 'value_currency': 'USD'});
+      await laptop.edit(id, {'value_minor': 200, 'value_currency': 'EUR'});
+      await phone.engine.sync();
+      await laptop.engine.sync();
+      await phone.engine.sync();
+      final notice =
+          (await phone.store.watchConflicts(phone.workspace).first).single;
+      expect(notice.fields['field'], 'value');
+      expect(notice.fields['lost_value'], {'minor': 100, 'currency': 'USD'});
+    },
+  );
 }
 
 /// How many conflicts the server recorded. Set by each test file.

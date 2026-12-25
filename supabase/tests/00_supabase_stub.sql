@@ -12,3 +12,12 @@ grant usage on schema auth, public to anon, authenticated, service_role;
 grant execute on function auth.uid() to anon, authenticated, service_role;
 alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
 alter default privileges in schema public grant all on functions to anon, authenticated, service_role;
+create schema realtime;
+create table realtime.messages (topic text not null, extension text not null, payload jsonb, event text, private boolean);
+alter table realtime.messages enable row level security;
+create function realtime.topic() returns text language sql stable
+as $$ select nullif(current_setting('realtime.topic', true), '')::text $$;
+create function realtime.send(payload jsonb, event text, topic text, private boolean default true) returns void language sql
+as $$ insert into realtime.messages values (topic, 'broadcast', payload, event, private) $$;
+grant usage on schema realtime to anon, authenticated, service_role;
+grant select on realtime.messages to anon, authenticated;

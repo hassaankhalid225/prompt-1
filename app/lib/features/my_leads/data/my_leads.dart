@@ -20,6 +20,15 @@ final StreamProvider<List<MyLead>> myLeadsProvider =
           );
     });
 
+/// Whether the leads of the workspace have been on this device once.
+final StreamProvider<bool> leadsLoadedProvider =
+    StreamProvider.autoDispose<bool>((ref) {
+      final device = ref.watch(deviceProvider);
+      return device == null
+          ? const Stream.empty()
+          : device.store.watchLoaded(device.workspaceId, SyncTable.leads);
+    });
+
 /// The notes of one lead, newest first.
 final StreamProviderFamily<List<LeadNote>, String> leadNotesProvider =
     StreamProvider.autoDispose.family<List<LeadNote>, String>((ref, leadId) {

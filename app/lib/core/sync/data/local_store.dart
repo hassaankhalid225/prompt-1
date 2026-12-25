@@ -83,6 +83,25 @@ class WaitingChange {
   final String title;
 }
 
+/// A conflict notice with the record it is about.
+class LocalConflict {
+  const LocalConflict({
+    required this.id,
+    required this.fields,
+    required this.record,
+    required this.title,
+  });
+
+  final String id;
+  final Map<String, Object?> fields;
+
+  /// As it is now, also when it is deleted. Null when it is not on the device.
+  final Map<String, Object?>? record;
+
+  /// The title of the lead.
+  final String title;
+}
+
 /// How much is still to be sent.
 class OutboxCount {
   const OutboxCount({required this.waiting, required this.problems});
@@ -135,7 +154,7 @@ class LocalStore extends _$LocalStore {
       customSelect(
         'select count(*) as all_of_them, '
         'count(*) filter (where refusal is not null or tries >= $triesForProblem) as problems '
-        'from outbox where workspace_id = ?',
+        "from outbox where workspace_id = ? and kind <> 'conflicts'",
         variables: [Variable(workspaceId)],
         readsFrom: {outbox},
       ).watchSingle().map((row) {
@@ -154,9 +173,16 @@ class LocalStore extends _$LocalStore {
           .watch();
 
   /// How many changes have not been sent.
-  Future<int> countUnsent(String workspaceId) async => (await (select(
-    outbox,
-  )..where((entry) => entry.workspaceId.equals(workspaceId))).get()).length;
+  Future<int> countUnsent(String workspaceId) async =>
+      (await (select(outbox)..where(
+                (entry) => entry.workspaceId.equals(workspaceId) & _byPerson,
+              ))
+              .get())
+          .length;
+
+  /// Closing a notice is sent too, but it is no work that could be lost.
+  Expression<bool> get _byPerson =>
+      outbox.kind.equalsValue(SyncTable.conflicts).not();
 
   /// Everything not sent, with the title of the lead each change is about.
   Stream<List<WaitingChange>> watchChanges(String workspaceId) =>
@@ -171,7 +197,7 @@ class LocalStore extends _$LocalStore {
         "), '') as lead_title "
         'from outbox o left join records r '
         'on r.kind = o.kind and r.id = o.record_id '
-        'where o.workspace_id = ? order by o.seq',
+        "where o.workspace_id = ? and o.kind <> 'conflicts' order by o.seq",
         variables: [Variable(workspaceId)],
         readsFrom: {outbox, records},
       ).watch().asyncMap(
@@ -180,6 +206,45 @@ class LocalStore extends _$LocalStore {
             WaitingChange(await outbox.mapFromRow(row), row.read('lead_title')),
         ],
       );
+
+  /// The conflict notices, newest first.
+  Stream<List<LocalConflict>> watchConflicts(String workspaceId) =>
+      customSelect(
+        'select c.id, c.shown, r.shown as record, '
+        r"coalesce(json_extract(r.shown, '$.title'), "
+        r"(select json_extract(l.shown, '$.title') from records l "
+        r"where l.kind = 'leads' and l.id = json_extract(r.shown, '$.lead_id') "
+        "), '') as title from records c left join records r "
+        r"on r.kind = json_extract(c.shown, '$.record_table') "
+        r"and r.id = json_extract(c.shown, '$.record_id') "
+        "where c.workspace_id = ? and c.kind = 'conflicts' "
+        r"order by json_extract(c.shown, '$.created_at') desc",
+        variables: [Variable(workspaceId)],
+        readsFrom: {records},
+      ).watch().map(
+        (rows) => [
+          for (final row in rows)
+            LocalConflict(
+              id: row.read('id'),
+              fields: _decode(row.read('shown')),
+              record: switch (row.readNullable<String>('record')) {
+                final record? => _decode(record),
+                null => null,
+              },
+              title: row.read('title'),
+            ),
+        ],
+      );
+
+  /// Whether every record of a table has been on this device once. Before
+  /// that, an empty list does not mean that there is nothing.
+  Stream<bool> watchLoaded(String workspaceId, SyncTable table) =>
+      (select(positions)..where(
+            (p) =>
+                p.workspaceId.equals(workspaceId) & p.kind.equalsValue(table),
+          ))
+          .watchSingleOrNull()
+          .map((p) => p != null && p.since > 0);
 
   // Changing ---------------------------------------------------------------
 

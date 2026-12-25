@@ -12,6 +12,7 @@ import 'package:tapish/core/router/router.dart';
 import 'package:tapish/features/my_leads/data/my_leads.dart';
 import 'package:tapish/features/my_leads/domain/my_lead.dart';
 import 'package:tapish/features/my_leads/presentation/lead_notes.dart';
+import 'package:tapish/features/sync/presentation/conflicts.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
 
 /// "Waiting to sync", on a record that has not been sent.
@@ -194,6 +195,7 @@ class MyLeadDetail extends ConsumerWidget {
                         const WaitingTag(),
                       ],
                       const SizedBox(height: TapishSpace.s5),
+                      ConflictBanner(leadId: lead.id),
                       if (lead.marketplace case final name?) ...[
                         TapishBanner(
                           icon: TapishIcons.lock,

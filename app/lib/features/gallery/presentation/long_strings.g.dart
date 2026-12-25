@@ -661,4 +661,87 @@ class LongStrings extends StringsEn {
   String get previousMonth => lengthen(super.previousMonth);
   @override
   String get nextMonth => lengthen(super.nextMonth);
+  @override
+  String conflictTwoDevices(String what) =>
+      lengthen(super.conflictTwoDevices(what));
+  @override
+  String conflictLost(String name, String what) =>
+      lengthen(super.conflictLost(name, what));
+  @override
+  String conflictWon(String name, String what) =>
+      lengthen(super.conflictWon(name, what));
+  @override
+  String conflictField(String field, String title) =>
+      lengthen(super.conflictField(field, title));
+  @override
+  String conflictNote(String title) => lengthen(super.conflictNote(title));
+  @override
+  String get someone => lengthen(super.someone);
+  @override
+  String get someoneElse => lengthen(super.someoneElse);
+  @override
+  String conflictsOpen(int count) => lengthen(super.conflictsOpen(count));
+  @override
+  String get conflictView => lengthen(super.conflictView);
+  @override
+  String get restoreMine => lengthen(super.restoreMine);
+  @override
+  String restoreTheirs(String name) => lengthen(super.restoreTheirs(name));
+  @override
+  String get restoreEarlier => lengthen(super.restoreEarlier);
+  @override
+  String get restoreThis => lengthen(super.restoreThis);
+  @override
+  String get restored => lengthen(super.restored);
+  @override
+  String get restoreLead => lengthen(super.restoreLead);
+  @override
+  String get leadSinceDeleted => lengthen(super.leadSinceDeleted);
+  @override
+  String get conflictKept => lengthen(super.conflictKept);
+  @override
+  String get conflictReplaced => lengthen(super.conflictReplaced);
+  @override
+  String get conflictCurrent => lengthen(super.conflictCurrent);
+  @override
+  String conflictBy(String name, String time) =>
+      lengthen(super.conflictBy(name, time));
+  @override
+  String get you => lengthen(super.you);
+  @override
+  String get emptyValue => lengthen(super.emptyValue);
+  @override
+  String get addedWords => lengthen(super.addedWords);
+  @override
+  String get removedWords => lengthen(super.removedWords);
+  @override
+  String get recentConflicts => lengthen(super.recentConflicts);
+  @override
+  String get closeWord => lengthen(super.closeWord);
+  @override
+  String get fieldTitle => lengthen(super.fieldTitle);
+  @override
+  String get fieldStage => lengthen(super.fieldStage);
+  @override
+  String get fieldLink => lengthen(super.fieldLink);
+  @override
+  String get fieldAbout => lengthen(super.fieldAbout);
+  @override
+  String get fieldClient => lengthen(super.fieldClient);
+  @override
+  String get fieldCompany => lengthen(super.fieldCompany);
+  @override
+  String get fieldEmail => lengthen(super.fieldEmail);
+  @override
+  String get fieldPhone => lengthen(super.fieldPhone);
+  @override
+  String get fieldBudget => lengthen(super.fieldBudget);
+  @override
+  String get fieldDeadline => lengthen(super.fieldDeadline);
+  @override
+  String get fieldOther => lengthen(super.fieldOther);
+  @override
+  String get notLoadedTitle => lengthen(super.notLoadedTitle);
+  @override
+  String get notLoadedText => lengthen(super.notLoadedText);
 }
