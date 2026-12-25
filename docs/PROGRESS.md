@@ -99,9 +99,18 @@ emulator). Not tested: iOS, a real phone.
    - Not yet: a hosted Supabase project; sign-in on Android against a server; Google and
      Apple; two-step verification; the device database on Android (the emulator in CI runs the demo
      only).
+   - A sign-in that ran out keeps the changes on the device; another account cannot go on over
+     them (`left_behind.dart`). Checked in a browser on the local Supabase with an expired
+     token: sign-in screen, second account stopped, first account back, change on the server.
+   - SYNC-06 web notices (`web_notices.dart`): new version (checked in a browser), storage
+     cleared (widget test only), storage that is not kept and one tab only (no test: Chrome here
+     offers better storage).
 
-   Next, in this order: web notices (SYNC-06), a sign-in that ran out and
-   changes left by another account; then the screens that decision 60 moved to Phase 2.
+   Not built of SYNC-06: "You signed in as someone else in another tab", and a private window
+   whose storage works until it closes (browsers do not tell a page that it is private).
+
+   Next, in this order: another account in another tab; then the screens that decision 60
+   moved to Phase 2.
 
 Open: choose a daily exchange-rate feed in Phase 3 (a fixed table is used until then).
 
