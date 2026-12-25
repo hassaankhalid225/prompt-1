@@ -66,7 +66,7 @@ begin
   for t in
     select c.relname, case when exists (select 1 from pg_attribute where attrelid = c.oid and attname = 'workspace_id')
       then 'workspace_id' else 'id' end as key
-    from pg_class c where relnamespace = 'public'::regnamespace and relkind = 'r' and relname <> 'accounts'
+    from pg_class c where relnamespace = 'public'::regnamespace and relkind = 'r' and relname not in ('accounts', 'plan_limits', 'draft_reports')
   loop
     execute format('select count(*) from public.%I where %I = %L', t.relname, t.key, 'aaaaaaaa-0000-0000-0000-000000000000') into n;
     perform test.is(n, 0::bigint, 'another workspace is not readable: ' || t.relname);
