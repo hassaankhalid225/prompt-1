@@ -244,13 +244,18 @@ void main() {
     semantics.dispose();
   });
 
-  test('only the sign-in service can reach the network', () {
+  test('only the two server files can reach the network', () {
     final network = RegExp(
       'HttpClient|package:http|dart:html|WebSocket|package:dio|package:supabase',
     );
-    const allowed = 'lib/features/auth/data/supabase_auth.dart';
+    const allowed = {
+      'lib/features/auth/data/supabase_auth.dart',
+      'lib/core/server/supabase_rows.dart',
+      // Opens the project once, when the build has its address.
+      'lib/main.dart',
+    };
     for (final f in Directory('lib').listSync(recursive: true)) {
-      if (f is File && f.path.endsWith('.dart') && f.path != allowed) {
+      if (f is File && f.path.endsWith('.dart') && !allowed.contains(f.path)) {
         expect(network.hasMatch(f.readAsStringSync()), isFalse, reason: f.path);
       }
     }

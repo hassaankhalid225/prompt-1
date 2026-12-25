@@ -10,10 +10,13 @@ import 'package:tapish/app.dart';
 import 'package:tapish/core/design/theme.dart';
 import 'package:tapish/core/network/online.dart';
 import 'package:tapish/core/router/router.dart';
+import 'package:tapish/core/server/memory_rows.dart';
+import 'package:tapish/core/server/row_server.dart';
 import 'package:tapish/features/auth/domain/auth_service.dart';
 import 'package:tapish/features/auth/presentation/auth_controller.dart';
 import 'package:tapish/features/demo/data/demo_providers.dart';
 import 'package:tapish/features/demo/domain/workspace.dart';
+import 'package:tapish/features/workspace/presentation/workspace_controller.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
 
 Workspace readWorkspace() => Workspace.fromJson(
@@ -39,6 +42,7 @@ Future<ProviderContainer> openApp(
   FutureOr<Workspace> Function()? load,
   AuthService? auth,
   Stream<bool>? online,
+  RowServer? rows,
 }) async {
   setWindow(tester, width, height);
   tester.platformDispatcher
@@ -56,6 +60,12 @@ Future<ProviderContainer> openApp(
       ),
       workspaceProvider.overrideWith((ref) => (load ?? readWorkspace)()),
       authServiceProvider.overrideWithValue(auth),
+      rowServerProvider.overrideWithValue(
+        rows ?? MemoryRows(() => auth?.account?.id),
+      ),
+      devicePlaceProvider.overrideWith(
+        (ref) => (timeZone: 'Asia/Karachi', country: 'PK'),
+      ),
       onlineProvider.overrideWith((ref) => online ?? Stream.value(true)),
     ],
   );

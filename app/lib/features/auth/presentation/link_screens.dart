@@ -135,7 +135,7 @@ class _PasswordScreenState extends ConsumerState<PasswordScreen> {
             .resetPassword(token, _password.text);
       }
       TextInput.finishAutofillContext();
-      if (mounted) context.go(widget.next ?? Routes.account);
+      if (mounted) context.go(widget.next ?? Routes.home);
     } on AuthFailure catch (failure) {
       if (!mounted) return;
       setState(() {
@@ -189,7 +189,7 @@ class _PasswordScreenState extends ConsumerState<PasswordScreen> {
           onPressed: _save,
         ),
         if (first)
-          AuthLinks({s.skip: () => context.go(widget.next ?? Routes.account)}),
+          AuthLinks({s.skip: () => context.go(widget.next ?? Routes.home)}),
       ],
     );
   }

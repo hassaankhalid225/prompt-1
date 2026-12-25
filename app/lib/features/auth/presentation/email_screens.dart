@@ -136,7 +136,7 @@ class _EmailScreenState extends ConsumerState<EmailScreen> {
           .read(signInFlowProvider.notifier)
           .signInWithPassword(email, _password.text);
       TextInput.finishAutofillContext();
-      if (mounted) context.go(widget.next ?? Routes.account);
+      if (mounted) context.go(widget.next ?? Routes.home);
     });
   }
 

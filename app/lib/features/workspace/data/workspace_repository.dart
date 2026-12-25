@@ -1,0 +1,182 @@
+import 'package:tapish/core/server/row_server.dart';
+import 'package:tapish/core/sync/domain/sync_server.dart';
+import 'package:tapish/features/auth/domain/auth_service.dart';
+import 'package:tapish/features/workspace/domain/my_workspace.dart';
+import 'package:uuid/uuid.dart';
+
+/// Where the device is, as far as it says.
+typedef DevicePlace = ({String timeZone, String? country});
+
+/// Opens the workspace of a person and makes it at their first sign-in.
+class WorkspaceRepository {
+  const WorkspaceRepository(this._server);
+
+  final RowServer _server;
+
+  static const _uuid = Uuid();
+
+  Future<MyWorkspace> open(Account account, DevicePlace place) async {
+    final accountRow = (await _server.read(
+      'accounts',
+      where: {'id': account.id},
+    )).firstOrNull;
+    // The account was deleted while this device was still signed in.
+    if (accountRow == null) throw const SignInNeeded();
+    final accountName = accountRow['name']! as String;
+    final id =
+        await _joined(account) ?? await _create(account, accountName, place);
+    final own = {'workspace_id': id};
+    final [workspaces, entitlements, setup, goals, facts, samples] = await (
+      _server.read('workspaces', where: {'id': id}),
+      _server.read('entitlements', where: own),
+      _server.read('onboarding', where: own),
+      _server.read('goals', where: own),
+      _server.read('profile_facts', where: own),
+      _server.read('writing_samples', where: {...own, 'is_default': true}),
+    ).wait.then((all) => [all.$1, all.$2, all.$3, all.$4, all.$5, all.$6]);
+    // Access can end between the two reads.
+    if (workspaces.isEmpty) throw const AccessEnded();
+    final kinds = FactKind.values.asNameMap();
+    final held =
+        [
+          for (final row in facts)
+            if (row['deleted_at'] == null &&
+                (row['state'] ?? 'confirmed') == 'confirmed' &&
+                kinds.containsKey(row['kind']))
+              row,
+        ]..sort((a, b) {
+          final order = (a['position']! as int).compareTo(
+            b['position']! as int,
+          );
+          // Ids made one after the other sort in that order.
+          return order != 0
+              ? order
+              : (a['id']! as String).compareTo(b['id']! as String);
+        });
+    final sample = samples
+        .where((row) => row['deleted_at'] == null)
+        .firstOrNull;
+    return MyWorkspace(
+      accountName: accountName,
+      workspace: workspaces.single,
+      trialEndsAt: DateTime.parse(
+        entitlements.single['trial_ends_at']! as String,
+      ),
+      setup: setup.single,
+      goals: goals.single,
+      facts: [
+        for (final row in held)
+          Fact(
+            row['id']! as String,
+            kinds[row['kind']]!,
+            row['fields']! as Map<String, Object?>,
+          ),
+      ],
+      sample: sample == null
+          ? null
+          : (id: sample['id']! as String, body: sample['body']! as String),
+    );
+  }
+
+  /// The workspace this person joined first. A list to switch between comes
+  /// with teams.
+  Future<String?> _joined(Account account) async {
+    final rows = await _server.read(
+      'memberships',
+      where: {'account_id': account.id, 'state': 'active'},
+    );
+    rows.sort(
+      (a, b) =>
+          (a['joined_at']! as String).compareTo(b['joined_at']! as String),
+    );
+    return rows.firstOrNull?['workspace_id'] as String?;
+  }
+
+  Future<String> _create(
+    Account account,
+    String accountName,
+    DevicePlace place,
+  ) async {
+    // Always the same id for a person, so two devices that sign in for the
+    // first time together make one workspace, not two.
+    final id = _uuid.v5(account.id, 'first workspace');
+    Future<void> create(String timeZone) => _server.createWorkspace(
+      id: id,
+      name: WorkspaceName.startingFrom(accountName, account.email),
+      timeZone: timeZone,
+      country: place.country,
+    );
+    try {
+      await create(place.timeZone);
+    } on ValueRefused {
+      // A zone the server does not know. The person can change it later.
+      await create('UTC');
+    }
+    return id;
+  }
+
+  // Saving -----------------------------------------------------------------
+
+  Future<void> saveAccount(String id, Map<String, Object?> fields) =>
+      _server.update('accounts', where: {'id': id}, fields: fields);
+
+  Future<void> saveWorkspace(String id, Map<String, Object?> fields) =>
+      _server.update('workspaces', where: {'id': id}, fields: fields);
+
+  Future<void> saveSetup(String id, Map<String, Object?> fields) =>
+      _server.update('onboarding', where: {'workspace_id': id}, fields: fields);
+
+  Future<void> saveGoals(String id, Map<String, Object?> fields) =>
+      _server.update('goals', where: {'workspace_id': id}, fields: fields);
+
+  Future<Fact> addFact(
+    String workspaceId,
+    FactKind kind,
+    Map<String, Object?> fields,
+    int position,
+  ) async {
+    final id = _uuid.v7();
+    await _server.insert('profile_facts', {
+      'id': id,
+      'workspace_id': workspaceId,
+      'kind': kind.name,
+      'fields': fields,
+      'use_in_proposals': kind.useInProposals,
+      'position': position,
+    });
+    return Fact(id, kind, fields);
+  }
+
+  Future<void> saveFact(String id, Map<String, Object?> fields) => _server
+      .update('profile_facts', where: {'id': id}, fields: {'fields': fields});
+
+  Future<void> removeFact(String id, {required bool removed}) => _server.update(
+    'profile_facts',
+    where: {'id': id},
+    fields: {'deleted_at': removed ? _now() : null},
+  );
+
+  Future<({String id, String body})> addSample(
+    String workspaceId,
+    String name,
+    String body,
+  ) async {
+    final id = _uuid.v7();
+    await _server.insert('writing_samples', {
+      'id': id,
+      'workspace_id': workspaceId,
+      'name': name,
+      'body': body,
+      'is_default': true,
+    });
+    return (id: id, body: body);
+  }
+
+  Future<void> saveSample(String id, String? body) => _server.update(
+    'writing_samples',
+    where: {'id': id},
+    fields: body == null ? {'deleted_at': _now()} : {'body': body},
+  );
+
+  static String _now() => DateTime.now().toUtc().toIso8601String();
+}

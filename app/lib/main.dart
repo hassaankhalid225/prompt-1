@@ -4,13 +4,18 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_web_plugins/url_strategy.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show Supabase;
 import 'package:tapish/app.dart';
 import 'package:tapish/core/errors/error_reporter.dart';
+import 'package:tapish/core/server/memory_rows.dart';
+import 'package:tapish/core/server/row_server.dart';
+import 'package:tapish/core/server/supabase_rows.dart';
 import 'package:tapish/features/auth/data/sample_auth.dart';
 import 'package:tapish/features/auth/data/supabase_auth.dart';
 import 'package:tapish/features/auth/domain/auth_service.dart';
 import 'package:tapish/features/auth/presentation/auth_controller.dart';
 import 'package:tapish/features/demo/data/demo_providers.dart';
+import 'package:tapish/features/workspace/presentation/workspace_controller.dart';
 
 /// The project's address and its publishable key. Both are public by design;
 /// row-level security protects the data. Without them the app has the demo
@@ -21,11 +26,15 @@ const _key = String.fromEnvironment('SUPABASE_PUBLISHABLE_KEY');
 /// For developers and testers: sign-in that works without a server.
 const _sample = bool.fromEnvironment('SAMPLE_ACCOUNTS');
 
-Future<AuthService?> _connect() async {
+/// Sign-in and the rows behind it, or nothing in a build without a server.
+Future<(AuthService, RowServer)?> _connect() async {
   if (_url.isNotEmpty && _key.isNotEmpty) {
-    return await SupabaseAuth.connect(url: _url, publishableKey: _key);
+    final auth = await SupabaseAuth.connect(url: _url, publishableKey: _key);
+    return (auth, SupabaseRows(Supabase.instance.client));
   }
-  return _sample ? SampleAuth() : null;
+  if (!_sample) return null;
+  final auth = SampleAuth();
+  return (auth, MemoryRows(() => auth.account?.id));
 }
 
 Future<void> main() async {
@@ -49,7 +58,7 @@ Future<void> main() async {
     }
   });
   final preferences = await SharedPreferences.getInstance();
-  final auth = await _connect();
+  final server = await _connect();
   runApp(
     ProviderScope(
       // A failed read is shown with a "Try again" button, not retried in the
@@ -57,7 +66,8 @@ Future<void> main() async {
       retry: (_, _) => null,
       overrides: [
         preferencesProvider.overrideWithValue(preferences),
-        authServiceProvider.overrideWithValue(auth),
+        authServiceProvider.overrideWithValue(server?.$1),
+        rowServerProvider.overrideWithValue(server?.$2),
       ],
       child: const TapishApp(),
     ),

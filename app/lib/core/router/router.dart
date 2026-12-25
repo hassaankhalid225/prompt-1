@@ -12,11 +12,16 @@ import 'package:tapish/features/auth/presentation/link_screens.dart';
 import 'package:tapish/features/gallery/presentation/gallery_screen.dart';
 import 'package:tapish/features/gallery/presentation/text_page.dart';
 import 'package:tapish/features/leads/presentation/leads_screen.dart';
+import 'package:tapish/features/onboarding/presentation/about_you_screen.dart';
+import 'package:tapish/features/onboarding/presentation/origins_screen.dart';
+import 'package:tapish/features/onboarding/presentation/rates_screen.dart';
 import 'package:tapish/features/pipeline/presentation/pipeline_screen.dart';
 import 'package:tapish/features/shell/presentation/not_found_screen.dart';
 import 'package:tapish/features/shell/presentation/shell.dart';
 import 'package:tapish/features/today/presentation/today_screen.dart';
 import 'package:tapish/features/welcome/presentation/welcome_screen.dart';
+import 'package:tapish/features/workspace/domain/my_workspace.dart';
+import 'package:tapish/features/workspace/presentation/home_screen.dart';
 
 /// The component gallery is for developers and testers. A release build has it
 /// only when it is built with --dart-define=GALLERY=true.
@@ -39,6 +44,9 @@ abstract final class Routes {
   static const link = '/auth/link';
   static const account = '/settings/account';
 
+  /// Where signing in leads: it decides what comes next.
+  static const home = '/home';
+
   /// Screens for a person who is not signed in.
   static const Set<String> _signedOutOnly = {
     createAccount,
@@ -48,11 +56,22 @@ abstract final class Routes {
     link,
   };
 
+  static String setup(SetupStep step) => switch (step) {
+    SetupStep.aboutYou => '/onboarding/skills',
+    SetupStep.rates => '/onboarding/rates',
+    SetupStep.origins => '/onboarding/sources',
+  };
+
+  static bool _needsAccount(String path) =>
+      path == home ||
+      path.startsWith('/settings/') ||
+      path.startsWith('/onboarding/');
+
   static String withNext(String path, String? next) =>
       next == null ? path : '$path?next=${Uri.encodeQueryComponent(next)}';
 
   static String after(AfterSignIn step, String? next) => switch (step) {
-    AfterSignIn.goOn => next ?? account,
+    AfterSignIn.goOn => next ?? home,
     AfterSignIn.choosePassword => withNext(setPassword, next),
   };
 
@@ -70,18 +89,18 @@ String? _guard(Ref ref, Uri uri) {
   final forAccounts =
       Routes._signedOutOnly.contains(path) ||
       path == Routes.setPassword ||
-      path.startsWith('/settings/');
+      Routes._needsAccount(path);
   if (!withAccounts) {
     return path == '/' || forAccounts ? Routes.welcome : null;
   }
   if (path == '/') {
-    if (signedIn) return Routes.account;
+    if (signedIn) return Routes.home;
     if (flow.waiting) return Routes.checkEmail;
     return flow.signedInBefore ? Routes.signIn : Routes.welcome;
   }
   if (signedIn) {
     return path == Routes.welcome || Routes._signedOutOnly.contains(path)
-        ? next ?? Routes.account
+        ? next ?? Routes.home
         : null;
   }
   if (path == Routes.checkEmail && !flow.waiting) {
@@ -90,9 +109,10 @@ String? _guard(Ref ref, Uri uri) {
   if (path == Routes.setPassword && !uri.queryParameters.containsKey('token')) {
     return Routes.signIn;
   }
-  return path.startsWith('/settings/')
-      ? Routes.withNext(Routes.signIn, '$uri')
-      : null;
+  if (!Routes._needsAccount(path)) return null;
+  return path == Routes.home
+      ? Routes.signIn
+      : Routes.withNext(Routes.signIn, '$uri');
 }
 
 final routerProvider = Provider<GoRouter>((ref) {
@@ -173,6 +193,19 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: Routes.account,
         pageBuilder: (_, state) => _page(state.pageKey, const AccountScreen()),
       ),
+      GoRoute(
+        path: Routes.home,
+        pageBuilder: (_, state) => _page(state.pageKey, const HomeScreen()),
+      ),
+      for (final step in SetupStep.values)
+        GoRoute(
+          path: Routes.setup(step),
+          pageBuilder: (_, state) => _page(state.pageKey, switch (step) {
+            SetupStep.aboutYou => const AboutYouScreen(),
+            SetupStep.rates => const RatesScreen(),
+            SetupStep.origins => const OriginsScreen(),
+          }),
+        ),
       GoRoute(
         path: Routes.welcome,
         pageBuilder: (_, state) => _page(state.pageKey, const WelcomeScreen()),

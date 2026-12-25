@@ -479,3 +479,88 @@ class WordChip extends StatelessWidget {
     );
   }
 }
+
+/// A choice in a group of chips. With [removes] it is an entry that a tap
+/// takes out; with [adds] it is a suggestion that a tap adds.
+class PickChip extends StatelessWidget {
+  const PickChip({
+    required this.text,
+    required this.onPressed,
+    super.key,
+    this.selected,
+    this.adds = false,
+    this.removes = false,
+    this.spoken,
+  });
+
+  final String text;
+  final VoidCallback? onPressed;
+  final bool? selected;
+  final bool adds;
+  final bool removes;
+
+  /// Read in place of [text].
+  final String? spoken;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final on = (selected ?? false) || removes;
+    return Pressable(
+      onPressed: onPressed,
+      selected: selected,
+      label: spoken,
+      excludeChild: spoken != null,
+      radius: TapishRadius.full,
+      builder: (context, s) {
+        final ink = s.disabled ? c.inkDisabled : c.ink;
+        final icon = removes
+            ? TapishIcons.close
+            : adds
+            ? TapishIcons.plus
+            : on
+            ? TapishIcons.check
+            : null;
+        return Container(
+          constraints: const BoxConstraints(minHeight: TapishSize.controlMd),
+          padding: const EdgeInsets.symmetric(
+            horizontal: TapishSpace.s3,
+            vertical: TapishSpace.s1h,
+          ),
+          decoration: BoxDecoration(
+            color: Color.alphaBlend(
+              stateLayer(c, s),
+              on ? c.selectedWash : c.surfaceRaised,
+            ),
+            border: Border.all(
+              color: s.disabled
+                  ? c.disabledRule
+                  : on
+                  ? c.ink
+                  : c.ruleStrong,
+            ),
+            borderRadius: BorderRadius.circular(TapishRadius.xl),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            spacing: TapishSpace.s1h,
+            children: [
+              if (icon != null && !removes)
+                TapishIcon(icon, size: TapishSize.iconSm, color: ink),
+              Flexible(
+                child: Text(
+                  text,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TapishType.label.copyWith(color: ink),
+                ),
+              ),
+              if (removes)
+                TapishIcon(icon!, size: TapishSize.iconSm, color: ink),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}

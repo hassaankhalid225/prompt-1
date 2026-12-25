@@ -53,6 +53,8 @@ void main() {
     // The sixth digit signs in without a button. Spaces are allowed.
     await tester.enterText(field('Code'), '246 810');
     await tester.pumpAndSettle();
+    expect(pathOf(app), '/onboarding/skills');
+    await press(tester, 'Skip setup');
     expect(pathOf(app), '/settings/account');
     expect(find.text('You are signed in as ana@example.com.'), findsOne);
     await press(tester, 'Sign out');
@@ -93,7 +95,7 @@ void main() {
     expect(find.textContaining('has appeared in a data leak'), findsOne);
     await tester.enterText(field('New password'), 'a better password');
     await press(tester, 'Save password');
-    expect(pathOf(app), '/settings/account');
+    expect(pathOf(app), '/onboarding/skills');
     await auth.signOut();
     await auth.signInWithPassword('ana@example.com', 'a better password');
   });
@@ -108,7 +110,7 @@ void main() {
     expect(pathOf(app), '/check-email');
     await tester.enterText(field('Code'), SampleAuth.code);
     await tester.pumpAndSettle();
-    expect(pathOf(app), '/settings/account');
+    expect(pathOf(app), '/onboarding/skills');
     await auth.signOut();
     await auth.signInWithPassword('ana@example.com', 'the old password');
   });
@@ -217,7 +219,7 @@ void main() {
       auth: auth,
     );
     await press(tester, 'Continue');
-    expect(pathOf(app), '/settings/account');
+    expect(pathOf(app), '/onboarding/skills');
   });
 
   testWidgets('a forgotten password is set with the emailed link', (
@@ -247,7 +249,7 @@ void main() {
     expect(auth.account, isNull);
     await tester.enterText(field('New password'), 'the new password');
     await press(tester, 'Save and sign in');
-    expect(pathOf(app), '/settings/account');
+    expect(pathOf(app), '/onboarding/skills');
     await auth.signOut();
     await auth.signInWithPassword('ana@example.com', 'the new password');
   });
@@ -256,17 +258,17 @@ void main() {
     tester,
   ) async {
     auth = await withAccount('ana@example.com', password: 'a long password');
-    final app = await openApp(tester, '/settings/account', auth: auth);
+    final app = await openApp(tester, '/onboarding/skills', auth: auth);
     expect(pathOf(app), '/sign-in');
     expect(find.text('Sign in to open that page.'), findsOne);
     await tester.enterText(field('Email'), 'ana@example.com');
     await tester.enterText(field('Password'), 'a long password');
     await press(tester, 'Sign in');
-    expect(pathOf(app), '/settings/account');
+    expect(pathOf(app), '/onboarding/skills');
     // Someone who is signed in has no use for the sign-in screens.
     app.read(routerProvider).go('/create-account');
     await tester.pumpAndSettle();
-    expect(pathOf(app), '/settings/account');
+    expect(pathOf(app), '/onboarding/skills');
   });
 
   testWidgets('offline, only the sample data can be opened', (tester) async {
@@ -295,7 +297,7 @@ void main() {
   testWidgets('a build without a server has no sign-in screens', (
     tester,
   ) async {
-    for (final path in ['/sign-in', '/create-account', '/settings/account']) {
+    for (final path in ['/sign-in', '/create-account', '/onboarding/skills']) {
       final app = await openApp(tester, path);
       expect(pathOf(app), '/welcome');
       expect(find.textContaining('sample data only'), findsOne);

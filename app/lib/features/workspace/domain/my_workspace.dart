@@ -1,0 +1,174 @@
+import 'package:flutter/foundation.dart';
+import 'package:tapish/core/format/formats.dart';
+
+/// The groups of the profile that onboarding fills. The names are the ones of
+/// the database.
+enum FactKind {
+  role('yes'),
+  skill('yes', most: 50, longest: 40),
+  service('yes', most: 20, longest: 60),
+  sampleWork('yes', most: 30, longest: 500),
+  hourlyRate('ask'),
+  minimumProject('ask'),
+  capacity('private');
+
+  const FactKind(this.useInProposals, {this.most = 1, this.longest = 80});
+
+  /// Where "Use in proposals" starts.
+  final String useInProposals;
+
+  /// How many a workspace can hold.
+  final int most;
+
+  /// Characters in its name, or in its address.
+  final int longest;
+}
+
+/// One entry of the profile.
+@immutable
+class Fact {
+  const Fact(this.id, this.kind, this.fields);
+
+  final String id;
+  final FactKind kind;
+  final Map<String, Object?> fields;
+
+  String get name => fields['name'] as String? ?? '';
+  Money get amount =>
+      Money(fields['minor']! as int, fields['currency']! as String);
+}
+
+enum SetupStep {
+  aboutYou('about_you'),
+  rates('rates'),
+  origins('origins');
+
+  const SetupStep(this.column);
+
+  final String column;
+}
+
+/// The workspace of the signed-in person with its profile, as the server has
+/// it.
+@immutable
+class MyWorkspace {
+  const MyWorkspace({
+    required this.accountName,
+    required this.workspace,
+    required this.trialEndsAt,
+    required this.setup,
+    required this.goals,
+    required this.facts,
+    required this.sample,
+  });
+
+  final String accountName;
+  final Map<String, Object?> workspace;
+  final DateTime trialEndsAt;
+  final Map<String, Object?> setup;
+  final Map<String, Object?> goals;
+
+  /// In the order of the profile.
+  final List<Fact> facts;
+
+  /// The writing sample that drafts use by default.
+  final ({String id, String body})? sample;
+
+  String get id => workspace['id']! as String;
+  String get name => workspace['name']! as String;
+  bool get withTeam => workspace['works_with_team']! as bool;
+  String get currency => workspace['currency']! as String;
+  List<String> get origins =>
+      (workspace['lead_origins']! as List<Object?>).cast<String>();
+
+  Fact? fact(FactKind kind) => facts.where((f) => f.kind == kind).firstOrNull;
+  List<Fact> all(FactKind kind) => [
+    for (final fact in facts)
+      if (fact.kind == kind) fact,
+  ];
+
+  Money? get incomeGoal {
+    final minor = goals['income_minor'] as int?;
+    return minor == null
+        ? null
+        : Money(minor, goals['income_currency']! as String);
+  }
+
+  int? get projectsGoal => goals['projects_per_month'] as int?;
+
+  /// Whole days, counting the one that has begun. Zero when it has ended.
+  int trialDaysLeft(DateTime now) {
+    final left = trialEndsAt.difference(now);
+    return left.isNegative
+        ? 0
+        : (left.inSeconds / Duration.secondsPerDay).ceil();
+  }
+
+  /// Done when the data says so, whichever screen it was entered on.
+  bool isDone(SetupStep step) => switch (step) {
+    SetupStep.aboutYou =>
+      fact(FactKind.role) != null && all(FactKind.skill).length >= 3,
+    SetupStep.rates =>
+      fact(FactKind.minimumProject) != null ||
+          fact(FactKind.hourlyRate) != null,
+    SetupStep.origins => origins.isNotEmpty,
+  };
+
+  /// The step the person has reached, or null when setup does not open by
+  /// itself any more.
+  SetupStep? get openStep {
+    if (setup['setup_skipped_at'] != null || setup['finished_at'] != null) {
+      return null;
+    }
+    return SetupStep.values
+        .where((step) => setup[step.column] == 'waiting')
+        .firstOrNull;
+  }
+
+  /// The first step with something still to fill in.
+  SetupStep? get unfinishedStep =>
+      SetupStep.values.where((step) => !isDone(step)).firstOrNull;
+
+  MyWorkspace copyWith({
+    String? accountName,
+    Map<String, Object?>? workspace,
+    Map<String, Object?>? setup,
+    Map<String, Object?>? goals,
+    List<Fact>? facts,
+    ({String id, String body})? Function()? sample,
+  }) => MyWorkspace(
+    accountName: accountName ?? this.accountName,
+    workspace: {...this.workspace, ...?workspace},
+    trialEndsAt: trialEndsAt,
+    setup: {...this.setup, ...?setup},
+    goals: {...this.goals, ...?goals},
+    facts: facts ?? this.facts,
+    sample: sample == null ? this.sample : sample(),
+  );
+}
+
+/// The rules for the name of a workspace.
+abstract final class WorkspaceName {
+  static const longest = 80;
+  static final _refused = RegExp(r"[^\p{L}\p{N}\s.,&'()\-]", unicode: true);
+
+  static bool isAllowed(String name) =>
+      name.length >= 2 && name.length <= longest && !_refused.hasMatch(name);
+
+  /// The name a new workspace starts with: the person's name, or the part of
+  /// their email before the "@", without the signs a name cannot have.
+  static String startingFrom(String accountName, String email) {
+    for (final source in [accountName, email.split('@').first]) {
+      final clean = source
+          .replaceAll(_refused, ' ')
+          .replaceAll(RegExp(r'\s+'), ' ')
+          .trim();
+      if (clean.length >= 2) {
+        return clean.length <= longest
+            ? clean
+            : clean.substring(0, longest).trim();
+      }
+    }
+    return 'My workspace';
+  }
+}

@@ -183,6 +183,20 @@ class GallerySections extends StatelessWidget {
               ),
             ),
         ]),
+        GallerySection('Pick chip', [
+          for (final MapEntry(:key, :value) in _states.entries)
+            ForcedState(
+              state: value,
+              child: PickChip(
+                text: key,
+                selected: false,
+                onPressed: value.disabled ? null : _nothing,
+              ),
+            ),
+          const PickChip(text: 'Selected', selected: true, onPressed: _nothing),
+          const PickChip(text: 'Suggested', adds: true, onPressed: _nothing),
+          const PickChip(text: 'Added', removes: true, onPressed: _nothing),
+        ]),
         GallerySection('Menu row', [
           for (final MapEntry(:key, :value) in _states.entries)
             SizedBox(

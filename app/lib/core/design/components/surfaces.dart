@@ -402,7 +402,12 @@ Future<T?> showTapishDialog<T>(BuildContext context, WidgetBuilder builder) =>
     );
 
 /// A short message at the foot of the screen.
-void showTapishSnack(BuildContext context, String text) {
+void showTapishSnack(
+  BuildContext context,
+  String text, {
+  String? action,
+  VoidCallback? onAction,
+}) {
   final c = context.colors;
   ScaffoldMessenger.of(context)
     ..clearSnackBars()
@@ -418,6 +423,15 @@ void showTapishSnack(BuildContext context, String text) {
           text,
           style: TapishType.body.copyWith(color: c.onInverse),
         ),
+        persist: false,
+        duration: Duration(seconds: action == null ? 4 : 8),
+        action: action == null
+            ? null
+            : SnackBarAction(
+                label: action,
+                textColor: c.onInverse,
+                onPressed: onAction!,
+              ),
       ),
     );
 }

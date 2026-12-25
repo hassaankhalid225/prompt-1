@@ -158,3 +158,8 @@ class AccessEnded extends SyncFailure {
 class ServerTrouble extends SyncFailure {
   const ServerTrouble();
 }
+
+/// The server did not take a value. Trying the same again does not help.
+class ValueRefused extends ServerTrouble {
+  const ValueRefused();
+}

@@ -1061,6 +1061,444 @@ abstract class Strings {
   /// In en, this message translates to:
   /// **'Working…'**
   String get working;
+
+  /// Screen reader, after signing in.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening your workspace…'**
+  String get startLoading;
+
+  /// Error with a Try again button.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not load this. Check your connection and try again.'**
+  String get couldNotLoad;
+
+  /// Under a field.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not save your change. It is still here.'**
+  String get notSaved;
+
+  /// Under a field, after it was stored.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get saved;
+
+  /// Characters used in a field.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {limit}'**
+  String counter(String count, String limit);
+
+  /// After pasting a long text.
+  ///
+  /// In en, this message translates to:
+  /// **'This was longer than {limit} characters. The rest was left out.'**
+  String cutText(String limit);
+
+  /// Top of a setup step.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {n} of {all}'**
+  String stepOf(int n, int all);
+
+  /// Link.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip setup'**
+  String get skipSetup;
+
+  /// Button: the step before.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get back;
+
+  /// Title of setup step 1.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you do?'**
+  String get aboutTitle;
+
+  /// Field.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name'**
+  String get yourName;
+
+  /// Label over two choices.
+  ///
+  /// In en, this message translates to:
+  /// **'I work'**
+  String get iWork;
+
+  /// Choice.
+  ///
+  /// In en, this message translates to:
+  /// **'On my own'**
+  String get onMyOwn;
+
+  /// Choice.
+  ///
+  /// In en, this message translates to:
+  /// **'With a team'**
+  String get withTeam;
+
+  /// Field.
+  ///
+  /// In en, this message translates to:
+  /// **'Team or company name'**
+  String get teamName;
+
+  /// Under a workspace name that is not allowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Use 2 to 80 letters, digits, spaces and . , & \' - ( )'**
+  String get nameRules;
+
+  /// Field.
+  ///
+  /// In en, this message translates to:
+  /// **'Your role'**
+  String get yourRole;
+
+  /// Under the role field.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: Web developer'**
+  String get roleHint;
+
+  /// Heading over chips.
+  ///
+  /// In en, this message translates to:
+  /// **'Your skills'**
+  String get yourSkills;
+
+  /// Field.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a skill'**
+  String get addSkill;
+
+  /// Under the skills.
+  ///
+  /// In en, this message translates to:
+  /// **'Proposals only mention skills you list here. You can add levels and years later.'**
+  String get skillsHelp;
+
+  /// When there are no suggestions.
+  ///
+  /// In en, this message translates to:
+  /// **'Type your skills and press Enter.'**
+  String get typeSkills;
+
+  /// Under an add field.
+  ///
+  /// In en, this message translates to:
+  /// **'This is already in your list.'**
+  String get alreadyInList;
+
+  /// Under an add field.
+  ///
+  /// In en, this message translates to:
+  /// **'You have reached {limit}. Delete one to add another.'**
+  String listFull(int limit);
+
+  /// After removing a chip.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} removed.'**
+  String removed(String name);
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undo;
+
+  /// Screen reader: a chip.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}'**
+  String removeItem(String name);
+
+  /// Screen reader: a suggested chip.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {name}'**
+  String addItem(String name);
+
+  /// Opens a closed part.
+  ///
+  /// In en, this message translates to:
+  /// **'More about your work (optional)'**
+  String get moreAboutWork;
+
+  /// Heading over chips.
+  ///
+  /// In en, this message translates to:
+  /// **'What you sell'**
+  String get whatYouSell;
+
+  /// Field.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a service'**
+  String get addService;
+
+  /// Field.
+  ///
+  /// In en, this message translates to:
+  /// **'A link to your work'**
+  String get workLink;
+
+  /// Under a link field.
+  ///
+  /// In en, this message translates to:
+  /// **'This does not look like a web address.'**
+  String get linkInvalid;
+
+  /// Title of the first link, stored in the profile.
+  ///
+  /// In en, this message translates to:
+  /// **'My work'**
+  String get myWork;
+
+  /// Field.
+  ///
+  /// In en, this message translates to:
+  /// **'A sample of your writing'**
+  String get writingSample;
+
+  /// Under the writing sample.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste a short proposal or email you wrote yourself. Tapish copies the style, never the facts.'**
+  String get writingHelp;
+
+  /// Under the writing sample.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a little more: at least 50 characters.'**
+  String get sampleShort;
+
+  /// Name of the first writing sample, stored in the profile.
+  ///
+  /// In en, this message translates to:
+  /// **'My style'**
+  String get myStyle;
+
+  /// Title of setup step 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Your rates'**
+  String get ratesTitle;
+
+  /// Under the title.
+  ///
+  /// In en, this message translates to:
+  /// **'Tapish uses these to score leads. A job below your minimum loses points. Clients never see them unless you choose to show them.'**
+  String get ratesText;
+
+  /// Label over chips.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get currency;
+
+  /// Chip: opens the full list.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get more;
+
+  /// Field.
+  ///
+  /// In en, this message translates to:
+  /// **'Search currencies'**
+  String get searchCurrencies;
+
+  /// Empty search.
+  ///
+  /// In en, this message translates to:
+  /// **'No currency matches.'**
+  String get noCurrency;
+
+  /// A row in the list of currencies.
+  ///
+  /// In en, this message translates to:
+  /// **'{code} · {name}'**
+  String currencyRow(String code, String name);
+
+  /// After changing the currency.
+  ///
+  /// In en, this message translates to:
+  /// **'The amounts were not converted. Check them.'**
+  String get notConverted;
+
+  /// Field.
+  ///
+  /// In en, this message translates to:
+  /// **'Smallest project you would take'**
+  String get minimumProject;
+
+  /// Field.
+  ///
+  /// In en, this message translates to:
+  /// **'Your hourly rate'**
+  String get hourlyRate;
+
+  /// Field.
+  ///
+  /// In en, this message translates to:
+  /// **'Hours a week you can give to new work'**
+  String get weeklyHours;
+
+  /// Under a number field.
+  ///
+  /// In en, this message translates to:
+  /// **'For example {value}'**
+  String forExample(String value);
+
+  /// Heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Your goals (optional)'**
+  String get goalsTitle;
+
+  /// Under the heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Only people in your workspace see these. They never change a score and never appear in a proposal.'**
+  String get goalsText;
+
+  /// Field.
+  ///
+  /// In en, this message translates to:
+  /// **'Income you are aiming for each month'**
+  String get incomeGoal;
+
+  /// Field.
+  ///
+  /// In en, this message translates to:
+  /// **'Projects you want to win each month'**
+  String get projectsGoal;
+
+  /// Under an amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the amount as a number, for example {example}.'**
+  String amountNotNumber(String example);
+
+  /// Under an amount.
+  ///
+  /// In en, this message translates to:
+  /// **'{currency} has {n} decimal places.'**
+  String amountDecimals(String currency, int n);
+
+  /// Under an amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount above zero, or leave this empty.'**
+  String get amountPositive;
+
+  /// Under an amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter {most} or less.'**
+  String amountTooLarge(String most);
+
+  /// Under a number.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number from 1 to {max}.'**
+  String numberRange(String max);
+
+  /// Under a number.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number from 1 to {max}, or leave this empty.'**
+  String numberRangeOrEmpty(String max);
+
+  /// Title of setup step 3.
+  ///
+  /// In en, this message translates to:
+  /// **'Where do your leads come from?'**
+  String get originsTitle;
+
+  /// Under the title.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick all that apply. Picking a place connects nothing and signs in nowhere.'**
+  String get originsText;
+
+  /// A place leads come from.
+  ///
+  /// In en, this message translates to:
+  /// **'Referrals and past clients'**
+  String get originReferrals;
+
+  /// A place leads come from.
+  ///
+  /// In en, this message translates to:
+  /// **'My website'**
+  String get originWebsite;
+
+  /// A place leads come from.
+  ///
+  /// In en, this message translates to:
+  /// **'Email enquiries'**
+  String get originEmail;
+
+  /// A place leads come from.
+  ///
+  /// In en, this message translates to:
+  /// **'Job boards'**
+  String get originBoards;
+
+  /// A place leads come from.
+  ///
+  /// In en, this message translates to:
+  /// **'Social media'**
+  String get originSocial;
+
+  /// A place leads come from.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get originOther;
+
+  /// Field, for another place.
+  ///
+  /// In en, this message translates to:
+  /// **'What is it called?'**
+  String get originOtherName;
+
+  /// When a marketplace is picked.
+  ///
+  /// In en, this message translates to:
+  /// **'Leads from a marketplace stay on that marketplace for messages and payment.'**
+  String get originsMarketplace;
+
+  /// Account screen.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Pro trial. 1 day left.} other{Pro trial. {n} days left.}} No card on file and nothing will be charged.'**
+  String trialLeft(int n);
+
+  /// Account screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Your trial has ended. You are on Free.'**
+  String get trialOver;
+
+  /// Button: opens the first unfinished setup step.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish setting up'**
+  String get finishSetup;
 }
 
 class _StringsDelegate extends LocalizationsDelegate<Strings> {

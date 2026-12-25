@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+import 'package:tapish/core/format/currencies.g.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
 
 /// An amount in the smallest unit of its currency, so no sum is ever rounded.
@@ -10,11 +11,7 @@ class Money {
   final String currency;
 
   /// Digits after the point that are normal for the currency.
-  int get decimals => switch (currency) {
-    'JPY' || 'KRW' || 'VND' || 'CLP' => 0,
-    'BHD' || 'KWD' || 'JOD' || 'OMR' || 'TND' => 3,
-    _ => 2,
-  };
+  int get decimals => currencies[currency]?.$2 ?? 2;
 
   @override
   bool operator ==(Object other) =>
@@ -22,6 +19,14 @@ class Money {
 
   @override
   int get hashCode => Object.hash(minor, currency);
+}
+
+/// Why a typed amount was not taken.
+enum AmountProblem implements Exception {
+  notNumber,
+  decimals,
+  notPositive,
+  tooLarge,
 }
 
 const _nbsp = '\u00A0';
@@ -92,6 +97,47 @@ class Formats {
     if (money.decimals == 0) return '${money.currency}$_nbsp$whole';
     final rest = '${value % unit}'.padLeft(money.decimals, '0');
     return '${money.currency}$_nbsp$whole${number.point}$rest';
+  }
+
+  /// Reads an amount as a person types it in their number format. Throws an
+  /// [AmountProblem]; a doubtful amount such as "1,5" is refused, not guessed.
+  Money parseMoney(String typed, String currency) {
+    final text = typed.replaceAll(RegExp(r'\s'), '');
+    final parts = text.split(number.point);
+    final group = RegExp.escape(number.group.trim());
+    final whole = RegExp(
+      group.isEmpty ? r'^\d+$' : '^(\\d+|\\d{1,3}($group\\d{3})+)\$',
+    );
+    if (parts.length > 2 ||
+        !whole.hasMatch(parts.first) ||
+        (parts.length == 2 && !RegExp(r'^\d+$').hasMatch(parts.last))) {
+      throw AmountProblem.notNumber;
+    }
+    final decimals = Money(0, currency).decimals;
+    final rest = parts.length == 2 ? parts.last : '';
+    if (rest.length > decimals) throw AmountProblem.decimals;
+    final digits = parts.first.replaceAll(RegExp(r'\D'), '');
+    if (digits.length > 12) throw AmountProblem.tooLarge;
+    final major = int.parse(digits);
+    if (major > 999999999) throw AmountProblem.tooLarge;
+    var minor = major;
+    for (var i = 0; i < decimals; i++) {
+      minor = minor * 10 + (i < rest.length ? int.parse(rest[i]) : 0);
+    }
+    if (minor == 0) throw AmountProblem.notPositive;
+    return Money(minor, currency);
+  }
+
+  /// The number of an amount for a text field: no code, and no empty decimals.
+  String editable(Money money) {
+    final number = this.money(money).substring(money.currency.length + 1);
+    final point = this.number.point;
+    return money.decimals == 0
+        ? number
+        : number.replaceFirst(
+            RegExp('${RegExp.escape(point)}0{${money.decimals}}\$'),
+            '',
+          );
   }
 
   static const _months = [

@@ -589,4 +589,268 @@ class StringsEn extends Strings {
 
   @override
   String get working => 'Working…';
+
+  @override
+  String get startLoading => 'Opening your workspace…';
+
+  @override
+  String get couldNotLoad =>
+      'We could not load this. Check your connection and try again.';
+
+  @override
+  String get notSaved => 'We could not save your change. It is still here.';
+
+  @override
+  String get saved => 'Saved';
+
+  @override
+  String counter(String count, String limit) {
+    return '$count of $limit';
+  }
+
+  @override
+  String cutText(String limit) {
+    return 'This was longer than $limit characters. The rest was left out.';
+  }
+
+  @override
+  String stepOf(int n, int all) {
+    return 'Step $n of $all';
+  }
+
+  @override
+  String get skipSetup => 'Skip setup';
+
+  @override
+  String get back => 'Back';
+
+  @override
+  String get aboutTitle => 'What do you do?';
+
+  @override
+  String get yourName => 'Your name';
+
+  @override
+  String get iWork => 'I work';
+
+  @override
+  String get onMyOwn => 'On my own';
+
+  @override
+  String get withTeam => 'With a team';
+
+  @override
+  String get teamName => 'Team or company name';
+
+  @override
+  String get nameRules =>
+      'Use 2 to 80 letters, digits, spaces and . , & \' - ( )';
+
+  @override
+  String get yourRole => 'Your role';
+
+  @override
+  String get roleHint => 'For example: Web developer';
+
+  @override
+  String get yourSkills => 'Your skills';
+
+  @override
+  String get addSkill => 'Add a skill';
+
+  @override
+  String get skillsHelp =>
+      'Proposals only mention skills you list here. You can add levels and years later.';
+
+  @override
+  String get typeSkills => 'Type your skills and press Enter.';
+
+  @override
+  String get alreadyInList => 'This is already in your list.';
+
+  @override
+  String listFull(int limit) {
+    return 'You have reached $limit. Delete one to add another.';
+  }
+
+  @override
+  String removed(String name) {
+    return '$name removed.';
+  }
+
+  @override
+  String get undo => 'Undo';
+
+  @override
+  String removeItem(String name) {
+    return 'Remove $name';
+  }
+
+  @override
+  String addItem(String name) {
+    return 'Add $name';
+  }
+
+  @override
+  String get moreAboutWork => 'More about your work (optional)';
+
+  @override
+  String get whatYouSell => 'What you sell';
+
+  @override
+  String get addService => 'Add a service';
+
+  @override
+  String get workLink => 'A link to your work';
+
+  @override
+  String get linkInvalid => 'This does not look like a web address.';
+
+  @override
+  String get myWork => 'My work';
+
+  @override
+  String get writingSample => 'A sample of your writing';
+
+  @override
+  String get writingHelp =>
+      'Paste a short proposal or email you wrote yourself. Tapish copies the style, never the facts.';
+
+  @override
+  String get sampleShort => 'Add a little more: at least 50 characters.';
+
+  @override
+  String get myStyle => 'My style';
+
+  @override
+  String get ratesTitle => 'Your rates';
+
+  @override
+  String get ratesText =>
+      'Tapish uses these to score leads. A job below your minimum loses points. Clients never see them unless you choose to show them.';
+
+  @override
+  String get currency => 'Currency';
+
+  @override
+  String get more => 'More';
+
+  @override
+  String get searchCurrencies => 'Search currencies';
+
+  @override
+  String get noCurrency => 'No currency matches.';
+
+  @override
+  String currencyRow(String code, String name) {
+    return '$code · $name';
+  }
+
+  @override
+  String get notConverted => 'The amounts were not converted. Check them.';
+
+  @override
+  String get minimumProject => 'Smallest project you would take';
+
+  @override
+  String get hourlyRate => 'Your hourly rate';
+
+  @override
+  String get weeklyHours => 'Hours a week you can give to new work';
+
+  @override
+  String forExample(String value) {
+    return 'For example $value';
+  }
+
+  @override
+  String get goalsTitle => 'Your goals (optional)';
+
+  @override
+  String get goalsText =>
+      'Only people in your workspace see these. They never change a score and never appear in a proposal.';
+
+  @override
+  String get incomeGoal => 'Income you are aiming for each month';
+
+  @override
+  String get projectsGoal => 'Projects you want to win each month';
+
+  @override
+  String amountNotNumber(String example) {
+    return 'Enter the amount as a number, for example $example.';
+  }
+
+  @override
+  String amountDecimals(String currency, int n) {
+    return '$currency has $n decimal places.';
+  }
+
+  @override
+  String get amountPositive =>
+      'Enter an amount above zero, or leave this empty.';
+
+  @override
+  String amountTooLarge(String most) {
+    return 'Enter $most or less.';
+  }
+
+  @override
+  String numberRange(String max) {
+    return 'Enter a number from 1 to $max.';
+  }
+
+  @override
+  String numberRangeOrEmpty(String max) {
+    return 'Enter a number from 1 to $max, or leave this empty.';
+  }
+
+  @override
+  String get originsTitle => 'Where do your leads come from?';
+
+  @override
+  String get originsText =>
+      'Pick all that apply. Picking a place connects nothing and signs in nowhere.';
+
+  @override
+  String get originReferrals => 'Referrals and past clients';
+
+  @override
+  String get originWebsite => 'My website';
+
+  @override
+  String get originEmail => 'Email enquiries';
+
+  @override
+  String get originBoards => 'Job boards';
+
+  @override
+  String get originSocial => 'Social media';
+
+  @override
+  String get originOther => 'Other';
+
+  @override
+  String get originOtherName => 'What is it called?';
+
+  @override
+  String get originsMarketplace =>
+      'Leads from a marketplace stay on that marketplace for messages and payment.';
+
+  @override
+  String trialLeft(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Pro trial. $n days left.',
+      one: 'Pro trial. 1 day left.',
+    );
+    return '$_temp0 No card on file and nothing will be charged.';
+  }
+
+  @override
+  String get trialOver => 'Your trial has ended. You are on Free.';
+
+  @override
+  String get finishSetup => 'Finish setting up';
 }

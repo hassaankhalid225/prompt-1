@@ -1,0 +1,196 @@
+import 'dart:async';
+import 'dart:ui';
+
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_timezone/flutter_timezone.dart';
+import 'package:tapish/core/format/formats.dart';
+import 'package:tapish/core/server/row_server.dart';
+import 'package:tapish/core/sync/domain/sync_server.dart';
+import 'package:tapish/features/auth/presentation/auth_controller.dart';
+import 'package:tapish/features/workspace/data/workspace_repository.dart';
+import 'package:tapish/features/workspace/domain/my_workspace.dart';
+
+/// Null in a build without a server. Set in main().
+final rowServerProvider = Provider<RowServer?>((ref) => null);
+
+final devicePlaceProvider = FutureProvider<DevicePlace>((ref) async {
+  final country = PlatformDispatcher.instance.locale.countryCode;
+  String zone;
+  try {
+    zone = (await FlutterTimezone.getLocalTimezone()).identifier;
+  } on PlatformException {
+    zone = 'UTC';
+  }
+  return (
+    timeZone: zone,
+    country: country != null && RegExp(r'^[A-Z]{2}$').hasMatch(country)
+        ? country
+        : null,
+  );
+});
+
+/// The open workspace. Each change is stored on the server first and shown
+/// then; a change that fails throws its SyncFailure and changes nothing.
+class MyWorkspaceNotifier extends AsyncNotifier<MyWorkspace> {
+  Future<void> _last = Future.value();
+
+  WorkspaceRepository get _repository =>
+      WorkspaceRepository(ref.read(rowServerProvider)!);
+
+  @override
+  Future<MyWorkspace> build() async {
+    final account = ref.watch(accountProvider);
+    if (account == null) throw const SignInNeeded();
+    final place = await ref.watch(devicePlaceProvider.future);
+    return await _repository.open(account, place);
+  }
+
+  /// One change after the other, so that two quick saves of one field cannot
+  /// arrive in the wrong order or make two entries.
+  Future<T> _change<T>(
+    Future<(MyWorkspace, T)> Function(MyWorkspace now) change,
+  ) {
+    final done = Completer<T>();
+    _last = _last.then((_) async {
+      try {
+        final (changed, result) = await change(state.requireValue);
+        state = AsyncData(changed);
+        done.complete(result);
+      } on Object catch (failure, stack) {
+        done.completeError(failure, stack);
+      }
+    });
+    return done.future;
+  }
+
+  Future<void> setAccountName(String name) => _change((now) async {
+    final account = ref.read(accountProvider)!;
+    await _repository.saveAccount(account.id, {'name': name});
+    var next = now.copyWith(accountName: name);
+    // The workspace of someone on their own carries their name, until it was
+    // given another one.
+    final given = WorkspaceName.startingFrom(now.accountName, account.email);
+    if (!now.withTeam && now.name == given) {
+      final fields = {'name': WorkspaceName.startingFrom(name, account.email)};
+      await _repository.saveWorkspace(now.id, fields);
+      next = next.copyWith(workspace: fields);
+    }
+    return (next, null);
+  });
+
+  Future<void> setWorkspace(Map<String, Object?> fields) =>
+      _change((now) async {
+        await _repository.saveWorkspace(now.id, fields);
+        return (now.copyWith(workspace: fields), null);
+      });
+
+  Future<void> setGoals(Map<String, Object?> fields) => _change((now) async {
+    await _repository.saveGoals(now.id, fields);
+    return (now.copyWith(goals: fields), null);
+  });
+
+  Future<void> setIncomeGoal(Money? goal) => setGoals({
+    'income_minor': goal?.minor,
+    'income_currency': goal?.currency,
+  });
+
+  /// Sets the only entry of a group, or empties the group.
+  Future<void> setFact(FactKind kind, Map<String, Object?>? fields) =>
+      _change((now) async {
+        final held = now.fact(kind);
+        if (held == null) {
+          if (fields == null) return (now, null);
+          final fact = await _repository.addFact(now.id, kind, fields, 0);
+          return (now.copyWith(facts: [...now.facts, fact]), null);
+        }
+        if (fields == null) {
+          await _repository.removeFact(held.id, removed: true);
+          return (_without(now, held), null);
+        }
+        final all = {...held.fields, ...fields};
+        await _repository.saveFact(held.id, all);
+        final facts = [
+          for (final fact in now.facts)
+            if (fact.id == held.id) Fact(held.id, kind, all) else fact,
+        ];
+        return (now.copyWith(facts: facts), null);
+      });
+
+  Future<void> addFact(FactKind kind, Map<String, Object?> fields) =>
+      _change((now) async {
+        final fact = await _repository.addFact(
+          now.id,
+          kind,
+          fields,
+          now.all(kind).length,
+        );
+        return (now.copyWith(facts: [...now.facts, fact]), null);
+      });
+
+  /// Removes an entry and returns what puts it back in its place.
+  Future<Future<void> Function()> removeFact(Fact fact) => _change((now) async {
+    final at = now.facts.indexWhere((f) => f.id == fact.id);
+    await _repository.removeFact(fact.id, removed: true);
+    Future<void> undo() => _change((now) async {
+      await _repository.removeFact(fact.id, removed: false);
+      final facts = [...now.facts]..insert(at.clamp(0, now.facts.length), fact);
+      return (now.copyWith(facts: facts), null);
+    });
+    return (_without(now, fact), undo);
+  });
+
+  static MyWorkspace _without(MyWorkspace now, Fact fact) => now.copyWith(
+    facts: [
+      for (final f in now.facts)
+        if (f.id != fact.id) f,
+    ],
+  );
+
+  Future<void> setSample(String name, String? body) => _change((now) async {
+    final held = now.sample;
+    if (held == null) {
+      if (body == null) return (now, null);
+      final sample = await _repository.addSample(now.id, name, body);
+      return (now.copyWith(sample: () => sample), null);
+    }
+    await _repository.saveSample(held.id, body);
+    final next = body == null ? null : (id: held.id, body: body);
+    return (now.copyWith(sample: () => next), null);
+  });
+
+  /// Marks a step as passed. The last one ends the setup.
+  Future<void> passStep(SetupStep step) => _change((now) async {
+    final fields = {
+      step.column: now.isDone(step) ? 'done' : 'skipped',
+      if (step == SetupStep.values.last && now.setup['finished_at'] == null)
+        'finished_at': _now(),
+    };
+    await _repository.saveSetup(now.id, fields);
+    return (now.copyWith(setup: fields), null);
+  });
+
+  /// Leaves the setup. That always works; when it cannot be stored, the steps
+  /// are offered once more at the next start.
+  Future<void> skipSetup() async {
+    final now = state.value;
+    if (now == null) return;
+    final fields = {'setup_skipped_at': _now()};
+    state = AsyncData(now.copyWith(setup: fields));
+    try {
+      await _change((now) async {
+        await _repository.saveSetup(now.id, fields);
+        return (now, null);
+      });
+    } on SyncFailure {
+      // Said above.
+    }
+  }
+
+  static String _now() => DateTime.now().toUtc().toIso8601String();
+}
+
+final myWorkspaceProvider =
+    AsyncNotifierProvider<MyWorkspaceNotifier, MyWorkspace>(
+      MyWorkspaceNotifier.new,
+    );

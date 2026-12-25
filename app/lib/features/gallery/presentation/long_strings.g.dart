@@ -331,4 +331,155 @@ class LongStrings extends StringsEn {
   String get signOut => lengthen(super.signOut);
   @override
   String get working => lengthen(super.working);
+  @override
+  String get startLoading => lengthen(super.startLoading);
+  @override
+  String get couldNotLoad => lengthen(super.couldNotLoad);
+  @override
+  String get notSaved => lengthen(super.notSaved);
+  @override
+  String get saved => lengthen(super.saved);
+  @override
+  String counter(String count, String limit) =>
+      lengthen(super.counter(count, limit));
+  @override
+  String cutText(String limit) => lengthen(super.cutText(limit));
+  @override
+  String stepOf(int n, int all) => lengthen(super.stepOf(n, all));
+  @override
+  String get skipSetup => lengthen(super.skipSetup);
+  @override
+  String get back => lengthen(super.back);
+  @override
+  String get aboutTitle => lengthen(super.aboutTitle);
+  @override
+  String get yourName => lengthen(super.yourName);
+  @override
+  String get iWork => lengthen(super.iWork);
+  @override
+  String get onMyOwn => lengthen(super.onMyOwn);
+  @override
+  String get withTeam => lengthen(super.withTeam);
+  @override
+  String get teamName => lengthen(super.teamName);
+  @override
+  String get nameRules => lengthen(super.nameRules);
+  @override
+  String get yourRole => lengthen(super.yourRole);
+  @override
+  String get roleHint => lengthen(super.roleHint);
+  @override
+  String get yourSkills => lengthen(super.yourSkills);
+  @override
+  String get addSkill => lengthen(super.addSkill);
+  @override
+  String get skillsHelp => lengthen(super.skillsHelp);
+  @override
+  String get typeSkills => lengthen(super.typeSkills);
+  @override
+  String get alreadyInList => lengthen(super.alreadyInList);
+  @override
+  String listFull(int limit) => lengthen(super.listFull(limit));
+  @override
+  String removed(String name) => lengthen(super.removed(name));
+  @override
+  String get undo => lengthen(super.undo);
+  @override
+  String removeItem(String name) => lengthen(super.removeItem(name));
+  @override
+  String addItem(String name) => lengthen(super.addItem(name));
+  @override
+  String get moreAboutWork => lengthen(super.moreAboutWork);
+  @override
+  String get whatYouSell => lengthen(super.whatYouSell);
+  @override
+  String get addService => lengthen(super.addService);
+  @override
+  String get workLink => lengthen(super.workLink);
+  @override
+  String get linkInvalid => lengthen(super.linkInvalid);
+  @override
+  String get myWork => lengthen(super.myWork);
+  @override
+  String get writingSample => lengthen(super.writingSample);
+  @override
+  String get writingHelp => lengthen(super.writingHelp);
+  @override
+  String get sampleShort => lengthen(super.sampleShort);
+  @override
+  String get myStyle => lengthen(super.myStyle);
+  @override
+  String get ratesTitle => lengthen(super.ratesTitle);
+  @override
+  String get ratesText => lengthen(super.ratesText);
+  @override
+  String get currency => lengthen(super.currency);
+  @override
+  String get more => lengthen(super.more);
+  @override
+  String get searchCurrencies => lengthen(super.searchCurrencies);
+  @override
+  String get noCurrency => lengthen(super.noCurrency);
+  @override
+  String currencyRow(String code, String name) =>
+      lengthen(super.currencyRow(code, name));
+  @override
+  String get notConverted => lengthen(super.notConverted);
+  @override
+  String get minimumProject => lengthen(super.minimumProject);
+  @override
+  String get hourlyRate => lengthen(super.hourlyRate);
+  @override
+  String get weeklyHours => lengthen(super.weeklyHours);
+  @override
+  String forExample(String value) => lengthen(super.forExample(value));
+  @override
+  String get goalsTitle => lengthen(super.goalsTitle);
+  @override
+  String get goalsText => lengthen(super.goalsText);
+  @override
+  String get incomeGoal => lengthen(super.incomeGoal);
+  @override
+  String get projectsGoal => lengthen(super.projectsGoal);
+  @override
+  String amountNotNumber(String example) =>
+      lengthen(super.amountNotNumber(example));
+  @override
+  String amountDecimals(String currency, int n) =>
+      lengthen(super.amountDecimals(currency, n));
+  @override
+  String get amountPositive => lengthen(super.amountPositive);
+  @override
+  String amountTooLarge(String most) => lengthen(super.amountTooLarge(most));
+  @override
+  String numberRange(String max) => lengthen(super.numberRange(max));
+  @override
+  String numberRangeOrEmpty(String max) =>
+      lengthen(super.numberRangeOrEmpty(max));
+  @override
+  String get originsTitle => lengthen(super.originsTitle);
+  @override
+  String get originsText => lengthen(super.originsText);
+  @override
+  String get originReferrals => lengthen(super.originReferrals);
+  @override
+  String get originWebsite => lengthen(super.originWebsite);
+  @override
+  String get originEmail => lengthen(super.originEmail);
+  @override
+  String get originBoards => lengthen(super.originBoards);
+  @override
+  String get originSocial => lengthen(super.originSocial);
+  @override
+  String get originOther => lengthen(super.originOther);
+  @override
+  String get originOtherName => lengthen(super.originOtherName);
+  @override
+  String get originsMarketplace => lengthen(super.originsMarketplace);
+  @override
+  String trialLeft(int n) => lengthen(super.trialLeft(n));
+  @override
+  String get trialOver => lengthen(super.trialOver);
+  @override
+  String get finishSetup => lengthen(super.finishSetup);
 }
