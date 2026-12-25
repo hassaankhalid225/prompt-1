@@ -156,8 +156,9 @@ fit; a long press shows the large label, and the screen reader always reads the 
 - These are different layouts, not one layout stretched. A lead is a card-like row on a
   phone and a table row on a desktop, in "Compact" or "Comfortable" density.
 - Reading text is never wider than 680.
-- The main place for automatic work is labelled **Autopilot** in the navigation. It holds
-  Approvals, Scheduled, "Done for you" and the rules (decision 51).
+- What the navigation holds is set by SHELL-01 to SHELL-03 (module 6, section 3.8). The board
+  differs in two ways and the requirements win: the place is named "Automations", not
+  "Autopilot", and the sidebar has no saved searches and no pipeline counts (decision 52).
 - A floating bar never hides the focused item: lists scroll far enough to clear it.
 
 ## 7. Components

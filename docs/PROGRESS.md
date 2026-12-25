@@ -34,7 +34,7 @@ to 44. Every document is being brought into line with it.
   checked). `docs/01_IDEAS.md`, with a note on the change of direction.
 - Research for market, users, integrations, payments, stack, backend, hosting and design is
   finished and fact-checked. Raw output and fact-checks are in `docs/research/raw/`.
-- Decisions 1 to 51 recorded in `docs/DECISIONS.md`.
+- Decisions 1 to 53 recorded in `docs/DECISIONS.md`.
 - Technical spikes run in a scratch folder (not in the repository): the planned package set
   resolves, generates code, passes analysis, builds for web with WebAssembly and builds an
   Android debug APK; the web build ran with cross-origin isolation in headless Chromium; a

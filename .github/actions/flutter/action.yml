@@ -1,0 +1,27 @@
+name: Flutter
+description: Installs the Flutter version of the project, checked against its hash
+runs:
+  using: composite
+  steps:
+    - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+      with:
+        path: |
+          ~/sdk/flutter
+          ~/.pub-cache
+        key: flutter-3.50.4-${{ hashFiles('app/pubspec.lock') }}
+        restore-keys: flutter-3.50.4-
+    - shell: bash
+      run: |
+        if [ ! -x ~/sdk/flutter/bin/flutter ]; then
+          mkdir -p ~/sdk
+          curl -fsSL -o ~/flutter.tar.xz https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.50.4-stable.tar.xz
+          echo "42e2c5ae1fb14b1653570b17d5f7b30d11cc3fb412d03e695ef8150bb8abf468  $HOME/flutter.tar.xz" | sha256sum -c -
+          tar xf ~/flutter.tar.xz -C ~/sdk
+          rm ~/flutter.tar.xz
+        fi
+        echo "$HOME/sdk/flutter/bin" >> "$GITHUB_PATH"
+    - shell: bash
+      working-directory: app
+      run: |
+        flutter config --no-analytics
+        flutter pub get --enforce-lockfile

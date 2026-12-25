@@ -1,0 +1,85 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:tapish/app.dart';
+import 'package:tapish/core/design/theme.dart';
+import 'package:tapish/core/router/router.dart';
+import 'package:tapish/features/demo/data/demo_providers.dart';
+import 'package:tapish/features/demo/domain/workspace.dart';
+import 'package:tapish/l10n/gen/app_localizations.dart';
+
+Workspace readWorkspace() => Workspace.fromJson(
+  jsonDecode(File('assets/demo/workspace.json').readAsStringSync())
+      as Map<String, Object?>,
+);
+
+void setWindow(WidgetTester tester, double width, [double height = 900]) {
+  tester.view
+    ..devicePixelRatio = 1
+    ..physicalSize = Size(width, height);
+  addTearDown(tester.view.reset);
+}
+
+/// Starts the real app at [path] in a window of the given size.
+Future<ProviderContainer> openApp(
+  WidgetTester tester,
+  String path, {
+  double width = 390,
+  double height = 844,
+  double textScale = 1,
+  Map<String, Object> stored = const {},
+  FutureOr<Workspace> Function()? load,
+}) async {
+  setWindow(tester, width, height);
+  tester.platformDispatcher
+    ..textScaleFactorTestValue = textScale
+    ..accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(
+      disableAnimations: true,
+    );
+  addTearDown(tester.platformDispatcher.clearAllTestValues);
+  SharedPreferences.setMockInitialValues(stored);
+  final container = ProviderContainer(
+    retry: (_, _) => null,
+    overrides: [
+      preferencesProvider.overrideWithValue(
+        await SharedPreferences.getInstance(),
+      ),
+      workspaceProvider.overrideWith((ref) => (load ?? readWorkspace)()),
+    ],
+  );
+  addTearDown(container.dispose);
+  container.read(routerProvider).go(path);
+  await tester.pumpWidget(
+    UncontrolledProviderScope(container: container, child: const TapishApp()),
+  );
+  await tester.pumpAndSettle();
+  return container;
+}
+
+String pathOf(ProviderContainer container) =>
+    container.read(routerProvider).routerDelegate.currentConfiguration.uri.path;
+
+/// One widget on a page of its own.
+Widget page(Widget child, {bool dark = false}) => MaterialApp(
+  debugShowCheckedModeBanner: false,
+  theme: dark ? TapishTheme.coal : TapishTheme.paper,
+  localizationsDelegates: Strings.localizationsDelegates,
+  supportedLocales: Strings.supportedLocales,
+  home: MediaQuery.withClampedTextScaling(
+    maxScaleFactor: 3,
+    child: Builder(
+      builder: (context) => MediaQuery(
+        data: MediaQuery.of(context).copyWith(disableAnimations: true),
+        child: Scaffold(body: child),
+      ),
+    ),
+  ),
+);
+
+Finder byTooltip(String message) =>
+    find.byWidgetPredicate((w) => w is Tooltip && w.message == message);

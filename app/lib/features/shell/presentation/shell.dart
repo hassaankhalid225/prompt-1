@@ -1,0 +1,428 @@
+import 'dart:ui';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:tapish/core/design/components/controls.dart';
+import 'package:tapish/core/design/components/pressable.dart';
+import 'package:tapish/core/design/theme.dart';
+import 'package:tapish/core/router/router.dart';
+import 'package:tapish/features/demo/data/demo_providers.dart';
+import 'package:tapish/features/demo/presentation/demo_chip.dart';
+import 'package:tapish/features/shell/presentation/side_pane.dart';
+import 'package:tapish/l10n/gen/app_localizations.dart';
+
+/// The five window sizes of the product.
+enum WindowSize {
+  phone,
+  rail,
+  railTwoPane,
+  sidebar,
+  sidebarThreePane;
+
+  factory WindowSize.of(BuildContext context) =>
+      switch (MediaQuery.sizeOf(context).width) {
+        >= TapishLayout.breakpointThreePane => sidebarThreePane,
+        >= TapishLayout.breakpointSidebar => sidebar,
+        >= TapishLayout.breakpointTwoPane => railTwoPane,
+        >= TapishLayout.breakpointRail => rail,
+        _ => phone,
+      };
+
+  bool get twoPane => index >= railTwoPane.index;
+  bool get hasSidebar => index >= sidebar.index;
+}
+
+typedef _Place = ({String name, TapishIconData icon, String path});
+
+/// SHELL-01 and SHELL-03: the frame around every screen of the demo. A place
+/// joins the navigation in the phase that builds its first screen.
+class TapishShell extends StatefulWidget {
+  const TapishShell({required this.location, required this.shell, super.key});
+
+  final String location;
+  final StatefulNavigationShell shell;
+
+  @override
+  State<TapishShell> createState() => _TapishShellState();
+}
+
+class _TapishShellState extends State<TapishShell> {
+  final _content = FocusNode(debugLabel: 'content', skipTraversal: true);
+
+  @override
+  void dispose() {
+    _content.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final TapishShell(:location, :shell) = widget;
+    final s = Strings.of(context);
+    final size = WindowSize.of(context);
+    final places = <_Place>[
+      (name: s.today, icon: TapishIcons.today, path: Routes.today),
+      (name: s.leads, icon: TapishIcons.leads, path: Routes.leads),
+      (name: s.pipeline, icon: TapishIcons.pipeline, path: Routes.pipeline),
+    ];
+    final current = places.indexWhere((p) => location.startsWith(p.path));
+    final title = current < 0 ? s.notFoundWindow : places[current].name;
+
+    // Opening the current place again goes back to its first screen.
+    void open(int i) => shell.goBranch(i, initialLocation: i == current);
+
+    final onRecord =
+        size == WindowSize.phone && location.startsWith('${Routes.leads}/');
+    final content = Semantics(
+      container: true,
+      explicitChildNodes: true,
+      child: Focus(focusNode: _content, child: shell),
+    );
+    final nav = _Navigation(
+      places: places,
+      current: current,
+      onOpen: open,
+      size: size,
+    );
+    return Title(
+      title: s.windowTitle(title),
+      color: context.colors.ink,
+      child: Scaffold(
+        body: switch (size) {
+          WindowSize.phone => Stack(
+            children: [
+              Positioned.fill(
+                child: SafeArea(
+                  bottom: false,
+                  child: MediaQuery(
+                    data: _withDockRoom(context, onRecord: onRecord),
+                    child: content,
+                  ),
+                ),
+              ),
+              if (!onRecord && MediaQuery.viewInsetsOf(context).bottom == 0)
+                Align(alignment: Alignment.bottomCenter, child: nav),
+            ],
+          ),
+          _ => SafeArea(
+            child: Stack(
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    nav,
+                    Expanded(child: content),
+                    if (size == WindowSize.sidebarThreePane)
+                      SidePane(
+                        leadId: location.startsWith('${Routes.leads}/')
+                            ? location.split('/').last
+                            : null,
+                      ),
+                  ],
+                ),
+                _SkipLink(
+                  onPressed: () => _content
+                    ..requestFocus()
+                    ..nextFocus(),
+                ),
+              ],
+            ),
+          ),
+        },
+      ),
+    );
+  }
+
+  /// Tells the lists how much room the floating bar takes, so that the last
+  /// row and the row in focus can scroll clear of it.
+  MediaQueryData _withDockRoom(BuildContext context, {required bool onRecord}) {
+    final data = MediaQuery.of(context);
+    if (onRecord) return data;
+    final grow = data.textScaler.scale(16) - 16;
+    return data.copyWith(
+      padding: data.padding.copyWith(
+        bottom:
+            data.padding.bottom +
+            TapishLayout.navBarHeight +
+            grow +
+            TapishSpace.s6,
+      ),
+    );
+  }
+}
+
+/// The first Tab stop: jumps over the navigation. Seen only while focused.
+class _SkipLink extends StatefulWidget {
+  const _SkipLink({required this.onPressed});
+
+  final VoidCallback onPressed;
+
+  @override
+  State<_SkipLink> createState() => _SkipLinkState();
+}
+
+class _SkipLinkState extends State<_SkipLink> {
+  bool _seen = false;
+
+  @override
+  Widget build(BuildContext context) => Focus(
+    canRequestFocus: false,
+    skipTraversal: true,
+    onFocusChange: (v) => setState(() => _seen = v),
+    child: IgnorePointer(
+      ignoring: !_seen,
+      child: Opacity(
+        opacity: _seen ? 1 : 0,
+        alwaysIncludeSemantics: true,
+        child: Padding(
+          padding: const EdgeInsets.all(TapishSpace.s2),
+          child: TapishButton(
+            label: Strings.of(context).skipToContent,
+            onPressed: widget.onPressed,
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+class _Navigation extends ConsumerWidget {
+  const _Navigation({
+    required this.places,
+    required this.current,
+    required this.onOpen,
+    required this.size,
+  });
+
+  final List<_Place> places;
+  final int current;
+  final ValueChanged<int> onOpen;
+  final WindowSize size;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final c = context.colors;
+    final s = Strings.of(context);
+    final workspace = ref.watch(workspaceProvider).value?.name ?? '';
+    final items = [
+      for (final (i, p) in places.indexed)
+        _NavItem(
+          place: p,
+          current: i == current,
+          size: size,
+          onPressed: () => onOpen(i),
+        ),
+    ];
+    final initial = Container(
+      width: TapishSize.avatarMd,
+      height: TapishSize.avatarMd,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: c.ink,
+        borderRadius: BorderRadius.circular(TapishRadius.sm),
+      ),
+      child: Text(
+        workspace.isEmpty ? '' : workspace[0],
+        style: TapishType.titleSm.copyWith(color: c.onInk),
+      ),
+    );
+    final edge = BoxDecoration(
+      color: c.bg2,
+      border: BorderDirectional(end: BorderSide(color: c.rule)),
+    );
+    return Semantics(
+      container: true,
+      explicitChildNodes: true,
+      label: s.mainNavigation,
+      child: switch (size) {
+        WindowSize.phone => _Dock(items: items),
+        WindowSize.rail || WindowSize.railTwoPane => Container(
+          width: TapishLayout.railWidth,
+          decoration: edge,
+          padding: const EdgeInsets.symmetric(vertical: TapishSpace.s4),
+          child: SingleChildScrollView(
+            child: Column(
+              spacing: TapishSpace.s2,
+              children: [
+                Tooltip(message: workspace, child: initial),
+                const SizedBox(height: TapishSpace.s2),
+                ...items,
+              ],
+            ),
+          ),
+        ),
+        _ => Container(
+          width: TapishLayout.sidebarWidth,
+          decoration: edge,
+          padding: const EdgeInsets.symmetric(
+            horizontal: TapishSpace.s3,
+            vertical: TapishSpace.s4,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Padding(
+                padding: const EdgeInsets.all(TapishSpace.s2),
+                child: Row(
+                  spacing: TapishSpace.s3,
+                  children: [
+                    ExcludeSemantics(child: initial),
+                    Expanded(
+                      child: Text(
+                        workspace,
+                        overflow: TextOverflow.ellipsis,
+                        style: TapishType.headingSm.copyWith(color: c.ink),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: TapishSpace.s3),
+              Expanded(
+                child: ListView(padding: EdgeInsets.zero, children: items),
+              ),
+              const Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: DemoChip(),
+              ),
+            ],
+          ),
+        ),
+      },
+    );
+  }
+}
+
+/// The floating bar of the phone. Glass is dense, and solid when the device
+/// asks for more contrast.
+class _Dock extends StatelessWidget {
+  const _Dock({required this.items});
+
+  final List<Widget> items;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final solid = MediaQuery.highContrastOf(context);
+    final radius = BorderRadius.circular(TapishRadius.xl);
+    final bar = DecoratedBox(
+      decoration: BoxDecoration(
+        color: solid ? c.glassFillOpaque : c.glassFill,
+        border: Border.all(color: solid ? c.ruleStrong : c.glassEdge),
+        borderRadius: radius,
+      ),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: TapishLayout.navBarHeight),
+        child: Row(children: [for (final i in items) Expanded(child: i)]),
+      ),
+    );
+    final floating = SafeArea(
+      top: false,
+      minimum: const EdgeInsets.only(bottom: TapishSpace.s4),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: TapishLayout.navBarInset,
+        ),
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            borderRadius: radius,
+            boxShadow: context.elevation,
+          ),
+          child: ClipRRect(
+            borderRadius: radius,
+            child: solid
+                ? bar
+                : BackdropFilter(
+                    filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
+                    child: bar,
+                  ),
+          ),
+        ),
+      ),
+    );
+    // The page fades out behind the bar, so no half row shows below it.
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          stops: const [0, .6],
+          colors: [c.bg.withValues(alpha: 0), c.bg],
+        ),
+      ),
+      child: floating,
+    );
+  }
+}
+
+class _NavItem extends StatelessWidget {
+  const _NavItem({
+    required this.place,
+    required this.current,
+    required this.size,
+    required this.onPressed,
+  });
+
+  final _Place place;
+  final bool current;
+  final WindowSize size;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final s = Strings.of(context);
+    final row = size.hasSidebar;
+    final color = current ? c.ink : c.ink2;
+    final style = (row ? TapishType.body : TapishType.caption)
+        .copyWith(color: color)
+        .weight(current ? 700 : 500);
+    return Pressable(
+      onPressed: onPressed,
+      selected: current,
+      label: current ? s.currentPage(place.name) : place.name,
+      excludeChild: true,
+      minTarget: !row,
+      insetRing: size == WindowSize.phone,
+      builder: (context, state) => Container(
+        constraints: BoxConstraints(
+          minHeight: row ? TapishSize.controlMd : TapishSize.row,
+          minWidth: row ? 0 : TapishSpace.s16,
+        ),
+        padding: EdgeInsets.symmetric(
+          horizontal: row ? TapishSpace.s3 : TapishSpace.half,
+          vertical: TapishSpace.s1,
+        ),
+        decoration: BoxDecoration(
+          color: current && size != WindowSize.phone
+              ? c.selectedWash
+              : stateLayer(c, state),
+          borderRadius: BorderRadius.circular(TapishRadius.md),
+        ),
+        child: row
+            ? Row(
+                spacing: TapishSpace.s3,
+                children: [
+                  TapishIcon(place.icon, color: color),
+                  Expanded(child: Text(place.name, style: style)),
+                ],
+              )
+            : Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                mainAxisSize: MainAxisSize.min,
+                spacing: TapishSpace.half,
+                children: [
+                  TapishIcon(place.icon, size: TapishSize.iconLg, color: color),
+                  Text(place.name, style: style, textAlign: TextAlign.center),
+                  Container(
+                    width: TapishSpace.s4,
+                    height: TapishStroke.focus,
+                    color: current ? c.ink : Colors.transparent,
+                  ),
+                ],
+              ),
+      ),
+    );
+  }
+}

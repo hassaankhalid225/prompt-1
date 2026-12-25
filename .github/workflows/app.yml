@@ -1,0 +1,95 @@
+name: App
+
+on:
+  push:
+    paths: [app/**, docs/design/reference/**, .github/**]
+  pull_request:
+    paths: [app/**, docs/design/reference/**, .github/**]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: app-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: app
+
+jobs:
+  check:
+    name: Format, analyze, test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: ./.github/actions/flutter
+      - name: Generated files are up to date
+        run: |
+          dart run tool/generate_design.dart
+          flutter gen-l10n
+          dart run tool/generate_long_text.dart
+          git diff --exit-code
+      - run: dart format --output none --set-exit-if-changed lib test tool integration_test
+      - run: flutter analyze --fatal-infos
+      - run: flutter test --coverage
+      - name: Coverage of domain, data and formats is 80% or more
+        run: dart run tool/check_coverage.dart
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: failure()
+        with:
+          name: golden-failures
+          path: app/test/**/failures/
+          if-no-files-found: ignore
+
+  web:
+    name: Web build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: ./.github/actions/flutter
+      - run: flutter build web --release --no-web-resources-cdn
+      - name: The build names no outside font or script host
+        run: "! grep -rlE 'fonts.googleapis.com' build/web/index.html build/web/flutter_bootstrap.js"
+
+  android:
+    name: Android build and run
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: ./.github/actions/flutter
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: flutter build apk --release
+      - name: Start an emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          tools="$ANDROID_HOME/cmdline-tools/latest/bin"
+          image="system-images;android-36;google_apis;x86_64"
+          yes | "$tools/sdkmanager" --install emulator "$image" > /dev/null
+          echo no | "$tools/avdmanager" create avd -n phone -k "$image" -d pixel_6
+          "$ANDROID_HOME/emulator/emulator" -avd phone -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect &
+          timeout 600 "$ANDROID_HOME/platform-tools/adb" wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
+      - name: Use the app on the emulator
+        run: flutter test integration_test -d emulator-5554
+      - name: Picture of the release build
+        run: |
+          adb="$ANDROID_HOME/platform-tools/adb"
+          "$adb" install -r build/app/outputs/flutter-apk/app-release.apk
+          "$adb" shell am start -W -n app.tapish/.MainActivity
+          sleep 15
+          "$adb" exec-out screencap -p > android.png
+          "$adb" shell pidof app.tapish
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: android
+          path: |
+            app/android.png
+            app/build/app/outputs/flutter-apk/app-release.apk

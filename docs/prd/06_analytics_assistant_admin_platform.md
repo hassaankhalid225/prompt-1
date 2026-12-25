@@ -1103,7 +1103,7 @@ What it shows: an answer with a fixed shape.
 2. **What did it:** the automation, the sequence or the setting by name, as a chip that
    opens it: "Autopilot settings: dismiss line". For something that runs at every level, the
    answer says so: "This runs at every level."
-3. **Why:** the reason stored with the action, for example "Its score was 22. Your dismiss
+3. **Why:** the reason stored with the action, for example "Its score was 20. Your dismiss
    line is 30."
 4. **What did not happen and why**, when the user asked about something that was held,
    skipped or stopped. The reason is one from the fixed list in section 4.2, for example
@@ -4007,7 +4007,7 @@ IDs are plainly not real.
 | 10 | Mobile app maintenance, monthly | Import | Past client | United Kingdom | 88, Hot | Won | GBP 900 a month |
 | 11 | Sales dashboard for a retail chain | Webhook | Own website | United Kingdom | 57, Mild | New, snoozed for 10 days | GBP 2,000 |
 | 12 | Marketplace MVP for a US startup | Email | Referral | United States | 91, Hot | Won | USD 12,000 |
-| 13 | Data entry and scraping task | Job board | Sample board | Not given | 22, Cold | Dismissed | USD 150 |
+| 13 | Data entry and scraping task | Job board | Sample board | Not given | 20, Cold | Dismissed | USD 150 |
 | 14 | Booking website for a dental practice | Shared | Facebook group | Singapore | 49, Mild | Lost | USD 1,200 |
 
 Leads 1, 3, 7 and 8 are tagged as marketplace leads and carry the marketplace reminder.
@@ -4131,7 +4131,7 @@ user changes things.
 9. "Move the food delivery lead to Negotiating" (a stage card)
 10. "Snooze the sales dashboard lead for a week" (a snooze card)
 11. "Why did this happen?", for any sample "Done for you" entry. For lead 13: "I moved
-    'Data entry and scraping task' to Dismissed. Its score was 22. Your dismiss line is
+    'Data entry and scraping task' to Dismissed. Its score was 20. Your dismiss line is
     30."
 12. "What is waiting for my approval?"
 13. "What money can I expect this month?" (the forecast numbers)
@@ -5386,7 +5386,7 @@ meet COMMON-AC-01 with the "Too narrow" message, shown whole with no sideways sc
   the assistant can look up, can prepare and can never do, and the plan's monthly limit.
 - **AST-AC-61** Given workspace S, when the user sends "Why was the data entry lead
   dismissed?", then the answer says what happened with its time, shows what did it as a
-  chip, gives the reason "Its score was 22. Your dismiss line is 30.", offers the link
+  chip, gives the reason "Its score was 20. Your dismiss line is 30.", offers the link
   "Open in Done for you", has no "Undo" button, lists the entry under "Used", and the
   month's count rises by 1.
 - **AST-AC-62** Given the question of AST-AC-61 and the fake provider told to give another
@@ -6344,7 +6344,7 @@ otherwise.
 - **DEMO-AC-45** Given a fresh demo, when the user asks "What did Tapish do for me this
   week?", then the answer counts the sample "Done for you" entries and what waits in
   Approvals. When the user asks "Why did this happen?" on the entry for lead 13, then the
-  answer reads "I moved 'Data entry and scraping task' to Dismissed. Its score was 22. Your
+  answer reads "I moved 'Data entry and scraping task' to Dismissed. Its score was 20. Your
   dismiss line is 30." When the user asks "What money can I expect this month?", then the
   answer gives USD 4,747.50, GBP 2,700.00 and EUR 5,057.50.
 - **DEMO-AC-46** Given the demo, then every sample message is addressed to the contact of

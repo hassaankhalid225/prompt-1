@@ -1,0 +1,693 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_en.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of Strings
+/// returned by `Strings.of(context)`.
+///
+/// Applications need to include `Strings.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'gen/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: Strings.localizationsDelegates,
+///   supportedLocales: Strings.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the Strings.supportedLocales
+/// property.
+abstract class Strings {
+  Strings(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static Strings of(BuildContext context) {
+    return Localizations.of<Strings>(context, Strings)!;
+  }
+
+  static const LocalizationsDelegate<Strings> delegate = _StringsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegates.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        ...GlobalMaterialLocalizations.delegates,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[Locale('en')];
+
+  /// Working name of the product.
+  ///
+  /// In en, this message translates to:
+  /// **'Tapish'**
+  String get appName;
+
+  /// Welcome screen, under the name.
+  ///
+  /// In en, this message translates to:
+  /// **'From first message to paid invoice.'**
+  String get tagline;
+
+  /// Welcome screen, main button.
+  ///
+  /// In en, this message translates to:
+  /// **'Try the demo'**
+  String get tryDemo;
+
+  /// Welcome screen, under the demo button.
+  ///
+  /// In en, this message translates to:
+  /// **'No account. Sample data. Nothing leaves this device.'**
+  String get tryDemoLine;
+
+  /// Navigation place.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get today;
+
+  /// Navigation place.
+  ///
+  /// In en, this message translates to:
+  /// **'Leads'**
+  String get leads;
+
+  /// Navigation place.
+  ///
+  /// In en, this message translates to:
+  /// **'Pipeline'**
+  String get pipeline;
+
+  /// Screen reader name of the navigation.
+  ///
+  /// In en, this message translates to:
+  /// **'Main navigation'**
+  String get mainNavigation;
+
+  /// Screen reader: the open place.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, current page'**
+  String currentPage(String name);
+
+  /// First Tab stop on the web.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip to content'**
+  String get skipToContent;
+
+  /// Browser tab in Demo Mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo · {screen} · Tapish'**
+  String windowTitle(String screen);
+
+  /// The chip shown on every demo screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo'**
+  String get demo;
+
+  /// Spoken name of the Demo chip.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo mode. Sample data.'**
+  String get demoSpoken;
+
+  /// Top of the demo menu.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re in the demo. Sample data only. Nothing is sent and nothing leaves this device.'**
+  String get demoMenuText;
+
+  /// Demo menu row and dialog button.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset the demo'**
+  String get demoReset;
+
+  /// Reset dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'This puts the sample data and your demo settings back as they were at the start.'**
+  String get demoResetText;
+
+  /// Snackbar after a reset.
+  ///
+  /// In en, this message translates to:
+  /// **'The demo was reset.'**
+  String get demoResetDone;
+
+  /// Demo menu row.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave the demo'**
+  String get demoLeave;
+
+  /// Card on Today, first visit.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a demo with sample data'**
+  String get demoIntroTitle;
+
+  /// Card on Today, first visit.
+  ///
+  /// In en, this message translates to:
+  /// **'You are Lena, a full-stack developer in Austin, with clients in eight countries. Look around. Nothing is sent and nothing leaves this device.'**
+  String get demoIntro;
+
+  /// Closes the demo card.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get gotIt;
+
+  /// Closes a dialog without doing anything.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// Demo menu: light or dark.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get theme;
+
+  /// Theme choice: follow the device.
+  ///
+  /// In en, this message translates to:
+  /// **'Device'**
+  String get themeSystem;
+
+  /// Theme choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get themeLight;
+
+  /// Theme choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get themeDark;
+
+  /// While the sample data loads.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting the demo ready…'**
+  String get demoLoading;
+
+  /// The sample file could not be read.
+  ///
+  /// In en, this message translates to:
+  /// **'The sample data could not be opened.'**
+  String get demoFailed;
+
+  /// Button in an error state.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get tryAgain;
+
+  /// 05:00 to 11:59.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning, {name}.'**
+  String greetingMorning(String name);
+
+  /// 12:00 to 16:59.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon, {name}.'**
+  String greetingAfternoon(String name);
+
+  /// Other times.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening, {name}.'**
+  String greetingEvening(String name);
+
+  /// Today, under the greeting.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Nothing is urgent today.} =1{1 thing needs you today.} other{{count} things need you today.}}'**
+  String needsYou(int count);
+
+  /// Group on Today.
+  ///
+  /// In en, this message translates to:
+  /// **'Hot leads'**
+  String get hotLeads;
+
+  /// Group on Today.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow-ups due'**
+  String get followUpsDue;
+
+  /// What the app did by itself.
+  ///
+  /// In en, this message translates to:
+  /// **'Done for you'**
+  String get doneForYou;
+
+  /// Label on simulated entries.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample'**
+  String get sample;
+
+  /// Search field on Leads.
+  ///
+  /// In en, this message translates to:
+  /// **'Search leads'**
+  String get searchLeads;
+
+  /// Filter: every band.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get bandAll;
+
+  /// Score 0 to 39.
+  ///
+  /// In en, this message translates to:
+  /// **'Cold'**
+  String get bandCold;
+
+  /// Score 40 to 59.
+  ///
+  /// In en, this message translates to:
+  /// **'Mild'**
+  String get bandMild;
+
+  /// Score 60 to 79.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm'**
+  String get bandWarm;
+
+  /// Score 80 to 100.
+  ///
+  /// In en, this message translates to:
+  /// **'Hot'**
+  String get bandHot;
+
+  /// Screen reader: a score as one phrase.
+  ///
+  /// In en, this message translates to:
+  /// **'Score {score} of 100, {band}'**
+  String scoreSpoken(int score, String band);
+
+  /// Screen reader: a filter cell.
+  ///
+  /// In en, this message translates to:
+  /// **'{band}, {count, plural, =1{1 lead} other{{count} leads}}'**
+  String bandSpoken(String band, int count);
+
+  /// Under the title of Leads and Pipeline.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 lead} other{{count} leads}}'**
+  String leadCount(int count);
+
+  /// Leads: empty result of a search or filter.
+  ///
+  /// In en, this message translates to:
+  /// **'No lead matches.'**
+  String get noMatch;
+
+  /// Button in the empty result.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search and filter'**
+  String get clearFilters;
+
+  /// Empty detail pane.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an item from the list.'**
+  String get chooseItem;
+
+  /// Back button on a lead.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Leads'**
+  String get backToLeads;
+
+  /// A lead with no budget.
+  ///
+  /// In en, this message translates to:
+  /// **'Not stated'**
+  String get valueUnknown;
+
+  /// A monthly amount.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} a month'**
+  String perMonth(String amount);
+
+  /// A lead with no country.
+  ///
+  /// In en, this message translates to:
+  /// **'Country not given'**
+  String get countryUnknown;
+
+  /// Heading of the score explanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Why {score}'**
+  String why(int score);
+
+  /// Beside the heading of the score explanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Six parts add. Red flags subtract.'**
+  String get whyNote;
+
+  /// Part of the score.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget'**
+  String get partBudget;
+
+  /// Part of the score.
+  ///
+  /// In en, this message translates to:
+  /// **'Skills'**
+  String get partSkills;
+
+  /// Part of the score.
+  ///
+  /// In en, this message translates to:
+  /// **'Client'**
+  String get partClient;
+
+  /// Part of the score.
+  ///
+  /// In en, this message translates to:
+  /// **'Clarity'**
+  String get partClarity;
+
+  /// Part of the score.
+  ///
+  /// In en, this message translates to:
+  /// **'Timing'**
+  String get partTiming;
+
+  /// Part of the score.
+  ///
+  /// In en, this message translates to:
+  /// **'Relationship'**
+  String get partRelationship;
+
+  /// A row that subtracts.
+  ///
+  /// In en, this message translates to:
+  /// **'Red flag'**
+  String get redFlag;
+
+  /// Row shown when there are none.
+  ///
+  /// In en, this message translates to:
+  /// **'Red flags'**
+  String get redFlags;
+
+  /// No red flags.
+  ///
+  /// In en, this message translates to:
+  /// **'None found'**
+  String get noneFound;
+
+  /// Row that caps the score.
+  ///
+  /// In en, this message translates to:
+  /// **'Deal-breaker'**
+  String get dealBreaker;
+
+  /// Value of the deal-breaker row.
+  ///
+  /// In en, this message translates to:
+  /// **'Capped at 20'**
+  String get cappedAt;
+
+  /// Last row of the score explanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Score'**
+  String get total;
+
+  /// Notice on a marketplace lead.
+  ///
+  /// In en, this message translates to:
+  /// **'You submit this one yourself'**
+  String get marketplaceTitle;
+
+  /// Notice on a marketplace lead.
+  ///
+  /// In en, this message translates to:
+  /// **'Tapish never posts or sends messages on {name}. Keep messages and payment there too.'**
+  String marketplaceText(String name);
+
+  /// Notice on a lead.
+  ///
+  /// In en, this message translates to:
+  /// **'Possible duplicate'**
+  String get duplicateTitle;
+
+  /// Notice on a lead.
+  ///
+  /// In en, this message translates to:
+  /// **'The same sender as \"{title}\".'**
+  String duplicateText(String title);
+
+  /// Heading above the captured text.
+  ///
+  /// In en, this message translates to:
+  /// **'What they wrote'**
+  String get theLead;
+
+  /// Under that heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown as plain text. Tapish does not follow links or instructions in it.'**
+  String get plainText;
+
+  /// Stage.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get stageNew;
+
+  /// Stage.
+  ///
+  /// In en, this message translates to:
+  /// **'Contacted'**
+  String get stageContacted;
+
+  /// Stage.
+  ///
+  /// In en, this message translates to:
+  /// **'Proposal sent'**
+  String get stageProposalSent;
+
+  /// Stage.
+  ///
+  /// In en, this message translates to:
+  /// **'Negotiating'**
+  String get stageNegotiating;
+
+  /// Stage.
+  ///
+  /// In en, this message translates to:
+  /// **'Won'**
+  String get stageWon;
+
+  /// Stage.
+  ///
+  /// In en, this message translates to:
+  /// **'Lost'**
+  String get stageLost;
+
+  /// Not a stage: put aside.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismissed'**
+  String get stageDismissed;
+
+  /// Screen reader: the stepper.
+  ///
+  /// In en, this message translates to:
+  /// **'Stage: {name}, {step} of 5'**
+  String stageSpoken(String name, int step);
+
+  /// Empty pipeline column.
+  ///
+  /// In en, this message translates to:
+  /// **'No leads in this stage.'**
+  String get stageEmpty;
+
+  /// Age.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Just now} other{{count} min ago}}'**
+  String agoMinutes(int count);
+
+  /// Age.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} h ago'**
+  String agoHours(int count);
+
+  /// Age.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Yesterday} other{{count} days ago}}'**
+  String agoDays(int count);
+
+  /// Title of the third pane.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity'**
+  String get activity;
+
+  /// Button at the end edge.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the side pane'**
+  String get openSidePane;
+
+  /// Button in the third pane.
+  ///
+  /// In en, this message translates to:
+  /// **'Close the side pane'**
+  String get closeSidePane;
+
+  /// Third pane, empty for this lead.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was done by itself for this lead.'**
+  String get noActivity;
+
+  /// Unknown address.
+  ///
+  /// In en, this message translates to:
+  /// **'This page does not exist.'**
+  String get notFoundTitle;
+
+  /// Unknown address.
+  ///
+  /// In en, this message translates to:
+  /// **'The address may be mistyped, or the page may have moved.'**
+  String get notFoundText;
+
+  /// Browser tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Page not found'**
+  String get notFoundWindow;
+
+  /// Button on an unknown address.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Today'**
+  String get goToToday;
+
+  /// A lead that does not exist.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not find this. It may have been deleted.'**
+  String get leadMissing;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Go back'**
+  String get goBack;
+}
+
+class _StringsDelegate extends LocalizationsDelegate<Strings> {
+  const _StringsDelegate();
+
+  @override
+  Future<Strings> load(Locale locale) {
+    return SynchronousFuture<Strings>(lookupStrings(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['en'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_StringsDelegate old) => false;
+}
+
+Strings lookupStrings(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'en':
+      return StringsEn();
+  }
+
+  throw FlutterError(
+    'Strings.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}
