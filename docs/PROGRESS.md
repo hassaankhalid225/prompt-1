@@ -34,7 +34,7 @@ to 44. Every document is being brought into line with it.
   checked). `docs/01_IDEAS.md`, with a note on the change of direction.
 - Research for market, users, integrations, payments, stack, backend, hosting and design is
   finished and fact-checked. Raw output and fact-checks are in `docs/research/raw/`.
-- Decisions 1 to 53 recorded in `docs/DECISIONS.md`.
+- Decisions 1 to 60 recorded in `docs/DECISIONS.md`.
 - Technical spikes run in a scratch folder (not in the repository): the planned package set
   resolves, generates code, passes analysis, builds for web with WebAssembly and builds an
   Android debug APK; the web build ran with cross-origin isolation in headless Chromium; a
@@ -51,14 +51,23 @@ to 44. Every document is being brought into line with it.
 - `docs/prd/*.md`, `docs/02_MARKET.md`, `docs/03_USERS.md` and `docs/05_INTEGRATIONS.md`
   revised for the new direction and audited. `docs/04_PRD.md` Part 2 indexes the modules.
 
-## Next (Phase 1)
+## Phase 1: what exists
 
-1. Flutter project in `/app` with exact package versions, strict analysis, feature-first
-   folders and the integration interfaces with fakes.
-2. Tokens, fonts, icons and components from `docs/06_DESIGN.md`; gallery screen; goldens.
-3. App shell for the five window sizes; Demo Mode with one set of sample data.
-4. CI: format, analyze, test, web and Android builds.
-5. Gate: runs on Android and web, gallery complete, CI green. Send screenshots of the real app.
+- `/app`: design tokens and icons generated from the reference, shared components, the
+  gallery (`/gallery`) and the text test page (`/gallery/text`), shared formats, one
+  translation file, the shell at five window sizes.
+- Demo Mode with one sample workspace: Welcome, Today, Leads (list, search, filter, detail
+  with the score explained) and Pipeline. Read only. The appearance choice, reset and leave
+  are in the demo menu.
+- CI: checks and tests, web build, Android build and a run on an emulator.
+- Moved out of Phase 1 by decision 60: see its list. It is work still to do.
+
+## Next
+
+1. Close the Phase 1 gate: the Android job of CI must be green.
+2. Phase 2, in this order: database schema with row-level security and cross-workspace
+   tests; local store (Drift) and sync queue; accounts and sign-in; workspaces and trial;
+   onboarding steps 1 to 3; then the screens that decision 60 moved to Phase 2.
 
 Open: choose a daily exchange-rate feed in Phase 3 (a fixed table is used until then).
 
@@ -76,4 +85,7 @@ Open: choose a daily exchange-rate feed in Phase 3 (a fixed table is used until 
   Pakistan-based seller is not certain.
 - Maven Central is unreliable from cloud sessions; `tool/cloud_setup.sh` routes Gradle
   through Google's mirror.
-- The app has not been run on a real phone or an emulator yet.
+- The app has not been run on a real phone yet.
+- On the web, text in scripts other than Latin shows boxes until fallback fonts are hosted
+  at our own address (decision 59).
+- The repository is public. The owner was told on 2026-12-25.
