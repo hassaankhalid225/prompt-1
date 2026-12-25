@@ -67,7 +67,11 @@ jobs:
           java-version: 17
       - run: flutter build apk --release
       - name: Start an emulator
+        timeout-minutes: 12
         run: |
+          # avdmanager and the emulator look in different folders by default.
+          export ANDROID_AVD_HOME="$HOME/.android/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
@@ -75,6 +79,7 @@ jobs:
           image="system-images;android-36;google_apis;x86_64"
           yes | "$tools/sdkmanager" --install emulator "$image" > /dev/null
           echo no | "$tools/avdmanager" create avd -n phone -k "$image" -d pixel_6
+          "$ANDROID_HOME/emulator/emulator" -list-avds | grep -x phone
           "$ANDROID_HOME/emulator/emulator" -avd phone -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect &
           timeout 600 "$ANDROID_HOME/platform-tools/adb" wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
       - name: Use the app on the emulator
