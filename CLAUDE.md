@@ -93,6 +93,10 @@ Run from `/app` (setup of a fresh machine: `tool/cloud_setup.sh`). Details: `app
 - CI (`.github/workflows/app.yml`): checks and tests, web build, Android build plus a run on
   an emulator. A cloud session has no emulator.
 
+- From the root: `supabase/tests/run.sh` applies all migrations to a throwaway Postgres and
+  runs the access tests. Every new table gets row-level security, column grants and a
+  cross-workspace test there.
+
 Rules in the code, checked by tests:
 
 - Every word a user sees is in `lib/l10n/app_en.arb`, and every entry there is used.
