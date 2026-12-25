@@ -76,7 +76,7 @@ void main() {
     );
     expect(won, findsNothing);
     await tester.scrollUntilVisible(
-      won,
+      won.hitTestable(),
       200,
       scrollable: find.byType(Scrollable).hitTestable().first,
     );
