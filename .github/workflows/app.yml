@@ -30,8 +30,9 @@ jobs:
           dart run tool/generate_design.dart
           flutter gen-l10n
           dart run tool/generate_long_text.dart
+          dart run build_runner build
           git diff --exit-code
-      - run: dart format --output none --set-exit-if-changed lib test tool integration_test
+      - run: dart format --output none --set-exit-if-changed lib test test_server tool integration_test
       - run: flutter analyze --fatal-infos
       - run: flutter test --coverage
       - name: Coverage of domain, data and formats is 80% or more

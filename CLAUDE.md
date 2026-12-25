@@ -82,20 +82,22 @@ routine work runs by itself (Autopilot). Why this idea: `docs/01_IDEAS.md`. Ever
 
 Run from `/app` (setup of a fresh machine: `tool/cloud_setup.sh`). Details: `app/README.md`.
 
-- `flutter analyze --fatal-infos`, `dart format lib test tool integration_test`, `flutter test`
+- `flutter analyze --fatal-infos`, `dart format lib test test_server tool integration_test`, `flutter test`
 - `flutter test --update-goldens` after a wanted change of look; then view the pictures.
 - `flutter build web --release --no-web-resources-cdn [--dart-define=GALLERY=true]`
 - `flutter build apk --debug`
 - Generated, never edited by hand: `tokens.g.dart` and `icons.g.dart`
   (`dart run tool/generate_design.dart`), `lib/l10n/gen` (`flutter gen-l10n`),
-  `long_strings.g.dart` (`dart run tool/generate_long_text.dart`), launcher icons
+  `long_strings.g.dart` (`dart run tool/generate_long_text.dart`), `local_store.g.dart`
+  (`dart run build_runner build`), launcher icons
   (`node tool/render_icons.js`). CI fails when the Dart ones are out of date.
 - CI (`.github/workflows/app.yml`): checks and tests, web build, Android build plus a run on
   an emulator. A cloud session has no emulator.
 
 - From the root: `supabase/tests/run.sh` applies all migrations to a throwaway Postgres and
   runs the access tests. Every new table gets row-level security, column grants and a
-  cross-workspace test there.
+  cross-workspace test there. `supabase/tests/run.sh flutter test test_server` runs the
+  app's sync against those functions.
 
 Rules in the code, checked by tests:
 

@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 # Applies every migration to a new, throwaway Postgres and runs the tests.
 # Needs Postgres 16 or later. Touches no other database.
+#
+# With a command, runs that command instead of the tests, in the folder app, with
+# psql pointed at the throwaway database:
+#   supabase/tests/run.sh flutter test test_server
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 bin="$(ls -d /usr/lib/postgresql/*/bin | sort -V | tail -1)"
@@ -21,6 +25,12 @@ cd "$work"
 run() { "${as[@]}" "$bin/psql" -h "$work" -U postgres -d "$1" -X -q -v ON_ERROR_STOP=1 -At; }
 run postgres < "$here/00_supabase_stub.sql"
 for file in "$here"/../migrations/*.sql "$here/01_helpers.sql"; do run postgres < "$file"; done
+if [ $# -gt 0 ]; then
+  chmod 755 "$work"
+  cd "$here/../../app"
+  PGHOST="$work" PGUSER=postgres PGDATABASE=postgres "$@"
+  exit
+fi
 # Each test file gets its own copy.
 for file in "$here"/*_test.sql; do
   name="$(basename "$file" _test.sql)"

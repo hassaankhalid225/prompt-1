@@ -1,5 +1,5 @@
 // Fails when tests run less than 80% of the lines of the domain, data and
-// format code. Run after: flutter test --coverage
+// format code, without generated files. Run after: flutter test --coverage
 import 'dart:io';
 
 void main() {
@@ -8,7 +8,9 @@ void main() {
   var counted = false;
   for (final line in File('coverage/lcov.info').readAsLinesSync()) {
     if (line.startsWith('SF:')) {
-      counted = RegExp('/(domain|data|format)/').hasMatch(line);
+      counted =
+          RegExp('/(domain|data|format)/').hasMatch(line) &&
+          !line.endsWith('.g.dart');
     } else if (counted && line.startsWith('DA:')) {
       found++;
       if (!line.endsWith(',0')) hit++;

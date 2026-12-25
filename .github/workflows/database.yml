@@ -2,7 +2,13 @@ name: Database
 
 on:
   push:
-    paths: ["supabase/**", ".github/workflows/database.yml"]
+    paths:
+      - "supabase/**"
+      - "app/lib/core/sync/**"
+      - "app/test/sync/**"
+      - "app/test_server/**"
+      - "app/pubspec.lock"
+      - ".github/workflows/database.yml"
 
 permissions:
   contents: read
@@ -11,7 +17,10 @@ jobs:
   test:
     name: Migrations and access tests
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - run: supabase/tests/run.sh
+      - uses: ./.github/actions/flutter
+      - name: The app's sync against the real database functions
+        run: supabase/tests/run.sh flutter test test_server

@@ -34,7 +34,7 @@ to 44. Every document is being brought into line with it.
   checked). `docs/01_IDEAS.md`, with a note on the change of direction.
 - Research for market, users, integrations, payments, stack, backend, hosting and design is
   finished and fact-checked. Raw output and fact-checks are in `docs/research/raw/`.
-- Decisions 1 to 62 recorded in `docs/DECISIONS.md`.
+- Decisions 1 to 66 recorded in `docs/DECISIONS.md`.
 - Technical spikes run in a scratch folder (not in the repository): the planned package set
   resolves, generates code, passes analysis, builds for web with WebAssembly and builds an
   Android debug APK; the web build ran with cross-origin isolation in headless Chromium; a
@@ -68,10 +68,17 @@ Phase 1 gate: CI run 51712992508 green (67 tests, web build, Android release bui
 journey from Welcome to a lead, back and to the last pipeline stage on an Android 16
 emulator). Not tested: iOS, a real phone.
 
-1. Phase 2. Done: the first migration (accounts, workspaces, roles, trial, onboarding,
-   goals, profile, history) with its access tests, run on plain Postgres only, not yet on a
-   Supabase project. Next, in this order: local store (Drift) and sync queue; accounts and sign-in; workspaces and trial;
-   onboarding steps 1 to 3; then the screens that decision 60 moved to Phase 2.
+1. Phase 2. Done so far:
+   - Migration 1: accounts, workspaces, roles, trial, onboarding, goals, profile, history.
+   - Migration 2: leads, notes, conflicts, `push_changes` and `pull_changes`.
+   - In the app: the device database and the sync engine (`lib/core/sync`), tested against a
+     server in memory and against the real database functions. Not connected to any screen.
+   - All of this runs on plain Postgres only, not yet on a Supabase project. The device
+     database has run in tests only, not yet in a browser or on Android.
+
+   Next, in this order: accounts and sign-in (interface, fake, Supabase); workspaces and
+   trial; onboarding steps 1 to 3; adding and editing a lead and a note offline; the sync
+   screens SYNC-01 to SYNC-07; then the screens that decision 60 moved to Phase 2.
 
 Open: choose a daily exchange-rate feed in Phase 3 (a fixed table is used until then).
 
