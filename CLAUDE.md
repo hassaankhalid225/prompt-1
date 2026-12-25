@@ -102,6 +102,7 @@ Run from `/app` (setup of a fresh machine: `tool/cloud_setup.sh`). Details: `app
 - `app/web/sqlite3.wasm` and `app/web/drift_worker.js` are the browser's database. They come from
   the releases of the `sqlite3` and `drift` packages and must match the versions in
   `pubspec.lock` (now 3.9.4 and 2.36.0). Replace them when a package is upgraded.
+- Serve the web build without COOP and COEP headers, also in local tests (decision 82).
 
 - Local Supabase: start Docker, then `npx supabase@3.8.0 start -x
   studio,imgproxy,logflare,vector,supavisor,edge-runtime,postgres-meta` from the root. Emails

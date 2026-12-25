@@ -8,6 +8,7 @@ import 'package:tapish/core/network/online.dart';
 import 'package:tapish/core/router/router.dart';
 import 'package:tapish/features/auth/presentation/auth_controller.dart';
 import 'package:tapish/features/demo/data/demo_providers.dart';
+import 'package:tapish/features/sync/data/device_holder.dart';
 import 'package:tapish/features/sync/presentation/device.dart';
 import 'package:tapish/features/workspace/data/workspace_copy.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
@@ -33,6 +34,7 @@ Future<void> signOutHere(BuildContext context, WidgetRef ref) async {
   }
   await device?.clear();
   if (account != null) await WorkspaceCopy(preferences, account.id).remove();
+  await DeviceHolder(preferences).forget();
   await auth?.signOut();
   router.go(Routes.signedOut);
 }

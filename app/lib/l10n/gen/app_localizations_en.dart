@@ -1341,4 +1341,75 @@ class StringsEn extends Strings {
   @override
   String get notLoadedText =>
       'Connect once to load your workspace. You can already add a lead.';
+
+  @override
+  String noticeUnsent(String email, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Sign in again as $email to sync $count changes that are still on this device.',
+      one:
+          'Sign in again as $email to sync 1 change that is still on this device.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String otherTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'This device holds $count unsynced changes from another account',
+      one: 'This device holds 1 unsynced change from another account',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get otherText =>
+      'That account must sync or discard them before you can go on here.';
+
+  @override
+  String get otherSignIn => 'Sign in as that account';
+
+  @override
+  String get discardTheirs => 'Discard their changes';
+
+  @override
+  String get otherLoseText =>
+      'They belong to someone else and were never saved anywhere else. This can\'t be undone.';
+
+  @override
+  String get signInAgain => 'Sign in again';
+
+  @override
+  String get newVersion => 'A new version is ready.';
+
+  @override
+  String get newVersionText => 'Your unsynced changes are kept.';
+
+  @override
+  String get reload => 'Reload';
+
+  @override
+  String get storageCleared => 'This browser cleared Tapish\'s saved data.';
+
+  @override
+  String get storageClearedText =>
+      'We\'re loading your workspace again from the server. Everything that had synced is safe. Changes made offline in this browser that never synced are gone.';
+
+  @override
+  String get storageNotKept =>
+      'This browser forgets Tapish\'s data when you close it.';
+
+  @override
+  String get storageNotKeptText => 'Stay online so nothing is lost.';
+
+  @override
+  String get storageOneTab => 'Use Tapish in one tab only.';
+
+  @override
+  String get storageOneTabText =>
+      'This browser cannot share its data between tabs.';
 }

@@ -2255,6 +2255,102 @@ abstract class Strings {
   /// In en, this message translates to:
   /// **'Connect once to load your workspace. You can already add a lead.'**
   String get notLoadedText;
+
+  /// Changes left on the device.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Sign in again as {email} to sync 1 change that is still on this device.} other{Sign in again as {email} to sync {count} changes that are still on this device.}}'**
+  String noticeUnsent(String email, int count);
+
+  /// Changes left on the device.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{This device holds 1 unsynced change from another account} other{This device holds {count} unsynced changes from another account}}'**
+  String otherTitle(int count);
+
+  /// Changes left on the device.
+  ///
+  /// In en, this message translates to:
+  /// **'That account must sync or discard them before you can go on here.'**
+  String get otherText;
+
+  /// Changes left on the device.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in as that account'**
+  String get otherSignIn;
+
+  /// Changes left on the device.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard their changes'**
+  String get discardTheirs;
+
+  /// Changes left on the device.
+  ///
+  /// In en, this message translates to:
+  /// **'They belong to someone else and were never saved anywhere else. This can\'t be undone.'**
+  String get otherLoseText;
+
+  /// Sync details.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in again'**
+  String get signInAgain;
+
+  /// Notice above the signed-in app.
+  ///
+  /// In en, this message translates to:
+  /// **'A new version is ready.'**
+  String get newVersion;
+
+  /// Notice above the signed-in app.
+  ///
+  /// In en, this message translates to:
+  /// **'Your unsynced changes are kept.'**
+  String get newVersionText;
+
+  /// Notice above the signed-in app.
+  ///
+  /// In en, this message translates to:
+  /// **'Reload'**
+  String get reload;
+
+  /// Notice above the signed-in app.
+  ///
+  /// In en, this message translates to:
+  /// **'This browser cleared Tapish\'s saved data.'**
+  String get storageCleared;
+
+  /// Notice above the signed-in app.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'re loading your workspace again from the server. Everything that had synced is safe. Changes made offline in this browser that never synced are gone.'**
+  String get storageClearedText;
+
+  /// Notice above the signed-in app.
+  ///
+  /// In en, this message translates to:
+  /// **'This browser forgets Tapish\'s data when you close it.'**
+  String get storageNotKept;
+
+  /// Notice above the signed-in app.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay online so nothing is lost.'**
+  String get storageNotKeptText;
+
+  /// Notice above the signed-in app.
+  ///
+  /// In en, this message translates to:
+  /// **'Use Tapish in one tab only.'**
+  String get storageOneTab;
+
+  /// Notice above the signed-in app.
+  ///
+  /// In en, this message translates to:
+  /// **'This browser cannot share its data between tabs.'**
+  String get storageOneTabText;
 }
 
 class _StringsDelegate extends LocalizationsDelegate<Strings> {

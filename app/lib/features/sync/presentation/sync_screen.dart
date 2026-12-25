@@ -16,6 +16,7 @@ import 'package:tapish/core/router/router.dart';
 import 'package:tapish/core/sync/data/local_store.dart';
 import 'package:tapish/core/sync/data/sync_engine.dart';
 import 'package:tapish/core/sync/domain/sync_server.dart';
+import 'package:tapish/features/auth/presentation/auth_controller.dart';
 import 'package:tapish/features/shell/presentation/screen_header.dart';
 import 'package:tapish/features/sync/presentation/conflicts.dart';
 import 'package:tapish/features/sync/presentation/device.dart';
@@ -78,6 +79,14 @@ class SyncScreen extends ConsumerWidget {
                     ),
                   ),
                   const SizedBox(height: TapishSpace.s4),
+                  if (status.phase == SyncPhase.signInNeeded) ...[
+                    // Ends the old sign-in and leaves everything here.
+                    TapishButton(
+                      label: s.signInAgain,
+                      onPressed: () => ref.read(authServiceProvider)?.signOut(),
+                    ),
+                    const SizedBox(height: TapishSpace.s2),
+                  ],
                   TapishButton(
                     label: s.syncNow,
                     icon: TapishIcons.sync,

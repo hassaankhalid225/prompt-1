@@ -14,7 +14,11 @@ class AccountNotifier extends Notifier<Account?> {
   Account? build() {
     final service = ref.watch(authServiceProvider);
     if (service == null) return null;
-    final listening = service.changes.listen((account) => state = account);
+    final listening = service.changes.listen(
+      (account) => state = account,
+      // A renewal without a connection. The account stays signed in.
+      onError: (_) {},
+    );
     ref.onDispose(listening.cancel);
     return service.account;
   }

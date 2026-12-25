@@ -9,6 +9,8 @@ import 'package:tapish/features/auth/domain/auth_rules.dart';
 import 'package:tapish/features/auth/domain/auth_service.dart';
 import 'package:tapish/features/auth/presentation/auth_controller.dart';
 import 'package:tapish/features/auth/presentation/auth_parts.dart';
+import 'package:tapish/features/sync/data/device_holder.dart';
+import 'package:tapish/features/sync/presentation/left_behind.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
 
 enum EmailTask { createAccount, signIn, resetPassword }
@@ -41,12 +43,21 @@ class _EmailScreenState extends ConsumerState<EmailScreen> {
   String? _resetSentTo;
   bool _busy = false;
 
+  /// Changes that wait on this device for their owner to sign in again.
+  LeftBehind? get _left {
+    final left = ref.read(leftBehindProvider);
+    return left == null || left.changes == 0 || left.tooOld ? null : left;
+  }
+
   bool get _creating => widget.task == EmailTask.createAccount;
   bool get _resetting => widget.task == EmailTask.resetPassword;
 
   @override
   void initState() {
     super.initState();
+    if (widget.task == EmailTask.signIn) {
+      _email.text = _left?.email ?? '';
+    }
     _emailFocus.addListener(_leftEmail);
     _passwordFocus.addListener(_leftPassword);
   }
@@ -167,7 +178,9 @@ class _EmailScreenState extends ConsumerState<EmailScreen> {
       EmailTask.signIn => _signIn,
       EmailTask.resetPassword => _reset,
     };
+    final left = widget.task == EmailTask.signIn ? _left : null;
     final notice = switch (widget.notice) {
+      _ when left != null => s.noticeUnsent(left.email!, left.changes),
       SignInNotice.page => s.noticePage,
       SignInNotice.signedOut => s.noticeSignedOut,
       null => null,

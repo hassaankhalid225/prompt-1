@@ -744,4 +744,37 @@ class LongStrings extends StringsEn {
   String get notLoadedTitle => lengthen(super.notLoadedTitle);
   @override
   String get notLoadedText => lengthen(super.notLoadedText);
+  @override
+  String noticeUnsent(String email, int count) =>
+      lengthen(super.noticeUnsent(email, count));
+  @override
+  String otherTitle(int count) => lengthen(super.otherTitle(count));
+  @override
+  String get otherText => lengthen(super.otherText);
+  @override
+  String get otherSignIn => lengthen(super.otherSignIn);
+  @override
+  String get discardTheirs => lengthen(super.discardTheirs);
+  @override
+  String get otherLoseText => lengthen(super.otherLoseText);
+  @override
+  String get signInAgain => lengthen(super.signInAgain);
+  @override
+  String get newVersion => lengthen(super.newVersion);
+  @override
+  String get newVersionText => lengthen(super.newVersionText);
+  @override
+  String get reload => lengthen(super.reload);
+  @override
+  String get storageCleared => lengthen(super.storageCleared);
+  @override
+  String get storageClearedText => lengthen(super.storageClearedText);
+  @override
+  String get storageNotKept => lengthen(super.storageNotKept);
+  @override
+  String get storageNotKeptText => lengthen(super.storageNotKeptText);
+  @override
+  String get storageOneTab => lengthen(super.storageOneTab);
+  @override
+  String get storageOneTabText => lengthen(super.storageOneTabText);
 }

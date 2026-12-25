@@ -10,10 +10,47 @@ import 'package:tapish/core/sync/data/local_store.dart';
 import 'package:tapish/core/sync/data/sync_engine.dart';
 import 'package:tapish/core/sync/domain/sync_server.dart';
 import 'package:tapish/features/auth/presentation/auth_controller.dart';
+import 'package:tapish/features/demo/data/demo_providers.dart';
+import 'package:tapish/features/sync/data/device_holder.dart';
+import 'package:tapish/features/sync/presentation/left_behind.dart';
 import 'package:tapish/features/workspace/presentation/workspace_controller.dart';
 
 /// Null in a build without a server. Set in main().
 final syncServerProvider = Provider<SyncServer?>((ref) => null);
+
+/// What is wrong with the storage of this browser.
+enum StorageNotice {
+  /// It was emptied since the last visit.
+  cleared,
+
+  /// Everything is gone when the tab closes.
+  notKept,
+
+  /// Two tabs would not see each other's changes.
+  oneTab,
+}
+
+class StorageNoticeNotifier extends Notifier<StorageNotice?> {
+  final Set<StorageNotice> _closed = {};
+
+  @override
+  StorageNotice? build() => null;
+
+  void show(StorageNotice notice) {
+    if (!_closed.contains(notice)) state = notice;
+  }
+
+  /// Not shown again before the page is loaded anew.
+  void close() {
+    _closed.add(state!);
+    state = null;
+  }
+}
+
+final storageNoticeProvider =
+    NotifierProvider<StorageNoticeNotifier, StorageNotice?>(
+      StorageNoticeNotifier.new,
+    );
 
 /// Opens the database of one account.
 final openDatabaseProvider = Provider<QueryExecutor Function(String name)>(
@@ -23,6 +60,16 @@ final openDatabaseProvider = Provider<QueryExecutor Function(String name)>(
         web: DriftWebOptions(
           sqlite3Wasm: Uri.parse('/sqlite3.wasm'),
           driftWorker: Uri.parse('/drift_worker.js'),
+          onResult: (result) {
+            final notice = switch (result.chosenImplementation.name) {
+              'inMemory' => StorageNotice.notKept,
+              'unsafeIndexedDb' => StorageNotice.oneTab,
+              _ => null,
+            };
+            if (notice != null) {
+              ref.read(storageNoticeProvider.notifier).show(notice);
+            }
+          },
         ),
       ),
 );
@@ -66,12 +113,23 @@ class Device {
 
 /// Open for as long as a screen of the signed-in app watches it.
 final Provider<Device?> deviceProvider = Provider.autoDispose<Device?>((ref) {
-  final account = ref.watch(accountProvider.select((a) => a?.id));
+  final person = ref.watch(accountProvider);
+  final account = person?.id;
   final workspace = ref.watch(
     myWorkspaceProvider.select((w) => w.isReloading ? null : w.value?.id),
   );
   final server = ref.watch(syncServerProvider);
-  if (account == null || workspace == null || server == null) return null;
+  if (person == null || workspace == null || server == null) return null;
+  final left = ref.watch(leftBehindProvider);
+  if (left != null) {
+    // What another account left here goes first. When it never sent
+    // something, the person is asked on a screen of its own.
+    final others = ref.read(leftBehindProvider.notifier);
+    if (!others.blocks) unawaited(others.remove());
+    return null;
+  }
+  final holder = DeviceHolder(ref.watch(preferencesProvider))
+    ..opened(person.id);
   final store = LocalStore(ref.watch(openDatabaseProvider)('tapish-$account'));
   final engine = SyncEngine(
     workspaceId: workspace,
@@ -87,15 +145,25 @@ final Provider<Device?> deviceProvider = Provider.autoDispose<Device?>((ref) {
   void sync() => unawaited(engine.sync());
   final life = AppLifecycleListener(onResume: sync);
   final signs = server.changes(workspace).listen((_) => sync());
-  final unsent = store
-      .watchCount(workspace)
-      .listen(
-        (count) => warnBeforeLeaving(on: count.waiting + count.problems > 0),
-      );
+  final unsent = store.watchCount(workspace).listen((count) {
+    final changes = count.waiting + count.problems;
+    warnBeforeLeaving(on: changes > 0);
+    holder.setUnsent(person.email, changes);
+  });
+  var first = true;
+  final loaded = store.watchLoaded(workspace, SyncTable.leads).listen((full) {
+    if (full) {
+      holder.filled(person.id);
+    } else if (first && holder.wasFilled(person.id)) {
+      ref.read(storageNoticeProvider.notifier).show(StorageNotice.cleared);
+    }
+    first = false;
+  });
   ref
     ..onDispose(() {
       unawaited(signs.cancel());
       unawaited(unsent.cancel());
+      unawaited(loaded.cancel());
       warnBeforeLeaving(on: false);
     })
     ..onDispose(life.dispose)

@@ -12,6 +12,7 @@ import 'package:tapish/features/demo/presentation/demo_chip.dart';
 import 'package:tapish/features/shell/presentation/side_pane.dart';
 import 'package:tapish/features/sync/presentation/device.dart';
 import 'package:tapish/features/sync/presentation/sync_mark.dart';
+import 'package:tapish/features/sync/presentation/web_notices.dart';
 import 'package:tapish/features/workspace/presentation/workspace_controller.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
 
@@ -98,7 +99,17 @@ class _TapishShellState extends ConsumerState<TapishShell> {
     final content = Semantics(
       container: true,
       explicitChildNodes: true,
-      child: Focus(focusNode: _content, child: shell),
+      child: Focus(
+        focusNode: _content,
+        child: demo
+            ? shell
+            : Column(
+                children: [
+                  const WebNotices(),
+                  Expanded(child: shell),
+                ],
+              ),
+      ),
     );
     final nav = _Navigation(
       places: places,

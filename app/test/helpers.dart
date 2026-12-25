@@ -22,6 +22,7 @@ import 'package:tapish/features/auth/presentation/auth_controller.dart';
 import 'package:tapish/features/demo/data/demo_providers.dart';
 import 'package:tapish/features/demo/domain/workspace.dart';
 import 'package:tapish/features/sync/presentation/device.dart';
+import 'package:tapish/features/sync/presentation/web_notices.dart';
 import 'package:tapish/features/workspace/presentation/workspace_controller.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
 
@@ -51,6 +52,8 @@ Future<ProviderContainer> openApp(
   RowServer? rows,
   SyncServer? sync,
   QueryExecutor? database,
+  QueryExecutor Function(String name)? databases,
+  Future<String?> Function()? version,
 }) async {
   // Each opening of the app has its own database.
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
@@ -80,11 +83,12 @@ Future<ProviderContainer> openApp(
         sync ?? MemoryBackend().signIn('sample'),
       ),
       openDatabaseProvider.overrideWithValue(
-        (_) => DatabaseConnection(
-          database ?? NativeDatabase.memory(),
+        (name) => DatabaseConnection(
+          databases?.call(name) ?? database ?? NativeDatabase.memory(),
           closeStreamsSynchronously: true,
         ),
       ),
+      servedVersionProvider.overrideWithValue(version ?? () async => null),
       onlineProvider.overrideWith((ref) => online ?? Stream.value(true)),
     ],
   );

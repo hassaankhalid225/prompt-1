@@ -20,6 +20,7 @@ import 'package:tapish/features/onboarding/presentation/rates_screen.dart';
 import 'package:tapish/features/pipeline/presentation/pipeline_screen.dart';
 import 'package:tapish/features/shell/presentation/not_found_screen.dart';
 import 'package:tapish/features/shell/presentation/shell.dart';
+import 'package:tapish/features/sync/presentation/left_behind.dart';
 import 'package:tapish/features/sync/presentation/sync_screen.dart';
 import 'package:tapish/features/today/presentation/today_screen.dart';
 import 'package:tapish/features/welcome/presentation/welcome_screen.dart';
@@ -47,6 +48,7 @@ abstract final class Routes {
   static const link = '/auth/link';
   static const account = '/settings/account';
   static const sync = '/settings/sync';
+  static const otherChanges = '/other-changes';
   static const myLeads = '/leads';
   static const newLead = '/leads/new/type';
 
@@ -70,6 +72,7 @@ abstract final class Routes {
 
   static bool _needsAccount(String path) =>
       path == home ||
+      path == otherChanges ||
       path == myLeads ||
       path.startsWith('$myLeads/') ||
       path.startsWith('/settings/') ||
@@ -109,6 +112,11 @@ String? _guard(Ref ref, Uri uri) {
     return flow.signedInBefore ? Routes.signIn : Routes.welcome;
   }
   if (signedIn) {
+    final blocked = ref.read(leftBehindProvider.notifier).blocks;
+    if (blocked && path != Routes.otherChanges && Routes._needsAccount(path)) {
+      return Routes.otherChanges;
+    }
+    if (!blocked && path == Routes.otherChanges) return Routes.home;
     return path == Routes.welcome || Routes._signedOutOnly.contains(path)
         ? next ?? Routes.home
         : null;
@@ -120,7 +128,7 @@ String? _guard(Ref ref, Uri uri) {
     return Routes.signIn;
   }
   if (!Routes._needsAccount(path)) return null;
-  return path == Routes.home
+  return path == Routes.home || path == Routes.otherChanges
       ? Routes.signIn
       : Routes.withNext(Routes.signIn, '$uri');
 }
@@ -205,6 +213,11 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: Routes.home,
         pageBuilder: (_, state) => _page(state.pageKey, const HomeScreen()),
+      ),
+      GoRoute(
+        path: Routes.otherChanges,
+        pageBuilder: (_, state) =>
+            _page(state.pageKey, const OtherChangesScreen()),
       ),
       for (final step in SetupStep.values)
         GoRoute(
