@@ -10,8 +10,8 @@ Read this file and `CLAUDE.md` at the start of every session, then continue from
 |---|---|---|
 | 0 | Ideas, market, users, PRD, integrations, design direction | Done; gate passed 2026-12-25 |
 | 1 | Repository, CI, architecture, design system, app shell, Demo Mode | Done; gate passed 2026-12-25 |
-| 2 | Auth, workspaces, onboarding, database, offline sync | Built; gate waits for a green CI run |
-| 3 | Lead capture, inbox, scoring, proposal studio | Next |
+| 2 | Auth, workspaces, onboarding, database, offline sync | Done; gate passed 2026-12-26 |
+| 3 | Lead capture, inbox, scoring, proposal studio | In progress |
 | 4 | CRM, follow-ups, automation, calendar, email | Not started |
 | 5 | Contracts, projects, invoices, client portal | Not started |
 | 6 | Subscriptions, teams, analytics, assistant, admin | Not started |
@@ -67,6 +67,10 @@ to 44. Every document is being brought into line with it.
 Phase 1 gate: CI run 51712992508 green (67 tests, web build, Android release build, and the
 journey from Welcome to a lead, back and to the last pipeline stage on an Android 16
 emulator). Not tested: iOS, a real phone.
+
+Phase 2 gate: CI run 51863401684 green for commit bfb80b5 (tests, web build, Android build and
+run on an emulator), and the database run 51863401897 (access and sync tests). Not tested: a
+hosted Supabase project, iOS, a real phone, sign-in and sync on Android against a server.
 
 1. Phase 2. Done so far:
    - Migration 1: accounts, workspaces, roles, trial, onboarding, goals, profile, history.
