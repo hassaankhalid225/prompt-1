@@ -86,6 +86,8 @@ Run from `/app` (setup of a fresh machine: `tool/cloud_setup.sh`). Details: `app
 - `flutter test --update-goldens` after a wanted change of look; then view the pictures.
 - `flutter build web --release --no-web-resources-cdn [--dart-define=GALLERY=true]`
 - `flutter build apk --debug`
+- `tool/deploy_web.sh` builds the web app and puts it on Vercel (project `tapish`). In a cloud
+  session the proxy adds the token, so `VERCEL_TOKEN` can be any placeholder.
 - Generated, never edited by hand: `tokens.g.dart` and `icons.g.dart`
   (`dart run tool/generate_design.dart`), `lib/l10n/gen` (`flutter gen-l10n`),
   `long_strings.g.dart` (`dart run tool/generate_long_text.dart`), `local_store.g.dart`

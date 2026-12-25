@@ -112,6 +112,10 @@ emulator). Not tested: iOS, a real phone.
    Next, in this order: another account in another tab; then the screens that decision 60
    moved to Phase 2.
 
+Live demo: https://tapish-one.vercel.app (decision 86), put there by hand with
+`app/tool/deploy_web.sh`; a push does not update it. Checked in Chromium on a phone and a
+desktop size. It has sample data only: no sign-in and no sync.
+
 Open: choose a daily exchange-rate feed in Phase 3 (a fixed table is used until then).
 
 ## Known issues
