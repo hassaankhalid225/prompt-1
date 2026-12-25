@@ -28,7 +28,9 @@ Future<void> saveTap(BuildContext context, Future<void> change) async {
 
 /// ONB-01.
 class AboutYouScreen extends ConsumerStatefulWidget {
-  const AboutYouScreen({super.key});
+  const AboutYouScreen({super.key, this.inSettings = false});
+
+  final bool inSettings;
 
   @override
   ConsumerState<AboutYouScreen> createState() => _AboutYouScreenState();
@@ -48,13 +50,14 @@ class _AboutYouScreenState extends ConsumerState<AboutYouScreen> {
 
   /// Decided once, so the field does not vanish while it is filled in.
   bool? _askName;
-  bool _open = false;
+  late bool _open = widget.inSettings;
 
   @override
   Widget build(BuildContext context) {
     final s = Strings.of(context);
     final change = ref.read(myWorkspaceProvider.notifier);
     return SetupPage(
+      inSettings: widget.inSettings,
       step: SetupStep.aboutYou,
       title: s.aboutTitle,
       parts: [_name, _team, _role, _skills, _services, _link, _sample],

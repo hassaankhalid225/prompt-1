@@ -16,7 +16,7 @@ import 'package:tapish/l10n/gen/app_localizations.dart';
 enum EmailTask { createAccount, signIn, resetPassword }
 
 /// Why the person was sent to the sign-in screen.
-enum SignInNotice { page, signedOut }
+enum SignInNotice { page, signedOut, deleting }
 
 /// AUTH-01, AUTH-02 and AUTH-07: the screens that begin with an email address.
 class EmailScreen extends ConsumerStatefulWidget {
@@ -183,6 +183,7 @@ class _EmailScreenState extends ConsumerState<EmailScreen> {
       _ when left != null => s.noticeUnsent(left.email!, left.changes),
       SignInNotice.page => s.noticePage,
       SignInNotice.signedOut => s.noticeSignedOut,
+      SignInNotice.deleting => s.noticeDeleting,
       null => null,
     };
     return AuthPage(

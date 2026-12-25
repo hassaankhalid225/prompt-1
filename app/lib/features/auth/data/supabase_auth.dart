@@ -186,10 +186,16 @@ class SupabaseAuth implements AuthService {
   }
 
   @override
-  Future<void> signOut() async {
+  Future<void> signOutOthers() =>
+      _call(() => _auth.signOut(scope: SignOutScope.others));
+
+  @override
+  Future<void> signOut({bool everywhere = false}) async {
     _resetting = null;
     try {
-      await _auth.signOut();
+      await _auth.signOut(
+        scope: everywhere ? SignOutScope.global : SignOutScope.local,
+      );
     } on AuthException {
       // The session on this device is gone even when the server cannot be
       // reached.

@@ -159,9 +159,21 @@ class AccessEnded extends SyncFailure {
   const AccessEnded();
 }
 
+/// The person asked to delete the account. It can be kept until [on].
+class DeletionAsked extends SyncFailure {
+  const DeletionAsked(this.on);
+
+  final DateTime on;
+}
+
 /// Anything else that went wrong on the server.
 class ServerTrouble extends SyncFailure {
   const ServerTrouble();
+}
+
+/// The person owns a workspace that other people work in.
+class WorkspaceHasPeople extends SyncFailure {
+  const WorkspaceHasPeople();
 }
 
 /// The server did not take a value. Trying the same again does not help.

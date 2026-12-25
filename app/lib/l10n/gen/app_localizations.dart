@@ -2351,6 +2351,474 @@ abstract class Strings {
   /// In en, this message translates to:
   /// **'This browser cannot share its data between tabs.'**
   String get storageOneTabText;
+
+  /// Place and title.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settings;
+
+  /// Group of settings.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get settingsYou;
+
+  /// Group of settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Your work'**
+  String get settingsWork;
+
+  /// Group of settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Workspace: {name}'**
+  String settingsWorkspace(String name);
+
+  /// Group of settings while the name loads.
+  ///
+  /// In en, this message translates to:
+  /// **'Workspace'**
+  String get workspace;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Settings'**
+  String get backToSettings;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Profile'**
+  String get backToProfile;
+
+  /// Foot of the settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Tapish {version}'**
+  String versionLine(String version);
+
+  /// A value that was not chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get notSet;
+
+  /// Settings screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Security'**
+  String get security;
+
+  /// Under Security in the list.
+  ///
+  /// In en, this message translates to:
+  /// **'Password and signed-in devices'**
+  String get securityLine;
+
+  /// Settings screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Region and formats'**
+  String get regionFormats;
+
+  /// Under the title.
+  ///
+  /// In en, this message translates to:
+  /// **'How Tapish shows dates, times and numbers to you. This applies on all your devices.'**
+  String get regionText;
+
+  /// Settings screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get appearance;
+
+  /// Under Appearance in the list.
+  ///
+  /// In en, this message translates to:
+  /// **'Follows your device'**
+  String get followsDevice;
+
+  /// Settings screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profile;
+
+  /// How much the profile holds.
+  ///
+  /// In en, this message translates to:
+  /// **'{skills, plural, =0{No skills yet} =1{1 skill} other{{skills} skills}}, {services, plural, =0{no services yet} =1{1 service} other{{services} services}}'**
+  String profileLine(int skills, int services);
+
+  /// Under the title.
+  ///
+  /// In en, this message translates to:
+  /// **'This is what Tapish knows about your work. Proposals can only use what is here.'**
+  String get profileText;
+
+  /// Part of the profile.
+  ///
+  /// In en, this message translates to:
+  /// **'What you do'**
+  String get profileAbout;
+
+  /// Part of the profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Rates and goals'**
+  String get profileRates;
+
+  /// Part of the profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Where your leads come from'**
+  String get profileSources;
+
+  /// An hourly rate.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} an hour'**
+  String anHour(String amount);
+
+  /// The smallest project.
+  ///
+  /// In en, this message translates to:
+  /// **'projects from {amount}'**
+  String fromAmount(String amount);
+
+  /// How many sources of leads.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{Not set} =1{1 place} other{{n} places}}'**
+  String placesCount(int n);
+
+  /// Settings screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Workspace details'**
+  String get workspaceDetails;
+
+  /// Field.
+  ///
+  /// In en, this message translates to:
+  /// **'Workspace name'**
+  String get workspaceName;
+
+  /// Field.
+  ///
+  /// In en, this message translates to:
+  /// **'Country'**
+  String get country;
+
+  /// Field.
+  ///
+  /// In en, this message translates to:
+  /// **'Default currency'**
+  String get defaultCurrency;
+
+  /// Under the field.
+  ///
+  /// In en, this message translates to:
+  /// **'New leads start in this currency. Existing ones do not change.'**
+  String get defaultCurrencyHelp;
+
+  /// Field.
+  ///
+  /// In en, this message translates to:
+  /// **'Time zone'**
+  String get timeZone;
+
+  /// Field in a list.
+  ///
+  /// In en, this message translates to:
+  /// **'Search time zones'**
+  String get searchZones;
+
+  /// The search found nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'No time zone matches.'**
+  String get noZone;
+
+  /// Settings screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Data'**
+  String get data;
+
+  /// Under Data in the list.
+  ///
+  /// In en, this message translates to:
+  /// **'Export or delete'**
+  String get dataLine;
+
+  /// Under the field.
+  ///
+  /// In en, this message translates to:
+  /// **'The people you work with in Tapish see this name.'**
+  String get nameHelp;
+
+  /// Button and title.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete my account'**
+  String get deleteAccount;
+
+  /// Dialog title.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm it is you'**
+  String get confirmTitle;
+
+  /// Dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent a 6-digit code to {email}. Enter it here.'**
+  String confirmSent(String email);
+
+  /// Dialog. The action is one of the two texts below.
+  ///
+  /// In en, this message translates to:
+  /// **'This is needed to {action}.'**
+  String confirmWhy(String action);
+
+  /// End of the sentence that says what a code is for.
+  ///
+  /// In en, this message translates to:
+  /// **'change your password'**
+  String get toChangePassword;
+
+  /// End of the sentence that says what a code is for.
+  ///
+  /// In en, this message translates to:
+  /// **'delete your account'**
+  String get toDeleteAccount;
+
+  /// Security screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a password or change the one you have. Every other device is then signed out.'**
+  String get passwordText;
+
+  /// Short message.
+  ///
+  /// In en, this message translates to:
+  /// **'Your password is changed.'**
+  String get passwordChanged;
+
+  /// Security screen, heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed-in devices'**
+  String get devices;
+
+  /// Security screen.
+  ///
+  /// In en, this message translates to:
+  /// **'If you lost a device, or see something you do not recognise, sign out everywhere else and change your password.'**
+  String get devicesText;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out on all other devices'**
+  String get signOutOthers;
+
+  /// Short message.
+  ///
+  /// In en, this message translates to:
+  /// **'Every other device is signed out within 15 minutes.'**
+  String get othersSignedOut;
+
+  /// Heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Text size'**
+  String get textSize;
+
+  /// On a phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Tapish follows the text size set on your device. To make text larger or smaller, change it in your device\'s display settings.'**
+  String get textSizeDevice;
+
+  /// On the web.
+  ///
+  /// In en, this message translates to:
+  /// **'Tapish follows your browser\'s text size and zoom.'**
+  String get textSizeWeb;
+
+  /// Shows the current size.
+  ///
+  /// In en, this message translates to:
+  /// **'This is how text in Tapish looks now.'**
+  String get textSizeSample;
+
+  /// Heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Motion'**
+  String get motion;
+
+  /// Appearance screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Tapish follows your device\'s “reduce motion” setting.'**
+  String get motionText;
+
+  /// Field.
+  ///
+  /// In en, this message translates to:
+  /// **'Region'**
+  String get region;
+
+  /// Field in a list.
+  ///
+  /// In en, this message translates to:
+  /// **'Search countries and regions'**
+  String get searchRegions;
+
+  /// The search found nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'No country or region matches.'**
+  String get noRegion;
+
+  /// Field.
+  ///
+  /// In en, this message translates to:
+  /// **'Date format'**
+  String get dateFormat;
+
+  /// Field.
+  ///
+  /// In en, this message translates to:
+  /// **'Clock'**
+  String get clock;
+
+  /// Field.
+  ///
+  /// In en, this message translates to:
+  /// **'Number format'**
+  String get numberFormat;
+
+  /// Field.
+  ///
+  /// In en, this message translates to:
+  /// **'First day of the week'**
+  String get weekStart;
+
+  /// Day.
+  ///
+  /// In en, this message translates to:
+  /// **'Monday'**
+  String get monday;
+
+  /// Day.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunday'**
+  String get sunday;
+
+  /// Day.
+  ///
+  /// In en, this message translates to:
+  /// **'Saturday'**
+  String get saturday;
+
+  /// Short message with Undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Formats set to the usual ones for {region}.'**
+  String formatsSet(String region);
+
+  /// Heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Export'**
+  String get export;
+
+  /// Data screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Take everything with you. The workspace is a ZIP file with tables for a spreadsheet and complete JSON files. The account file has your name, email, settings and workspaces.'**
+  String get exportText;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Export this workspace'**
+  String get exportWorkspace;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Export my account data'**
+  String get exportAccount;
+
+  /// Error.
+  ///
+  /// In en, this message translates to:
+  /// **'The export could not be finished. Nothing is wrong with your data. Try again.'**
+  String get exportFailed;
+
+  /// Data screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account and your workspace are deleted for good after 30 days. Until then you can sign in and keep them.'**
+  String get deleteLine;
+
+  /// Dialog title.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your account?'**
+  String get deleteTitle;
+
+  /// Dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account and the workspace {workspace}, with every lead and note in it, close now on all your devices. Changes that have not synced are lost. For 30 days you can sign in and choose “Keep my account”. After that everything is deleted for good.'**
+  String deleteText(String workspace);
+
+  /// Error.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account was not deleted. Try again.'**
+  String get deleteFailed;
+
+  /// Error.
+  ///
+  /// In en, this message translates to:
+  /// **'Other people work in your workspace. Give it to one of them or remove them first.'**
+  String get deleteHasPeople;
+
+  /// Sign in: after asking to delete the account.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account will be deleted in 30 days. Sign in before then to keep it.'**
+  String get noticeDeleting;
+
+  /// Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your account?'**
+  String get keepTitle;
+
+  /// Under the title.
+  ///
+  /// In en, this message translates to:
+  /// **'This account is set to be deleted on {date}.'**
+  String keepText(String date);
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep my account'**
+  String get keepAccount;
 }
 
 class _StringsDelegate extends LocalizationsDelegate<Strings> {

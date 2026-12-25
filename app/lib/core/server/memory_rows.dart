@@ -48,6 +48,9 @@ class MemoryRows implements RowServer {
       'currency': 'USD',
       'works_with_team': false,
       'lead_origins': <String>[],
+      'date_style': 'dayMonthName',
+      'number_style': 'commaPoint',
+      'paper_size': country == 'US' || country == 'CA' ? 'letter' : 'a4',
     });
     _table('memberships').add({
       'workspace_id': id,
@@ -82,12 +85,31 @@ class MemoryRows implements RowServer {
   Future<List<Map<String, Object?>>> read(
     String table, {
     Map<String, Object> where = const {},
+    String? orderBy,
   }) async {
     _start();
     return [
       for (final row in _table(table))
         if (_matches(row, where)) {...row},
     ];
+  }
+
+  @override
+  Future<DateTime> requestDeletion() async {
+    final me = _start();
+    final now = _now().toUtc();
+    _table('accounts')
+        .firstWhere((row) => row['id'] == me)['deletion_requested_at'] = now
+        .toIso8601String();
+    return now.add(const Duration(days: 30));
+  }
+
+  @override
+  Future<void> keepAccount() async {
+    final me = _start();
+    _table('accounts')
+        .firstWhere((row) => row['id'] == me)
+        .remove('deletion_requested_at');
   }
 
   @override

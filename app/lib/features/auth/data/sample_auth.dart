@@ -142,5 +142,8 @@ class SampleAuth implements AuthService {
   }
 
   @override
-  Future<void> signOut() async => _set(null);
+  Future<void> signOutOthers() async => _call();
+
+  @override
+  Future<void> signOut({bool everywhere = false}) async => _set(null);
 }

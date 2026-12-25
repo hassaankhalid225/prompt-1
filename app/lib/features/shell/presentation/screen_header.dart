@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:tapish/core/design/components/controls.dart';
 import 'package:tapish/core/design/theme.dart';
 import 'package:tapish/features/demo/presentation/demo_chip.dart';
 import 'package:tapish/features/shell/presentation/shell.dart';
@@ -11,6 +12,8 @@ class ScreenHeader extends StatelessWidget {
     super.key,
     this.subtitle,
     this.mark = const DemoChip(),
+    this.backLabel,
+    this.onBack,
   });
 
   final String title;
@@ -18,6 +21,10 @@ class ScreenHeader extends StatelessWidget {
 
   /// The demo's marker, or the state of sync in the signed-in app.
   final Widget mark;
+
+  /// The way to the screen this one belongs to.
+  final String? backLabel;
+  final VoidCallback? onBack;
 
   @override
   Widget build(BuildContext context) {
@@ -35,6 +42,12 @@ class ScreenHeader extends StatelessWidget {
         children: [
           Row(
             children: [
+              if (onBack != null)
+                TapishIconButton(
+                  icon: TapishIcons.arrowStart,
+                  label: backLabel!,
+                  onPressed: onBack,
+                ),
               Expanded(
                 child: Semantics(
                   header: true,

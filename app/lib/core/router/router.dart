@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tapish/core/design/theme.dart';
-import 'package:tapish/features/account/presentation/account_screen.dart';
 import 'package:tapish/features/auth/domain/auth_rules.dart';
 import 'package:tapish/features/auth/presentation/auth_controller.dart';
 import 'package:tapish/features/auth/presentation/code_screen.dart';
@@ -18,6 +17,14 @@ import 'package:tapish/features/onboarding/presentation/about_you_screen.dart';
 import 'package:tapish/features/onboarding/presentation/origins_screen.dart';
 import 'package:tapish/features/onboarding/presentation/rates_screen.dart';
 import 'package:tapish/features/pipeline/presentation/pipeline_screen.dart';
+import 'package:tapish/features/settings/presentation/account_settings.dart';
+import 'package:tapish/features/settings/presentation/appearance_screen.dart';
+import 'package:tapish/features/settings/presentation/data_screen.dart';
+import 'package:tapish/features/settings/presentation/profile_screen.dart';
+import 'package:tapish/features/settings/presentation/region_screen.dart';
+import 'package:tapish/features/settings/presentation/security_screen.dart';
+import 'package:tapish/features/settings/presentation/settings_home.dart';
+import 'package:tapish/features/settings/presentation/workspace_screen.dart';
 import 'package:tapish/features/shell/presentation/not_found_screen.dart';
 import 'package:tapish/features/shell/presentation/shell.dart';
 import 'package:tapish/features/sync/presentation/left_behind.dart';
@@ -46,7 +53,15 @@ abstract final class Routes {
   static const forgotPassword = '/forgot-password';
   static const setPassword = '/set-password';
   static const link = '/auth/link';
+  static const deleting = '/sign-in?deleting=1';
+  static const settings = '/settings';
   static const account = '/settings/account';
+  static const security = '/settings/security';
+  static const region = '/settings/region';
+  static const appearance = '/settings/appearance';
+  static const profile = '/settings/profile';
+  static const workspace = '/settings/workspace';
+  static const data = '/settings/data';
   static const sync = '/settings/sync';
   static const otherChanges = '/other-changes';
   static const myLeads = '/leads';
@@ -75,7 +90,8 @@ abstract final class Routes {
       path == otherChanges ||
       path == myLeads ||
       path.startsWith('$myLeads/') ||
-      path.startsWith('/settings/') ||
+      path == settings ||
+      path.startsWith('$settings/') ||
       path.startsWith('/onboarding/');
 
   static String withNext(String path, String? next) =>
@@ -86,6 +102,7 @@ abstract final class Routes {
     AfterSignIn.choosePassword => withNext(setPassword, next),
   };
 
+  static String profilePart(String part) => '$profile/$part';
   static String lead(String id) => '$leads/$id';
   static String myLead(String id) => '$myLeads/$id';
   static String editLead(String id) => '$myLeads/$id/edit';
@@ -169,6 +186,8 @@ final routerProvider = Provider<GoRouter>((ref) {
               next: next,
               notice: state.uri.queryParameters.containsKey('signed-out')
                   ? SignInNotice.signedOut
+                  : state.uri.queryParameters.containsKey('deleting')
+                  ? SignInNotice.deleting
                   : next != null
                   ? SignInNotice.page
                   : null,
@@ -269,16 +288,27 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           StatefulShellBranch(
             routes: [
-              GoRoute(
-                path: Routes.account,
-                pageBuilder: (_, state) =>
-                    _page(state.pageKey, const AccountScreen()),
+              _settings(Routes.settings, null),
+              _settings(Routes.account, const AccountSettings()),
+              _settings(Routes.security, const SecurityScreen()),
+              _settings(Routes.region, const RegionScreen()),
+              _settings(Routes.appearance, const AppearanceScreen()),
+              _settings(Routes.sync, const SyncScreen()),
+              _settings(Routes.profile, const ProfileScreen()),
+              _settings(
+                Routes.profilePart('about'),
+                const AboutYouScreen(inSettings: true),
               ),
-              GoRoute(
-                path: Routes.sync,
-                pageBuilder: (_, state) =>
-                    _page(state.pageKey, const SyncScreen()),
+              _settings(
+                Routes.profilePart('rates'),
+                const RatesScreen(inSettings: true),
               ),
+              _settings(
+                Routes.profilePart('sources'),
+                const OriginsScreen(inSettings: true),
+              ),
+              _settings(Routes.workspace, const WorkspaceScreen()),
+              _settings(Routes.data, const DataScreen()),
             ],
           ),
         ],
@@ -355,6 +385,15 @@ GoRoute _myLeads(
   onExit: onExit,
   pageBuilder: (_, state) =>
       _page(const ValueKey('my leads'), screen(state.pathParameters['id'])),
+);
+
+/// The list of settings and the open screen are one page, as with leads.
+GoRoute _settings(String path, Widget? screen) => GoRoute(
+  path: path,
+  pageBuilder: (_, _) => _page(
+    const ValueKey('settings'),
+    SettingsFrame(path: path, child: screen),
+  ),
 );
 
 String? _next(GoRouterState state) =>

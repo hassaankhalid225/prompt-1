@@ -1,3 +1,4 @@
+import 'package:tapish/core/format/regions.g.dart';
 import 'package:tapish/core/server/row_server.dart';
 import 'package:tapish/core/sync/domain/sync_server.dart';
 import 'package:tapish/features/auth/domain/auth_service.dart';
@@ -16,15 +17,25 @@ class WorkspaceRepository {
   static const _uuid = Uuid();
 
   Future<MyWorkspace> open(Account account, DevicePlace place) async {
-    final accountRow = (await _server.read(
+    var person = (await _server.read(
       'accounts',
       where: {'id': account.id},
     )).firstOrNull;
     // The account was deleted while this device was still signed in.
-    if (accountRow == null) throw const SignInNeeded();
-    final accountName = accountRow['name']! as String;
-    final id =
-        await _joined(account) ?? await _create(account, accountName, place);
+    if (person == null) throw const SignInNeeded();
+    if (person['deletion_requested_at'] case final String asked) {
+      throw DeletionAsked(DateTime.parse(asked).add(const Duration(days: 30)));
+    }
+    var id = await _joined(account);
+    if (id == null) {
+      // A person starts with the usual formats of the place they are in.
+      if (regions[place.country] case (_, final formats)) {
+        final fields = {'region': place.country, ...formats.toRow()};
+        await saveAccount(account.id, fields);
+        person = {...person, ...fields};
+      }
+      id = await _create(account, person['name']! as String, place);
+    }
     final own = {'workspace_id': id};
     final [workspaces, entitlements, setup, goals, facts, samples] = await (
       _server.read('workspaces', where: {'id': id}),
@@ -57,7 +68,7 @@ class WorkspaceRepository {
         .where((row) => row['deleted_at'] == null)
         .firstOrNull;
     return MyWorkspace(
-      accountName: accountName,
+      person: person,
       workspace: workspaces.single,
       trialEndsAt: DateTime.parse(
         entitlements.single['trial_ends_at']! as String,
@@ -111,6 +122,12 @@ class WorkspaceRepository {
     } on ValueRefused {
       // A zone the server does not know. The person can change it later.
       await create('UTC');
+    }
+    if (regions[place.country] case (_, final formats)) {
+      await saveWorkspace(id, {
+        'date_style': formats.date.name,
+        'number_style': formats.number.name,
+      });
     }
     return id;
   }

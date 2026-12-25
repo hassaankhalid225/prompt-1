@@ -75,5 +75,9 @@ abstract interface class AuthService {
   /// Sets the first password of the signed-in account.
   Future<void> setPassword(String password);
 
-  Future<void> signOut();
+  /// Ends the session on this device, or on every device.
+  Future<void> signOut({bool everywhere = false});
+
+  /// Ends every session except the one on this device.
+  Future<void> signOutOthers();
 }

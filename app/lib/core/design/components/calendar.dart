@@ -36,8 +36,7 @@ class _CalendarDialogState extends State<CalendarDialog> {
     final s = Strings.of(context);
     final c = context.colors;
     final f = Formats.of(context);
-    // Weeks start on Monday.
-    final before = _month.weekday - 1;
+    final before = (_month.weekday - f.weekStart) % 7;
     final days = DateUtils.getDaysInMonth(_month.year, _month.month);
     final weeks = ((before + days) / 7).ceil();
     return TapishDialog(
@@ -80,7 +79,7 @@ class _CalendarDialogState extends State<CalendarDialog> {
           ExcludeSemantics(
             child: Row(
               children: [
-                for (final day in Formats.weekdays)
+                for (final day in f.weekdays)
                   Expanded(
                     child: Text(
                       day,

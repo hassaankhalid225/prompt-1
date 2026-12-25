@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2026-12-25
+Last updated: 2026-12-26
 
 Read this file and `CLAUDE.md` at the start of every session, then continue from "Next".
 
@@ -10,8 +10,8 @@ Read this file and `CLAUDE.md` at the start of every session, then continue from
 |---|---|---|
 | 0 | Ideas, market, users, PRD, integrations, design direction | Done; gate passed 2026-12-25 |
 | 1 | Repository, CI, architecture, design system, app shell, Demo Mode | Done; gate passed 2026-12-25 |
-| 2 | Auth, workspaces, onboarding, database, offline sync | In progress |
-| 3 | Lead capture, inbox, scoring, proposal studio | Not started |
+| 2 | Auth, workspaces, onboarding, database, offline sync | Built; gate waits for a green CI run |
+| 3 | Lead capture, inbox, scoring, proposal studio | Next |
 | 4 | CRM, follow-ups, automation, calendar, email | Not started |
 | 5 | Contracts, projects, invoices, client portal | Not started |
 | 6 | Subscriptions, teams, analytics, assistant, admin | Not started |
@@ -34,7 +34,7 @@ to 44. Every document is being brought into line with it.
   checked). `docs/01_IDEAS.md`, with a note on the change of direction.
 - Research for market, users, integrations, payments, stack, backend, hosting and design is
   finished and fact-checked. Raw output and fact-checks are in `docs/research/raw/`.
-- Decisions 1 to 81 recorded in `docs/DECISIONS.md`.
+- Decisions 1 to 92 recorded in `docs/DECISIONS.md`.
 - Technical spikes run in a scratch folder (not in the repository): the planned package set
   resolves, generates code, passes analysis, builds for web with WebAssembly and builds an
   Android debug APK; the web build ran with cross-origin isolation in headless Chromium; a
@@ -79,7 +79,7 @@ emulator). Not tested: iOS, a real phone.
    - The workspace made at the first sign-in with its 21-day trial, and setup steps ONB-01 to
      ONB-03 (`lib/features/workspace`, `lib/features/onboarding`), checked in a browser on the
      local Supabase. After setup the leads open. The person's
-     formats do not follow their region yet (SET-14).
+     formats follow their region.
    - Real leads and notes that work offline (`lib/features/my_leads`): list, search, add, edit,
      stage, delete with undo. Sync with Supabase (`lib/features/sync`): SYNC-01, SYNC-02 without
      storage, SYNC-03, SYNC-04, and the choices of SYNC-07 on the rows of SYNC-02. Checked
@@ -109,8 +109,13 @@ emulator). Not tested: iOS, a real phone.
    Not built of SYNC-06: "You signed in as someone else in another tab", and a private window
    whose storage works until it closes (browsers do not tell a page that it is private).
 
-   Next, in this order: another account in another tab; then the screens that decision 60
-   moved to Phase 2.
+   - Settings (`lib/features/settings`): list, account, security (password, sign out elsewhere),
+     region and formats, appearance, sync, profile, workspace details, data (export, delete the
+     account). Decision 88 lists what comes later. Migration 4 is the deletion of an account.
+     Checked in a browser on the local Supabase: formats of a region and Undo, the ZIP of a
+     workspace, a new password after a code, delete, sign in, keep. The hourly removal is
+     scheduled there; that it removes after 30 days is checked in the database tests only.
+     On a phone the export opens the share sheet; that has not been tried.
 
 Live demo: https://tapish-one.vercel.app (decision 86), put there by hand with
 `app/tool/deploy_web.sh`; a push does not update it. Checked in Chromium on a phone and a

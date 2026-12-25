@@ -90,6 +90,7 @@ Run from `/app` (setup of a fresh machine: `tool/cloud_setup.sh`). Details: `app
   session the proxy adds the token, so `VERCEL_TOKEN` can be any placeholder.
 - Generated, never edited by hand: `tokens.g.dart` and `icons.g.dart`
   (`dart run tool/generate_design.dart`), `lib/l10n/gen` (`flutter gen-l10n`),
+  `currencies.g.dart` and `regions.g.dart` (`npm install && npm run build` in `tool/regions`),
   `long_strings.g.dart` (`dart run tool/generate_long_text.dart`), `local_store.g.dart`
   (`dart run build_runner build`), launcher icons
   (`node tool/render_icons.js`). CI fails when the Dart ones are out of date.

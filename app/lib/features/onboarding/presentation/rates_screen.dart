@@ -15,7 +15,9 @@ import 'package:tapish/l10n/gen/app_localizations.dart';
 
 /// ONB-02.
 class RatesScreen extends ConsumerStatefulWidget {
-  const RatesScreen({super.key});
+  const RatesScreen({super.key, this.inSettings = false});
+
+  final bool inSettings;
 
   @override
   ConsumerState<RatesScreen> createState() => _RatesScreenState();
@@ -83,6 +85,7 @@ class _RatesScreenState extends ConsumerState<RatesScreen> {
     final c = context.colors;
     final country = ref.watch(devicePlaceProvider).value?.country;
     return SetupPage(
+      inSettings: widget.inSettings,
       step: SetupStep.rates,
       title: s.ratesTitle,
       text: s.ratesText,

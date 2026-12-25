@@ -45,7 +45,9 @@ enum LeadOrigin {
 
 /// ONB-03.
 class OriginsScreen extends ConsumerStatefulWidget {
-  const OriginsScreen({super.key});
+  const OriginsScreen({super.key, this.inSettings = false});
+
+  final bool inSettings;
 
   @override
   ConsumerState<OriginsScreen> createState() => _OriginsScreenState();
@@ -69,6 +71,7 @@ class _OriginsScreenState extends ConsumerState<OriginsScreen> {
   Widget build(BuildContext context) {
     final s = Strings.of(context);
     return SetupPage(
+      inSettings: widget.inSettings,
       step: SetupStep.origins,
       title: s.originsTitle,
       text: s.originsText,

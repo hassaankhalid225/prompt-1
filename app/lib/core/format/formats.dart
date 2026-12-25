@@ -61,11 +61,46 @@ class Formats {
     this.date = DateStyle.dayMonthName,
     this.number = NumberStyle.commaPoint,
     this.clock24 = true,
+    this.weekStart = DateTime.monday,
   });
+
+  /// The formats in a row of an account or a workspace.
+  factory Formats.fromRow(Map<String, Object?> row) => Formats(
+    date:
+        DateStyle.values.asNameMap()[row['date_style']] ??
+        DateStyle.dayMonthName,
+    number:
+        NumberStyle.values.asNameMap()[row['number_style']] ??
+        NumberStyle.commaPoint,
+    clock24: row['clock24'] as bool? ?? true,
+    weekStart: row['week_starts_on'] as int? ?? DateTime.monday,
+  );
+
+  /// As the fields of an account.
+  Map<String, Object?> toRow() => {
+    'date_style': date.name,
+    'number_style': number.name,
+    'clock24': clock24,
+    'week_starts_on': weekStart,
+  };
+
+  @override
+  bool operator ==(Object other) =>
+      other is Formats &&
+      other.date == date &&
+      other.number == number &&
+      other.clock24 == clock24 &&
+      other.weekStart == weekStart;
+
+  @override
+  int get hashCode => Object.hash(date, number, clock24, weekStart);
 
   final DateStyle date;
   final NumberStyle number;
   final bool clock24;
+
+  /// The first day of the week, as in [DateTime.weekday].
+  final int weekStart;
 
   /// The formats of the person looking at the screen.
   // A constructor could not return the shared value.
@@ -73,6 +108,9 @@ class Formats {
   static Formats of(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<FormatsScope>()?.formats ??
       const Formats();
+
+  /// "1,234.56", to show what a number looks like.
+  String get decimalSample => '${integer(1234)}${number.point}56';
 
   String integer(int value) => _digits(value.abs(), negative: value < 0);
 
@@ -158,8 +196,13 @@ class Formats {
     };
   }
 
-  static const List<String> weekdays = [
+  static const _weekdays = [
     'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun', //
+  ];
+
+  /// The days in the order of this person's week.
+  List<String> get weekdays => [
+    for (var i = 0; i < 7; i++) _weekdays[(weekStart - 1 + i) % 7],
   ];
 
   /// "Dec 2026".

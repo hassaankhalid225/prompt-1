@@ -20,9 +20,8 @@ enum _Choice { synced, see, lose }
 Future<void> signOutHere(BuildContext context, WidgetRef ref) async {
   final router = GoRouter.of(context);
   final device = ref.read(deviceProvider);
-  final auth = ref.read(authServiceProvider);
-  final account = ref.read(accountProvider);
-  final preferences = ref.read(preferencesProvider);
+  // The screen is gone before everything is done.
+  final container = ProviderScope.containerOf(context, listen: false);
   if (device != null && await device.countUnsent() > 0) {
     if (!context.mounted) return;
     final choice = await showTapishDialog<_Choice>(
@@ -32,11 +31,23 @@ Future<void> signOutHere(BuildContext context, WidgetRef ref) async {
     if (choice == _Choice.see) return router.go(Routes.sync);
     if (choice == null) return;
   }
-  await device?.clear();
+  await clearAndSignOut(container);
+  router.go(Routes.signedOut);
+}
+
+/// Removes everything of the account from this device, unsent or not, and
+/// signs out.
+Future<void> clearAndSignOut(
+  ProviderContainer container, {
+  bool everywhere = false,
+}) async {
+  final account = container.read(accountProvider);
+  final preferences = container.read(preferencesProvider);
+  final auth = container.read(authServiceProvider);
+  await container.read(deviceProvider)?.clear();
   if (account != null) await WorkspaceCopy(preferences, account.id).remove();
   await DeviceHolder(preferences).forget();
-  await auth?.signOut();
-  router.go(Routes.signedOut);
+  await auth?.signOut(everywhere: everywhere);
 }
 
 class _SignOutCheck extends ConsumerStatefulWidget {

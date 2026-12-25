@@ -32,8 +32,37 @@ class SupabaseRows implements RowServer {
   Future<List<Map<String, Object?>>> read(
     String table, {
     Map<String, Object> where = const {},
-  }) =>
-      callSupabase(() async => await _client.from(table).select().match(where));
+    String? orderBy,
+  }) async {
+    if (orderBy == null) {
+      return await callSupabase(
+        () async => await _client.from(table).select().match(where),
+      );
+    }
+    const page = 1000;
+    final all = <Map<String, Object?>>[];
+    while (true) {
+      final rows = await callSupabase(
+        () async => await _client
+            .from(table)
+            .select()
+            .match(where)
+            .order(orderBy)
+            .range(all.length, all.length + page - 1),
+      );
+      all.addAll(rows);
+      if (rows.length < page) return all;
+    }
+  }
+
+  @override
+  Future<DateTime> requestDeletion() async => DateTime.parse(
+    await callSupabase(() => _client.rpc<String>('request_account_deletion')),
+  );
+
+  @override
+  Future<void> keepAccount() =>
+      callSupabase(() => _client.rpc<void>('keep_account'));
 
   @override
   Future<void> insert(String table, Map<String, Object?> row) =>

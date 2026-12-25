@@ -21,6 +21,7 @@ bool enabled(WidgetTester tester, String label) =>
 
 Future<void> press(WidgetTester tester, String label) async {
   await tester.ensureVisible(button(label));
+  await tester.pumpAndSettle();
   await tester.tap(button(label));
   await tester.pumpAndSettle();
 }
@@ -56,7 +57,7 @@ void main() {
     expect(pathOf(app), '/onboarding/skills');
     await press(tester, 'Skip setup');
     expect(pathOf(app), '/leads');
-    await tester.tap(find.text('Account'));
+    await tester.tap(find.text('Settings'));
     await tester.pumpAndSettle();
     expect(find.text('You are signed in as ana@example.com.'), findsOne);
     await press(tester, 'Sign out');

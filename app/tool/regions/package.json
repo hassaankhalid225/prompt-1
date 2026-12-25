@@ -1,0 +1,6 @@
+{
+  "name": "tapish-regions",
+  "private": true,
+  "scripts": { "build": "node generate.js" },
+  "dependencies": { "cldr-core": "49.1.0", "currency-codes": "2.2.0" }
+}

@@ -2,7 +2,16 @@
 create schema test;
 grant usage on schema test to authenticated, anon;
 create function test.sign_in(person uuid) returns void language plpgsql as $$
-begin perform set_config('request.jwt.claim.sub', coalesce(person::text, ''), false); end $$;
+begin
+  perform set_config('request.jwt.claim.sub', coalesce(person::text, ''), false);
+  perform set_config('request.jwt.claims', '', false);
+end $$;
+-- When the signed-in person last proved who they are.
+create function test.signed_in_at(moment timestamptz) returns void language plpgsql as $$
+begin
+  perform set_config('request.jwt.claims', jsonb_build_object('amr', jsonb_build_array(
+    jsonb_build_object('method', 'otp', 'timestamp', extract(epoch from moment)::bigint)))::text, false);
+end $$;
 create function test.is(got anyelement, want anyelement, what text) returns void language plpgsql as $$
 begin
   if got is distinct from want then raise exception 'FAILED: % (got %, want %)', what, got, want; end if;

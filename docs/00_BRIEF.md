@@ -303,3 +303,16 @@ them to me."
 What this changes: after each visible piece of work, screenshots are sent to the owner with a
 short caption in simple Urdu. This is a standing rule in `CLAUDE.md`.
 
+### 2026-12-25
+
+Owner's words (Roman Urdu):
+
+> Jitna rhta h sb start krdo or mjh sb mukamal krky do ma abi sony lga hun or sb descision
+> khuli ly lyna
+
+In English: "Start everything that remains and give it to me complete. I am going to sleep now;
+take all decisions yourself."
+
+What this changes: work goes on through the phases without waiting for the owner. The limits of
+section 1, rule 2 stay: spending money, deleting data we did not create, accepting legal terms
+in the owner's name and publishing to the public still need the owner.

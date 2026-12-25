@@ -59,7 +59,12 @@ class SyncScreen extends ConsumerWidget {
         bottom: MediaQuery.paddingOf(context).bottom + TapishSpace.s4,
       ),
       children: [
-        ScreenHeader(title: s.sync, mark: const SyncMark()),
+        ScreenHeader(
+          title: s.sync,
+          mark: const SyncMark(),
+          backLabel: s.backToSettings,
+          onBack: () => context.go(Routes.settings),
+        ),
         Align(
           alignment: AlignmentDirectional.topStart,
           child: ConstrainedBox(

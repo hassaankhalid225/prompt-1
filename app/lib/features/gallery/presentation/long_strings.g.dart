@@ -777,4 +777,162 @@ class LongStrings extends StringsEn {
   String get storageOneTab => lengthen(super.storageOneTab);
   @override
   String get storageOneTabText => lengthen(super.storageOneTabText);
+  @override
+  String get settings => lengthen(super.settings);
+  @override
+  String get settingsYou => lengthen(super.settingsYou);
+  @override
+  String get settingsWork => lengthen(super.settingsWork);
+  @override
+  String settingsWorkspace(String name) =>
+      lengthen(super.settingsWorkspace(name));
+  @override
+  String get workspace => lengthen(super.workspace);
+  @override
+  String get backToSettings => lengthen(super.backToSettings);
+  @override
+  String get backToProfile => lengthen(super.backToProfile);
+  @override
+  String versionLine(String version) => lengthen(super.versionLine(version));
+  @override
+  String get notSet => lengthen(super.notSet);
+  @override
+  String get security => lengthen(super.security);
+  @override
+  String get securityLine => lengthen(super.securityLine);
+  @override
+  String get regionFormats => lengthen(super.regionFormats);
+  @override
+  String get regionText => lengthen(super.regionText);
+  @override
+  String get appearance => lengthen(super.appearance);
+  @override
+  String get followsDevice => lengthen(super.followsDevice);
+  @override
+  String get profile => lengthen(super.profile);
+  @override
+  String profileLine(int skills, int services) =>
+      lengthen(super.profileLine(skills, services));
+  @override
+  String get profileText => lengthen(super.profileText);
+  @override
+  String get profileAbout => lengthen(super.profileAbout);
+  @override
+  String get profileRates => lengthen(super.profileRates);
+  @override
+  String get profileSources => lengthen(super.profileSources);
+  @override
+  String anHour(String amount) => lengthen(super.anHour(amount));
+  @override
+  String fromAmount(String amount) => lengthen(super.fromAmount(amount));
+  @override
+  String placesCount(int n) => lengthen(super.placesCount(n));
+  @override
+  String get workspaceDetails => lengthen(super.workspaceDetails);
+  @override
+  String get workspaceName => lengthen(super.workspaceName);
+  @override
+  String get country => lengthen(super.country);
+  @override
+  String get defaultCurrency => lengthen(super.defaultCurrency);
+  @override
+  String get defaultCurrencyHelp => lengthen(super.defaultCurrencyHelp);
+  @override
+  String get timeZone => lengthen(super.timeZone);
+  @override
+  String get searchZones => lengthen(super.searchZones);
+  @override
+  String get noZone => lengthen(super.noZone);
+  @override
+  String get data => lengthen(super.data);
+  @override
+  String get dataLine => lengthen(super.dataLine);
+  @override
+  String get nameHelp => lengthen(super.nameHelp);
+  @override
+  String get deleteAccount => lengthen(super.deleteAccount);
+  @override
+  String get confirmTitle => lengthen(super.confirmTitle);
+  @override
+  String confirmSent(String email) => lengthen(super.confirmSent(email));
+  @override
+  String confirmWhy(String action) => lengthen(super.confirmWhy(action));
+  @override
+  String get toChangePassword => lengthen(super.toChangePassword);
+  @override
+  String get toDeleteAccount => lengthen(super.toDeleteAccount);
+  @override
+  String get passwordText => lengthen(super.passwordText);
+  @override
+  String get passwordChanged => lengthen(super.passwordChanged);
+  @override
+  String get devices => lengthen(super.devices);
+  @override
+  String get devicesText => lengthen(super.devicesText);
+  @override
+  String get signOutOthers => lengthen(super.signOutOthers);
+  @override
+  String get othersSignedOut => lengthen(super.othersSignedOut);
+  @override
+  String get textSize => lengthen(super.textSize);
+  @override
+  String get textSizeDevice => lengthen(super.textSizeDevice);
+  @override
+  String get textSizeWeb => lengthen(super.textSizeWeb);
+  @override
+  String get textSizeSample => lengthen(super.textSizeSample);
+  @override
+  String get motion => lengthen(super.motion);
+  @override
+  String get motionText => lengthen(super.motionText);
+  @override
+  String get region => lengthen(super.region);
+  @override
+  String get searchRegions => lengthen(super.searchRegions);
+  @override
+  String get noRegion => lengthen(super.noRegion);
+  @override
+  String get dateFormat => lengthen(super.dateFormat);
+  @override
+  String get clock => lengthen(super.clock);
+  @override
+  String get numberFormat => lengthen(super.numberFormat);
+  @override
+  String get weekStart => lengthen(super.weekStart);
+  @override
+  String get monday => lengthen(super.monday);
+  @override
+  String get sunday => lengthen(super.sunday);
+  @override
+  String get saturday => lengthen(super.saturday);
+  @override
+  String formatsSet(String region) => lengthen(super.formatsSet(region));
+  @override
+  String get export => lengthen(super.export);
+  @override
+  String get exportText => lengthen(super.exportText);
+  @override
+  String get exportWorkspace => lengthen(super.exportWorkspace);
+  @override
+  String get exportAccount => lengthen(super.exportAccount);
+  @override
+  String get exportFailed => lengthen(super.exportFailed);
+  @override
+  String get deleteLine => lengthen(super.deleteLine);
+  @override
+  String get deleteTitle => lengthen(super.deleteTitle);
+  @override
+  String deleteText(String workspace) => lengthen(super.deleteText(workspace));
+  @override
+  String get deleteFailed => lengthen(super.deleteFailed);
+  @override
+  String get deleteHasPeople => lengthen(super.deleteHasPeople);
+  @override
+  String get noticeDeleting => lengthen(super.noticeDeleting);
+  @override
+  String get keepTitle => lengthen(super.keepTitle);
+  @override
+  String keepText(String date) => lengthen(super.keepText(date));
+  @override
+  String get keepAccount => lengthen(super.keepAccount);
 }

@@ -10,6 +10,7 @@ import 'package:tapish/core/network/online.dart';
 import 'package:tapish/core/router/router.dart';
 import 'package:tapish/core/sync/domain/sync_server.dart';
 import 'package:tapish/features/onboarding/presentation/saving_field.dart';
+import 'package:tapish/features/settings/presentation/settings_page.dart';
 import 'package:tapish/features/workspace/domain/my_workspace.dart';
 import 'package:tapish/features/workspace/presentation/workspace_controller.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
@@ -23,11 +24,15 @@ class SetupPage extends ConsumerStatefulWidget {
     required this.children,
     super.key,
     this.text,
+    this.inSettings = false,
   });
 
   final SetupStep step;
   final String title;
   final String? text;
+
+  /// The same fields as a part of the profile, without the steps.
+  final bool inSettings;
 
   /// The parts that hold typed text, in the order of the page.
   final List<GlobalKey> parts;
@@ -99,6 +104,21 @@ class _SetupPageState extends ConsumerState<SetupPage> {
     final online = ref.watch(onlineProvider).value ?? true;
     final n = widget.step.index + 1;
     final all = SetupStep.values.length;
+    if (widget.inSettings) {
+      return SettingsPage(
+        title: widget.title,
+        text: widget.text,
+        backTo: Routes.profile,
+        children: switch (workspace) {
+          AsyncValue(:final value?) => [
+            if (!online)
+              TapishBanner(title: s.needsConnection, kind: BannerKind.offline),
+            ...widget.children(context, value, online),
+          ],
+          _ => [ListSkeleton(label: s.startLoading)],
+        },
+      );
+    }
     return Title(
       color: c.ink,
       title: '${widget.title} · ${s.appName}',

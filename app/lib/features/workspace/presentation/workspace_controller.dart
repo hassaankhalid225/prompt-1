@@ -100,7 +100,7 @@ class MyWorkspaceNotifier extends AsyncNotifier<MyWorkspace> {
   Future<void> setAccountName(String name) => _change((now) async {
     final account = ref.read(accountProvider)!;
     await _repository.saveAccount(account.id, {'name': name});
-    var next = now.copyWith(accountName: name);
+    var next = now.copyWith(person: {'name': name});
     // The workspace of someone on their own carries their name, until it was
     // given another one.
     final given = WorkspaceName.startingFrom(now.accountName, account.email);
@@ -110,6 +110,11 @@ class MyWorkspaceNotifier extends AsyncNotifier<MyWorkspace> {
       next = next.copyWith(workspace: fields);
     }
     return (next, null);
+  });
+
+  Future<void> setPerson(Map<String, Object?> fields) => _change((now) async {
+    await _repository.saveAccount(ref.read(accountProvider)!.id, fields);
+    return (now.copyWith(person: fields), null);
   });
 
   Future<void> setWorkspace(Map<String, Object?> fields) =>
@@ -222,6 +227,14 @@ class MyWorkspaceNotifier extends AsyncNotifier<MyWorkspace> {
 
   static String _now() => DateTime.now().toUtc().toIso8601String();
 }
+
+/// How the signed-in person reads dates and numbers.
+final myFormatsProvider = Provider<Formats>(
+  (ref) => ref.watch(accountProvider) == null
+      ? const Formats()
+      : ref.watch(myWorkspaceProvider.select((w) => w.value?.formats)) ??
+            const Formats(),
+);
 
 final myWorkspaceProvider =
     AsyncNotifierProvider<MyWorkspaceNotifier, MyWorkspace>(

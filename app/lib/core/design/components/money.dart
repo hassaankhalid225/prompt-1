@@ -1,7 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:tapish/core/design/components/controls.dart';
-import 'package:tapish/core/design/components/surfaces.dart';
-import 'package:tapish/core/design/theme.dart';
+import 'package:tapish/core/design/components/choice.dart';
 import 'package:tapish/core/format/currencies.g.dart';
 import 'package:tapish/core/format/formats.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
@@ -27,62 +25,22 @@ String? amountError(BuildContext context, String text, String currency) {
 }
 
 /// Every currency, with a search. Returns the code that was picked.
-class CurrencyDialog extends StatefulWidget {
+class CurrencyDialog extends StatelessWidget {
   const CurrencyDialog({super.key});
 
-  @override
-  State<CurrencyDialog> createState() => _CurrencyDialogState();
-}
-
-class _CurrencyDialogState extends State<CurrencyDialog> {
-  String _typed = '';
+  static Map<String, String> options(Strings s) => {
+    for (final MapEntry(key: code, value: (name, _)) in currencies.entries)
+      code: s.currencyRow(code, name),
+  };
 
   @override
   Widget build(BuildContext context) {
     final s = Strings.of(context);
-    final rows = [
-      for (final MapEntry(key: code, value: (name, _)) in currencies.entries)
-        if (s.currencyRow(code, name) case final row
-            when row.toLowerCase().contains(_typed.trim().toLowerCase()))
-          (code, row),
-    ];
-    return TapishDialog(
+    return ChoiceDialog(
       title: s.currency,
-      actions: [
-        TapishButton(
-          label: s.goBack,
-          kind: ButtonKind.secondary,
-          onPressed: () => Navigator.pop(context),
-        ),
-      ],
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: TapishSpace.s2,
-        children: [
-          TapishField(
-            label: s.searchCurrencies,
-            hint: s.searchCurrencies,
-            showLabel: false,
-            icon: TapishIcons.search,
-            onChanged: (typed) => setState(() => _typed = typed),
-          ),
-          SizedBox(
-            height: 280,
-            child: rows.isEmpty
-                ? Align(
-                    alignment: AlignmentDirectional.topStart,
-                    child: Text(s.noCurrency, style: TapishType.body),
-                  )
-                : ListView.builder(
-                    itemCount: rows.length,
-                    itemBuilder: (context, i) => MenuRow(
-                      label: rows[i].$2,
-                      onPressed: () => Navigator.pop(context, rows[i].$1),
-                    ),
-                  ),
-          ),
-        ],
-      ),
+      options: options(s),
+      searchLabel: s.searchCurrencies,
+      nothing: s.noCurrency,
     );
   }
 }

@@ -444,10 +444,14 @@ class MenuRow extends StatelessWidget {
     required this.onPressed,
     super.key,
     this.icon,
+    this.detail,
   });
 
   final String label;
   final TapishIconData? icon;
+
+  /// A second, quieter line.
+  final String? detail;
   final VoidCallback? onPressed;
 
   @override
@@ -473,11 +477,23 @@ class MenuRow extends StatelessWidget {
             if (icon != null)
               TapishIcon(icon!, color: s.disabled ? c.inkDisabled : c.ink2),
             Expanded(
-              child: Text(
-                label,
-                style: TapishType.body.copyWith(
-                  color: s.disabled ? c.inkDisabled : c.ink,
-                ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    label,
+                    style: TapishType.body.copyWith(
+                      color: s.disabled ? c.inkDisabled : c.ink,
+                    ),
+                  ),
+                  if (detail != null)
+                    Text(
+                      detail!,
+                      style: TapishType.bodySm.copyWith(
+                        color: s.disabled ? c.inkDisabled : c.ink2,
+                      ),
+                    ),
+                ],
               ),
             ),
           ],

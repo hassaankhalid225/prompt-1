@@ -243,7 +243,7 @@ void main() {
     await go(tester, online: false);
     await addLead(tester, 'Logo');
     await tap(tester, byTooltip('Back to Leads'));
-    await tap(tester, find.text('Account'));
+    await tap(tester, find.text('Settings'));
     await press(tester, 'Sign out');
     expect(find.text("1 change hasn't synced yet"), findsOne);
     await press(tester, 'Sign out and lose 1 change');
@@ -286,7 +286,7 @@ void main() {
     final kept = await SharedPreferences.getInstance();
     expect(kept.getKeys().where((k) => k.startsWith('workspace.')), isNotEmpty);
     await tap(tester, byTooltip('Back to Leads'));
-    await tap(tester, find.text('Account'));
+    await tap(tester, find.text('Settings'));
     await press(tester, 'Sign out');
     expect(pathOf(app), '/sign-in');
     expect(kept.getKeys().where((k) => k.startsWith('workspace.')), isEmpty);

@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:drift/drift.dart'
     show DatabaseConnection, QueryExecutor, driftRuntimeOptions;
@@ -21,6 +22,7 @@ import 'package:tapish/features/auth/domain/auth_service.dart';
 import 'package:tapish/features/auth/presentation/auth_controller.dart';
 import 'package:tapish/features/demo/data/demo_providers.dart';
 import 'package:tapish/features/demo/domain/workspace.dart';
+import 'package:tapish/features/settings/presentation/data_screen.dart';
 import 'package:tapish/features/sync/presentation/device.dart';
 import 'package:tapish/features/sync/presentation/web_notices.dart';
 import 'package:tapish/features/workspace/presentation/workspace_controller.dart';
@@ -54,6 +56,7 @@ Future<ProviderContainer> openApp(
   QueryExecutor? database,
   QueryExecutor Function(String name)? databases,
   Future<String?> Function()? version,
+  Future<void> Function(String name, Uint8List bytes, String type)? saveFile,
 }) async {
   // Each opening of the app has its own database.
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
@@ -76,6 +79,7 @@ Future<ProviderContainer> openApp(
       rowServerProvider.overrideWithValue(
         rows ?? MemoryRows(() => auth?.account?.id),
       ),
+      if (saveFile != null) saveFileProvider.overrideWithValue(saveFile),
       devicePlaceProvider.overrideWith(
         (ref) => (timeZone: 'Asia/Karachi', country: 'PK'),
       ),

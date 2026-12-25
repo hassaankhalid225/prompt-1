@@ -7,8 +7,10 @@ import 'package:tapish/core/design/components/controls.dart';
 import 'package:tapish/core/design/components/pressable.dart';
 import 'package:tapish/core/design/theme.dart';
 import 'package:tapish/core/router/router.dart';
+import 'package:tapish/core/sync/domain/sync_server.dart';
 import 'package:tapish/features/demo/data/demo_providers.dart';
 import 'package:tapish/features/demo/presentation/demo_chip.dart';
+import 'package:tapish/features/settings/presentation/keep_account.dart';
 import 'package:tapish/features/shell/presentation/side_pane.dart';
 import 'package:tapish/features/sync/presentation/device.dart';
 import 'package:tapish/features/sync/presentation/sync_mark.dart';
@@ -72,6 +74,11 @@ class _TapishShellState extends ConsumerState<TapishShell> {
     final TapishShell(:location, :shell, :demo) = widget;
     final s = Strings.of(context);
     final size = WindowSize.of(context);
+    if (!demo) {
+      if (ref.watch(myWorkspaceProvider).error case DeletionAsked(:final on)) {
+        return KeepAccount(on);
+      }
+    }
     // Keeps the database open and in sync while the signed-in app is shown.
     if (!demo) ref.watch(deviceProvider);
     final leads = demo ? Routes.leads : Routes.myLeads;
@@ -87,7 +94,11 @@ class _TapishShellState extends ConsumerState<TapishShell> {
           ]
         : <_Place>[
             (name: s.leads, icon: TapishIcons.leads, path: leads),
-            (name: s.account, icon: TapishIcons.user, path: '/settings'),
+            (
+              name: s.settings,
+              icon: TapishIcons.settings,
+              path: Routes.settings,
+            ),
           ];
     final current = places.indexWhere((p) => location.startsWith(p.path));
     final title = current < 0 ? s.notFoundWindow : places[current].name;

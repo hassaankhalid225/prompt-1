@@ -5,6 +5,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:tapish/core/design/components/surfaces.dart';
 import 'package:tapish/core/design/theme.dart';
 import 'package:tapish/core/router/router.dart';
+import 'package:tapish/core/sync/domain/sync_server.dart';
+import 'package:tapish/features/settings/presentation/keep_account.dart';
 import 'package:tapish/features/workspace/presentation/workspace_controller.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
 
@@ -24,6 +26,7 @@ class HomeScreen extends ConsumerWidget {
         context.go(step == null ? Routes.myLeads : Routes.setup(step));
       });
     }
+    if (workspace.error case DeletionAsked(:final on)) return KeepAccount(on);
     return Scaffold(
       body: SafeArea(
         child: Center(

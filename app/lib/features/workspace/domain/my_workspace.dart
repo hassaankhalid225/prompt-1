@@ -53,7 +53,7 @@ enum SetupStep {
 @immutable
 class MyWorkspace {
   const MyWorkspace({
-    required this.accountName,
+    required this.person,
     required this.workspace,
     required this.trialEndsAt,
     required this.setup,
@@ -63,7 +63,10 @@ class MyWorkspace {
   });
 
   factory MyWorkspace.fromJson(Map<String, Object?> json) => MyWorkspace(
-    accountName: json['accountName']! as String,
+    // A copy from an older version of the app has the name only.
+    person:
+        json['person'] as Map<String, Object?>? ??
+        {'name': json['accountName']},
     workspace: json['workspace']! as Map<String, Object?>,
     trialEndsAt: DateTime.parse(json['trialEndsAt']! as String),
     setup: json['setup']! as Map<String, Object?>,
@@ -84,7 +87,7 @@ class MyWorkspace {
   );
 
   Map<String, Object?> toJson() => {
-    'accountName': accountName,
+    'person': person,
     'workspace': workspace,
     'trialEndsAt': trialEndsAt.toUtc().toIso8601String(),
     'setup': setup,
@@ -95,7 +98,8 @@ class MyWorkspace {
     'sample': sample == null ? null : [sample!.id, sample!.body],
   };
 
-  final String accountName;
+  /// The row of the person's account.
+  final Map<String, Object?> person;
   final Map<String, Object?> workspace;
   final DateTime trialEndsAt;
   final Map<String, Object?> setup;
@@ -107,10 +111,16 @@ class MyWorkspace {
   /// The writing sample that drafts use by default.
   final ({String id, String body})? sample;
 
+  String get accountName => person['name']! as String;
+  Formats get formats => Formats.fromRow(person);
+  String? get region => person['region'] as String?;
+
   String get id => workspace['id']! as String;
   String get name => workspace['name']! as String;
   bool get withTeam => workspace['works_with_team']! as bool;
   String get currency => workspace['currency']! as String;
+  String? get country => workspace['country'] as String?;
+  String get timeZone => workspace['time_zone']! as String;
   List<String> get origins =>
       (workspace['lead_origins']! as List<Object?>).cast<String>();
 
@@ -163,14 +173,14 @@ class MyWorkspace {
       SetupStep.values.where((step) => !isDone(step)).firstOrNull;
 
   MyWorkspace copyWith({
-    String? accountName,
+    Map<String, Object?>? person,
     Map<String, Object?>? workspace,
     Map<String, Object?>? setup,
     Map<String, Object?>? goals,
     List<Fact>? facts,
     ({String id, String body})? Function()? sample,
   }) => MyWorkspace(
-    accountName: accountName ?? this.accountName,
+    person: {...this.person, ...?person},
     workspace: {...this.workspace, ...?workspace},
     trialEndsAt: trialEndsAt,
     setup: {...this.setup, ...?setup},

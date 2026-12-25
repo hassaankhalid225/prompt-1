@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:tapish/core/design/components/brand.dart';
 import 'package:tapish/core/design/components/calendar.dart';
+import 'package:tapish/core/design/components/choice.dart';
 import 'package:tapish/core/design/components/controls.dart';
 import 'package:tapish/core/design/components/lead_parts.dart';
 import 'package:tapish/core/design/components/money.dart';
@@ -199,6 +200,22 @@ class GallerySections extends StatelessWidget {
           const PickChip(text: 'Suggested', adds: true, onPressed: _nothing),
           const PickChip(text: 'Added', removes: true, onPressed: _nothing),
         ]),
+        GallerySection('Choice field', [
+          for (final MapEntry(:key, :value) in _states.entries)
+            SizedBox(
+              width: 240,
+              child: ForcedState(
+                state: value,
+                child: ChoiceField(
+                  label: key,
+                  value: value == PressState.rest ? null : 'USD',
+                  options: const {'USD': 'USD'},
+                  help: value == PressState.rest ? s.defaultCurrencyHelp : null,
+                  onPicked: value.disabled ? null : (_) {},
+                ),
+              ),
+            ),
+        ]),
         GallerySection('Menu row', [
           for (final MapEntry(:key, :value) in _states.entries)
             SizedBox(
@@ -208,6 +225,7 @@ class GallerySections extends StatelessWidget {
                 child: MenuRow(
                   label: value == PressState.rest ? s.demoReset : key,
                   icon: TapishIcons.retry,
+                  detail: value.hover ? s.dataLine : null,
                   onPressed: value.disabled ? null : _nothing,
                 ),
               ),

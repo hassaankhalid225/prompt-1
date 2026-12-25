@@ -1412,4 +1412,295 @@ class StringsEn extends Strings {
   @override
   String get storageOneTabText =>
       'This browser cannot share its data between tabs.';
+
+  @override
+  String get settings => 'Settings';
+
+  @override
+  String get settingsYou => 'You';
+
+  @override
+  String get settingsWork => 'Your work';
+
+  @override
+  String settingsWorkspace(String name) {
+    return 'Workspace: $name';
+  }
+
+  @override
+  String get workspace => 'Workspace';
+
+  @override
+  String get backToSettings => 'Back to Settings';
+
+  @override
+  String get backToProfile => 'Back to Profile';
+
+  @override
+  String versionLine(String version) {
+    return 'Tapish $version';
+  }
+
+  @override
+  String get notSet => 'Not set';
+
+  @override
+  String get security => 'Security';
+
+  @override
+  String get securityLine => 'Password and signed-in devices';
+
+  @override
+  String get regionFormats => 'Region and formats';
+
+  @override
+  String get regionText =>
+      'How Tapish shows dates, times and numbers to you. This applies on all your devices.';
+
+  @override
+  String get appearance => 'Appearance';
+
+  @override
+  String get followsDevice => 'Follows your device';
+
+  @override
+  String get profile => 'Profile';
+
+  @override
+  String profileLine(int skills, int services) {
+    String _temp0 = intl.Intl.pluralLogic(
+      skills,
+      locale: localeName,
+      other: '$skills skills',
+      one: '1 skill',
+      zero: 'No skills yet',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      services,
+      locale: localeName,
+      other: '$services services',
+      one: '1 service',
+      zero: 'no services yet',
+    );
+    return '$_temp0, $_temp1';
+  }
+
+  @override
+  String get profileText =>
+      'This is what Tapish knows about your work. Proposals can only use what is here.';
+
+  @override
+  String get profileAbout => 'What you do';
+
+  @override
+  String get profileRates => 'Rates and goals';
+
+  @override
+  String get profileSources => 'Where your leads come from';
+
+  @override
+  String anHour(String amount) {
+    return '$amount an hour';
+  }
+
+  @override
+  String fromAmount(String amount) {
+    return 'projects from $amount';
+  }
+
+  @override
+  String placesCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n places',
+      one: '1 place',
+      zero: 'Not set',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get workspaceDetails => 'Workspace details';
+
+  @override
+  String get workspaceName => 'Workspace name';
+
+  @override
+  String get country => 'Country';
+
+  @override
+  String get defaultCurrency => 'Default currency';
+
+  @override
+  String get defaultCurrencyHelp =>
+      'New leads start in this currency. Existing ones do not change.';
+
+  @override
+  String get timeZone => 'Time zone';
+
+  @override
+  String get searchZones => 'Search time zones';
+
+  @override
+  String get noZone => 'No time zone matches.';
+
+  @override
+  String get data => 'Data';
+
+  @override
+  String get dataLine => 'Export or delete';
+
+  @override
+  String get nameHelp => 'The people you work with in Tapish see this name.';
+
+  @override
+  String get deleteAccount => 'Delete my account';
+
+  @override
+  String get confirmTitle => 'Confirm it is you';
+
+  @override
+  String confirmSent(String email) {
+    return 'We sent a 6-digit code to $email. Enter it here.';
+  }
+
+  @override
+  String confirmWhy(String action) {
+    return 'This is needed to $action.';
+  }
+
+  @override
+  String get toChangePassword => 'change your password';
+
+  @override
+  String get toDeleteAccount => 'delete your account';
+
+  @override
+  String get passwordText =>
+      'Set a password or change the one you have. Every other device is then signed out.';
+
+  @override
+  String get passwordChanged => 'Your password is changed.';
+
+  @override
+  String get devices => 'Signed-in devices';
+
+  @override
+  String get devicesText =>
+      'If you lost a device, or see something you do not recognise, sign out everywhere else and change your password.';
+
+  @override
+  String get signOutOthers => 'Sign out on all other devices';
+
+  @override
+  String get othersSignedOut =>
+      'Every other device is signed out within 15 minutes.';
+
+  @override
+  String get textSize => 'Text size';
+
+  @override
+  String get textSizeDevice =>
+      'Tapish follows the text size set on your device. To make text larger or smaller, change it in your device\'s display settings.';
+
+  @override
+  String get textSizeWeb =>
+      'Tapish follows your browser\'s text size and zoom.';
+
+  @override
+  String get textSizeSample => 'This is how text in Tapish looks now.';
+
+  @override
+  String get motion => 'Motion';
+
+  @override
+  String get motionText =>
+      'Tapish follows your device\'s “reduce motion” setting.';
+
+  @override
+  String get region => 'Region';
+
+  @override
+  String get searchRegions => 'Search countries and regions';
+
+  @override
+  String get noRegion => 'No country or region matches.';
+
+  @override
+  String get dateFormat => 'Date format';
+
+  @override
+  String get clock => 'Clock';
+
+  @override
+  String get numberFormat => 'Number format';
+
+  @override
+  String get weekStart => 'First day of the week';
+
+  @override
+  String get monday => 'Monday';
+
+  @override
+  String get sunday => 'Sunday';
+
+  @override
+  String get saturday => 'Saturday';
+
+  @override
+  String formatsSet(String region) {
+    return 'Formats set to the usual ones for $region.';
+  }
+
+  @override
+  String get export => 'Export';
+
+  @override
+  String get exportText =>
+      'Take everything with you. The workspace is a ZIP file with tables for a spreadsheet and complete JSON files. The account file has your name, email, settings and workspaces.';
+
+  @override
+  String get exportWorkspace => 'Export this workspace';
+
+  @override
+  String get exportAccount => 'Export my account data';
+
+  @override
+  String get exportFailed =>
+      'The export could not be finished. Nothing is wrong with your data. Try again.';
+
+  @override
+  String get deleteLine =>
+      'Your account and your workspace are deleted for good after 30 days. Until then you can sign in and keep them.';
+
+  @override
+  String get deleteTitle => 'Delete your account?';
+
+  @override
+  String deleteText(String workspace) {
+    return 'Your account and the workspace $workspace, with every lead and note in it, close now on all your devices. Changes that have not synced are lost. For 30 days you can sign in and choose “Keep my account”. After that everything is deleted for good.';
+  }
+
+  @override
+  String get deleteFailed => 'Your account was not deleted. Try again.';
+
+  @override
+  String get deleteHasPeople =>
+      'Other people work in your workspace. Give it to one of them or remove them first.';
+
+  @override
+  String get noticeDeleting =>
+      'Your account will be deleted in 30 days. Sign in before then to keep it.';
+
+  @override
+  String get keepTitle => 'Keep your account?';
+
+  @override
+  String keepText(String date) {
+    return 'This account is set to be deleted on $date.';
+  }
+
+  @override
+  String get keepAccount => 'Keep my account';
 }

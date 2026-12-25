@@ -15,6 +15,8 @@ Future<T> callSupabase<T>(
   } on PostgrestException catch (error) {
     final code = error.code ?? '';
     throw switch (code) {
+      '23514' when error.message == 'workspace_has_people' =>
+        const WorkspaceHasPeople(),
       'PGRST301' || 'PGRST302' || 'PGRST303' || '401' => const SignInNeeded(),
       '42501' => const AccessEnded(),
       // Class 23 is "integrity constraint violation", 22 is "data exception".
