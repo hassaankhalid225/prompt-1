@@ -80,4 +80,25 @@ routine work runs by itself (Autopilot). Why this idea: `docs/01_IDEAS.md`. Ever
 
 ## Commands and architecture
 
-Filled in at the end of Phase 1 once the repository skeleton exists.
+Run from `/app` (setup of a fresh machine: `tool/cloud_setup.sh`). Details: `app/README.md`.
+
+- `flutter analyze --fatal-infos`, `dart format lib test tool integration_test`, `flutter test`
+- `flutter test --update-goldens` after a wanted change of look; then view the pictures.
+- `flutter build web --release --no-web-resources-cdn [--dart-define=GALLERY=true]`
+- `flutter build apk --debug`
+- Generated, never edited by hand: `tokens.g.dart` and `icons.g.dart`
+  (`dart run tool/generate_design.dart`), `lib/l10n/gen` (`flutter gen-l10n`),
+  `long_strings.g.dart` (`dart run tool/generate_long_text.dart`), launcher icons
+  (`node tool/render_icons.js`). CI fails when the Dart ones are out of date.
+- CI (`.github/workflows/app.yml`): checks and tests, web build, Android build plus a run on
+  an emulator. A cloud session has no emulator.
+
+Rules in the code, checked by tests:
+
+- Every word a user sees is in `lib/l10n/app_en.arb`, and every entry there is used.
+- Dates, times, numbers and amounts are written only by `lib/core/format/formats.dart`.
+- UI comes from `package:material_ui/material_ui.dart` and `lib/core/design/components`.
+- Each new shared component joins `gallery_sections.dart` in every state.
+- The demo makes no network request. Its data is `assets/demo/workspace.json`; score parts
+  must add up to the score.
+- A place joins the navigation in the phase that builds its first screen.
