@@ -18,10 +18,13 @@ trap cleanup EXIT
 cd "$work"
 "${as[@]}" "$bin/initdb" -D "$work/data" -U postgres --auth trust --encoding UTF8 --locale C.UTF-8 >/dev/null
 "${as[@]}" "$bin/pg_ctl" -D "$work/data" -o "-c listen_addresses='' -k $work" -w -l "$work/log" start >/dev/null
-run() { "${as[@]}" "$bin/psql" -h "$work" -U postgres -d postgres -X -q -v ON_ERROR_STOP=1 -At; }
-run < "$here/00_supabase_stub.sql"
-for file in "$here"/../migrations/*.sql; do run < "$file"; done
+run() { "${as[@]}" "$bin/psql" -h "$work" -U postgres -d "$1" -X -q -v ON_ERROR_STOP=1 -At; }
+run postgres < "$here/00_supabase_stub.sql"
+for file in "$here"/../migrations/*.sql "$here/01_helpers.sql"; do run postgres < "$file"; done
+# Each test file gets its own copy.
 for file in "$here"/*_test.sql; do
-  run < "$file" 2>&1 | grep -v '^$' | sed 's/^NOTICE:  //' | tee "$work/out"
+  name="$(basename "$file" _test.sql)"
+  echo "create database \"$name\" template postgres" | run template1
+  run "$name" < "$file" 2>&1 | grep -v '^$' | sed 's/^NOTICE:  //' | tee "$work/out"
   echo "$(basename "$file"): $(grep -c '^ok: ' "$work/out") checks passed"
 done
