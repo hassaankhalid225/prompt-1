@@ -63,6 +63,26 @@ void main() {
     expect(find.byType(LeadRow), findsNWidgets(14));
   });
 
+  testWidgets('a phone reaches the last stage of the pipeline by scrolling', (
+    tester,
+  ) async {
+    // A Pixel 6: 411 by 914 with a status bar and camera hole of 52.
+    tester.view.padding = const FakeViewPadding(top: 52);
+    await openApp(tester, '/demo/pipeline', width: 411, height: 914);
+    final won = find.text('Marketplace MVP for a US startup');
+    expect(
+      find.text('React dashboard rebuild for an energy company'),
+      findsOne,
+    );
+    expect(won, findsNothing);
+    await tester.scrollUntilVisible(
+      won,
+      200,
+      scrollable: find.byType(Scrollable).hitTestable().first,
+    );
+    expect(won.hitTestable(), findsOne);
+  });
+
   testWidgets('the demo menu: theme, reset and leave', (tester) async {
     final app = await openApp(
       tester,
