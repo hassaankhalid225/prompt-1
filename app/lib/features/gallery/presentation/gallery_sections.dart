@@ -1,7 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:tapish/core/design/components/brand.dart';
+import 'package:tapish/core/design/components/calendar.dart';
 import 'package:tapish/core/design/components/controls.dart';
 import 'package:tapish/core/design/components/lead_parts.dart';
+import 'package:tapish/core/design/components/money.dart';
 import 'package:tapish/core/design/components/pressable.dart';
 import 'package:tapish/core/design/components/status.dart';
 import 'package:tapish/core/design/components/surfaces.dart';
@@ -339,6 +341,12 @@ class GallerySections extends StatelessWidget {
               TapishButton(label: s.demoReset, onPressed: _nothing),
             ],
           ),
+          CalendarDialog(
+            title: s.deadline,
+            today: DateTime(2026, 12, 25),
+            selected: DateTime(2026, 12, 15),
+          ),
+          const CurrencyDialog(),
         ]),
       ],
     );

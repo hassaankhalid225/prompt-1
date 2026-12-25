@@ -377,11 +377,12 @@ class TapishDialog extends StatelessWidget {
             if (text != null)
               Text(text!, style: TapishType.body.copyWith(color: c.ink2)),
             ?child,
-            Wrap(
-              alignment: WrapAlignment.end,
-              spacing: TapishSpace.s2,
-              children: actions,
-            ),
+            if (actions.isNotEmpty)
+              Wrap(
+                alignment: WrapAlignment.end,
+                spacing: TapishSpace.s2,
+                children: actions,
+              ),
           ],
         ),
       ),

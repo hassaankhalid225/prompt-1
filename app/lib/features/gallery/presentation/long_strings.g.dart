@@ -482,4 +482,183 @@ class LongStrings extends StringsEn {
   String get trialOver => lengthen(super.trialOver);
   @override
   String get finishSetup => lengthen(super.finishSetup);
+  @override
+  String accountWindow(String screen) => lengthen(super.accountWindow(screen));
+  @override
+  String get sync => lengthen(super.sync);
+  @override
+  String get synced => lengthen(super.synced);
+  @override
+  String get syncing => lengthen(super.syncing);
+  @override
+  String get syncProblem => lengthen(super.syncProblem);
+  @override
+  String get allSynced => lengthen(super.allSynced);
+  @override
+  String waitingToSync(int count) => lengthen(super.waitingToSync(count));
+  @override
+  String get waitsToSync => lengthen(super.waitsToSync);
+  @override
+  String get syncSignIn => lengthen(super.syncSignIn);
+  @override
+  String get syncAccessEnded => lengthen(super.syncAccessEnded);
+  @override
+  String changesNeedYou(int count) => lengthen(super.changesNeedYou(count));
+  @override
+  String changesWait(int count) => lengthen(super.changesWait(count));
+  @override
+  String changesWaitOffline(int count) =>
+      lengthen(super.changesWaitOffline(count));
+  @override
+  String get syncFailed => lengthen(super.syncFailed);
+  @override
+  String get offlineNow => lengthen(super.offlineNow);
+  @override
+  String get offlineText => lengthen(super.offlineText);
+  @override
+  String everythingSynced(String age) => lengthen(super.everythingSynced(age));
+  @override
+  String get syncNow => lengthen(super.syncNow);
+  @override
+  String get unsyncedChanges => lengthen(super.unsyncedChanges);
+  @override
+  String get nothingWaits => lengthen(super.nothingWaits);
+  @override
+  String get browserMayClear => lengthen(super.browserMayClear);
+  @override
+  String changeNewLead(String title) => lengthen(super.changeNewLead(title));
+  @override
+  String changeLeadDeleted(String title) =>
+      lengthen(super.changeLeadDeleted(title));
+  @override
+  String changeLead(String title) => lengthen(super.changeLead(title));
+  @override
+  String changeNote(String title) => lengthen(super.changeNote(title));
+  @override
+  String changeNoteDeleted(String title) =>
+      lengthen(super.changeNoteDeleted(title));
+  @override
+  String changeStage(String title, String stage) =>
+      lengthen(super.changeStage(title, stage));
+  @override
+  String get refusedPermission => lengthen(super.refusedPermission);
+  @override
+  String get refusedDeleted => lengthen(super.refusedDeleted);
+  @override
+  String get refusedValue => lengthen(super.refusedValue);
+  @override
+  String get triedOften => lengthen(super.triedOften);
+  @override
+  String get sending => lengthen(super.sending);
+  @override
+  String get waiting => lengthen(super.waiting);
+  @override
+  String get open => lengthen(super.open);
+  @override
+  String get copyText => lengthen(super.copyText);
+  @override
+  String get copied => lengthen(super.copied);
+  @override
+  String get discard => lengthen(super.discard);
+  @override
+  String get changeDiscarded => lengthen(super.changeDiscarded);
+  @override
+  String leadDiscarded(int count) => lengthen(super.leadDiscarded(count));
+  @override
+  String signOutTitle(int count) => lengthen(super.signOutTitle(count));
+  @override
+  String get signOutText => lengthen(super.signOutText);
+  @override
+  String get syncThenSignOut => lengthen(super.syncThenSignOut);
+  @override
+  String get seeChanges => lengthen(super.seeChanges);
+  @override
+  String signOutLose(int count) => lengthen(super.signOutLose(count));
+  @override
+  String loseTitle(int count) => lengthen(super.loseTitle(count));
+  @override
+  String get loseText => lengthen(super.loseText);
+  @override
+  String get loseConfirm => lengthen(super.loseConfirm);
+  @override
+  String get addLead => lengthen(super.addLead);
+  @override
+  String get editLead => lengthen(super.editLead);
+  @override
+  String get deleteLead => lengthen(super.deleteLead);
+  @override
+  String get leadAdded => lengthen(super.leadAdded);
+  @override
+  String get leadDeleted => lengthen(super.leadDeleted);
+  @override
+  String get leadTitle => lengthen(super.leadTitle);
+  @override
+  String get leadTitleHint => lengthen(super.leadTitleHint);
+  @override
+  String get leadTitleEmpty => lengthen(super.leadTitleEmpty);
+  @override
+  String get clientName => lengthen(super.clientName);
+  @override
+  String get budgetOptional => lengthen(super.budgetOptional);
+  @override
+  String get deadline => lengthen(super.deadline);
+  @override
+  String get chooseDate => lengthen(super.chooseDate);
+  @override
+  String get clearDate => lengthen(super.clearDate);
+  @override
+  String get datePassed => lengthen(super.datePassed);
+  @override
+  String get linkField => lengthen(super.linkField);
+  @override
+  String keepOnMarketplace(String name) =>
+      lengthen(super.keepOnMarketplace(name));
+  @override
+  String get aboutLead => lengthen(super.aboutLead);
+  @override
+  String get moreDetails => lengthen(super.moreDetails);
+  @override
+  String get company => lengthen(super.company);
+  @override
+  String get phone => lengthen(super.phone);
+  @override
+  String get saveChanges => lengthen(super.saveChanges);
+  @override
+  String get discardTitle => lengthen(super.discardTitle);
+  @override
+  String get discardText => lengthen(super.discardText);
+  @override
+  String get keepEditing => lengthen(super.keepEditing);
+  @override
+  String get setStage => lengthen(super.setStage);
+  @override
+  String movedTo(String stage) => lengthen(super.movedTo(stage));
+  @override
+  String copyItem(String name) => lengthen(super.copyItem(name));
+  @override
+  String get notes => lengthen(super.notes);
+  @override
+  String get note => lengthen(super.note);
+  @override
+  String get newNote => lengthen(super.newNote);
+  @override
+  String get addNote => lengthen(super.addNote);
+  @override
+  String get editNote => lengthen(super.editNote);
+  @override
+  String get deleteNote => lengthen(super.deleteNote);
+  @override
+  String get noteDeleted => lengthen(super.noteDeleted);
+  @override
+  String get leadGone => lengthen(super.leadGone);
+  @override
+  String get noLeadsTitle => lengthen(super.noLeadsTitle);
+  @override
+  String get noLeadsText => lengthen(super.noLeadsText);
+  @override
+  String get clearSearch => lengthen(super.clearSearch);
+  @override
+  String get previousMonth => lengthen(super.previousMonth);
+  @override
+  String get nextMonth => lengthen(super.nextMonth);
 }

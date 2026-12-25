@@ -10,6 +10,9 @@ import 'package:tapish/core/router/router.dart';
 import 'package:tapish/features/demo/data/demo_providers.dart';
 import 'package:tapish/features/demo/presentation/demo_chip.dart';
 import 'package:tapish/features/shell/presentation/side_pane.dart';
+import 'package:tapish/features/sync/presentation/device.dart';
+import 'package:tapish/features/sync/presentation/sync_mark.dart';
+import 'package:tapish/features/workspace/presentation/workspace_controller.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
 
 /// The five window sizes of the product.
@@ -35,19 +38,26 @@ enum WindowSize {
 
 typedef _Place = ({String name, TapishIconData icon, String path});
 
-/// SHELL-01 and SHELL-03: the frame around every screen of the demo. A place
-/// joins the navigation in the phase that builds its first screen.
-class TapishShell extends StatefulWidget {
-  const TapishShell({required this.location, required this.shell, super.key});
+/// SHELL-01 and SHELL-03: the frame around every screen of the demo and of the
+/// signed-in app. A place joins the navigation in the phase that builds its
+/// first screen.
+class TapishShell extends ConsumerStatefulWidget {
+  const TapishShell({
+    required this.location,
+    required this.shell,
+    super.key,
+    this.demo = false,
+  });
 
   final String location;
   final StatefulNavigationShell shell;
+  final bool demo;
 
   @override
-  State<TapishShell> createState() => _TapishShellState();
+  ConsumerState<TapishShell> createState() => _TapishShellState();
 }
 
-class _TapishShellState extends State<TapishShell> {
+class _TapishShellState extends ConsumerState<TapishShell> {
   final _content = FocusNode(debugLabel: 'content', skipTraversal: true);
 
   @override
@@ -58,22 +68,33 @@ class _TapishShellState extends State<TapishShell> {
 
   @override
   Widget build(BuildContext context) {
-    final TapishShell(:location, :shell) = widget;
+    final TapishShell(:location, :shell, :demo) = widget;
     final s = Strings.of(context);
     final size = WindowSize.of(context);
-    final places = <_Place>[
-      (name: s.today, icon: TapishIcons.today, path: Routes.today),
-      (name: s.leads, icon: TapishIcons.leads, path: Routes.leads),
-      (name: s.pipeline, icon: TapishIcons.pipeline, path: Routes.pipeline),
-    ];
+    // Keeps the database open and in sync while the signed-in app is shown.
+    if (!demo) ref.watch(deviceProvider);
+    final leads = demo ? Routes.leads : Routes.myLeads;
+    final places = demo
+        ? <_Place>[
+            (name: s.today, icon: TapishIcons.today, path: Routes.today),
+            (name: s.leads, icon: TapishIcons.leads, path: leads),
+            (
+              name: s.pipeline,
+              icon: TapishIcons.pipeline,
+              path: Routes.pipeline,
+            ),
+          ]
+        : <_Place>[
+            (name: s.leads, icon: TapishIcons.leads, path: leads),
+            (name: s.account, icon: TapishIcons.user, path: '/settings'),
+          ];
     final current = places.indexWhere((p) => location.startsWith(p.path));
     final title = current < 0 ? s.notFoundWindow : places[current].name;
 
     // Opening the current place again goes back to its first screen.
     void open(int i) => shell.goBranch(i, initialLocation: i == current);
 
-    final onRecord =
-        size == WindowSize.phone && location.startsWith('${Routes.leads}/');
+    final onRecord = size == WindowSize.phone && location.startsWith('$leads/');
     final content = Semantics(
       container: true,
       explicitChildNodes: true,
@@ -84,27 +105,28 @@ class _TapishShellState extends State<TapishShell> {
       current: current,
       onOpen: open,
       size: size,
+      workspace:
+          (demo
+              ? ref.watch(workspaceProvider).value?.name
+              : ref.watch(myWorkspaceProvider).value?.name) ??
+          '',
+      mark: demo ? const DemoChip() : const SyncMark(word: true),
     );
     return Title(
-      title: s.windowTitle(title),
+      title: demo ? s.windowTitle(title) : s.accountWindow(title),
       color: context.colors.ink,
       child: Scaffold(
+        // Lists run on under the bar and know its height, and messages at the
+        // foot of the screen stand above it.
+        extendBody: true,
+        bottomNavigationBar:
+            size == WindowSize.phone &&
+                !onRecord &&
+                MediaQuery.viewInsetsOf(context).bottom == 0
+            ? nav
+            : null,
         body: switch (size) {
-          WindowSize.phone => Stack(
-            children: [
-              Positioned.fill(
-                child: SafeArea(
-                  bottom: false,
-                  child: MediaQuery(
-                    data: _withDockRoom(context, onRecord: onRecord),
-                    child: content,
-                  ),
-                ),
-              ),
-              if (!onRecord && MediaQuery.viewInsetsOf(context).bottom == 0)
-                Align(alignment: Alignment.bottomCenter, child: nav),
-            ],
-          ),
+          WindowSize.phone => SafeArea(bottom: false, child: content),
           _ => SafeArea(
             child: Stack(
               children: [
@@ -113,9 +135,9 @@ class _TapishShellState extends State<TapishShell> {
                   children: [
                     nav,
                     Expanded(child: content),
-                    if (size == WindowSize.sidebarThreePane)
+                    if (demo && size == WindowSize.sidebarThreePane)
                       SidePane(
-                        leadId: location.startsWith('${Routes.leads}/')
+                        leadId: location.startsWith('$leads/')
                             ? location.split('/').last
                             : null,
                       ),
@@ -130,23 +152,6 @@ class _TapishShellState extends State<TapishShell> {
             ),
           ),
         },
-      ),
-    );
-  }
-
-  /// Tells the lists how much room the floating bar takes, so that the last
-  /// row and the row in focus can scroll clear of it.
-  MediaQueryData _withDockRoom(BuildContext context, {required bool onRecord}) {
-    final data = MediaQuery.of(context);
-    if (onRecord) return data;
-    final grow = data.textScaler.scale(16) - 16;
-    return data.copyWith(
-      padding: data.padding.copyWith(
-        bottom:
-            data.padding.bottom +
-            TapishLayout.navBarHeight +
-            grow +
-            TapishSpace.s6,
       ),
     );
   }
@@ -187,24 +192,29 @@ class _SkipLinkState extends State<_SkipLink> {
   );
 }
 
-class _Navigation extends ConsumerWidget {
+class _Navigation extends StatelessWidget {
   const _Navigation({
     required this.places,
     required this.current,
     required this.onOpen,
     required this.size,
+    required this.workspace,
+    required this.mark,
   });
 
   final List<_Place> places;
   final int current;
   final ValueChanged<int> onOpen;
   final WindowSize size;
+  final String workspace;
+
+  /// Stands at the foot of the sidebar.
+  final Widget mark;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final c = context.colors;
     final s = Strings.of(context);
-    final workspace = ref.watch(workspaceProvider).value?.name ?? '';
     final items = [
       for (final (i, p) in places.indexed)
         _NavItem(
@@ -223,7 +233,7 @@ class _Navigation extends ConsumerWidget {
         borderRadius: BorderRadius.circular(TapishRadius.sm),
       ),
       child: Text(
-        workspace.isEmpty ? '' : workspace[0],
+        workspace.characters.take(1).toUpperCase().string,
         style: TapishType.titleSm.copyWith(color: c.onInk),
       ),
     );
@@ -282,10 +292,7 @@ class _Navigation extends ConsumerWidget {
               Expanded(
                 child: ListView(padding: EdgeInsets.zero, children: items),
               ),
-              const Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: DemoChip(),
-              ),
+              Align(alignment: AlignmentDirectional.centerStart, child: mark),
             ],
           ),
         ),

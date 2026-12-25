@@ -62,6 +62,39 @@ class MyWorkspace {
     required this.sample,
   });
 
+  factory MyWorkspace.fromJson(Map<String, Object?> json) => MyWorkspace(
+    accountName: json['accountName']! as String,
+    workspace: json['workspace']! as Map<String, Object?>,
+    trialEndsAt: DateTime.parse(json['trialEndsAt']! as String),
+    setup: json['setup']! as Map<String, Object?>,
+    goals: json['goals']! as Map<String, Object?>,
+    facts: [
+      for (final fact
+          in (json['facts']! as List<Object?>).cast<List<Object?>>())
+        Fact(
+          fact[0]! as String,
+          FactKind.values.byName(fact[1]! as String),
+          fact[2]! as Map<String, Object?>,
+        ),
+    ],
+    sample: switch (json['sample']) {
+      [final String id, final String body] => (id: id, body: body),
+      _ => null,
+    },
+  );
+
+  Map<String, Object?> toJson() => {
+    'accountName': accountName,
+    'workspace': workspace,
+    'trialEndsAt': trialEndsAt.toUtc().toIso8601String(),
+    'setup': setup,
+    'goals': goals,
+    'facts': [
+      for (final fact in facts) [fact.id, fact.kind.name, fact.fields],
+    ],
+    'sample': sample == null ? null : [sample!.id, sample!.body],
+  };
+
   final String accountName;
   final Map<String, Object?> workspace;
   final DateTime trialEndsAt;

@@ -1499,6 +1499,528 @@ abstract class Strings {
   /// In en, this message translates to:
   /// **'Finish setting up'**
   String get finishSetup;
+
+  /// Browser tab in the signed-in app.
+  ///
+  /// In en, this message translates to:
+  /// **'{screen} · Tapish'**
+  String accountWindow(String screen);
+
+  /// State of sync.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync'**
+  String get sync;
+
+  /// State of sync.
+  ///
+  /// In en, this message translates to:
+  /// **'Synced'**
+  String get synced;
+
+  /// State of sync.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing…'**
+  String get syncing;
+
+  /// State of sync.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync problem'**
+  String get syncProblem;
+
+  /// State of sync.
+  ///
+  /// In en, this message translates to:
+  /// **'All changes synced'**
+  String get allSynced;
+
+  /// State of sync.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting to sync ({count})'**
+  String waitingToSync(int count);
+
+  /// State of sync.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting to sync'**
+  String get waitsToSync;
+
+  /// Sync details.
+  ///
+  /// In en, this message translates to:
+  /// **'Your sign-in ran out. Sign in again to sync. Your changes are safe on this device.'**
+  String get syncSignIn;
+
+  /// Sync details.
+  ///
+  /// In en, this message translates to:
+  /// **'You are no longer a member of this workspace.'**
+  String get syncAccessEnded;
+
+  /// Sync details.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 change needs your attention.} other{{count} changes need your attention.}}'**
+  String changesNeedYou(int count);
+
+  /// Sync details.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 change is waiting.} other{{count} changes are waiting.}}'**
+  String changesWait(int count);
+
+  /// Sync details.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 change is waiting. It will sync when you\'re back online.} other{{count} changes are waiting. They will sync when you\'re back online.}}'**
+  String changesWaitOffline(int count);
+
+  /// Sync details.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync didn\'t finish. We\'ll keep trying.'**
+  String get syncFailed;
+
+  /// Sync details.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline.'**
+  String get offlineNow;
+
+  /// Sync details.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes will sync when you\'re back.'**
+  String get offlineText;
+
+  /// Sync details.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything is synced. Last synced: {age}.'**
+  String everythingSynced(String age);
+
+  /// Sync details.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync now'**
+  String get syncNow;
+
+  /// Sync details.
+  ///
+  /// In en, this message translates to:
+  /// **'Unsynced changes'**
+  String get unsyncedChanges;
+
+  /// Sync details.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is waiting. Every change is on the server.'**
+  String get nothingWaits;
+
+  /// Sync details.
+  ///
+  /// In en, this message translates to:
+  /// **'This browser may clear saved data if you don\'t visit for a while. A change is safe once it shows as synced.'**
+  String get browserMayClear;
+
+  /// Sync details.
+  ///
+  /// In en, this message translates to:
+  /// **'New lead “{title}”'**
+  String changeNewLead(String title);
+
+  /// Sync details.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted lead “{title}”'**
+  String changeLeadDeleted(String title);
+
+  /// Sync details.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes to “{title}”'**
+  String changeLead(String title);
+
+  /// Sync details.
+  ///
+  /// In en, this message translates to:
+  /// **'Note on “{title}”'**
+  String changeNote(String title);
+
+  /// Sync details.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted note on “{title}”'**
+  String changeNoteDeleted(String title);
+
+  /// Sync details.
+  ///
+  /// In en, this message translates to:
+  /// **'Stage of “{title}”: {stage}'**
+  String changeStage(String title, String stage);
+
+  /// Sync details.
+  ///
+  /// In en, this message translates to:
+  /// **'You no longer have permission to change this.'**
+  String get refusedPermission;
+
+  /// Sync details.
+  ///
+  /// In en, this message translates to:
+  /// **'This lead was deleted.'**
+  String get refusedDeleted;
+
+  /// Sync details.
+  ///
+  /// In en, this message translates to:
+  /// **'The server did not accept a value in it.'**
+  String get refusedValue;
+
+  /// Sync details.
+  ///
+  /// In en, this message translates to:
+  /// **'We tried several times. We\'ll keep trying.'**
+  String get triedOften;
+
+  /// Sync details.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending'**
+  String get sending;
+
+  /// Sync details.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting'**
+  String get waiting;
+
+  /// Sync details.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get open;
+
+  /// Sync details.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy my text'**
+  String get copyText;
+
+  /// Sync details.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get copied;
+
+  /// Sync details.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get discard;
+
+  /// Sync details.
+  ///
+  /// In en, this message translates to:
+  /// **'Change discarded.'**
+  String get changeDiscarded;
+
+  /// Sync details.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Discarded the new lead and 1 change that belonged to it.} other{Discarded the new lead and {count} changes that belonged to it.}}'**
+  String leadDiscarded(int count);
+
+  /// Sign-out check.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 change hasn\'t synced yet} other{{count} changes haven\'t synced yet}}'**
+  String signOutTitle(int count);
+
+  /// Sign-out check.
+  ///
+  /// In en, this message translates to:
+  /// **'If you sign out now, you lose what has not synced.'**
+  String get signOutText;
+
+  /// Sign-out check.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync now and sign out'**
+  String get syncThenSignOut;
+
+  /// Sign-out check.
+  ///
+  /// In en, this message translates to:
+  /// **'See the changes'**
+  String get seeChanges;
+
+  /// Sign-out check.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Sign out and lose 1 change} other{Sign out and lose {count} changes}}'**
+  String signOutLose(int count);
+
+  /// Sign-out check.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Lose 1 change?} other{Lose {count} changes?}}'**
+  String loseTitle(int count);
+
+  /// Sign-out check.
+  ///
+  /// In en, this message translates to:
+  /// **'This can\'t be undone.'**
+  String get loseText;
+
+  /// Sign-out check.
+  ///
+  /// In en, this message translates to:
+  /// **'Lose changes and sign out'**
+  String get loseConfirm;
+
+  /// Leads: list, form, open lead and its notes.
+  ///
+  /// In en, this message translates to:
+  /// **'Add lead'**
+  String get addLead;
+
+  /// Leads: list, form, open lead and its notes.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit lead'**
+  String get editLead;
+
+  /// Leads: list, form, open lead and its notes.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete lead'**
+  String get deleteLead;
+
+  /// Leads: list, form, open lead and its notes.
+  ///
+  /// In en, this message translates to:
+  /// **'Lead added.'**
+  String get leadAdded;
+
+  /// Leads: list, form, open lead and its notes.
+  ///
+  /// In en, this message translates to:
+  /// **'Lead deleted.'**
+  String get leadDeleted;
+
+  /// Leads: list, form, open lead and its notes.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get leadTitle;
+
+  /// Leads: list, form, open lead and its notes.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: Website for a bakery'**
+  String get leadTitleHint;
+
+  /// Leads: list, form, open lead and its notes.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a title for this lead.'**
+  String get leadTitleEmpty;
+
+  /// Leads: list, form, open lead and its notes.
+  ///
+  /// In en, this message translates to:
+  /// **'Client name (optional)'**
+  String get clientName;
+
+  /// Leads: list, form, open lead and its notes.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget (optional)'**
+  String get budgetOptional;
+
+  /// Leads: list, form, open lead and its notes.
+  ///
+  /// In en, this message translates to:
+  /// **'Deadline'**
+  String get deadline;
+
+  /// Leads: list, form, open lead and its notes.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a date'**
+  String get chooseDate;
+
+  /// Leads: list, form, open lead and its notes.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the date'**
+  String get clearDate;
+
+  /// Leads: list, form, open lead and its notes.
+  ///
+  /// In en, this message translates to:
+  /// **'This date has passed.'**
+  String get datePassed;
+
+  /// Leads: list, form, open lead and its notes.
+  ///
+  /// In en, this message translates to:
+  /// **'Link'**
+  String get linkField;
+
+  /// Leads: list, form, open lead and its notes.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep messages and payment on {name}.'**
+  String keepOnMarketplace(String name);
+
+  /// Leads: list, form, open lead and its notes.
+  ///
+  /// In en, this message translates to:
+  /// **'What it is about'**
+  String get aboutLead;
+
+  /// Leads: list, form, open lead and its notes.
+  ///
+  /// In en, this message translates to:
+  /// **'More details'**
+  String get moreDetails;
+
+  /// Leads: list, form, open lead and its notes.
+  ///
+  /// In en, this message translates to:
+  /// **'Company'**
+  String get company;
+
+  /// Leads: list, form, open lead and its notes.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get phone;
+
+  /// Leads: list, form, open lead and its notes.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get saveChanges;
+
+  /// Leads: list, form, open lead and its notes.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard what you typed?'**
+  String get discardTitle;
+
+  /// Leads: list, form, open lead and its notes.
+  ///
+  /// In en, this message translates to:
+  /// **'It has not been saved.'**
+  String get discardText;
+
+  /// Leads: list, form, open lead and its notes.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get keepEditing;
+
+  /// Leads: list, form, open lead and its notes.
+  ///
+  /// In en, this message translates to:
+  /// **'Set stage'**
+  String get setStage;
+
+  /// Leads: list, form, open lead and its notes.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved to {stage}.'**
+  String movedTo(String stage);
+
+  /// Leads: list, form, open lead and its notes.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy {name}'**
+  String copyItem(String name);
+
+  /// Leads: list, form, open lead and its notes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get notes;
+
+  /// Leads: list, form, open lead and its notes.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get note;
+
+  /// Leads: list, form, open lead and its notes.
+  ///
+  /// In en, this message translates to:
+  /// **'New note'**
+  String get newNote;
+
+  /// Leads: list, form, open lead and its notes.
+  ///
+  /// In en, this message translates to:
+  /// **'Add note'**
+  String get addNote;
+
+  /// Leads: list, form, open lead and its notes.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit note'**
+  String get editNote;
+
+  /// Leads: list, form, open lead and its notes.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete note'**
+  String get deleteNote;
+
+  /// Leads: list, form, open lead and its notes.
+  ///
+  /// In en, this message translates to:
+  /// **'Note deleted.'**
+  String get noteDeleted;
+
+  /// Leads: list, form, open lead and its notes.
+  ///
+  /// In en, this message translates to:
+  /// **'This lead does not exist or was deleted.'**
+  String get leadGone;
+
+  /// Leads: list, form, open lead and its notes.
+  ///
+  /// In en, this message translates to:
+  /// **'No leads yet'**
+  String get noLeadsTitle;
+
+  /// Leads: list, form, open lead and its notes.
+  ///
+  /// In en, this message translates to:
+  /// **'Add someone who asked about work, a referral or a post you found. It works offline too.'**
+  String get noLeadsText;
+
+  /// Leads: list, form, open lead and its notes.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get clearSearch;
+
+  /// Calendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get previousMonth;
+
+  /// Calendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get nextMonth;
 }
 
 class _StringsDelegate extends LocalizationsDelegate<Strings> {

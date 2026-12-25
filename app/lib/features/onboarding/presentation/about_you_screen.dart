@@ -5,6 +5,7 @@ import 'package:tapish/core/design/components/pressable.dart';
 import 'package:tapish/core/design/components/status.dart';
 import 'package:tapish/core/design/components/surfaces.dart';
 import 'package:tapish/core/design/theme.dart';
+import 'package:tapish/core/format/web_address.dart';
 import 'package:tapish/core/sync/domain/sync_server.dart';
 import 'package:tapish/features/onboarding/domain/roles.dart';
 import 'package:tapish/features/onboarding/presentation/fact_chips.dart';
@@ -169,7 +170,7 @@ class _AboutYouScreenState extends ConsumerState<AboutYouScreen> {
               enabled: enabled,
               longest: FactKind.sampleWork.longest,
               keyboard: TextInputType.url,
-              check: (text) => _isWebAddress(text) ? null : s.linkInvalid,
+              check: (text) => WebAddress.isValid(text) ? null : s.linkInvalid,
               save: (text) => change.setFact(
                 FactKind.sampleWork,
                 text.isEmpty
@@ -194,14 +195,6 @@ class _AboutYouScreenState extends ConsumerState<AboutYouScreen> {
         ];
       },
     );
-  }
-
-  static bool _isWebAddress(String text) {
-    final uri = Uri.tryParse(text);
-    return uri != null &&
-        (uri.scheme == 'http' || uri.scheme == 'https') &&
-        uri.host.contains('.') &&
-        !text.contains(' ');
   }
 }
 

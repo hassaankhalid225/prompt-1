@@ -5,9 +5,13 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:tapish/core/format/formats.dart';
+import 'package:tapish/core/network/online.dart';
 import 'package:tapish/core/server/row_server.dart';
 import 'package:tapish/core/sync/domain/sync_server.dart';
+import 'package:tapish/features/auth/domain/auth_service.dart';
 import 'package:tapish/features/auth/presentation/auth_controller.dart';
+import 'package:tapish/features/demo/data/demo_providers.dart';
+import 'package:tapish/features/workspace/data/workspace_copy.dart';
 import 'package:tapish/features/workspace/data/workspace_repository.dart';
 import 'package:tapish/features/workspace/domain/my_workspace.dart';
 
@@ -43,7 +47,36 @@ class MyWorkspaceNotifier extends AsyncNotifier<MyWorkspace> {
     final account = ref.watch(accountProvider);
     if (account == null) throw const SignInNeeded();
     final place = await ref.watch(devicePlaceProvider.future);
-    return await _repository.open(account, place);
+    final copy = WorkspaceCopy(ref.read(preferencesProvider), account.id);
+    listenSelf((_, next) {
+      if (next case AsyncData(:final value)) copy.keep(value);
+    });
+    final kept = copy.read();
+    if (kept == null) return await _repository.open(account, place);
+    // The app opens at once with what the device kept, with or without a
+    // connection. The server's answer takes its place.
+    ref.listen(onlineProvider, (before, now) {
+      if ((now.value ?? false) && before?.value == false) {
+        unawaited(_refresh(account, place));
+      }
+    });
+    unawaited(_refresh(account, place));
+    return kept;
+  }
+
+  Future<void> _refresh(Account account, DevicePlace place) async {
+    try {
+      await future;
+      await _change((now) async {
+        final fresh = await _repository.open(account, place);
+        final same = ref.read(accountProvider)?.id == account.id;
+        return (same ? fresh : now, null);
+      });
+    } on SyncFailure catch (failure, stack) {
+      if (failure is NoConnection || failure is ServerTrouble) return;
+      if (ref.read(accountProvider)?.id != account.id) return;
+      state = AsyncError(failure, stack);
+    }
   }
 
   /// One change after the other, so that two quick saves of one field cannot

@@ -6,10 +6,18 @@ import 'package:tapish/features/shell/presentation/shell.dart';
 /// The title of a screen. Under 1200 it also carries the shell's controls,
 /// which move to the sidebar on wider windows.
 class ScreenHeader extends StatelessWidget {
-  const ScreenHeader({required this.title, super.key, this.subtitle});
+  const ScreenHeader({
+    required this.title,
+    super.key,
+    this.subtitle,
+    this.mark = const DemoChip(),
+  });
 
   final String title;
   final String? subtitle;
+
+  /// The demo's marker, or the state of sync in the signed-in app.
+  final Widget mark;
 
   @override
   Widget build(BuildContext context) {
@@ -40,7 +48,7 @@ class ScreenHeader extends StatelessWidget {
                   ),
                 ),
               ),
-              if (!size.hasSidebar) const DemoChip(),
+              if (!size.hasSidebar) mark,
             ],
           ),
           if (subtitle != null)

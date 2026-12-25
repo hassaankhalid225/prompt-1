@@ -12,12 +12,15 @@ import 'package:tapish/features/auth/presentation/link_screens.dart';
 import 'package:tapish/features/gallery/presentation/gallery_screen.dart';
 import 'package:tapish/features/gallery/presentation/text_page.dart';
 import 'package:tapish/features/leads/presentation/leads_screen.dart';
+import 'package:tapish/features/my_leads/presentation/lead_form.dart';
+import 'package:tapish/features/my_leads/presentation/my_leads_screen.dart';
 import 'package:tapish/features/onboarding/presentation/about_you_screen.dart';
 import 'package:tapish/features/onboarding/presentation/origins_screen.dart';
 import 'package:tapish/features/onboarding/presentation/rates_screen.dart';
 import 'package:tapish/features/pipeline/presentation/pipeline_screen.dart';
 import 'package:tapish/features/shell/presentation/not_found_screen.dart';
 import 'package:tapish/features/shell/presentation/shell.dart';
+import 'package:tapish/features/sync/presentation/sync_screen.dart';
 import 'package:tapish/features/today/presentation/today_screen.dart';
 import 'package:tapish/features/welcome/presentation/welcome_screen.dart';
 import 'package:tapish/features/workspace/domain/my_workspace.dart';
@@ -43,6 +46,9 @@ abstract final class Routes {
   static const setPassword = '/set-password';
   static const link = '/auth/link';
   static const account = '/settings/account';
+  static const sync = '/settings/sync';
+  static const myLeads = '/leads';
+  static const newLead = '/leads/new/type';
 
   /// Where signing in leads: it decides what comes next.
   static const home = '/home';
@@ -64,6 +70,8 @@ abstract final class Routes {
 
   static bool _needsAccount(String path) =>
       path == home ||
+      path == myLeads ||
+      path.startsWith('$myLeads/') ||
       path.startsWith('/settings/') ||
       path.startsWith('/onboarding/');
 
@@ -76,6 +84,8 @@ abstract final class Routes {
   };
 
   static String lead(String id) => '$leads/$id';
+  static String myLead(String id) => '$myLeads/$id';
+  static String editLead(String id) => '$myLeads/$id/edit';
 }
 
 /// Where a request really goes, by whether there is a server and who is signed
@@ -124,6 +134,9 @@ final routerProvider = Provider<GoRouter>((ref) {
       // screen that did it knows where to go.
       if (account == null) accountChanged.value++;
     });
+  // Someone who was signed out has nothing left to be asked about.
+  Future<bool> mayLeave(BuildContext context, GoRouterState _) async =>
+      ref.read(accountProvider) == null || await mayLeaveLeadForm(context);
   final router = GoRouter(
     initialLocation: '/',
     refreshListenable: accountChanged,
@@ -190,10 +203,6 @@ final routerProvider = Provider<GoRouter>((ref) {
         ),
       ),
       GoRoute(
-        path: Routes.account,
-        pageBuilder: (_, state) => _page(state.pageKey, const AccountScreen()),
-      ),
-      GoRoute(
         path: Routes.home,
         pageBuilder: (_, state) => _page(state.pageKey, const HomeScreen()),
       ),
@@ -225,6 +234,45 @@ final routerProvider = Provider<GoRouter>((ref) {
       StatefulShellRoute.indexedStack(
         builder: (_, state, shell) =>
             TapishShell(location: state.uri.path, shell: shell),
+        branches: [
+          StatefulShellBranch(
+            routes: [
+              _myLeads(Routes.myLeads, (_) => const MyLeadsScreen()),
+              _myLeads(
+                Routes.newLead,
+                (_) => const MyLeadsScreen(task: LeadTask.add),
+                onExit: mayLeave,
+              ),
+              _myLeads(
+                '${Routes.myLeads}/:id',
+                (id) => MyLeadsScreen(openId: id),
+              ),
+              _myLeads(
+                '${Routes.myLeads}/:id/edit',
+                (id) => MyLeadsScreen(openId: id, task: LeadTask.edit),
+                onExit: mayLeave,
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: Routes.account,
+                pageBuilder: (_, state) =>
+                    _page(state.pageKey, const AccountScreen()),
+              ),
+              GoRoute(
+                path: Routes.sync,
+                pageBuilder: (_, state) =>
+                    _page(state.pageKey, const SyncScreen()),
+              ),
+            ],
+          ),
+        ],
+      ),
+      StatefulShellRoute.indexedStack(
+        builder: (_, state, shell) =>
+            TapishShell(location: state.uri.path, shell: shell, demo: true),
         branches: [
           StatefulShellBranch(
             routes: [
@@ -283,6 +331,18 @@ final routerProvider = Provider<GoRouter>((ref) {
   ref.onDispose(router.dispose);
   return router;
 });
+
+/// The list, an open lead and its form are one page, as in the demo.
+GoRoute _myLeads(
+  String path,
+  Widget Function(String? id) screen, {
+  ExitCallback? onExit,
+}) => GoRoute(
+  path: path,
+  onExit: onExit,
+  pageBuilder: (_, state) =>
+      _page(const ValueKey('my leads'), screen(state.pathParameters['id'])),
+);
 
 String? _next(GoRouterState state) =>
     AuthRules.safeNext(state.uri.queryParameters['next']);

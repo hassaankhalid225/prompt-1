@@ -62,11 +62,11 @@ class SyncEngine {
     return _running = _rounds().whenComplete(() => _running = null);
   }
 
+  /// Stops, and waits for a call that is under way. Can be called twice.
   Future<void> close() async {
     _closed = true;
     _next?.cancel();
     await _running;
-    _status.dispose();
   }
 
   Future<void> _rounds() async {

@@ -853,4 +853,352 @@ class StringsEn extends Strings {
 
   @override
   String get finishSetup => 'Finish setting up';
+
+  @override
+  String accountWindow(String screen) {
+    return '$screen · Tapish';
+  }
+
+  @override
+  String get sync => 'Sync';
+
+  @override
+  String get synced => 'Synced';
+
+  @override
+  String get syncing => 'Syncing…';
+
+  @override
+  String get syncProblem => 'Sync problem';
+
+  @override
+  String get allSynced => 'All changes synced';
+
+  @override
+  String waitingToSync(int count) {
+    return 'Waiting to sync ($count)';
+  }
+
+  @override
+  String get waitsToSync => 'Waiting to sync';
+
+  @override
+  String get syncSignIn =>
+      'Your sign-in ran out. Sign in again to sync. Your changes are safe on this device.';
+
+  @override
+  String get syncAccessEnded => 'You are no longer a member of this workspace.';
+
+  @override
+  String changesNeedYou(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count changes need your attention.',
+      one: '1 change needs your attention.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String changesWait(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count changes are waiting.',
+      one: '1 change is waiting.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String changesWaitOffline(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count changes are waiting. They will sync when you\'re back online.',
+      one: '1 change is waiting. It will sync when you\'re back online.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get syncFailed => 'Sync didn\'t finish. We\'ll keep trying.';
+
+  @override
+  String get offlineNow => 'You\'re offline.';
+
+  @override
+  String get offlineText => 'Changes will sync when you\'re back.';
+
+  @override
+  String everythingSynced(String age) {
+    return 'Everything is synced. Last synced: $age.';
+  }
+
+  @override
+  String get syncNow => 'Sync now';
+
+  @override
+  String get unsyncedChanges => 'Unsynced changes';
+
+  @override
+  String get nothingWaits =>
+      'Nothing is waiting. Every change is on the server.';
+
+  @override
+  String get browserMayClear =>
+      'This browser may clear saved data if you don\'t visit for a while. A change is safe once it shows as synced.';
+
+  @override
+  String changeNewLead(String title) {
+    return 'New lead “$title”';
+  }
+
+  @override
+  String changeLeadDeleted(String title) {
+    return 'Deleted lead “$title”';
+  }
+
+  @override
+  String changeLead(String title) {
+    return 'Changes to “$title”';
+  }
+
+  @override
+  String changeNote(String title) {
+    return 'Note on “$title”';
+  }
+
+  @override
+  String changeNoteDeleted(String title) {
+    return 'Deleted note on “$title”';
+  }
+
+  @override
+  String changeStage(String title, String stage) {
+    return 'Stage of “$title”: $stage';
+  }
+
+  @override
+  String get refusedPermission =>
+      'You no longer have permission to change this.';
+
+  @override
+  String get refusedDeleted => 'This lead was deleted.';
+
+  @override
+  String get refusedValue => 'The server did not accept a value in it.';
+
+  @override
+  String get triedOften => 'We tried several times. We\'ll keep trying.';
+
+  @override
+  String get sending => 'Sending';
+
+  @override
+  String get waiting => 'Waiting';
+
+  @override
+  String get open => 'Open';
+
+  @override
+  String get copyText => 'Copy my text';
+
+  @override
+  String get copied => 'Copied';
+
+  @override
+  String get discard => 'Discard';
+
+  @override
+  String get changeDiscarded => 'Change discarded.';
+
+  @override
+  String leadDiscarded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Discarded the new lead and $count changes that belonged to it.',
+      one: 'Discarded the new lead and 1 change that belonged to it.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String signOutTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count changes haven\'t synced yet',
+      one: '1 change hasn\'t synced yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get signOutText =>
+      'If you sign out now, you lose what has not synced.';
+
+  @override
+  String get syncThenSignOut => 'Sync now and sign out';
+
+  @override
+  String get seeChanges => 'See the changes';
+
+  @override
+  String signOutLose(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Sign out and lose $count changes',
+      one: 'Sign out and lose 1 change',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String loseTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Lose $count changes?',
+      one: 'Lose 1 change?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get loseText => 'This can\'t be undone.';
+
+  @override
+  String get loseConfirm => 'Lose changes and sign out';
+
+  @override
+  String get addLead => 'Add lead';
+
+  @override
+  String get editLead => 'Edit lead';
+
+  @override
+  String get deleteLead => 'Delete lead';
+
+  @override
+  String get leadAdded => 'Lead added.';
+
+  @override
+  String get leadDeleted => 'Lead deleted.';
+
+  @override
+  String get leadTitle => 'Title';
+
+  @override
+  String get leadTitleHint => 'For example: Website for a bakery';
+
+  @override
+  String get leadTitleEmpty => 'Add a title for this lead.';
+
+  @override
+  String get clientName => 'Client name (optional)';
+
+  @override
+  String get budgetOptional => 'Budget (optional)';
+
+  @override
+  String get deadline => 'Deadline';
+
+  @override
+  String get chooseDate => 'Choose a date';
+
+  @override
+  String get clearDate => 'Clear the date';
+
+  @override
+  String get datePassed => 'This date has passed.';
+
+  @override
+  String get linkField => 'Link';
+
+  @override
+  String keepOnMarketplace(String name) {
+    return 'Keep messages and payment on $name.';
+  }
+
+  @override
+  String get aboutLead => 'What it is about';
+
+  @override
+  String get moreDetails => 'More details';
+
+  @override
+  String get company => 'Company';
+
+  @override
+  String get phone => 'Phone';
+
+  @override
+  String get saveChanges => 'Save';
+
+  @override
+  String get discardTitle => 'Discard what you typed?';
+
+  @override
+  String get discardText => 'It has not been saved.';
+
+  @override
+  String get keepEditing => 'Keep editing';
+
+  @override
+  String get setStage => 'Set stage';
+
+  @override
+  String movedTo(String stage) {
+    return 'Moved to $stage.';
+  }
+
+  @override
+  String copyItem(String name) {
+    return 'Copy $name';
+  }
+
+  @override
+  String get notes => 'Notes';
+
+  @override
+  String get note => 'Note';
+
+  @override
+  String get newNote => 'New note';
+
+  @override
+  String get addNote => 'Add note';
+
+  @override
+  String get editNote => 'Edit note';
+
+  @override
+  String get deleteNote => 'Delete note';
+
+  @override
+  String get noteDeleted => 'Note deleted.';
+
+  @override
+  String get leadGone => 'This lead does not exist or was deleted.';
+
+  @override
+  String get noLeadsTitle => 'No leads yet';
+
+  @override
+  String get noLeadsText =>
+      'Add someone who asked about work, a referral or a post you found. It works offline too.';
+
+  @override
+  String get clearSearch => 'Clear search';
+
+  @override
+  String get previousMonth => 'Previous month';
+
+  @override
+  String get nextMonth => 'Next month';
 }

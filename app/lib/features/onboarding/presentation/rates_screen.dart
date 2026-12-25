@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:tapish/core/design/components/controls.dart';
+import 'package:tapish/core/design/components/money.dart';
 import 'package:tapish/core/design/components/status.dart';
 import 'package:tapish/core/design/components/surfaces.dart';
 import 'package:tapish/core/design/theme.dart';
@@ -47,25 +47,6 @@ class _RatesScreenState extends ConsumerState<RatesScreen> {
     }
   }
 
-  String? _amountError(String text) {
-    final s = Strings.of(context);
-    final f = Formats.of(context);
-    try {
-      f.parseMoney(text, _currency);
-      return null;
-    } on AmountProblem catch (problem) {
-      return switch (problem) {
-        AmountProblem.notNumber => s.amountNotNumber(f.integer(1500)),
-        AmountProblem.decimals => s.amountDecimals(
-          _currency,
-          Money(0, _currency).decimals,
-        ),
-        AmountProblem.notPositive => s.amountPositive,
-        AmountProblem.tooLarge => s.amountTooLarge(f.integer(999999999)),
-      };
-    }
-  }
-
   SavingField _amount({
     required GlobalKey key,
     required String label,
@@ -83,7 +64,7 @@ class _RatesScreenState extends ConsumerState<RatesScreen> {
       enabled: enabled,
       longest: 20,
       keyboard: const TextInputType.numberWithOptions(decimal: true),
-      check: _amountError,
+      check: (text) => amountError(context, text, _currency),
       save: (text) => save(text.isEmpty ? null : f.parseMoney(text, _currency)),
     );
   }
@@ -241,66 +222,5 @@ class _RatesScreenState extends ConsumerState<RatesScreen> {
     if (!RegExp(r'^\d+$').hasMatch(text)) return null;
     final value = int.parse(text);
     return value >= 1 && value <= most ? value : null;
-  }
-}
-
-/// Every currency, with a search. Returns the code that was picked.
-class CurrencyDialog extends StatefulWidget {
-  const CurrencyDialog({super.key});
-
-  @override
-  State<CurrencyDialog> createState() => _CurrencyDialogState();
-}
-
-class _CurrencyDialogState extends State<CurrencyDialog> {
-  String _typed = '';
-
-  @override
-  Widget build(BuildContext context) {
-    final s = Strings.of(context);
-    final rows = [
-      for (final MapEntry(key: code, value: (name, _)) in currencies.entries)
-        if (s.currencyRow(code, name) case final row
-            when row.toLowerCase().contains(_typed.trim().toLowerCase()))
-          (code, row),
-    ];
-    return TapishDialog(
-      title: s.currency,
-      actions: [
-        TapishButton(
-          label: s.goBack,
-          kind: ButtonKind.secondary,
-          onPressed: () => Navigator.pop(context),
-        ),
-      ],
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: TapishSpace.s2,
-        children: [
-          TapishField(
-            label: s.searchCurrencies,
-            hint: s.searchCurrencies,
-            showLabel: false,
-            icon: TapishIcons.search,
-            onChanged: (typed) => setState(() => _typed = typed),
-          ),
-          SizedBox(
-            height: 280,
-            child: rows.isEmpty
-                ? Align(
-                    alignment: AlignmentDirectional.topStart,
-                    child: Text(s.noCurrency, style: TapishType.body),
-                  )
-                : ListView.builder(
-                    itemCount: rows.length,
-                    itemBuilder: (context, i) => MenuRow(
-                      label: rows[i].$2,
-                      onPressed: () => Navigator.pop(context, rows[i].$1),
-                    ),
-                  ),
-          ),
-        ],
-      ),
-    );
   }
 }

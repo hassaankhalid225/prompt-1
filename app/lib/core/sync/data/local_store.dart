@@ -75,6 +75,14 @@ class LocalRecord {
   final bool waiting;
 }
 
+/// A change that has not been sent, with the title of the lead it is about.
+class WaitingChange {
+  const WaitingChange(this.entry, this.title);
+
+  final OutboxData entry;
+  final String title;
+}
+
 /// How much is still to be sent.
 class OutboxCount {
   const OutboxCount({required this.waiting, required this.problems});
@@ -145,6 +153,34 @@ class LocalStore extends _$LocalStore {
             ..orderBy([(entry) => OrderingTerm(expression: entry.seq)]))
           .watch();
 
+  /// How many changes have not been sent.
+  Future<int> countUnsent(String workspaceId) async => (await (select(
+    outbox,
+  )..where((entry) => entry.workspaceId.equals(workspaceId))).get()).length;
+
+  /// Everything not sent, with the title of the lead each change is about.
+  Stream<List<WaitingChange>> watchChanges(String workspaceId) =>
+      customSelect(
+        'select o.*, coalesce( '
+        r"json_extract(r.shown, '$.title'), "
+        r"json_extract(o.fields, '$.title'), "
+        r"(select json_extract(l.shown, '$.title') from records l "
+        "where l.kind = 'leads' and l.id = "
+        r"coalesce(json_extract(r.shown, '$.lead_id'), "
+        r"json_extract(o.fields, '$.lead_id')) "
+        "), '') as lead_title "
+        'from outbox o left join records r '
+        'on r.kind = o.kind and r.id = o.record_id '
+        'where o.workspace_id = ? order by o.seq',
+        variables: [Variable(workspaceId)],
+        readsFrom: {outbox, records},
+      ).watch().asyncMap(
+        (rows) async => [
+          for (final row in rows)
+            WaitingChange(await outbox.mapFromRow(row), row.read('lead_title')),
+        ],
+      );
+
   // Changing ---------------------------------------------------------------
 
   /// Makes a record on the device and returns its id.
@@ -182,7 +218,22 @@ class LocalStore extends _$LocalStore {
     // A record is not made as a deleted one: the deletion is its own change.
     final deletesNew =
         last?.change == ChangeKind.insert && fields.containsKey('deleted_at');
-    if (last != null && !last.sent && last.refusal == null && !deletesNew) {
+    if (last != null &&
+        last.change == ChangeKind.update &&
+        last.refusal == RefusalReason.valueNotAllowed &&
+        fields.keys.any(_decode(last.fields).containsKey)) {
+      // The person puts right what the server did not take. It goes again as
+      // one change, under a new key.
+      await _write(
+        last.seq,
+        _freshTry.copyWith(
+          fields: Value(jsonEncode({..._decode(last.fields), ...fields})),
+        ),
+      );
+    } else if (last != null &&
+        !last.sent &&
+        last.refusal == null &&
+        !deletesNew) {
       await (update(outbox)..where((e) => e.seq.equals(last.seq))).write(
         OutboxCompanion(
           fields: Value(jsonEncode({..._decode(last.fields), ...fields})),
@@ -207,23 +258,54 @@ class LocalStore extends _$LocalStore {
   Future<void> deleteRecord(SyncTable table, String id) =>
       updateRecord(table, id, {'deleted_at': _now().toUtc().toIso8601String()});
 
-  /// Drops a refused change for good, because the person chose to.
-  Future<void> discard(int seq) => transaction(() async {
+  /// Drops a change, because the person chose to. A new record takes with it
+  /// what belongs to it. Returns what [putBack] needs to undo this.
+  Future<List<OutboxData>> discard(int seq) => transaction(() async {
     final entry = await (select(
       outbox,
-    )..where((e) => e.seq.equals(seq))).getSingle();
+    )..where((e) => e.seq.equals(seq))).getSingleOrNull();
+    // It was sent in the meantime.
+    if (entry == null) return const [];
+    var dropped = [entry];
     if (entry.change == ChangeKind.insert) {
-      // Later edits of a record the server never took go with it.
-      await (delete(outbox)..where(
-            (e) =>
-                e.kind.equalsValue(entry.kind) &
-                e.recordId.equals(entry.recordId),
-          ))
-          .go();
-    } else {
-      await (delete(outbox)..where((e) => e.seq.equals(seq))).go();
+      final all = await (select(
+        outbox,
+      )..where((e) => e.workspaceId.equals(entry.workspaceId))).get();
+      final notes = {
+        for (final e in all)
+          if (e.kind == SyncTable.notes &&
+              e.change == ChangeKind.insert &&
+              _decode(e.fields)['lead_id'] == entry.recordId)
+            e.recordId,
+      };
+      dropped = [
+        for (final e in all)
+          if ((e.kind == entry.kind && e.recordId == entry.recordId) ||
+              (e.kind == SyncTable.notes && notes.contains(e.recordId)))
+            e,
+      ];
     }
-    await _show(entry.kind, entry.recordId, entry.workspaceId);
+    await (delete(
+      outbox,
+    )..where((e) => e.seq.isIn([for (final e in dropped) e.seq]))).go();
+    for (final e in dropped) {
+      await _show(e.kind, e.recordId, e.workspaceId);
+    }
+    return dropped;
+  });
+
+  Future<void> putBack(List<OutboxData> dropped) => transaction(() async {
+    for (final entry in dropped) {
+      await into(outbox).insert(entry);
+      await _show(entry.kind, entry.recordId, entry.workspaceId);
+    }
+  });
+
+  /// Removes everything, at sign-out.
+  Future<void> wipe() => transaction(() async {
+    await delete(outbox).go();
+    await delete(records).go();
+    await delete(positions).go();
   });
 
   /// Sends a refused change again. The server remembers its answer to the old
@@ -233,14 +315,7 @@ class LocalStore extends _$LocalStore {
       outbox,
     )..where((e) => e.seq.equals(seq))).getSingle();
     if (entry.refusal == null) return;
-    await (update(outbox)..where((e) => e.seq.equals(seq))).write(
-      OutboxCompanion(
-        key: Value(_uuid.v4()),
-        sent: const Value(false),
-        tries: const Value(0),
-        refusal: const Value(null),
-      ),
-    );
+    await _write(seq, _freshTry);
     await _show(entry.kind, entry.recordId, entry.workspaceId);
   });
 
@@ -387,6 +462,16 @@ class LocalStore extends _$LocalStore {
   Selectable<Record> _record(SyncTable table, String id) =>
       select(records)
         ..where((r) => r.kind.equalsValue(table) & r.id.equals(id));
+
+  Future<void> _write(int seq, OutboxCompanion fields) =>
+      (update(outbox)..where((e) => e.seq.equals(seq))).write(fields);
+
+  static OutboxCompanion get _freshTry => OutboxCompanion(
+    key: Value(_uuid.v4()),
+    sent: const Value(false),
+    tries: const Value(0),
+    refusal: const Value(null),
+  );
 
   Future<void> _enqueue(
     String workspaceId,

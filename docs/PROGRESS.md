@@ -34,7 +34,7 @@ to 44. Every document is being brought into line with it.
   checked). `docs/01_IDEAS.md`, with a note on the change of direction.
 - Research for market, users, integrations, payments, stack, backend, hosting and design is
   finished and fact-checked. Raw output and fact-checks are in `docs/research/raw/`.
-- Decisions 1 to 73 recorded in `docs/DECISIONS.md`.
+- Decisions 1 to 77 recorded in `docs/DECISIONS.md`.
 - Technical spikes run in a scratch folder (not in the repository): the planned package set
   resolves, generates code, passes analysis, builds for web with WebAssembly and builds an
   Android debug APK; the web build ran with cross-origin isolation in headless Chromium; a
@@ -72,23 +72,32 @@ emulator). Not tested: iOS, a real phone.
    - Migration 1: accounts, workspaces, roles, trial, onboarding, goals, profile, history.
    - Migration 2: leads, notes, conflicts, `push_changes` and `pull_changes`.
    - In the app: the device database and the sync engine (`lib/core/sync`), tested against a
-     server in memory and against the real database functions. Not connected to any screen.
+     server in memory and against the real database functions.
    - Sign-in by email: create an account, code, link, password, reset, sign out
      (`lib/features/auth`). With no keys the app has the demo only;
      `--dart-define=SAMPLE_ACCOUNTS=true` gives sign-in without a server.
    - The workspace made at the first sign-in with its 21-day trial, and setup steps ONB-01 to
      ONB-03 (`lib/features/workspace`, `lib/features/onboarding`), checked in a browser on the
-     local Supabase. After setup a small account screen opens; real leads come next. The
-     person's formats do not follow their region yet (SET-14).
+     local Supabase. After setup the leads open. The person's
+     formats do not follow their region yet (SET-14).
+   - Real leads and notes that work offline (`lib/features/my_leads`): list, search, add, edit,
+     stage, delete with undo. Sync with Supabase (`lib/features/sync`): SYNC-01, SYNC-02 without
+     storage and conflicts, SYNC-03, and the choices of SYNC-07 on the rows of SYNC-02. Checked
+     in a browser on the local Supabase: written offline, sent when back online, seen on a
+     second device, opened while the server was away.
+   - Of CAP-03 not built yet: "How do you know them?", Fixed or Hourly, skills, country, tags,
+     the duplicate check. They come with scoring in Phase 3.
    - Checked on a local Supabase (`supabase start`, settings in `supabase/config.jsonc`):
      both migrations, the web API as a signed-out, signed-in and foreign person, and the
      whole email sign-in in a browser with real emails in the local mailbox. That browser
      run was done by hand; CI does not repeat it yet.
    - Not yet: a hosted Supabase project; sign-in on Android against a server; Google and
-     Apple; two-step verification; the device database in a browser or on Android.
+     Apple; two-step verification; the device database on Android (the emulator in CI runs the demo
+     only).
 
-   Next, in this order: the Supabase sync server; adding and editing
-   a lead and a note offline; the sync screens SYNC-01 to SYNC-07; then the screens that decision 60 moved to Phase 2.
+   Next, in this order: conflict notices (SYNC-04), changes pushed by the
+   server while the app is open, first sync (SYNC-05), web notices (SYNC-06) and the "Leave
+   site?" warning; then the screens that decision 60 moved to Phase 2.
 
 Open: choose a daily exchange-rate feed in Phase 3 (a fixed table is used until then).
 

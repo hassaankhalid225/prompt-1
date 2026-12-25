@@ -158,6 +158,13 @@ class Formats {
     };
   }
 
+  static const List<String> weekdays = [
+    'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun', //
+  ];
+
+  /// "Dec 2026".
+  String month(DateTime d) => '${_months[d.month - 1]} ${d.year}';
+
   String time(DateTime d) {
     final minute = '${d.minute}'.padLeft(2, '0');
     if (clock24) return '${'${d.hour}'.padLeft(2, '0')}:$minute';

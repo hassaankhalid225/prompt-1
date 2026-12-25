@@ -4,10 +4,10 @@ import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tapish/core/sync/data/local_store.dart';
+import 'package:tapish/core/sync/data/memory_sync.dart';
 import 'package:tapish/core/sync/data/sync_engine.dart';
 import 'package:tapish/core/sync/domain/sync_server.dart';
 
-import 'memory_server.dart';
 import 'sync_rules.dart';
 
 void main() {

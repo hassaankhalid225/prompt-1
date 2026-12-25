@@ -5,28 +5,29 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:tapish/core/server/supabase_rows.dart';
+import 'package:tapish/core/sync/data/supabase_sync.dart';
 import 'package:tapish/core/sync/domain/sync_server.dart';
 
 /// The library's client over a server that gives fixed answers.
 void main() {
   late http.Request sent;
 
-  SupabaseRows server(Object? body, [int status = 200]) => SupabaseRows(
-    SupabaseClient(
-      'http://server',
-      'key',
-      authOptions: const AuthClientOptions(autoRefreshToken: false),
-      httpClient: MockClient((request) async {
-        sent = request;
-        return http.Response(
-          jsonEncode(body),
-          status,
-          request: request,
-          headers: {'content-type': 'application/json; charset=utf-8'},
-        );
-      }),
-    ),
+  SupabaseClient client(Object? body, [int status = 200]) => SupabaseClient(
+    'http://server',
+    'key',
+    authOptions: const AuthClientOptions(autoRefreshToken: false),
+    httpClient: MockClient((request) async {
+      sent = request;
+      return http.Response(
+        jsonEncode(body),
+        status,
+        request: request,
+        headers: {'content-type': 'application/json; charset=utf-8'},
+      );
+    }),
   );
+  SupabaseRows server(Object? body, [int status = 200]) =>
+      SupabaseRows(client(body, status));
 
   test('reads, adds and changes rows', () async {
     final rows = await server([
@@ -72,6 +73,26 @@ void main() {
         reason: code,
       );
     }
+  });
+
+  test('sync calls the two functions and reads their answers', () async {
+    SupabaseSync sync(Object body) => SupabaseSync(client(body));
+    final page = await sync({
+      'until': 7,
+      'rows': [
+        {'id': 'a'},
+      ],
+      'more': false,
+    }).pull('w', SyncTable.notes, const PullPosition(since: 3));
+    expect((page.until, page.rows.single['id'], page.more), (7, 'a', false));
+    expect(sent.url.path, '/rest/v1/rpc/pull_changes');
+    expect(jsonDecode(sent.body), containsPair('table_name', 'notes'));
+
+    final answers = await sync([
+      {'key': 'k', 'status': 'refused', 'reason': 'record_deleted'},
+    ]).push(const []);
+    expect(answers.single.refusal, RefusalReason.recordDeleted);
+    expect(sent.url.path, '/rest/v1/rpc/push_changes');
   });
 
   test('no network is not an error of the server', () async {

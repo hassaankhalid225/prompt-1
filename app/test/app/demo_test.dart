@@ -244,13 +244,15 @@ void main() {
     semantics.dispose();
   });
 
-  test('only the two server files can reach the network', () {
+  test('only the server files can reach the network', () {
     final network = RegExp(
       'HttpClient|package:http|dart:html|WebSocket|package:dio|package:supabase',
     );
     const allowed = {
       'lib/features/auth/data/supabase_auth.dart',
       'lib/core/server/supabase_rows.dart',
+      'lib/core/server/supabase_call.dart',
+      'lib/core/sync/data/supabase_sync.dart',
       // Opens the project once, when the build has its address.
       'lib/main.dart',
     };

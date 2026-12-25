@@ -104,7 +104,8 @@ void main() {
     await type(tester, 'What is it called?', 'Local meetups');
     await press(tester, 'Continue');
 
-    expect(pathOf(app), '/settings/account');
+    expect(pathOf(app), '/leads');
+    await tap(tester, find.text('Account'));
     expect(now(app).origins, ['upwork', 'other', 'Local meetups']);
     expect(find.textContaining('Pro trial. 21 days left.'), findsOne);
     expect(find.text('Finish setting up'), findsNothing);
@@ -112,7 +113,7 @@ void main() {
     // Everything is on the server: another device sees the same.
     await tester.pumpWidget(const SizedBox());
     final other = await open(tester);
-    expect(pathOf(other), '/settings/account');
+    expect(pathOf(other), '/leads');
     expect(now(other).name, 'Ana Silva');
     expect(now(other).all(FactKind.skill), hasLength(4));
     expect(rows.tables['workspaces'], hasLength(1));
@@ -137,7 +138,8 @@ void main() {
     final later = await open(tester);
     expect(pathOf(later), '/onboarding/rates');
     await press(tester, 'Skip setup');
-    expect(pathOf(later), '/settings/account');
+    expect(pathOf(later), '/leads');
+    await tap(tester, find.text('Account'));
     await press(tester, 'Finish setting up');
     expect(pathOf(later), '/onboarding/skills');
     expect(find.text('Juggler'), findsOne);

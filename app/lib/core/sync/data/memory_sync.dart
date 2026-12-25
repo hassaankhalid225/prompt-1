@@ -2,8 +2,9 @@ import 'dart:convert';
 
 import 'package:tapish/core/sync/domain/sync_server.dart';
 
-/// What the server holds, for several people. Follows the same rules as
-/// supabase/migrations; test/sync/sync_rules.dart is run against both.
+/// What the server holds, for several people: for tests, and for a build with
+/// sample accounts. Follows the same rules as supabase/migrations;
+/// test/sync/sync_rules.dart is run against both.
 class MemoryBackend {
   final Map<SyncTable, Map<String, Map<String, Object?>>> tables = {
     for (final table in SyncTable.values) table: {},
@@ -81,6 +82,8 @@ class MemoryServer implements SyncServer {
     }
     final record = <String, Object?>{
       'deleted_at': null,
+      'created_at': DateTime.now().toUtc().toIso8601String(),
+      'created_by': person,
       ...?present,
       ...change.fields,
       'id': change.recordId,

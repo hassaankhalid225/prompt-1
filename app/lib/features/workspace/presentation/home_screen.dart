@@ -9,7 +9,7 @@ import 'package:tapish/features/workspace/presentation/workspace_controller.dart
 import 'package:tapish/l10n/gen/app_localizations.dart';
 
 /// Opens the workspace after signing in and goes to the setup step the person
-/// has reached, or to their account.
+/// has reached, or to their leads.
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
@@ -21,7 +21,7 @@ class HomeScreen extends ConsumerWidget {
       final step = value.openStep;
       SchedulerBinding.instance.addPostFrameCallback((_) {
         if (!context.mounted) return;
-        context.go(step == null ? Routes.account : Routes.setup(step));
+        context.go(step == null ? Routes.myLeads : Routes.setup(step));
       });
     }
     return Scaffold(

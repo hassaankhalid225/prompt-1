@@ -55,7 +55,9 @@ void main() {
     await tester.pumpAndSettle();
     expect(pathOf(app), '/onboarding/skills');
     await press(tester, 'Skip setup');
-    expect(pathOf(app), '/settings/account');
+    expect(pathOf(app), '/leads');
+    await tester.tap(find.text('Account'));
+    await tester.pumpAndSettle();
     expect(find.text('You are signed in as ana@example.com.'), findsOne);
     await press(tester, 'Sign out');
     expect(pathOf(app), '/sign-in');
@@ -63,7 +65,7 @@ void main() {
     await tester.enterText(field('Email'), 'ana@example.com');
     await tester.enterText(field('Password'), 'a long password');
     await press(tester, 'Sign in');
-    expect(pathOf(app), '/settings/account');
+    expect(pathOf(app), '/leads');
   });
 
   testWidgets('fields say what is wrong and take the focus', (tester) async {

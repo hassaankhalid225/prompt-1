@@ -2,6 +2,9 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:drift/drift.dart'
+    show DatabaseConnection, QueryExecutor, driftRuntimeOptions;
+import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -12,10 +15,13 @@ import 'package:tapish/core/network/online.dart';
 import 'package:tapish/core/router/router.dart';
 import 'package:tapish/core/server/memory_rows.dart';
 import 'package:tapish/core/server/row_server.dart';
+import 'package:tapish/core/sync/data/memory_sync.dart';
+import 'package:tapish/core/sync/domain/sync_server.dart';
 import 'package:tapish/features/auth/domain/auth_service.dart';
 import 'package:tapish/features/auth/presentation/auth_controller.dart';
 import 'package:tapish/features/demo/data/demo_providers.dart';
 import 'package:tapish/features/demo/domain/workspace.dart';
+import 'package:tapish/features/sync/presentation/device.dart';
 import 'package:tapish/features/workspace/presentation/workspace_controller.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
 
@@ -43,7 +49,11 @@ Future<ProviderContainer> openApp(
   AuthService? auth,
   Stream<bool>? online,
   RowServer? rows,
+  SyncServer? sync,
+  QueryExecutor? database,
 }) async {
+  // Each opening of the app has its own database.
+  driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
   setWindow(tester, width, height);
   tester.platformDispatcher
     ..textScaleFactorTestValue = textScale
@@ -65,6 +75,15 @@ Future<ProviderContainer> openApp(
       ),
       devicePlaceProvider.overrideWith(
         (ref) => (timeZone: 'Asia/Karachi', country: 'PK'),
+      ),
+      syncServerProvider.overrideWithValue(
+        sync ?? MemoryBackend().signIn('sample'),
+      ),
+      openDatabaseProvider.overrideWithValue(
+        (_) => DatabaseConnection(
+          database ?? NativeDatabase.memory(),
+          closeStreamsSynchronously: true,
+        ),
       ),
       onlineProvider.overrideWith((ref) => online ?? Stream.value(true)),
     ],
