@@ -9,8 +9,8 @@ Read this file and `CLAUDE.md` at the start of every session, then continue from
 | Phase | Work | Status |
 |---|---|---|
 | 0 | Ideas, market, users, PRD, integrations, design direction | Done; gate passed 2026-12-25 |
-| 1 | Repository, CI, architecture, design system, app shell, Demo Mode | In progress |
-| 2 | Auth, workspaces, onboarding, database, offline sync | Not started |
+| 1 | Repository, CI, architecture, design system, app shell, Demo Mode | Done; gate passed 2026-12-25 |
+| 2 | Auth, workspaces, onboarding, database, offline sync | In progress |
 | 3 | Lead capture, inbox, scoring, proposal studio | Not started |
 | 4 | CRM, follow-ups, automation, calendar, email | Not started |
 | 5 | Contracts, projects, invoices, client portal | Not started |
@@ -64,8 +64,11 @@ to 44. Every document is being brought into line with it.
 
 ## Next
 
-1. Close the Phase 1 gate: the Android job of CI must be green.
-2. Phase 2, in this order: database schema with row-level security and cross-workspace
+Phase 1 gate: CI run 51712992508 green (67 tests, web build, Android release build, and the
+journey from Welcome to a lead, back and to the last pipeline stage on an Android 16
+emulator). Not tested: iOS, a real phone.
+
+1. Phase 2, in this order: database schema with row-level security and cross-workspace
    tests; local store (Drift) and sync queue; accounts and sign-in; workspaces and trial;
    onboarding steps 1 to 3; then the screens that decision 60 moved to Phase 2.
 
