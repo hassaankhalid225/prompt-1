@@ -2,9 +2,9 @@ name: App
 
 on:
   push:
-    paths: [app/**, docs/design/reference/**, .github/**]
+    paths: [app/**, packages/**, docs/design/reference/**, .github/**]
   pull_request:
-    paths: [app/**, docs/design/reference/**, .github/**]
+    paths: [app/**, packages/**, docs/design/reference/**, .github/**]
 
 permissions:
   contents: read
@@ -25,6 +25,14 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: ./.github/actions/flutter
+      - name: Lead engine
+        working-directory: packages/lead_engine
+        run: |
+          dart pub get
+          dart format --output none --set-exit-if-changed .
+          dart analyze --fatal-infos
+          dart test
+          python3 tool/make_score_cases.py | cmp - test/score_cases.json
       - name: Generated files are up to date
         run: |
           dart run tool/generate_design.dart
