@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-label="Tapish">
+  <!-- The warming T. The crossbar is a line that grows heavier toward its end,
+       and its last third is ember. Stem and the cool part of the bar take the
+       current text colour. -->
+  <path fill="currentColor" d="M3 8.600 15.200 5.482V10H3zM10.400 10h3.200v10.500h-3.200z"/>
+  <path class="brand-ember" fill="#E2540A" d="M15.200 5.482 21 4V10h-5.800z"/>
+</svg>

@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tapish reference: phone</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+/* ==========================================================================
+   phone.html: page layout only.
+   Every component comes from components.css (the phone parts are its
+   section 23) and the text scale from tokens.css (section 4). What is left
+   here is the board page, the arrangement of each screen, and four small
+   additions the system does not have yet; each is marked "Not in the system"
+   and listed in the builder's report. Every value is a token or a calc() of
+   tokens, except two container-query thresholds: 20em (in em so that it
+   follows the text size) and 360px (--layout-breakpoint-compact, which a
+   container query cannot read).
+   ========================================================================== */
+
+/* ---- The board page itself ---- */
+body { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-12); padding: var(--space-12); background: var(--color-desk); }
+.board-item { display: grid; row-gap: var(--space-3); margin: 0; }
+.board-cap { max-inline-size: var(--layout-phone-width); min-block-size: calc(var(--type-body-sm-line) * 4); color: var(--color-ink-2); }
+.board-cap b { color: var(--color-ink); }
+/* A still picture cannot scroll: a frame sets --scroll-y to show a scrolled state. */
+.screen-body { margin-block-start: calc(-1 * var(--scroll-y, 0px)); }
+
+/* ==========================================================================
+   1. Focus is never under a floating bar (PRD COMMON-AC-02)
+   Not in the system. The scroll area keeps the space the bar covers, plus a
+   gap, as scroll padding, so a row that takes focus is scrolled to rest above
+   the bar. Flutter: the scroll view's bottom padding and the inset used by
+   Scrollable.ensureVisible are both the bar height plus its distance from
+   the edge plus this gap.
+   ========================================================================== */
+.phone { --bar-clear: calc(var(--layout-nav-bar-height) + var(--space-5) + var(--space-3)); }
+.phone.has-action-bar { --bar-clear: calc(var(--space-24) + var(--space-12)); }
+.screen { scroll-padding-block-end: var(--bar-clear); }
+
+/* ==========================================================================
+   2. Today
+   ========================================================================== */
+.hello { padding-block: var(--space-1) var(--space-3); }
+.tally { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-3); margin-block-start: var(--space-1); color: var(--color-ink-2); }
+
+.section { margin-block-start: var(--space-4); }
+.section-head { display: flex; align-items: center; gap: var(--space-2); min-block-size: var(--size-control-md); }
+.section-note { margin-inline-start: auto; font-size: var(--type-caption-size); line-height: var(--type-caption-line); font-weight: var(--type-caption-weight); color: var(--color-ink-3); }
+.section-link { margin-inline-start: auto; margin-inline-end: calc(-1 * var(--space-3)); }
+/* The approvals stack: the open card is raised, the rest lie flat under it. */
+.stack { display: grid; row-gap: var(--space-3); margin-block-start: var(--space-1); }
+/* Due today runs edge to edge inside a padded screen. */
+.screen:not(.screen-flush) .due-list { margin-inline: calc(-1 * var(--layout-page-margin-phone)); }
+.screen:not(.screen-flush) .due-list .due-amount { font-weight: 600; }
+
+/* ==========================================================================
+   3. Leads
+   ========================================================================== */
+/* Search and the band filter scroll away with the list; only the app bar stays. */
+.leads-tools { display: grid; row-gap: var(--space-2); padding-block-start: var(--space-1); padding-inline: var(--layout-page-margin-phone); }
+/* A title on two lines breaks into even lines, not one long line and a stray word. */
+.phone .lead-title, .phone .approval-title { text-wrap: balance; }
+.nb { white-space: nowrap; }
+
+/* Not in the system: under 360 wide the filter cells take the smallest
+   padding, so two labels never touch. */
+@container phone (inline-size < 360px) {
+  .band-filter-wrap .band-filter-item { padding-inline: var(--space-1); }
+  .band-filter-wrap .band-filter-label { gap: var(--space-half); }
+}
+
+/* Not in the system: large text. When the screen is narrower than 20 em of
+   body text (390 px at 200%), a lead row becomes one column (score first,
+   then title, meta and reasons), the short actions wrap, and an icon inside a
+   large button grows with its label. */
+@container phone (inline-size < 20em) {
+  .lead-row { grid-template-columns: minmax(0, 1fr); }
+  .lead-row > .score { grid-column: 1; grid-row: 1; justify-self: start; display: flex; align-items: baseline; column-gap: var(--space-2); margin-block-end: var(--space-1); }
+  .lead-row.is-unread::before { inset-block-start: calc(var(--space-3) + (var(--type-numeral-md-line) - var(--size-dot-sm)) / 2); }
+  .actions-stack .actions-row { display: flex; flex-wrap: wrap; }
+  .actions-stack .actions-row > .btn { flex: 1 1 auto; padding-inline: var(--space-2); }
+  .btn-lg { white-space: normal; text-align: start; }
+  .btn-lg .icon { flex: none; inline-size: calc(var(--size-icon-md) * var(--text-scale)); block-size: calc(var(--size-icon-md) * var(--text-scale)); }
+}
+
+/* Not in the system: the large label. The five labels of the bar stay at
+   12 px so that they fit in one row; a long press on a place shows its icon
+   and name at the user's text size (iOS Large Content Viewer, Android
+   tooltip). The semantic label is always the full name. */
+.large-label { position: absolute; z-index: var(--z-tooltip); inset-inline: 0; inset-block-end: calc(var(--space-5) + var(--layout-nav-bar-height) + var(--space-3)); display: grid; justify-content: center; pointer-events: none; }
+.large-label .tooltip { display: grid; justify-items: center; row-gap: var(--space-2); padding: var(--space-4) var(--space-6); border-radius: var(--radius-lg); font-size: var(--type-title-sm-size); line-height: var(--type-title-sm-line); font-weight: 600; box-shadow: var(--elevation-1); }
+.large-label .icon { inline-size: calc(var(--size-icon-lg) * var(--text-scale)); block-size: calc(var(--size-icon-lg) * var(--text-scale)); }
+
+/* ==========================================================================
+   4. Lead detail
+   ========================================================================== */
+.detail-bar { flex-wrap: nowrap; }
+.detail-source { flex: 1; min-inline-size: 0; display: flex; align-items: center; gap: var(--space-2); font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-line); color: var(--color-ink-2); }
+.detail-source .icon { color: var(--color-ink-3); }
+.detail { display: grid; row-gap: var(--space-4); padding-block-start: var(--space-1); padding-block-end: var(--bar-clear); }
+.detail .ledger { --ledger-label: calc(var(--space-24) + var(--space-2)); }
+/* A label on two lines must not push the one-line labels down. */
+.detail .step { align-content: start; }
+</style>
+</head>
+<body>
+
+<figure class="board-item">
+  <figcaption class="board-cap t-body-sm"><b>today-light</b> · 390 × 844 · Paper. Today at the top of the page. Autopilot is Assisted: three things wait for one tap, the first is open.</figcaption>
+  <section class="phone" data-frame="today-light" data-theme="light" style="inline-size:390px;block-size:844px" aria-label="Today">
+    <div class="status-bar" aria-hidden="true"><span>9:41</span><span class="status-icons"><i class="icon icon-sys-signal"></i><i class="icon icon-sys-wifi"></i><i class="icon icon-sys-battery"></i></span></div>
+    <header class="app-bar">
+      <button class="workspace" aria-label="Markovic Studio, Pro. Switch workspace"><span class="monogram">M</span><span class="workspace-text"><span class="workspace-name">Markovic Studio</span><span class="workspace-meta">Pro</span></span><i class="icon icon-switcher"></i></button>
+      <div class="app-bar-end"><button class="icon-btn" aria-label="Search"><i class="icon icon-search"></i></button><button class="icon-btn" aria-label="Notifications"><i class="icon icon-bell"></i></button></div>
+    </header>
+    <main class="screen" data-scroll>
+      <div class="screen-body">
+        <div class="hello">
+          <h1 class="t-title">Good morning, Lena</h1>
+          <p class="tally" aria-label="4 leads today: 2 hot, 1 warm, 1 mild"><span>4 leads today</span><span class="heat-word" data-heat="hot"><i class="glyph heat-glyph"></i>2 hot</span><span class="heat-word" data-heat="warm"><i class="glyph heat-glyph"></i>1 warm</span><span class="heat-word" data-heat="mild"><i class="glyph heat-glyph"></i>1 mild</span></p>
+        </div>
+
+        <div class="autopilot" data-level="assisted">
+          <span class="autopilot-pips" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="autopilot-text"><span class="autopilot-label">Autopilot</span><span class="autopilot-level">Assisted</span></span>
+          <button class="btn btn-secondary btn-sm" aria-label="Pause Autopilot"><i class="glyph glyph-pause"></i>Pause</button>
+          <p class="autopilot-note">Prepares the next step for every lead. You send each one.</p>
+        </div>
+
+        <section class="section" aria-labelledby="today-light-h-approvals">
+          <div class="section-head"><h2 class="t-heading" id="today-light-h-approvals">Approvals</h2><span class="badge" aria-label="3 waiting">3</span><span class="section-note">Prepared for you. One tap each.</span></div>
+          <div class="stack">
+            <article class="card card-raised approval" aria-expanded="true">
+              <header class="approval-head"><span class="approval-kind"><i class="icon icon-proposals"></i>Proposal draft</span><span class="ai-mark">Written by AI</span></header>
+              <h3 class="approval-title">Speed up a Shopify store (Core Web Vitals)</h3>
+              <p class="approval-for">For <b>Daniel</b> · shared job post from a marketplace</p>
+              <p class="approval-why"><span class="t-overline">Why</span><span>Scored 91. Your rule: a draft for every hot lead.</span></p>
+              <div class="approval-preview"><span class="preview-meta">Written from your profile · opening lines</span><span class="clamp-2">Hi Daniel, you want your Shopify store to pass <span class="claim">Core Web Vitals</span>.<sup class="cite">1</sup> I did this for another store last year: <span class="claim">LCP went from 5.9 s to 1.8 s</span>.<sup class="cite">2</sup> I can <span class="claim">start this week</span><sup class="cite">3</sup> and would finish in about two weeks.</span></div>
+              <p class="approval-note"><i class="icon icon-lock"></i><span><b>You submit it yourself on the marketplace.</b></span></p>
+              <div class="actions-stack">
+                <button class="btn btn-primary btn-lg btn-block"><i class="icon icon-copy"></i>Copy and open the post</button>
+                <div class="actions-row"><button class="btn btn-secondary">Edit</button><button class="btn btn-ghost">Skip</button></div>
+              </div>
+            </article>
+            <article class="card approval is-collapsed" role="button" tabindex="0" aria-expanded="false">
+              <header class="approval-head"><span class="approval-kind"><i class="icon icon-mail"></i>Reply draft</span><span class="ai-mark">Written by AI</span></header>
+              <div class="approval-open"><h3 class="approval-title">Reply to Sofia Brandt</h3><i class="icon icon-chevron-down"></i></div>
+            </article>
+            <article class="card approval is-collapsed" role="button" tabindex="0" aria-expanded="false">
+              <header class="approval-head"><span class="approval-kind"><i class="icon icon-contracts"></i>Contract</span><span class="template-mark">From your template</span></header>
+              <div class="approval-open"><h3 class="approval-title">Contract for Harbor Coffee Co.</h3><i class="icon icon-chevron-down"></i></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="today-light-h-done">
+          <div class="section-head"><h2 class="t-heading" id="today-light-h-done">Done for you</h2><a class="btn btn-ghost btn-sm section-link" href="#log" aria-label="Done for you: see all 5 from today">All 5 today<i class="glyph glyph-chevron-end"></i></a></div>
+          <ul class="done-list done-brief">
+            <li class="done-row"><i class="glyph glyph-check done-mark"></i><p class="done-what">Read and scored 6 new leads<span class="done-rule"><span class="tnum">09:29</span> · Always on · 4 today, 2 yesterday</span></p></li>
+            <li class="done-row"><i class="glyph glyph-check done-mark"></i><p class="done-what">Prepared a reply to Sofia Brandt<span class="done-rule"><span class="tnum">08:44</span> · New enquiry · waits in Approvals</span></p></li>
+            <li class="done-row"><i class="glyph glyph-check done-mark"></i><p class="done-what">Stopped follow-ups<span class="done-rule"><span class="tnum">08:10</span> · Always on · Harbor Coffee Co. replied</span></p><button class="btn btn-ghost btn-sm" aria-label="Undo: resume follow-ups for Harbor Coffee Co."><i class="glyph glyph-undo"></i>Undo</button></li>
+          </ul>
+        </section>
+
+        <section class="section" aria-labelledby="today-light-h-due">
+          <div class="section-head"><h2 class="t-heading" id="today-light-h-due">Due today</h2></div>
+          <div class="due-list">
+            <article class="lead-row" data-heat="hot" style="--score:88" tabindex="0" aria-label="Follow-up due today: Online store redesign, Atelier Nord. Score 88, Hot.">
+              <h3 class="lead-title">Online store redesign</h3>
+              <p class="lead-meta"><i class="icon icon-calendar"></i><span>Follow-up due today</span><span>Atelier Nord, Oslo</span></p>
+              <div class="score score-md"><span class="score-num">88</span><span class="heat-word"><i class="glyph heat-glyph"></i>Hot</span></div>
+              <div class="lead-foot"><span class="stage-tag" data-stage="proposal-sent">Proposal sent</span><b class="tnum due-amount">EUR 6,200 fixed</b></div>
+              <span class="score-line"></span>
+            </article>
+            <a class="due-row" href="#inv-0039" aria-label="Invoice INV-0039, Meridian Realty, overdue since today">
+              <span class="due-body"><span class="lead-title">INV-0039 · Meridian Realty</span><span class="lead-meta"><i class="icon icon-receipt"></i><span>Listings page rebuild</span></span><span class="lead-foot"><span class="flag">Overdue</span><span class="due-since">since today</span></span></span>
+              <i class="icon icon-chevron-end"></i>
+            </a>
+          </div>
+          <p class="list-end">Nothing else is due today.</p>
+        </section>
+      </div>
+    </main>
+    <div class="dock">
+      <nav class="nav-bar glass is-static" aria-label="Main">
+        <a class="nav-item" href="#today" aria-current="page"><i class="icon icon-today"></i>Today<span class="badge" aria-label="3 approvals waiting">3</span></a>
+        <a class="nav-item" href="#leads"><i class="icon icon-leads"></i>Leads</a>
+        <a class="nav-item" href="#pipeline"><i class="icon icon-pipeline"></i>Pipeline</a>
+        <a class="nav-item" href="#money"><i class="icon icon-money"></i>Money</a>
+        <a class="nav-item" href="#more"><i class="icon icon-more"></i>More</a>
+      </nav>
+      <button class="capture" aria-label="Add a lead"><i class="icon icon-lg icon-plus"></i></button>
+    </div>
+    <span class="home-indicator" aria-hidden="true"></span>
+  </section>
+</figure>
+
+<figure class="board-item">
+  <figcaption class="board-cap t-body-sm"><b>today-dark</b> · 390 × 844 · Coal. The same screen, scrolled to the end. The Autopilot card has left the screen, so its compact form sits in the bar.</figcaption>
+  <section class="phone" data-frame="today-dark" data-theme="dark" style="inline-size:390px;block-size:844px" aria-label="Today">
+    <div class="status-bar" aria-hidden="true"><span>9:41</span><span class="status-icons"><i class="icon icon-sys-signal"></i><i class="icon icon-sys-wifi"></i><i class="icon icon-sys-battery"></i></span></div>
+    <header class="app-bar is-scrolled">
+      <button class="workspace" aria-label="Markovic Studio. Switch workspace"><span class="monogram">M</span><i class="icon icon-switcher"></i></button>
+      <div class="app-bar-end"><button class="autopilot-compact" data-level="assisted" aria-label="Autopilot: Assisted. Tap to pause or change"><span class="autopilot-pips" aria-hidden="true"><i></i><i></i><i></i></span>Assisted</button><button class="icon-btn" aria-label="Search"><i class="icon icon-search"></i></button><button class="icon-btn" aria-label="Notifications"><i class="icon icon-bell"></i></button></div>
+    </header>
+    <main class="screen" data-scroll>
+      <div class="screen-body" style="--scroll-y:757px">
+        <div class="hello">
+          <h1 class="t-title">Good morning, Lena</h1>
+          <p class="tally" aria-label="4 leads today: 2 hot, 1 warm, 1 mild"><span>4 leads today</span><span class="heat-word" data-heat="hot"><i class="glyph heat-glyph"></i>2 hot</span><span class="heat-word" data-heat="warm"><i class="glyph heat-glyph"></i>1 warm</span><span class="heat-word" data-heat="mild"><i class="glyph heat-glyph"></i>1 mild</span></p>
+        </div>
+
+        <div class="autopilot" data-level="assisted">
+          <span class="autopilot-pips" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="autopilot-text"><span class="autopilot-label">Autopilot</span><span class="autopilot-level">Assisted</span></span>
+          <button class="btn btn-secondary btn-sm" aria-label="Pause Autopilot"><i class="glyph glyph-pause"></i>Pause</button>
+          <p class="autopilot-note">Prepares the next step for every lead. You send each one.</p>
+        </div>
+
+        <section class="section" aria-labelledby="today-dark-h-approvals">
+          <div class="section-head"><h2 class="t-heading" id="today-dark-h-approvals">Approvals</h2><span class="badge" aria-label="3 waiting">3</span><span class="section-note">Prepared for you. One tap each.</span></div>
+          <div class="stack">
+            <article class="card card-raised approval" aria-expanded="true">
+              <header class="approval-head"><span class="approval-kind"><i class="icon icon-proposals"></i>Proposal draft</span><span class="ai-mark">Written by AI</span></header>
+              <h3 class="approval-title">Speed up a Shopify store (Core Web Vitals)</h3>
+              <p class="approval-for">For <b>Daniel</b> · shared job post from a marketplace</p>
+              <p class="approval-why"><span class="t-overline">Why</span><span>Scored 91. Your rule: a draft for every hot lead.</span></p>
+              <div class="approval-preview"><span class="preview-meta">Written from your profile · opening lines</span><span class="clamp-2">Hi Daniel, you want your Shopify store to pass <span class="claim">Core Web Vitals</span>.<sup class="cite">1</sup> I did this for another store last year: <span class="claim">LCP went from 5.9 s to 1.8 s</span>.<sup class="cite">2</sup> I can <span class="claim">start this week</span><sup class="cite">3</sup> and would finish in about two weeks.</span></div>
+              <p class="approval-note"><i class="icon icon-lock"></i><span><b>You submit it yourself on the marketplace.</b></span></p>
+              <div class="actions-stack">
+                <button class="btn btn-primary btn-lg btn-block"><i class="icon icon-copy"></i>Copy and open the post</button>
+                <div class="actions-row"><button class="btn btn-secondary">Edit</button><button class="btn btn-ghost">Skip</button></div>
+              </div>
+            </article>
+            <article class="card approval is-collapsed" role="button" tabindex="0" aria-expanded="false">
+              <header class="approval-head"><span class="approval-kind"><i class="icon icon-mail"></i>Reply draft</span><span class="ai-mark">Written by AI</span></header>
+              <div class="approval-open"><h3 class="approval-title">Reply to Sofia Brandt</h3><i class="icon icon-chevron-down"></i></div>
+            </article>
+            <article class="card approval is-collapsed" role="button" tabindex="0" aria-expanded="false">
+              <header class="approval-head"><span class="approval-kind"><i class="icon icon-contracts"></i>Contract</span><span class="template-mark">From your template</span></header>
+              <div class="approval-open"><h3 class="approval-title">Contract for Harbor Coffee Co.</h3><i class="icon icon-chevron-down"></i></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="today-dark-h-done">
+          <div class="section-head"><h2 class="t-heading" id="today-dark-h-done">Done for you</h2><a class="btn btn-ghost btn-sm section-link" href="#log" aria-label="Done for you: see all 5 from today">All 5 today<i class="glyph glyph-chevron-end"></i></a></div>
+          <ul class="done-list done-brief">
+            <li class="done-row"><i class="glyph glyph-check done-mark"></i><p class="done-what">Read and scored 6 new leads<span class="done-rule"><span class="tnum">09:29</span> · Always on · 4 today, 2 yesterday</span></p></li>
+            <li class="done-row"><i class="glyph glyph-check done-mark"></i><p class="done-what">Prepared a reply to Sofia Brandt<span class="done-rule"><span class="tnum">08:44</span> · New enquiry · waits in Approvals</span></p></li>
+            <li class="done-row"><i class="glyph glyph-check done-mark"></i><p class="done-what">Stopped follow-ups<span class="done-rule"><span class="tnum">08:10</span> · Always on · Harbor Coffee Co. replied</span></p><button class="btn btn-ghost btn-sm" aria-label="Undo: resume follow-ups for Harbor Coffee Co."><i class="glyph glyph-undo"></i>Undo</button></li>
+          </ul>
+        </section>
+
+        <section class="section" aria-labelledby="today-dark-h-due">
+          <div class="section-head"><h2 class="t-heading" id="today-dark-h-due">Due today</h2></div>
+          <div class="due-list">
+            <article class="lead-row" data-heat="hot" style="--score:88" tabindex="0" aria-label="Follow-up due today: Online store redesign, Atelier Nord. Score 88, Hot.">
+              <h3 class="lead-title">Online store redesign</h3>
+              <p class="lead-meta"><i class="icon icon-calendar"></i><span>Follow-up due today</span><span>Atelier Nord, Oslo</span></p>
+              <div class="score score-md"><span class="score-num">88</span><span class="heat-word"><i class="glyph heat-glyph"></i>Hot</span></div>
+              <div class="lead-foot"><span class="stage-tag" data-stage="proposal-sent">Proposal sent</span><b class="tnum due-amount">EUR 6,200 fixed</b></div>
+              <span class="score-line"></span>
+            </article>
+            <a class="due-row" href="#inv-0039" aria-label="Invoice INV-0039, Meridian Realty, overdue since today">
+              <span class="due-body"><span class="lead-title">INV-0039 · Meridian Realty</span><span class="lead-meta"><i class="icon icon-receipt"></i><span>Listings page rebuild</span></span><span class="lead-foot"><span class="flag">Overdue</span><span class="due-since">since today</span></span></span>
+              <i class="icon icon-chevron-end"></i>
+            </a>
+          </div>
+          <p class="list-end">Nothing else is due today.</p>
+        </section>
+      </div>
+    </main>
+    <div class="dock">
+      <nav class="nav-bar glass is-static" aria-label="Main">
+        <a class="nav-item" href="#today" aria-current="page"><i class="icon icon-today"></i>Today<span class="badge" aria-label="3 approvals waiting">3</span></a>
+        <a class="nav-item" href="#leads"><i class="icon icon-leads"></i>Leads</a>
+        <a class="nav-item" href="#pipeline"><i class="icon icon-pipeline"></i>Pipeline</a>
+        <a class="nav-item" href="#money"><i class="icon icon-money"></i>Money</a>
+        <a class="nav-item" href="#more"><i class="icon icon-more"></i>More</a>
+      </nav>
+      <button class="capture" aria-label="Add a lead"><i class="icon icon-lg icon-plus"></i></button>
+    </div>
+    <span class="home-indicator" aria-hidden="true"></span>
+  </section>
+</figure>
+
+<figure class="board-item">
+  <figcaption class="board-cap t-body-sm"><b>leads-light</b> · 390 × 844 · Paper. Six leads, newest first; the list scrolls under the dock. The first is selected and open. The rule under each row is its score.</figcaption>
+  <section class="phone" data-frame="leads-light" data-theme="light" style="inline-size:390px;block-size:844px" aria-label="Leads">
+    <div class="status-bar" aria-hidden="true"><span>9:41</span><span class="status-icons"><i class="icon icon-sys-signal"></i><i class="icon icon-sys-wifi"></i><i class="icon icon-sys-battery"></i></span></div>
+    <header class="app-bar">
+      <h1 class="t-title app-bar-title">Leads</h1>
+      <div class="app-bar-end"><button class="autopilot-compact" data-level="assisted" aria-label="Autopilot: Assisted. Tap to pause or change"><span class="autopilot-pips" aria-hidden="true"><i></i><i></i><i></i></span>Assisted</button></div>
+    </header>
+    <main class="screen screen-flush" data-scroll>
+      <div class="screen-body">
+        <div class="leads-tools">
+          <div class="list-tools"><div class="input input-lg search-field" role="searchbox" aria-label="Search leads" tabindex="0"><i class="icon icon-search"></i><span class="placeholder">Search leads</span></div><button class="icon-btn icon-btn-outlined" aria-label="Sort and filter"><i class="icon icon-filter"></i></button></div>
+      <div class="band-filter band-filter-wrap" role="tablist" aria-label="Filter by band">
+        <button class="band-filter-item is-on" role="tab" aria-selected="true"><span class="band-filter-count">6</span><span class="band-filter-label">All</span></button>
+        <button class="band-filter-item" role="tab" aria-selected="false" data-heat="hot"><span class="band-filter-count">2</span><span class="band-filter-label"><i class="glyph heat-glyph"></i>Hot</span></button>
+        <button class="band-filter-item" role="tab" aria-selected="false" data-heat="warm"><span class="band-filter-count">1</span><span class="band-filter-label"><i class="glyph heat-glyph"></i>Warm</span></button>
+        <button class="band-filter-item" role="tab" aria-selected="false" data-heat="mild"><span class="band-filter-count">2</span><span class="band-filter-label"><i class="glyph heat-glyph"></i>Mild</span></button>
+        <button class="band-filter-item" role="tab" aria-selected="false" data-heat="cold"><span class="band-filter-count">1</span><span class="band-filter-label"><i class="glyph heat-glyph"></i>Cold</span></button>
+      </div>
+        </div>
+        <div class="lead-list" role="group" aria-label="6 leads, newest first">
+        <article class="lead-row is-selected" data-heat="hot" style="--score:91" tabindex="0" aria-label="Selected. Speed up a Shopify store (Core Web Vitals). Score 91, Hot." aria-expanded="true">
+          <h2 class="lead-title">Speed up a Shopify store (Core Web Vitals)</h2>
+          <p class="lead-meta"><i class="icon icon-share"></i><span>Shared job post</span><b>$1,200 fixed</b><span>12 min ago</span></p>
+          <div class="score score-md"><span class="score-num">91</span><span class="heat-word"><i class="glyph heat-glyph"></i>Hot</span></div>
+          <div class="lead-foot"><span class="stage-tag" data-stage="new">New</span><span class="reason">Budget fits your rate</span><span class="reason">4 of 5 skills match</span></div>
+          <div class="lead-actions actions-stack">
+            <button class="btn btn-primary btn-lg btn-block"><i class="icon icon-copy"></i>Copy and open the post</button>
+            <div class="actions-row"><button class="btn btn-secondary">Save</button><button class="btn btn-ghost">Snooze</button><button class="btn btn-ghost">Not a fit</button></div>
+          </div>
+          <span class="score-line"></span>
+        </article>
+        <article class="lead-row is-unread" data-heat="hot" style="--score:84" tabindex="0" aria-label="Unread. Website for a real-estate agency. Score 84, Hot.">
+          <h2 class="lead-title">Website for a <span class="nb">real-estate</span> agency</h2>
+          <p class="lead-meta"><i class="icon icon-form"></i><span>Website form</span><b>EUR 3,500–5,000</b><span>1 h ago</span></p>
+          <div class="score score-md"><span class="score-num">84</span><span class="heat-word"><i class="glyph heat-glyph"></i>Hot</span></div>
+          <div class="lead-foot"><span class="stage-tag" data-stage="new">New</span><span class="reason">Above your minimum</span><span class="reason">Referred by Tom Reyes</span></div>
+          <span class="score-line"></span>
+        </article>
+        <article class="lead-row" data-heat="warm" style="--score:72" tabindex="0" aria-label="Mobile app UI design (12 screens). Score 72, Warm.">
+          <h2 class="lead-title">Mobile app UI design (12 screens)</h2>
+          <p class="lead-meta"><i class="icon icon-mail"></i><span>Email</span><b>$40/h for 3 months</b><span>3 h ago</span></p>
+          <div class="score score-md"><span class="score-num">72</span><span class="heat-word"><i class="glyph heat-glyph"></i>Warm</span></div>
+          <div class="lead-foot"><span class="stage-tag" data-stage="contacted">Contacted</span><span class="reason">Good rate</span><span class="reason" data-sign="minus">New client, no history</span></div>
+          <span class="score-line"></span>
+        </article>
+        <article class="lead-row is-unread" data-heat="mild" style="--score:46" tabindex="0" aria-label="Unread. Monthly SEO reporting. Score 46, Mild.">
+          <h2 class="lead-title">Monthly SEO reporting</h2>
+          <p class="lead-meta"><i class="icon icon-briefcase"></i><span>Job board</span><b>$300 a month</b><span>5 h ago</span></p>
+          <div class="score score-md"><span class="score-num">46</span><span class="heat-word"><i class="glyph heat-glyph"></i>Mild</span></div>
+          <div class="lead-foot"><span class="stage-tag" data-stage="new">New</span><span class="reason" data-sign="minus">Below your minimum</span><span class="reason">Recurring work</span></div>
+          <span class="score-line"></span>
+        </article>
+        <article class="lead-row" data-heat="mild" style="--score:58" tabindex="0" aria-label="Logo and brand guide. Score 58, Mild.">
+          <h2 class="lead-title">Logo and brand guide</h2>
+          <p class="lead-meta"><i class="icon icon-referral"></i><span>Referral</span><b>GBP 600 fixed</b><span>Yesterday</span></p>
+          <div class="score score-md"><span class="score-num">58</span><span class="heat-word"><i class="glyph heat-glyph"></i>Mild</span></div>
+          <div class="lead-foot"><span class="stage-tag" data-stage="new">New</span><span class="reason">Fits a free week</span><span class="reason" data-sign="minus">Outside core skills</span></div>
+          <span class="score-line"></span>
+        </article>
+        <article class="lead-row is-dismissed" data-heat="cold" style="--score:18" tabindex="0" aria-label="Data entry task, 5,000 rows. Score 18, Cold.">
+          <h2 class="lead-title">Data entry task, 5,000 rows</h2>
+          <p class="lead-meta"><i class="icon icon-share"></i><span>Shared job post</span><b>$50 fixed</b><span>Yesterday</span></p>
+          <div class="score score-md"><span class="score-num">18</span><span class="heat-word"><i class="glyph heat-glyph"></i>Cold</span></div>
+          <div class="lead-foot"><span class="stage-tag" data-stage="dismissed">Dismissed</span><span class="reason" data-sign="flag">Asks for a free sample</span><span class="reason" data-sign="minus">Far below your rate</span></div>
+          <span class="score-line"></span>
+        </article>
+        </div>
+        <p class="list-end">6 of 6 leads · newest first</p>
+      </div>
+    </main>
+    <div class="dock">
+      <nav class="nav-bar glass is-static" aria-label="Main">
+        <a class="nav-item" href="#today"><i class="icon icon-today"></i>Today<span class="badge" aria-label="3 approvals waiting">3</span></a>
+        <a class="nav-item" href="#leads" aria-current="page"><i class="icon icon-leads"></i>Leads</a>
+        <a class="nav-item" href="#pipeline"><i class="icon icon-pipeline"></i>Pipeline</a>
+        <a class="nav-item" href="#money"><i class="icon icon-money"></i>Money</a>
+        <a class="nav-item" href="#more"><i class="icon icon-more"></i>More</a>
+      </nav>
+      <button class="capture" aria-label="Add a lead"><i class="icon icon-lg icon-plus"></i></button>
+    </div>
+    <span class="home-indicator" aria-hidden="true"></span>
+  </section>
+</figure>
+
+<figure class="board-item">
+  <figcaption class="board-cap t-body-sm"><b>leads-focus-dark</b> · 390 × 844 · Coal. Keyboard focus has moved to the fifth lead. The list scrolled by itself so the focused row rests 12 px above the dock: focus is never under a floating bar.</figcaption>
+  <section class="phone" data-frame="leads-focus-dark" data-theme="dark" style="inline-size:390px;block-size:844px" aria-label="Leads">
+    <div class="status-bar" aria-hidden="true"><span>9:41</span><span class="status-icons"><i class="icon icon-sys-signal"></i><i class="icon icon-sys-wifi"></i><i class="icon icon-sys-battery"></i></span></div>
+    <header class="app-bar is-scrolled">
+      <h1 class="t-title app-bar-title">Leads</h1>
+      <div class="app-bar-end"><button class="autopilot-compact" data-level="assisted" aria-label="Autopilot: Assisted. Tap to pause or change"><span class="autopilot-pips" aria-hidden="true"><i></i><i></i><i></i></span>Assisted</button></div>
+    </header>
+    <main class="screen screen-flush" data-scroll>
+      <div class="screen-body" style="--scroll-y:164px">
+        <div class="leads-tools">
+          <div class="list-tools"><div class="input input-lg search-field" role="searchbox" aria-label="Search leads" tabindex="0"><i class="icon icon-search"></i><span class="placeholder">Search leads</span></div><button class="icon-btn icon-btn-outlined" aria-label="Sort and filter"><i class="icon icon-filter"></i></button></div>
+      <div class="band-filter band-filter-wrap" role="tablist" aria-label="Filter by band">
+        <button class="band-filter-item is-on" role="tab" aria-selected="true"><span class="band-filter-count">6</span><span class="band-filter-label">All</span></button>
+        <button class="band-filter-item" role="tab" aria-selected="false" data-heat="hot"><span class="band-filter-count">2</span><span class="band-filter-label"><i class="glyph heat-glyph"></i>Hot</span></button>
+        <button class="band-filter-item" role="tab" aria-selected="false" data-heat="warm"><span class="band-filter-count">1</span><span class="band-filter-label"><i class="glyph heat-glyph"></i>Warm</span></button>
+        <button class="band-filter-item" role="tab" aria-selected="false" data-heat="mild"><span class="band-filter-count">2</span><span class="band-filter-label"><i class="glyph heat-glyph"></i>Mild</span></button>
+        <button class="band-filter-item" role="tab" aria-selected="false" data-heat="cold"><span class="band-filter-count">1</span><span class="band-filter-label"><i class="glyph heat-glyph"></i>Cold</span></button>
+      </div>
+        </div>
+        <div class="lead-list" role="group" aria-label="6 leads, newest first">
+        <article class="lead-row is-selected" data-heat="hot" style="--score:91" tabindex="0" aria-label="Selected. Speed up a Shopify store (Core Web Vitals). Score 91, Hot." aria-expanded="true">
+          <h2 class="lead-title">Speed up a Shopify store (Core Web Vitals)</h2>
+          <p class="lead-meta"><i class="icon icon-share"></i><span>Shared job post</span><b>$1,200 fixed</b><span>12 min ago</span></p>
+          <div class="score score-md"><span class="score-num">91</span><span class="heat-word"><i class="glyph heat-glyph"></i>Hot</span></div>
+          <div class="lead-foot"><span class="stage-tag" data-stage="new">New</span><span class="reason">Budget fits your rate</span><span class="reason">4 of 5 skills match</span></div>
+          <div class="lead-actions actions-stack">
+            <button class="btn btn-primary btn-lg btn-block"><i class="icon icon-copy"></i>Copy and open the post</button>
+            <div class="actions-row"><button class="btn btn-secondary">Save</button><button class="btn btn-ghost">Snooze</button><button class="btn btn-ghost">Not a fit</button></div>
+          </div>
+          <span class="score-line"></span>
+        </article>
+        <article class="lead-row is-unread" data-heat="hot" style="--score:84" tabindex="0" aria-label="Unread. Website for a real-estate agency. Score 84, Hot.">
+          <h2 class="lead-title">Website for a <span class="nb">real-estate</span> agency</h2>
+          <p class="lead-meta"><i class="icon icon-form"></i><span>Website form</span><b>EUR 3,500–5,000</b><span>1 h ago</span></p>
+          <div class="score score-md"><span class="score-num">84</span><span class="heat-word"><i class="glyph heat-glyph"></i>Hot</span></div>
+          <div class="lead-foot"><span class="stage-tag" data-stage="new">New</span><span class="reason">Above your minimum</span><span class="reason">Referred by Tom Reyes</span></div>
+          <span class="score-line"></span>
+        </article>
+        <article class="lead-row" data-heat="warm" style="--score:72" tabindex="0" aria-label="Mobile app UI design (12 screens). Score 72, Warm.">
+          <h2 class="lead-title">Mobile app UI design (12 screens)</h2>
+          <p class="lead-meta"><i class="icon icon-mail"></i><span>Email</span><b>$40/h for 3 months</b><span>3 h ago</span></p>
+          <div class="score score-md"><span class="score-num">72</span><span class="heat-word"><i class="glyph heat-glyph"></i>Warm</span></div>
+          <div class="lead-foot"><span class="stage-tag" data-stage="contacted">Contacted</span><span class="reason">Good rate</span><span class="reason" data-sign="minus">New client, no history</span></div>
+          <span class="score-line"></span>
+        </article>
+        <article class="lead-row is-unread" data-heat="mild" style="--score:46" tabindex="0" aria-label="Unread. Monthly SEO reporting. Score 46, Mild.">
+          <h2 class="lead-title">Monthly SEO reporting</h2>
+          <p class="lead-meta"><i class="icon icon-briefcase"></i><span>Job board</span><b>$300 a month</b><span>5 h ago</span></p>
+          <div class="score score-md"><span class="score-num">46</span><span class="heat-word"><i class="glyph heat-glyph"></i>Mild</span></div>
+          <div class="lead-foot"><span class="stage-tag" data-stage="new">New</span><span class="reason" data-sign="minus">Below your minimum</span><span class="reason">Recurring work</span></div>
+          <span class="score-line"></span>
+        </article>
+        <article class="lead-row is-focus" data-heat="mild" style="--score:58" tabindex="0" aria-label="Logo and brand guide. Score 58, Mild.">
+          <h2 class="lead-title">Logo and brand guide</h2>
+          <p class="lead-meta"><i class="icon icon-referral"></i><span>Referral</span><b>GBP 600 fixed</b><span>Yesterday</span></p>
+          <div class="score score-md"><span class="score-num">58</span><span class="heat-word"><i class="glyph heat-glyph"></i>Mild</span></div>
+          <div class="lead-foot"><span class="stage-tag" data-stage="new">New</span><span class="reason">Fits a free week</span><span class="reason" data-sign="minus">Outside core skills</span></div>
+          <span class="score-line"></span>
+        </article>
+        <article class="lead-row is-dismissed" data-heat="cold" style="--score:18" tabindex="0" aria-label="Data entry task, 5,000 rows. Score 18, Cold.">
+          <h2 class="lead-title">Data entry task, 5,000 rows</h2>
+          <p class="lead-meta"><i class="icon icon-share"></i><span>Shared job post</span><b>$50 fixed</b><span>Yesterday</span></p>
+          <div class="score score-md"><span class="score-num">18</span><span class="heat-word"><i class="glyph heat-glyph"></i>Cold</span></div>
+          <div class="lead-foot"><span class="stage-tag" data-stage="dismissed">Dismissed</span><span class="reason" data-sign="flag">Asks for a free sample</span><span class="reason" data-sign="minus">Far below your rate</span></div>
+          <span class="score-line"></span>
+        </article>
+        </div>
+        <p class="list-end">6 of 6 leads · newest first</p>
+      </div>
+    </main>
+    <div class="dock">
+      <nav class="nav-bar glass is-static" aria-label="Main">
+        <a class="nav-item" href="#today"><i class="icon icon-today"></i>Today<span class="badge" aria-label="3 approvals waiting">3</span></a>
+        <a class="nav-item" href="#leads" aria-current="page"><i class="icon icon-leads"></i>Leads</a>
+        <a class="nav-item" href="#pipeline"><i class="icon icon-pipeline"></i>Pipeline</a>
+        <a class="nav-item" href="#money"><i class="icon icon-money"></i>Money</a>
+        <a class="nav-item" href="#more"><i class="icon icon-more"></i>More</a>
+      </nav>
+      <button class="capture" aria-label="Add a lead"><i class="icon icon-lg icon-plus"></i></button>
+    </div>
+    <span class="home-indicator" aria-hidden="true"></span>
+  </section>
+</figure>
+
+<figure class="board-item">
+  <figcaption class="board-cap t-body-sm"><b>lead-detail-dark</b> · 390 × 844 · Coal. Lead 1. The score sits at the end, as it does in the list. The page scrolls under the action bar.</figcaption>
+  <section class="phone has-action-bar" data-frame="lead-detail-dark" data-theme="dark" style="inline-size:390px;block-size:844px" aria-label="Lead">
+    <div class="status-bar" aria-hidden="true"><span>9:41</span><span class="status-icons"><i class="icon icon-sys-signal"></i><i class="icon icon-sys-wifi"></i><i class="icon icon-sys-battery"></i></span></div>
+    <header class="app-bar detail-bar">
+      <button class="icon-btn" aria-label="Back to Leads"><i class="icon icon-chevron-start"></i></button>
+      <p class="detail-source"><i class="icon icon-sm icon-share"></i><span>Marketplace job post · 12 min ago</span></p>
+      <button class="icon-btn" aria-label="More actions"><i class="icon icon-more"></i></button>
+    </header>
+    <main class="screen" data-scroll>
+      <div class="screen-body detail" data-heat="hot" style="--score:91">
+        <div class="masthead">
+          <h1 class="t-title masthead-title">Speed up a Shopify store (Core Web Vitals)</h1>
+          <p class="masthead-score" aria-label="Score 91 out of 100, Hot"><span class="score-num">91</span><span class="out-of">/100</span><span class="heat-word"><i class="glyph heat-glyph"></i>Hot</span></p>
+          <div class="masthead-meta"><b class="tnum masthead-budget">$1,200 fixed</b><p class="lead-meta"><span>Daniel</span><span class="verified"><i class="icon icon-shield-check"></i>Payment verified</span><span>23 hires</span></p></div>
+          <span class="score-line"></span>
+          <div class="score-scale" aria-hidden="true">
+            <span data-heat="cold"><span class="heat-word"><i class="glyph heat-glyph"></i>Cold</span><span class="score-range">0–39</span></span>
+            <span data-heat="mild"><span class="heat-word"><i class="glyph heat-glyph"></i>Mild</span><span class="score-range">40–59</span></span>
+            <span data-heat="warm"><span class="heat-word"><i class="glyph heat-glyph"></i>Warm</span><span class="score-range">60–79</span></span>
+            <span data-heat="hot" class="is-on"><span class="heat-word"><i class="glyph heat-glyph"></i>Hot</span><span class="score-range">80–100</span></span>
+          </div>
+        </div>
+
+        <div class="banner" data-kind="info" role="note">
+          <i class="icon icon-lock"></i>
+          <div><p class="banner-title">You submit this one yourself on the marketplace.</p><p class="banner-text">Tapish never posts or sends messages there. Keep payment there too.</p></div>
+        </div>
+
+        <ol class="stepper" aria-label="Stage: New">
+          <li class="step is-current" data-stage="new" aria-current="step"><span class="step-rail"></span>New</li>
+          <li class="step" data-stage="contacted"><span class="step-rail"></span>Contacted</li>
+          <li class="step" data-stage="proposal-sent"><span class="step-rail"></span>Proposal sent</li>
+          <li class="step" data-stage="negotiating"><span class="step-rail"></span>Negotiating</li>
+          <li class="step" data-stage="won"><span class="step-rail"></span>Won</li>
+        </ol>
+
+        <div class="ledger">
+          <div class="ledger-head"><h2 class="t-overline">Why 91</h2><span class="t-caption">Six parts add. Red flags subtract.</span></div>
+          <div class="ledger-row" data-sign="plus" style="--from:0;--amount:25"><span class="ledger-label">Budget</span><span class="ledger-reason">At or above your target</span><span class="ledger-value">+25</span></div>
+          <div class="ledger-row" data-sign="plus" style="--from:25;--amount:25"><span class="ledger-label">Skills</span><span class="ledger-reason">4 of 5 match, 2 keywords</span><span class="ledger-value">+25</span></div>
+          <div class="ledger-row" data-sign="plus" style="--from:50;--amount:19"><span class="ledger-label">Client</span><span class="ledger-reason">Payment verified, 23 hires</span><span class="ledger-value">+19</span></div>
+          <div class="ledger-row" data-sign="plus" style="--from:69;--amount:9"><span class="ledger-label">Clarity</span><span class="ledger-reason">Clear scope</span><span class="ledger-value">+9</span></div>
+          <div class="ledger-row" data-sign="plus" style="--from:78;--amount:10"><span class="ledger-label">Timing</span><span class="ledger-reason">Fresh and open</span><span class="ledger-value">+10</span></div>
+          <div class="ledger-row" data-sign="plus" style="--from:88;--amount:3"><span class="ledger-label">Relationship</span><span class="ledger-reason">Public post</span><span class="ledger-value">+3</span></div>
+          <div class="ledger-row" data-sign="zero"><span class="ledger-label">Red flags</span><span class="ledger-reason">None found</span><span class="ledger-value">0</span></div>
+          <div class="ledger-total" style="--score:91"><span>Score</span><span class="score score-sm"><span class="score-num">91</span><span class="heat-word"><i class="glyph heat-glyph"></i>Hot</span></span><span class="score-line"></span></div>
+          <div class="ledger-key"><span><i></i>Adds</span><span><i data-sign="minus"></i>Subtracts</span></div>
+        </div>
+      </div>
+    </main>
+    <div class="action-bar" role="toolbar" aria-label="Lead actions">
+      <button class="btn btn-primary btn-lg btn-block"><i class="icon icon-copy"></i>Copy and open the post</button>
+      <div class="actions-row"><button class="btn btn-secondary">Save to pipeline</button><button class="btn btn-ghost">Snooze</button><button class="btn btn-ghost">Not a fit</button></div>
+    </div>
+    <span class="home-indicator" aria-hidden="true"></span>
+  </section>
+</figure>
+
+<figure class="board-item">
+  <figcaption class="board-cap t-body-sm"><b>leads-320</b> · 320 × 640 · Paper. The smallest supported width. Titles, meta and reasons wrap; the dock tightens.</figcaption>
+  <section class="phone" data-frame="leads-320" data-theme="light" style="inline-size:320px;block-size:640px" aria-label="Leads">
+    <div class="status-bar" aria-hidden="true"><span>9:41</span><span class="status-icons"><i class="icon icon-sys-signal"></i><i class="icon icon-sys-wifi"></i><i class="icon icon-sys-battery"></i></span></div>
+    <header class="app-bar">
+      <h1 class="t-title app-bar-title">Leads</h1>
+      <div class="app-bar-end"><button class="autopilot-compact" data-level="assisted" aria-label="Autopilot: Assisted. Tap to pause or change"><span class="autopilot-pips" aria-hidden="true"><i></i><i></i><i></i></span>Assisted</button></div>
+    </header>
+    <main class="screen screen-flush" data-scroll>
+      <div class="screen-body">
+        <div class="leads-tools">
+          <div class="list-tools"><div class="input input-lg search-field" role="searchbox" aria-label="Search leads" tabindex="0"><i class="icon icon-search"></i><span class="placeholder">Search leads</span></div><button class="icon-btn icon-btn-outlined" aria-label="Sort and filter"><i class="icon icon-filter"></i></button></div>
+      <div class="band-filter band-filter-wrap" role="tablist" aria-label="Filter by band">
+        <button class="band-filter-item is-on" role="tab" aria-selected="true"><span class="band-filter-count">6</span><span class="band-filter-label">All</span></button>
+        <button class="band-filter-item" role="tab" aria-selected="false" data-heat="hot"><span class="band-filter-count">2</span><span class="band-filter-label"><i class="glyph heat-glyph"></i>Hot</span></button>
+        <button class="band-filter-item" role="tab" aria-selected="false" data-heat="warm"><span class="band-filter-count">1</span><span class="band-filter-label"><i class="glyph heat-glyph"></i>Warm</span></button>
+        <button class="band-filter-item" role="tab" aria-selected="false" data-heat="mild"><span class="band-filter-count">2</span><span class="band-filter-label"><i class="glyph heat-glyph"></i>Mild</span></button>
+        <button class="band-filter-item" role="tab" aria-selected="false" data-heat="cold"><span class="band-filter-count">1</span><span class="band-filter-label"><i class="glyph heat-glyph"></i>Cold</span></button>
+      </div>
+        </div>
+        <div class="lead-list" role="group" aria-label="6 leads, newest first">
+        <article class="lead-row is-selected" data-heat="hot" style="--score:91" tabindex="0" aria-label="Selected. Speed up a Shopify store (Core Web Vitals). Score 91, Hot." aria-expanded="true">
+          <h2 class="lead-title">Speed up a Shopify store (Core Web Vitals)</h2>
+          <p class="lead-meta"><i class="icon icon-share"></i><span>Shared job post</span><b>$1,200 fixed</b><span>12 min ago</span></p>
+          <div class="score score-md"><span class="score-num">91</span><span class="heat-word"><i class="glyph heat-glyph"></i>Hot</span></div>
+          <div class="lead-foot"><span class="stage-tag" data-stage="new">New</span><span class="reason">Budget fits your rate</span><span class="reason">4 of 5 skills match</span></div>
+          <div class="lead-actions actions-stack">
+            <button class="btn btn-primary btn-lg btn-block"><i class="icon icon-copy"></i>Copy and open the post</button>
+            <div class="actions-row"><button class="btn btn-secondary">Save</button><button class="btn btn-ghost">Snooze</button><button class="btn btn-ghost">Not a fit</button></div>
+          </div>
+          <span class="score-line"></span>
+        </article>
+        <article class="lead-row is-unread" data-heat="hot" style="--score:84" tabindex="0" aria-label="Unread. Website for a real-estate agency. Score 84, Hot.">
+          <h2 class="lead-title">Website for a <span class="nb">real-estate</span> agency</h2>
+          <p class="lead-meta"><i class="icon icon-form"></i><span>Website form</span><b>EUR 3,500–5,000</b><span>1 h ago</span></p>
+          <div class="score score-md"><span class="score-num">84</span><span class="heat-word"><i class="glyph heat-glyph"></i>Hot</span></div>
+          <div class="lead-foot"><span class="stage-tag" data-stage="new">New</span><span class="reason">Above your minimum</span><span class="reason">Referred by Tom Reyes</span></div>
+          <span class="score-line"></span>
+        </article>
+        <article class="lead-row" data-heat="warm" style="--score:72" tabindex="0" aria-label="Mobile app UI design (12 screens). Score 72, Warm.">
+          <h2 class="lead-title">Mobile app UI design (12 screens)</h2>
+          <p class="lead-meta"><i class="icon icon-mail"></i><span>Email</span><b>$40/h for 3 months</b><span>3 h ago</span></p>
+          <div class="score score-md"><span class="score-num">72</span><span class="heat-word"><i class="glyph heat-glyph"></i>Warm</span></div>
+          <div class="lead-foot"><span class="stage-tag" data-stage="contacted">Contacted</span><span class="reason">Good rate</span><span class="reason" data-sign="minus">New client, no history</span></div>
+          <span class="score-line"></span>
+        </article>
+        <article class="lead-row is-unread" data-heat="mild" style="--score:46" tabindex="0" aria-label="Unread. Monthly SEO reporting. Score 46, Mild.">
+          <h2 class="lead-title">Monthly SEO reporting</h2>
+          <p class="lead-meta"><i class="icon icon-briefcase"></i><span>Job board</span><b>$300 a month</b><span>5 h ago</span></p>
+          <div class="score score-md"><span class="score-num">46</span><span class="heat-word"><i class="glyph heat-glyph"></i>Mild</span></div>
+          <div class="lead-foot"><span class="stage-tag" data-stage="new">New</span><span class="reason" data-sign="minus">Below your minimum</span><span class="reason">Recurring work</span></div>
+          <span class="score-line"></span>
+        </article>
+        <article class="lead-row" data-heat="mild" style="--score:58" tabindex="0" aria-label="Logo and brand guide. Score 58, Mild.">
+          <h2 class="lead-title">Logo and brand guide</h2>
+          <p class="lead-meta"><i class="icon icon-referral"></i><span>Referral</span><b>GBP 600 fixed</b><span>Yesterday</span></p>
+          <div class="score score-md"><span class="score-num">58</span><span class="heat-word"><i class="glyph heat-glyph"></i>Mild</span></div>
+          <div class="lead-foot"><span class="stage-tag" data-stage="new">New</span><span class="reason">Fits a free week</span><span class="reason" data-sign="minus">Outside core skills</span></div>
+          <span class="score-line"></span>
+        </article>
+        <article class="lead-row is-dismissed" data-heat="cold" style="--score:18" tabindex="0" aria-label="Data entry task, 5,000 rows. Score 18, Cold.">
+          <h2 class="lead-title">Data entry task, 5,000 rows</h2>
+          <p class="lead-meta"><i class="icon icon-share"></i><span>Shared job post</span><b>$50 fixed</b><span>Yesterday</span></p>
+          <div class="score score-md"><span class="score-num">18</span><span class="heat-word"><i class="glyph heat-glyph"></i>Cold</span></div>
+          <div class="lead-foot"><span class="stage-tag" data-stage="dismissed">Dismissed</span><span class="reason" data-sign="flag">Asks for a free sample</span><span class="reason" data-sign="minus">Far below your rate</span></div>
+          <span class="score-line"></span>
+        </article>
+        </div>
+        <p class="list-end">6 of 6 leads · newest first</p>
+      </div>
+    </main>
+    <div class="dock">
+      <nav class="nav-bar glass is-static" aria-label="Main">
+        <a class="nav-item" href="#today"><i class="icon icon-today"></i>Today<span class="badge" aria-label="3 approvals waiting">3</span></a>
+        <a class="nav-item" href="#leads" aria-current="page"><i class="icon icon-leads"></i>Leads</a>
+        <a class="nav-item" href="#pipeline"><i class="icon icon-pipeline"></i>Pipeline</a>
+        <a class="nav-item" href="#money"><i class="icon icon-money"></i>Money</a>
+        <a class="nav-item" href="#more"><i class="icon icon-more"></i>More</a>
+      </nav>
+      <button class="capture" aria-label="Add a lead"><i class="icon icon-lg icon-plus"></i></button>
+    </div>
+    <span class="home-indicator" aria-hidden="true"></span>
+  </section>
+</figure>
+
+<figure class="board-item">
+  <figcaption class="board-cap t-body-sm"><b>leads-200pct</b> · 390 × 844 · Paper, text at 200%. Every type token is doubled and rows restack. Scrolled past search and the filter, so the open row and its actions clear the dock.</figcaption>
+  <section class="phone" data-frame="leads-200pct" data-theme="light" data-text-scale="200" style="inline-size:390px;block-size:844px;--text-scale:2" aria-label="Leads">
+    <div class="status-bar" aria-hidden="true"><span>9:41</span><span class="status-icons"><i class="icon icon-sys-signal"></i><i class="icon icon-sys-wifi"></i><i class="icon icon-sys-battery"></i></span></div>
+    <header class="app-bar is-scrolled">
+      <h1 class="t-title app-bar-title">Leads</h1>
+      <div class="app-bar-end"><button class="autopilot-compact" data-level="assisted" aria-label="Autopilot: Assisted. Tap to pause or change"><span class="autopilot-pips" aria-hidden="true"><i></i><i></i><i></i></span>Assisted</button></div>
+    </header>
+    <main class="screen screen-flush" data-scroll>
+      <div class="screen-body" style="--scroll-y:282px">
+        <div class="leads-tools">
+          <div class="list-tools"><div class="input input-lg search-field" role="searchbox" aria-label="Search leads" tabindex="0"><i class="icon icon-search"></i><span class="placeholder">Search leads</span></div><button class="icon-btn icon-btn-outlined" aria-label="Sort and filter"><i class="icon icon-filter"></i></button></div>
+      <div class="band-filter band-filter-wrap" role="tablist" aria-label="Filter by band">
+        <button class="band-filter-item is-on" role="tab" aria-selected="true"><span class="band-filter-count">6</span><span class="band-filter-label">All</span></button>
+        <button class="band-filter-item" role="tab" aria-selected="false" data-heat="hot"><span class="band-filter-count">2</span><span class="band-filter-label"><i class="glyph heat-glyph"></i>Hot</span></button>
+        <button class="band-filter-item" role="tab" aria-selected="false" data-heat="warm"><span class="band-filter-count">1</span><span class="band-filter-label"><i class="glyph heat-glyph"></i>Warm</span></button>
+        <button class="band-filter-item" role="tab" aria-selected="false" data-heat="mild"><span class="band-filter-count">2</span><span class="band-filter-label"><i class="glyph heat-glyph"></i>Mild</span></button>
+        <button class="band-filter-item" role="tab" aria-selected="false" data-heat="cold"><span class="band-filter-count">1</span><span class="band-filter-label"><i class="glyph heat-glyph"></i>Cold</span></button>
+      </div>
+        </div>
+        <div class="lead-list" role="group" aria-label="6 leads, newest first">
+        <article class="lead-row is-selected" data-heat="hot" style="--score:91" tabindex="0" aria-label="Selected. Speed up a Shopify store (Core Web Vitals). Score 91, Hot." aria-expanded="true">
+          <h2 class="lead-title">Speed up a Shopify store (Core Web Vitals)</h2>
+          <p class="lead-meta"><i class="icon icon-share"></i><span>Shared job post</span><b>$1,200 fixed</b><span>12 min ago</span></p>
+          <div class="score score-md"><span class="score-num">91</span><span class="heat-word"><i class="glyph heat-glyph"></i>Hot</span></div>
+          <div class="lead-foot"><span class="stage-tag" data-stage="new">New</span><span class="reason">Budget fits your rate</span><span class="reason">4 of 5 skills match</span></div>
+          <div class="lead-actions actions-stack">
+            <button class="btn btn-primary btn-lg btn-block"><i class="icon icon-copy"></i>Copy and open the post</button>
+            <div class="actions-row"><button class="btn btn-secondary">Save</button><button class="btn btn-ghost">Snooze</button><button class="btn btn-ghost">Not a fit</button></div>
+          </div>
+          <span class="score-line"></span>
+        </article>
+        <article class="lead-row is-unread" data-heat="hot" style="--score:84" tabindex="0" aria-label="Unread. Website for a real-estate agency. Score 84, Hot.">
+          <h2 class="lead-title">Website for a <span class="nb">real-estate</span> agency</h2>
+          <p class="lead-meta"><i class="icon icon-form"></i><span>Website form</span><b>EUR 3,500–5,000</b><span>1 h ago</span></p>
+          <div class="score score-md"><span class="score-num">84</span><span class="heat-word"><i class="glyph heat-glyph"></i>Hot</span></div>
+          <div class="lead-foot"><span class="stage-tag" data-stage="new">New</span><span class="reason">Above your minimum</span><span class="reason">Referred by Tom Reyes</span></div>
+          <span class="score-line"></span>
+        </article>
+        <article class="lead-row" data-heat="warm" style="--score:72" tabindex="0" aria-label="Mobile app UI design (12 screens). Score 72, Warm.">
+          <h2 class="lead-title">Mobile app UI design (12 screens)</h2>
+          <p class="lead-meta"><i class="icon icon-mail"></i><span>Email</span><b>$40/h for 3 months</b><span>3 h ago</span></p>
+          <div class="score score-md"><span class="score-num">72</span><span class="heat-word"><i class="glyph heat-glyph"></i>Warm</span></div>
+          <div class="lead-foot"><span class="stage-tag" data-stage="contacted">Contacted</span><span class="reason">Good rate</span><span class="reason" data-sign="minus">New client, no history</span></div>
+          <span class="score-line"></span>
+        </article>
+        <article class="lead-row is-unread" data-heat="mild" style="--score:46" tabindex="0" aria-label="Unread. Monthly SEO reporting. Score 46, Mild.">
+          <h2 class="lead-title">Monthly SEO reporting</h2>
+          <p class="lead-meta"><i class="icon icon-briefcase"></i><span>Job board</span><b>$300 a month</b><span>5 h ago</span></p>
+          <div class="score score-md"><span class="score-num">46</span><span class="heat-word"><i class="glyph heat-glyph"></i>Mild</span></div>
+          <div class="lead-foot"><span class="stage-tag" data-stage="new">New</span><span class="reason" data-sign="minus">Below your minimum</span><span class="reason">Recurring work</span></div>
+          <span class="score-line"></span>
+        </article>
+        <article class="lead-row" data-heat="mild" style="--score:58" tabindex="0" aria-label="Logo and brand guide. Score 58, Mild.">
+          <h2 class="lead-title">Logo and brand guide</h2>
+          <p class="lead-meta"><i class="icon icon-referral"></i><span>Referral</span><b>GBP 600 fixed</b><span>Yesterday</span></p>
+          <div class="score score-md"><span class="score-num">58</span><span class="heat-word"><i class="glyph heat-glyph"></i>Mild</span></div>
+          <div class="lead-foot"><span class="stage-tag" data-stage="new">New</span><span class="reason">Fits a free week</span><span class="reason" data-sign="minus">Outside core skills</span></div>
+          <span class="score-line"></span>
+        </article>
+        <article class="lead-row is-dismissed" data-heat="cold" style="--score:18" tabindex="0" aria-label="Data entry task, 5,000 rows. Score 18, Cold.">
+          <h2 class="lead-title">Data entry task, 5,000 rows</h2>
+          <p class="lead-meta"><i class="icon icon-share"></i><span>Shared job post</span><b>$50 fixed</b><span>Yesterday</span></p>
+          <div class="score score-md"><span class="score-num">18</span><span class="heat-word"><i class="glyph heat-glyph"></i>Cold</span></div>
+          <div class="lead-foot"><span class="stage-tag" data-stage="dismissed">Dismissed</span><span class="reason" data-sign="flag">Asks for a free sample</span><span class="reason" data-sign="minus">Far below your rate</span></div>
+          <span class="score-line"></span>
+        </article>
+        </div>
+        <p class="list-end">6 of 6 leads · newest first</p>
+      </div>
+    </main>
+    <div class="dock">
+      <nav class="nav-bar glass is-static" aria-label="Main">
+        <a class="nav-item" href="#today"><i class="icon icon-today"></i>Today<span class="badge" aria-label="3 approvals waiting">3</span></a>
+        <a class="nav-item" href="#leads" aria-current="page"><i class="icon icon-leads"></i>Leads</a>
+        <a class="nav-item" href="#pipeline"><i class="icon icon-pipeline"></i>Pipeline</a>
+        <a class="nav-item" href="#money"><i class="icon icon-money"></i>Money</a>
+        <a class="nav-item" href="#more"><i class="icon icon-more"></i>More</a>
+      </nav>
+      <button class="capture" aria-label="Add a lead"><i class="icon icon-lg icon-plus"></i></button>
+    </div>
+    <span class="home-indicator" aria-hidden="true"></span>
+  </section>
+</figure>
+
+<figure class="board-item">
+  <figcaption class="board-cap t-body-sm"><b>leads-200pct-top</b> · 390 × 844 · Paper, text at 200%, not scrolled. Search grows with its text; the band filter wraps to two rows. Bar labels stay at 12 px: a long press shows the place large (here Pipeline), and the screen reader always gets the full name.</figcaption>
+  <section class="phone" data-frame="leads-200pct-top" data-theme="light" data-text-scale="200" style="inline-size:390px;block-size:844px;--text-scale:2" aria-label="Leads">
+    <div class="status-bar" aria-hidden="true"><span>9:41</span><span class="status-icons"><i class="icon icon-sys-signal"></i><i class="icon icon-sys-wifi"></i><i class="icon icon-sys-battery"></i></span></div>
+    <header class="app-bar">
+      <h1 class="t-title app-bar-title">Leads</h1>
+      <div class="app-bar-end"><button class="autopilot-compact" data-level="assisted" aria-label="Autopilot: Assisted. Tap to pause or change"><span class="autopilot-pips" aria-hidden="true"><i></i><i></i><i></i></span>Assisted</button></div>
+    </header>
+    <main class="screen screen-flush" data-scroll>
+      <div class="screen-body">
+        <div class="leads-tools">
+          <div class="list-tools"><div class="input input-lg search-field" role="searchbox" aria-label="Search leads" tabindex="0"><i class="icon icon-search"></i><span class="placeholder">Search leads</span></div><button class="icon-btn icon-btn-outlined" aria-label="Sort and filter"><i class="icon icon-filter"></i></button></div>
+      <div class="band-filter band-filter-wrap" role="tablist" aria-label="Filter by band">
+        <button class="band-filter-item is-on" role="tab" aria-selected="true"><span class="band-filter-count">6</span><span class="band-filter-label">All</span></button>
+        <button class="band-filter-item" role="tab" aria-selected="false" data-heat="hot"><span class="band-filter-count">2</span><span class="band-filter-label"><i class="glyph heat-glyph"></i>Hot</span></button>
+        <button class="band-filter-item" role="tab" aria-selected="false" data-heat="warm"><span class="band-filter-count">1</span><span class="band-filter-label"><i class="glyph heat-glyph"></i>Warm</span></button>
+        <button class="band-filter-item" role="tab" aria-selected="false" data-heat="mild"><span class="band-filter-count">2</span><span class="band-filter-label"><i class="glyph heat-glyph"></i>Mild</span></button>
+        <button class="band-filter-item" role="tab" aria-selected="false" data-heat="cold"><span class="band-filter-count">1</span><span class="band-filter-label"><i class="glyph heat-glyph"></i>Cold</span></button>
+      </div>
+        </div>
+        <div class="lead-list" role="group" aria-label="6 leads, newest first">
+        <article class="lead-row is-selected" data-heat="hot" style="--score:91" tabindex="0" aria-label="Selected. Speed up a Shopify store (Core Web Vitals). Score 91, Hot." aria-expanded="true">
+          <h2 class="lead-title">Speed up a Shopify store (Core Web Vitals)</h2>
+          <p class="lead-meta"><i class="icon icon-share"></i><span>Shared job post</span><b>$1,200 fixed</b><span>12 min ago</span></p>
+          <div class="score score-md"><span class="score-num">91</span><span class="heat-word"><i class="glyph heat-glyph"></i>Hot</span></div>
+          <div class="lead-foot"><span class="stage-tag" data-stage="new">New</span><span class="reason">Budget fits your rate</span><span class="reason">4 of 5 skills match</span></div>
+          <div class="lead-actions actions-stack">
+            <button class="btn btn-primary btn-lg btn-block"><i class="icon icon-copy"></i>Copy and open the post</button>
+            <div class="actions-row"><button class="btn btn-secondary">Save</button><button class="btn btn-ghost">Snooze</button><button class="btn btn-ghost">Not a fit</button></div>
+          </div>
+          <span class="score-line"></span>
+        </article>
+        <article class="lead-row is-unread" data-heat="hot" style="--score:84" tabindex="0" aria-label="Unread. Website for a real-estate agency. Score 84, Hot.">
+          <h2 class="lead-title">Website for a <span class="nb">real-estate</span> agency</h2>
+          <p class="lead-meta"><i class="icon icon-form"></i><span>Website form</span><b>EUR 3,500–5,000</b><span>1 h ago</span></p>
+          <div class="score score-md"><span class="score-num">84</span><span class="heat-word"><i class="glyph heat-glyph"></i>Hot</span></div>
+          <div class="lead-foot"><span class="stage-tag" data-stage="new">New</span><span class="reason">Above your minimum</span><span class="reason">Referred by Tom Reyes</span></div>
+          <span class="score-line"></span>
+        </article>
+        <article class="lead-row" data-heat="warm" style="--score:72" tabindex="0" aria-label="Mobile app UI design (12 screens). Score 72, Warm.">
+          <h2 class="lead-title">Mobile app UI design (12 screens)</h2>
+          <p class="lead-meta"><i class="icon icon-mail"></i><span>Email</span><b>$40/h for 3 months</b><span>3 h ago</span></p>
+          <div class="score score-md"><span class="score-num">72</span><span class="heat-word"><i class="glyph heat-glyph"></i>Warm</span></div>
+          <div class="lead-foot"><span class="stage-tag" data-stage="contacted">Contacted</span><span class="reason">Good rate</span><span class="reason" data-sign="minus">New client, no history</span></div>
+          <span class="score-line"></span>
+        </article>
+        <article class="lead-row is-unread" data-heat="mild" style="--score:46" tabindex="0" aria-label="Unread. Monthly SEO reporting. Score 46, Mild.">
+          <h2 class="lead-title">Monthly SEO reporting</h2>
+          <p class="lead-meta"><i class="icon icon-briefcase"></i><span>Job board</span><b>$300 a month</b><span>5 h ago</span></p>
+          <div class="score score-md"><span class="score-num">46</span><span class="heat-word"><i class="glyph heat-glyph"></i>Mild</span></div>
+          <div class="lead-foot"><span class="stage-tag" data-stage="new">New</span><span class="reason" data-sign="minus">Below your minimum</span><span class="reason">Recurring work</span></div>
+          <span class="score-line"></span>
+        </article>
+        <article class="lead-row" data-heat="mild" style="--score:58" tabindex="0" aria-label="Logo and brand guide. Score 58, Mild.">
+          <h2 class="lead-title">Logo and brand guide</h2>
+          <p class="lead-meta"><i class="icon icon-referral"></i><span>Referral</span><b>GBP 600 fixed</b><span>Yesterday</span></p>
+          <div class="score score-md"><span class="score-num">58</span><span class="heat-word"><i class="glyph heat-glyph"></i>Mild</span></div>
+          <div class="lead-foot"><span class="stage-tag" data-stage="new">New</span><span class="reason">Fits a free week</span><span class="reason" data-sign="minus">Outside core skills</span></div>
+          <span class="score-line"></span>
+        </article>
+        <article class="lead-row is-dismissed" data-heat="cold" style="--score:18" tabindex="0" aria-label="Data entry task, 5,000 rows. Score 18, Cold.">
+          <h2 class="lead-title">Data entry task, 5,000 rows</h2>
+          <p class="lead-meta"><i class="icon icon-share"></i><span>Shared job post</span><b>$50 fixed</b><span>Yesterday</span></p>
+          <div class="score score-md"><span class="score-num">18</span><span class="heat-word"><i class="glyph heat-glyph"></i>Cold</span></div>
+          <div class="lead-foot"><span class="stage-tag" data-stage="dismissed">Dismissed</span><span class="reason" data-sign="flag">Asks for a free sample</span><span class="reason" data-sign="minus">Far below your rate</span></div>
+          <span class="score-line"></span>
+        </article>
+        </div>
+        <p class="list-end">6 of 6 leads · newest first</p>
+      </div>
+    </main>
+    <div class="dock">
+      <nav class="nav-bar glass is-static" aria-label="Main">
+        <a class="nav-item" href="#today"><i class="icon icon-today"></i>Today<span class="badge" aria-label="3 approvals waiting">3</span></a>
+        <a class="nav-item" href="#leads" aria-current="page"><i class="icon icon-leads"></i>Leads</a>
+        <a class="nav-item is-pressed" href="#pipeline"><i class="icon icon-pipeline"></i>Pipeline</a>
+        <a class="nav-item" href="#money"><i class="icon icon-money"></i>Money</a>
+        <a class="nav-item" href="#more"><i class="icon icon-more"></i>More</a>
+      </nav>
+      <button class="capture" aria-label="Add a lead"><i class="icon icon-lg icon-plus"></i></button>
+    </div>
+    <div class="large-label" role="tooltip"><span class="tooltip"><i class="icon icon-pipeline"></i>Pipeline</span></div>
+    <span class="home-indicator" aria-hidden="true"></span>
+  </section>
+</figure>
+</body>
+</html>

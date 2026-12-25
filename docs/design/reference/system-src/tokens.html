@@ -1,0 +1,180 @@
+<main class="ds-frame" data-frame="tokens" data-theme="light">
+  <header class="ds-title">
+    <h1 class="t-title-lg">Tokens</h1>
+    <p>Tapish design system · Ink &amp; Ember · every figure on this frame is computed from tokens.css by build.js</p>
+  </header>
+  <p class="ds-intro">Paper is the light theme, on <b>:root</b>. Coal is the dark theme, on <b>[data-theme="dark"]</b>. Token names follow one pattern, group-role-variant, so each group maps to one Flutter ThemeExtension. Contrast is WCAG 2 relative-luminance contrast, rounded down. Text needs 4.5:1; large text, control boundaries, focus and meaningful graphics need 3:1.</p>
+
+  <section class="ds-section">
+    <header class="ds-section-head">
+      <h3 class="t-overline">Colour</h3>
+      <p>Paper, ink and one accent. Ember is kept for heat. Crimson is kept for errors and overdue. Primary actions are ink on Paper and paper on Coal. A translucent token is shown composited over the page.</p>
+    </header>
+    <div class="ds-body">
+      <div class="tk-cols">
+        <div class="tk-theme" data-theme="light">
+          <h4 class="t-heading">Paper <span class="t-caption">:root, [data-theme="light"]</span></h4>
+          {{paper:swatches}}
+        </div>
+        <div class="tk-theme" data-theme="dark">
+          <h4 class="t-heading">Coal <span class="t-caption">[data-theme="dark"]</span></h4>
+          {{coal:swatches}}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ds-section">
+    <header class="ds-section-head">
+      <h3 class="t-overline">Heat</h3>
+      <p>More heat means more contrast and more weight. On Paper the line burns darker; on Coal it glows brighter. Each band also has its own glyph and word, so the band never rests on colour.</p>
+      <p>The panels re-draw the ramp as it is simulated for three kinds of colour blindness (Machado, Oliveira and Fernandes 2009, severity 1.0) and in greyscale. The figure under each panel is the CIEDE2000 difference between neighbouring line colours. Under 10 we call a pair not separable by colour alone.</p>
+    </header>
+    <div class="ds-body">
+      <div class="tk-rows">
+        <div class="tk-theme" data-theme="light">
+          <h4 class="t-heading">Paper <span class="t-caption">line and text against --color-bg</span></h4>
+          <table class="tk-heat">
+            <thead><tr><th scope="col">Band</th><th scope="col">Line</th><th scope="col">Weight</th><th scope="col">Line colour</th><th scope="col">Line on bg</th><th scope="col">Text colour</th><th scope="col">Text on bg</th><th scope="col">Text on raised</th></tr></thead>
+            <tbody>
+{{paper:heat-table}}
+            </tbody>
+          </table>
+          <div class="cvd-grid">
+{{paper:cvd}}
+          </div>
+        </div>
+        <div class="tk-theme" data-theme="dark">
+          <h4 class="t-heading">Coal <span class="t-caption">line and text against --color-bg</span></h4>
+          <table class="tk-heat">
+            <thead><tr><th scope="col">Band</th><th scope="col">Line</th><th scope="col">Weight</th><th scope="col">Line colour</th><th scope="col">Line on bg</th><th scope="col">Text colour</th><th scope="col">Text on bg</th><th scope="col">Text on raised</th></tr></thead>
+            <tbody>
+{{coal:heat-table}}
+            </tbody>
+          </table>
+          <div class="cvd-grid">
+{{coal:cvd}}
+          </div>
+        </div>
+      </div>
+      <p class="ds-note">What this shows: Warm and Hot draw close together for red-green colour blindness (and for tritanopia on Coal), and in greyscale no neighbouring pair is far apart. So colour is the fourth signal, after the number, the word with its glyph, and the weight of the line. Bands: Cold 0–39, Mild 40–59, Warm 60–79, Hot 80–100.</p>
+    </div>
+  </section>
+
+  <section class="ds-section">
+    <header class="ds-section-head">
+      <h3 class="t-overline">Type</h3>
+      <p>Fraunces for headings, hero numerals and document titles. Schibsted Grotesk for all interface text and for every column of numbers and money: Fraunces has no tabular figures, so it never sets a table column. Nothing is under 12 px. Small-caps labels are 12 px with letter spacing.</p>
+      <p>Each line shows family, size/line, weight, tracking and variation settings. Class: <code>.t-</code> plus the role.</p>
+    </header>
+    <div class="ds-body">
+      <div>
+{{type-scale}}
+      </div>
+    </div>
+  </section>
+
+  <section class="ds-section">
+    <header class="ds-section-head">
+      <h3 class="t-overline">Spacing and radius</h3>
+      <p>Spacing is on a 4 px base, with one half step. Radius goes from a stamp (3) to the floating bar (22).</p>
+    </header>
+    <div class="ds-body">
+      <div class="ds-grid-2">
+        <ul class="sc-list">
+{{spacing}}
+        </ul>
+        <ul class="rd-list">
+{{radius}}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="ds-section">
+    <header class="ds-section-head">
+      <h3 class="t-overline">Strokes</h3>
+      <p>Lines carry meaning, so their weights are tokens. The four heat weights step with the band.</p>
+    </header>
+    <div class="ds-body">
+      <div class="ds-grid-2">
+        <ul class="st-list">
+{{strokes}}
+        </ul>
+        <div class="ds-stack-lg">
+          <div class="ds-spec ds-spec-fill" data-heat="cold" style="--score:18"><span class="score-line"></span><span class="ds-cap">Score line, Cold, 18 of 100, 1.5 px</span></div>
+          <div class="ds-spec ds-spec-fill" data-heat="mild" style="--score:46"><span class="score-line"></span><span class="ds-cap">Score line, Mild, 46 of 100, 2 px</span></div>
+          <div class="ds-spec ds-spec-fill" data-heat="warm" style="--score:72"><span class="score-line"></span><span class="ds-cap">Score line, Warm, 72 of 100, 3 px</span></div>
+          <div class="ds-spec ds-spec-fill" data-heat="hot" style="--score:91"><span class="score-line"></span><span class="ds-cap">Score line, Hot, 91 of 100, 4 px</span></div>
+          <div class="ds-spec ds-spec-fill"><span class="progress" style="--value:0.4444"></span><span class="ds-cap">Paid line, 44% paid, 3 px</span></div>
+          <div class="ds-spec ds-spec-fill" style="position:relative;block-size:24px"><span class="time-line" style="--remaining:0.8;inset-block-end:auto;inset-block-start:0"></span><span class="ds-cap" style="margin-block-start:8px">Time-left line, 8 of 10 minutes, 3 px</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ds-section">
+    <header class="ds-section-head">
+      <h3 class="t-overline">Elevation and glass</h3>
+      <p>One soft elevation, for things that float. Nothing else casts a shadow and nothing glows. Glass is for floating controls only and always has an opaque fallback.</p>
+    </header>
+    <div class="ds-body">
+      <div class="tk-cols">
+        <div class="tk-theme" data-theme="light">
+          <div class="ds-row">
+            <div class="ds-spec"><div class="el-box">--elevation-0</div><span class="ds-cap">Flat: a hairline only</span></div>
+            <div class="ds-spec"><div class="el-box" style="box-shadow:var(--elevation-1)">--elevation-1</div><span class="ds-cap">Floating: menu, dialog, sheet</span></div>
+            <div class="ds-spec"><div class="el-box glass">.glass</div><span class="ds-cap">Glass, {{value:--glass-blur}} blur, 94% fill</span></div>
+          </div>
+        </div>
+        <div class="tk-theme" data-theme="dark">
+          <div class="ds-row">
+            <div class="ds-spec"><div class="el-box">--elevation-0</div><span class="ds-cap">Flat: a hairline only</span></div>
+            <div class="ds-spec"><div class="el-box" style="box-shadow:var(--elevation-1)">--elevation-1</div><span class="ds-cap">Floating: menu, dialog, sheet</span></div>
+            <div class="ds-spec"><div class="el-box glass">.glass</div><span class="ds-cap">Glass, {{value:--glass-blur}} blur, 94% fill</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ds-section">
+    <header class="ds-section-head">
+      <h3 class="t-overline">Motion, layers, sizes, layout</h3>
+      <p>The web board uses durations and easings. Flutter uses springs: the note beside each duration names the spring that matches it (damping, stiffness). With reduced motion on, movement becomes a cut.</p>
+      <p>The smallest touch target is 48 px on both axes. A 32 or 40 px control keeps a 48 px hit area.</p>
+    </header>
+    <div class="ds-body">
+      <div class="ds-grid-2">
+        <div class="ds-stack-lg">
+          <div><h4 class="t-overline ink-3">Motion</h4><ul class="kv-list">
+{{kv:--motion-}}
+          </ul></div>
+          <div><h4 class="t-overline ink-3">Layers</h4><ul class="kv-list">
+{{kv:--z-}}
+          </ul></div>
+        </div>
+        <div class="ds-stack-lg">
+          <div><h4 class="t-overline ink-3">Sizes</h4><ul class="kv-list">
+{{kv:--size-}}
+          </ul></div>
+          <div><h4 class="t-overline ink-3">Layout</h4><ul class="kv-list">
+{{kv:--layout-}}
+          </ul></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ds-section">
+    <header class="ds-section-head">
+      <h3 class="t-overline">Icons and glyphs</h3>
+      <p>One set, drawn for this product on a 24 px grid with a 1.5 px stroke that keeps its weight at every size. Glyphs are on a 12 px grid and sit beside a word. Use <code>&lt;i class="icon icon-leads"&gt;&lt;/i&gt;</code> or <code>&lt;i class="glyph glyph-heat-hot"&gt;&lt;/i&gt;</code>. The source is icons.svg.</p>
+    </header>
+    <div class="ds-body">
+      <ul class="ic-grid">
+{{icon-grid}}
+      </ul>
+    </div>
+  </section>
+</main>

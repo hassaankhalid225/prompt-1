@@ -148,7 +148,7 @@ Rules for limits:
 | Pipeline | Leads from Contacted onward, as a board or a list | Bottom bar | Rail | Sidebar |
 | Money | Invoices, payments, recurring invoices | Bottom bar | Rail | Sidebar |
 | More | Everything else | Bottom bar | Rail | Not needed |
-| Clients, Proposals, Contracts, Projects, Time, Automations, Analytics, Settings | | Inside More | Inside More | Sidebar |
+| Clients, Proposals, Contracts, Projects, Time, Autopilot (Approvals, Scheduled, "Done for you" and the rules, at `/approvals` and `/automations`; decision 51), Analytics, Settings | | Inside More | Inside More | Sidebar |
 
 Always available: search (Ctrl or Cmd + K on a keyboard, a search button on touch), a
 capture button to add a lead, the assistant, the workspace switcher, notifications, and the

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="Tapish app icon, light">
+  <!-- Light variant. Paper tile, ink mark, ember end. -->
+  <rect width="1024" height="1024" fill="#F7F5EF"/>
+  <g transform="translate(140 132.250) scale(31)">
+    <path fill="#14181F" d="M3 8.600 15.200 5.482V10H3zM10.400 10h3.200v10.500h-3.200z"/>
+    <path fill="#E2540A" d="M15.200 5.482 21 4V10h-5.800z"/>
+  </g>
+</svg>

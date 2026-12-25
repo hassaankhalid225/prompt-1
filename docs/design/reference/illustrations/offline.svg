@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="art" viewBox="0 0 160 120" width="160" height="120" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <!-- Offline: the line is broken. Work goes on at this end and waits to cross. -->
+  <path class="art-paper" d="M58 62a16 16 0 0 1-2.400-31.800A22 22 0 0 1 98 26.500a18 18 0 0 1 4 35.500z"/>
+  <path d="m64 16 34 54" />
+  <path d="M14 92h50M96 92h50"/>
+  <path d="M64 86v12M96 86v12"/>
+  <path class="art-rule art-dash" stroke-width="1" d="M70 92h20"/>
+  <path class="art-ink" d="M22 86h12v3H22zM38 86h8v3h-8z"/>
+</svg>

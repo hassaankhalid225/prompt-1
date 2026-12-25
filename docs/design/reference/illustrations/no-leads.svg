@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="art" viewBox="0 0 160 120" width="160" height="120" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <!-- No leads yet: a ruled sheet with its first line just starting to warm, and one lead on its way in. -->
+  <path class="art-paper" d="M38 34h84a4 4 0 0 1 4 4v66a4 4 0 0 1-4 4H38a4 4 0 0 1-4-4V38a4 4 0 0 1 4-4z"/>
+  <path class="art-rule" stroke-width="1" d="M46 58h68M46 76h68M46 94h68"/>
+  <path class="art-ember" stroke-width="4" stroke-linecap="butt" d="M46 56.500h22"/>
+  <path d="M46 48h30"/>
+  <path d="M80 6v16M73 15.500l7 7 7-7"/>
+  <path class="art-dash art-rule" stroke-width="1" d="M46 68h18M46 86h26"/>
+</svg>

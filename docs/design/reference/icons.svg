@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="icon-sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <!--
+    Tapish icons and state glyphs. Original drawings, one idiom: a 1.5 px ink
+    line with round caps and joins, no fills except where a shape is a solid
+    mark.
+
+    i-*  interface icons on a 24 grid. Stroke comes from the .icon class.
+    g-*  state glyphs on a 12 grid (heat band, stage, document status, small
+         control marks). Each carries its own stroke width.
+
+    This file is the only source. `node build.js` turns every symbol into a
+    CSS mask in icons.css, so a page can write <i class="icon icon-leads"></i>
+    with no setup. To use a symbol as inline SVG instead, paste this whole
+    file straight after <body> and write
+    <svg class="icon"><use href="#i-leads"/></svg>.
+  -->
+
+  <!-- ===== Navigation ===== -->
+  <symbol id="i-today" viewBox="0 0 24 24"><path d="M3 16.5h18M7 16.5a5 5 0 0 1 10 0M12 7.5v-2M5.3 9.8 3.9 8.4M18.7 9.8l1.4-1.4M8 20h8"/></symbol>
+  <symbol id="i-leads" viewBox="0 0 24 24"><path d="M4 13.5 6.3 6.3A2 2 0 0 1 8.2 5h7.6a2 2 0 0 1 1.9 1.3L20 13.5V17a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM4 13.5h4.5l1 2h5l1-2H20"/></symbol>
+  <symbol id="i-pipeline" viewBox="0 0 24 24"><rect x="4" y="4.5" width="4" height="15" rx="1"/><rect x="10" y="4.5" width="4" height="9" rx="1"/><rect x="16" y="4.5" width="4" height="12" rx="1"/></symbol>
+  <symbol id="i-money" viewBox="0 0 24 24"><rect x="3" y="6.5" width="18" height="11" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 12h.01M17.5 12h.01" stroke-width="2"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><path d="M5.5 12h.01M12 12h.01M18.5 12h.01" stroke-width="2.5"/></symbol>
+  <symbol id="i-clients" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M15.5 5.3a3 3 0 0 1 0 5.4M17 14.2a5.5 5.5 0 0 1 3.5 4.8"/></symbol>
+  <symbol id="i-proposals" viewBox="0 0 24 24"><path d="M7 3.5h7l4.5 4.5v11a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.5zM14 3.5V8h4.5M8.5 12h7M8.5 15.5h4.5"/></symbol>
+  <symbol id="i-contracts" viewBox="0 0 24 24"><path d="M7 3.5h7l4.5 4.5v11a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.5zM14 3.5V8h4.5M8.5 16.5c.8-2.3 1.6-3.5 2.2-3.5.8 0 .2 3 1.1 3s1-1.7 1.8-1.7.6 1.2 1.9 1.2"/></symbol>
+  <symbol id="i-projects" viewBox="0 0 24 24"><path d="M3.5 7A1.5 1.5 0 0 1 5 5.5h4l2 2.5h8a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5z"/></symbol>
+  <symbol id="i-time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-automations" viewBox="0 0 24 24"><path d="M13 3.5 5.5 13.5H11L10 20.5l7.5-10H12z"/></symbol>
+  <symbol id="i-analytics" viewBox="0 0 24 24"><path d="M4 19.5h16M7 16v-4.5M12 16V6M17 16v-7"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7.5h9M17 7.5h3M15 5.5v4M4 16.5h3M11 16.5h9M9 14.5v4"/></symbol>
+  <symbol id="i-autopilot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M15.2 8.8 13.5 13.5 8.8 15.2l1.7-4.7z"/></symbol>
+
+  <!-- ===== Actions ===== -->
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-chevron-end" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+  <symbol id="i-chevron-start" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9.5 6 6 6-6"/></symbol>
+  <symbol id="i-chevron-up" viewBox="0 0 24 24"><path d="m6 14.5 6-6 6 6"/></symbol>
+  <symbol id="i-switcher" viewBox="0 0 24 24"><path d="m8 9.5 4-4 4 4M8 14.5l4 4 4-4"/></symbol>
+  <symbol id="i-arrow-end" viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow-start" viewBox="0 0 24 24"><path d="M19.5 12h-15M10.5 6l-6 6 6 6"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M7.5 16.5 16.5 7.5M9 7.5h7.5V15"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 20 1-4.2L15.8 5a2.26 2.26 0 0 1 3.2 3.2L8.2 19zM14 6.8l3.2 3.2"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M5.5 15.5H5A1.5 1.5 0 0 1 3.5 14V5A1.5 1.5 0 0 1 5 3.5h9A1.5 1.5 0 0 1 15.5 5v.5"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M20.5 3.5 10 14M20.5 3.5 14 20.5l-4-6.5-6.5-4z"/></symbol>
+  <symbol id="i-skip" viewBox="0 0 24 24"><path d="M4.5 15a8 8 0 0 1 14.6-3.5M19.5 6.5v5h-5"/><path d="M12 18.5h.01" stroke-width="2.5"/></symbol>
+  <symbol id="i-snooze" viewBox="0 0 24 24"><path d="M19.5 14.2A8 8 0 0 1 9.8 4.5a8 8 0 1 0 9.7 9.7z"/></symbol>
+  <symbol id="i-reject" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="m8.5 5-4 4 4 4M4.5 9h9a5.5 5.5 0 0 1 0 11H9"/></symbol>
+  <symbol id="i-retry" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3L19.5 9M19.5 4.5V9H15"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12" stroke-width="2"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6.5h16M7 12h10M10 17.5h4"/></symbol>
+  <symbol id="i-sort" viewBox="0 0 24 24"><path d="M7.5 5v14M4 15.5 7.5 19l3.5-3.5M16.5 19V5M13 8.5 16.5 5 20 8.5"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5l1.5 2h-14zM10 20.5a2.2 2.2 0 0 0 4 0"/></symbol>
+  <symbol id="i-assistant" viewBox="0 0 24 24"><path d="M4.5 6A1.5 1.5 0 0 1 6 4.5h12A1.5 1.5 0 0 1 19.5 6v9a1.5 1.5 0 0 1-1.5 1.5h-7L7 20v-3.5H6A1.5 1.5 0 0 1 4.5 15zM8.5 9h7M8.5 12.5h4"/></symbol>
+  <symbol id="i-capture" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4.5V15M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.300l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.700l1-1"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5.500" y="10.500" width="13" height="9.500" rx="2"/><path d="M8.500 10.500V8a3.500 3.500 0 0 1 7 0v2.500"/></symbol>
+  <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M12 3.500 19 6v5.500c0 4.300-2.800 7.600-7 9-4.200-1.400-7-4.700-7-9V6zM9 12l2.200 2.200L15.200 10"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 20.500V4M6 5h11.500L15 9l2.500 4H6"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6.500 4.500h11v16L12 16.500l-5.500 4z"/></symbol>
+  <symbol id="i-archive" viewBox="0 0 24 24"><path d="M3.500 5h17v4h-17zM5 9v9.500A1.500 1.500 0 0 0 6.500 20h11a1.500 1.500 0 0 0 1.500-1.500V9M10 13h4"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.500 6.500h15M9.500 6.500V5A1.500 1.500 0 0 1 11 3.500h2A1.500 1.500 0 0 1 14.500 5v1.500M6.500 6.500l.8 12.100a1.500 1.500 0 0 0 1.500 1.400h6.400a1.500 1.500 0 0 0 1.500-1.400l.8-12.100M10 10.500v6M14 10.500v6"/></symbol>
+  <symbol id="i-grip" viewBox="0 0 24 24"><path d="M9 6.500h.01M15 6.500h.01M9 12h.01M15 12h.01M9 17.500h.01M15 17.500h.01" stroke-width="2.200"/></symbol>
+  <symbol id="i-return" viewBox="0 0 24 24"><path d="M19 5.500v6a2 2 0 0 1-2 2H5.500M9 9.500l-4 4 4 4"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M9.700 9.600a2.400 2.400 0 1 1 3.500 2.100c-.7.400-1.200.9-1.200 1.800"/><path d="M12 16.700h.01" stroke-width="2"/></symbol>
+
+  <!-- ===== Status and feedback ===== -->
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 11v5.500"/><path d="M12 7.800h.01" stroke-width="2"/></symbol>
+  <symbol id="i-success" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="m8 12.300 2.700 2.700L16 9.500"/></symbol>
+  <symbol id="i-warning" viewBox="0 0 24 24"><path d="M12 4 21 19.500H3zM12 10v4.500"/><path d="M12 17h.01" stroke-width="2"/></symbol>
+  <symbol id="i-error" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V13"/><path d="M12 16.200h.01" stroke-width="2"/></symbol>
+  <symbol id="i-offline" viewBox="0 0 24 24"><path d="M9.400 6.300A5.500 5.500 0 0 1 17 9.600a4.500 4.500 0 0 1 2.900 7.400M16.500 18.500H7a4 4 0 0 1-.9-7.900M4 4l16 16"/></symbol>
+  <symbol id="i-sync" viewBox="0 0 24 24"><path d="M4.500 11a7.500 7.500 0 0 1 12.800-4.300L19.500 9M19.500 4.500V9H15M19.500 13a7.500 7.500 0 0 1-12.800 4.300L4.500 15M4.500 19.500V15H9"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.750"/></symbol>
+  <symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M7 3.500h10M7 20.500h10M8 3.500v3.200c0 1.300.6 2.500 1.600 3.300L12 12l2.400-2c1-.8 1.600-2 1.600-3.300V3.500M8 20.500v-3.200c0-1.300.6-2.500 1.600-3.300L12 12l2.400 2c1 .8 1.600 2 1.600 3.300v3.200"/></symbol>
+
+  <!-- ===== Sources and objects ===== -->
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 14.500v-11M8 7.500l4-4 4 4M7 11H6a1.500 1.500 0 0 0-1.500 1.500v6A1.500 1.500 0 0 0 6 20h12a1.500 1.500 0 0 0 1.500-1.500v-6A1.500 1.500 0 0 0 18 11h-1"/></symbol>
+  <symbol id="i-form" viewBox="0 0 24 24"><rect x="4" y="4.500" width="16" height="15" rx="2"/><path d="M4 9h16M7.500 13h5M7.500 16h9"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.500" y="5.500" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+  <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3.500" y="7.500" width="17" height="12" rx="2"/><path d="M9 7.500V6a1.500 1.500 0 0 1 1.500-1.500h3A1.500 1.500 0 0 1 15 6v1.500M3.500 13h17"/></symbol>
+  <symbol id="i-referral" viewBox="0 0 24 24"><circle cx="9.500" cy="8" r="3"/><path d="M4 19a5.500 5.500 0 0 1 9.300-4M15 17h5.500M18 14.500l2.500 2.500-2.500 2.500"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5.500" width="16" height="14.500" rx="2"/><path d="M4 10h16M8.500 3.500v4M15.500 3.500v4"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3.500h12v17l-2.400-1.600-2.400 1.600-2.400-1.600-2.400 1.600L6 20.500zM9 8.500h6M9 12h6M9 15.500h3.500"/></symbol>
+  <symbol id="i-bank" viewBox="0 0 24 24"><path d="m4 9.500 8-5 8 5zM6.500 9.500v7M10.200 9.500v7M13.800 9.500v7M17.500 9.500v7M4 19.500h16"/></symbol>
+  <symbol id="i-signature" viewBox="0 0 24 24"><path d="M3.500 16.500c2-4.500 3.600-8.500 5-8.500s.4 6.500 1.900 6.500 2-3 3.400-3 1 2.500 2.700 2.500h4M3.500 20h17"/></symbol>
+  <symbol id="i-nib" viewBox="0 0 24 24"><path d="m12 3.500 5 9.500-5 7.500-5-7.500zM12 13.500v7"/><circle cx="12" cy="11.500" r="1.500"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.500"/><path d="M5 20a7 7 0 0 1 14 0"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c2.500 2.600 3.700 5.400 3.700 8.500s-1.200 5.900-3.700 8.500c-2.500-2.600-3.700-5.400-3.700-8.500S9.500 6.100 12 3.500z"/></symbol>
+
+  <!-- ===== Phone status bar (solid marks) ===== -->
+  <symbol id="i-sys-signal" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M3 15.500h3v4H3zM8 12.500h3v7H8zM13 9h3v10.500h-3zM18 5h3v14.500h-3z"/></symbol>
+  <symbol id="i-sys-wifi" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 19.500 2.500 9.300a13.200 13.200 0 0 1 19 0z"/></symbol>
+  <symbol id="i-sys-battery" viewBox="0 0 24 24"><rect x="1.500" y="7.500" width="19" height="9.500" rx="2.500"/><path fill="currentColor" stroke="none" d="M3.500 9.500h15v5.500h-15zM21.500 10.500h1v3.500h-1z"/></symbol>
+
+  <!-- ===== Heat band glyphs (12 grid). Ink mass rises with heat. ===== -->
+  <symbol id="g-heat-cold" viewBox="0 0 12 12"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M1.500 1.500h9v9h-9zM3 3v6h6V3z"/></symbol>
+  <symbol id="g-heat-mild" viewBox="0 0 12 12"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M6 1a5 5 0 1 0 0 10A5 5 0 0 0 6 1zM6 2.500A3.500 3.500 0 0 1 9.500 6h-7A3.500 3.500 0 0 1 6 2.500z"/></symbol>
+  <symbol id="g-heat-warm" viewBox="0 0 12 12"><circle fill="currentColor" stroke="none" cx="6" cy="6" r="5"/></symbol>
+  <symbol id="g-heat-hot" viewBox="0 0 12 12"><path fill="currentColor" stroke="none" d="M6.700.300c.300 2.300 3.900 3.700 3.900 7.100a4.600 4.600 0 0 1-9.200 0c0-1.700.9-2.900 1.900-3.700.1 1.100.6 1.800 1.300 2.100C4.400 3.700 5.200 1.600 6.700.300z"/></symbol>
+
+  <!-- ===== Lead stage glyphs (12 grid) ===== -->
+  <symbol id="g-stage-new" viewBox="0 0 12 12"><path stroke-width="1.500" d="M6 1.500v6M3.500 5.200 6 7.700l2.500-2.500M2 10.500h8"/></symbol>
+  <symbol id="g-stage-contacted" viewBox="0 0 12 12"><path stroke-width="1.400" d="M1.800 2.200h8.400v5.600H6.200L3.600 10.200V7.800H1.800z"/></symbol>
+  <symbol id="g-stage-proposal-sent" viewBox="0 0 12 12"><path stroke-width="1.300" d="M10.800 1.200 1.200 5l3.700 1.700zM10.800 1.200 7 10.800 4.900 6.700"/></symbol>
+  <symbol id="g-stage-negotiating" viewBox="0 0 12 12"><path stroke-width="1.400" d="M2 4h7.500M7.400 1.900 9.500 4 7.400 6.100M10 8H2.500M4.600 5.900 2.500 8l2.100 2.100"/></symbol>
+  <symbol id="g-stage-won" viewBox="0 0 12 12"><path stroke-width="1.800" d="m2 6.400 2.700 2.700L10 3.200"/></symbol>
+  <symbol id="g-stage-lost" viewBox="0 0 12 12"><path stroke-width="1.600" d="m2.800 2.800 6.400 6.400M9.200 2.800 2.800 9.200"/></symbol>
+
+  <!-- ===== Document status glyphs (12 grid) ===== -->
+  <symbol id="g-doc-draft" viewBox="0 0 12 12"><path stroke-width="1.300" d="m1.800 10.200.6-2.700 5.700-5.700a1.300 1.300 0 0 1 1.800 0l.3.300a1.300 1.300 0 0 1 0 1.800L4.500 9.600z"/></symbol>
+  <symbol id="g-doc-sent" viewBox="0 0 12 12"><path stroke-width="1.300" d="M10.800 1.200 1.200 5l3.700 1.700zM10.800 1.200 7 10.800 4.900 6.700"/></symbol>
+  <symbol id="g-doc-viewed" viewBox="0 0 12 12"><path stroke-width="1.300" d="M1 6s1.800-3.500 5-3.500S11 6 11 6 9.200 9.500 6 9.500 1 6 1 6z"/><circle fill="currentColor" stroke="none" cx="6" cy="6" r="1.500"/></symbol>
+  <symbol id="g-doc-accepted" viewBox="0 0 12 12"><circle stroke-width="1.300" cx="6" cy="6" r="4.800"/><path stroke-width="1.400" d="m3.900 6.200 1.500 1.500 2.800-3"/></symbol>
+  <symbol id="g-doc-signed" viewBox="0 0 12 12"><path stroke-width="1.300" d="M1.500 8c1-3 1.900-5 2.700-5s.3 4.200 1.200 4.200 1.100-2 2-2 .7 1.600 1.600 1.600h1.500M1.500 10.500h9"/></symbol>
+  <symbol id="g-doc-paid" viewBox="0 0 12 12"><path stroke-width="1.600" d="m2.500 4.800 2.300 2.300 4.700-4.800M2 10.500h8"/></symbol>
+  <symbol id="g-doc-partial" viewBox="0 0 12 12"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M1 3.500h10v5H1zM6 4.800v2.400h3.700V4.800z"/></symbol>
+  <symbol id="g-doc-overdue" viewBox="0 0 12 12"><path stroke-width="1.300" d="M6 1.500 11 10.500H1zM6 5v2.500"/><path stroke-width="1.500" d="M6 9h.01"/></symbol>
+  <symbol id="g-doc-expired" viewBox="0 0 12 12"><path stroke-width="1.300" d="M3 1.500h6M3 10.500h6M3.800 1.500c0 2.500 2.200 3 2.200 4.500s-2.200 2-2.200 4.500M8.200 1.500c0 2.500-2.200 3-2.200 4.500s2.200 2 2.200 4.500"/></symbol>
+  <symbol id="g-doc-declined" viewBox="0 0 12 12"><path stroke-width="1.600" d="m2.800 2.800 6.400 6.400M9.200 2.800 2.800 9.200"/></symbol>
+
+  <!-- ===== Small marks (12 grid) ===== -->
+  <symbol id="g-scheduled" viewBox="0 0 12 12"><circle stroke-width="1.300" cx="6" cy="6" r="4.800"/><path stroke-width="1.300" d="M6 3.400V6l1.800 1.200"/></symbol>
+  <symbol id="g-ai" viewBox="0 0 12 12"><path stroke-width="1.200" d="M6 1 9.300 7 6 11 2.700 7zM6 7.300V11"/><circle fill="currentColor" stroke="none" cx="6" cy="6" r="1"/></symbol>
+  <symbol id="g-flag" viewBox="0 0 12 12"><path stroke-width="1.300" d="M3 11V1.500M3 2h6.500L8 4.500 9.500 7H3"/></symbol>
+  <symbol id="g-check" viewBox="0 0 12 12"><path stroke-width="1.800" d="m2.500 6.300 2.400 2.400 4.600-5"/></symbol>
+  <symbol id="g-dash" viewBox="0 0 12 12"><path stroke-width="1.800" d="M3 6h6"/></symbol>
+  <symbol id="g-plus" viewBox="0 0 12 12"><path stroke-width="1.500" d="M6 2.500v7M2.500 6h7"/></symbol>
+  <symbol id="g-minus" viewBox="0 0 12 12"><path stroke-width="1.500" d="M2.500 6h7"/></symbol>
+  <symbol id="g-chevron-down" viewBox="0 0 12 12"><path stroke-width="1.500" d="M2.500 4.500 6 8l3.500-3.500"/></symbol>
+  <symbol id="g-chevron-end" viewBox="0 0 12 12"><path stroke-width="1.500" d="M4.500 2.500 8 6 4.500 9.500"/></symbol>
+  <symbol id="g-undo" viewBox="0 0 12 12"><path stroke-width="1.400" d="M4.300 2.200 2 4.500l2.300 2.300M2 4.500h4.800a2.700 2.700 0 0 1 0 5.400H4.500"/></symbol>
+  <symbol id="g-pause" viewBox="0 0 12 12"><path stroke-width="1.800" d="M4.200 2.500v7M7.800 2.500v7"/></symbol>
+  <symbol id="g-hatch" viewBox="0 0 4 4"><path stroke-width="1.200" stroke-linecap="square" d="M-1 1 1-1M0 4 4 0M3 5 5 3"/></symbol>
+  <symbol id="g-lock" viewBox="0 0 12 12"><path stroke-width="1.300" d="M2.800 5.500h6.400v5H2.800zM4.200 5.500V4a1.800 1.800 0 0 1 3.600 0v1.500"/></symbol>
+</svg>

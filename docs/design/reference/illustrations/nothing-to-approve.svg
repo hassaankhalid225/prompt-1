@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="art" viewBox="0 0 160 120" width="160" height="120" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <!-- Nothing to approve: an empty tray, and the seal that says the desk is clear. -->
+  <path class="art-paper" d="M26 70 38 44h84l12 26v30a4 4 0 0 1-4 4H30a4 4 0 0 1-4-4z"/>
+  <path d="M26 70h32l5 10h34l5-10h32"/>
+  <path class="art-rule art-dash" stroke-width="1" d="M52 54h56"/>
+  <g transform="rotate(-8 108 34)">
+    <circle class="art-paper" cx="108" cy="34" r="24"/>
+    <circle cx="108" cy="34" r="19" stroke-width="1"/>
+    <path stroke-width="2.500" d="m98 34.500 7 7 13-14.500"/>
+  </g>
+</svg>

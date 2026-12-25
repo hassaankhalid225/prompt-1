@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2026-12-24
+Last updated: 2026-12-25
 
 Read this file and `CLAUDE.md` at the start of every session, then continue from "Next".
 
@@ -8,8 +8,8 @@ Read this file and `CLAUDE.md` at the start of every session, then continue from
 
 | Phase | Work | Status |
 |---|---|---|
-| 0 | Ideas, market, users, PRD, integrations, design direction | In progress |
-| 1 | Repository, CI, architecture, design system, app shell, Demo Mode | Not started |
+| 0 | Ideas, market, users, PRD, integrations, design direction | Done; gate passed 2026-12-25 |
+| 1 | Repository, CI, architecture, design system, app shell, Demo Mode | In progress |
 | 2 | Auth, workspaces, onboarding, database, offline sync | Not started |
 | 3 | Lead capture, inbox, scoring, proposal studio | Not started |
 | 4 | CRM, follow-ups, automation, calendar, email | Not started |
@@ -34,7 +34,7 @@ to 44. Every document is being brought into line with it.
   checked). `docs/01_IDEAS.md`, with a note on the change of direction.
 - Research for market, users, integrations, payments, stack, backend, hosting and design is
   finished and fact-checked. Raw output and fact-checks are in `docs/research/raw/`.
-- Decisions 1 to 45 recorded in `docs/DECISIONS.md`.
+- Decisions 1 to 51 recorded in `docs/DECISIONS.md`.
 - Technical spikes run in a scratch folder (not in the repository): the planned package set
   resolves, generates code, passes analysis, builds for web with WebAssembly and builds an
   Android debug APK; the web build ran with cross-origin isolation in headless Chromium; a
@@ -44,32 +44,23 @@ to 44. Every document is being brought into line with it.
 - Three visual directions built, screenshotted and scored by two independent reviewers
   (`docs/design/explorations/`). Ink & Ember chosen (decision 45).
 
-## In progress
+- Reference design board (`docs/design/reference/`, 22 frames) and `docs/06_DESIGN.md`. The
+  known defects (score ledger, days left, pipeline counts) are fixed. The planned final
+  independent review of the board did not run (usage limit); section 12 of `06_DESIGN.md`
+  lists what is unchecked.
+- `docs/prd/*.md`, `docs/02_MARKET.md`, `docs/03_USERS.md` and `docs/05_INTEGRATIONS.md`
+  revised for the new direction and audited. `docs/04_PRD.md` Part 2 indexes the modules.
 
-- `docs/design/reference/` and `docs/06_DESIGN.md`: the chosen direction rebuilt with the
-  reviewers' fixes and the Autopilot screens, critiqued, fixed, then written up and audited.
-- `docs/prd/*.md`: six module files. Written for the old direction; each is then revised for
-  English only, international customers and Autopilot, and the set is audited for
-  consistency, safety rules and scope coverage.
-- `docs/02_MARKET.md`, `docs/03_USERS.md`, `docs/05_INTEGRATIONS.md`: written and
-  fact-checked for the old direction; each is then revised for the new one and audited again.
+## Next (Phase 1)
 
-## Next
+1. Flutter project in `/app` with exact package versions, strict analysis, feature-first
+   folders and the integration interfaces with fakes.
+2. Tokens, fonts, icons and components from `docs/06_DESIGN.md`; gallery screen; goldens.
+3. App shell for the five window sizes; Demo Mode with one set of sample data.
+4. CI: format, analyze, test, web and Android builds.
+5. Gate: runs on Android and web, gallery complete, CI green. Send screenshots of the real app.
 
-1. Done: the PRD modules are revised, audited and indexed in `docs/04_PRD.md` Part 2, and the
-   market, users and integrations documents are revised and audited. Open: choose a daily
-   exchange-rate feed in Phase 3 (a fixed table is used until then).
-2. Review the reference design board and `docs/06_DESIGN.md`. Known defect to fix in that
-   review: the "why" ledger on the board uses sample data that does not follow the scoring
-   model in `docs/prd/02_leads_inbox_scoring.md` (it shows a base of 10 and parts above their
-   weights). The model is six parts (Budget fit 25, Skill fit 25, Client quality 20, Clarity
-   of scope 10, Timing and freshness 10, Relationship 10) minus red flags, with no base.
-   Two smaller defects seen in the first frames: the client proposal says "7 days left" for a
-   date that is 4 days away, and the pipeline counts differ between the tablet frame (9 leads)
-   and the desktop sidebar (5). Sample data must be one set across all frames.
-3. Phase 0 gate: every document complete with sources linked; update this file and
-   `CLAUDE.md`; commit and push; send the owner a five-line summary in Urdu.
-4. Start Phase 1.
+Open: choose a daily exchange-rate feed in Phase 3 (a fixed table is used until then).
 
 ## Known issues
 

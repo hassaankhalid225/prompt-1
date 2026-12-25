@@ -1,0 +1,1531 @@
+<main class="ds-frame" data-frame="components-{{theme}}" data-theme="{{theme}}">
+  <header class="ds-title">
+    <h1 class="t-title-lg">Components, {{theme-name}}</h1>
+    <p>Tapish design system · Ink &amp; Ember · every component in every state</p>
+  </header>
+  <p class="ds-intro">State classes stand in for the real pseudo-classes: <b>is-hover</b>, <b>is-focus</b>, <b>is-pressed</b>, <b>is-disabled</b>, <b>is-loading</b>, <b>is-selected</b>, <b>is-unread</b>, <b>is-dragging</b>, <b>is-error</b>, <b>is-on</b>. Selection is a wash plus a 3 px bar on the start edge. Focus is a 2 px ring with a 2 px offset.</p>
+
+  <!-- ================= Buttons ================= -->
+  <section class="ds-section">
+    <header class="ds-section-head">
+      <h3 class="t-overline">Buttons</h3>
+      <p><code>.btn</code> with <code>.btn-primary</code>, <code>.btn-secondary</code>, <code>.btn-ghost</code>, <code>.btn-destructive</code>. Primary is ink, never ember. In a row the primary sits at the end. On a phone card it is full width with the others under it.</p>
+    </header>
+    <div class="ds-body">
+      <div class="ds-matrix">
+        <span></span><span class="ds-cap">Default</span><span class="ds-cap">Hover</span><span class="ds-cap">Focus</span><span class="ds-cap">Pressed</span><span class="ds-cap">Disabled</span><span class="ds-cap">Loading</span>
+        <span class="ds-cap">Primary</span>
+        <button class="btn btn-primary">Approve</button>
+        <button class="btn btn-primary is-hover">Approve</button>
+        <button class="btn btn-primary is-focus">Approve</button>
+        <button class="btn btn-primary is-pressed">Approve</button>
+        <button class="btn btn-primary is-disabled" disabled>Approve</button>
+        <button class="btn btn-primary is-loading" aria-busy="true"><span class="spinner"></span>Sending</button>
+        <span class="ds-cap">Secondary</span>
+        <button class="btn btn-secondary">Edit</button>
+        <button class="btn btn-secondary is-hover">Edit</button>
+        <button class="btn btn-secondary is-focus">Edit</button>
+        <button class="btn btn-secondary is-pressed">Edit</button>
+        <button class="btn btn-secondary is-disabled" disabled>Edit</button>
+        <button class="btn btn-secondary is-loading" aria-busy="true"><span class="spinner"></span>Saving</button>
+        <span class="ds-cap">Ghost</span>
+        <button class="btn btn-ghost">Skip</button>
+        <button class="btn btn-ghost is-hover">Skip</button>
+        <button class="btn btn-ghost is-focus">Skip</button>
+        <button class="btn btn-ghost is-pressed">Skip</button>
+        <button class="btn btn-ghost is-disabled" disabled>Skip</button>
+        <button class="btn btn-ghost is-loading" aria-busy="true"><span class="spinner"></span>Skipping</button>
+        <span class="ds-cap">Destructive</span>
+        <button class="btn btn-destructive"><i class="icon icon-trash"></i>Delete</button>
+        <button class="btn btn-destructive is-hover"><i class="icon icon-trash"></i>Delete</button>
+        <button class="btn btn-destructive is-focus"><i class="icon icon-trash"></i>Delete</button>
+        <button class="btn btn-destructive is-pressed"><i class="icon icon-trash"></i>Delete</button>
+        <button class="btn btn-destructive is-disabled" disabled><i class="icon icon-trash"></i>Delete</button>
+        <button class="btn btn-destructive is-loading" aria-busy="true"><span class="spinner"></span>Deleting</button>
+      </div>
+
+      <div class="ds-row ds-row-center ds-row-tight">
+        <div class="ds-spec"><button class="btn btn-secondary btn-sm">Stop</button><span class="ds-cap">btn-sm, 32, pointer</span></div>
+        <div class="ds-spec"><button class="btn btn-secondary"><i class="icon icon-edit"></i>Edit</button><span class="ds-cap">default, 40</span></div>
+        <div class="ds-spec"><button class="btn btn-primary btn-lg"><i class="icon icon-copy"></i>Copy and open the post</button><span class="ds-cap">btn-lg, 48, phone primary</span></div>
+        <div class="ds-spec"><button class="icon-btn" aria-label="Search"><i class="icon icon-search"></i></button><span class="ds-cap">icon-btn</span></div>
+        <div class="ds-spec"><button class="icon-btn is-hover" aria-label="Search"><i class="icon icon-search"></i></button><span class="ds-cap">hover</span></div>
+        <div class="ds-spec"><button class="icon-btn is-focus" aria-label="Search"><i class="icon icon-search"></i></button><span class="ds-cap">focus</span></div>
+        <div class="ds-spec"><button class="icon-btn is-pressed" aria-label="Search"><i class="icon icon-search"></i></button><span class="ds-cap">pressed</span></div>
+        <div class="ds-spec"><button class="icon-btn is-disabled" disabled aria-label="Search"><i class="icon icon-search"></i></button><span class="ds-cap">disabled</span></div>
+        <div class="ds-spec"><button class="icon-btn icon-btn-outlined" aria-label="Add a lead"><i class="icon icon-plus"></i></button><span class="ds-cap">outlined</span></div>
+        <div class="ds-spec"><button class="icon-btn" aria-label="Notifications, 3 new"><i class="icon icon-bell"></i><span class="badge">3</span></button><span class="ds-cap">with badge</span></div>
+        <div class="ds-spec"><button class="icon-btn icon-btn-sm" aria-label="Close"><i class="icon icon-close"></i></button><span class="ds-cap">icon-btn-sm</span></div>
+      </div>
+
+      <div class="ds-row">
+        <div class="ds-spec">
+          <div class="card ds-w-card">
+            <div class="actions">
+              <button class="btn btn-ghost actions-start">Skip</button>
+              <button class="btn btn-secondary">Edit</button>
+              <button class="btn btn-primary">Approve and send</button>
+            </div>
+          </div>
+          <span class="ds-cap"><code>.actions</code>: a row. Primary at the end, everywhere.</span>
+        </div>
+        <div class="ds-spec">
+          <div class="card ds-w-phone">
+            <div class="actions-stack">
+              <button class="btn btn-primary btn-lg btn-block"><i class="icon icon-copy"></i>Copy and open the post</button>
+              <div class="actions-row">
+                <button class="btn btn-secondary">Edit</button>
+                <button class="btn btn-ghost">Skip</button>
+              </div>
+            </div>
+          </div>
+          <span class="ds-cap"><code>.actions-stack</code>: a phone card. Primary full width, the others under it.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Fields ================= -->
+  <section class="ds-section">
+    <header class="ds-section-head">
+      <h3 class="t-overline">Fields</h3>
+      <p><code>.field</code> holds a label, an <code>.input</code> and a helper or an error. An error says what to do next. Use <code>.input-lg</code> on phone.</p>
+    </header>
+    <div class="ds-body">
+      <div class="ds-row">
+        <div class="ds-spec"><div class="field ds-w-field"><label class="field-label">Minimum budget</label><div class="input"><span class="placeholder">For example 500</span></div><p class="field-help">In US dollars, per project</p></div><span class="ds-cap">Default, with helper</span></div>
+        <div class="ds-spec"><div class="field ds-w-field"><label class="field-label">Minimum budget</label><div class="input is-hover"><span class="placeholder">For example 500</span></div><p class="field-help">In US dollars, per project</p></div><span class="ds-cap">Hover</span></div>
+        <div class="ds-spec"><div class="field ds-w-field"><label class="field-label">Minimum budget</label><div class="input is-focus"><span class="value">1,200</span><span class="caret"></span></div><p class="field-help">In US dollars, per project</p></div><span class="ds-cap">Focus</span></div>
+        <div class="ds-spec"><div class="field ds-w-field"><label class="field-label">Minimum budget</label><div class="input"><span class="affix">$</span><span class="value">1,200</span><span class="affix">per project</span></div><p class="field-help">In US dollars, per project</p></div><span class="ds-cap">Filled, with affixes</span></div>
+      </div>
+      <div class="ds-row">
+        <div class="ds-spec"><div class="field is-error ds-w-field"><label class="field-label">Minimum budget</label><div class="input is-error"><span class="value">about a thousand</span></div><p class="field-error"><i class="icon icon-error"></i>Enter digits only, for example 1000.</p></div><span class="ds-cap">Error</span></div>
+        <div class="ds-spec"><div class="field ds-w-field"><label class="field-label">Workspace currency</label><div class="input is-disabled"><span class="value">US dollar (USD)</span><i class="icon icon-lock"></i></div><p class="field-help">Set by the workspace owner</p></div><span class="ds-cap">Disabled</span></div>
+        <div class="ds-spec"><div class="field ds-w-field"><label class="field-label">Follow-up sequence</label><div class="input select"><span class="value">Gentle, 3 steps</span></div></div><span class="ds-cap">Select</span></div>
+        <div class="ds-spec"><div class="field ds-w-field"><label class="field-label">Follow-up sequence</label><div class="input select is-disabled"><span class="value">Gentle, 3 steps</span></div></div><span class="ds-cap">Select, disabled</span></div>
+      </div>
+      <div class="ds-row">
+        <div class="ds-spec"><div class="field ds-w-phone"><label class="field-label">Note to Sofia <span class="field-optional">(optional)</span></label><div class="input textarea">Thank you for the enquiry. I have looked at your current site and have two questions before I send a proposal.</div><p class="field-help">Only you see this until you send it<span class="field-count">109 / 500</span></p></div><span class="ds-cap">Text area</span></div>
+        <div class="ds-spec"><div class="field ds-w-phone"><label class="field-label">Your name</label><div class="input input-lg"><span class="value">Lena Markovic</span></div></div><span class="ds-cap">input-lg, 48, phone</span></div>
+        <div class="ds-spec"><div class="input input-sm search-field ds-w-side"><i class="icon icon-search"></i><span class="placeholder">Search</span><span class="kbd-group"><kbd class="kbd">Ctrl</kbd><kbd class="kbd">K</kbd></span></div><span class="ds-cap">Search field with key hint</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Selection controls ================= -->
+  <section class="ds-section">
+    <header class="ds-section-head">
+      <h3 class="t-overline">Choices</h3>
+      <p>Checkbox, radio and switch. On is ink with a paper mark; off is an outline of 3:1 or more. A switch also moves its thumb, so the state never rests on colour.</p>
+    </header>
+    <div class="ds-body">
+      <div class="ds-row ds-row-center">
+        <div class="ds-spec"><label class="check"><span class="checkbox"></span>Off</label></div>
+        <div class="ds-spec"><label class="check"><span class="checkbox is-hover"></span>Hover</label></div>
+        <div class="ds-spec"><label class="check"><span class="checkbox is-checked"></span>On</label></div>
+        <div class="ds-spec"><label class="check"><span class="checkbox is-indeterminate"></span>Some</label></div>
+        <div class="ds-spec"><label class="check"><span class="checkbox is-checked is-focus"></span>Focus</label></div>
+        <div class="ds-spec"><label class="check is-disabled"><span class="checkbox is-disabled"></span>Disabled</label></div>
+        <div class="ds-spec"><label class="check is-disabled"><span class="checkbox is-checked is-disabled"></span>Disabled, on</label></div>
+      </div>
+      <div class="ds-row ds-row-center">
+        <div class="ds-spec"><label class="check"><span class="radio"></span>Manual</label></div>
+        <div class="ds-spec"><label class="check"><span class="radio is-checked"></span>Assisted</label></div>
+        <div class="ds-spec"><label class="check"><span class="radio is-hover"></span>Hover</label></div>
+        <div class="ds-spec"><label class="check"><span class="radio is-checked is-focus"></span>Focus</label></div>
+        <div class="ds-spec"><label class="check is-disabled"><span class="radio is-disabled"></span>Disabled</label></div>
+        <div class="ds-spec"><label class="check is-disabled"><span class="radio is-checked is-disabled"></span>Disabled, on</label></div>
+      </div>
+      <div class="ds-row ds-row-center">
+        <div class="ds-spec"><label class="check"><span class="switch" role="switch" aria-checked="false"></span>Off</label></div>
+        <div class="ds-spec"><label class="check"><span class="switch is-hover" role="switch" aria-checked="false"></span>Hover</label></div>
+        <div class="ds-spec"><label class="check"><span class="switch is-on" role="switch" aria-checked="true"></span>On</label></div>
+        <div class="ds-spec"><label class="check"><span class="switch is-on is-focus" role="switch" aria-checked="true"></span>Focus</label></div>
+        <div class="ds-spec"><label class="check is-disabled"><span class="switch is-disabled" role="switch" aria-checked="false"></span>Disabled</label></div>
+        <div class="ds-spec"><label class="check is-disabled"><span class="switch is-on is-disabled" role="switch" aria-checked="true"></span>Disabled, on</label></div>
+      </div>
+      <div class="ds-row">
+        <div class="ds-spec"><div class="segmented"><button class="segmented-item is-on">Compact</button><button class="segmented-item">Comfortable</button></div><span class="ds-cap">Segmented control</span></div>
+        <div class="ds-spec"><div class="segmented"><button class="segmented-item"><i class="icon icon-sm icon-pipeline"></i>Board</button><button class="segmented-item is-on"><i class="icon icon-sm icon-filter"></i>List</button><button class="segmented-item is-hover">Hover</button><button class="segmented-item is-disabled">Disabled</button></div><span class="ds-cap">With icons, hover and disabled</span></div>
+        <div class="ds-spec"><div class="segmented segmented-touch"><button class="segmented-item">Manual</button><button class="segmented-item is-on is-focus">Assisted</button><button class="segmented-item">Autopilot</button></div><span class="ds-cap">segmented-touch, 40, with focus</span></div>
+      </div>
+      <div class="ds-row">
+        <div class="ds-spec ds-spec-fill ds-w-card"><div class="tabs" role="tablist"><button class="tab is-on" role="tab" aria-selected="true">Approvals <span class="badge">3</span></button><button class="tab" role="tab">Scheduled <span class="badge badge-quiet">1</span></button><button class="tab is-hover" role="tab">Done for you</button><button class="tab is-disabled" role="tab">Rules</button></div><span class="ds-cap">Tabs: on, default, hover, disabled</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Chips and band filter ================= -->
+  <section class="ds-section">
+    <header class="ds-section-head">
+      <h3 class="t-overline">Chips and band filter</h3>
+      <p>A <code>.chip</code> is a filter and is pill shaped. The <code>.band-filter</code> shows true counts; the rule under each cell is drawn in that band's weight and colour, so the filter is also the legend.</p>
+    </header>
+    <div class="ds-body">
+      <div class="ds-row ds-row-center ds-row-tight">
+        <div class="ds-spec"><button class="chip">Fixed price</button><span class="ds-cap">Default</span></div>
+        <div class="ds-spec"><button class="chip is-hover">Fixed price</button><span class="ds-cap">Hover</span></div>
+        <div class="ds-spec"><button class="chip is-focus">Fixed price</button><span class="ds-cap">Focus</span></div>
+        <div class="ds-spec"><button class="chip is-pressed">Fixed price</button><span class="ds-cap">Pressed</span></div>
+        <div class="ds-spec"><button class="chip is-on" aria-pressed="true">Fixed price</button><span class="ds-cap">On</span></div>
+        <div class="ds-spec"><button class="chip is-disabled" disabled>Fixed price</button><span class="ds-cap">Disabled</span></div>
+        <div class="ds-spec"><button class="chip">Unread <span class="chip-count">4</span></button><span class="ds-cap">With count</span></div>
+        <div class="ds-spec"><span class="chip chip-remove">From a marketplace<button class="chip-x" aria-label="Remove filter"><i class="glyph glyph-stage-lost"></i></button></span><span class="ds-cap">Removable</span></div>
+        <div class="ds-spec"><button class="chip chip-add"><i class="glyph glyph-plus"></i>Add filter</button><span class="ds-cap">Add</span></div>
+      </div>
+      <div class="ds-row ds-row-center ds-row-tight">
+        <div class="ds-spec"><button class="chip is-on" aria-pressed="true">All <span class="chip-count">6</span></button></div>
+        <div class="ds-spec"><button class="chip" data-heat="hot"><i class="glyph heat-glyph"></i>Hot <span class="chip-count">2</span></button></div>
+        <div class="ds-spec"><button class="chip" data-heat="warm"><i class="glyph heat-glyph"></i>Warm <span class="chip-count">1</span></button></div>
+        <div class="ds-spec"><button class="chip" data-heat="mild"><i class="glyph heat-glyph"></i>Mild <span class="chip-count">2</span></button></div>
+        <div class="ds-spec"><button class="chip" data-heat="cold"><i class="glyph heat-glyph"></i>Cold <span class="chip-count">1</span></button></div>
+        <span class="ds-cap">Band chips, for a toolbar where the cells do not fit</span>
+      </div>
+      <div class="ds-grid-2">
+        <div class="ds-spec ds-spec-fill">
+          <div class="band-filter" role="tablist" aria-label="Filter by band">
+            <button class="band-filter-item is-on" role="tab" aria-selected="true"><span class="band-filter-count">6</span><span class="band-filter-label">All</span></button>
+            <button class="band-filter-item" role="tab" data-heat="hot"><span class="band-filter-count">2</span><span class="band-filter-label"><i class="glyph heat-glyph"></i>Hot</span></button>
+            <button class="band-filter-item" role="tab" data-heat="warm"><span class="band-filter-count">1</span><span class="band-filter-label"><i class="glyph heat-glyph"></i>Warm</span></button>
+            <button class="band-filter-item" role="tab" data-heat="mild"><span class="band-filter-count">2</span><span class="band-filter-label"><i class="glyph heat-glyph"></i>Mild</span></button>
+            <button class="band-filter-item" role="tab" data-heat="cold"><span class="band-filter-count">1</span><span class="band-filter-label"><i class="glyph heat-glyph"></i>Cold</span></button>
+          </div>
+          <span class="ds-cap">Band filter, All on. Counts are true: 6 leads, 2 hot, 1 warm, 2 mild, 1 cold.</span>
+        </div>
+        <div class="ds-spec ds-spec-fill">
+          <div class="band-filter ds-w-phone" role="tablist" aria-label="Filter by band">
+            <button class="band-filter-item" role="tab"><span class="band-filter-count">6</span><span class="band-filter-label">All</span></button>
+            <button class="band-filter-item is-on" role="tab" aria-selected="true" data-heat="hot"><span class="band-filter-count">2</span><span class="band-filter-label"><i class="glyph heat-glyph"></i>Hot</span></button>
+            <button class="band-filter-item is-hover" role="tab" data-heat="warm"><span class="band-filter-count">1</span><span class="band-filter-label"><i class="glyph heat-glyph"></i>Warm</span></button>
+            <button class="band-filter-item is-focus" role="tab" data-heat="mild"><span class="band-filter-count">2</span><span class="band-filter-label"><i class="glyph heat-glyph"></i>Mild</span></button>
+            <button class="band-filter-item" role="tab" data-heat="cold"><span class="band-filter-count">1</span><span class="band-filter-label"><i class="glyph heat-glyph"></i>Cold</span></button>
+          </div>
+          <span class="ds-cap">At phone width (358): Hot on, Warm hover, Mild focus</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Heat and score ================= -->
+  <section class="ds-section">
+    <header class="ds-section-head">
+      <h3 class="t-overline">Score</h3>
+      <p>Number, word, glyph and line. Numerals and words use the heat text colours (4.5:1 or more). The line carries the band by weight as well as colour: 1.5, 2, 3 and 4 px. Put <code>data-heat</code> and <code>--score</code> on the element.</p>
+    </header>
+    <div class="ds-body">
+      <div class="ds-grid-4">
+        <div class="ds-spec ds-spec-fill"><div class="score score-sm" data-heat="cold" style="--score:18"><span class="score-num">18</span><span class="heat-word"><i class="glyph heat-glyph"></i>Cold</span><span class="score-line"></span></div><span class="ds-cap">score-sm · Cold 0–39 · open square · 1.5 px</span></div>
+        <div class="ds-spec ds-spec-fill"><div class="score score-sm" data-heat="mild" style="--score:46"><span class="score-num">46</span><span class="heat-word"><i class="glyph heat-glyph"></i>Mild</span><span class="score-line"></span></div><span class="ds-cap">Mild 40–59 · half disc · 2 px</span></div>
+        <div class="ds-spec ds-spec-fill"><div class="score score-sm" data-heat="warm" style="--score:72"><span class="score-num">72</span><span class="heat-word"><i class="glyph heat-glyph"></i>Warm</span><span class="score-line"></span></div><span class="ds-cap">Warm 60–79 · disc · 3 px</span></div>
+        <div class="ds-spec ds-spec-fill"><div class="score score-sm" data-heat="hot" style="--score:91"><span class="score-num">91</span><span class="heat-word"><i class="glyph heat-glyph"></i>Hot</span><span class="score-line"></span></div><span class="ds-cap">Hot 80–100 · flame · 4 px</span></div>
+      </div>
+      <div class="ds-row">
+        <div class="ds-spec"><div class="score score-md" data-heat="cold"><span class="score-num">18</span><span class="heat-word"><i class="glyph heat-glyph"></i>Cold</span></div><span class="ds-cap">score-md</span></div>
+        <div class="ds-spec"><div class="score score-md" data-heat="mild"><span class="score-num">58</span><span class="heat-word"><i class="glyph heat-glyph"></i>Mild</span></div></div>
+        <div class="ds-spec"><div class="score score-md" data-heat="warm"><span class="score-num">72</span><span class="heat-word"><i class="glyph heat-glyph"></i>Warm</span></div></div>
+        <div class="ds-spec"><div class="score score-md" data-heat="hot"><span class="score-num">84</span><span class="heat-word"><i class="glyph heat-glyph"></i>Hot</span></div></div>
+        <span class="ds-cap">In a list row the line under the row is the score line, so score-md carries none of its own.</span>
+      </div>
+      <div class="ds-spec ds-spec-fill ds-w-card">
+        <div class="score score-lg" data-heat="hot" style="--score:91">
+          <span class="score-num">91</span>
+          <div class="score-body">
+            <span><span class="heat-word"><i class="glyph heat-glyph"></i>Hot</span> <span class="score-range">out of 100</span></span>
+            <span class="score-verdict">Worth a reply today.</span>
+            <span class="score-summary">The budget fits your rate, 4 of 5 skills match and the client has hired 23 times.</span>
+          </div>
+          <span class="score-line"></span>
+          <div class="score-scale" aria-hidden="true">
+            <span data-heat="cold"><span class="heat-word"><i class="glyph heat-glyph"></i>Cold</span><span class="score-range">0–39</span></span>
+            <span data-heat="mild"><span class="heat-word"><i class="glyph heat-glyph"></i>Mild</span><span class="score-range">40–59</span></span>
+            <span data-heat="warm"><span class="heat-word"><i class="glyph heat-glyph"></i>Warm</span><span class="score-range">60–79</span></span>
+            <span data-heat="hot" class="is-on"><span class="heat-word"><i class="glyph heat-glyph"></i>Hot</span><span class="score-range">80–100</span></span>
+          </div>
+        </div>
+        <span class="ds-cap">score-lg with the band scale, for lead detail</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Stamps ================= -->
+  <section class="ds-section">
+    <header class="ds-section-head">
+      <h3 class="t-overline">Stamps and marks</h3>
+      <p>Status is an ink stamp. One glyph per stage, so stages can be told apart without reading. Won, Signed and Paid are filled. Lost, Declined and Expired are struck through. Overdue is not a stamp: a crimson notched flag with an icon and the word.</p>
+    </header>
+    <div class="ds-body">
+      <div class="ds-stack">
+        <div class="ds-row ds-row-center ds-row-tight">
+          <span class="stamp" data-stage="new">New</span>
+          <span class="stamp" data-stage="contacted">Contacted</span>
+          <span class="stamp" data-stage="proposal-sent">Proposal sent</span>
+          <span class="stamp" data-stage="negotiating">Negotiating</span>
+          <span class="stamp" data-stage="won">Won</span>
+          <span class="stamp" data-stage="lost">Lost</span>
+        </div>
+        <span class="ds-cap"><code>.stamp[data-stage]</code>: lead stages</span>
+      </div>
+      <div class="ds-stack">
+        <div class="ds-row ds-row-center ds-row-tight">
+          <span class="stage-tag" data-stage="new">New</span>
+          <span class="stage-tag" data-stage="contacted">Contacted</span>
+          <span class="stage-tag" data-stage="proposal-sent">Proposal sent</span>
+          <span class="stage-tag" data-stage="negotiating">Negotiating</span>
+          <span class="stage-tag" data-stage="won">Won</span>
+          <span class="stage-tag" data-stage="lost">Lost</span>
+        </div>
+        <span class="ds-cap"><code>.stage-tag[data-stage]</code>: the same stage as glyph and word, for list rows</span>
+      </div>
+      <div class="ds-stack">
+        <div class="ds-row ds-row-center ds-row-tight">
+          <span class="stamp" data-status="draft">Draft</span>
+          <span class="stamp" data-status="scheduled">Scheduled</span>
+          <span class="stamp" data-status="sent">Sent</span>
+          <span class="stamp" data-status="viewed">Viewed</span>
+          <span class="stamp" data-status="accepted">Accepted</span>
+          <span class="stamp" data-status="signed">Signed</span>
+          <span class="stamp" data-status="partial">Partially paid</span>
+          <span class="stamp" data-status="paid">Paid</span>
+          <span class="stamp" data-status="declined">Declined</span>
+          <span class="stamp" data-status="expired">Expired</span>
+          <span class="flag">Overdue</span>
+        </div>
+        <span class="ds-cap"><code>.stamp[data-status]</code>: proposals, contracts and invoices, and the <code>.flag</code> for overdue</span>
+      </div>
+      <div class="ds-row ds-row-center">
+        <div class="ds-spec"><span class="ai-mark">Written by AI</span><span class="ds-cap"><code>.ai-mark</code>: dashed, it waits for approval</span></div>
+        <div class="ds-spec"><span class="template-mark">From your template</span><span class="ds-cap"><code>.template-mark</code>: approved wording</span></div>
+        <div class="ds-spec"><div class="ds-row ds-row-center ds-row-tight"><span class="reason">Budget fits your rate</span><span class="reason" data-sign="minus">New client, no history</span><span class="reason" data-sign="flag">Asks for a free sample</span></div><span class="ds-cap"><code>.reason</code>: adds, subtracts, red flag. No text on the hatch.</span></div>
+      </div>
+      <div class="ds-row ds-row-center">
+        <div class="ds-spec"><div class="ds-pad"><div class="stamp-seal"><span class="stamp-seal-title">Partially paid</span><span class="stamp-seal-meta">15 Dec 2026 · EUR 2,000.00</span></div></div><span class="ds-cap"><code>.stamp-seal</code>: on a document</span></div>
+        <div class="ds-spec"><div class="ds-pad"><div class="stamp-seal"><span class="stamp-seal-title">Signed</span><span class="stamp-seal-meta">Both parties · 18 Dec 2026</span></div></div><span class="ds-cap">Signed</span></div>
+        <div class="ds-spec"><div class="ds-pad"><div class="stamp-seal is-crimson"><span class="stamp-seal-title">Overdue</span><span class="stamp-seal-meta">Was due 20 Dec 2026</span></div></div><span class="ds-cap">is-crimson, overdue only</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Stepper and ledger ================= -->
+  <section class="ds-section">
+    <header class="ds-section-head">
+      <h3 class="t-overline">Stage stepper and the why ledger</h3>
+      <p>The stepper shows where a lead is. In the ledger each bar is 4 px thick and starts where the last reason ended. Ink adds, a crimson hatch subtracts. Parts and points follow the scoring model in the requirements. Bars are never coloured by band.</p>
+    </header>
+    <div class="ds-body">
+      <div class="ds-grid-2">
+        <div class="ds-spec ds-spec-fill">
+          <ol class="stepper" aria-label="Stage: Contacted">
+            <li class="step is-done" data-stage="new"><span class="step-rail"></span>New</li>
+            <li class="step is-current" data-stage="contacted" aria-current="step"><span class="step-rail"></span>Contacted</li>
+            <li class="step" data-stage="proposal-sent"><span class="step-rail"></span>Proposal sent</li>
+            <li class="step" data-stage="negotiating"><span class="step-rail"></span>Negotiating</li>
+            <li class="step" data-stage="won"><span class="step-rail"></span>Won</li>
+          </ol>
+          <span class="ds-cap">Stepper at Contacted (lead 3, Mobile app UI design)</span>
+        </div>
+        <div class="ds-spec ds-spec-fill">
+          <ol class="stepper" aria-label="Stage: Won">
+            <li class="step is-done" data-stage="new"><span class="step-rail"></span>New</li>
+            <li class="step is-done" data-stage="contacted"><span class="step-rail"></span>Contacted</li>
+            <li class="step is-done" data-stage="proposal-sent"><span class="step-rail"></span>Proposal sent</li>
+            <li class="step is-done" data-stage="negotiating"><span class="step-rail"></span>Negotiating</li>
+            <li class="step is-current" data-stage="won" aria-current="step"><span class="step-rail"></span>Won</li>
+          </ol>
+          <span class="ds-cap">Stepper at Won (Harbor Coffee Co.)</span>
+        </div>
+      </div>
+      <div class="ds-grid-2">
+        <div class="ds-spec ds-spec-fill">
+          <div class="ledger" data-heat="hot">
+            <div class="ledger-head"><h4 class="t-overline">Why 91</h4><span class="t-caption">Six parts add. Red flags subtract.</span></div>
+            <div class="ledger-row" data-sign="plus" style="--from:0;--amount:25"><span class="ledger-label">Budget</span><span class="ledger-reason">At or above your target</span><span class="ledger-value">+25</span></div>
+            <div class="ledger-row" data-sign="plus" style="--from:25;--amount:25"><span class="ledger-label">Skills</span><span class="ledger-reason">4 of 5 match, 2 keywords</span><span class="ledger-value">+25</span></div>
+            <div class="ledger-row" data-sign="plus" style="--from:50;--amount:19"><span class="ledger-label">Client</span><span class="ledger-reason">Payment verified, 23 hires</span><span class="ledger-value">+19</span></div>
+            <div class="ledger-row" data-sign="plus" style="--from:69;--amount:9"><span class="ledger-label">Clarity</span><span class="ledger-reason">Clear scope</span><span class="ledger-value">+9</span></div>
+            <div class="ledger-row" data-sign="plus" style="--from:78;--amount:10"><span class="ledger-label">Timing</span><span class="ledger-reason">Fresh and open</span><span class="ledger-value">+10</span></div>
+            <div class="ledger-row" data-sign="plus" style="--from:88;--amount:3"><span class="ledger-label">Relationship</span><span class="ledger-reason">Public post</span><span class="ledger-value">+3</span></div>
+            <div class="ledger-row" data-sign="zero"><span class="ledger-label">Red flags</span><span class="ledger-reason">None found</span><span class="ledger-value">0</span></div>
+            <div class="ledger-total" style="--score:91"><span>Score</span><span class="score score-sm"><span class="score-num">91</span><span class="heat-word"><i class="glyph heat-glyph"></i>Hot</span></span><span class="score-line"></span></div>
+            <div class="ledger-key"><span><i></i>Adds</span><span><i data-sign="minus"></i>Subtracts</span></div>
+          </div>
+          <span class="ds-cap">Lead 1: 25 + 25 + 19 + 9 + 10 + 3 = 91</span>
+        </div>
+        <div class="ds-spec ds-spec-fill">
+          <div class="ledger" data-heat="cold">
+            <div class="ledger-head"><h4 class="t-overline">Why 18</h4><span class="t-caption">Six parts add. Red flags subtract.</span></div>
+            <div class="ledger-row" data-sign="zero"><span class="ledger-label">Budget</span><span class="ledger-reason">Far below your minimum</span><span class="ledger-value">0</span></div>
+            <div class="ledger-row" data-sign="plus" style="--from:0;--amount:25"><span class="ledger-label">Skills</span><span class="ledger-reason">The 1 skill asked for matches</span><span class="ledger-value">+25</span></div>
+            <div class="ledger-row" data-sign="plus" style="--from:25;--amount:10"><span class="ledger-label">Client</span><span class="ledger-reason">Details not stated</span><span class="ledger-value">+10</span></div>
+            <div class="ledger-row" data-sign="plus" style="--from:35;--amount:7"><span class="ledger-label">Clarity</span><span class="ledger-reason">Partly clear scope</span><span class="ledger-value">+7</span></div>
+            <div class="ledger-row" data-sign="plus" style="--from:42;--amount:8"><span class="ledger-label">Timing</span><span class="ledger-reason">Fresh and open</span><span class="ledger-value">+8</span></div>
+            <div class="ledger-row" data-sign="plus" style="--from:50;--amount:3"><span class="ledger-label">Relationship</span><span class="ledger-reason">Public post</span><span class="ledger-value">+3</span></div>
+            <div class="ledger-row" data-sign="minus" style="--from:53;--amount:20"><span class="ledger-label">Red flag</span><span class="ledger-reason">Asks for free work</span><span class="ledger-value">−20</span></div>
+            <div class="ledger-row" data-sign="minus" style="--from:33;--amount:15"><span class="ledger-label">Red flag</span><span class="ledger-reason">Far below your minimum</span><span class="ledger-value">−15</span></div>
+            <div class="ledger-total" style="--score:18"><span>Score</span><span class="score score-sm"><span class="score-num">18</span><span class="heat-word"><i class="glyph heat-glyph"></i>Cold</span></span><span class="score-line"></span></div>
+            <div class="ledger-key"><span><i></i>Adds</span><span><i data-sign="minus"></i>Subtracts</span></div>
+          </div>
+          <span class="ds-cap">Lead 6, with reasons that subtract: 0 + 25 + 10 + 7 + 8 + 3 − 20 − 15 = 18. The lead is sample data.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Rows ================= -->
+  <section class="ds-section">
+    <header class="ds-section-head">
+      <h3 class="t-overline">Rows</h3>
+      <p><code>.list-row</code> and <code>.lead-row</code>. The rule under a lead row is its score. Unread is a dot and a heavier title. Every lead row shows its stage as glyph and word.</p>
+    </header>
+    <div class="ds-body">
+      <div class="ds-grid-2">
+        <div class="ds-spec ds-spec-fill">
+          <div class="ds-panel">
+            <div class="list-row"><span class="avatar avatar-quiet">SB</span><div><p class="list-row-title">Sofia Brandt</p><p class="list-row-meta">Brandt Immobilien, Berlin</p></div><span class="list-row-end"><span class="t-caption">1 h ago</span></span></div>
+            <div class="list-row is-hover"><span class="avatar avatar-quiet">D</span><div><p class="list-row-title">Daniel</p><p class="list-row-meta">Payment verified · 23 hires</p></div><span class="list-row-end"><span class="t-caption">Hover</span></span></div>
+            <div class="list-row is-focus"><span class="avatar avatar-quiet">HC</span><div><p class="list-row-title">Harbor Coffee Co.</p><p class="list-row-meta">Accepted a $2,800.00 proposal</p></div><span class="list-row-end"><span class="t-caption">Focus</span></span></div>
+            <div class="list-row is-selected"><span class="avatar avatar-quiet">MR</span><div><p class="list-row-title">Meridian Realty</p><p class="list-row-meta">INV-0039 is overdue</p></div><span class="list-row-end"><span class="t-caption">Selected</span></span></div>
+            <div class="list-row is-unread"><span class="avatar avatar-quiet">TR</span><div><p class="list-row-title">Tom Reyes</p><p class="list-row-meta">Referred Sofia Brandt</p></div><span class="list-row-end"><span class="t-caption">Unread</span></span></div>
+            <div class="list-row is-dragging"><i class="icon icon-grip grip"></i><div><p class="list-row-title">Website for a real-estate agency</p><p class="list-row-meta">Moving to Contacted</p></div><span class="list-row-end"><span class="t-caption">Dragging</span></span></div>
+          </div>
+          <span class="ds-cap">list-row: default, hover, focus, selected, unread, dragging</span>
+        </div>
+        <div class="ds-spec ds-spec-fill">
+          <div class="ds-stack">
+            <div class="list-tools"><div class="input input-lg search-field"><i class="icon icon-search"></i><span class="placeholder">Search leads</span></div><button class="icon-btn icon-btn-outlined" aria-label="Sort and filter"><i class="icon icon-filter"></i></button></div>
+            <div class="band-filter" role="tablist" aria-label="Filter by band">
+              <button class="band-filter-item is-on" role="tab" aria-selected="true"><span class="band-filter-count">6</span><span class="band-filter-label">All</span></button>
+              <button class="band-filter-item" role="tab" data-heat="hot"><span class="band-filter-count">2</span><span class="band-filter-label"><i class="glyph heat-glyph"></i>Hot</span></button>
+              <button class="band-filter-item" role="tab" data-heat="warm"><span class="band-filter-count">1</span><span class="band-filter-label"><i class="glyph heat-glyph"></i>Warm</span></button>
+              <button class="band-filter-item" role="tab" data-heat="mild"><span class="band-filter-count">2</span><span class="band-filter-label"><i class="glyph heat-glyph"></i>Mild</span></button>
+              <button class="band-filter-item" role="tab" data-heat="cold"><span class="band-filter-count">1</span><span class="band-filter-label"><i class="glyph heat-glyph"></i>Cold</span></button>
+            </div>
+          </div>
+          <div class="ds-panel">
+            <article class="lead-row is-unread is-selected" data-heat="hot" style="--score:91">
+              <h4 class="lead-title">Speed up a Shopify store (Core Web Vitals)</h4>
+              <p class="lead-meta"><i class="icon icon-share"></i><span>Shared job post</span><b>$1,200 fixed</b><span>12 min ago</span></p>
+              <div class="score score-md"><span class="score-num">91</span><span class="heat-word"><i class="glyph heat-glyph"></i>Hot</span></div>
+              <div class="lead-foot"><span class="stage-tag" data-stage="new">New</span><span class="reason">Budget fits your rate</span><span class="reason">4 of 5 skills match</span></div>
+              <div class="lead-actions actions-stack">
+                <button class="btn btn-primary btn-lg btn-block"><i class="icon icon-edit"></i>Draft proposal</button>
+                <div class="actions-row"><button class="btn btn-secondary">Save</button><button class="btn btn-ghost"><i class="icon icon-snooze"></i>Snooze</button><button class="btn btn-ghost"><i class="icon icon-reject"></i>Not a fit</button></div>
+              </div>
+              <span class="score-line"></span>
+            </article>
+            <article class="lead-row is-unread" data-heat="hot" style="--score:84">
+              <h4 class="lead-title">Website for a real-estate agency</h4>
+              <p class="lead-meta"><i class="icon icon-form"></i><span>Website form</span><b>EUR 3,500–5,000</b><span>1 h ago</span></p>
+              <div class="score score-md"><span class="score-num">84</span><span class="heat-word"><i class="glyph heat-glyph"></i>Hot</span></div>
+              <div class="lead-foot"><span class="stage-tag" data-stage="new">New</span><span class="reason">Above your minimum</span><span class="reason">Referred by Tom Reyes</span></div>
+              <span class="score-line"></span>
+            </article>
+            <article class="lead-row is-focus" data-heat="warm" style="--score:72">
+              <h4 class="lead-title">Mobile app UI design (12 screens)</h4>
+              <p class="lead-meta"><i class="icon icon-mail"></i><span>Forwarded email</span><b>$40/h for 3 months</b><span>3 h ago</span></p>
+              <div class="score score-md"><span class="score-num">72</span><span class="heat-word"><i class="glyph heat-glyph"></i>Warm</span></div>
+              <div class="lead-foot"><span class="stage-tag" data-stage="contacted">Contacted</span><span class="reason">Good rate</span><span class="reason" data-sign="minus">New client, no history</span></div>
+              <span class="score-line"></span>
+            </article>
+            <article class="lead-row is-hover" data-heat="mild" style="--score:46">
+              <h4 class="lead-title">Monthly SEO reporting</h4>
+              <p class="lead-meta"><i class="icon icon-briefcase"></i><span>Job board</span><b>$300 a month</b><span>5 h ago</span></p>
+              <div class="score score-md"><span class="score-num">46</span><span class="heat-word"><i class="glyph heat-glyph"></i>Mild</span></div>
+              <div class="lead-foot"><span class="stage-tag" data-stage="new">New</span><span class="reason" data-sign="minus">Below your minimum</span><span class="reason">Recurring work</span></div>
+              <span class="score-line"></span>
+            </article>
+            <article class="lead-row" data-heat="cold" style="--score:18">
+              <h4 class="lead-title">Data entry task, 5,000 rows</h4>
+              <p class="lead-meta"><i class="icon icon-share"></i><span>Shared job post</span><b>$50 fixed</b><span>Yesterday</span></p>
+              <div class="score score-md"><span class="score-num">18</span><span class="heat-word"><i class="glyph heat-glyph"></i>Cold</span></div>
+              <div class="lead-foot"><span class="stage-tag" data-stage="new">New</span><span class="reason" data-sign="flag">Asks for a free sample</span><span class="reason" data-sign="minus">Far below your rate</span></div>
+              <span class="score-line"></span>
+            </article>
+          </div>
+          <span class="ds-cap"><code>.list-tools</code> and the band filter open every lead list. Then lead-row at 448: selected and unread with actions, unread, focus, hover, default with a red flag.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Tables ================= -->
+  <section class="ds-section">
+    <header class="ds-section-head">
+      <h3 class="t-overline">Tables</h3>
+      <p>The desktop lead list is a real table: <b>Score / Lead / Budget · Age</b>. Compact rows are 60 px, comfortable rows are 92 px and add the reasons. Budget is right-aligned in tabular figures. The score line is the row divider.</p>
+    </header>
+    <div class="ds-body">
+      <div class="ds-grid-2">
+        <div class="ds-spec ds-spec-fill">
+          <div class="ds-panel">
+            <div class="table lead-table table-compact" role="table" aria-label="Leads, compact">
+              <div class="table-head" role="row"><span role="columnheader" class="is-sorted">Score<i class="glyph glyph-chevron-down"></i></span><span role="columnheader">Lead</span><span role="columnheader" class="cell-end">Budget · Age</span></div>
+              <div class="table-row is-unread is-selected" role="row" data-heat="hot" style="--score:91">
+                <div class="cell cell-score" role="cell"><span class="score-num">91</span><span class="heat-word"><i class="glyph heat-glyph"></i>Hot</span></div>
+                <div class="cell" role="cell"><span class="lead-title truncate">Speed up a Shopify store (Core Web Vitals)</span><p class="lead-meta"><i class="icon icon-share"></i><span>Shared job post</span><span class="stage-tag" data-stage="new">New</span></p></div>
+                <div class="cell cell-num" role="cell">$1,200 fixed<span class="cell-sub">12 min</span></div>
+                <span class="score-line"></span>
+              </div>
+              <div class="table-row is-unread is-hover" role="row" data-heat="hot" style="--score:84">
+                <div class="cell cell-score" role="cell"><span class="score-num">84</span><span class="heat-word"><i class="glyph heat-glyph"></i>Hot</span></div>
+                <div class="cell" role="cell"><span class="lead-title truncate">Website for a real-estate agency</span><p class="lead-meta"><i class="icon icon-form"></i><span>Website form</span><span class="stage-tag" data-stage="new">New</span></p></div>
+                <div class="cell cell-num" role="cell">EUR 3,500–5,000<span class="cell-sub">1 h</span></div>
+                <span class="score-line"></span>
+              </div>
+              <div class="table-row is-focus" role="row" data-heat="warm" style="--score:72">
+                <div class="cell cell-score" role="cell"><span class="score-num">72</span><span class="heat-word"><i class="glyph heat-glyph"></i>Warm</span></div>
+                <div class="cell" role="cell"><span class="lead-title truncate">Mobile app UI design (12 screens)</span><p class="lead-meta"><i class="icon icon-mail"></i><span>Forwarded email</span><span class="stage-tag" data-stage="contacted">Contacted</span></p></div>
+                <div class="cell cell-num" role="cell">$40/h, 3 months<span class="cell-sub">3 h</span></div>
+                <span class="score-line"></span>
+              </div>
+              <div class="table-row" role="row" data-heat="mild" style="--score:58">
+                <div class="cell cell-score" role="cell"><span class="score-num">58</span><span class="heat-word"><i class="glyph heat-glyph"></i>Mild</span></div>
+                <div class="cell" role="cell"><span class="lead-title truncate">Logo and brand guide</span><p class="lead-meta"><i class="icon icon-referral"></i><span>Referral</span><span class="stage-tag" data-stage="new">New</span></p></div>
+                <div class="cell cell-num" role="cell">GBP 600 fixed<span class="cell-sub">Yesterday</span></div>
+                <span class="score-line"></span>
+              </div>
+              <div class="table-row is-unread" role="row" data-heat="mild" style="--score:46">
+                <div class="cell cell-score" role="cell"><span class="score-num">46</span><span class="heat-word"><i class="glyph heat-glyph"></i>Mild</span></div>
+                <div class="cell" role="cell"><span class="lead-title truncate">Monthly SEO reporting</span><p class="lead-meta"><i class="icon icon-briefcase"></i><span>Job board</span><span class="stage-tag" data-stage="new">New</span></p></div>
+                <div class="cell cell-num" role="cell">$300 a month<span class="cell-sub">5 h</span></div>
+                <span class="score-line"></span>
+              </div>
+              <div class="table-row" role="row" data-heat="cold" style="--score:18">
+                <div class="cell cell-score" role="cell"><span class="score-num">18</span><span class="heat-word"><i class="glyph heat-glyph"></i>Cold</span></div>
+                <div class="cell" role="cell"><span class="lead-title truncate">Data entry task, 5,000 rows</span><p class="lead-meta"><i class="icon icon-share"></i><span>Shared job post</span><span class="stage-tag" data-stage="new">New</span></p></div>
+                <div class="cell cell-num" role="cell">$50 fixed<span class="cell-sub">Yesterday</span></div>
+                <span class="score-line"></span>
+              </div>
+            </div>
+          </div>
+          <span class="ds-cap">lead-table table-compact, 60 px rows: selected, hover, focus, read, unread, read. Sorted by score.</span>
+        </div>
+        <div class="ds-stack-lg">
+          <div class="ds-spec ds-spec-fill">
+            <div class="ds-panel">
+              <div class="table lead-table table-comfortable" role="table" aria-label="Leads, comfortable">
+                <div class="table-head" role="row"><span role="columnheader" class="is-sorted">Score<i class="glyph glyph-chevron-down"></i></span><span role="columnheader">Lead</span><span role="columnheader" class="cell-end">Budget · Age</span></div>
+                <div class="table-row is-unread" role="row" data-heat="hot" style="--score:84">
+                  <div class="cell cell-score" role="cell"><span class="score-num">84</span><span class="heat-word"><i class="glyph heat-glyph"></i>Hot</span></div>
+                  <div class="cell" role="cell"><span class="lead-title truncate">Website for a real-estate agency</span><p class="lead-meta"><i class="icon icon-form"></i><span>Website form</span><span class="stage-tag" data-stage="new">New</span></p><div class="lead-reasons"><span class="reason">Above your minimum</span><span class="reason">Referred by Tom Reyes</span></div></div>
+                  <div class="cell cell-num" role="cell">EUR 3,500–5,000<span class="cell-sub">1 h</span></div>
+                  <span class="score-line"></span>
+                </div>
+                <div class="table-row" role="row" data-heat="mild" style="--score:58">
+                  <div class="cell cell-score" role="cell"><span class="score-num">58</span><span class="heat-word"><i class="glyph heat-glyph"></i>Mild</span></div>
+                  <div class="cell" role="cell"><span class="lead-title truncate">Logo and brand guide</span><p class="lead-meta"><i class="icon icon-referral"></i><span>Referral</span><span class="stage-tag" data-stage="new">New</span></p><div class="lead-reasons"><span class="reason">Fits a free week</span><span class="reason" data-sign="minus">Outside core skills</span></div></div>
+                  <div class="cell cell-num" role="cell">GBP 600 fixed<span class="cell-sub">Yesterday</span></div>
+                  <span class="score-line"></span>
+                </div>
+              </div>
+            </div>
+            <span class="ds-cap">lead-table table-comfortable, 92 px rows with reasons</span>
+          </div>
+          <div class="ds-spec ds-spec-fill">
+            <div class="ds-panel">
+              <div class="table table-compact" role="table" aria-label="Invoice lines" style="--table-cols: minmax(0, 1fr) 40px 104px 112px">
+                <div class="table-head" role="row"><span role="columnheader">Description</span><span role="columnheader" class="cell-end">Qty</span><span role="columnheader" class="cell-end">Rate</span><span role="columnheader" class="cell-end">Amount</span></div>
+                <div class="table-row" role="row"><span class="cell" role="cell">Discovery and sitemap</span><span class="cell cell-num" role="cell">1</span><span class="cell cell-num" role="cell">EUR 600.00</span><span class="cell cell-num" role="cell">EUR 600.00</span></div>
+                <div class="table-row is-hover" role="row"><span class="cell" role="cell">Design, 8 pages</span><span class="cell cell-num" role="cell">1</span><span class="cell cell-num" role="cell">EUR 1,800.00</span><span class="cell cell-num" role="cell">EUR 1,800.00</span></div>
+                <div class="table-row is-selected" role="row"><span class="cell" role="cell">Development and CMS setup</span><span class="cell cell-num" role="cell">1</span><span class="cell cell-num" role="cell">EUR 2,100.00</span><span class="cell cell-num" role="cell">EUR 2,100.00</span></div>
+              </div>
+            </div>
+            <span class="ds-cap">table table-compact, 44 px rows (table-comfortable is 56): default, hover, selected. Money in cell-num.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Approvals ================= -->
+  <section class="ds-section">
+    <header class="ds-section-head">
+      <h3 class="t-overline">Approvals</h3>
+      <p>An <code>.approval</code> card says what it is, for whom and why it was prepared, shows a preview and offers one clear action. Words written by AI are marked and are never sent without approval. On a marketplace the user submits by hand.</p>
+    </header>
+    <div class="ds-body">
+      <div class="ds-grid-3">
+        <div class="ds-spec ds-spec-fill">
+          <article class="card card-raised approval">
+            <header class="approval-head"><span class="approval-kind"><i class="icon icon-proposals"></i>Proposal draft</span><span class="ai-mark">Written by AI</span></header>
+            <h4 class="approval-title">Speed up a Shopify store (Core Web Vitals)</h4>
+            <p class="approval-for">For <b>Daniel</b> · shared job post from a marketplace</p>
+            <p class="approval-why"><span class="t-overline">Why</span><span>This lead scored 91. You asked for a draft for every hot lead.</span></p>
+            <div class="approval-preview">Hi Daniel, you want your Shopify store to pass <span class="claim">Core Web Vitals</span>.<sup class="cite">1</sup> I did this for another store last year: <span class="claim">LCP went from 5.9 s to 1.8 s</span>.<sup class="cite">2</sup> I can <span class="claim">start this week</span><sup class="cite">3</sup> and would finish in about two weeks.</div>
+            <p class="approval-note"><i class="icon icon-lock"></i><span><b>You submit it yourself on the marketplace.</b> Tapish never posts there.</span></p>
+            <div class="actions-stack">
+              <button class="btn btn-primary btn-lg btn-block"><i class="icon icon-copy"></i>Copy and open the post</button>
+              <div class="actions-row"><button class="btn btn-secondary">Edit</button><button class="btn btn-ghost">Skip</button></div>
+            </div>
+          </article>
+          <span class="ds-cap">Marketplace lead: copy, then submit by hand</span>
+        </div>
+        <div class="ds-spec ds-spec-fill">
+          <article class="card card-raised approval">
+            <header class="approval-head"><span class="approval-kind"><i class="icon icon-mail"></i>Reply draft</span><span class="ai-mark">Written by AI</span></header>
+            <h4 class="approval-title">Reply to Sofia Brandt</h4>
+            <p class="approval-for">For <b>Sofia Brandt</b>, Brandt Immobilien · website form</p>
+            <p class="approval-why"><span class="t-overline">Why</span><span>A new enquiry arrived from your website form 1 h ago.</span></p>
+            <div class="approval-preview"><span class="preview-meta">Subject: Your new website for Brandt Immobilien</span>Hi Sofia, thank you for writing, and thanks to Tom for the introduction. A budget of EUR 3,500–5,000 fits a site of this size. Could we talk for 20 minutes next week? I am free on Monday or Tuesday afternoon.</div>
+            <p class="approval-note"><i class="icon icon-lock"></i><span>Nothing is sent until you approve it.</span></p>
+            <div class="actions-stack">
+              <button class="btn btn-primary btn-lg btn-block"><i class="icon icon-send"></i>Send reply</button>
+              <div class="actions-row"><button class="btn btn-secondary">Edit</button><button class="btn btn-ghost">Skip</button></div>
+            </div>
+          </article>
+          <span class="ds-cap">An email reply written by AI</span>
+        </div>
+        <div class="ds-spec ds-spec-fill">
+          <article class="card card-raised approval">
+            <header class="approval-head"><span class="approval-kind"><i class="icon icon-contracts"></i>Contract</span><span class="template-mark">From your template</span></header>
+            <h4 class="approval-title">Contract for Harbor Coffee Co.</h4>
+            <p class="approval-for">For <b>Harbor Coffee Co.</b> · email</p>
+            <p class="approval-why"><span class="t-overline">Why</span><span>They accepted your $2,800.00 proposal. The terms are copied from it.</span></p>
+            <div class="approval-preview"><span class="preview-meta">Services agreement · 4 pages</span>Markovic Studio and Harbor Coffee Co. · Fee $2,800.00 · Built from your approved contract template. You countersign after they sign.</div>
+            <p class="approval-note"><i class="icon icon-lock"></i><span>Nothing is sent until you approve it.</span></p>
+            <div class="actions-stack">
+              <button class="btn btn-primary btn-lg btn-block"><i class="icon icon-send"></i>Send contract</button>
+              <div class="actions-row"><button class="btn btn-secondary">Edit</button><button class="btn btn-ghost">Skip</button></div>
+            </div>
+          </article>
+          <span class="ds-cap">A document built from an approved template</span>
+        </div>
+      </div>
+      <div class="ds-grid-4">
+        <div class="ds-spec ds-spec-fill"><div class="card"><p class="t-heading-sm">Lindner Architekten GmbH</p><p class="t-body-sm ink-2">Berlin · EUR 2,500.00 due 10 Jan 2027</p></div><span class="ds-cap"><code>.card</code>: flat, a hairline</span></div>
+        <div class="ds-spec ds-spec-fill"><div class="card is-hover"><p class="t-heading-sm">Lindner Architekten GmbH</p><p class="t-body-sm ink-2">Berlin · EUR 2,500.00 due 10 Jan 2027</p></div><span class="ds-cap">is-hover</span></div>
+        <div class="ds-spec ds-spec-fill"><div class="card is-selected"><p class="t-heading-sm">Lindner Architekten GmbH</p><p class="t-body-sm ink-2">Berlin · EUR 2,500.00 due 10 Jan 2027</p></div><span class="ds-cap">is-selected: wash and bar</span></div>
+        <div class="ds-spec ds-spec-fill"><div class="card card-raised"><p class="t-heading-sm">Lindner Architekten GmbH</p><p class="t-body-sm ink-2">Berlin · EUR 2,500.00 due 10 Jan 2027</p></div><span class="ds-cap"><code>.card-raised</code>: floats, phone only</span></div>
+      </div>
+      <div class="ds-grid-2">
+        <div class="ds-spec ds-spec-fill">
+          <article class="card approval">
+            <header class="approval-head"><span class="approval-kind"><i class="icon icon-mail"></i>Reply draft</span><span class="ai-mark">Written by AI</span></header>
+            <h4 class="approval-title">Reply to Sofia Brandt</h4>
+            <p class="approval-for">For <b>Sofia Brandt</b>, Brandt Immobilien · website form</p>
+            <p class="approval-why"><span class="t-overline">Why</span><span>A new enquiry arrived from your website form 1 h ago.</span></p>
+            <div class="actions"><button class="btn btn-ghost actions-start">Skip</button><button class="btn btn-secondary">Edit</button><button class="btn btn-primary"><i class="icon icon-send"></i>Send reply</button></div>
+          </article>
+          <span class="ds-cap">Desktop: the same card with <code>.actions</code>. Flat <code>.card</code>, no elevation.</span>
+        </div>
+        <div class="ds-spec ds-spec-fill">
+          <div class="card approval" aria-hidden="true">
+            <div class="approval-head"><span class="sk sk-line" style="inline-size:112px"></span><span class="sk sk-chip"></span></div>
+            <span class="sk sk-title" style="inline-size:72%"></span>
+            <span class="sk sk-line" style="inline-size:54%"></span>
+            <span class="sk sk-line" style="inline-size:88%"></span>
+            <div class="actions"><span class="sk sk-btn" style="inline-size:64px"></span><span class="sk sk-btn" style="inline-size:120px"></span></div>
+          </div>
+          <span class="ds-cap">Its skeleton, in the shape of the card</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Autopilot ================= -->
+  <section class="ds-section">
+    <header class="ds-section-head">
+      <h3 class="t-overline">Autopilot</h3>
+      <p>The switch shows the level and pauses all automatic sending in one tap. Scheduled sends wait out a cancel window; the line is the time left. Done for you is a plain ledger, newest first, with the rule that acted and Undo where it is possible.</p>
+    </header>
+    <div class="ds-body">
+      <div class="ds-grid-4">
+        <div class="ds-spec ds-spec-fill">
+          <div class="autopilot" data-level="manual">
+            <span class="autopilot-pips" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="autopilot-text"><span class="autopilot-label">Autopilot</span><span class="autopilot-level">Manual</span></span>
+            <button class="btn btn-secondary btn-sm">Change</button>
+            <p class="autopilot-note">Reads and scores every lead. Prepares nothing and sends nothing.</p>
+          </div>
+          <span class="ds-cap">data-level="manual"</span>
+        </div>
+        <div class="ds-spec ds-spec-fill">
+          <div class="autopilot" data-level="assisted">
+            <span class="autopilot-pips" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="autopilot-text"><span class="autopilot-label">Autopilot</span><span class="autopilot-level">Assisted</span></span>
+            <button class="btn btn-secondary btn-sm"><i class="glyph glyph-pause"></i>Pause</button>
+            <p class="autopilot-note">Prepares the next step for every lead. You send each one.</p>
+          </div>
+          <span class="ds-cap">data-level="assisted"</span>
+        </div>
+        <div class="ds-spec ds-spec-fill">
+          <div class="autopilot" data-level="autopilot">
+            <span class="autopilot-pips" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="autopilot-text"><span class="autopilot-label">Autopilot</span><span class="autopilot-level">Autopilot</span></span>
+            <button class="btn btn-secondary btn-sm"><i class="glyph glyph-pause"></i>Pause</button>
+            <p class="autopilot-note">Approved templates go out by rule. AI drafts still wait for you.</p>
+          </div>
+          <span class="ds-cap">data-level="autopilot"</span>
+        </div>
+        <div class="ds-spec ds-spec-fill">
+          <div class="autopilot is-paused" data-level="autopilot">
+            <span class="autopilot-pips" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="autopilot-text"><span class="autopilot-label">Autopilot</span><span class="autopilot-level">Paused</span></span>
+            <button class="btn btn-primary btn-sm">Resume</button>
+            <p class="autopilot-note">Paused by you at 09:38. Nothing is sent. 1 send is held.</p>
+          </div>
+          <span class="ds-cap">is-paused</span>
+        </div>
+      </div>
+      <div class="ds-row ds-row-center">
+        <div class="ds-spec"><button class="autopilot-compact" data-level="manual"><span class="autopilot-pips" aria-hidden="true"><i></i><i></i><i></i></span>Manual</button><span class="ds-cap">autopilot-compact, manual</span></div>
+        <div class="ds-spec"><button class="autopilot-compact" data-level="assisted"><span class="autopilot-pips" aria-hidden="true"><i></i><i></i><i></i></span>Assisted</button><span class="ds-cap">assisted</span></div>
+        <div class="ds-spec"><button class="autopilot-compact" data-level="autopilot"><span class="autopilot-pips" aria-hidden="true"><i></i><i></i><i></i></span>Autopilot</button><span class="ds-cap">autopilot</span></div>
+        <div class="ds-spec"><button class="autopilot-compact is-paused" data-level="autopilot"><span class="autopilot-pips" aria-hidden="true"><i></i><i></i><i></i></span>Paused</button><span class="ds-cap">is-paused</span></div>
+        <div class="ds-spec"><button class="autopilot-compact is-focus" data-level="assisted"><span class="autopilot-pips" aria-hidden="true"><i></i><i></i><i></i></span>Assisted</button><span class="ds-cap">focus</span></div>
+      </div>
+      <div class="ds-grid-2">
+        <div class="ds-stack-lg">
+          <div class="ds-spec ds-spec-fill">
+            <div class="scheduled" style="--remaining:0.8">
+              <span class="scheduled-mark"><i class="glyph glyph-scheduled"></i></span>
+              <div><p class="scheduled-title">Payment reminder to Meridian Realty</p><p class="scheduled-meta">INV-0039 · template “Friendly reminder” · <b>sends in 8 min</b></p></div>
+              <button class="btn btn-secondary btn-sm"><i class="icon icon-stop"></i>Stop</button>
+              <span class="time-line" role="progressbar" aria-label="Time left before it sends" aria-valuenow="8" aria-valuemin="0" aria-valuemax="10"></span>
+            </div>
+            <span class="ds-cap"><code>.scheduled</code>: 8 of 10 minutes left, so the line is at 80%</span>
+          </div>
+          <div class="ds-spec ds-spec-fill">
+            <div class="scheduled" style="--remaining:0.1">
+              <span class="scheduled-mark"><i class="glyph glyph-scheduled"></i></span>
+              <div><p class="scheduled-title">Payment reminder to Meridian Realty</p><p class="scheduled-meta">INV-0039 · template “Friendly reminder” · <b>sends in 1 min</b></p></div>
+              <button class="btn btn-secondary btn-sm is-focus"><i class="icon icon-stop"></i>Stop</button>
+              <span class="time-line" role="progressbar" aria-label="Time left before it sends" aria-valuenow="1" aria-valuemin="0" aria-valuemax="10"></span>
+            </div>
+            <span class="ds-cap">Nearly out of time, Stop in focus</span>
+          </div>
+        </div>
+        <div class="ds-spec ds-spec-fill">
+          <div class="card">
+            <div class="card-head"><h4 class="t-overline">Done for you today</h4><span class="t-caption ink-3">Newest first</span></div>
+            <ul class="done-list">
+              <li class="done-row"><span class="done-time">09:29</span><i class="glyph glyph-check done-mark"></i><p class="done-what">Read and scored 6 new leads<span class="done-rule">Always on · 2 hot, 1 warm, 2 mild, 1 cold</span></p><span class="done-fixed"></span></li>
+              <li class="done-row"><span class="done-time">08:44</span><i class="glyph glyph-check done-mark"></i><p class="done-what">Sent an acknowledgement to Sofia Brandt<span class="done-rule">Rule: New enquiry · template “Thanks, I got your message”</span></p><span class="done-fixed">Cannot be undone</span></li>
+              <li class="done-row"><span class="done-time">08:10</span><i class="glyph glyph-check done-mark"></i><p class="done-what">Stopped follow-ups for Harbor Coffee Co.<span class="done-rule">Always on · they replied</span></p><button class="btn btn-ghost btn-sm"><i class="glyph glyph-undo"></i>Undo</button></li>
+              <li class="done-row"><span class="done-time">07:30</span><i class="glyph glyph-check done-mark"></i><p class="done-what">Moved “Data entry task, 5,000 rows” to Dismissed<span class="done-rule">Rule: Below your line · score 18</span></p><button class="btn btn-ghost btn-sm"><i class="glyph glyph-undo"></i>Undo</button></li>
+              <li class="done-row"><span class="done-time">00:00</span><i class="glyph glyph-check done-mark"></i><p class="done-what">Marked INV-0039 overdue<span class="done-rule">Always on · its due date passed</span></p><span class="done-fixed"></span></li>
+            </ul>
+          </div>
+          <span class="ds-cap"><code>.done-row</code>: time, what was done, the rule that did it, Undo where possible. Times are sample data.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Feedback ================= -->
+  <section class="ds-section">
+    <header class="ds-section-head">
+      <h3 class="t-overline">Banners, snackbar, progress</h3>
+      <p>Kinds differ by icon and edge, not only by colour. Only an error is crimson, and it always offers a way forward. A snackbar's line is the time left to undo (8 seconds).</p>
+    </header>
+    <div class="ds-body">
+      <div class="ds-grid-2">
+        <div class="ds-stack">
+          <div class="banner" data-kind="info" role="status"><i class="icon icon-info"></i><div><p class="banner-title">Autopilot is on</p><p class="banner-text">Approved templates are sent by rule. AI drafts still wait for you.</p></div><div class="banner-actions"><button class="btn btn-ghost btn-sm">See rules</button></div></div>
+          <div class="banner" data-kind="success" role="status"><i class="icon icon-success"></i><div><p class="banner-title">Contract sent to Harbor Coffee Co.</p><p class="banner-text">They get a private link. You countersign after they sign.</p></div></div>
+          <span class="ds-cap">data-kind="info" and "success"</span>
+        </div>
+        <div class="ds-stack">
+          <div class="banner" data-kind="warning" role="status"><i class="icon icon-warning"></i><div><p class="banner-title">First send for this rule</p><p class="banner-text">The reminder to Meridian Realty is held so you can see a real example.</p></div><div class="banner-actions"><button class="btn btn-secondary btn-sm">Review</button></div></div>
+          <div class="banner" data-kind="error" role="alert"><i class="icon icon-error"></i><div><p class="banner-title">The reply to Sofia Brandt was not sent</p><p class="banner-text">The mail server did not answer. Your text is kept.</p></div><div class="banner-actions"><button class="btn btn-secondary btn-sm"><i class="icon icon-retry"></i>Try again</button></div></div>
+          <span class="ds-cap">data-kind="warning" and "error" with a retry action</span>
+        </div>
+      </div>
+      <div class="ds-row">
+        <div class="ds-spec ds-spec-fill ds-w-phone"><div class="banner banner-slim" data-kind="info" role="status"><i class="icon icon-offline"></i><p class="banner-text">You are offline. Changes wait to sync.</p></div><span class="ds-cap">banner-slim: offline</span></div>
+        <div class="ds-spec"><div class="snackbar" role="status" style="--remaining:0.62"><span class="snackbar-text">Lead dismissed</span><button class="snackbar-action"><i class="glyph glyph-undo"></i>Undo</button><span class="time-line"></span></div><span class="ds-cap">Snackbar with undo, 5 of 8 s left</span></div>
+        <div class="ds-spec"><div class="snackbar" role="status" style="--remaining:0.25"><span class="snackbar-text">Moved to Negotiating<small>Mobile app UI design (12 screens)</small></span><button class="snackbar-action"><i class="glyph glyph-undo"></i>Undo</button><span class="time-line"></span></div><span class="ds-cap">Two lines, 2 of 8 s left</span></div>
+      </div>
+      <div class="ds-row">
+        <div class="ds-spec ds-spec-fill ds-w-phone"><span class="progress" style="--value:0.4444" role="progressbar" aria-valuenow="44" aria-valuemin="0" aria-valuemax="100" aria-label="Paid"></span><div class="progress-caption"><span>EUR 2,000.00 of EUR 4,500.00 paid</span><span>44%</span></div><span class="ds-cap"><code>.progress</code>: the rule under an invoice total is how much is paid</span></div>
+        <div class="ds-spec ds-spec-fill ds-w-phone"><span class="progress is-crimson" style="--value:0" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Paid"></span><div class="progress-caption"><span>Nothing paid yet</span><span class="flag">Overdue</span></div><span class="ds-cap">Nothing paid, overdue</span></div>
+        <div class="ds-spec"><span class="spinner"></span><span class="ds-cap">Spinner (inside a loading button only)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Overlays ================= -->
+  <section class="ds-section">
+    <header class="ds-section-head">
+      <h3 class="t-overline">Dialog, sheet, menu, tooltip, command palette</h3>
+      <p>A dialog is asked only for what cannot be undone. Glass is used on floating controls only; <code>.no-glass</code> gives the opaque fallback. Everything that floats shares the one soft elevation.</p>
+    </header>
+    <div class="ds-body">
+      <div class="ds-grid-2">
+        <div class="ds-spec ds-spec-fill">
+          <div class="ds-stage ds-stage-scrim">
+            <div class="ds-behind" aria-hidden="true"><b>Contract for Harbor Coffee Co.</b><span>Services agreement · Fee $2,800.00</span></div>
+            <div class="scrim"></div>
+            <div class="dialog" role="alertdialog" aria-labelledby="dlg-{{theme}}">
+              <h4 class="dialog-title" id="dlg-{{theme}}">Send this contract to Harbor Coffee Co.?</h4>
+              <p class="dialog-text">They get an email with a private link. A sent email cannot be unsent.</p>
+              <div class="actions"><button class="btn btn-ghost">Cancel</button><button class="btn btn-primary"><i class="icon icon-send"></i>Send contract</button></div>
+            </div>
+          </div>
+          <span class="ds-cap">Dialog on a scrim</span>
+        </div>
+        <div class="ds-spec ds-spec-fill">
+          <div class="ds-stage ds-stage-scrim ds-stage-sheet">
+            <div class="ds-behind" aria-hidden="true"><b>Monthly SEO reporting</b><span>Job board · $300 a month</span></div>
+            <div class="scrim"></div>
+            <div class="sheet ds-w-phone" role="dialog" aria-label="Snooze this lead">
+              <span class="sheet-grabber"></span>
+              <h4 class="sheet-title">Snooze this lead</h4>
+              <div class="menu-touch">
+                <button class="menu-item"><i class="icon icon-time"></i>Later today<span class="menu-end tnum">16:00</span></button>
+                <button class="menu-item is-hover"><i class="icon icon-today"></i>Tomorrow morning<span class="menu-end tnum">Fri 09:00</span></button>
+                <button class="menu-item"><i class="icon icon-calendar"></i>Next week<span class="menu-end tnum">Mon 28 Dec</span></button>
+              </div>
+            </div>
+          </div>
+          <span class="ds-cap">Bottom sheet, 48 px rows</span>
+        </div>
+      </div>
+      <div class="ds-row">
+        <div class="ds-spec">
+          <div class="menu" role="menu">
+            <span class="menu-label">This lead</span>
+            <button class="menu-item is-hover" role="menuitem"><i class="icon icon-edit"></i>Draft proposal<span class="menu-end"><kbd class="kbd">P</kbd></span></button>
+            <button class="menu-item" role="menuitem"><i class="icon icon-bookmark"></i>Save to pipeline<span class="menu-end"><kbd class="kbd">S</kbd></span></button>
+            <button class="menu-item" role="menuitem"><i class="icon icon-snooze"></i>Snooze<span class="menu-end"><kbd class="kbd">H</kbd></span></button>
+            <button class="menu-item" role="menuitem"><i class="icon icon-reject"></i>Not a fit<span class="menu-end"><kbd class="kbd">X</kbd></span></button>
+            <button class="menu-item is-disabled" role="menuitem" aria-disabled="true"><i class="icon icon-send"></i>Send proposal</button>
+            <div class="menu-divider"></div>
+            <button class="menu-item is-destructive" role="menuitem"><i class="icon icon-trash"></i>Delete lead</button>
+          </div>
+          <span class="ds-cap">Menu: hover, default, disabled, destructive</span>
+        </div>
+        <div class="ds-spec">
+          <div class="menu" role="listbox">
+            <button class="menu-item" role="option">Newest first</button>
+            <button class="menu-item is-selected" role="option" aria-selected="true">Highest score<span class="menu-end"><i class="glyph glyph-check"></i></span></button>
+            <button class="menu-item" role="option">Largest budget</button>
+          </div>
+          <span class="ds-cap">Menu with a selected option</span>
+        </div>
+        <div class="ds-spec ds-stack">
+          <span class="tooltip">Not a fit <kbd class="kbd">X</kbd></span>
+          <span class="tooltip">Pause all automatic sending</span>
+          <span class="ds-cap">Tooltip</span>
+        </div>
+        <div class="ds-spec ds-stack">
+          <span class="kbd-group"><kbd class="kbd">Ctrl</kbd><kbd class="kbd">K</kbd></span>
+          <span class="kbd-group"><kbd class="kbd">Esc</kbd></span>
+          <span class="ds-cap">Key hint: desktop only</span>
+        </div>
+      </div>
+      <div class="ds-grid-2">
+        <div class="ds-spec ds-spec-fill">
+          <div class="ds-stage">
+            <div class="ds-behind" aria-hidden="true"><b>Leads</b><span>Speed up a Shopify store (Core Web Vitals)</span><span>Website for a real-estate agency</span><span>Mobile app UI design (12 screens)</span><span>Monthly SEO reporting</span><span>Logo and brand guide</span><span>Data entry task, 5,000 rows</span></div>
+            <div class="palette glass" role="dialog" aria-label="Search and commands">
+              <div class="palette-input"><i class="icon icon-search"></i><span class="value">bran<span class="caret"></span></span><kbd class="kbd">Esc</kbd></div>
+              <div class="palette-group">
+                <p class="palette-label">Leads</p>
+                <div class="palette-item is-selected"><i class="icon icon-leads"></i>Website for a real-estate agency<span class="palette-hint">Sofia Brandt · 84 Hot<kbd class="kbd">↵</kbd></span></div>
+              </div>
+              <div class="palette-group">
+                <p class="palette-label">Clients and invoices</p>
+                <div class="palette-item"><i class="icon icon-clients"></i>Lindner Architekten GmbH<span class="palette-hint">Berlin</span></div>
+                <div class="palette-item"><i class="icon icon-receipt"></i>INV-0042<span class="palette-hint tnum">EUR 2,500.00 due 10 Jan 2027</span></div>
+              </div>
+              <div class="palette-foot"><span><kbd class="kbd">↑</kbd><kbd class="kbd">↓</kbd>Move</span><span><kbd class="kbd">↵</kbd>Open</span><span>Search leads, or type a command</span></div>
+            </div>
+          </div>
+          <span class="ds-cap">Command palette, glass</span>
+        </div>
+        <div class="ds-spec ds-spec-fill">
+          <div class="ds-stage">
+            <div class="ds-behind" aria-hidden="true"><b>Leads</b><span>Speed up a Shopify store (Core Web Vitals)</span><span>Website for a real-estate agency</span><span>Mobile app UI design (12 screens)</span><span>Monthly SEO reporting</span><span>Logo and brand guide</span><span>Data entry task, 5,000 rows</span></div>
+            <div class="palette glass no-glass" role="dialog" aria-label="Search and commands">
+              <div class="palette-input"><i class="icon icon-search"></i><span class="placeholder">Search leads, or type a command</span><kbd class="kbd">Esc</kbd></div>
+              <div class="palette-group">
+                <p class="palette-label">Commands</p>
+                <div class="palette-item is-selected"><i class="icon icon-capture"></i>Add a lead<span class="palette-hint"><kbd class="kbd">↵</kbd></span></div>
+                <div class="palette-item"><i class="icon icon-pause"></i>Pause Autopilot</div>
+                <div class="palette-item"><i class="icon icon-check"></i>Open Approvals<span class="palette-hint">3 waiting</span></div>
+              </div>
+              <div class="palette-foot"><span><kbd class="kbd">↑</kbd><kbd class="kbd">↓</kbd>Move</span><span><kbd class="kbd">↵</kbd>Run</span></div>
+            </div>
+          </div>
+          <span class="ds-cap">Command palette, <code>.no-glass</code> opaque fallback</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Navigation ================= -->
+  <section class="ds-section">
+    <header class="ds-section-head">
+      <h3 class="t-overline">Navigation</h3>
+      <p>Phone: a floating bar with five places. Tablet: a rail. Desktop: a sidebar with search, the workspace switcher and the Autopilot switch. The current place is <code>aria-current="page"</code>.</p>
+    </header>
+    <div class="ds-body">
+      <div class="ds-row">
+        <div class="ds-spec">
+          <div class="ds-navstage">
+            <article class="lead-row" data-heat="mild" style="--score:58"><h4 class="lead-title">Logo and brand guide</h4><p class="lead-meta"><i class="icon icon-referral"></i><span>Referral</span><b>GBP 600 fixed</b><span>Yesterday</span></p><div class="score score-md"><span class="score-num">58</span><span class="heat-word"><i class="glyph heat-glyph"></i>Mild</span></div><div class="lead-foot"><span class="stage-tag" data-stage="new">New</span><span class="reason">Fits a free week</span><span class="reason" data-sign="minus">Outside core skills</span></div><span class="score-line"></span></article>
+            <nav class="nav-bar glass" aria-label="Main">
+              <a class="nav-item" aria-current="page"><i class="icon icon-today"></i>Today<span class="badge">3</span></a>
+              <a class="nav-item"><i class="icon icon-leads"></i>Leads</a>
+              <a class="nav-item"><i class="icon icon-pipeline"></i>Pipeline</a>
+              <a class="nav-item"><i class="icon icon-money"></i>Money</a>
+              <a class="nav-item"><i class="icon icon-more"></i>More</a>
+            </nav>
+          </div>
+          <span class="ds-cap"><code>.nav-bar.glass</code> over a list. Badge 3 = approvals waiting.</span>
+        </div>
+        <div class="ds-spec">
+          <div class="ds-navstage">
+            <article class="lead-row" data-heat="mild" style="--score:58"><h4 class="lead-title">Logo and brand guide</h4><p class="lead-meta"><i class="icon icon-referral"></i><span>Referral</span><b>GBP 600 fixed</b><span>Yesterday</span></p><div class="score score-md"><span class="score-num">58</span><span class="heat-word"><i class="glyph heat-glyph"></i>Mild</span></div><div class="lead-foot"><span class="stage-tag" data-stage="new">New</span><span class="reason">Fits a free week</span><span class="reason" data-sign="minus">Outside core skills</span></div><span class="score-line"></span></article>
+            <nav class="nav-bar glass no-glass" aria-label="Main">
+              <a class="nav-item"><i class="icon icon-today"></i>Today<span class="badge">3</span></a>
+              <a class="nav-item" aria-current="page"><i class="icon icon-leads"></i>Leads</a>
+              <a class="nav-item is-hover"><i class="icon icon-pipeline"></i>Pipeline</a>
+              <a class="nav-item is-focus"><i class="icon icon-money"></i>Money</a>
+              <a class="nav-item"><i class="icon icon-more"></i>More</a>
+            </nav>
+          </div>
+          <span class="ds-cap"><code>.no-glass</code>: opaque. Leads current, Pipeline hover, Money focus.</span>
+        </div>
+      </div>
+      <div class="ds-row">
+        <div class="ds-spec">
+          <div class="ds-rail-stage">
+            <nav class="nav-rail" aria-label="Main">
+              <span class="monogram">M</span>
+              <span class="rail-gap"></span>
+              <a class="rail-item"><i class="icon icon-today"></i>Today<span class="badge">3</span></a>
+              <a class="rail-item" aria-current="page"><i class="icon icon-leads"></i>Leads</a>
+              <a class="rail-item is-hover"><i class="icon icon-pipeline"></i>Pipeline</a>
+              <a class="rail-item is-focus"><i class="icon icon-money"></i>Money</a>
+              <a class="rail-item"><i class="icon icon-more"></i>More</a>
+            </nav>
+          </div>
+          <span class="ds-cap">nav-rail, tablet</span>
+        </div>
+        <div class="ds-spec">
+          <div class="ds-sidebar-stage">
+            <aside class="sidebar" aria-label="Main">
+              <button class="workspace"><span class="monogram">M</span><span class="workspace-text"><span class="workspace-name truncate">Markovic Studio</span><span class="workspace-meta">Pro · 1 member</span></span><i class="icon icon-switcher"></i></button>
+              <div class="input input-sm search-field"><i class="icon icon-search"></i><span class="placeholder">Search</span><span class="kbd-group"><kbd class="kbd">Ctrl</kbd><kbd class="kbd">K</kbd></span></div>
+              <nav class="sidebar-nav">
+                <a class="side-item"><i class="icon icon-today"></i>Today<span class="side-count">3</span></a>
+                <a class="side-item" aria-current="page"><i class="icon icon-leads"></i>Leads<span class="side-count">6</span></a>
+                <a class="side-item is-hover"><i class="icon icon-pipeline"></i>Pipeline</a>
+                <a class="side-item is-focus"><i class="icon icon-clients"></i>Clients</a>
+                <a class="side-item"><i class="icon icon-proposals"></i>Proposals</a>
+                <a class="side-item"><i class="icon icon-contracts"></i>Contracts</a>
+                <a class="side-item"><i class="icon icon-projects"></i>Projects</a>
+                <a class="side-item"><i class="icon icon-time"></i>Time</a>
+                <a class="side-item"><i class="icon icon-money"></i>Money</a>
+                <a class="side-item"><i class="icon icon-automations"></i>Automations</a>
+                <a class="side-item"><i class="icon icon-analytics"></i>Analytics</a>
+                <a class="side-item"><i class="icon icon-settings"></i>Settings</a>
+              </nav>
+              <div class="sidebar-foot">
+                <div class="autopilot" data-level="autopilot">
+                  <span class="autopilot-pips" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="autopilot-text"><span class="autopilot-label">Autopilot</span><span class="autopilot-level">Autopilot</span></span>
+                  <button class="btn btn-secondary btn-sm"><i class="glyph glyph-pause"></i>Pause</button>
+                </div>
+                <button class="workspace"><span class="avatar">LM</span><span class="workspace-text"><span class="workspace-name truncate">Lena Markovic</span><span class="workspace-meta">Web developer, Lisbon</span></span></button>
+              </div>
+            </aside>
+          </div>
+          <span class="ds-cap">sidebar, desktop: Leads current, Pipeline hover, Clients focus</span>
+        </div>
+        <div class="ds-spec ds-stack-lg">
+          <div class="ds-row ds-row-center ds-row-tight"><span class="avatar avatar-sm">LM</span><span class="avatar">LM</span><span class="avatar avatar-lg">LM</span><span class="avatar avatar-quiet">SB</span><span class="avatar-stack"><span class="avatar">LM</span><span class="avatar avatar-quiet">SB</span><span class="avatar avatar-quiet">D</span></span></div>
+          <span class="ds-cap">avatar: sm 24, md 32, lg 40, quiet, stack</span>
+          <div class="ds-row ds-row-center ds-row-tight"><span class="monogram">M</span><span class="monogram monogram-lg">M</span></div>
+          <span class="ds-cap">monogram: the workspace</span>
+          <div class="ds-row ds-row-center ds-row-tight"><span class="badge">3</span><span class="badge">12</span><span class="badge badge-quiet">6</span><span class="badge badge-crimson">1</span><span class="dot"></span></div>
+          <span class="ds-cap">badge, quiet, crimson (overdue count), unread dot</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Loading and empty ================= -->
+  <section class="ds-section">
+    <header class="ds-section-head">
+      <h3 class="t-overline">Loading and empty</h3>
+      <p>A skeleton has the shape of what it stands for and does not shimmer. An empty state says what belongs here in one sentence and offers one clear action.</p>
+    </header>
+    <div class="ds-body">
+      <div class="ds-grid-2">
+        <div class="ds-stack-lg">
+          <div class="ds-spec ds-spec-fill">
+            <div class="ds-panel" aria-hidden="true">
+              <div class="lead-row"><span class="sk sk-title" style="inline-size:78%"></span><span class="sk sk-line" style="inline-size:56%;margin-block-start:8px"></span><span class="sk sk-num" style="grid-column:2;grid-row:1 / span 2"></span><div class="lead-foot"><span class="sk sk-line" style="inline-size:40px"></span><span class="sk sk-chip"></span><span class="sk sk-chip" style="inline-size:120px"></span></div><span class="score-line"></span></div>
+              <div class="lead-row"><span class="sk sk-title" style="inline-size:62%"></span><span class="sk sk-line" style="inline-size:48%;margin-block-start:8px"></span><span class="sk sk-num" style="grid-column:2;grid-row:1 / span 2"></span><div class="lead-foot"><span class="sk sk-line" style="inline-size:40px"></span><span class="sk sk-chip" style="inline-size:132px"></span></div><span class="score-line"></span></div>
+            </div>
+            <span class="ds-cap">Skeleton lead rows</span>
+          </div>
+          <div class="ds-spec ds-spec-fill">
+            <div class="ds-panel" aria-hidden="true">
+              <div class="table lead-table table-compact">
+                <div class="table-head"><span>Score</span><span>Lead</span><span class="cell-end">Budget · Age</span></div>
+                <div class="table-row"><span class="sk sk-num" style="block-size:36px"></span><div class="ds-stack"><span class="sk sk-title" style="inline-size:70%"></span><span class="sk sk-line" style="inline-size:42%"></span></div><div class="ds-stack" style="justify-items:end"><span class="sk sk-title" style="inline-size:84px"></span><span class="sk sk-line" style="inline-size:40px"></span></div><span class="score-line"></span></div>
+                <div class="table-row"><span class="sk sk-num" style="block-size:36px"></span><div class="ds-stack"><span class="sk sk-title" style="inline-size:54%"></span><span class="sk sk-line" style="inline-size:36%"></span></div><div class="ds-stack" style="justify-items:end"><span class="sk sk-title" style="inline-size:112px"></span><span class="sk sk-line" style="inline-size:28px"></span></div><span class="score-line"></span></div>
+              </div>
+            </div>
+            <span class="ds-cap">Skeleton table rows</span>
+          </div>
+        </div>
+        <div class="ds-spec ds-spec-fill">
+          <div class="ds-panel">
+            <div class="empty">
+              <span class="empty-art">{{svg:illustrations/no-leads.svg}}</span>
+              <h4 class="empty-title">No leads yet</h4>
+              <p class="empty-text">Share a job post, forward an email or add your web form. Each lead lands here with a score and plain reasons.</p>
+              <button class="btn btn-primary"><i class="icon icon-plus"></i>Add a lead</button>
+              <a class="link">Load sample leads</a>
+            </div>
+          </div>
+          <span class="ds-cap">Empty state. The four illustrations are on the brand frame.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Documents ================= -->
+  <section class="ds-section">
+    <header class="ds-section-head">
+      <h3 class="t-overline">Citations and the document sheet</h3>
+      <p>Each claim in a draft carries a citation, and the draft names its sources. The <code>.doc-sheet</code> is the paper a client receives, so it stays paper in both themes. Titles are Fraunces; every amount is Schibsted Grotesk with tabular figures.</p>
+    </header>
+    <div class="ds-body">
+      <div class="ds-spec ds-spec-fill">
+        <div class="card ds-w-card">
+          <div class="card-head"><h4 class="t-overline">Proposal draft</h4><span class="ai-mark">Written by AI</span></div>
+          <p class="t-body-lg">Hi Daniel, you want your Shopify store to pass <span class="claim">Core Web Vitals</span>.<sup class="cite">1</sup> I did this for another store last year: <span class="claim">LCP went from 5.9 s to 1.8 s</span>.<sup class="cite">2</sup> I can <span class="claim">start this week</span><sup class="cite">3</sup> and would finish in about two weeks.</p>
+          <div class="grounded" style="margin-block-start: var(--space-4)"><span class="grounded-label">Grounded in</span><span class="grounded-source"><span class="cite">1</span>The job post</span><span class="grounded-source"><span class="cite">2</span>Your portfolio</span><span class="grounded-source"><span class="cite">3</span>Your availability</span></div>
+          <p class="lock-line"><i class="glyph glyph-lock"></i>Nothing is sent until you approve it</p>
+        </div>
+        <span class="ds-cap"><code>.claim</code>, <code>.cite</code>, <code>.grounded</code> and <code>.lock-line</code></span>
+      </div>
+      <div class="ds-spec ds-spec-fill">
+        <div class="ds-desk desk">
+          <article class="doc-sheet" data-theme="light" aria-label="Invoice INV-0042">
+            <header class="doc-head">
+              <div><p class="doc-from-name">Markovic Studio</p><p class="doc-from-meta">Lena Markovic, web developer<br>Lisbon, Portugal</p></div>
+              <div class="doc-kind"><p class="t-overline">Invoice</p><p class="doc-number">INV-0042</p></div>
+            </header>
+            <hr class="doc-rule-double">
+            <dl class="doc-parties">
+              <div><dt>Billed to</dt><dd><b>Lindner Architekten GmbH</b>Berlin, Germany</dd></div>
+              <div><dt>Issued</dt><dd><b class="tnum">1 Dec 2026</b></dd></div>
+              <div><dt>Due</dt><dd><b class="tnum">10 Jan 2027</b></dd></div>
+            </dl>
+            <div class="table doc-table" role="table" aria-label="Invoice lines">
+              <div class="table-head" role="row"><span role="columnheader">Description</span><span role="columnheader" class="cell-end">Qty</span><span role="columnheader" class="cell-end">Rate</span><span role="columnheader" class="cell-end">Amount</span></div>
+              <div class="table-row" role="row"><span class="cell" role="cell">Discovery and sitemap</span><span class="cell cell-num" role="cell">1</span><span class="cell cell-num" role="cell">EUR 600.00</span><span class="cell cell-num" role="cell">EUR 600.00</span></div>
+              <div class="table-row" role="row"><span class="cell" role="cell">Design, 8 pages</span><span class="cell cell-num" role="cell">1</span><span class="cell cell-num" role="cell">EUR 1,800.00</span><span class="cell cell-num" role="cell">EUR 1,800.00</span></div>
+              <div class="table-row" role="row"><span class="cell" role="cell">Development and CMS setup</span><span class="cell cell-num" role="cell">1</span><span class="cell cell-num" role="cell">EUR 2,100.00</span><span class="cell cell-num" role="cell">EUR 2,100.00</span></div>
+            </div>
+            <div class="doc-summary">
+              <div class="doc-summary-seal"><div class="stamp-seal"><span class="stamp-seal-title">Partially paid</span><span class="stamp-seal-meta">15 Dec 2026 · EUR 2,000.00</span></div></div>
+              <dl class="doc-totals">
+                <dt>Subtotal</dt><dd>EUR 4,500.00</dd>
+                <dt>VAT 0%</dt><dd>EUR 0.00</dd>
+                <p class="doc-note">Reverse charge: the customer accounts for VAT.</p>
+                <dt class="doc-total">Total</dt><dd class="doc-total">EUR 4,500.00</dd>
+                <dt>Paid 15 Dec 2026</dt><dd>−EUR 2,000.00</dd>
+                <div class="doc-paid"><span class="progress" style="--value:0.4444" role="progressbar" aria-valuenow="44" aria-valuemin="0" aria-valuemax="100" aria-label="Paid"></span><div class="progress-caption"><span>EUR 2,000.00 of EUR 4,500.00 paid</span><span>44%</span></div></div>
+                <dt class="doc-balance"><b>Balance due</b><small>by 10 Jan 2027</small></dt><dd class="doc-balance-amount">EUR 2,500.00</dd>
+              </dl>
+            </div>
+            <hr class="doc-rule">
+            <dl class="doc-pay">
+              <div><dt>Bank transfer</dt><dd>Markovic Studio<small>IBAN ending 4471</small></dd></div>
+              <div><dt>Wise</dt><dd>billing@markovic.example<small>Wise account email</small></dd></div>
+              <div><dt>Reference</dt><dd>INV-0042<small>Add it to your transfer</small></dd></div>
+            </dl>
+          </article>
+        </div>
+        <span class="ds-cap"><code>.doc-sheet</code> on <code>.desk</code>: invoice INV-0042. The sheet carries data-theme="light" in both themes.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Phone screen parts ================= -->
+  <section class="ds-section">
+    <header class="ds-section-head">
+      <h3 class="t-overline">Phone screen parts</h3>
+      <p><code>.phone</code> is the screen: status bar, <code>.app-bar</code>, the scrolling <code>.screen</code>, then the floating <code>.dock</code> (the glass bar plus the solid <code>.capture</code> button) or an opaque <code>.action-bar</code>. The dock draws an opaque safe area under itself, so nothing scrolls behind the home indicator.</p>
+      <p>The empty state is shown here inside a whole screen, not only as a drawing.</p>
+    </header>
+    <div class="ds-body">
+      <div class="ds-phone-grid">
+        <div class="ds-stack-lg">
+        <div class="ds-spec">
+          <section class="phone ds-phone" aria-label="Leads, no leads yet">
+            <div class="status-bar" aria-hidden="true"><span>9:41</span><span class="status-icons"><i class="icon icon-sys-signal"></i><i class="icon icon-sys-wifi"></i><i class="icon icon-sys-battery"></i></span></div>
+            <header class="app-bar">
+              <h4 class="t-title">Leads</h4>
+              <div class="app-bar-end"><button class="autopilot-compact" data-level="assisted" aria-label="Autopilot level: Assisted"><span class="autopilot-pips" aria-hidden="true"><i></i><i></i><i></i></span>Assisted</button><button class="icon-btn" aria-label="Notifications"><i class="icon icon-bell"></i></button></div>
+            </header>
+            <main class="screen screen-flush">
+              <div class="screen-body">
+                <div class="ds-pad ds-stack">
+                  <div class="list-tools"><div class="input input-lg search-field is-disabled"><i class="icon icon-search"></i><span class="placeholder">Search leads</span></div><button class="icon-btn icon-btn-outlined is-disabled" aria-label="Sort and filter" disabled><i class="icon icon-filter"></i></button></div>
+                  <div class="band-filter band-filter-wrap" role="tablist" aria-label="Filter by band">
+                    <button class="band-filter-item is-on is-empty" role="tab" aria-selected="true"><span class="band-filter-count">0</span><span class="band-filter-label">All</span></button>
+                    <button class="band-filter-item is-empty" role="tab" data-heat="hot"><span class="band-filter-count">0</span><span class="band-filter-label"><i class="glyph heat-glyph"></i>Hot</span></button>
+                    <button class="band-filter-item is-empty" role="tab" data-heat="warm"><span class="band-filter-count">0</span><span class="band-filter-label"><i class="glyph heat-glyph"></i>Warm</span></button>
+                    <button class="band-filter-item is-empty" role="tab" data-heat="mild"><span class="band-filter-count">0</span><span class="band-filter-label"><i class="glyph heat-glyph"></i>Mild</span></button>
+                    <button class="band-filter-item is-empty" role="tab" data-heat="cold"><span class="band-filter-count">0</span><span class="band-filter-label"><i class="glyph heat-glyph"></i>Cold</span></button>
+                  </div>
+                </div>
+                <div class="empty"><span class="empty-art">{{svg:illustrations/no-leads.svg}}</span><h4 class="empty-title">No leads yet</h4><p class="empty-text">Share a job post, forward an email or add your web form. Each lead lands here with a score and plain reasons.</p><button class="btn btn-primary btn-lg"><i class="icon icon-plus"></i>Add a lead</button><a class="link" href="#sources">See all the ways a lead can arrive</a></div>
+              </div>
+            </main>
+            <div class="dock">
+              <nav class="nav-bar glass is-static" aria-label="Main">
+                <a class="nav-item" href="#today"><i class="icon icon-today"></i>Today</a>
+                <a class="nav-item" href="#leads" aria-current="page"><i class="icon icon-leads"></i>Leads</a>
+                <a class="nav-item" href="#pipeline"><i class="icon icon-pipeline"></i>Pipeline</a>
+                <a class="nav-item" href="#money"><i class="icon icon-money"></i>Money</a>
+                <a class="nav-item" href="#more"><i class="icon icon-more"></i>More</a>
+              </nav>
+              <button class="capture" aria-label="Add a lead"><i class="icon icon-lg icon-plus"></i></button>
+            </div>
+            <span class="home-indicator" aria-hidden="true"></span>
+          </section>
+          <span class="ds-cap">A whole screen, 390 × 844: Leads with no leads. Counts are true (all zero), search and sort are disabled, one primary action.</span>
+        </div>
+          <div class="ds-row ds-row-center ds-row-captures">
+            <div class="ds-spec"><button class="capture" aria-label="Add a lead"><i class="icon icon-lg icon-plus"></i></button><span class="ds-cap">capture</span></div>
+            <div class="ds-spec"><button class="capture is-hover" aria-label="Add a lead"><i class="icon icon-lg icon-plus"></i></button><span class="ds-cap">is-hover</span></div>
+            <div class="ds-spec"><button class="capture is-pressed" aria-label="Add a lead"><i class="icon icon-lg icon-plus"></i></button><span class="ds-cap">is-pressed</span></div>
+            <div class="ds-spec"><button class="capture is-focus" aria-label="Add a lead"><i class="icon icon-lg icon-plus"></i></button><span class="ds-cap">is-focus</span></div>
+            <div class="ds-spec"><button class="capture is-disabled" aria-label="Add a lead" disabled><i class="icon icon-lg icon-plus"></i></button><span class="ds-cap">is-disabled</span></div>
+          </div>
+        </div>
+        <div class="ds-stack-lg">
+          <div class="ds-spec ds-spec-fill">
+            <div class="ds-panel ds-pad" data-heat="hot" style="--score:91">
+              <div class="masthead">
+                <h4 class="t-title masthead-title">Speed up a Shopify store (Core Web Vitals)</h4>
+                <p class="masthead-score" aria-label="Score 91 out of 100, Hot"><span class="score-num">91</span><span class="out-of">/100</span><span class="heat-word"><i class="glyph heat-glyph"></i>Hot</span></p>
+                <div class="masthead-meta"><b class="masthead-budget">$1,200 fixed</b><p class="lead-meta"><span>Daniel</span><span class="verified"><i class="icon icon-shield-check"></i>Payment verified</span><span>23 hires</span></p></div>
+                <span class="score-line"></span>
+                <div class="score-scale" aria-hidden="true">
+                  <span data-heat="cold"><span class="heat-word"><i class="glyph heat-glyph"></i>Cold</span><span class="score-range">0–39</span></span>
+                  <span data-heat="mild"><span class="heat-word"><i class="glyph heat-glyph"></i>Mild</span><span class="score-range">40–59</span></span>
+                  <span data-heat="warm"><span class="heat-word"><i class="glyph heat-glyph"></i>Warm</span><span class="score-range">60–79</span></span>
+                  <span data-heat="hot" class="is-on"><span class="heat-word"><i class="glyph heat-glyph"></i>Hot</span><span class="score-range">80–100</span></span>
+                </div>
+              </div>
+            </div>
+            <span class="ds-cap"><code>.masthead</code>: lead detail on a phone. Title at the start, hero score at the end, the score line and band scale under both.</span>
+          </div>
+          <div class="ds-spec ds-spec-fill">
+            <div class="ds-dockstage">
+              <article class="lead-row" data-heat="mild" style="--score:58"><h4 class="lead-title">Logo and brand guide</h4><p class="lead-meta"><i class="icon icon-referral"></i><span>Referral</span><b>GBP 600 fixed</b><span>Yesterday</span></p><div class="score score-md"><span class="score-num">58</span><span class="heat-word"><i class="glyph heat-glyph"></i>Mild</span></div><div class="lead-foot"><span class="stage-tag" data-stage="new">New</span><span class="reason">Fits a free week</span><span class="reason" data-sign="minus">Outside core skills</span></div><span class="score-line"></span></article>
+              <article class="lead-row" data-heat="cold" style="--score:18"><h4 class="lead-title">Data entry task, 5,000 rows</h4><p class="lead-meta"><i class="icon icon-share"></i><span>Marketplace job post</span><b>$50 fixed</b><span>Yesterday</span></p><div class="score score-md"><span class="score-num">18</span><span class="heat-word"><i class="glyph heat-glyph"></i>Cold</span></div><div class="lead-foot"><span class="stage-tag" data-stage="dismissed">Dismissed</span><span class="reason" data-sign="flag">Asks for a free sample</span></div><span class="score-line"></span></article>
+              <div class="dock">
+                <nav class="nav-bar glass is-static" aria-label="Main">
+                  <a class="nav-item" aria-current="page"><i class="icon icon-today"></i>Today<span class="badge">3</span></a>
+                  <a class="nav-item"><i class="icon icon-leads"></i>Leads</a>
+                  <a class="nav-item is-hover"><i class="icon icon-pipeline"></i>Pipeline</a>
+                  <a class="nav-item is-focus"><i class="icon icon-money"></i>Money</a>
+                  <a class="nav-item"><i class="icon icon-more"></i>More</a>
+                </nav>
+                <button class="capture" aria-label="Add a lead"><i class="icon icon-lg icon-plus"></i></button>
+              </div>
+              <span class="home-indicator" aria-hidden="true"></span>
+            </div>
+            <span class="ds-cap"><code>.dock</code> over a list. The fill is 94% and the blur 28 px, so the row behind the bar cannot be read; under the bar the safe area is opaque. The second row is cut by the frame of this sample, not by the bar.</span>
+          </div>
+          <div class="ds-spec ds-spec-fill">
+            <div class="ds-panel">
+              <div class="action-bar is-static" role="toolbar" aria-label="Lead actions">
+                <button class="btn btn-primary btn-lg btn-block"><i class="icon icon-edit"></i>Draft proposal</button>
+                <div class="actions-row"><button class="btn btn-secondary">Save to pipeline</button><button class="btn btn-ghost">Not a fit</button><button class="btn btn-ghost">Snooze</button></div>
+              </div>
+            </div>
+            <span class="ds-cap"><code>.action-bar</code>, lead detail: opaque, primary full width, the rest in one row. Its bottom padding is the safe area.</span>
+          </div>
+          <div class="ds-spec ds-spec-fill">
+            <div class="ds-panel">
+              <div class="action-bar is-static" role="toolbar" aria-label="Invoice actions">
+                <div class="action-bar-row"><button class="btn btn-secondary btn-lg"><i class="icon icon-download"></i>PDF</button><button class="btn btn-primary btn-lg">I have sent the payment</button></div>
+                <p class="lock-line"><i class="glyph glyph-lock"></i>Nothing is charged automatically.</p>
+              </div>
+            </div>
+            <span class="ds-cap"><code>.action-bar</code> with <code>.action-bar-row</code>, client page: short secondary at the start, primary at the end.</span>
+          </div>
+        </div>
+        <div class="ds-stack-lg">
+          <div class="ds-spec ds-spec-fill">
+            <div class="ds-stack">
+              <article class="card card-raised approval">
+                <header class="approval-head"><span class="approval-kind"><i class="icon icon-proposals"></i>Proposal draft</span><span class="ai-mark">Written by AI</span></header>
+                <h4 class="approval-title">Speed up a Shopify store (Core Web Vitals)</h4>
+                <p class="approval-for">For <b>Daniel</b> · marketplace job post</p>
+                <div class="actions-stack"><button class="btn btn-primary btn-lg btn-block"><i class="icon icon-copy"></i>Copy and open the post</button><div class="actions-row"><button class="btn btn-secondary">Edit</button><button class="btn btn-ghost">Skip</button></div></div>
+              </article>
+              <article class="card approval is-collapsed" role="button" tabindex="0" aria-expanded="false">
+                <header class="approval-head"><span class="approval-kind"><i class="icon icon-mail"></i>Reply draft</span><span class="ai-mark">Written by AI</span></header>
+                <div class="approval-open"><h4 class="approval-title">Reply to Sofia Brandt</h4><i class="icon icon-chevron-down"></i></div>
+              </article>
+              <article class="card approval is-collapsed is-hover" role="button" tabindex="0" aria-expanded="false">
+                <header class="approval-head"><span class="approval-kind"><i class="icon icon-contracts"></i>Contract</span><span class="template-mark">From your template</span></header>
+                <div class="approval-open"><h4 class="approval-title">Contract for Harbor Coffee Co.</h4><i class="icon icon-chevron-down"></i></div>
+              </article>
+            </div>
+            <span class="ds-cap">Three approvals as a stack: one open, two <code>.is-collapsed</code> (the last one is-hover). 3 waiting, as the badge says.</span>
+          </div>
+          <div class="ds-spec ds-spec-fill">
+            <ul class="done-list done-brief">
+              <li class="done-row"><i class="glyph glyph-check done-mark"></i><p class="done-what">Read and scored 6 new leads<span class="done-rule">Always on · 4 today, 2 yesterday</span></p></li>
+              <li class="done-row"><i class="glyph glyph-check done-mark"></i><p class="done-what">Moved 1 lead to Dismissed<span class="done-rule">Rule: Below your line · score 18</span></p><button class="btn btn-ghost btn-sm" aria-label="Undo: move the lead back"><i class="glyph glyph-undo"></i>Undo</button></li>
+            </ul>
+            <span class="ds-cap"><code>.done-list.done-brief</code>: the short form without the time column</span>
+          </div>
+          <div class="ds-spec ds-spec-fill">
+            <div class="ds-panel">
+              <div class="due-list">
+                <a class="due-row" href="#inv-0039" aria-label="Invoice INV-0039, Meridian Realty, overdue since today">
+                  <span class="due-body"><span class="lead-title">INV-0039 · Meridian Realty</span><span class="lead-meta"><i class="icon icon-receipt"></i><span>Listings page rebuild</span></span><span class="lead-foot"><span class="flag">Overdue</span><span class="due-since">since today</span></span></span>
+                  <i class="icon icon-chevron-end"></i>
+                </a>
+                <a class="due-row is-hover" href="#inv-0042" aria-label="Invoice INV-0042, Brandt Immobilien, balance due 10 Jan 2027">
+                  <span class="due-body"><span class="lead-title">INV-0042 · Brandt Immobilien</span><span class="lead-meta"><i class="icon icon-receipt"></i><span>Balance due 10 Jan 2027</span></span><span class="lead-foot"><span class="stamp" data-status="partial">Partially paid</span><b class="due-amount">EUR 2,500.00</b></span></span>
+                  <i class="icon icon-chevron-end"></i>
+                </a>
+              </div>
+              <p class="list-end">Nothing else is due today.</p>
+            </div>
+            <span class="ds-cap"><code>.due-row</code> (the second is-hover) and <code>.list-end</code>, the line that says the list has ended</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Desktop pane parts ================= -->
+  <section class="ds-section">
+    <header class="ds-section-head">
+      <h3 class="t-overline">Desktop pane parts</h3>
+      <p>A pane is a <code>.pane-bar</code> with <code>.crumbs</code>, a scrolling body, then an opaque <code>.action-foot</code> or the quiet <code>.key-hints</code> row. A table can carry a <code>.table-group</code> row and, on hover or focus, <code>.row-tools</code>.</p>
+      <p>Key hints are desktop only and never appear on a client page.</p>
+    </header>
+    <div class="ds-body">
+      <div class="ds-grid-2">
+        <div class="ds-spec ds-spec-fill">
+          <div class="ds-panel">
+            <div class="pane-bar">
+              <nav class="crumbs" aria-label="Where you are"><a href="#leads">Leads</a><i class="glyph glyph-chevron-end"></i><a class="is-hover" href="#hot">Hot</a><i class="glyph glyph-chevron-end"></i><span aria-current="page">Speed up a Shopify store</span></nav>
+              <div class="pane-bar-end"><button class="icon-btn icon-btn-sm" aria-label="Previous lead"><i class="icon icon-chevron-up"></i></button><button class="icon-btn icon-btn-sm" aria-label="Next lead"><i class="icon icon-chevron-down"></i></button><button class="icon-btn icon-btn-sm" aria-label="More actions"><i class="icon icon-more"></i></button></div>
+            </div>
+            <div class="ds-pad ds-stack">
+              <dl class="facts">
+                <dt>Goes to</dt><dd><b>Sofia Brandt</b>, Brandt Immobilien<span class="facts-sub">sofia@brandt-immobilien.example · by email</span></dd>
+                <dt>Why</dt><dd>A new enquiry arrived from your website form 1 h ago.<span class="facts-sub">Rule: New enquiry. Drafts a reply, never sends it.</span></dd>
+              </dl>
+              <div class="letter">
+                <div class="letter-subject"><span class="t-overline">Subject</span><b>Your new website for Brandt Immobilien</b></div>
+                <div class="letter-body">
+                  <p>Hi Sofia,</p>
+                  <p>Thank you for writing, and thanks to Tom for the introduction. A budget of <span class="claim">EUR 3,500–5,000</span><sup class="cite">1</sup> <span class="claim">fits a site of this size</span>.<sup class="cite">2</sup></p>
+                  <p>Could we talk for 20 minutes next week? I am <span class="claim">free on Monday or Tuesday afternoon</span>.<sup class="cite">3</sup></p>
+                </div>
+                <div class="grounded"><span class="grounded-label">Grounded in</span><span class="grounded-source"><span class="cite">1</span>The enquiry</span><span class="grounded-source"><span class="cite">2</span>Your price list</span><span class="grounded-source"><span class="cite">3</span>Your calendar</span></div>
+              </div>
+            </div>
+            <div class="action-foot">
+              <div class="actions-start"><button class="btn btn-ghost">Skip</button></div>
+              <button class="btn btn-secondary">Edit</button>
+              <button class="btn btn-primary"><i class="icon icon-send"></i>Send reply<span class="kbd-group"><kbd class="kbd">Ctrl</kbd><kbd class="kbd">↵</kbd></span></button>
+            </div>
+          </div>
+          <span class="ds-cap"><code>.pane-bar</code> with <code>.crumbs</code> (Hot is-hover), <code>.facts</code>, <code>.letter</code>, <code>.action-foot</code>. A key hint inside the primary button takes the button's colours.</span>
+        </div>
+        <div class="ds-stack-lg">
+          <div class="ds-spec ds-spec-fill">
+            <div class="ds-panel">
+              <div class="table lead-table table-compact" role="table" aria-label="Leads">
+                <div class="table-head" role="row"><span role="columnheader" class="is-sorted">Score<i class="glyph glyph-chevron-down"></i></span><span role="columnheader">Lead</span><span role="columnheader" class="cell-end">Budget · Age</span></div>
+                <div class="table-row is-hover" role="row" data-heat="mild" style="--score:58">
+                  <div class="cell cell-score" role="cell"><span class="score-num">58</span><span class="heat-word"><i class="glyph heat-glyph"></i>Mild</span></div>
+                  <div class="cell ds-rel" role="cell"><span class="lead-title truncate">Logo and brand guide</span><p class="lead-meta"><i class="icon icon-referral"></i><span>Referral</span><span class="stage-tag" data-stage="new">New</span></p>
+                    <div class="row-tools" role="toolbar" aria-label="Quick actions"><button class="icon-btn icon-btn-sm" aria-label="Draft proposal"><i class="icon icon-edit"></i></button><button class="icon-btn icon-btn-sm is-hover" aria-label="Snooze"><i class="icon icon-snooze"></i></button><button class="icon-btn icon-btn-sm" aria-label="Not a fit"><i class="icon icon-reject"></i></button></div>
+                  </div>
+                  <div class="cell cell-num" role="cell">GBP 600 fixed<span class="cell-sub">Yesterday</span></div>
+                  <span class="score-line"></span>
+                </div>
+                <div class="table-group" role="row"><i class="glyph glyph-chevron-down"></i><b>Dismissed by Autopilot</b><span class="table-group-note">1 lead · below your line of 30</span><button class="btn btn-ghost btn-sm"><i class="glyph glyph-undo"></i>Undo</button></div>
+                <div class="table-row is-dismissed" role="row" data-heat="cold" style="--score:18">
+                  <div class="cell cell-score" role="cell"><span class="score-num">18</span><span class="heat-word"><i class="glyph heat-glyph"></i>Cold</span></div>
+                  <div class="cell" role="cell"><span class="lead-title truncate">Data entry task, 5,000 rows</span><p class="lead-meta"><i class="icon icon-share"></i><span>Marketplace job post</span><span class="stage-tag" data-stage="dismissed">Dismissed</span></p></div>
+                  <div class="cell cell-num" role="cell">$50 fixed<span class="cell-sub">Yesterday</span></div>
+                  <span class="score-line"></span>
+                </div>
+              </div>
+              <div class="key-hints"><span><kbd class="kbd">↑</kbd><kbd class="kbd">↓</kbd>Move</span><span><kbd class="kbd">↵</kbd>Open</span><span><kbd class="kbd">D</kbd>Draft proposal</span><span><kbd class="kbd">S</kbd>Snooze</span><span><kbd class="kbd">X</kbd>Not a fit</span></div>
+            </div>
+            <span class="ds-cap">The SCORE column is Schibsted Grotesk with tabular digits. <code>.row-tools</code> on the hovered row, a <code>.table-group</code> row with its Undo, then <code>.key-hints</code>.</span>
+          </div>
+          <div class="ds-grid-levels">
+            <div class="ds-spec ds-spec-fill">
+              <div class="ds-panel">
+                <div class="level-list" role="radiogroup" aria-label="Autopilot level">
+                  <label class="list-row level-row"><span class="radio"></span><span><span class="list-row-title">Manual</span><span class="list-row-meta">Scores leads. Prepares nothing.</span></span><span class="autopilot-pips" data-level="manual" aria-hidden="true"><i></i><i></i><i></i></span></label>
+                  <label class="list-row level-row is-hover"><span class="radio is-hover"></span><span><span class="list-row-title">Assisted</span><span class="list-row-meta">Prepares drafts. You send each one.</span></span><span class="autopilot-pips" data-level="assisted" aria-hidden="true"><i></i><i></i><i></i></span></label>
+                  <label class="list-row level-row is-on is-selected"><span class="radio is-checked"></span><span><span class="list-row-title">Autopilot</span><span class="list-row-meta">Also sends your approved templates, after a 10 min cancel window.</span></span><span class="autopilot-pips" data-level="autopilot" aria-hidden="true"><i></i><i></i><i></i></span></label>
+                </div>
+              </div>
+              <span class="ds-cap"><code>.level-list</code>: Assisted hover, Autopilot on</span>
+            </div>
+            <div class="ds-stack-lg">
+              <div class="ds-spec ds-spec-fill">
+                <div class="stage-rows">
+                  <a class="stage-row" href="#new"><span class="stage-tag" data-stage="new">New</span><span class="stage-row-count">4</span><span class="progress" style="--value:0.667"></span></a>
+                  <a class="stage-row" href="#contacted"><span class="stage-tag" data-stage="contacted">Contacted</span><span class="stage-row-count">1</span><span class="progress" style="--value:0.167"></span></a>
+                  <a class="stage-row" href="#proposal-sent"><span class="stage-tag" data-stage="proposal-sent">Proposal sent</span><span class="stage-row-count">0</span><span class="progress" style="--value:0"></span></a>
+                </div>
+                <span class="ds-cap"><code>.stage-rows</code>: 5 open leads of the 6 (1 dismissed); each line is that stage's share of all 6</span>
+              </div>
+              <div class="ds-spec ds-spec-fill">
+                <dl class="limits">
+                  <div><dt>Automatic sends today</dt><dd>1 of 50</dd></div>
+                  <div><dt>Cancel window</dt><dd>10 min</dd></div>
+                  <div><dt>Leads dismissed below</dt><dd>30</dd></div>
+                </dl>
+                <span class="ds-cap"><code>.limits</code>: the safeguards, numbers tabular</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Assistant ================= -->
+  <section class="ds-section">
+    <header class="ds-section-head">
+      <h3 class="t-overline">Assistant</h3>
+      <p>The assistant answers from the workspace and names what it read. An action it proposes is a card that waits for Confirm; it never sends or changes anything by itself.</p>
+    </header>
+    <div class="ds-body">
+      <div class="ds-grid-3">
+        <div class="ds-spec ds-spec-fill">
+          <div class="ds-panel ds-well">
+            <div class="chat">
+              <p class="msg-user">Which leads should I answer first?</p>
+              <div class="msg-bot">
+                <p class="msg-who"><i class="icon icon-sm icon-assistant"></i>Assistant</p>
+                <p>Two hot leads arrived today. Start with the Shopify job: it is 12 minutes old and the client wants to start this week.</p>
+                <div class="ref-list">
+                  <a class="ref-row" data-heat="hot" style="--score:91" href="#lead-1"><span class="score-num">91</span><span><span class="ref-title truncate">Speed up a Shopify store</span><span class="ref-text">$1,200 fixed · proposal draft is waiting</span></span><span class="score-line"></span></a>
+                  <a class="ref-row" data-heat="hot" style="--score:84" href="#lead-2"><span class="score-num">84</span><span><span class="ref-title truncate">Website for a real-estate agency</span><span class="ref-text">EUR 3,500–5,000 · reply draft is waiting</span></span><span class="score-line"></span></a>
+                </div>
+                <p class="msg-source">Read: 6 leads, 3 approvals</p>
+              </div>
+            </div>
+          </div>
+          <span class="ds-cap"><code>.msg-user</code>, <code>.msg-bot</code> with <code>.ref-row</code> lines and <code>.msg-source</code></span>
+        </div>
+        <div class="ds-spec ds-spec-fill">
+          <div class="ds-panel ds-well">
+            <div class="chat">
+              <div class="msg-bot">
+                <p class="msg-who"><i class="icon icon-sm icon-assistant"></i>Assistant</p>
+                <div class="card proposed">
+                  <p class="t-overline ink-2">Proposed action</p>
+                  <p class="t-heading-sm">Snooze “Monthly SEO reporting” until Monday</p>
+                  <p class="proposed-text">It scored 46 and is below your minimum. Nothing is sent to the client.</p>
+                  <div class="actions"><button class="btn btn-ghost btn-sm">Cancel</button><button class="btn btn-primary btn-sm">Confirm</button></div>
+                </div>
+              </div>
+              <div class="msg-bot">
+                <div class="card card-flat proposed is-done">
+                  <p class="t-overline ink-2">Done after you confirmed</p>
+                  <p class="t-heading-sm">Snoozed until Mon 28 Dec</p>
+                  <div class="actions"><button class="btn btn-ghost btn-sm"><i class="glyph glyph-undo"></i>Undo</button></div>
+                </div>
+              </div>
+              <div class="msg-bot is-loading"><p class="msg-who"><i class="icon icon-sm icon-assistant"></i>Assistant is reading your leads</p></div>
+            </div>
+          </div>
+          <span class="ds-cap"><code>.proposed</code> waiting for Confirm, then <code>.is-done</code> with Undo, then <code>.msg-bot.is-loading</code></span>
+        </div>
+        <div class="ds-spec ds-spec-fill">
+          <div class="ds-panel ds-well">
+            <div class="composer">
+              <div class="input"><span class="placeholder">Ask about your leads, clients or invoices</span></div>
+              <button class="icon-btn icon-btn-outlined is-disabled" aria-label="Send" disabled><i class="icon icon-send"></i></button>
+              <div class="composer-next"><button class="chip">What is overdue?</button><button class="chip">Who has not replied?</button></div>
+            </div>
+            <div class="composer">
+              <div class="input is-focus"><span class="value">Draft a reply to Sofia</span><span class="caret"></span></div>
+              <button class="icon-btn icon-btn-outlined" aria-label="Send"><i class="icon icon-send"></i></button>
+            </div>
+          </div>
+          <span class="ds-cap"><code>.composer</code>: empty with suggested questions (send disabled), then typing</span>
+          <div class="menu" role="listbox" aria-label="Results">
+            <div class="menu-item is-hover" role="option" data-heat="hot"><i class="icon icon-leads"></i>Speed up a Shopify store<span class="menu-end"><span class="hint-score"><i class="glyph heat-glyph"></i>91</span></span></div>
+            <div class="menu-item" role="option" data-heat="warm"><i class="icon icon-leads"></i>Mobile app UI design<span class="menu-end"><span class="hint-score"><i class="glyph heat-glyph"></i>72</span></span></div>
+            <div class="menu-item" role="option" data-heat="cold"><i class="icon icon-leads"></i>Data entry task<span class="menu-end"><span class="hint-score"><i class="glyph heat-glyph"></i>18</span></span></div>
+          </div>
+          <span class="ds-cap"><code>.hint-score</code>: a score at the end of a palette or menu row, glyph and number</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Pipeline board ================= -->
+  <section class="ds-section">
+    <header class="ds-section-head">
+      <h3 class="t-overline">Pipeline board</h3>
+      <p><code>.pipe-board</code> holds one <code>.pipe-col</code> per stage. A <code>.deal</code> card is a <code>.card</code> with the score at the end; the rule between the lead and its next step is the score line. Dragging lifts and tilts the card, a dashed outline keeps its place and a dashed slot shows where it lands. With a keyboard, focus the card and use Move.</p>
+    </header>
+    <div class="ds-body">
+      <div class="ds-spec ds-spec-fill">
+        <div class="ds-panel">
+          <div class="pipe-board ds-board">
+            <section class="pipe-col is-source" aria-label="New, 2 leads">
+              <header class="pipe-col-head"><span class="stamp" data-stage="new">New</span><span class="pipe-col-count">2</span><span class="pipe-col-total">$1,200 · EUR 3,500–5,000</span></header>
+              <article class="card deal" data-heat="hot" style="--score:91" tabindex="0">
+                <p class="deal-client"><i class="icon icon-share"></i>Daniel · marketplace</p>
+                <h4 class="deal-title">Speed up a Shopify store</h4>
+                <p class="deal-value">$1,200 fixed</p>
+                <div class="score score-md"><span class="score-num">91</span><span class="heat-word"><i class="glyph heat-glyph"></i>Hot</span></div>
+                <span class="score-line"></span>
+                <div class="deal-foot"><span class="deal-next"><i class="icon icon-proposals"></i>Next: <b>approve the draft</b></span></div>
+              </article>
+              <div class="deal-origin">
+                <article class="card deal is-dragging" data-heat="hot" style="--score:84">
+                  <p class="deal-client"><i class="icon icon-form"></i>Sofia Brandt · website form</p>
+                  <h4 class="deal-title">Website for a real-estate agency</h4>
+                  <p class="deal-value">EUR 3,500–5,000</p>
+                  <div class="score score-md"><span class="score-num">84</span><span class="heat-word"><i class="glyph heat-glyph"></i>Hot</span></div>
+                  <span class="score-line"></span>
+                  <div class="deal-foot"><span class="deal-next"><i class="icon icon-mail"></i>Next: <b>send the reply</b></span></div>
+                </article>
+              </div>
+            </section>
+            <section class="pipe-col is-target" aria-label="Contacted, 1 lead">
+              <header class="pipe-col-head"><span class="stamp" data-stage="contacted">Contacted</span><span class="pipe-col-count">1</span><span class="pipe-col-total">$40/h, 3 months</span></header>
+              <div class="deal-drop">Drop here</div>
+              <article class="card deal is-hover" data-heat="warm" style="--score:72">
+                <p class="deal-client"><i class="icon icon-mail"></i>Forwarded email</p>
+                <h4 class="deal-title">Mobile app UI design (12 screens)</h4>
+                <p class="deal-value">$40/h, 3 months</p>
+                <div class="score score-md"><span class="score-num">72</span><span class="heat-word"><i class="glyph heat-glyph"></i>Warm</span></div>
+                <span class="score-line"></span>
+                <div class="deal-foot"><span class="deal-next"><i class="icon icon-calendar"></i>Follow up <b class="tnum">Mon 28 Dec</b></span></div>
+              </article>
+            </section>
+            <section class="pipe-col" aria-label="Proposal sent, 0 leads">
+              <header class="pipe-col-head"><span class="stamp" data-stage="proposal-sent">Proposal sent</span><span class="pipe-col-count">0</span><span class="pipe-col-total">Nothing here yet</span></header>
+            </section>
+            <section class="pipe-col" aria-label="Negotiating, 1 lead">
+              <header class="pipe-col-head"><span class="stamp" data-stage="negotiating">Negotiating</span><span class="pipe-col-count">1</span><span class="pipe-col-total">GBP 600</span></header>
+              <article class="card deal is-focus" data-heat="mild" style="--score:58" tabindex="0">
+                <p class="deal-client"><i class="icon icon-referral"></i>Referral</p>
+                <h4 class="deal-title">Logo and brand guide</h4>
+                <p class="deal-value">GBP 600 fixed</p>
+                <div class="score score-md"><span class="score-num">58</span><span class="heat-word"><i class="glyph heat-glyph"></i>Mild</span></div>
+                <span class="score-line"></span>
+                <div class="deal-foot"><span class="deal-next"><i class="icon icon-calendar"></i>Follow up <b class="tnum">Tue 29 Dec</b></span><button class="btn btn-secondary btn-sm">Move</button></div>
+              </article>
+            </section>
+          </div>
+          <nav class="pipe-map ds-map" style="--pipe-map-stages:5;--from:0;--amount:0.8" aria-label="Stages">
+            <a class="pipe-map-item is-in-view" href="#new"><span class="stage-tag" data-stage="new">New</span><span class="tnum">2</span></a>
+            <a class="pipe-map-item is-in-view" href="#contacted"><span class="stage-tag" data-stage="contacted">Contacted</span><span class="tnum">1</span></a>
+            <a class="pipe-map-item is-in-view" href="#proposal-sent"><span class="stage-tag" data-stage="proposal-sent">Proposal sent</span><span class="tnum">0</span></a>
+            <a class="pipe-map-item is-in-view" href="#negotiating"><span class="stage-tag" data-stage="negotiating">Negotiating</span><span class="tnum">1</span></a>
+            <a class="pipe-map-item" href="#won"><span class="stage-tag" data-stage="won">Won</span><span class="tnum">0</span></a>
+          </nav>
+        </div>
+        <span class="ds-cap">New: a card at rest and one being dragged out (<code>.deal-origin</code> keeps its place). Contacted is the target, with <code>.deal-drop</code>; its card is is-hover. Negotiating: is-focus with Move. <code>.pipe-map</code>: four of five stages are on screen. The sample is a board state, not the lead list above: here the logo lead has moved on.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Client page parts ================= -->
+  <section class="ds-section">
+    <header class="ds-section-head">
+      <h3 class="t-overline">Client page parts</h3>
+      <p>What a client sees from a link: the sheet on the desk and a side panel. The hero <code>.amount</code> is Fraunces and stands alone; every column of money stays Schibsted Grotesk. The app never takes a payment: a <code>.pay-row</code> gives the details and Copy.</p>
+    </header>
+    <div class="ds-body">
+      <div class="ds-grid-3">
+        <div class="ds-stack-lg">
+          <div class="ds-spec ds-spec-fill">
+            <div class="panel-block">
+              <h4 class="t-overline panel-h">Balance due</h4>
+              <p class="amount"><span class="amount-currency">EUR</span><span class="amount-units">2,500</span><span class="amount-cents">.00</span></p>
+              <span class="progress" style="--value:0.4444"></span>
+              <p class="progress-caption"><span>EUR 2,000.00 paid on 15 Dec 2026</span><span>of EUR 4,500.00</span></p>
+            </div>
+            <span class="ds-cap"><code>.amount</code>: currency and cents step down. The rule under it is how much is paid.</span>
+          </div>
+          <div class="ds-row ds-row-center">
+            <div class="ds-spec"><p class="amount amount-md"><span class="amount-currency">USD</span><span class="amount-units">2,800</span><span class="amount-cents">.00</span></p><span class="ds-cap"><code>.amount-md</code></span></div>
+            <div class="ds-spec"><p class="amount amount-md is-overdue"><span class="amount-currency">USD</span><span class="amount-units">960</span><span class="amount-cents">.00</span></p><span class="ds-cap">is-overdue, beside a flag</span></div>
+          </div>
+          <div class="ds-spec ds-spec-fill">
+            <div>
+              <span class="time-left" style="--remaining:0.6"></span>
+              <p class="time-left-caption"><span>Valid until <b>7 Jan 2027</b></span><span>14 days left</span></p>
+            </div>
+            <span class="ds-cap"><code>.time-left</code> standing alone: 14 of 23 days left</span>
+          </div>
+        </div>
+        <div class="ds-stack-lg">
+          <div class="ds-spec ds-spec-fill">
+            <div class="panel-block">
+              <h4 class="t-overline panel-h">History</h4>
+              <div>
+                <div class="history-row"><time datetime="2026-12-01">1 Dec 2026</time><span>Invoice issued</span><span class="cell-num">EUR 4,500.00</span></div>
+                <div class="history-row"><time datetime="2026-12-15">15 Dec 2026</time><span>Payment received</span><span class="cell-num">EUR 2,000.00</span></div>
+                <div class="history-row is-next"><time datetime="2027-01-10">10 Jan 2027</time><span>Balance due</span><span class="cell-num">EUR 2,500.00</span></div>
+              </div>
+            </div>
+            <span class="ds-cap"><code>.history-row</code>; the last is <code>.is-next</code></span>
+          </div>
+          <div class="ds-spec ds-spec-fill">
+            <div class="panel-block">
+              <h4 class="t-overline panel-h">How to pay</h4>
+              <div>
+                <div class="pay-row"><i class="icon icon-bank"></i><span><span class="pay-label">Bank transfer</span><span class="pay-value">IBAN ending <span class="tnum">4471</span></span></span><button class="btn btn-secondary btn-sm"><i class="icon icon-copy"></i>Copy</button></div>
+                <div class="pay-row is-copied"><i class="icon icon-globe"></i><span><span class="pay-label">Wise</span><span class="pay-value">billing@markovic.example</span></span><button class="btn btn-secondary btn-sm"><i class="glyph glyph-check"></i>Copied</button></div>
+              </div>
+              <p class="lock-line"><i class="glyph glyph-lock"></i>Nothing is charged automatically.</p>
+            </div>
+            <span class="ds-cap"><code>.pay-row</code>; the second is <code>.is-copied</code></span>
+          </div>
+        </div>
+        <div class="ds-stack-lg">
+          <div class="ds-spec ds-spec-fill">
+            <div class="ds-stack">
+              <div class="sig-label"><span class="field-label">Draw your signature</span><button class="btn btn-ghost btn-sm" disabled>Clear</button></div>
+              <div class="sig-pad" role="img" aria-label="Signature pad, empty"><svg viewBox="0 0 320 128" preserveAspectRatio="none" aria-hidden="true"><line class="sig-base" x1="16" y1="96" x2="304" y2="96"/><path class="sig-x" d="M20 80l8 8m0-8l-8 8"/></svg><span class="sig-hint">Sign with your finger or the mouse</span></div>
+              <div class="sig-pad is-focus" role="img" aria-label="Signature pad, signed"><svg viewBox="0 0 320 128" preserveAspectRatio="none" aria-hidden="true"><line class="sig-base" x1="16" y1="96" x2="304" y2="96"/><path class="sig-x" d="M20 80l8 8m0-8l-8 8"/><path class="sig-ink" d="M52 88c10-34 22-52 30-50 9 3-6 44-2 50 5 6 18-30 26-28 7 2-2 26 4 28 7 2 12-22 20-22 6 0 2 20 10 20 12 0 16-30 30-34 10-3 6 30 18 32 14 2 30-18 60-22"/></svg></div>
+              <div class="field is-error"><div class="sig-pad is-error" role="img" aria-label="Signature pad, empty, with an error"><svg viewBox="0 0 320 128" preserveAspectRatio="none" aria-hidden="true"><line class="sig-base" x1="16" y1="96" x2="304" y2="96"/><path class="sig-x" d="M20 80l8 8m0-8l-8 8"/></svg></div><p class="field-error"><i class="icon icon-error"></i>Draw your signature to sign the contract.</p></div>
+            </div>
+            <span class="ds-cap"><code>.sig-pad</code>: empty with its hint, signed (is-focus), is-error</span>
+          </div>
+        </div>
+      </div>
+      <div class="ds-spec ds-spec-fill" data-theme="light">
+        <div class="ds-panel ds-pad ds-sheetbit">
+          <div class="table" role="table" aria-label="Phases" style="--table-cols: minmax(0, 1fr) calc(var(--space-16) * 5) calc(var(--space-24) + var(--space-2))">
+            <div class="table-head" role="row"><span role="columnheader">Phase</span><span role="columnheader" class="phase-weeks" style="--weeks:5"><span>W1</span><span>W2</span><span>W3</span><span>W4</span><span>W5</span></span><span role="columnheader" class="cell-end">Price</span></div>
+            <div class="table-row" role="row"><span class="cell" role="cell"><b>Audit and plan</b></span><span class="cell phase-when" role="cell" style="--from:0;--amount:20"><span class="phase-when-label">Week 1</span><span class="phase-track" style="--weeks:5"><i></i><i></i><i></i><i></i><i></i></span></span><span class="cell cell-num" role="cell">$600.00</span></div>
+            <div class="table-row" role="row"><span class="cell" role="cell"><b>Build</b></span><span class="cell phase-when" role="cell" style="--from:20;--amount:60"><span class="phase-when-label">Weeks 2–4</span><span class="phase-track" style="--weeks:5"><i></i><i></i><i></i><i></i><i></i></span></span><span class="cell cell-num" role="cell">$1,700.00</span></div>
+            <div class="table-row" role="row"><span class="cell" role="cell"><b>Launch and handover</b></span><span class="cell phase-when" role="cell" style="--from:80;--amount:20"><span class="phase-when-label">Week 5</span><span class="phase-track" style="--weeks:5"><i></i><i></i><i></i><i></i><i></i></span></span><span class="cell cell-num" role="cell">$500.00</span></div>
+          </div>
+          <ul class="included"><li><i class="glyph glyph-check"></i>Two rounds of changes</li><li><i class="glyph glyph-check"></i>Speed report before and after</li><li><i class="glyph glyph-check"></i>30 days of fixes after launch</li></ul>
+        </div>
+        <span class="ds-cap"><code>.phase-track</code> in a table (the bar is the phase on a five-week scale; prices add up to $2,800.00) and <code>.included</code>. Shown on paper, as on a proposal sheet.</span>
+      </div>
+    </div>
+  </section>
+</main>

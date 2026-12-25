@@ -1,0 +1,577 @@
+/* ==========================================================================
+   Tapish design tokens: Ink & Ember
+   --------------------------------------------------------------------------
+   Paper (light) is on :root and [data-theme="light"].
+   Coal (dark) is on [data-theme="dark"]. Coal is designed on purpose, it is
+   not an inversion of Paper.
+
+   Put data-theme on <html>, on a frame, or on any subtree. A document sheet
+   (proposal, contract, invoice) always carries data-theme="light": the paper
+   the client receives stays paper in both themes.
+
+   Names follow the shape a Flutter ThemeExtension would use:
+     --color-surface-raised  ->  TapishColors.surfaceRaised
+     --heat-hot-line         ->  TapishHeat.hot.line
+     --type-title-size       ->  TapishType.title.fontSize
+
+   Every ratio quoted in a comment here is printed by contrast.js, which reads
+   this file. Run `node contrast.js` after changing any colour.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("fonts/Fraunces-VF.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("fonts/SchibstedGrotesk-VF.ttf") format("truetype");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: block;
+}
+/* Tabular digits, and only digits. The tnum feature of Schibsted Grotesk also
+   widens , . : ; to a full figure, which opens holes in amounts and times
+   ("1 , 200 . 00", "09 : 41"). This face applies tnum to 0-9 and nothing else,
+   so columns line up and punctuation keeps its natural width.
+   Flutter: apply FontFeature.tabularFigures() to the digit runs of a number
+   only (split the TextSpan), never to its punctuation. */
+@font-face {
+  font-family: "Schibsted Grotesk Tabular";
+  src: url("fonts/SchibstedGrotesk-VF.ttf") format("truetype");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: block;
+  unicode-range: U+0030-0039;
+  font-feature-settings: "tnum" 1;
+}
+
+/* --------------------------------------------------------------------------
+   1. Colour: Paper
+   -------------------------------------------------------------------------- */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Surfaces, from the page upward */
+  --color-bg: #F7F5EF;               /* the page */
+  --color-bg-2: #F0EEE7;             /* sidebar, table header band, wells */
+  --color-surface-raised: #FDFCF9;   /* cards, fields, sheets, menus, dialogs */
+  --color-surface-pressed: #ECE9E1;  /* a pressed neutral control */
+  --color-desk: #E3E0D8;             /* the desk a document sheet lies on */
+
+  /* Ink */
+  --color-ink: #14181F;              /* primary text, primary button fill */
+  --color-ink-2: #474E59;            /* secondary text */
+  --color-ink-3: #5E646E;            /* tertiary text, placeholders, captions */
+  --color-ink-disabled: #8B8E93;     /* disabled text only (exempt from contrast) */
+  --color-on-ink: #F7F5EF;           /* text and icons on an ink fill */
+
+  /* Rules */
+  --color-rule: #DCD8CE;             /* hairline: structure, never the only cue */
+  --color-rule-strong: #808388;      /* control boundary, 3:1 or more */
+  --color-rule-ink: #14181F;         /* the heavy rule under a header */
+
+  /* Primary action (ink) */
+  --color-action: #14181F;
+  --color-action-hover: #363D49;
+  --color-action-pressed: #05070A;
+  --color-on-action: #F7F5EF;
+
+  /* State layers, laid over whatever surface the control sits on */
+  --state-hover: rgba(20, 24, 31, 0.045);
+  --state-pressed: rgba(20, 24, 31, 0.095);
+  --color-selected-wash: rgba(20, 24, 31, 0.055);
+  --color-selected-bar: #14181F;     /* the 3 px bar on the inline-start edge */
+  --color-focus: #14181F;            /* 2 px ring, 2 px offset */
+
+  /* Disabled */
+  --color-disabled-fill: #E6E3DB;
+  --color-disabled-rule: #D5D1C7;
+
+  /* Heat. More heat means more contrast and more weight.
+     On Paper the line burns darker; on Coal it glows brighter.
+     line: the score line and band glyph fills. text: numerals and band words. */
+  --heat-cold-line: #6F869E;
+  --heat-cold-text: #435A73;
+  --heat-mild-line: #6F7B55;
+  --heat-mild-text: #515D36;
+  --heat-warm-line: #916000;
+  --heat-warm-text: #7B4F00;
+  --heat-hot-line: #A73500;
+  --heat-hot-text: #9B3100;
+
+  /* Crimson: errors and overdue only. Never heat. */
+  --color-crimson: #9B1B30;          /* text, icons, borders */
+  --color-crimson-fill: #9B1B30;     /* destructive button, overdue flag */
+  --color-crimson-fill-hover: #84152A;
+  --color-crimson-fill-pressed: #6E1022;
+  --color-on-crimson: #FDFCF9;
+  --color-crimson-wash: #F6E9E7;     /* error banner ground */
+
+  /* Floating layers */
+  --color-scrim: rgba(20, 24, 31, 0.42);
+  --glass-fill: rgba(253, 252, 249, 0.94);  /* dense on purpose: nothing behind it stays readable */
+  --glass-fill-opaque: #FDFCF9;      /* the .no-glass fallback */
+  --glass-edge: rgba(20, 24, 31, 0.12);
+  --glass-blur: 28px;
+  --glass-saturate: 1.4;
+
+  /* Inverse surface: snackbar, tooltip */
+  --color-inverse: #14181F;
+  --color-on-inverse: #F7F5EF;
+  --color-on-inverse-2: #B9BCC2;
+
+  /* Skeleton */
+  --color-skeleton: #E7E3DA;
+
+  /* Elevation. There is one soft elevation, used by raised cards and
+     floating bars. Nothing else casts a shadow. */
+  --elevation-0: none;
+  --elevation-1: 0 1px 2px rgba(20, 24, 31, 0.05), 0 12px 28px -14px rgba(20, 24, 31, 0.26);
+}
+
+/* --------------------------------------------------------------------------
+   2. Colour: Coal
+   -------------------------------------------------------------------------- */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-bg: #121110;
+  --color-bg-2: #0C0B0A;
+  --color-surface-raised: #1B1A18;
+  --color-surface-pressed: #252320;
+  --color-desk: #0C0B0A;
+
+  --color-ink: #EDEAE3;
+  --color-ink-2: #B5B0A6;
+  --color-ink-3: #9C978E;
+  --color-ink-disabled: #6F6B63;
+  --color-on-ink: #14181F;
+
+  --color-rule: #2F2D29;
+  --color-rule-strong: #7A766E;
+  --color-rule-ink: #EDEAE3;
+
+  --color-action: #EDEAE3;
+  --color-action-hover: #FFFFFF;
+  --color-action-pressed: #CFCBC2;
+  --color-on-action: #14181F;
+
+  --state-hover: rgba(237, 234, 227, 0.06);
+  --state-pressed: rgba(237, 234, 227, 0.1);
+  --color-selected-wash: rgba(237, 234, 227, 0.07);
+  --color-selected-bar: #EDEAE3;
+  --color-focus: #EDEAE3;
+
+  --color-disabled-fill: #252320;
+  --color-disabled-rule: #2F2D29;
+
+  --heat-cold-line: #61778F;
+  --heat-cold-text: #8BA0B6;
+  --heat-mild-line: #7C8861;
+  --heat-mild-text: #99A67D;
+  --heat-warm-line: #C2872C;
+  --heat-warm-text: #D99E46;
+  --heat-hot-line: #FF7F43;
+  --heat-hot-text: #FE9466;
+
+  --color-crimson: #F2707F;
+  --color-crimson-fill: #C02942;
+  --color-crimson-fill-hover: #CE334D;
+  --color-crimson-fill-pressed: #A41F36;
+  --color-on-crimson: #FFF6F3;
+  --color-crimson-wash: #2A1719;
+
+  --color-scrim: rgba(0, 0, 0, 0.6);
+  --glass-fill: rgba(27, 26, 24, 0.94);
+  --glass-fill-opaque: #1B1A18;
+  --glass-edge: rgba(237, 234, 227, 0.14);
+  --glass-blur: 28px;
+  --glass-saturate: 1.4;
+
+  --color-inverse: #EDEAE3;
+  --color-on-inverse: #14181F;
+  --color-on-inverse-2: #474E59;
+
+  --color-skeleton: #302E2A;
+
+  --elevation-0: none;
+  --elevation-1: 0 0 0 1px rgba(237, 234, 227, 0.06), 0 16px 32px -16px rgba(0, 0, 0, 0.8);
+}
+
+/* --------------------------------------------------------------------------
+   3. Everything that does not change with the theme
+   -------------------------------------------------------------------------- */
+:root {
+  /* Brand constants. Used by the symbol, app icon and splash only.
+     Inside the product, ember appears only as heat. */
+  --brand-ink: #14181F;
+  --brand-paper: #F7F5EF;
+  --brand-ember: #E2540A;
+  --brand-coal: #121110;
+
+  /* ---- Type: families ---- */
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-ui: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-numeral: "Schibsted Grotesk Tabular", "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif; /* tabular digits */
+  /* Fraunces axes: SOFT 100 rounds the terminals, WONK 0 keeps the upright
+     forms, opsz follows the size. Fraunces has no tabular figures, so it is
+     never used in a column of numbers. */
+  --font-display-axes: "SOFT" 100, "WONK" 0;
+
+  /* ---- Type: roles (size, line height, weight, tracking, variation) ---- */
+  /* display: splash, a hero line */
+  --type-display-family: var(--font-display);
+  --type-display-size: 44px;
+  --type-display-line: 48px;
+  --type-display-weight: 400;
+  --type-display-tracking: -0.022em;
+  --type-display-variation: "SOFT" 100, "WONK" 0, "opsz" 72;
+
+  /* title-lg: desktop page title, document title */
+  --type-title-lg-family: var(--font-display);
+  --type-title-lg-size: 32px;
+  --type-title-lg-line: 40px;
+  --type-title-lg-weight: 400;
+  --type-title-lg-tracking: -0.016em;
+  --type-title-lg-variation: "SOFT" 100, "WONK" 0, "opsz" 48;
+
+  /* title: phone page title, greeting, lead title in detail */
+  --type-title-family: var(--font-display);
+  --type-title-size: 26px;
+  --type-title-line: 32px;
+  --type-title-weight: 400;
+  --type-title-tracking: -0.012em;
+  --type-title-variation: "SOFT" 100, "WONK" 0, "opsz" 36;
+
+  /* title-sm: card, dialog, sheet and empty-state titles */
+  --type-title-sm-family: var(--font-display);
+  --type-title-sm-size: 20px;
+  --type-title-sm-line: 28px;
+  --type-title-sm-weight: 450;
+  --type-title-sm-tracking: -0.008em;
+  --type-title-sm-variation: "SOFT" 100, "WONK" 0, "opsz" 24;
+
+  /* heading: section heading in the interface */
+  --type-heading-family: var(--font-ui);
+  --type-heading-size: 17px;
+  --type-heading-line: 24px;
+  --type-heading-weight: 600;
+  --type-heading-tracking: -0.012em;
+  --type-heading-variation: normal;
+
+  /* heading-sm: row title (a lead, a client, an invoice) */
+  --type-heading-sm-family: var(--font-ui);
+  --type-heading-sm-size: 15px;
+  --type-heading-sm-line: 20px;
+  --type-heading-sm-weight: 600;
+  --type-heading-sm-tracking: -0.01em;
+  --type-heading-sm-variation: normal;
+
+  /* body-lg: reading text on phone, text typed into fields on phone */
+  --type-body-lg-family: var(--font-ui);
+  --type-body-lg-size: 16px;
+  --type-body-lg-line: 24px;
+  --type-body-lg-weight: 400;
+  --type-body-lg-tracking: 0em;
+  --type-body-lg-variation: normal;
+
+  /* body: the default interface text */
+  --type-body-family: var(--font-ui);
+  --type-body-size: 14px;
+  --type-body-line: 20px;
+  --type-body-weight: 400;
+  --type-body-tracking: 0em;
+  --type-body-variation: normal;
+
+  /* body-sm: meta lines under a title */
+  --type-body-sm-family: var(--font-ui);
+  --type-body-sm-size: 13px;
+  --type-body-sm-line: 20px;
+  --type-body-sm-weight: 400;
+  --type-body-sm-tracking: 0em;
+  --type-body-sm-variation: normal;
+
+  /* label: buttons, field labels, tabs */
+  --type-label-family: var(--font-ui);
+  --type-label-size: 14px;
+  --type-label-line: 20px;
+  --type-label-weight: 600;
+  --type-label-tracking: 0em;
+  --type-label-variation: normal;
+
+  /* label-sm: small buttons, chips */
+  --type-label-sm-family: var(--font-ui);
+  --type-label-sm-size: 13px;
+  --type-label-sm-line: 16px;
+  --type-label-sm-weight: 600;
+  --type-label-sm-tracking: 0em;
+  --type-label-sm-variation: normal;
+
+  /* caption: helper text, timestamps. 12 px is the smallest size in the system. */
+  --type-caption-family: var(--font-ui);
+  --type-caption-size: 12px;
+  --type-caption-line: 16px;
+  --type-caption-weight: 500;
+  --type-caption-tracking: 0.005em;
+  --type-caption-variation: normal;
+
+  /* overline: the small-caps label. 12 px, upper case, letter-spaced. */
+  --type-overline-family: var(--font-ui);
+  --type-overline-size: 12px;
+  --type-overline-line: 16px;
+  --type-overline-weight: 600;
+  --type-overline-tracking: 0.08em;
+  --type-overline-variation: normal;
+
+  /* numeral-hero: the score in lead detail, a balance due */
+  --type-numeral-hero-family: var(--font-display);
+  --type-numeral-hero-size: 96px;
+  --type-numeral-hero-line: 88px;
+  --type-numeral-hero-weight: 400;
+  --type-numeral-hero-tracking: -0.035em;
+  --type-numeral-hero-variation: "SOFT" 100, "WONK" 0, "opsz" 144;
+
+  /* numeral-lg: a score on a card, a headline figure */
+  --type-numeral-lg-family: var(--font-display);
+  --type-numeral-lg-size: 44px;
+  --type-numeral-lg-line: 44px;
+  --type-numeral-lg-weight: 400;
+  --type-numeral-lg-tracking: -0.025em;
+  --type-numeral-lg-variation: "SOFT" 100, "WONK" 0, "opsz" 96;
+
+  /* numeral-md: the score in a phone list row or on a pipeline card */
+  --type-numeral-md-family: var(--font-display);
+  --type-numeral-md-size: 28px;
+  --type-numeral-md-line: 28px;
+  --type-numeral-md-weight: 400;
+  --type-numeral-md-tracking: -0.02em;
+  --type-numeral-md-variation: "SOFT" 100, "WONK" 0, "opsz" 48;
+
+  /* numeral-sm: the score in a phone list row at a narrow width, a score in a
+     reference line. Fraunces: never in a table column (see numeral-table). */
+  --type-numeral-sm-family: var(--font-display);
+  --type-numeral-sm-size: 22px;
+  --type-numeral-sm-line: 24px;
+  --type-numeral-sm-weight: 450;
+  --type-numeral-sm-tracking: -0.015em;
+  --type-numeral-sm-variation: "SOFT" 100, "WONK" 0, "opsz" 36;
+
+  /* numeral-table: EVERY column of numbers or money, the SCORE column of the
+     lead table included. Schibsted Grotesk with tabular digits (see
+     --font-numeral). Fraunces is never used here. */
+  --type-numeral-table-family: var(--font-numeral);
+  --type-numeral-table-size: 14px;
+  --type-numeral-table-line: 20px;
+  --type-numeral-table-weight: 500;
+  --type-numeral-table-tracking: 0em;
+  --type-numeral-table-variation: normal;
+
+  /* doc-title and doc-body: the document sheet */
+  --type-doc-title-family: var(--font-display);
+  --type-doc-title-size: 36px;
+  --type-doc-title-line: 40px;
+  --type-doc-title-weight: 400;
+  --type-doc-title-tracking: -0.02em;
+  --type-doc-title-variation: "SOFT" 100, "WONK" 0, "opsz" 60;
+
+  --type-doc-body-family: var(--font-ui);
+  --type-doc-body-size: 15px;
+  --type-doc-body-line: 24px;
+  --type-doc-body-weight: 400;
+  --type-doc-body-tracking: 0em;
+  --type-doc-body-variation: normal;
+
+  /* ---- Spacing: 4 px base ---- */
+  --space-0: 0px;
+  --space-half: 2px;
+  --space-1: 4px;
+  --space-1h: 6px;             /* icon to label inside a small control */
+  --space-2: 8px;
+  --space-2h: 10px;            /* inside padding of a 40 px row or control */
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  /* ---- Radius ---- */
+  --radius-2xs: 2px;    /* level pips, tiny marks */
+  --radius-xs: 3px;     /* stamps, the document sheet, key hints */
+  --radius-sm: 6px;     /* reason tags, menu items, small controls, checkbox */
+  --radius-md: 10px;    /* buttons, fields, chips */
+  --radius-lg: 14px;    /* cards, dialogs, menus */
+  --radius-xl: 22px;    /* floating bars, bottom sheets */
+  --radius-full: 999px; /* avatars, switches, dots */
+
+  /* ---- Stroke weights ---- */
+  --stroke-hairline: 1px;
+  --stroke-control: 1px;      /* control boundary, drawn in rule-strong */
+  --stroke-emphasis: 1.5px;   /* icons, the heavy header rule */
+  --stroke-focus: 2px;
+  --stroke-focus-offset: 2px;
+  --stroke-selected: 3px;     /* the selection bar */
+  --stroke-ledger: 4px;       /* bars in the "why" ledger */
+  --stroke-progress: 3px;     /* paid line, time-left line */
+  --stroke-stamp: 3px;        /* the double rule of a status stamp */
+  --stroke-seal: 4px;         /* the double rule of a document seal */
+  /* The four heat weights. Band is carried by weight as well as colour. */
+  --stroke-heat-cold: 1.5px;
+  --stroke-heat-mild: 2px;
+  --stroke-heat-warm: 3px;
+  --stroke-heat-hot: 4px;
+
+  /* ---- Motion ----
+     The pages use these durations and curves. The Flutter build uses springs
+     instead of curves; the matching springs are listed beside each token
+     (damping ratio, stiffness, mass 1). Under reduced motion every movement
+     becomes a 1 ms cut or a short fade (see components.css). */
+  --motion-duration-instant: 80ms;    /* press feedback */
+  --motion-duration-fast: 140ms;      /* hover, colour, opacity  (effects spring fast: 1.0, 3800) */
+  --motion-duration-base: 220ms;      /* selection, switch, menu (spatial spring fast: 0.9, 1400) */
+  --motion-duration-slow: 360ms;      /* sheet, dialog, page     (spatial spring default: 0.9, 700) */
+  --motion-duration-stamp: 280ms;     /* a status stamp pressing in (expressive spring fast: 0.6, 800) */
+  --motion-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --motion-ease-enter: cubic-bezier(0, 0, 0, 1);
+  --motion-ease-exit: cubic-bezier(0.3, 0, 1, 1);
+  --motion-ease-linear: linear;       /* time-left lines only */
+  --motion-undo-window: 8s;           /* snackbar undo */
+  --motion-cancel-window: 600s;       /* scheduled automatic send, default 10 min */
+  --motion-drag-tilt: 2deg;           /* a card that is being dragged */
+
+  /* ---- Z-index ---- */
+  --z-base: 0;
+  --z-raised: 1;
+  --z-sticky: 10;
+  --z-nav: 20;
+  --z-menu: 30;
+  --z-sheet: 40;
+  --z-dialog: 50;
+  --z-palette: 55;
+  --z-snackbar: 60;
+  --z-tooltip: 70;
+
+  /* ---- Sizes ---- */
+  --size-touch: 48px;          /* the smallest touch target, both axes */
+  --size-target-pointer: 24px; /* the smallest pointer target (WCAG 2.2, 2.5.8) */
+  --size-control-xs: 24px;     /* stamp, reason, mark, flag: not a control you press */
+  --size-control-sm: 32px;     /* pointer-only density */
+  --size-control-md: 40px;     /* default control height */
+  --size-control-lg: 48px;     /* phone primary action */
+  --size-field: 44px;          /* field, tab, compact table row */
+  --size-item: 36px;           /* menu item, sidebar item, table header, small field */
+  --size-row: 56px;            /* list row, table row, band filter cell, palette input */
+  --size-check: 20px;          /* checkbox, radio, key hint */
+  --size-switch-width: 44px;
+  --size-switch-height: 26px;
+  --size-switch-thumb: 17px;
+  --size-step: 28px;           /* a circle of the stage stepper */
+  --size-badge: 18px;          /* count badge */
+  --size-dot: 8px;             /* status dot, level pip */
+  --size-dot-sm: 6px;          /* unread dot */
+  --size-hatch: 4px;           /* one repeat of the crimson or ink hatch */
+  --size-illustration: 200px;  /* an empty-state drawing */
+  --size-icon-sm: 16px;
+  --size-icon-md: 20px;
+  --size-icon-lg: 24px;
+  --size-glyph: 12px;          /* band and stage glyphs beside a word */
+  --size-avatar-sm: 24px;
+  --size-avatar-md: 32px;
+  --size-avatar-lg: 40px;
+
+  /* ---- Layout ---- */
+  --layout-phone-width: 390px;
+  --layout-phone-height: 844px;
+  --layout-safe-area-bottom: 34px;    /* the strip the home indicator sits in; always opaque */
+  --layout-page-margin-phone: 16px;
+  --layout-page-margin-desktop: 32px;
+  --layout-nav-bar-height: 64px;      /* floating phone bar */
+  --layout-nav-bar-inset: 16px;       /* its distance from the screen edges */
+  --layout-rail-width: 80px;
+  --layout-sidebar-width: 264px;
+  --layout-list-pane-width: 448px;
+  --layout-third-pane-width: 360px;
+  --layout-reading-width: 680px;      /* longest comfortable line */
+  --layout-sheet-width: 794px;        /* A4 at 96 dpi */
+  --layout-row-compact: 60px;         /* desktop table row, compact */
+  --layout-row-comfortable: 92px;     /* desktop table row, comfortable */
+  --layout-menu-min-width: 224px;
+  --layout-dialog-width: 440px;
+  --layout-palette-width: 640px;
+  --layout-client-panel-width: 424px; /* the side panel of a client page */
+  --layout-board-column-width: 256px; /* one stage column of the pipeline board */
+  --layout-doc-totals-width: 368px;   /* the totals block of a document sheet */
+  --layout-signature-height: 128px;   /* the signature pad */
+  --layout-breakpoint-compact: 360px; /* under this the phone dock tightens */
+  --layout-breakpoint-rail: 600px;
+  --layout-breakpoint-two-pane: 840px;
+  --layout-breakpoint-sidebar: 1200px;
+  --layout-breakpoint-three-pane: 1600px;
+}
+
+/* --------------------------------------------------------------------------
+   4. Text scale
+   The type roles are in px, so the root font size cannot scale them. Each
+   size is kept under a second name; a subtree that carries data-text-scale
+   and sets --text-scale (for example style="--text-scale:2") multiplies every
+   size and line height. Glyphs and small icons that sit in a line of text
+   grow with it; icons that stand alone keep their size.
+   Flutter: this is MediaQuery.textScaler, nothing to build.
+   -------------------------------------------------------------------------- */
+:root {
+  --text-scale: 1;
+  --base-display-size: var(--type-display-size); --base-display-line: var(--type-display-line);
+  --base-title-lg-size: var(--type-title-lg-size); --base-title-lg-line: var(--type-title-lg-line);
+  --base-title-size: var(--type-title-size); --base-title-line: var(--type-title-line);
+  --base-title-sm-size: var(--type-title-sm-size); --base-title-sm-line: var(--type-title-sm-line);
+  --base-heading-size: var(--type-heading-size); --base-heading-line: var(--type-heading-line);
+  --base-heading-sm-size: var(--type-heading-sm-size); --base-heading-sm-line: var(--type-heading-sm-line);
+  --base-body-lg-size: var(--type-body-lg-size); --base-body-lg-line: var(--type-body-lg-line);
+  --base-body-size: var(--type-body-size); --base-body-line: var(--type-body-line);
+  --base-body-sm-size: var(--type-body-sm-size); --base-body-sm-line: var(--type-body-sm-line);
+  --base-label-size: var(--type-label-size); --base-label-line: var(--type-label-line);
+  --base-label-sm-size: var(--type-label-sm-size); --base-label-sm-line: var(--type-label-sm-line);
+  --base-caption-size: var(--type-caption-size); --base-caption-line: var(--type-caption-line);
+  --base-overline-size: var(--type-overline-size); --base-overline-line: var(--type-overline-line);
+  --base-numeral-hero-size: var(--type-numeral-hero-size); --base-numeral-hero-line: var(--type-numeral-hero-line);
+  --base-numeral-lg-size: var(--type-numeral-lg-size); --base-numeral-lg-line: var(--type-numeral-lg-line);
+  --base-numeral-md-size: var(--type-numeral-md-size); --base-numeral-md-line: var(--type-numeral-md-line);
+  --base-numeral-sm-size: var(--type-numeral-sm-size); --base-numeral-sm-line: var(--type-numeral-sm-line);
+  --base-numeral-table-size: var(--type-numeral-table-size); --base-numeral-table-line: var(--type-numeral-table-line);
+  --base-doc-title-size: var(--type-doc-title-size); --base-doc-title-line: var(--type-doc-title-line);
+  --base-doc-body-size: var(--type-doc-body-size); --base-doc-body-line: var(--type-doc-body-line);
+  --base-size-glyph: var(--size-glyph);
+  --base-size-icon-sm: var(--size-icon-sm);
+}
+[data-text-scale] {
+  --type-display-size: calc(var(--base-display-size) * var(--text-scale)); --type-display-line: calc(var(--base-display-line) * var(--text-scale));
+  --type-title-lg-size: calc(var(--base-title-lg-size) * var(--text-scale)); --type-title-lg-line: calc(var(--base-title-lg-line) * var(--text-scale));
+  --type-title-size: calc(var(--base-title-size) * var(--text-scale)); --type-title-line: calc(var(--base-title-line) * var(--text-scale));
+  --type-title-sm-size: calc(var(--base-title-sm-size) * var(--text-scale)); --type-title-sm-line: calc(var(--base-title-sm-line) * var(--text-scale));
+  --type-heading-size: calc(var(--base-heading-size) * var(--text-scale)); --type-heading-line: calc(var(--base-heading-line) * var(--text-scale));
+  --type-heading-sm-size: calc(var(--base-heading-sm-size) * var(--text-scale)); --type-heading-sm-line: calc(var(--base-heading-sm-line) * var(--text-scale));
+  --type-body-lg-size: calc(var(--base-body-lg-size) * var(--text-scale)); --type-body-lg-line: calc(var(--base-body-lg-line) * var(--text-scale));
+  --type-body-size: calc(var(--base-body-size) * var(--text-scale)); --type-body-line: calc(var(--base-body-line) * var(--text-scale));
+  --type-body-sm-size: calc(var(--base-body-sm-size) * var(--text-scale)); --type-body-sm-line: calc(var(--base-body-sm-line) * var(--text-scale));
+  --type-label-size: calc(var(--base-label-size) * var(--text-scale)); --type-label-line: calc(var(--base-label-line) * var(--text-scale));
+  --type-label-sm-size: calc(var(--base-label-sm-size) * var(--text-scale)); --type-label-sm-line: calc(var(--base-label-sm-line) * var(--text-scale));
+  --type-caption-size: calc(var(--base-caption-size) * var(--text-scale)); --type-caption-line: calc(var(--base-caption-line) * var(--text-scale));
+  --type-overline-size: calc(var(--base-overline-size) * var(--text-scale)); --type-overline-line: calc(var(--base-overline-line) * var(--text-scale));
+  --type-numeral-hero-size: calc(var(--base-numeral-hero-size) * var(--text-scale)); --type-numeral-hero-line: calc(var(--base-numeral-hero-line) * var(--text-scale));
+  --type-numeral-lg-size: calc(var(--base-numeral-lg-size) * var(--text-scale)); --type-numeral-lg-line: calc(var(--base-numeral-lg-line) * var(--text-scale));
+  --type-numeral-md-size: calc(var(--base-numeral-md-size) * var(--text-scale)); --type-numeral-md-line: calc(var(--base-numeral-md-line) * var(--text-scale));
+  --type-numeral-sm-size: calc(var(--base-numeral-sm-size) * var(--text-scale)); --type-numeral-sm-line: calc(var(--base-numeral-sm-line) * var(--text-scale));
+  --type-numeral-table-size: calc(var(--base-numeral-table-size) * var(--text-scale)); --type-numeral-table-line: calc(var(--base-numeral-table-line) * var(--text-scale));
+  --type-doc-title-size: calc(var(--base-doc-title-size) * var(--text-scale)); --type-doc-title-line: calc(var(--base-doc-title-line) * var(--text-scale));
+  --type-doc-body-size: calc(var(--base-doc-body-size) * var(--text-scale)); --type-doc-body-line: calc(var(--base-doc-body-line) * var(--text-scale));
+  --size-glyph: calc(var(--base-size-glyph) * var(--text-scale));
+  --size-icon-sm: calc(var(--base-size-icon-sm) * var(--text-scale));
+}
