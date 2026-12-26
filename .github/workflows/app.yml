@@ -33,6 +33,15 @@ jobs:
           dart analyze --fatal-infos
           dart test
           python3 tool/make_score_cases.py | cmp - test/score_cases.json
+      - name: Amounts and PDFs
+        working-directory: packages/paper
+        run: |
+          dart pub get
+          dart format --output none --set-exit-if-changed .
+          dart analyze --fatal-infos
+          PAPERS=300 dart test
+          tool/build_server.sh
+          git diff --exit-code ../../supabase/functions/papers/built
       - name: Generated files are up to date
         run: |
           dart run tool/generate_design.dart

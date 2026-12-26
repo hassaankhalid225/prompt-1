@@ -1,3 +1,4 @@
+import { paperFrom } from "./papers.ts";
 import { NoSender, ResendSender } from "./sender.ts";
 import { answer, type Call } from "./service.ts";
 
@@ -39,6 +40,7 @@ const settings = {
   workerSecret: env("MAIL_WORKER_SECRET"),
   resendSecret: env("RESEND_WEBHOOK_SECRET"),
   inboundSecret: env("MAIL_INBOUND_SECRET"),
+  getPaper: paperFrom(`${url}/functions/v1`),
 };
 
 Deno.serve(async (request) => {

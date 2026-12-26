@@ -1,7 +1,8 @@
 import { assert, assertEquals, assertStringIncludes } from "@std/assert";
 import { compose, type Email, type Work } from "../compose.ts";
 import { type MailSender, NoSender, ResendSender } from "../sender.ts";
-import { answer, type Call, sendDue } from "../service.ts";
+import { paperFrom } from "../papers.ts";
+import { answer, type Call, sendCodes, sendDue } from "../service.ts";
 
 const places = {
   sendDomain: "send.example.com",
@@ -22,7 +23,10 @@ const work: Work = {
   person_email: "ana@northlight.example",
   business: "Northlight",
 };
+const getPaper = (key: string) =>
+  Promise.resolve({ filename: `${key}.pdf`, content: "JVBERg==", content_type: "application/pdf" });
 const settings = {
+  getPaper,
   places,
   workerSecret: "w",
   resendSecret: "whsec_" + btoa("resend"),
@@ -102,7 +106,7 @@ Deno.test("what is due is sent once each, and a failure stops nobody else", asyn
     send: (email: Email) =>
       email.key === "m1" ? Promise.reject(new Error("mail service: 500")) : Promise.resolve("p2"),
   };
-  assertEquals(await sendDue(call, sender, places), 1);
+  assertEquals(await sendDue(call, sender, places, getPaper), 1);
   const done = calls.filter(([name]) => name === "mail_done").map((
     [, a],
   ) => [a.message, a.provider, a.problem]);
@@ -122,7 +126,7 @@ Deno.test("Resend gets the key against sending twice", async () => {
 });
 
 Deno.test("only the scheduler starts the sending", async () => {
-  const { call } = recorder({ mail_work: [], booking_mail_work: [] });
+  const { call } = recorder({ mail_work: [], booking_mail_work: [], paper_code_work: [] });
   assertEquals((await answer(post("mail", "{}"), call, new NoSender(), settings)).status, 401);
   assertEquals(
     (await answer(post("mail", "{}", { "x-worker-secret": "x" }), call, new NoSender(), settings)).status,
@@ -133,7 +137,8 @@ Deno.test("only the scheduler starts the sending", async () => {
     200,
   );
   assertEquals(
-    (await answer(post("mail", "{}", { "x-worker-secret": "" }), call, new NoSender(), { places })).status,
+    (await answer(post("mail", "{}", { "x-worker-secret": "" }), call, new NoSender(), { places, getPaper }))
+      .status,
     401,
   );
 });
@@ -210,4 +215,50 @@ Deno.test("the stop link works from the page and from a mail app", async () => {
     (await answer(new Request("https://x.example/mail/stop?key=k1"), call, new NoSender(), settings)).status,
     405,
   );
+});
+
+Deno.test("the PDF of a paper goes with its email, and only with a mail service", async () => {
+  const sent: Email[] = [];
+  const sender: MailSender = { simulated: false, send: (email) => (sent.push(email), Promise.resolve("p")) };
+  const { call } = recorder({ mail_work: [{ ...work, paper: "k9" }] });
+  await sendDue(call, sender, places, getPaper);
+  assertEquals(sent[0].attachments?.[0].filename, "k9.pdf");
+  const fails = recorder({ mail_work: [{ ...work, paper: "k9" }] });
+  await sendDue(fails.call, sender, places, () => Promise.reject(new Error("paper: 500")));
+  assertEquals(sent.length, 1);
+  assertEquals(fails.calls.find(([name]) => name === "mail_done")![1].problem, "paper: 500");
+});
+
+Deno.test("a code to sign", async () => {
+  const sent: Email[] = [];
+  const sender: MailSender = { simulated: false, send: (email) => (sent.push(email), Promise.resolve("p")) };
+  const item = {
+    id: "c1",
+    code: "012345",
+    to: "sara@clinic.example",
+    to_name: "Sara",
+    title: "<b>Site</b>",
+    number: "C-0001",
+    business: "Northlight",
+    from_address: "ana",
+  };
+  const { calls, call } = recorder({ paper_code_work: [item] });
+  assertEquals(await sendCodes(call, sender, places), 1);
+  assertEquals(sent[0].subject, "012345 is your code to sign C-0001");
+  assertEquals(sent[0].html.includes("<b>Site"), false);
+  assertEquals(calls.at(-1), ["paper_code_done", { code: "c1", problem: null }]);
+});
+
+Deno.test("the file comes from the function for papers", async () => {
+  const get = paperFrom("https://x.example/functions/v1", (url) => {
+    assertEquals(String(url), "https://x.example/functions/v1/papers?key=k1");
+    return Promise.resolve(
+      new Response("%PDF", { headers: { "content-disposition": 'inline; filename="P-1_A.pdf"' } }),
+    );
+  });
+  assertEquals(await get("k1"), {
+    filename: "P-1_A.pdf",
+    content: btoa("%PDF"),
+    content_type: "application/pdf",
+  });
 });

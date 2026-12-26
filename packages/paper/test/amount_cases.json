@@ -1,0 +1,38 @@
+[
+  {"name": "the example of the proposal, with the option",
+   "content": {"items": [
+     {"name": "A", "qty": 1000, "price": 120000, "taxable": true},
+     {"name": "B", "qty": 10000, "price": 4550, "discount": {"percent": 1000}, "taxable": true},
+     {"name": "C", "qty": 1000, "price": 30000, "taxable": false, "optional": true, "picked": true}],
+     "discount": {"percent": 500}, "taxes": [{"label": "VAT", "rate": 20000}], "deposit": {"percent": 5000}},
+   "expect": {"subtotal": 190950, "discount": 9548, "base": 152902, "total": 211982, "deposit": 105991, "due": 211982}},
+  {"name": "the example of the proposal, without the option",
+   "content": {"items": [
+     {"name": "A", "qty": 1000, "price": 120000, "taxable": true},
+     {"name": "B", "qty": 10000, "price": 4550, "discount": {"percent": 1000}, "taxable": true},
+     {"name": "C", "qty": 1000, "price": 30000, "taxable": false, "optional": true}],
+     "discount": {"percent": 500}, "taxes": [{"label": "VAT", "rate": 20000}], "deposit": {"percent": 5000}},
+   "expect": {"subtotal": 160950, "discount": 8048, "base": 152902, "total": 183482, "deposit": 91741}},
+  {"name": "reverse charge",
+   "content": {"items": [
+     {"name": "A", "qty": 1000, "price": 120000, "taxable": true},
+     {"name": "B", "qty": 10000, "price": 4550, "discount": {"percent": 1000}, "taxable": true},
+     {"name": "C", "qty": 1000, "price": 30000, "taxable": false, "optional": true, "picked": true}],
+     "discount": {"percent": 500}, "taxes": [{"label": "VAT", "rate": 20000}], "reverse": true, "deposit": {"percent": 5000}},
+   "expect": {"total": 181402, "deposit": 90701}},
+  {"name": "the example of the invoice",
+   "content": {"items": [
+     {"name": "1", "qty": 3000, "price": 33333},
+     {"name": "2", "minutes": 450, "price": 4000},
+     {"name": "3", "qty": 1000, "price": 5000, "discount": {"percent": 1000}, "taxable": false}],
+     "discount": {"percent": 500},
+     "taxes": [{"label": "VAT", "rate": 17500}, {"label": "WHT", "rate": 10000, "withheld": true}],
+     "deducts": [{"number": "INV-1", "minor": 30000}]},
+   "expect": {"subtotal": 134499, "discount": 6725, "base": 123499, "total": 149386, "withheld": 12350, "deducted": 30000, "due": 107036}},
+  {"name": "a deduction line and halves",
+   "content": {"items": [{"name": "a", "qty": 500, "price": 5}, {"name": "b", "qty": 500, "price": -5}, {"name": "c", "qty": 1000, "price": 100}]},
+   "expect": {"subtotal": 100, "total": 100, "due": 100}},
+  {"name": "nothing", "content": {}, "expect": {"subtotal": 0, "total": 0, "due": 0}},
+  {"name": "very large", "content": {"items": [{"name": "a", "qty": 99999999, "price": 9999999}], "taxes": [{"label": "t", "rate": 99999}]},
+   "expect": {"subtotal": 999999890000, "total": 1999989780001, "due": 1999989780001}}
+]

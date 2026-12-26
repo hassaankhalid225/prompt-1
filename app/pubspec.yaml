@@ -28,6 +28,8 @@ dependencies:
   lead_engine:
     path: ../packages/lead_engine
   material_ui: 1.14.0
+  paper:
+    path: ../packages/paper
   path_parsing: 1.1.0
   share_plus: 13.3.1
   shared_preferences: 2.5.6

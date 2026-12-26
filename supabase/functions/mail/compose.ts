@@ -18,6 +18,8 @@ export interface Work {
   postal?: string;
   free?: boolean;
   references?: string[];
+  /** The key of the paper whose PDF goes with it. */
+  paper?: string | null;
 }
 
 export interface Places {

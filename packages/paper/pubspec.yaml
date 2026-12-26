@@ -1,0 +1,14 @@
+name: paper
+description: Works out the amounts of a proposal, contract or invoice and draws it as a PDF. No Flutter, no network.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  pdf: 3.14.0
+
+dev_dependencies:
+  test: ^1.26.0
+  very_good_analysis: 11.1.0

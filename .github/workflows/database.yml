@@ -5,6 +5,7 @@ on:
     paths:
       - "supabase/**"
       - "ai_evals/**"
+      - "packages/paper/**"
       - "app/lib/core/sync/**"
       - "app/test/sync/**"
       - "app/test_server/**"
@@ -38,6 +39,9 @@ jobs:
         run: deno fmt --check && deno lint && deno check . && deno test --frozen --allow-read --allow-env
       - name: Mail function
         working-directory: supabase/functions/mail
+        run: deno fmt --check && deno lint && deno check . && deno test --frozen --allow-read --allow-env
+      - name: Papers function
+        working-directory: supabase/functions/papers
         run: deno fmt --check && deno lint && deno check . && deno test --frozen --allow-read --allow-env
       - name: Evaluation set with the written replies (no model is asked)
         working-directory: ai_evals

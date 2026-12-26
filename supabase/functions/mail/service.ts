@@ -1,5 +1,6 @@
 import { compose, type Places, type Work } from "./compose.ts";
 import { type BookingWork, composeBooking } from "./booking.ts";
+import { type CodeWork, composeCode, type GetPaper } from "./papers.ts";
 import type { MailSender } from "./sender.ts";
 import { isFromResend, isFromWorker, same } from "./signature.ts";
 
@@ -11,6 +12,7 @@ export interface Settings {
   workerSecret?: string;
   resendSecret?: string;
   inboundSecret?: string;
+  getPaper: GetPaper;
 }
 
 const cors = {
@@ -21,7 +23,12 @@ const cors = {
 const json = (body: unknown, status = 200) => Response.json(body, { status, headers: cors });
 
 /** Sends everything that is due. Each email stands alone. */
-export async function sendDue(call: Call, sender: MailSender, places: Places): Promise<number> {
+export async function sendDue(
+  call: Call,
+  sender: MailSender,
+  places: Places,
+  getPaper: GetPaper,
+): Promise<number> {
   let sent = 0;
   // A limit, so that one call ends in time. The next one goes on.
   for (let round = 0; round < 5; round++) {
@@ -31,6 +38,8 @@ export async function sendDue(call: Call, sender: MailSender, places: Places): P
       let provider: string | null = null;
       let problem: string | null = null;
       try {
+        // Without a mail service nothing leaves, so no file is made either.
+        if (item.paper && !sender.simulated) email.attachments = [await getPaper(item.paper)];
         provider = await sender.send(email);
         sent++;
       } catch (error) {
@@ -62,6 +71,22 @@ export async function sendBookings(call: Call, sender: MailSender, places: Place
       problem = error instanceof Error ? error.message : "error";
     }
     await call("booking_mail_done", { mail: item.id, provider, problem });
+  }
+  return sent;
+}
+
+/** The codes that show who signs a contract. */
+export async function sendCodes(call: Call, sender: MailSender, places: Places): Promise<number> {
+  let sent = 0;
+  for (const item of await call("paper_code_work", { most: 20 }) as CodeWork[]) {
+    let problem: string | null = null;
+    try {
+      await sender.send(composeCode(item, places));
+      sent++;
+    } catch (error) {
+      problem = error instanceof Error ? error.message : "error";
+    }
+    await call("paper_code_done", { code: item.id, problem });
   }
   return sent;
 }
@@ -168,8 +193,10 @@ export async function answer(
       if (!settings.workerSecret || !secret || !same(secret, settings.workerSecret)) {
         return json({ error: "secret" }, 401);
       }
-      const sent = await sendDue(call, sender, settings.places);
-      return json({ sent: sent + await sendBookings(call, sender, settings.places) });
+      // Somebody waits for a code, so these go first.
+      const codes = await sendCodes(call, sender, settings.places);
+      const sent = await sendDue(call, sender, settings.places, settings.getPaper);
+      return json({ sent: codes + sent + await sendBookings(call, sender, settings.places) });
     }
   }
   return json({ error: "path" }, 404);

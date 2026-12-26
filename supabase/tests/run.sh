@@ -32,6 +32,7 @@ if [ $# -gt 0 ]; then
   exit
 fi
 # Each test file gets its own copy.
+cp "$here/../../packages/paper/test/amount_cases.json" "$work/cases.json"; chmod 644 "$work/cases.json"; export PAPER_CASES="$work/cases.json"
 for file in "$here"/*_test.sql; do
   name="$(basename "$file" _test.sql)"
   echo "create database \"$name\" template postgres" | run template1
