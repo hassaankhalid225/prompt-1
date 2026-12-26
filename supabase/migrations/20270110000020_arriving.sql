@@ -894,6 +894,28 @@ begin
 end $$;
 create trigger ways after update on public.entitlements for each row execute function private.settle_ways();
 
+-- One question for all screens about the ways of leads.
+create function public.lead_ways(workspace uuid) returns jsonb language plpgsql security definer set search_path = ''
+as $$
+declare manages boolean := private.can_manage(workspace);
+begin
+  if not private.can_read(workspace) then raise exception 'no_permission' using errcode = 'insufficient_privilege'; end if;
+  return jsonb_build_object(
+    'plan', coalesce(public.current_plan(workspace), 'free'), 'mail', public.change_intake(workspace, 'look'),
+    'forms', coalesce((select jsonb_agg(to_jsonb(f) - 'workspace_id' - 'created_by' || jsonb_build_object('entries', (select count(*) from private.form_entries e where e.form_id = f.id and e.at > now() - interval '30 days')) order by f.created_at)
+      from public.lead_forms f where f.workspace_id = workspace and f.deleted_at is null), '[]'),
+    'hooks', case when manages then coalesce((select jsonb_agg(to_jsonb(h) - 'workspace_id' - 'created_by' order by h.created_at) from public.lead_hooks h where h.workspace_id = workspace), '[]') else '[]' end,
+    'held', coalesce((select jsonb_agg(jsonb_build_object('id', h.id, 'kind', h.kind, 'reason', h.reason, 'sender', h.sender, 'title', h.title, 'words', h.words, 'via', h.via, 'site', h.fields ->> 'marketplace', 'at', h.created_at) order by h.created_at desc)
+      from public.held_items h where h.workspace_id = workspace and h.deleted_at is null and h.created_at > now() - interval '14 days'), '[]'),
+    'mails', coalesce((select jsonb_agg(jsonb_build_object('at', m.at, 'sender', m.sender, 'subject', m.subject, 'result', m.result, 'lead', m.lead_id) order by m.at desc)
+      from (select * from public.intake_mails x where x.workspace_id = workspace order by x.at desc limit 50) m), '[]'),
+    'imports', coalesce((select jsonb_agg(to_jsonb(i) - 'workspace_id' - 'declaration' || jsonb_build_object('mine', i.account_id = auth.uid()) order by i.at desc) from (select * from public.imports x where x.workspace_id = workspace order by x.at desc limit 20) i), '[]'),
+    'handout', (select jsonb_build_object('mode', h.mode, 'people', to_jsonb(h.people)) from public.handout h where h.workspace_id = workspace));
+end $$;
+
+select pg_temp.patch('public.report_abuse(text, text, text)', $w$when 'paper' then$w$, $w$when 'form' then (select f.workspace_id from public.lead_forms f where f.key = link)
+    when 'paper' then$w$);
+
 -- The clock -----------------------------------------------------------------------------
 
 create function private.wake_leads() returns void language plpgsql security definer set search_path = ''
@@ -931,7 +953,7 @@ grant execute on function public.intake_work(integer, timestamptz), public.intak
   public.hook_open(uuid, text), public.hook_note(uuid, text, boolean), public.hook_take(uuid, text, text, jsonb), public.intake_mail(text, jsonb) to service_role;
 revoke execute on function public.take_held(uuid, text), public.clear_held(uuid), public.change_form(uuid, text, uuid, jsonb), public.change_hook(uuid, text, uuid, text), public.hook_log(uuid),
   public.change_intake(uuid, text, text), public.start_import(uuid, uuid, text, integer, text, text, text), public.import_rows(uuid, jsonb), public.undo_import(uuid, boolean),
-  public.set_handout(uuid, text, uuid[]) from public, anon;
+  public.set_handout(uuid, text, uuid[]), public.lead_ways(uuid) from public, anon;
 grant execute on function public.take_held(uuid, text), public.clear_held(uuid), public.change_form(uuid, text, uuid, jsonb), public.change_hook(uuid, text, uuid, text), public.hook_log(uuid),
   public.change_intake(uuid, text, text), public.start_import(uuid, uuid, text, integer, text, text, text), public.import_rows(uuid, jsonb), public.undo_import(uuid, boolean),
-  public.set_handout(uuid, text, uuid[]) to authenticated, service_role;
+  public.set_handout(uuid, text, uuid[]), public.lead_ways(uuid) to authenticated, service_role;

@@ -5,6 +5,7 @@
     { "source": "/stop/:key", "destination": "/stop.html" },
     { "source": "/admin", "destination": "/admin.html" },
     { "source": "/admin/:path*", "destination": "/admin.html" },
+    { "source": "/f/:key", "destination": "/form.html" },
     { "source": "/b/:path*", "destination": "/book.html" },
     { "source": "/(p|c|i|portal)/:key", "destination": "/paper.html" },
     { "source": "/((?!.*\\.).*)", "destination": "/index.html" }
@@ -14,10 +15,13 @@
       "source": "/(.*)",
       "headers": [
         { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-Frame-Options", "value": "DENY" },
         { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
         { "key": "X-Robots-Tag", "value": "noindex" }
       ]
+    },
+    {
+      "source": "/((?!f/).*)",
+      "headers": [{ "key": "X-Frame-Options", "value": "DENY" }]
     }
   ]
 }

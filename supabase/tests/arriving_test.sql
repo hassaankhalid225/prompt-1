@@ -156,6 +156,13 @@ select test.is(public.undo_import(:imp), '{"ok":true,"removed":1,"kept":1}'::jso
 select test.is(public.undo_import(:imp, true) ->> 'ok', 'true', 'and can be undone');
 select test.is(test.leads('import'), 2::bigint, 'both are back');
 
+select test.is(jsonb_array_length(public.lead_ways(:a) -> 'imports'), 1, 'all ways in one answer');
+select test.is(public.lead_ways(:a) -> 'forms' -> 0 ->> 'entries', '4', 'with the entries of a form');
+select test.is(public.lead_ways(:a) -> 'hooks', '[]'::jsonb, 'a member sees no endpoint');
+select test.sign_in(:ben);
+select test.refused(format('select public.lead_ways(%L)', :a), array['42501'], 'nor does another workspace see anything');
+select public.report_abuse('form', :'key', 'This is not them') \g /dev/null
+
 -- In turn
 select test.sign_in(:ana);
 select public.set_handout(:a, 'turns', array[:ana, :mia]::uuid[]) \g /dev/null
