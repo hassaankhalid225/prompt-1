@@ -123,6 +123,55 @@ class LeadFacts {
     this.cleared = const {},
   });
 
+  /// From the columns of the table of leads, as JSON has them.
+  factory LeadFacts.ofRow(Map<String, Object?> row) {
+    List<String> words(String field) =>
+        (row[field] as List<Object?>? ?? const []).cast<String>();
+    Map<String, Object?> map(String field) =>
+        row[field] as Map<String, Object?>? ?? const {};
+    String? text(String field) => switch (row[field]) {
+      final String text when text.isNotEmpty => text,
+      _ => null,
+    };
+    DateTime? time(String field) => switch (text(field)) {
+      final time? => DateTime.parse(time),
+      null => null,
+    };
+    final currency = text('value_currency');
+    return LeadFacts(
+      title: row['title']! as String,
+      source: LeadSource.values.asNameMap()[row['source']] ?? LeadSource.typed,
+      captured: text('captured_text') ?? '',
+      description: text('description') ?? '',
+      budget: switch (row['value_minor']) {
+        final num minor when currency != null => Budget(
+          minor.toInt(),
+          currency,
+          maxMinor: (row['budget_max_minor'] as num?)?.toInt(),
+          kind: BudgetKind.values.asNameMap()[row['budget_kind']],
+        ),
+        _ => null,
+      },
+      // Until a person changed or confirmed it.
+      budgetConfirmed:
+          row['from_stranger'] != true || map('field_sources')['value'] == null,
+      skills: words('skills'),
+      client: ClientSignals.fromJson(map('client_signals')),
+      clientCountry: text('client_country'),
+      relationship: Relationship.values.asNameMap()[row['relationship']],
+      postedAt: time('posted_at'),
+      deadline: time('deadline'),
+      timelineStated: row['timeline_stated'] as bool? ?? false,
+      deliverablesStated: row['deliverables_stated'] as bool?,
+      marketplace: text('marketplace'),
+      flags: {
+        for (final MapEntry(:key, :value) in map('flags').entries)
+          ?TextFlag.values.asNameMap()[key]: '$value',
+      },
+      cleared: words('cleared_flags').toSet(),
+    );
+  }
+
   final String title;
   final LeadSource source;
 

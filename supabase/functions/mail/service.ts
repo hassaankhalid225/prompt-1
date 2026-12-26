@@ -1,3 +1,4 @@
+import { intake, intakeKey } from "./intake.ts";
 import { compose, type Places, type Work } from "./compose.ts";
 import { type BookingWork, composeBooking } from "./booking.ts";
 import { composeLetter, type LetterWork } from "./letters.ts";
@@ -173,6 +174,13 @@ export async function answer(
       }
       const mail = read();
       const word = (name: string) => typeof mail[name] === "string" ? mail[name] as string : "";
+      const box = intakeKey(word("to"));
+      if (box) {
+        const taken = await call("intake_mail", intake(mail, box)) as { full?: boolean } | null;
+        if (taken === null) return json({ error: "no_such_address" }, 404);
+        // The other server tries again later.
+        return taken.full ? json({ error: "full" }, 429) : json({ ok: true });
+      }
       const kept = await call("mail_receive", {
         event: `in-${word("id")}`,
         reply_key: word("to").split("@")[0],

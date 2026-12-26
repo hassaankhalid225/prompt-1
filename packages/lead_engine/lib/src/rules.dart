@@ -54,6 +54,24 @@ class ScoringRules {
     this.countries = const [],
   });
 
+  /// The rules as they were [saved], with the minimums of the profile.
+  factory ScoringRules.of(
+    Map<String, Object?>? saved, {
+    required String currency,
+    int? minimumFixed,
+    int? minimumHourly,
+  }) {
+    final rules = ScoringRules.fromJson({...?saved, 'currency': currency})
+        .copyWith(
+          minimumFixed: () => minimumFixed,
+          minimumHourly: () => minimumHourly,
+        );
+    // Targets in the currency from before say nothing in this one.
+    return saved?['currency'] == currency
+        ? rules
+        : rules.copyWith(targetFixed: () => null, targetHourly: () => null);
+  }
+
   factory ScoringRules.fromJson(Map<String, Object?> json) {
     List<String> words(String key) =>
         (json[key] as List<Object?>? ?? const []).cast<String>();

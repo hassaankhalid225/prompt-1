@@ -6,6 +6,7 @@ on:
       - "supabase/**"
       - "ai_evals/**"
       - "packages/paper/**"
+      - "packages/lead_engine/**"
       - "app/lib/core/sync/**"
       - "app/test/sync/**"
       - "app/test_server/**"
@@ -46,6 +47,12 @@ jobs:
       - name: Billing function
         working-directory: supabase/functions/billing
         run: deno fmt --check && deno lint && deno check . && deno test --frozen --allow-read --allow-env
+      - name: Leads function
+        working-directory: supabase/functions/leads
+        run: deno fmt --check && deno lint && deno check . && deno test --frozen --allow-read --allow-env
+      - name: What the email worker reports
+        working-directory: supabase/email-worker
+        run: node --test
       - name: Evaluation set with the written replies (no model is asked)
         working-directory: ai_evals
         run: python3 make_drafts.py && python3 make_readings.py && git diff --exit-code . && deno run --allow-read --allow-env run.ts

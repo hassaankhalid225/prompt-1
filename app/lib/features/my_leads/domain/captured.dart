@@ -77,47 +77,12 @@ class CapturedLead {
 
   /// The fields of the new lead. A value that nobody stated has no field.
   Map<String, Object?> fields(LeadSource source) {
-    final r = reading;
-    final read = <String, Object?>{
-      'value': r.budget?.minor,
-      'skills': r.skills.isEmpty ? null : r.skills,
-      'client_signals': r.client.toJson().isEmpty ? null : r.client.toJson(),
-      'client_country': r.country,
-      'client_email': _contact ? r.email : null,
-      'client_phone': _contact ? r.phone : null,
-      'relationship': r.relationship?.name,
-      'posted_at': r.postedAt?.toUtc().toIso8601String(),
-      'deadline': r.deadline?.toIso8601String().split('T').first,
-    }..removeWhere((_, value) => value == null);
     return {
       'title': _title,
       'source': source.name,
       'captured_text': text,
       'link': ?link,
-      for (final MapEntry(:key, :value) in read.entries)
-        if (key != 'value') key: value,
-      if (r.budget case final budget?) ...{
-        'value_minor': budget.minor,
-        'value_currency': budget.currency,
-        'budget_max_minor': ?budget.maxMinor,
-        'budget_kind': ?budget.kind?.name,
-      },
-      if (r.marketplace case final marketplace?) ...{
-        'marketplace': marketplace,
-        'marketplace_from': r.marketplaceFromLink ? 'link' : 'phrases',
-      },
-      if (r.timelineStated) 'timeline_stated': true,
-      if (r.flags.isNotEmpty)
-        'flags': {
-          for (final MapEntry(:key, :value) in r.flags.entries) key.name: value,
-        },
-      'field_sources': {for (final key in read.keys) key: 'rules'},
-      if (r.currencyAssumed || r.deadlineUnsure)
-        'doubts': [
-          if (r.currencyAssumed) 'currency',
-          if (r.deadlineUnsure) 'deadline',
-        ],
-      if (r.budget == null && r.skills.isEmpty) 'needs_details': true,
+      ...reading.fields(),
     };
   }
 }

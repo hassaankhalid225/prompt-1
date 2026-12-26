@@ -47,6 +47,49 @@ class Reading {
   final bool deadlineUnsure;
   final bool timelineStated;
   final Map<TextFlag, String> flags;
+
+  /// The columns of the lead it fills. A value that nobody stated has no
+  /// field, and contact details of a marketplace lead are not kept.
+  Map<String, Object?> fields() {
+    final contact = marketplace == null;
+    final read = <String, Object?>{
+      'value': budget?.minor,
+      'skills': skills.isEmpty ? null : skills,
+      'client_signals': client.toJson().isEmpty ? null : client.toJson(),
+      'client_country': country,
+      'client_email': contact ? email : null,
+      'client_phone': contact ? phone : null,
+      'relationship': relationship?.name,
+      'posted_at': postedAt?.toUtc().toIso8601String(),
+      'deadline': deadline?.toIso8601String().split('T').first,
+    }..removeWhere((_, value) => value == null);
+    return {
+      for (final MapEntry(:key, :value) in read.entries)
+        if (key != 'value') key: value,
+      if (budget case final budget?) ...{
+        'value_minor': budget.minor,
+        'value_currency': budget.currency,
+        'budget_max_minor': ?budget.maxMinor,
+        'budget_kind': ?budget.kind?.name,
+      },
+      if (marketplace case final marketplace?) ...{
+        'marketplace': marketplace,
+        'marketplace_from': marketplaceFromLink ? 'link' : 'phrases',
+      },
+      if (timelineStated) 'timeline_stated': true,
+      if (flags.isNotEmpty)
+        'flags': {
+          for (final MapEntry(:key, :value) in flags.entries) key.name: value,
+        },
+      'field_sources': {for (final key in read.keys) key: 'rules'},
+      if (currencyAssumed || deadlineUnsure)
+        'doubts': [
+          if (currencyAssumed) 'currency',
+          if (deadlineUnsure) 'deadline',
+        ],
+      if (budget == null && skills.isEmpty) 'needs_details': true,
+    };
+  }
 }
 
 class _Amount {

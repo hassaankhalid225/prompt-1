@@ -173,15 +173,12 @@ class MyWorkspace {
       Money(currency: final held, :final minor) when held == currency => minor,
       _ => null,
     };
-    final rules = ScoringRules.fromJson({...?savedRules, 'currency': currency})
-        .copyWith(
-          minimumFixed: () => amount(FactKind.minimumProject),
-          minimumHourly: () => amount(FactKind.hourlyRate),
-        );
-    // Targets in the currency from before say nothing in this one.
-    return savedRules?['currency'] == currency
-        ? rules
-        : rules.copyWith(targetFixed: () => null, targetHourly: () => null);
+    return ScoringRules.of(
+      savedRules,
+      currency: currency,
+      minimumFixed: amount(FactKind.minimumProject),
+      minimumHourly: amount(FactKind.hourlyRate),
+    );
   }
 
   String get accountName => person['name']! as String;
