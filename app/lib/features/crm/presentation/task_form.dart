@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -7,6 +9,7 @@ import 'package:tapish/core/design/components/controls.dart';
 import 'package:tapish/core/design/components/surfaces.dart';
 import 'package:tapish/core/design/theme.dart';
 import 'package:tapish/core/format/formats.dart';
+import 'package:tapish/features/calendar/domain/booking.dart';
 import 'package:tapish/features/crm/data/crm.dart';
 import 'package:tapish/features/crm/domain/client.dart';
 import 'package:tapish/features/crm/domain/pipeline.dart';
@@ -14,6 +17,7 @@ import 'package:tapish/features/crm/domain/task.dart';
 import 'package:tapish/features/crm/presentation/crm_words.dart';
 import 'package:tapish/features/my_leads/data/my_leads.dart';
 import 'package:tapish/features/my_leads/domain/my_lead.dart';
+import 'package:tapish/features/settings/presentation/data_screen.dart';
 import 'package:tapish/features/team/data/my_team.dart';
 import 'package:tapish/features/team/presentation/assigned.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
@@ -326,6 +330,28 @@ class _TaskFormState extends ConsumerState<TaskForm> {
               label: s.makeNextStep,
               value: _next,
               onChanged: (on) => setState(() => _next = on),
+            ),
+          if (_task case final task? when task.minutes != null)
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TapishButton(
+                label: s.calendarFile,
+                icon: TapishIcons.download,
+                kind: ButtonKind.ghost,
+                onPressed: () => ref.read(saveFileProvider)(
+                  'task.ics',
+                  utf8.encode(
+                    calendarFile(
+                      uid: task.id,
+                      title: task.title,
+                      starts: task.due!,
+                      ends: task.due!.add(const Duration(minutes: 30)),
+                      now: DateTime.now(),
+                    ),
+                  ),
+                  'text/calendar',
+                ),
+              ),
             ),
         ],
       ),

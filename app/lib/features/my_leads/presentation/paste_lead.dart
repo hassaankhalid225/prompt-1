@@ -18,7 +18,10 @@ import 'package:tapish/l10n/gen/app_localizations.dart';
 
 /// CAP-02: a lead from a text that the person copied.
 class PasteLead extends ConsumerStatefulWidget {
-  const PasteLead({super.key});
+  const PasteLead({super.key, this.shared});
+
+  /// A text that another app shared.
+  final String? shared;
 
   @override
   ConsumerState<PasteLead> createState() => _PasteLeadState();
@@ -39,6 +42,35 @@ class _PasteLeadState extends ConsumerState<PasteLead> {
   bool _saving = false;
   String? _linkError;
   String? _refused;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.shared case final text? when text.isNotEmpty) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _take(text));
+    }
+  }
+
+  @override
+  void didUpdateWidget(PasteLead old) {
+    super.didUpdateWidget(old);
+    if (widget.shared case final text?
+        when text.isNotEmpty && text != old.shared) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _take(text));
+    }
+  }
+
+  /// What was there stays above it.
+  void _take(String text) {
+    if (!mounted) return;
+    _fill([_text.text.trim(), text].where((t) => t.isNotEmpty).join('\n\n'));
+  }
+
+  void _fill(String text) {
+    _cut = text.length > _longest;
+    _text.text = _shortened(text);
+    _changed();
+  }
 
   @override
   void dispose() {
@@ -88,9 +120,7 @@ class _PasteLeadState extends ConsumerState<PasteLead> {
       showTapishSnack(context, Strings.of(context).clipboardEmpty);
       return;
     }
-    _cut = text.length > _longest;
-    _text.text = _shortened(text);
-    _changed();
+    _fill(text);
   }
 
   Future<void> _save() async {

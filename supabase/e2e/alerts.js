@@ -1,6 +1,6 @@
 // How a person is told: the settings of notifications, push in this browser, and the page behind
 // "Choose your emails". Built and started like journey.js, with the function "alerts" running and
-// its VAPID keys set. No push service takes part: the browser is given a made-up address, and what
+// its VAPID keys set, and SECRET (MAIL_WORKER_SECRET). No push service takes part: the browser is given a made-up address, and what
 // a push service would hand over is handed to the browser's worker directly.
 const walk = require('./walk');
 
@@ -32,6 +32,12 @@ walk(async ({ page, workspace, site, sql, open, click, same, shot, at, me }) => 
   const device = JSON.parse(sql(`select row_to_json(d) from private.push_devices d where account_id = ${mine}`));
   same(device.kind, 'web', 'the server knows this browser');
   await shot('push-on');
+
+  at('the function takes what waits');
+  sql(`insert into private.alerts (workspace_id, account_id, channel, target, kind, short, full_text, send_at) values ('${workspace}', ${mine}, 'push', '${device.id}', 'hot', 'Test', 'Test', now() - interval '1 minute')`);
+  const worked = await fetch(`${process.env.URL}/functions/v1/alerts/work`, { method: 'POST', headers: { 'x-worker-secret': process.env.SECRET } });
+  same(worked.status, 200, 'the function answers');
+  same(Number(sql(`select tries from private.alerts where account_id = ${mine} and target = '${device.id}'`)) > 0, true, 'and tried to send it, which a made-up address refuses');
 
   at('a push arrives');
   const inside = await page.context().newCDPSession(page);

@@ -27,10 +27,11 @@ export function problemOf(
   };
 }
 
-/** A caller with the secret key of the project, for functions without one of their own. */
+/** Calls a function of the database with the secret key of the project and returns its answer. */
 export const caller =
-  (url: string, secret: string) => async (name: string, args: Record<string, unknown>) => {
-    const response = await fetch(`${url}/rest/v1/rpc/${name}`, {
+  (url: string, secret: string, ask: typeof fetch = fetch) =>
+  async (name: string, args: Record<string, unknown>): Promise<unknown> => {
+    const response = await ask(`${url}/rest/v1/rpc/${name}`, {
       method: "POST",
       headers: {
         apikey: secret,
@@ -39,5 +40,10 @@ export const caller =
       },
       body: JSON.stringify(args),
     });
-    await response.body?.cancel();
+    const text = await response.text();
+    // The answer can hold a text of a customer, so only its code goes into the message.
+    if (!response.ok) {
+      throw new Error(`${name}: ${response.status} ${/"code":\s*"(\w+)"/.exec(text)?.[1] ?? ""}`);
+    }
+    return text === "" ? null : JSON.parse(text);
   };

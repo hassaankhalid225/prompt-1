@@ -91,7 +91,7 @@ void main() {
     await _open(tester, '/calendar', width: 390);
     for (final part in [
       'Booking, Intro call: Sanne de Wit',
-      'Busy, Dentist',
+      'Busy, Family',
       'Task, Reply to Sanne',
       'Follow-up, Re-contact a past client: Noor Halabi',
     ]) {
@@ -103,7 +103,7 @@ void main() {
       tester,
       find.byWidgetPredicate((w) => w is PickChip && w.text == _s.kindBusy),
     );
-    expect(_spoken('Busy, Dentist'), findsNothing);
+    expect(_spoken('Busy, Family'), findsNothing);
   });
 
   testWidgets('a time is blocked, changed, removed and brought back', (

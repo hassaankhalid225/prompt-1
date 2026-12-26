@@ -7754,4 +7754,118 @@ class LongStrings extends StringsEn {
   String get noticeSettings => lengthen(super.noticeSettings);
   @override
   String noticeHotLead(String title) => lengthen(super.noticeHotLead(title));
+  @override
+  String get calendars => lengthen(super.calendars);
+  @override
+  String get calendarsLine => lengthen(super.calendarsLine);
+  @override
+  String get calendarsText => lengthen(super.calendarsText);
+  @override
+  String get calendarsDemo => lengthen(super.calendarsDemo);
+  @override
+  String get calendarsNotLoaded => lengthen(super.calendarsNotLoaded);
+  @override
+  String get outsideTitle => lengthen(super.outsideTitle);
+  @override
+  String get outsideText => lengthen(super.outsideText);
+  @override
+  String get outsideAdd => lengthen(super.outsideAdd);
+  @override
+  String get outsideAddText => lengthen(super.outsideAddText);
+  @override
+  String get outsideAddDo => lengthen(super.outsideAddDo);
+  @override
+  String get outsideName => lengthen(super.outsideName);
+  @override
+  String get outsideNameHelp => lengthen(super.outsideNameHelp);
+  @override
+  String get outsideAddress => lengthen(super.outsideAddress);
+  @override
+  String get outsideGoogle => lengthen(super.outsideGoogle);
+  @override
+  String get outsideOutlook => lengthen(super.outsideOutlook);
+  @override
+  String get outsideApple => lengthen(super.outsideApple);
+  @override
+  String get outsideBadAddress => lengthen(super.outsideBadAddress);
+  @override
+  String get outsideBadName => lengthen(super.outsideBadName);
+  @override
+  String get outsideSame => lengthen(super.outsideSame);
+  @override
+  String outsideMost(int n) => lengthen(super.outsideMost(n));
+  @override
+  String get outsideGone => lengthen(super.outsideGone);
+  @override
+  String get outsideNot => lengthen(super.outsideNot);
+  @override
+  String get outsideBig => lengthen(super.outsideBig);
+  @override
+  String get outsideFails => lengthen(super.outsideFails);
+  @override
+  String get outsideKept => lengthen(super.outsideKept);
+  @override
+  String outsideTimes(int count) => lengthen(super.outsideTimes(count));
+  @override
+  String get outsideReadNow => lengthen(super.outsideReadNow);
+  @override
+  String get outsideRemove => lengthen(super.outsideRemove);
+  @override
+  String outsideRemoveAsk(String name) =>
+      lengthen(super.outsideRemoveAsk(name));
+  @override
+  String get outsideRemoveText => lengthen(super.outsideRemoveText);
+  @override
+  String get feedAdd => lengthen(super.feedAdd);
+  @override
+  String get feedText => lengthen(super.feedText);
+  @override
+  String get feedMake => lengthen(super.feedMake);
+  @override
+  String get feedMade => lengthen(super.feedMade);
+  @override
+  String get feedAddress => lengthen(super.feedAddress);
+  @override
+  String get feedAgain => lengthen(super.feedAgain);
+  @override
+  String get feedAgainAsk => lengthen(super.feedAgainAsk);
+  @override
+  String get feedAgainText => lengthen(super.feedAgainText);
+  @override
+  String get feedEnd => lengthen(super.feedEnd);
+  @override
+  String get feedEndAsk => lengthen(super.feedEndAsk);
+  @override
+  String get feedEndText => lengthen(super.feedEndText);
+  @override
+  String feedRead(String at) => lengthen(super.feedRead(at));
+  @override
+  String get feedUnread => lengthen(super.feedUnread);
+  @override
+  String get feedBookings => lengthen(super.feedBookings);
+  @override
+  String get feedTasks => lengthen(super.feedTasks);
+  @override
+  String get feedDays => lengthen(super.feedDays);
+  @override
+  String get feedFollowUps => lengthen(super.feedFollowUps);
+  @override
+  String get feedDates => lengthen(super.feedDates);
+  @override
+  String get feedNames => lengthen(super.feedNames);
+  @override
+  String get feedNamesHelp => lengthen(super.feedNamesHelp);
+  @override
+  String get feedSecret => lengthen(super.feedSecret);
+  @override
+  String get feedSlow => lengthen(super.feedSlow);
+  @override
+  String weekStartsOn(String day) => lengthen(super.weekStartsOn(day));
+  @override
+  String get busyElsewhere => lengthen(super.busyElsewhere);
+  @override
+  String noticeCalendarStopped(String name) =>
+      lengthen(super.noticeCalendarStopped(name));
+  @override
+  String get openWhatsApp => lengthen(super.openWhatsApp);
 }

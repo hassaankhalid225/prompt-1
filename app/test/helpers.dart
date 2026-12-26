@@ -40,6 +40,9 @@ import 'package:tapish/features/boards/data/my_boards.dart';
 import 'package:tapish/features/boards/domain/boards.dart';
 import 'package:tapish/features/calendar/data/calendar.dart';
 import 'package:tapish/features/calendar/data/memory_booking.dart';
+import 'package:tapish/features/calendar/data/memory_calendars.dart';
+import 'package:tapish/features/calendar/data/my_calendars.dart';
+import 'package:tapish/features/calendar/domain/calendars.dart';
 import 'package:tapish/features/demo/data/demo_providers.dart';
 import 'package:tapish/features/demo/data/demo_server.dart';
 import 'package:tapish/features/mail/data/mail.dart';
@@ -92,6 +95,7 @@ Future<ProviderContainer> openApp(
   BoardsServer? boards,
   ApiServer? api,
   AlertServer? alerts,
+  CalendarServer? calendars,
   DevicePush push = const NoPush(),
   Future<PickedFile?> Function()? pickSheet,
   AiServer? ai,
@@ -156,6 +160,9 @@ Future<ProviderContainer> openApp(
         ),
         waysServerProvider.overrideWithValue(
           ways ?? (memory is MemoryRows ? MemoryWays(backend, memory) : null),
+        ),
+        calendarServerProvider.overrideWithValue(
+          calendars ?? MemoryCalendars(),
         ),
         alertServerProvider.overrideWithValue(alerts ?? MemoryAlerts()),
         devicePushProvider.overrideWithValue(push),

@@ -1,3 +1,4 @@
+import { fold, icsText, icsTime } from "../_shared/ics.ts";
 import { type Email, escaped, named, oneLine, type Places } from "./compose.ts";
 
 /** One email as public.booking_mail_work gives it out. */
@@ -61,26 +62,6 @@ export function whereWords(work: Pick<BookingWork, "place" | "where" | "person">
     case "later":
       return `${work.person} will send you the details`;
   }
-}
-
-const icsTime = (at: string) => new Date(at).toISOString().replace(/[-:]|\.\d+/g, "");
-const icsText = (text: string) =>
-  text.replace(/\\/g, "\\\\").replace(/\r?\n/g, "\\n").replace(/([,;])/g, "\\$1");
-/** A line of a calendar file holds at most 75 bytes. */
-function fold(line: string): string {
-  const bytes = new TextEncoder();
-  let out = "";
-  let size = 0;
-  for (const letter of line) {
-    const more = bytes.encode(letter).length;
-    if (size + more > 73) {
-      out += "\r\n ";
-      size = 1;
-    }
-    out += letter;
-    size += more;
-  }
-  return out;
 }
 
 export function calendarFile(work: BookingWork, link: string): string {

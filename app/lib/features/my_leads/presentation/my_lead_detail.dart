@@ -24,6 +24,7 @@ import 'package:tapish/features/crm/presentation/close_lead.dart';
 import 'package:tapish/features/crm/presentation/crm_words.dart';
 import 'package:tapish/features/crm/presentation/snooze.dart';
 import 'package:tapish/features/crm/presentation/task_tile.dart';
+import 'package:tapish/features/crm/presentation/whatsapp_button.dart';
 import 'package:tapish/features/mail/presentation/messages_panel.dart';
 import 'package:tapish/features/my_leads/data/my_leads.dart';
 import 'package:tapish/features/my_leads/domain/my_lead.dart';
@@ -497,6 +498,11 @@ class MyLeadDetail extends ConsumerWidget {
                           copies: const {
                             'client_email', 'client_phone', 'link', //
                           }.contains(key),
+                        ),
+                      if (whatsAppChat(lead.phone) case final chat?)
+                        Align(
+                          alignment: AlignmentDirectional.centerStart,
+                          child: WhatsAppButton(chat),
                         ),
                       if (site != null &&
                           site.isNotEmpty &&

@@ -47,8 +47,12 @@ import 'package:tapish/features/boards/data/supabase_boards.dart';
 import 'package:tapish/features/boards/domain/boards.dart';
 import 'package:tapish/features/calendar/data/calendar.dart';
 import 'package:tapish/features/calendar/data/memory_booking.dart';
+import 'package:tapish/features/calendar/data/memory_calendars.dart';
+import 'package:tapish/features/calendar/data/my_calendars.dart';
 import 'package:tapish/features/calendar/data/supabase_booking.dart';
+import 'package:tapish/features/calendar/data/supabase_calendars.dart';
 import 'package:tapish/features/calendar/domain/booking.dart';
+import 'package:tapish/features/calendar/domain/calendars.dart';
 import 'package:tapish/features/demo/data/demo_providers.dart';
 import 'package:tapish/features/demo/data/demo_server.dart';
 import 'package:tapish/features/demo/presentation/app_root.dart';
@@ -103,6 +107,7 @@ Future<
     BoardsServer,
     ApiServer,
     AlertServer,
+    CalendarServer,
   )?
 >
 _connect() async {
@@ -126,6 +131,7 @@ _connect() async {
       SupabaseBoards(client),
       SupabaseApi(client),
       SupabaseAlerts(client),
+      SupabaseCalendars(client, url: _url),
     );
   }
   if (!_sample) return null;
@@ -150,6 +156,7 @@ _connect() async {
     MemoryBoards(backend, rows),
     MemoryApi(rows),
     MemoryAlerts(),
+    MemoryCalendars(),
   );
 }
 
@@ -210,6 +217,7 @@ Future<void> main() async {
         boardsServerProvider.overrideWithValue(server?.$14),
         apiServerProvider.overrideWithValue(server?.$15),
         alertServerProvider.overrideWithValue(server?.$16),
+        calendarServerProvider.overrideWithValue(server?.$17),
         devicePushProvider.overrideWithValue(devicePush()),
         apiAddressProvider.overrideWithValue(
           _url.isEmpty ? null : '$_url/functions/v1/api/v1',

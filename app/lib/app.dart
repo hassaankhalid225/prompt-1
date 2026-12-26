@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tapish/core/design/theme.dart';
 import 'package:tapish/core/format/formats.dart';
+import 'package:tapish/core/platform/shared_text.dart';
 import 'package:tapish/core/router/router.dart';
 import 'package:tapish/features/alerts/data/my_alerts.dart';
 import 'package:tapish/features/demo/data/demo_providers.dart';
@@ -20,6 +21,15 @@ class TapishApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     ref.listen(pressedPushProvider, (_, pressed) {
       if (pressed.value case final path?) ref.read(routerProvider).go(path);
+    });
+    ref.listen(sharedTextProvider, (_, shared) {
+      if (shared.value case final text?) {
+        ref
+            .read(routerProvider)
+            .go(
+              '${Uri(path: Routes.pasteLead, queryParameters: {'text': text})}',
+            );
+      }
     });
     return MaterialApp.router(
       onGenerateTitle: (context) => Strings.of(context).appName,

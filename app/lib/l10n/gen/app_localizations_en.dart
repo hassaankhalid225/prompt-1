@@ -13977,4 +13977,210 @@ class StringsEn extends Strings {
   String noticeHotLead(String title) {
     return 'A hot lead arrived: $title';
   }
+
+  @override
+  String get calendars => 'Your calendars';
+
+  @override
+  String get calendarsLine => 'Google, Outlook and Apple';
+
+  @override
+  String get calendarsText =>
+      'Keep bookings away from the times you are busy elsewhere, and see your Tapish items in the calendar app you use.';
+
+  @override
+  String get calendarsDemo =>
+      'These are examples. The demo reads no calendar, and its address does not work.';
+
+  @override
+  String get calendarsNotLoaded => 'Your calendars could not be loaded.';
+
+  @override
+  String get outsideTitle => 'Calendars you use elsewhere';
+
+  @override
+  String get outsideText =>
+      'Your booking page offers no time that is busy in these calendars. Tapish reads them about every half hour. It keeps only when you are busy, never titles or guests.';
+
+  @override
+  String get outsideAdd => 'Add a calendar';
+
+  @override
+  String get outsideAddText =>
+      'Paste the private address of your calendar. Tapish can only read it.';
+
+  @override
+  String get outsideAddDo => 'Add calendar';
+
+  @override
+  String get outsideName => 'Name';
+
+  @override
+  String get outsideNameHelp =>
+      'Shown on the busy times, only to you. For example “Family”.';
+
+  @override
+  String get outsideAddress => 'Calendar address';
+
+  @override
+  String get outsideGoogle =>
+      'Google: in the settings of your calendar, copy “Secret address in iCal format”.';
+
+  @override
+  String get outsideOutlook =>
+      'Outlook: under Settings, Calendar, Shared calendars, publish the calendar and copy the ICS link.';
+
+  @override
+  String get outsideApple =>
+      'Apple: in iCloud Calendar, turn on Public Calendar and copy its link. Anyone who has that link can see the calendar.';
+
+  @override
+  String get outsideBadAddress =>
+      'Enter the whole address. It starts with https:// or webcal://.';
+
+  @override
+  String get outsideBadName => 'Give this calendar a name.';
+
+  @override
+  String get outsideSame => 'You have already added this calendar.';
+
+  @override
+  String outsideMost(int n) {
+    return 'You can add $n calendars.';
+  }
+
+  @override
+  String get outsideGone =>
+      'This address no longer works. Copy it again from your calendar.';
+
+  @override
+  String get outsideNot => 'There is no calendar at this address.';
+
+  @override
+  String get outsideBig => 'This calendar is too large to read.';
+
+  @override
+  String get outsideFails =>
+      'This calendar could not be read. Tapish keeps trying.';
+
+  @override
+  String get outsideKept =>
+      'The busy times from the last reading still block bookings.';
+
+  @override
+  String outsideTimes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count busy times ahead',
+      one: '1 busy time ahead',
+      zero: 'No busy times ahead',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get outsideReadNow => 'Read now';
+
+  @override
+  String get outsideRemove => 'Remove';
+
+  @override
+  String outsideRemoveAsk(String name) {
+    return 'Remove “$name”?';
+  }
+
+  @override
+  String get outsideRemoveText =>
+      'Its busy times no longer block bookings. Nothing changes in the calendar itself.';
+
+  @override
+  String get feedAdd => 'Add to my calendar';
+
+  @override
+  String get feedText =>
+      'A private address that Google, Outlook, Apple and other calendar apps can read.';
+
+  @override
+  String get feedMake => 'Create my private address';
+
+  @override
+  String get feedMade => 'Your private address';
+
+  @override
+  String get feedAddress => 'Address for your calendar app';
+
+  @override
+  String get feedAgain => 'Make a new address';
+
+  @override
+  String get feedAgainAsk => 'Make a new address?';
+
+  @override
+  String get feedAgainText =>
+      'The old one stops working at once, and calendars that use it will stop updating.';
+
+  @override
+  String get feedEnd => 'Turn off';
+
+  @override
+  String get feedEndAsk => 'Turn off your private address?';
+
+  @override
+  String get feedEndText => 'Calendars that use it will stop updating.';
+
+  @override
+  String feedRead(String at) {
+    return 'Last read $at';
+  }
+
+  @override
+  String get feedUnread => 'Not read yet';
+
+  @override
+  String get feedBookings => 'Bookings';
+
+  @override
+  String get feedTasks => 'Tasks with a time';
+
+  @override
+  String get feedDays => 'Tasks with a date only';
+
+  @override
+  String get feedFollowUps => 'Follow-ups';
+
+  @override
+  String get feedDates => 'Invoice due dates and proposal end dates';
+
+  @override
+  String get feedNames => 'Show names and titles';
+
+  @override
+  String get feedNamesHelp =>
+      'When off, items are only named “Tapish: booking”, “Tapish: task” and so on.';
+
+  @override
+  String get feedSecret =>
+      'Treat this address like a password. Anyone who has it can read these items.';
+
+  @override
+  String get feedSlow =>
+      'Other calendar apps choose how often they read this address. Changes can take some hours to show there.';
+
+  @override
+  String weekStartsOn(String day) {
+    return 'The week starts on $day, from your region.';
+  }
+
+  @override
+  String get busyElsewhere =>
+      'This busy time comes from a calendar you use elsewhere. Change it there.';
+
+  @override
+  String noticeCalendarStopped(String name) {
+    return 'Your calendar “$name” can no longer be read';
+  }
+
+  @override
+  String get openWhatsApp => 'Open in WhatsApp';
 }

@@ -250,3 +250,11 @@ One line per decision, newest at the bottom. Format: date, decision, reason.
 | 244 | 2026-12-26 | Slack gets only an incoming webhook for one channel, and is connected in the web app; Telegram is connected by pressing Start | Tapish can then read nothing in either |
 | 245 | 2026-12-26 | Optional emails carry a one-click way out and a page that needs no sign-in; security, plan and account emails do not | People must be able to stop mail, and must not miss what protects the account |
 | 246 | 2026-12-26 | Firebase starts only when the person turns push on; its automatic start and its analytics are off | Nothing is sent to anybody before a yes |
+| 247 | 2026-12-26 | Other calendars are joined through calendar files (iCal) in both directions; there is no Google sign-in for it | It works with Google, Outlook and Apple today; Google’s own way needs its verification, which the owner has to ask for |
+| 248 | 2026-12-26 | The private address is shown once and only a hash of it is kept; it cannot be shown again, only made anew | Differs from CAL-02: who reads the database must not be able to read calendars |
+| 249 | 2026-12-26 | Of a calendar elsewhere only the busy times are kept, under the name the person gave it | Titles and guests are not needed to keep a time free |
+| 250 | 2026-12-26 | When a calendar cannot be read, its last known times stay blocked, and after six failures the person is told | A lost booking is better than a double one |
+| 251 | 2026-12-26 | The app does not guess the country of a phone number: the WhatsApp button stands only beside numbers with + or 00 | A wrong country opens the chat of a stranger |
+| 252 | 2026-12-26 | WhatsApp is a link to a chat; the person writes and sends there, and notes it by hand | Its business platform needs Meta’s review (decision 18) |
+| 253 | 2026-12-26 | A shared text opens the page for a pasted lead and waits there; nothing is saved by itself | The person sees what was read before it becomes a lead |
+| 254 | 2026-12-26 | Sharing works on Android and in the installed web app; the iPhone extension waits for a Mac | It needs a target of its own in Xcode and cannot be tried here |

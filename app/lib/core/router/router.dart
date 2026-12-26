@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:tapish/core/design/components/unsaved.dart';
 import 'package:tapish/core/design/theme.dart';
 import 'package:tapish/core/errors/error_reporter.dart';
+import 'package:tapish/core/platform/shared_text.dart';
 import 'package:tapish/features/alerts/presentation/alerts_screen.dart';
 import 'package:tapish/features/analytics/domain/view.dart';
 import 'package:tapish/features/analytics/presentation/analytics_screen.dart';
@@ -39,6 +40,7 @@ import 'package:tapish/features/calendar/presentation/booking_details.dart';
 import 'package:tapish/features/calendar/presentation/booking_hours.dart';
 import 'package:tapish/features/calendar/presentation/booking_settings.dart';
 import 'package:tapish/features/calendar/presentation/calendar_screen.dart';
+import 'package:tapish/features/calendar/presentation/calendars_screen.dart';
 import 'package:tapish/features/calendar/presentation/meeting_type.dart';
 import 'package:tapish/features/crm/presentation/clients_screen.dart';
 import 'package:tapish/features/crm/presentation/forecast_screen.dart';
@@ -213,6 +215,7 @@ abstract final class Routes {
 
   static const calendar = '/calendar';
   static String booking(String id) => '/calendar/booking/$id';
+  static const calendars = '/settings/calendar';
   static const bookingPage = '/settings/booking';
   static const bookingHours = '/settings/booking/hours';
   static const newMeetingType = '/settings/booking/types/new';
@@ -552,6 +555,10 @@ final routerProvider = Provider<GoRouter>((ref) {
                 Routes.pasteLead,
                 (_) => const MyLeadsScreen(task: LeadTask.paste),
                 onExit: mayLeave,
+                shared: (query) => MyLeadsScreen(
+                  task: LeadTask.paste,
+                  shared: sharedWords(query),
+                ),
               ),
               _myLeads(
                 Routes.newLead,
@@ -807,6 +814,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                 const ManagersOnly(PaperSettingsScreen()),
               ),
               _settings(Routes.clauses, const ClausesScreen()),
+              _settings(Routes.calendars, const CalendarsScreen()),
               _settings(Routes.bookingPage, const BookingSettings()),
               _settings(Routes.bookingHours, const BookingHours()),
               _settings(
@@ -933,11 +941,15 @@ GoRoute _myLeads(
   String path,
   Widget Function(String? id) screen, {
   ExitCallback? onExit,
+  Widget Function(Map<String, String> query)? shared,
 }) => GoRoute(
   path: path,
   onExit: onExit,
-  pageBuilder: (_, state) =>
-      _page(const ValueKey('my leads'), screen(state.pathParameters['id'])),
+  pageBuilder: (_, state) => _page(
+    const ValueKey('my leads'),
+    shared?.call(state.uri.queryParameters) ??
+        screen(state.pathParameters['id']),
+  ),
 );
 
 GoRoute _plain(

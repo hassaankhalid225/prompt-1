@@ -151,6 +151,11 @@ Run from `/app` (setup of a fresh machine: `tool/cloud_setup.sh`). Details: `app
 - The function that tells people outside the app is `supabase/functions/alerts` (same Deno commands):
   browsers, phones, Slack and Telegram. `deno run make_keys.ts` there makes the keys for browsers.
   `node supabase/e2e/alerts.js` walks the settings and a push, like journey.js.
+- Other calendars are `supabase/functions/calendar` (same Deno commands): the private address of a
+  person (`/feed/key.ics`) and the reading of calendars elsewhere into `busy_times`. A walk:
+  `SERVICE=<secret key> node supabase/e2e/calendars.js` (port 443 must be free).
+- A text shared from another app opens `/leads/new/paste?text=…`: `ShareActivity.kt` on Android,
+  `share_target` in `web/manifest.json` for the installed web app. iOS has none yet.
 - `ai_evals/`: the evaluation set of drafting and reading. Its README says how to run it with a key.
 
 Rules in the code, checked by tests:

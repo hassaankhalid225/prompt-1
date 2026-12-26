@@ -7,6 +7,11 @@
   "theme_color": "#F7F5EF",
   "description": "From first message to paid invoice.",
   "prefer_related_applications": false,
+  "share_target": {
+    "action": "/leads/new/paste",
+    "method": "GET",
+    "params": {"title": "title", "text": "text", "url": "url"}
+  },
   "icons": [
     {
       "src": "icons/Icon-192.png",

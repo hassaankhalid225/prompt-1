@@ -113,9 +113,15 @@ jobs:
           sleep 15
           "$adb" exec-out screencap -p > android.png
           "$adb" shell pidof app.tapish
+          # Another app shares a text. It has to reach the running app, not a second one.
+          "$adb" shell am start -W -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT "Shop\\ app\\ for\\ a\\ bakery" -n app.tapish/.ShareActivity
+          sleep 5
+          "$adb" exec-out screencap -p > android-share.png
+          "$adb" shell dumpsys activity activities | grep "topResumedActivity.*app.tapish/.MainActivity"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: android
           path: |
             app/android.png
+            app/android-share.png
             app/build/app/outputs/flutter-apk/app-release.apk

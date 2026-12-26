@@ -22727,6 +22727,342 @@ abstract class Strings {
   /// In en, this message translates to:
   /// **'A hot lead arrived: {title}'**
   String noticeHotLead(String title);
+
+  /// Settings row, title of the screen, and a button that leads there.
+  ///
+  /// In en, this message translates to:
+  /// **'Your calendars'**
+  String get calendars;
+
+  /// Settings: what is behind Your calendars.
+  ///
+  /// In en, this message translates to:
+  /// **'Google, Outlook and Apple'**
+  String get calendarsLine;
+
+  /// Under the title of Your calendars.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep bookings away from the times you are busy elsewhere, and see your Tapish items in the calendar app you use.'**
+  String get calendarsText;
+
+  /// Demo: note on Your calendars.
+  ///
+  /// In en, this message translates to:
+  /// **'These are examples. The demo reads no calendar, and its address does not work.'**
+  String get calendarsDemo;
+
+  /// Error on Your calendars.
+  ///
+  /// In en, this message translates to:
+  /// **'Your calendars could not be loaded.'**
+  String get calendarsNotLoaded;
+
+  /// Heading: calendars whose busy times block bookings.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendars you use elsewhere'**
+  String get outsideTitle;
+
+  /// What the other calendars are for.
+  ///
+  /// In en, this message translates to:
+  /// **'Your booking page offers no time that is busy in these calendars. Tapish reads them about every half hour. It keeps only when you are busy, never titles or guests.'**
+  String get outsideText;
+
+  /// Button and title of the dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a calendar'**
+  String get outsideAdd;
+
+  /// Dialog for adding a calendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste the private address of your calendar. Tapish can only read it.'**
+  String get outsideAddText;
+
+  /// Button in the dialog that stores it.
+  ///
+  /// In en, this message translates to:
+  /// **'Add calendar'**
+  String get outsideAddDo;
+
+  /// Field: what the person calls this calendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get outsideName;
+
+  /// Help under the name of a calendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown on the busy times, only to you. For example “Family”.'**
+  String get outsideNameHelp;
+
+  /// Field: address of a calendar file.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar address'**
+  String get outsideAddress;
+
+  /// Where to find the address. The words in quotes are Google’s.
+  ///
+  /// In en, this message translates to:
+  /// **'Google: in the settings of your calendar, copy “Secret address in iCal format”.'**
+  String get outsideGoogle;
+
+  /// Where to find the address in Outlook on the web.
+  ///
+  /// In en, this message translates to:
+  /// **'Outlook: under Settings, Calendar, Shared calendars, publish the calendar and copy the ICS link.'**
+  String get outsideOutlook;
+
+  /// Where to find the address in iCloud.
+  ///
+  /// In en, this message translates to:
+  /// **'Apple: in iCloud Calendar, turn on Public Calendar and copy its link. Anyone who has that link can see the calendar.'**
+  String get outsideApple;
+
+  /// Error under the address of a calendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the whole address. It starts with https:// or webcal://.'**
+  String get outsideBadAddress;
+
+  /// Error under the name of a calendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Give this calendar a name.'**
+  String get outsideBadName;
+
+  /// Error: the same address twice.
+  ///
+  /// In en, this message translates to:
+  /// **'You have already added this calendar.'**
+  String get outsideSame;
+
+  /// The most calendars a person can add.
+  ///
+  /// In en, this message translates to:
+  /// **'You can add {n} calendars.'**
+  String outsideMost(int n);
+
+  /// Problem of another calendar: not found or not allowed.
+  ///
+  /// In en, this message translates to:
+  /// **'This address no longer works. Copy it again from your calendar.'**
+  String get outsideGone;
+
+  /// Problem of another calendar: something else is there.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no calendar at this address.'**
+  String get outsideNot;
+
+  /// Problem of another calendar.
+  ///
+  /// In en, this message translates to:
+  /// **'This calendar is too large to read.'**
+  String get outsideBig;
+
+  /// Problem of another calendar: no answer.
+  ///
+  /// In en, this message translates to:
+  /// **'This calendar could not be read. Tapish keeps trying.'**
+  String get outsideFails;
+
+  /// Under a problem of another calendar.
+  ///
+  /// In en, this message translates to:
+  /// **'The busy times from the last reading still block bookings.'**
+  String get outsideKept;
+
+  /// How many busy times a calendar has from now on.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No busy times ahead} one{1 busy time ahead} other{{count} busy times ahead}}'**
+  String outsideTimes(int count);
+
+  /// Button: read another calendar at once.
+  ///
+  /// In en, this message translates to:
+  /// **'Read now'**
+  String get outsideReadNow;
+
+  /// Button: remove another calendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get outsideRemove;
+
+  /// Question before removing another calendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove “{name}”?'**
+  String outsideRemoveAsk(String name);
+
+  /// Text of that question.
+  ///
+  /// In en, this message translates to:
+  /// **'Its busy times no longer block bookings. Nothing changes in the calendar itself.'**
+  String get outsideRemoveText;
+
+  /// Heading, and a button on the calendar that leads there.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to my calendar'**
+  String get feedAdd;
+
+  /// What the private address is.
+  ///
+  /// In en, this message translates to:
+  /// **'A private address that Google, Outlook, Apple and other calendar apps can read.'**
+  String get feedText;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Create my private address'**
+  String get feedMake;
+
+  /// Title of the dialog that shows the address once.
+  ///
+  /// In en, this message translates to:
+  /// **'Your private address'**
+  String get feedMade;
+
+  /// Label of the address.
+  ///
+  /// In en, this message translates to:
+  /// **'Address for your calendar app'**
+  String get feedAddress;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a new address'**
+  String get feedAgain;
+
+  /// Question.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a new address?'**
+  String get feedAgainAsk;
+
+  /// Text of that question.
+  ///
+  /// In en, this message translates to:
+  /// **'The old one stops working at once, and calendars that use it will stop updating.'**
+  String get feedAgainText;
+
+  /// Button: end the private address.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off'**
+  String get feedEnd;
+
+  /// Question.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off your private address?'**
+  String get feedEndAsk;
+
+  /// Text of that question.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendars that use it will stop updating.'**
+  String get feedEndText;
+
+  /// When a calendar was read last. The value is a moment, such as Today, 14:30.
+  ///
+  /// In en, this message translates to:
+  /// **'Last read {at}'**
+  String feedRead(String at);
+
+  /// A calendar that was never read.
+  ///
+  /// In en, this message translates to:
+  /// **'Not read yet'**
+  String get feedUnread;
+
+  /// What the private address includes.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookings'**
+  String get feedBookings;
+
+  /// What the private address includes.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks with a time'**
+  String get feedTasks;
+
+  /// What the private address includes.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks with a date only'**
+  String get feedDays;
+
+  /// What the private address includes.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow-ups'**
+  String get feedFollowUps;
+
+  /// What the private address includes.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice due dates and proposal end dates'**
+  String get feedDates;
+
+  /// Switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Show names and titles'**
+  String get feedNames;
+
+  /// Help under the switch.
+  ///
+  /// In en, this message translates to:
+  /// **'When off, items are only named “Tapish: booking”, “Tapish: task” and so on.'**
+  String get feedNamesHelp;
+
+  /// Note under the private address.
+  ///
+  /// In en, this message translates to:
+  /// **'Treat this address like a password. Anyone who has it can read these items.'**
+  String get feedSecret;
+
+  /// Note under the private address.
+  ///
+  /// In en, this message translates to:
+  /// **'Other calendar apps choose how often they read this address. Changes can take some hours to show there.'**
+  String get feedSlow;
+
+  /// Your calendars: first day of the week.
+  ///
+  /// In en, this message translates to:
+  /// **'The week starts on {day}, from your region.'**
+  String weekStartsOn(String day);
+
+  /// Dialog for a busy time from another calendar.
+  ///
+  /// In en, this message translates to:
+  /// **'This busy time comes from a calendar you use elsewhere. Change it there.'**
+  String get busyElsewhere;
+
+  /// A notification.
+  ///
+  /// In en, this message translates to:
+  /// **'Your calendar “{name}” can no longer be read'**
+  String noticeCalendarStopped(String name);
+
+  /// Button beside a phone number. The person writes and sends there.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in WhatsApp'**
+  String get openWhatsApp;
 }
 
 class _StringsDelegate extends LocalizationsDelegate<Strings> {

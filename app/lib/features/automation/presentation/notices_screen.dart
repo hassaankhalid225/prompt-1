@@ -103,6 +103,9 @@ class NoticesScreen extends ConsumerWidget {
             ? Routes.api
             : notice.kind == 'team' && notice.words.startsWith('chatStopped:')
             ? Routes.alerts
+            : notice.kind == 'team' &&
+                  notice.words.startsWith('calendarStopped:')
+            ? Routes.calendars
             : notice.kind == 'team' && notice.leadId == null
             ? Routes.team
             : notice.leadId != null

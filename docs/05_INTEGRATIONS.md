@@ -158,8 +158,9 @@ Details and sources for every row: section 6.
 | Sending through Outlook | Build behind an interface, switch on later | Needs Microsoft publisher verification; eligibility from Pakistan not checked. |
 | Reading a user's Gmail or Outlook mailbox | Will not build | Restricted scopes need a yearly security assessment; the reply address makes it unnecessary (decision 17). |
 | `.ics` calendar invites | Build now | A file format; no service involved (decision 18). |
+| Calendars by iCal address | Built (decisions 247 to 250) | Reads the private addresses of Google, Outlook and Apple calendars, and gives out one. Not yet tried against the real services. |
 | Google Calendar sync | Build behind an interface, switch on later | Needs Google verification; scope class not confirmed. |
-| WhatsApp click-to-chat links | Build now | A link the user taps; no Meta approval. The terms of these links were not researched. |
+| WhatsApp click-to-chat links | Build now | A link the user taps; no Meta approval. The form of the link is from WhatsApp’s help page (read 2026-12-26). |
 | WhatsApp Business Platform | Build behind an interface, switch on later | Needs Meta Business Verification and App Review as a Tech Provider (decision 18). |
 | Slack alerts | Build now | Unlisted Slack app with the incoming-webhook scope; no review needed. |
 | Telegram alerts | Build now | A free bot; the user starts the chat. |

@@ -40,10 +40,18 @@ enum LeadTask { read, edit, add, paste }
 /// The leads of the signed-in person. The open lead, or a form, is beside the
 /// list or in its place.
 class MyLeadsScreen extends ConsumerStatefulWidget {
-  const MyLeadsScreen({super.key, this.openId, this.task = LeadTask.read});
+  const MyLeadsScreen({
+    super.key,
+    this.openId,
+    this.task = LeadTask.read,
+    this.shared,
+  });
 
   final String? openId;
   final LeadTask task;
+
+  /// A text from another app, for [LeadTask.paste].
+  final String? shared;
 
   @override
   ConsumerState<MyLeadsScreen> createState() => _MyLeadsScreenState();
@@ -128,7 +136,7 @@ class _MyLeadsScreenState extends ConsumerState<MyLeadsScreen> {
 
   Widget? _pane(Strings s, List<MyLead> leads, {required bool twoPane}) {
     if (widget.task == LeadTask.add) return const LeadForm();
-    if (widget.task == LeadTask.paste) return const PasteLead();
+    if (widget.task == LeadTask.paste) return PasteLead(shared: widget.shared);
     final id = widget.openId;
     if (id == null) return null;
     final lead = leads.where((l) => l.id == id).firstOrNull;

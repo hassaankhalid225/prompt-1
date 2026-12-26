@@ -28,6 +28,8 @@ import 'package:tapish/features/boards/data/memory_boards.dart';
 import 'package:tapish/features/boards/data/my_boards.dart';
 import 'package:tapish/features/calendar/data/calendar.dart';
 import 'package:tapish/features/calendar/data/memory_booking.dart';
+import 'package:tapish/features/calendar/data/memory_calendars.dart';
+import 'package:tapish/features/calendar/data/my_calendars.dart';
 import 'package:tapish/features/demo/data/demo_providers.dart';
 import 'package:tapish/features/mail/data/mail.dart';
 import 'package:tapish/features/mail/data/memory_mail.dart';
@@ -93,6 +95,7 @@ class DemoServer {
   late final boards = MemoryBoards(backend, rows)..learn();
   late final api = MemoryApi(rows)..learn();
   late final alerts = MemoryAlerts()..learn();
+  late final calendars = MemoryCalendars()..learn();
   late final automation = MemoryAutomation(backend, rows, mail)..learn();
 
   static Future<DemoServer> load(AssetBundle files) async => DemoServer(
@@ -262,6 +265,7 @@ class DemoServer {
     boardsServerProvider.overrideWithValue(boards),
     apiServerProvider.overrideWithValue(api),
     alertServerProvider.overrideWithValue(alerts),
+    calendarServerProvider.overrideWithValue(calendars),
     devicePushProvider.overrideWithValue(const NoPush()),
     papersServerProvider.overrideWithValue(papers),
     billingServerProvider.overrideWithValue(

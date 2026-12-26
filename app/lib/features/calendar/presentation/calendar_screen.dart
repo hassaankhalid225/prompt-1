@@ -102,6 +102,8 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
   void _open(CalendarItem item) {
     if (item.booking case final booking?) {
       context.go(Routes.booking(booking.id));
+    } else if (item.busy case final busy? when busy.outside) {
+      unawaited(_elsewhere(busy));
     } else if (item.busy case final busy?) {
       unawaited(showTapishDialog<void>(context, (_) => BlockTime(busy: busy)));
     } else if (item.task case final task?) {
@@ -111,6 +113,30 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
     } else if (item.clientId case final client?) {
       context.go(Routes.client(client));
     }
+  }
+
+  /// A busy time of another calendar is only shown here.
+  Future<void> _elsewhere(BusyTime busy) async {
+    final s = Strings.of(context);
+    final settings = await showTapishDialog<bool>(
+      context,
+      (context) => TapishDialog(
+        title: busy.label,
+        text: s.busyElsewhere,
+        actions: [
+          TapishButton(
+            label: s.calendars,
+            kind: ButtonKind.ghost,
+            onPressed: () => Navigator.pop(context, true),
+          ),
+          TapishButton(
+            label: s.gotIt,
+            onPressed: () => Navigator.pop(context, false),
+          ),
+        ],
+      ),
+    );
+    if (mounted && (settings ?? false)) context.go(Routes.calendars);
   }
 
   void _list(DateTime day, List<CalendarItem> items) => unawaited(
@@ -304,6 +330,12 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
                       icon: TapishIcons.lock,
                       kind: ButtonKind.secondary,
                       onPressed: _block,
+                    ),
+                    TapishButton(
+                      label: s.feedAdd,
+                      icon: TapishIcons.link,
+                      kind: ButtonKind.ghost,
+                      onPressed: () => context.go(Routes.calendars),
                     ),
                   ],
                 ),

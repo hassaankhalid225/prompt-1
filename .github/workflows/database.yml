@@ -56,6 +56,9 @@ jobs:
       - name: Alerts function
         working-directory: supabase/functions/alerts
         run: deno fmt --check && deno lint && deno check . && deno test --frozen --allow-read --allow-env
+      - name: Calendar function
+        working-directory: supabase/functions/calendar
+        run: deno fmt --check && deno lint && deno check . && deno test --frozen --allow-read --allow-env
       - name: What the email worker reports
         working-directory: supabase/email-worker
         run: node --test

@@ -153,6 +153,9 @@ class BusyTime {
   DateTime get ends => _time(fields['ends_at'])!;
   bool get allDay => fields['all_day'] == true;
   String get label => fields['label'] as String? ?? '';
+
+  /// From another calendar, where it is changed.
+  bool get outside => fields['outside_id'] != null;
 }
 
 /// CAL-04.

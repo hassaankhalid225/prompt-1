@@ -214,7 +214,16 @@ Open: choose a daily exchange-rate feed in Phase 3 (a fixed table is used until 
   email. Migration 23, function `alerts`. Checked with `supabase/tests/alerts_test.sql`, the tests of
   the function and `supabase/e2e/alerts.js` in a real browser. Not tried with a real push service,
   Slack, Telegram or Firebase: those need the owner's accounts.
-- Next: 7e calendars, sharing into the app, WhatsApp; 7f
+- 7e, calendars, sharing, WhatsApp: done 2026-12-26 (decisions 247 to 254). Calendars elsewhere block
+  bookings, a private address for other calendar apps, a calendar file for tasks, "Share" into the
+  app on Android and in the installed web app, a WhatsApp button. Migration 24, function `calendar`.
+  Checked with `supabase/tests/calendars_test.sql` (45 checks), 10 tests of the function and
+  `supabase/e2e/calendars.js` on the local Supabase. Not tried: a real Google, Outlook or Apple
+  calendar, the timer on a hosted project, sharing on a real phone. iPhone sharing is not built.
+- Found on the way and repaired: the function `alerts` threw away the answers of the database when it
+  ran with its real caller, so nothing would have been sent (its own tests used another caller). The
+  walk `alerts.js` now runs the function for real.
+- Next: 7f
   search everywhere, commands and shortcuts, two-step sign-in, change of email, devices; 7g help
   articles, accessibility, performance, security. Then the gate.
 

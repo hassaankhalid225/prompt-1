@@ -187,7 +187,10 @@ void main() {
     '/settings/capture/assignment', '/leads/import',
     '/leads/suggestions', '/leads/suggestions/demo-1', //
     '/settings/capture/feeds', '/settings/capture/feeds/demo-search',
-    '/settings/capture/feeds/new', '/settings/api', '/settings/notifications',
+    '/settings/capture/feeds/new',
+    '/settings/api',
+    '/settings/notifications',
+    '/settings/calendar',
     '/settings/api/webhooks/demo-endpoint', '/settings/api/webhooks/new',
     '/analytics/leads', '/analytics/proposals', '/analytics/money',
     '/analytics/forecast', '/analytics/time', '/analytics/done',
@@ -270,6 +273,7 @@ void main() {
       'lib/features/boards/data/supabase_boards.dart',
       'lib/features/api/data/supabase_api.dart',
       'lib/features/alerts/data/supabase_alerts.dart',
+      'lib/features/calendar/data/supabase_calendars.dart',
       // Asks nothing in the demo: it has no push.
       'lib/core/platform/push_phone.dart',
       // Asks nothing in the demo: it has no shop.

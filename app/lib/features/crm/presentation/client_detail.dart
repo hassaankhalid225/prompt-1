@@ -8,6 +8,7 @@ import 'package:tapish/core/design/components/text.dart';
 import 'package:tapish/core/design/theme.dart';
 import 'package:tapish/core/format/formats.dart';
 import 'package:tapish/core/format/regions.g.dart';
+import 'package:tapish/core/platform/open_link.dart';
 import 'package:tapish/core/router/router.dart';
 import 'package:tapish/features/crm/data/crm.dart';
 import 'package:tapish/features/crm/domain/client.dart';
@@ -16,6 +17,7 @@ import 'package:tapish/features/crm/domain/task.dart';
 import 'package:tapish/features/crm/presentation/client_form.dart';
 import 'package:tapish/features/crm/presentation/crm_words.dart';
 import 'package:tapish/features/crm/presentation/task_tile.dart';
+import 'package:tapish/features/crm/presentation/whatsapp_button.dart';
 import 'package:tapish/features/mail/data/mail.dart';
 import 'package:tapish/features/mail/domain/mail.dart';
 import 'package:tapish/features/mail/presentation/messages_panel.dart';
@@ -503,6 +505,8 @@ class _PersonLine extends StatelessWidget {
                 ),
                 for (final text in [?person.email, ?person.phone])
                   SelectableText(text, style: small),
+                if (whatsAppChat(person.phone) case final chat?)
+                  WhatsAppButton(chat, who: person.name),
                 if (person.primary || person.getsInvoices)
                   Text(
                     [
