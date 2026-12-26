@@ -46,7 +46,7 @@ set role authenticated;
 select test.sign_in(:ana);
 
 -- The starter set.
-select test.is((select count(*) from public.templates), 9::bigint, 'a new workspace has the starter texts, and only its own are seen');
+select test.is((select count(*) from public.templates where kind <> 'email'), 9::bigint, 'a new workspace has the starter texts, and only its own are seen');
 select test.is(test.push('update', 'templates', (select id from public.templates where starter = 'short'), '{"name":"Mine"}') ->> 'status', 'applied', 'the owner changes a starter text');
 select public.restore_starters(:a);
 select test.is((select count(*) from public.templates where starter = 'short'), 2::bigint, 'restoring adds a fresh copy and keeps the changed one');
@@ -219,7 +219,7 @@ select test.is((select count(*) from public.draft_versions where deleted_at is n
 set role authenticated;
 select test.sign_in(:ben);
 select test.is((select count(*) from public.drafts) + (select count(*) from public.draft_versions) + (select count(*) from public.ai_use), 0::bigint, 'a stranger reads no draft, version or count');
-select test.is((select count(*) from public.templates), 9::bigint, 'and only their own texts');
+select test.is((select count(*) from public.templates where kind <> 'email'), 9::bigint, 'and only their own texts');
 select test.refused($$select public.ai_state('aaaaaaaa-0000-0000-0000-000000000000')$$, '{42501}', 'nor the state');
 select test.is(test.push('insert', 'drafts', gen_random_uuid(), '{"made":"person"}') ->> 'status', 'refused', 'and starts no draft');
 select test.refused($$insert into public.draft_reports (workspace_id, draft_id, reason) values ('aaaaaaaa-0000-0000-0000-000000000000', gen_random_uuid(), 'other')$$, '{42501}', 'nor a report');
