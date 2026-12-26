@@ -31,6 +31,10 @@ class Export {
     'suppressions': 'workspace_id',
     'sequences': 'workspace_id',
     'enrolments': 'workspace_id',
+    'automations': 'workspace_id',
+    'approvals': 'workspace_id',
+    'activity': 'workspace_id',
+    'notices': 'workspace_id',
     'senders': 'workspace_id',
     'autopilot': 'workspace_id',
     'change_history': 'workspace_id',
@@ -42,6 +46,7 @@ class Export {
     'leads', 'notes', 'change_history', 'profile_facts', //
     'drafts', 'draft_versions', 'templates', 'clients', 'contacts', 'tasks',
     'messages', 'suppressions', 'sequences', 'enrolments',
+    'automations', 'approvals', 'activity', 'notices',
   };
   static const _asCsv = {
     'leads',

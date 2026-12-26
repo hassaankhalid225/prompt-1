@@ -9,6 +9,7 @@ import 'package:tapish/core/design/components/unsaved.dart';
 import 'package:tapish/core/design/theme.dart';
 import 'package:tapish/core/format/formats.dart';
 import 'package:tapish/core/router/router.dart';
+import 'package:tapish/features/automation/presentation/automations_screen.dart';
 import 'package:tapish/features/crm/presentation/task_form.dart';
 import 'package:tapish/features/mail/data/mail.dart';
 import 'package:tapish/features/mail/domain/mail.dart';
@@ -28,10 +29,13 @@ class SequencesScreen extends ConsumerWidget {
     final found = ref.watch(sequencesProvider).value;
     final changes = ref.watch(mailChangesProvider);
     final all = [...?found]..sort((a, b) => a.name.compareTo(b.name));
-    return SettingsPage(
-      title: s.seqTitle,
-      text: s.seqText,
+    return AutomationFrame(
+      tab: AutomationTab.followUps,
       children: [
+        Text(
+          s.seqText,
+          style: TapishType.body.copyWith(color: context.colors.ink2),
+        ),
         Align(
           alignment: AlignmentDirectional.centerStart,
           child: TapishButton(

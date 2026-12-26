@@ -819,5 +819,86 @@
       "reason": "unsubscribed",
       "created_at": "@-19d"
     }
-  ]
+  ],
+  "activity": [
+    {
+      "id": "done-1",
+      "what": "emailSent",
+      "facts": {
+        "title": "Any questions about the proposal?",
+        "name": "Priya Raman"
+      },
+      "by_kind": "sequence",
+      "by_name": "After a proposal",
+      "lead_id": "lead-5",
+      "client_id": null,
+      "undo": null,
+      "undone_at": null,
+      "created_at": "@-4d"
+    },
+    {
+      "id": "done-2",
+      "what": "dismissed",
+      "facts": {
+        "title": "Data entry and scraping task",
+        "score": 18
+      },
+      "by_kind": "automation",
+      "by_name": "Dismiss leads below my line",
+      "lead_id": "lead-13",
+      "client_id": null,
+      "undo": {
+        "stage": "fresh",
+        "from": "dismissed"
+      },
+      "undone_at": null,
+      "created_at": "@-1559m"
+    },
+    {
+      "id": "done-3",
+      "what": "followUpsStopped",
+      "facts": {
+        "title": "After a call",
+        "name": "Sanne de Wit",
+        "reason": "replied"
+      },
+      "by_kind": "sequence",
+      "by_name": "After a call",
+      "lead_id": "lead-2",
+      "client_id": null,
+      "undo": null,
+      "undone_at": null,
+      "created_at": "@-3h"
+    }
+  ],
+  "notices": [
+    {
+      "id": "notice-1",
+      "kind": "words",
+      "words": "Flutter app for a clinic booking system is hot",
+      "lead_id": "lead-1",
+      "client_id": null,
+      "read_at": null,
+      "created_at": "@-40m"
+    },
+    {
+      "id": "notice-2",
+      "kind": "replied",
+      "words": "Sanne de Wit",
+      "lead_id": "lead-2",
+      "client_id": null,
+      "read_at": null,
+      "created_at": "@-3h"
+    },
+    {
+      "id": "notice-3",
+      "kind": "approval",
+      "words": "Following up on the proposal",
+      "lead_id": "lead-5",
+      "client_id": null,
+      "read_at": "@-20h",
+      "created_at": "@-1d"
+    }
+  ],
+  "approvals": []
 }

@@ -5,9 +5,12 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tapish/core/design/components/controls.dart';
 import 'package:tapish/core/design/components/pressable.dart';
+import 'package:tapish/core/design/components/status.dart';
 import 'package:tapish/core/design/theme.dart';
 import 'package:tapish/core/router/router.dart';
 import 'package:tapish/core/sync/domain/sync_server.dart';
+import 'package:tapish/features/automation/data/automation.dart';
+import 'package:tapish/features/automation/presentation/notices_screen.dart';
 import 'package:tapish/features/demo/data/demo_providers.dart';
 import 'package:tapish/features/settings/presentation/keep_account.dart';
 import 'package:tapish/features/sync/presentation/device.dart';
@@ -37,7 +40,16 @@ enum WindowSize {
   bool get hasSidebar => index >= sidebar.index;
 }
 
-typedef _Place = ({String name, TapishIconData icon, String path});
+/// Where a place stands: in every form, only in the sidebar, or only in the
+/// bar and the rail.
+enum _Where { all, sidebar, bar }
+
+typedef _Place = ({
+  String name,
+  TapishIconData icon,
+  String path,
+  _Where where,
+});
 
 /// SHELL-01 and SHELL-03: the frame around every screen of the app. A place
 /// joins the navigation in the phase that builds its first screen.
@@ -72,14 +84,30 @@ class _TapishShellState extends ConsumerState<TapishShell> {
     // Keeps the database open and in sync while the signed-in app is shown.
     ref.watch(deviceProvider);
     final places = <_Place>[
-      (name: s.today, icon: TapishIcons.today, path: Routes.today),
-      (name: s.leads, icon: TapishIcons.leads, path: Routes.myLeads),
-      (name: s.pipeline, icon: TapishIcons.pipeline, path: Routes.pipeline),
-      (name: s.clients, icon: TapishIcons.clients, path: Routes.clients),
-      (name: s.settings, icon: TapishIcons.settings, path: Routes.settings),
+      // In the order of the branches of the router.
+      for (final (name, icon, path, where) in [
+        (s.today, TapishIcons.today, Routes.today, _Where.all),
+        (s.leads, TapishIcons.leads, Routes.myLeads, _Where.all),
+        (s.pipeline, TapishIcons.pipeline, Routes.pipeline, _Where.all),
+        (s.clients, TapishIcons.clients, Routes.clients, _Where.sidebar),
+        (
+          s.automations,
+          TapishIcons.automations,
+          Routes.automations,
+          _Where.sidebar,
+        ),
+        (s.settings, TapishIcons.settings, Routes.settings, _Where.sidebar),
+        (s.more, TapishIcons.more, Routes.more, _Where.bar),
+      ])
+        (name: name, icon: icon, path: path, where: where),
     ];
     final current = places.indexWhere((p) => location.startsWith(p.path));
-    final title = current < 0 ? s.notFoundWindow : places[current].name;
+    final title = location == Routes.notices
+        ? s.notifications
+        : current < 0
+        ? s.notFoundWindow
+        : places[current].name;
+    ref.watch(scoreReporterProvider);
 
     // Opening the current place again goes back to its first screen.
     void open(int i) => shell.goBranch(i, initialLocation: i == current);
@@ -87,7 +115,9 @@ class _TapishShellState extends ConsumerState<TapishShell> {
     final onRecord =
         size == WindowSize.phone &&
         (location.startsWith('${Routes.myLeads}/') ||
-            location.startsWith('${Routes.clients}/'));
+            location.startsWith('${Routes.clients}/') ||
+            location.startsWith('${Routes.automations}/rule') ||
+            location == Routes.newAutomation);
     final content = Semantics(
       container: true,
       explicitChildNodes: true,
@@ -109,7 +139,14 @@ class _TapishShellState extends ConsumerState<TapishShell> {
       onOpen: open,
       size: size,
       workspace: ref.watch(myWorkspaceProvider).value?.name ?? '',
-      mark: const SyncMark(word: true),
+      approvals: ref.watch(waitingForYesProvider),
+      mark: const Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Flexible(child: SyncMark(word: true)),
+          NoticeBell(),
+        ],
+      ),
     );
     return Title(
       title: demo ? s.windowTitle(title) : s.accountWindow(title),
@@ -192,6 +229,7 @@ class _Navigation extends StatelessWidget {
     required this.onOpen,
     required this.size,
     required this.workspace,
+    required this.approvals,
     required this.mark,
   });
 
@@ -200,6 +238,9 @@ class _Navigation extends StatelessWidget {
   final ValueChanged<int> onOpen;
   final WindowSize size;
   final String workspace;
+
+  /// How much waits for a yes, on Today.
+  final int approvals;
 
   /// Stands at the foot of the sidebar.
   final Widget mark;
@@ -210,12 +251,19 @@ class _Navigation extends StatelessWidget {
     final s = Strings.of(context);
     final items = [
       for (final (i, p) in places.indexed)
-        _NavItem(
-          place: p,
-          current: i == current,
-          size: size,
-          onPressed: () => onOpen(i),
-        ),
+        if (p.where == _Where.all ||
+            (p.where == _Where.sidebar) == size.hasSidebar)
+          _NavItem(
+            place: p,
+            current:
+                i == current ||
+                (p.where == _Where.bar &&
+                    current >= 0 &&
+                    places[current].where == _Where.sidebar),
+            count: i == 0 ? approvals : 0,
+            size: size,
+            onPressed: () => onOpen(i),
+          ),
     ];
     final initial = Container(
       width: TapishSize.avatarMd,
@@ -285,7 +333,7 @@ class _Navigation extends StatelessWidget {
               Expanded(
                 child: ListView(padding: EdgeInsets.zero, children: items),
               ),
-              Align(alignment: AlignmentDirectional.centerStart, child: mark),
+              mark,
             ],
           ),
         ),
@@ -360,12 +408,14 @@ class _NavItem extends StatelessWidget {
   const _NavItem({
     required this.place,
     required this.current,
+    required this.count,
     required this.size,
     required this.onPressed,
   });
 
   final _Place place;
   final bool current;
+  final int count;
   final WindowSize size;
   final VoidCallback onPressed;
 
@@ -374,6 +424,7 @@ class _NavItem extends StatelessWidget {
     final c = context.colors;
     final s = Strings.of(context);
     final row = size.hasSidebar;
+    final name = count > 0 ? s.navApprovals(count) : place.name;
     final color = current ? c.ink : c.ink2;
     final style = (row ? TapishType.body : TapishType.caption)
         .copyWith(color: color)
@@ -381,7 +432,7 @@ class _NavItem extends StatelessWidget {
     return Pressable(
       onPressed: onPressed,
       selected: current,
-      label: current ? s.currentPage(place.name) : place.name,
+      label: current ? s.currentPage(name) : name,
       excludeChild: true,
       minTarget: !row,
       insetRing: size == WindowSize.phone,
@@ -406,6 +457,7 @@ class _NavItem extends StatelessWidget {
                 children: [
                   TapishIcon(place.icon, color: color),
                   Expanded(child: Text(place.name, style: style)),
+                  if (count > 0) CountBadge(count),
                 ],
               )
             : Column(
@@ -413,7 +465,22 @@ class _NavItem extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 spacing: TapishSpace.half,
                 children: [
-                  TapishIcon(place.icon, size: TapishSize.iconLg, color: color),
+                  Stack(
+                    clipBehavior: Clip.none,
+                    children: [
+                      TapishIcon(
+                        place.icon,
+                        size: TapishSize.iconLg,
+                        color: color,
+                      ),
+                      if (count > 0)
+                        PositionedDirectional(
+                          top: -TapishSpace.s2,
+                          start: TapishSpace.s4,
+                          child: CountBadge(count),
+                        ),
+                    ],
+                  ),
                   Text(place.name, style: style, textAlign: TextAlign.center),
                   Container(
                     width: TapishSpace.s4,

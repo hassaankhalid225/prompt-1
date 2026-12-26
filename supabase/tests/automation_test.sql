@@ -42,9 +42,8 @@ select test.push('insert', 'leads', :weak, '{"title":"Tiny job"}') \g /dev/null
 select test.is(test.push('update', 'leads', :lead, '{"band":"hot"}'), 'no_permission', 'a score is not typed in');
 update public.autopilot set dismiss_below = 30 where workspace_id = :a;
 select public.note_scores(:a, jsonb_build_array(jsonb_build_object('id', :lead, 'score', 88, 'band', 'hot'), jsonb_build_object('id', :weak, 'score', 12, 'band', 'cold')));
-select test.is(test.run(), 3, 'three automations start from the scores');
-select test.is(test.asked('draftProposal', 'waiting'), 1::bigint, 'a hot lead gets a draft to approve');
-select test.is((select words from public.notices where kind = 'words'), 'Clinic app is hot', 'and a notice');
+select test.is(test.run(), 2, 'two automations start from the scores');
+select test.is((select words from public.notices where kind = 'words'), 'Clinic app is hot', 'a hot lead gives a notice');
 select test.is(test.stage(:weak), 'dismissed', 'a lead below the line is dismissed');
 select test.is(public.undo_activity((select id from public.activity where what = 'dismissed')), true, 'which can be undone');
 select test.is(test.stage(:weak), 'fresh', 'and the lead is back');
@@ -88,6 +87,7 @@ select test.is(test.push('insert', 'automations', gen_random_uuid(), '{"name":"X
 select test.is(test.push('insert', 'automations', gen_random_uuid(), '{"name":"X","trigger":{"kind":"scrape"},"steps":[{"id":"1","kind":"tag","tag":"a"}]}'), 'value_not_allowed', 'or an unknown start');
 select test.is(test.push('update', 'automations', (select id from public.automations where built_in = 'tellHot'), '{"name":"Mine"}'), 'value_not_allowed', 'a built-in one keeps its words');
 select test.is(test.push('update', 'automations', (select id from public.automations where built_in = 'tellHot'), '{"is_on":false}'), 'applied', 'but can be switched off');
+select test.push('update', 'automations', (select id from public.automations where built_in = 'quietLead'), '{"is_on":false}') \g /dev/null
 select test.push('insert', 'messages', gen_random_uuid(), jsonb_build_object('lead_id', :lead, 'direction', 'loggedOut', 'status', 'logged', 'channel', 'phone', 'body', 'x', 'happened_at', now() - interval '1 day')) \g /dev/null
 select test.run() \g /dev/null
 select test.is(test.did('taskMade'), 0::bigint, 'one day of silence is not three');

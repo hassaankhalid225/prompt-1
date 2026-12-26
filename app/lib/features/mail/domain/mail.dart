@@ -173,6 +173,7 @@ class Enrolment {
   final String id;
   final Map<String, Object?> fields;
 
+  String get person => fields['person'] as String? ?? '';
   String get name => fields['name'] as String? ?? '';
   String? get sequenceId => fields['sequence_id'] as String?;
   String? get leadId => fields['lead_id'] as String?;

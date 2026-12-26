@@ -3837,7 +3837,7 @@ class StringsEn extends Strings {
   String get fieldClientCompany => 'Client’s company';
 
   @override
-  String get fieldLeadTitle => 'Title of the lead';
+  String get fieldLeadTitle => 'Lead title';
 
   @override
   String get fieldToday => 'Today’s date';
@@ -5333,9 +5333,6 @@ class StringsEn extends Strings {
   String get seqTitle => 'Follow-ups';
 
   @override
-  String get seqLine => 'Emails and tasks that run by themselves';
-
-  @override
   String get seqText =>
       'A sequence sends emails and makes tasks over some days. It stops when the person answers.';
 
@@ -5779,4 +5776,456 @@ class StringsEn extends Strings {
   String mailUnsentTo(String name) {
     return 'To $name';
   }
+
+  @override
+  String get automations => 'Automations';
+
+  @override
+  String get automationsLine => 'What runs by itself, and what it did';
+
+  @override
+  String get autoFollowUps => 'Follow-ups';
+
+  @override
+  String get autoActivity => 'Activity';
+
+  @override
+  String get autoLevel => 'How much runs by itself';
+
+  @override
+  String get levelManual => 'Manual';
+
+  @override
+  String get levelAssisted => 'Assisted';
+
+  @override
+  String get levelAutopilot => 'Autopilot';
+
+  @override
+  String get levelManualText => 'Nothing starts by itself.';
+
+  @override
+  String get levelAssistedText =>
+      'It does the small things, such as tasks, tags and notices. Before it writes to anyone, it asks you.';
+
+  @override
+  String get levelAutopilotText =>
+      'As Assisted, and follow-ups you approved once start without asking. When you change their words, it asks again.';
+
+  @override
+  String get autoHours => 'Sending hours and pause';
+
+  @override
+  String get autoPaused => 'Everything is paused';
+
+  @override
+  String get autoPausedText =>
+      'Nothing starts and no automatic email goes out until you carry on.';
+
+  @override
+  String get autoCarryOn => 'Carry on';
+
+  @override
+  String get autoReady => 'Ready to use';
+
+  @override
+  String get autoTellHot => 'Tell me when a lead is hot';
+
+  @override
+  String get autoTellHotText =>
+      'A notification as soon as a lead scores 80 or more.';
+
+  @override
+  String get autoQuiet => 'Remind me when a lead goes quiet';
+
+  @override
+  String get autoQuietText =>
+      'A task when nobody answered your last message for 5 days.';
+
+  @override
+  String get autoFollow => 'Follow up after a proposal';
+
+  @override
+  String get autoFollowText =>
+      'When a lead moves to \"Proposal sent\", it prepares the follow-up emails. Not for leads from a marketplace.';
+
+  @override
+  String get autoDismiss => 'Dismiss new leads that score below';
+
+  @override
+  String get autoDismissText =>
+      'You find them under Dismissed, and Activity has an Undo.';
+
+  @override
+  String get autoDismissOff => 'Off: I look at every lead';
+
+  @override
+  String get autoOwn => 'Your own';
+
+  @override
+  String get autoOwnNone =>
+      'None yet. Build one from \"When this happens\" and \"Do that\".';
+
+  @override
+  String get autoNew => 'New automation';
+
+  @override
+  String get autoEdit => 'Edit automation';
+
+  @override
+  String get autoBack => 'Back to automations';
+
+  @override
+  String get autoGone => 'This automation was deleted.';
+
+  @override
+  String get autoOffWord => 'Off';
+
+  @override
+  String get autoFailing => 'Switched off: it failed five times';
+
+  @override
+  String autoLastRun(String when) {
+    return 'Last ran $when';
+  }
+
+  @override
+  String get autoWhen => 'When this happens';
+
+  @override
+  String get autoOnlyIf => 'Only if';
+
+  @override
+  String get autoThen => 'Do that';
+
+  @override
+  String get autoAlways => 'Every time. Add a condition to narrow it down.';
+
+  @override
+  String get autoAddCondition => 'Add a condition';
+
+  @override
+  String get startLeadCaptured => 'A new lead arrives';
+
+  @override
+  String get startBandReached => 'A lead becomes';
+
+  @override
+  String get startStageChanged => 'A lead moves to';
+
+  @override
+  String get startNoReply => 'Nobody answered my last message';
+
+  @override
+  String get startReplied => 'Someone replies';
+
+  @override
+  String get startTaskOverdue => 'A task is overdue';
+
+  @override
+  String get startEvent => 'Event';
+
+  @override
+  String get startBand => 'Score band';
+
+  @override
+  String get startStage => 'Stage';
+
+  @override
+  String get startDays => 'After how many days';
+
+  @override
+  String get startDaysBad => 'Write a number from 1 to 90.';
+
+  @override
+  String get condField => 'What to check';
+
+  @override
+  String get condDirect => 'Where the lead comes from';
+
+  @override
+  String get condDirectYes => 'Direct, not a marketplace';
+
+  @override
+  String get condDirectNo => 'A marketplace';
+
+  @override
+  String get condClient => 'Who the client is';
+
+  @override
+  String get condClientNew => 'Someone new';
+
+  @override
+  String get condClientReturning => 'A client I worked with';
+
+  @override
+  String get condBand => 'Score band';
+
+  @override
+  String get condStage => 'Stage';
+
+  @override
+  String get condTag => 'Tag';
+
+  @override
+  String get condTagHelp =>
+      'Separate several tags with commas. One of them is enough.';
+
+  @override
+  String get condEmpty => 'Choose at least one value for each condition.';
+
+  @override
+  String get doWait => 'Wait';
+
+  @override
+  String get doTask => 'Add a task';
+
+  @override
+  String get doNotify => 'Notify me';
+
+  @override
+  String get doTag => 'Add a tag';
+
+  @override
+  String get doStage => 'Move the lead';
+
+  @override
+  String get doSequence => 'Start follow-ups';
+
+  @override
+  String get doOnlyIf => 'Go on only if the lead is still in';
+
+  @override
+  String get doNotifyText => 'What it says';
+
+  @override
+  String get doTagName => 'Tag';
+
+  @override
+  String get doSequenceWhich => 'Which follow-ups';
+
+  @override
+  String get doSequenceNone =>
+      'You have no follow-ups for leads that are switched on.';
+
+  @override
+  String get doSequenceHelp =>
+      'It asks you first. On Autopilot it starts by itself after you approved it once.';
+
+  @override
+  String get autoNoSteps => 'Add at least one step.';
+
+  @override
+  String get autoNotFinished => 'Fill in every step first.';
+
+  @override
+  String get autoOn => 'Switched on';
+
+  @override
+  String get autoDelete => 'Delete this automation';
+
+  @override
+  String autoDeleteTitle(String name) {
+    return 'Delete \"$name\"?';
+  }
+
+  @override
+  String get autoDeleteText => 'It stops at once. What it already did stays.';
+
+  @override
+  String autoDeleted(String name) {
+    return 'Deleted \"$name\"';
+  }
+
+  @override
+  String get doneForYou => 'Done for you';
+
+  @override
+  String get doneNone =>
+      'Nothing yet. What the app does by itself is listed here.';
+
+  @override
+  String get comingUp => 'Coming up';
+
+  @override
+  String get comingNone => 'Nothing is planned.';
+
+  @override
+  String comingEmail(String title, String name) {
+    return '\"$title\" goes to $name';
+  }
+
+  @override
+  String comingStep(String title, String name) {
+    return 'Next step of \"$title\" for $name';
+  }
+
+  @override
+  String get comingStop => 'Stop this email';
+
+  @override
+  String doneEmail(String title, String name) {
+    return 'Sent \"$title\" to $name';
+  }
+
+  @override
+  String doneTask(String title) {
+    return 'Added the task \"$title\"';
+  }
+
+  @override
+  String doneTagged(String title, String tag) {
+    return 'Tagged \"$title\" with $tag';
+  }
+
+  @override
+  String doneMoved(String title, String stage) {
+    return 'Moved \"$title\" to $stage';
+  }
+
+  @override
+  String doneDismissed(String title) {
+    return 'Dismissed \"$title\"';
+  }
+
+  @override
+  String doneAsked(String title, String name) {
+    return 'Asked you to start \"$title\" for $name';
+  }
+
+  @override
+  String doneStarted(String title, String name) {
+    return 'Started \"$title\" for $name';
+  }
+
+  @override
+  String doneStopped(String title, String name) {
+    return 'Stopped \"$title\" for $name';
+  }
+
+  @override
+  String doneFinished(String title, String name) {
+    return 'Finished \"$title\" for $name';
+  }
+
+  @override
+  String doneFailed(String title) {
+    return '\"$title\" could not finish';
+  }
+
+  @override
+  String doneBy(String name, String when) {
+    return '$name · $when';
+  }
+
+  @override
+  String get undone => 'Taken back';
+
+  @override
+  String get undoTooLate => 'This changed since, so it can\'t be taken back.';
+
+  @override
+  String get notifications => 'Notifications';
+
+  @override
+  String notificationsUnread(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Notifications, $count unread',
+      one: 'Notifications, 1 unread',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noticesNone => 'Nothing new';
+
+  @override
+  String get noticesNoneText =>
+      'Replies, hot leads and questions from your automations show here.';
+
+  @override
+  String get noticesRead => 'Mark all as read';
+
+  @override
+  String noticeReplied(String name) {
+    return '$name replied';
+  }
+
+  @override
+  String noticeApproval(String title) {
+    return '\"$title\" waits for your yes';
+  }
+
+  @override
+  String noticeBounced(String name) {
+    return 'An email to $name did not arrive';
+  }
+
+  @override
+  String noticeAutomation(String name) {
+    return 'The automation \"$name\" failed five times and is off';
+  }
+
+  @override
+  String get noticeUnread => 'New';
+
+  @override
+  String get noticeKinds => 'What to tell me';
+
+  @override
+  String get noticeKindsText => 'Notifications show inside the app.';
+
+  @override
+  String get kindWords => 'Notices from automations';
+
+  @override
+  String get kindReplied => 'Replies';
+
+  @override
+  String get kindApproval => 'Something waits for my yes';
+
+  @override
+  String get kindBounced => 'Emails that did not arrive';
+
+  @override
+  String get kindAutomation => 'Automations that stopped working';
+
+  @override
+  String get moreClients => 'People and companies you work for';
+
+  @override
+  String get moreSettings => 'Profile, scoring, email and account';
+
+  @override
+  String questionStart(String title, String name) {
+    return 'Start \"$title\" for $name?';
+  }
+
+  @override
+  String get questionNo => 'Don\'t start';
+
+  @override
+  String navApprovals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Today, $count approvals waiting',
+      one: 'Today, 1 approval waiting',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get changeAutomation => 'A change to an automation';
+
+  @override
+  String get changeApproval => 'An answer to a question';
+
+  @override
+  String get changeNotice => 'A notification you read';
+
+  @override
+  String get autoRules => 'Rules';
 }

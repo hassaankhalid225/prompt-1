@@ -156,8 +156,11 @@ String changeWords(Strings s, WaitingChange change) {
     SyncTable.messages => s.changeMessage(title),
     SyncTable.suppressions => s.changeBlocked,
     SyncTable.sequences => s.changeSequence,
+    SyncTable.automations => s.changeAutomation,
+    SyncTable.approvals => s.changeApproval,
+    SyncTable.notices => s.changeNotice,
     // Written by the server only.
-    SyncTable.enrolments => '',
+    SyncTable.enrolments || SyncTable.activity => '',
     SyncTable.drafts || SyncTable.draftVersions => s.changeDraft(title),
     SyncTable.templates when isNew => s.changeNewText(title),
     SyncTable.templates when deletes => s.changeTextDeleted(title),

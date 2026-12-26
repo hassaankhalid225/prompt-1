@@ -25,7 +25,15 @@ enum SyncTable {
   sequences('sequences'),
 
   /// The leads and clients in a sequence. Only the server writes them.
-  enrolments('enrolments');
+  enrolments('enrolments'),
+  automations('automations'),
+
+  /// What the app prepared and asks about.
+  approvals('approvals'),
+
+  /// What the app did by itself. Only the server writes it.
+  activity('activity'),
+  notices('notices');
 
   const SyncTable(this.onServer);
 

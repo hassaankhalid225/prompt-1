@@ -148,6 +148,7 @@ void main() {
     await type(tester, 'Title', 'Casino site');
     await press(tester, 'Add lead');
     await tap(tester, byTooltip('Back to Leads'));
+    await tap(tester, find.text('More'));
     await tap(tester, find.text('Settings'));
     await tap(tester, find.text('Scoring rules'));
     expect(pathOf(app), '/settings/scoring');

@@ -248,6 +248,7 @@ void main() {
       'lib/core/server/supabase_call.dart',
       'lib/core/sync/data/supabase_sync.dart',
       'lib/features/studio/data/supabase_ai.dart',
+      'lib/features/automation/data/supabase_automation.dart',
       'lib/features/mail/data/supabase_mail.dart',
       // Opens the project once, when the build has its address.
       'lib/main.dart',

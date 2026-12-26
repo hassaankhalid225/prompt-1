@@ -31,7 +31,28 @@ class MemoryBackend {
   watchers = [];
 
   void _start(String workspaceId) {
-    if (_started.add(workspaceId)) restoreStarters(workspaceId);
+    if (!_started.add(workspaceId)) return;
+    restoreStarters(workspaceId);
+    final followUp = tables[SyncTable.sequences]!.values.firstWhere(
+      (q) =>
+          q['workspace_id'] == workspaceId && q['starter'] == 'afterProposal',
+    );
+    for (final (key, name, trigger, step) in builtInAutomations) {
+      serverWrites(SyncTable.automations, '$workspaceId-$key', workspaceId, {
+        'name': name,
+        'built_in': key,
+        'is_on': true,
+        'trigger': trigger,
+        'conditions': const <Object?>[],
+        'steps': [
+          {
+            'id': '1',
+            ...step,
+            if (step['kind'] == 'sequence') 'sequence': followUp['id'],
+          },
+        ],
+      });
+    }
   }
 
   /// Adds each starter text that is not there as it was.
@@ -287,7 +308,8 @@ class MemoryServer implements SyncServer {
       }
     } else if (!const {
       SyncTable.draftVersions, SyncTable.templates, SyncTable.messages, //
-      SyncTable.suppressions, SyncTable.sequences,
+      SyncTable.suppressions, SyncTable.sequences, SyncTable.automations, //
+      SyncTable.approvals, SyncTable.notices,
     }.contains(change.table)) {
       _noteConflicts(change, present, record, conflicts);
     }
@@ -332,7 +354,18 @@ class MemoryServer implements SyncServer {
             !const {
               'draft', 'review', 'notSent', 'logged', //
             }.contains(record['status']),
-      SyncTable.enrolments => true,
+      SyncTable.enrolments || SyncTable.activity => true,
+      SyncTable.approvals => !const {
+        'done',
+        'skipped',
+      }.contains(record['state']),
+      // One that ships with the app only has a switch.
+      SyncTable.automations =>
+        has('built_in') &&
+            '${record['name']}' !=
+                builtInAutomations
+                    .firstWhere((a) => a.$1 == record['built_in'])
+                    .$2,
       SyncTable.sequences => backend.tables[table]!.values.any(
         (other) =>
             other['id'] != record['id'] &&

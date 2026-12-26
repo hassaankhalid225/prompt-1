@@ -1242,7 +1242,7 @@ abstract class Strings {
   /// **'Currency'**
   String get currency;
 
-  /// Chip: opens the full list.
+  /// Place that lists the other places.
   ///
   /// In en, this message translates to:
   /// **'More'**
@@ -6270,10 +6270,10 @@ abstract class Strings {
   /// **'Client’s company'**
   String get fieldClientCompany;
 
-  /// A field for a template
+  /// Name of a value that is filled in.
   ///
   /// In en, this message translates to:
-  /// **'Title of the lead'**
+  /// **'Lead title'**
   String get fieldLeadTitle;
 
   /// A field for a template
@@ -8700,12 +8700,6 @@ abstract class Strings {
   /// **'Follow-ups'**
   String get seqTitle;
 
-  /// Under the title in the list of settings.
-  ///
-  /// In en, this message translates to:
-  /// **'Emails and tasks that run by themselves'**
-  String get seqLine;
-
   /// Under the title.
   ///
   /// In en, this message translates to:
@@ -9413,6 +9407,768 @@ abstract class Strings {
   /// In en, this message translates to:
   /// **'To {name}'**
   String mailUnsentTo(String name);
+
+  /// Name of the place for automatic work.
+  ///
+  /// In en, this message translates to:
+  /// **'Automations'**
+  String get automations;
+
+  /// Line under Automations in the list More.
+  ///
+  /// In en, this message translates to:
+  /// **'What runs by itself, and what it did'**
+  String get automationsLine;
+
+  /// Tab with the follow-up sequences.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow-ups'**
+  String get autoFollowUps;
+
+  /// Tab with what the app did by itself.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity'**
+  String get autoActivity;
+
+  /// Heading of the three levels.
+  ///
+  /// In en, this message translates to:
+  /// **'How much runs by itself'**
+  String get autoLevel;
+
+  /// Level: nothing starts by itself.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual'**
+  String get levelManual;
+
+  /// Level: it prepares and asks.
+  ///
+  /// In en, this message translates to:
+  /// **'Assisted'**
+  String get levelAssisted;
+
+  /// Level: approved work starts by itself.
+  ///
+  /// In en, this message translates to:
+  /// **'Autopilot'**
+  String get levelAutopilot;
+
+  /// Explains the level Manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing starts by itself.'**
+  String get levelManualText;
+
+  /// Explains the level Assisted.
+  ///
+  /// In en, this message translates to:
+  /// **'It does the small things, such as tasks, tags and notices. Before it writes to anyone, it asks you.'**
+  String get levelAssistedText;
+
+  /// Explains the level Autopilot.
+  ///
+  /// In en, this message translates to:
+  /// **'As Assisted, and follow-ups you approved once start without asking. When you change their words, it asks again.'**
+  String get levelAutopilotText;
+
+  /// Row that opens the email settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending hours and pause'**
+  String get autoHours;
+
+  /// Banner while automatic work is paused.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything is paused'**
+  String get autoPaused;
+
+  /// Under the banner.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing starts and no automatic email goes out until you carry on.'**
+  String get autoPausedText;
+
+  /// Button that ends the pause.
+  ///
+  /// In en, this message translates to:
+  /// **'Carry on'**
+  String get autoCarryOn;
+
+  /// Heading of the automations that ship with the app.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to use'**
+  String get autoReady;
+
+  /// Built-in automation.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell me when a lead is hot'**
+  String get autoTellHot;
+
+  /// Explains a built-in automation.
+  ///
+  /// In en, this message translates to:
+  /// **'A notification as soon as a lead scores 80 or more.'**
+  String get autoTellHotText;
+
+  /// Built-in automation.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me when a lead goes quiet'**
+  String get autoQuiet;
+
+  /// Explains a built-in automation.
+  ///
+  /// In en, this message translates to:
+  /// **'A task when nobody answered your last message for 5 days.'**
+  String get autoQuietText;
+
+  /// Built-in automation.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow up after a proposal'**
+  String get autoFollow;
+
+  /// Explains a built-in automation.
+  ///
+  /// In en, this message translates to:
+  /// **'When a lead moves to \"Proposal sent\", it prepares the follow-up emails. Not for leads from a marketplace.'**
+  String get autoFollowText;
+
+  /// Built-in automation with a number.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss new leads that score below'**
+  String get autoDismiss;
+
+  /// Explains a built-in automation.
+  ///
+  /// In en, this message translates to:
+  /// **'You find them under Dismissed, and Activity has an Undo.'**
+  String get autoDismissText;
+
+  /// Choice: no lead is dismissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Off: I look at every lead'**
+  String get autoDismissOff;
+
+  /// Heading of the automations a person built.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own'**
+  String get autoOwn;
+
+  /// No own automations.
+  ///
+  /// In en, this message translates to:
+  /// **'None yet. Build one from \"When this happens\" and \"Do that\".'**
+  String get autoOwnNone;
+
+  /// Button and title.
+  ///
+  /// In en, this message translates to:
+  /// **'New automation'**
+  String get autoNew;
+
+  /// Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit automation'**
+  String get autoEdit;
+
+  /// Spoken name of the way back.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to automations'**
+  String get autoBack;
+
+  /// Opened by an old link.
+  ///
+  /// In en, this message translates to:
+  /// **'This automation was deleted.'**
+  String get autoGone;
+
+  /// State in a list.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get autoOffWord;
+
+  /// State in a list.
+  ///
+  /// In en, this message translates to:
+  /// **'Switched off: it failed five times'**
+  String get autoFailing;
+
+  /// State in a list.
+  ///
+  /// In en, this message translates to:
+  /// **'Last ran {when}'**
+  String autoLastRun(String when);
+
+  /// Heading of the start of an automation.
+  ///
+  /// In en, this message translates to:
+  /// **'When this happens'**
+  String get autoWhen;
+
+  /// Heading of the conditions.
+  ///
+  /// In en, this message translates to:
+  /// **'Only if'**
+  String get autoOnlyIf;
+
+  /// Heading of the steps.
+  ///
+  /// In en, this message translates to:
+  /// **'Do that'**
+  String get autoThen;
+
+  /// No conditions.
+  ///
+  /// In en, this message translates to:
+  /// **'Every time. Add a condition to narrow it down.'**
+  String get autoAlways;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a condition'**
+  String get autoAddCondition;
+
+  /// Start of an automation.
+  ///
+  /// In en, this message translates to:
+  /// **'A new lead arrives'**
+  String get startLeadCaptured;
+
+  /// Start of an automation, followed by a band.
+  ///
+  /// In en, this message translates to:
+  /// **'A lead becomes'**
+  String get startBandReached;
+
+  /// Start of an automation, followed by a stage.
+  ///
+  /// In en, this message translates to:
+  /// **'A lead moves to'**
+  String get startStageChanged;
+
+  /// Start of an automation, with a number of days.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody answered my last message'**
+  String get startNoReply;
+
+  /// Start of an automation.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone replies'**
+  String get startReplied;
+
+  /// Start of an automation, with a number of days.
+  ///
+  /// In en, this message translates to:
+  /// **'A task is overdue'**
+  String get startTaskOverdue;
+
+  /// Label of the choice of the start.
+  ///
+  /// In en, this message translates to:
+  /// **'Event'**
+  String get startEvent;
+
+  /// Label of a choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Score band'**
+  String get startBand;
+
+  /// Label of a choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Stage'**
+  String get startStage;
+
+  /// Label of a number.
+  ///
+  /// In en, this message translates to:
+  /// **'After how many days'**
+  String get startDays;
+
+  /// Error under a number of days.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a number from 1 to 90.'**
+  String get startDaysBad;
+
+  /// Label of the choice of a condition.
+  ///
+  /// In en, this message translates to:
+  /// **'What to check'**
+  String get condField;
+
+  /// Condition.
+  ///
+  /// In en, this message translates to:
+  /// **'Where the lead comes from'**
+  String get condDirect;
+
+  /// Value of a condition.
+  ///
+  /// In en, this message translates to:
+  /// **'Direct, not a marketplace'**
+  String get condDirectYes;
+
+  /// Value of a condition.
+  ///
+  /// In en, this message translates to:
+  /// **'A marketplace'**
+  String get condDirectNo;
+
+  /// Condition.
+  ///
+  /// In en, this message translates to:
+  /// **'Who the client is'**
+  String get condClient;
+
+  /// Value of a condition.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone new'**
+  String get condClientNew;
+
+  /// Value of a condition.
+  ///
+  /// In en, this message translates to:
+  /// **'A client I worked with'**
+  String get condClientReturning;
+
+  /// Condition.
+  ///
+  /// In en, this message translates to:
+  /// **'Score band'**
+  String get condBand;
+
+  /// Condition.
+  ///
+  /// In en, this message translates to:
+  /// **'Stage'**
+  String get condStage;
+
+  /// Condition.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag'**
+  String get condTag;
+
+  /// Help under the tags of a condition.
+  ///
+  /// In en, this message translates to:
+  /// **'Separate several tags with commas. One of them is enough.'**
+  String get condTagHelp;
+
+  /// Error on saving.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one value for each condition.'**
+  String get condEmpty;
+
+  /// Step of an automation.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait'**
+  String get doWait;
+
+  /// Step of an automation.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a task'**
+  String get doTask;
+
+  /// Step of an automation.
+  ///
+  /// In en, this message translates to:
+  /// **'Notify me'**
+  String get doNotify;
+
+  /// Step of an automation.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a tag'**
+  String get doTag;
+
+  /// Step of an automation.
+  ///
+  /// In en, this message translates to:
+  /// **'Move the lead'**
+  String get doStage;
+
+  /// Step of an automation.
+  ///
+  /// In en, this message translates to:
+  /// **'Start follow-ups'**
+  String get doSequence;
+
+  /// Step of an automation, followed by a stage.
+  ///
+  /// In en, this message translates to:
+  /// **'Go on only if the lead is still in'**
+  String get doOnlyIf;
+
+  /// Label of the words of a notice.
+  ///
+  /// In en, this message translates to:
+  /// **'What it says'**
+  String get doNotifyText;
+
+  /// Label.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag'**
+  String get doTagName;
+
+  /// Label of a choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Which follow-ups'**
+  String get doSequenceWhich;
+
+  /// No sequence to choose.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no follow-ups for leads that are switched on.'**
+  String get doSequenceNone;
+
+  /// Help under the choice of a sequence.
+  ///
+  /// In en, this message translates to:
+  /// **'It asks you first. On Autopilot it starts by itself after you approved it once.'**
+  String get doSequenceHelp;
+
+  /// Error on saving.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one step.'**
+  String get autoNoSteps;
+
+  /// Error on saving.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in every step first.'**
+  String get autoNotFinished;
+
+  /// Switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Switched on'**
+  String get autoOn;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this automation'**
+  String get autoDelete;
+
+  /// Title of a question.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete \"{name}\"?'**
+  String autoDeleteTitle(String name);
+
+  /// Explains a question.
+  ///
+  /// In en, this message translates to:
+  /// **'It stops at once. What it already did stays.'**
+  String get autoDeleteText;
+
+  /// Message.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted \"{name}\"'**
+  String autoDeleted(String name);
+
+  /// Heading of what the app did by itself.
+  ///
+  /// In en, this message translates to:
+  /// **'Done for you'**
+  String get doneForYou;
+
+  /// Empty list.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing yet. What the app does by itself is listed here.'**
+  String get doneNone;
+
+  /// Heading of what will happen by itself.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming up'**
+  String get comingUp;
+
+  /// Empty list.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is planned.'**
+  String get comingNone;
+
+  /// An email that waits for its time.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{title}\" goes to {name}'**
+  String comingEmail(String title, String name);
+
+  /// A sequence that waits for its day.
+  ///
+  /// In en, this message translates to:
+  /// **'Next step of \"{title}\" for {name}'**
+  String comingStep(String title, String name);
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop this email'**
+  String get comingStop;
+
+  /// Something the app did.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent \"{title}\" to {name}'**
+  String doneEmail(String title, String name);
+
+  /// Something the app did.
+  ///
+  /// In en, this message translates to:
+  /// **'Added the task \"{title}\"'**
+  String doneTask(String title);
+
+  /// Something the app did.
+  ///
+  /// In en, this message translates to:
+  /// **'Tagged \"{title}\" with {tag}'**
+  String doneTagged(String title, String tag);
+
+  /// Something the app did.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved \"{title}\" to {stage}'**
+  String doneMoved(String title, String stage);
+
+  /// Something the app did.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismissed \"{title}\"'**
+  String doneDismissed(String title);
+
+  /// Something the app did.
+  ///
+  /// In en, this message translates to:
+  /// **'Asked you to start \"{title}\" for {name}'**
+  String doneAsked(String title, String name);
+
+  /// Something the app did.
+  ///
+  /// In en, this message translates to:
+  /// **'Started \"{title}\" for {name}'**
+  String doneStarted(String title, String name);
+
+  /// Something the app did.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped \"{title}\" for {name}'**
+  String doneStopped(String title, String name);
+
+  /// Something the app did.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished \"{title}\" for {name}'**
+  String doneFinished(String title, String name);
+
+  /// Something the app did.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{title}\" could not finish'**
+  String doneFailed(String title);
+
+  /// Which automation did it, and when.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · {when}'**
+  String doneBy(String name, String when);
+
+  /// Something the app did that was undone.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken back'**
+  String get undone;
+
+  /// Message after Undo.
+  ///
+  /// In en, this message translates to:
+  /// **'This changed since, so it can\'t be taken back.'**
+  String get undoTooLate;
+
+  /// Title and spoken name.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notifications;
+
+  /// Spoken name of the bell.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Notifications, 1 unread} other{Notifications, {count} unread}}'**
+  String notificationsUnread(int count);
+
+  /// Empty list of notifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing new'**
+  String get noticesNone;
+
+  /// Empty list of notifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Replies, hot leads and questions from your automations show here.'**
+  String get noticesNoneText;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all as read'**
+  String get noticesRead;
+
+  /// A notification.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} replied'**
+  String noticeReplied(String name);
+
+  /// A notification.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{title}\" waits for your yes'**
+  String noticeApproval(String title);
+
+  /// A notification.
+  ///
+  /// In en, this message translates to:
+  /// **'An email to {name} did not arrive'**
+  String noticeBounced(String name);
+
+  /// A notification.
+  ///
+  /// In en, this message translates to:
+  /// **'The automation \"{name}\" failed five times and is off'**
+  String noticeAutomation(String name);
+
+  /// Mark on a notification.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get noticeUnread;
+
+  /// Heading of the choices of notifications.
+  ///
+  /// In en, this message translates to:
+  /// **'What to tell me'**
+  String get noticeKinds;
+
+  /// Under the heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications show inside the app.'**
+  String get noticeKindsText;
+
+  /// Kind of notification.
+  ///
+  /// In en, this message translates to:
+  /// **'Notices from automations'**
+  String get kindWords;
+
+  /// Kind of notification.
+  ///
+  /// In en, this message translates to:
+  /// **'Replies'**
+  String get kindReplied;
+
+  /// Kind of notification.
+  ///
+  /// In en, this message translates to:
+  /// **'Something waits for my yes'**
+  String get kindApproval;
+
+  /// Kind of notification.
+  ///
+  /// In en, this message translates to:
+  /// **'Emails that did not arrive'**
+  String get kindBounced;
+
+  /// Kind of notification.
+  ///
+  /// In en, this message translates to:
+  /// **'Automations that stopped working'**
+  String get kindAutomation;
+
+  /// Line under Clients in the list More.
+  ///
+  /// In en, this message translates to:
+  /// **'People and companies you work for'**
+  String get moreClients;
+
+  /// Line under Settings in the list More.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile, scoring, email and account'**
+  String get moreSettings;
+
+  /// Something that waits for a yes.
+  ///
+  /// In en, this message translates to:
+  /// **'Start \"{title}\" for {name}?'**
+  String questionStart(String title, String name);
+
+  /// Button: no to a question.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t start'**
+  String get questionNo;
+
+  /// Spoken name of Today with a badge.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Today, 1 approval waiting} other{Today, {count} approvals waiting}}'**
+  String navApprovals(int count);
+
+  /// A change that waits to be sent.
+  ///
+  /// In en, this message translates to:
+  /// **'A change to an automation'**
+  String get changeAutomation;
+
+  /// A change that waits to be sent.
+  ///
+  /// In en, this message translates to:
+  /// **'An answer to a question'**
+  String get changeApproval;
+
+  /// A change that waits to be sent.
+  ///
+  /// In en, this message translates to:
+  /// **'A notification you read'**
+  String get changeNotice;
+
+  /// First of three tabs of the screen Automations: the rules that run by themselves. Keep it short.
+  ///
+  /// In en, this message translates to:
+  /// **'Rules'**
+  String get autoRules;
 }
 
 class _StringsDelegate extends LocalizationsDelegate<Strings> {

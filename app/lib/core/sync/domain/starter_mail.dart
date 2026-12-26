@@ -47,3 +47,37 @@ const starterSequences = [
 
 List<Map<String, Object?>> stepsOf(String json) =>
     (jsonDecode(json) as List<Object?>).cast<Map<String, Object?>>();
+
+/// The automations that every new workspace starts with: key, name, start and
+/// step. The same as private.add_automations in supabase/migrations.
+const List<(String, String, Map<String, Object?>, Map<String, Object?>)>
+builtInAutomations = [
+  (
+    'tellHot',
+    'Tell me when a lead is hot',
+    {'kind': 'bandReached', 'band': 'hot'},
+    {'kind': 'notify', 'text': '{{lead.title}} is hot'},
+  ),
+  (
+    'quietLead',
+    'Remind me when a lead goes quiet',
+    {'kind': 'noReply', 'days': 5},
+    {
+      'kind': 'task',
+      'days': 0,
+      'title': 'No reply about {{lead.title}}. Follow up or close it.',
+    },
+  ),
+  (
+    'dismissBelow',
+    'Dismiss leads below my line',
+    {'kind': 'belowLine'},
+    {'kind': 'dismiss'},
+  ),
+  (
+    'followProposal',
+    'Follow up after a proposal',
+    {'kind': 'stageChanged', 'to': 'proposalSent'},
+    {'kind': 'sequence'},
+  ),
+];

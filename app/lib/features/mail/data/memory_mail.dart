@@ -23,6 +23,10 @@ class MemoryMail implements MailServer {
   final MemoryRows _rows;
   final DateTime Function() _now;
 
+  /// Told of each reply, and of each start of a sequence.
+  void Function(Map<String, Object?> message)? onReply;
+  void Function(Map<String, Object?> enrolment)? onStart;
+
   static const _undo = Duration(seconds: 10);
   static const _most = 100;
   static const _mostFirst = 5;
@@ -162,6 +166,9 @@ class MemoryMail implements MailServer {
     return null;
   }
 
+  String? marketplaceOf(Map<String, Object?> record) =>
+      _marketplace(record['lead_id'], record['client_id']);
+
   String? _marketplace(Object? leadId, Object? clientId) {
     final lead = _get(SyncTable.leads, leadId);
     return (lead?['marketplace'] ??
@@ -213,7 +220,7 @@ class MemoryMail implements MailServer {
   }
 
   /// Fills in what is known. What is not stays as it is.
-  String _fill(String text, _Row record, String person) {
+  String fill(String text, Map<String, Object?> record, String person) {
     String plain(Object? value) =>
         '${value ?? ''}'.replaceAll(RegExp(r'[<>{}\[\]\n\r]'), '').trim();
     final lead = _get(SyncTable.leads, record['lead_id']);
@@ -289,8 +296,8 @@ class MemoryMail implements MailServer {
       return MailAnswer.refused('badTime');
     }
     final person = '${m['other_name'] ?? ''}';
-    final subject = _fill('${m['subject']}', m, person);
-    final body = _fill('${m['body']}', m, person);
+    final subject = fill('${m['subject']}', m, person);
+    final body = fill('${m['body']}', m, person);
     if (_gap('$subject $body') case final gap?) return MailAnswer.refused(gap);
     final workspace = m['workspace_id']! as String;
     final json = _look(workspace, m['lead_id'], m['client_id'], email);
@@ -446,11 +453,11 @@ class MemoryMail implements MailServer {
         'day': due.toIso8601String().substring(0, 10),
       };
       if (step['kind'] == 'task') {
-        step['title'] = _fill('${step['title']}', record, start.name);
+        step['title'] = fill('${step['title']}', record, start.name);
         plan.add({...step, ...when});
       } else {
-        final subject = _fill('${step['subject']}', record, start.name);
-        final body = _fill('${step['body']}', record, start.name);
+        final subject = fill('${step['subject']}', record, start.name);
+        final body = fill('${step['body']}', record, start.name);
         plan.add({
           ...step,
           ...when,
@@ -514,6 +521,7 @@ class MemoryMail implements MailServer {
       'send_at': s['send_at'],
       'results': const <Object?>[],
     });
+    onStart?.call(_get(SyncTable.enrolments, id)!);
     _after(id, -1, null, _now().add(const Duration(seconds: 8)));
     return const MailAnswer({'ok': true});
   }
@@ -620,7 +628,7 @@ class MemoryMail implements MailServer {
       final person = '${e['person'] ?? ''}';
       if (step['kind'] == 'task') {
         _write(SyncTable.tasks, const Uuid().v4(), workspace, {
-          'title': _fill('${step['title']}', e, person),
+          'title': fill('${step['title']}', e, person),
           'lead_id': e['lead_id'],
           'client_id': e['client_id'],
           'due_on': now
@@ -633,8 +641,8 @@ class MemoryMail implements MailServer {
         _after(enrolment.id, position, 'task', now);
         continue;
       }
-      final subject = _fill('${step['subject']}', e, person);
-      final body = _fill('${step['body']}', e, person);
+      final subject = fill('${step['subject']}', e, person);
+      final body = fill('${step['body']}', e, person);
       final asks = _asks(
         step,
         '$subject $body',
@@ -695,7 +703,8 @@ class MemoryMail implements MailServer {
     String subject = '',
   }) {
     _wrote.add(email);
-    _write(SyncTable.messages, const Uuid().v4(), workspaceId, {
+    final id = const Uuid().v4();
+    _write(SyncTable.messages, id, workspaceId, {
       'lead_id': leadId,
       'client_id': clientId,
       'direction': 'in',
@@ -713,6 +722,7 @@ class MemoryMail implements MailServer {
           (e['lead_id'] ?? e['client_id']) == (leadId ?? clientId),
       'replied',
     );
+    onReply?.call(_get(SyncTable.messages, id)!);
   }
 
   /// Takes what a filled workspace says about its addresses.

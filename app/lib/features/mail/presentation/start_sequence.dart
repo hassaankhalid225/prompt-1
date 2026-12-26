@@ -24,9 +24,17 @@ Future<void> showStartSequence(
   required String name,
   String? leadId,
   String? clientId,
+  String? sequenceId,
+  VoidCallback? onRefuse,
 }) => showTapishDialog<void>(
   context,
-  (_) => StartSequence(name: name, leadId: leadId, clientId: clientId),
+  (_) => StartSequence(
+    name: name,
+    leadId: leadId,
+    clientId: clientId,
+    sequenceId: sequenceId,
+    onRefuse: onRefuse,
+  ),
 );
 
 class StartSequence extends ConsumerStatefulWidget {
@@ -35,11 +43,17 @@ class StartSequence extends ConsumerStatefulWidget {
     super.key,
     this.leadId,
     this.clientId,
+    this.sequenceId,
+    this.onRefuse,
   });
 
   final String name;
   final String? leadId;
   final String? clientId;
+
+  /// The one an automation asks about, and what a no does.
+  final String? sequenceId;
+  final VoidCallback? onRefuse;
 
   @override
   ConsumerState<StartSequence> createState() => _StartSequenceState();
@@ -166,7 +180,9 @@ class _StartSequenceState extends ConsumerState<StartSequence> {
     );
     if (!_filled && ref.watch(sequencesProvider).hasValue) {
       _filled = true;
-      _sequence = sequences.firstOrNull?.id;
+      _sequence = sequences.any((q) => q.id == widget.sequenceId)
+          ? widget.sequenceId
+          : sequences.firstOrNull?.id;
       _to = people.firstOrNull;
       unawaited(Future(_preview));
     }
@@ -200,9 +216,14 @@ class _StartSequenceState extends ConsumerState<StartSequence> {
       title: title,
       actions: [
         TapishButton(
-          label: s.cancel,
+          label: widget.onRefuse == null ? s.cancel : s.questionNo,
           kind: ButtonKind.ghost,
-          onPressed: _busy ? null : () => Navigator.pop(context),
+          onPressed: _busy
+              ? null
+              : () {
+                  widget.onRefuse?.call();
+                  Navigator.pop(context);
+                },
         ),
         TapishButton(
           label: s.startYes,

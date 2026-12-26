@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:tapish/core/design/components/controls.dart';
 import 'package:tapish/core/design/theme.dart';
+import 'package:tapish/features/automation/presentation/notices_screen.dart';
 import 'package:tapish/features/shell/presentation/shell.dart';
 import 'package:tapish/features/sync/presentation/sync_mark.dart';
 
@@ -61,7 +62,7 @@ class ScreenHeader extends StatelessWidget {
                   ),
                 ),
               ),
-              if (!size.hasSidebar) mark,
+              if (!size.hasSidebar) ...[const NoticeBell(), mark],
             ],
           ),
           if (subtitle != null)

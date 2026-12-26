@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -6,6 +8,8 @@ import 'package:tapish/core/design/components/status.dart';
 import 'package:tapish/core/design/components/surfaces.dart';
 import 'package:tapish/core/design/theme.dart';
 import 'package:tapish/core/router/router.dart';
+import 'package:tapish/features/automation/data/automation.dart';
+import 'package:tapish/features/automation/domain/automation.dart';
 import 'package:tapish/features/crm/data/crm.dart';
 import 'package:tapish/features/crm/domain/pipeline.dart';
 import 'package:tapish/features/crm/domain/task.dart';
@@ -13,6 +17,7 @@ import 'package:tapish/features/crm/presentation/task_tile.dart';
 import 'package:tapish/features/demo/data/demo_providers.dart';
 import 'package:tapish/features/mail/data/mail.dart';
 import 'package:tapish/features/mail/presentation/compose.dart';
+import 'package:tapish/features/mail/presentation/start_sequence.dart';
 import 'package:tapish/features/my_leads/data/my_leads.dart';
 import 'package:tapish/features/my_leads/presentation/my_leads_screen.dart';
 import 'package:tapish/features/scoring/data/scores.dart';
@@ -90,11 +95,36 @@ class TodayScreen extends ConsumerWidget {
       selected: false,
     );
     final approvals = ref.watch(approvalsProvider);
+    final questions = ref.watch(questionsProvider);
+    final automation = ref.watch(automationChangesProvider);
+    String about(Approval a) =>
+        deals.where((d) => d.lead.id == a.leadId).firstOrNull?.lead.title ??
+        ref
+            .watch(clientsProvider)
+            .value
+            ?.where((c) => c.id == a.clientId)
+            .firstOrNull
+            ?.name ??
+        '';
     final work = <Widget>[
       _Group(
         title: s.approvals,
-        count: approvals.length,
+        count: approvals.length + questions.length,
         rows: [
+          for (final a in questions)
+            MenuRow(
+              label: s.questionStart(a.title, about(a)),
+              icon: TapishIcons.automations,
+              detail: a.madeBy,
+              onPressed: () => showStartSequence(
+                context,
+                name: about(a),
+                leadId: a.leadId,
+                clientId: a.clientId,
+                sequenceId: a.subjectId,
+                onRefuse: () => unawaited(automation?.decide(a.id, 'skipped')),
+              ),
+            ),
           for (final m in approvals)
             MenuRow(
               label: s.approvalLine(m.who, m.subject),
@@ -155,7 +185,8 @@ class TodayScreen extends ConsumerWidget {
         rows: [for (final deal in back.take(5)) row(deal)],
       ),
     ];
-    final toDo = approvals.length + overdue.length + today.length;
+    final toDo =
+        approvals.length + questions.length + overdue.length + today.length;
     final needs = toDo + hot.length + back.length;
     return LayoutBuilder(
       builder: (context, box) {

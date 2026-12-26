@@ -57,6 +57,8 @@ void main() {
     expect(pathOf(app), '/onboarding/skills');
     await press(tester, 'Skip setup');
     expect(pathOf(app), '/leads');
+    await tester.tap(find.text('More'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Settings'));
     await tester.pumpAndSettle();
     expect(find.text('You are signed in as ana@example.com.'), findsOne);

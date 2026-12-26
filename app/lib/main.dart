@@ -15,6 +15,10 @@ import 'package:tapish/features/auth/data/sample_auth.dart';
 import 'package:tapish/features/auth/data/supabase_auth.dart';
 import 'package:tapish/features/auth/domain/auth_service.dart';
 import 'package:tapish/features/auth/presentation/auth_controller.dart';
+import 'package:tapish/features/automation/data/automation.dart';
+import 'package:tapish/features/automation/data/memory_automation.dart';
+import 'package:tapish/features/automation/data/supabase_automation.dart';
+import 'package:tapish/features/automation/domain/automation.dart';
 import 'package:tapish/features/demo/data/demo_providers.dart';
 import 'package:tapish/features/demo/data/demo_server.dart';
 import 'package:tapish/features/demo/presentation/app_root.dart';
@@ -39,7 +43,9 @@ const _key = String.fromEnvironment('SUPABASE_PUBLISHABLE_KEY');
 const _sample = bool.fromEnvironment('SAMPLE_ACCOUNTS');
 
 /// Sign-in and the rows behind it, or nothing in a build without a server.
-Future<(AuthService, RowServer, SyncServer, AiServer, MailServer)?>
+Future<
+  (AuthService, RowServer, SyncServer, AiServer, MailServer, AutomationServer)?
+>
 _connect() async {
   if (_url.isNotEmpty && _key.isNotEmpty) {
     final auth = await SupabaseAuth.connect(url: _url, publishableKey: _key);
@@ -50,18 +56,21 @@ _connect() async {
       SupabaseSync(client),
       SupabaseAi(client),
       SupabaseMail(client),
+      SupabaseAutomation(client),
     );
   }
   if (!_sample) return null;
   final auth = SampleAuth();
   final rows = MemoryRows(() => auth.account?.id);
   final backend = MemoryBackend();
+  final mail = MemoryMail(backend, rows);
   return (
     auth,
     rows,
     backend.signIn('sample'),
     MemoryAi(backend, rows),
-    MemoryMail(backend, rows),
+    mail,
+    MemoryAutomation(backend, rows, mail),
   );
 }
 
@@ -98,6 +107,7 @@ Future<void> main() async {
         syncServerProvider.overrideWithValue(server?.$3),
         aiServerProvider.overrideWithValue(server?.$4),
         mailServerProvider.overrideWithValue(server?.$5),
+        automationServerProvider.overrideWithValue(server?.$6),
       ],
     ),
   );

@@ -38,7 +38,6 @@ as $$
       when 'stage' then s ->> 'to' in ('contacted', 'proposalSent', 'negotiating')
       when 'sequence' then (s ->> 'sequence')::uuid is not null
       when 'onlyIf' then s ->> 'stage' in ('fresh', 'contacted', 'proposalSent', 'negotiating')
-      when 'draft' then true
       when 'dismiss' then true
       else false end, false)), false)
 $$;
@@ -96,7 +95,7 @@ alter table private.runs enable row level security;
 create table public.approvals (
   id uuid primary key default gen_random_uuid(),
   workspace_id uuid not null references public.workspaces on delete cascade,
-  kind text not null check (kind in ('startSequence', 'draftProposal', 'contract', 'invoice', 'testimonial')),
+  kind text not null check (kind in ('startSequence', 'contract', 'invoice', 'testimonial')),
   lead_id uuid,
   client_id uuid,
   -- The sequence, or the document that was prepared.
@@ -212,7 +211,7 @@ begin
       raise exception 'built_in' using errcode = 'check_violation';
     end if;
   else
-    if exists (select 1 from jsonb_array_elements(new.steps) s where s ->> 'kind' in ('draft', 'dismiss')) then
+    if exists (select 1 from jsonb_array_elements(new.steps) s where s ->> 'kind' = 'dismiss') then
       raise exception 'built_in' using errcode = 'check_violation';
     end if;
     if exists (select 1 from jsonb_array_elements(new.steps) s where s ->> 'kind' = 'sequence' and not exists (
@@ -471,6 +470,8 @@ begin
     where u.is_on and u.deleted_at is null and u."trigger" ->> 'kind' = 'noReply' and m.direction in ('out', 'loggedOut')
       and m.happened_at <= moment - make_interval(days => (u."trigger" ->> 'days')::integer)
       and m.happened_at > moment - make_interval(days => (u."trigger" ->> 'days')::integer + 2)
+      -- A sequence that is on its way follows up already.
+      and not exists (select 1 from public.enrolments e where e.lead_id = m.lead_id and e.state in ('running', 'review', 'paused'))
   ) x;
   perform private.fire('taskOverdue', t.workspace_id, t.lead_id, coalesce(t.client_id, o.client_id), t.id, t.id || ':' || t.due_on, '{}', u.id)
   from public.automations u
@@ -554,11 +555,6 @@ begin
             perform private.did(r.workspace_id, 'dismissed', jsonb_build_object('title', l.title, 'score', l.score), 'automation', a.name, l.id, c.id,
               '{"stage":"fresh","from":"dismissed"}');
           end if;
-        when 'draft' then
-          if l.stage = 'fresh' and coalesce(not l.no_ai, true) and not exists (select 1 from public.drafts d where d.id = l.id and d.deleted_at is null) then
-            insert into public.approvals (workspace_id, kind, lead_id, title, automation_id, made_by)
-            values (r.workspace_id, 'draftProposal', l.id, l.title, a.id, a.name) on conflict do nothing;
-          end if;
         when 'sequence' then
           select * into q from public.sequences where id = (step ->> 'sequence')::uuid and deleted_at is null and is_on;
           if q.id is not null and address is not null and private.is_marketplace(l.id, c.id) is null
@@ -633,8 +629,8 @@ as $$
   insert into public.automations (id, workspace_id, name, built_in, is_on, "trigger", steps)
   select gen_random_uuid(), workspace, s.name, s.key, true, s.starts::jsonb, s.steps
   from (values
-    ('draftProposal', 'Draft a proposal for hot leads', '{"kind":"bandReached","band":"hot"}', '[{"id":"1","kind":"draft"}]'::jsonb),
-    ('tellHot', 'Tell me when a lead is hot', '{"kind":"bandReached","band":"hot"}', '[{"id":"1","kind":"notify","text":"{{lead.title}} is hot"}]'),
+    ('tellHot', 'Tell me when a lead is hot', '{"kind":"bandReached","band":"hot"}', '[{"id":"1","kind":"notify","text":"{{lead.title}} is hot"}]'::jsonb),
+    ('quietLead', 'Remind me when a lead goes quiet', '{"kind":"noReply","days":5}', '[{"id":"1","kind":"task","days":0,"title":"No reply about {{lead.title}}. Follow up or close it."}]'),
     ('dismissBelow', 'Dismiss leads below my line', '{"kind":"belowLine"}', '[{"id":"1","kind":"dismiss"}]'),
     ('followProposal', 'Follow up after a proposal', '{"kind":"stageChanged","to":"proposalSent"}',
       (select jsonb_build_array(jsonb_build_object('id', '1', 'kind', 'sequence', 'sequence', q.id)) from public.sequences q

@@ -2942,8 +2942,6 @@ class LongStrings extends StringsEn {
   @override
   String get seqTitle => lengthen(super.seqTitle);
   @override
-  String get seqLine => lengthen(super.seqLine);
-  @override
   String get seqText => lengthen(super.seqText);
   @override
   String seqRunning(String name) => lengthen(super.seqRunning(name));
@@ -3185,4 +3183,270 @@ class LongStrings extends StringsEn {
   String get nameTaken => lengthen(super.nameTaken);
   @override
   String mailUnsentTo(String name) => lengthen(super.mailUnsentTo(name));
+  @override
+  String get automations => lengthen(super.automations);
+  @override
+  String get automationsLine => lengthen(super.automationsLine);
+  @override
+  String get autoFollowUps => lengthen(super.autoFollowUps);
+  @override
+  String get autoActivity => lengthen(super.autoActivity);
+  @override
+  String get autoLevel => lengthen(super.autoLevel);
+  @override
+  String get levelManual => lengthen(super.levelManual);
+  @override
+  String get levelAssisted => lengthen(super.levelAssisted);
+  @override
+  String get levelAutopilot => lengthen(super.levelAutopilot);
+  @override
+  String get levelManualText => lengthen(super.levelManualText);
+  @override
+  String get levelAssistedText => lengthen(super.levelAssistedText);
+  @override
+  String get levelAutopilotText => lengthen(super.levelAutopilotText);
+  @override
+  String get autoHours => lengthen(super.autoHours);
+  @override
+  String get autoPaused => lengthen(super.autoPaused);
+  @override
+  String get autoPausedText => lengthen(super.autoPausedText);
+  @override
+  String get autoCarryOn => lengthen(super.autoCarryOn);
+  @override
+  String get autoReady => lengthen(super.autoReady);
+  @override
+  String get autoTellHot => lengthen(super.autoTellHot);
+  @override
+  String get autoTellHotText => lengthen(super.autoTellHotText);
+  @override
+  String get autoQuiet => lengthen(super.autoQuiet);
+  @override
+  String get autoQuietText => lengthen(super.autoQuietText);
+  @override
+  String get autoFollow => lengthen(super.autoFollow);
+  @override
+  String get autoFollowText => lengthen(super.autoFollowText);
+  @override
+  String get autoDismiss => lengthen(super.autoDismiss);
+  @override
+  String get autoDismissText => lengthen(super.autoDismissText);
+  @override
+  String get autoDismissOff => lengthen(super.autoDismissOff);
+  @override
+  String get autoOwn => lengthen(super.autoOwn);
+  @override
+  String get autoOwnNone => lengthen(super.autoOwnNone);
+  @override
+  String get autoNew => lengthen(super.autoNew);
+  @override
+  String get autoEdit => lengthen(super.autoEdit);
+  @override
+  String get autoBack => lengthen(super.autoBack);
+  @override
+  String get autoGone => lengthen(super.autoGone);
+  @override
+  String get autoOffWord => lengthen(super.autoOffWord);
+  @override
+  String get autoFailing => lengthen(super.autoFailing);
+  @override
+  String autoLastRun(String when) => lengthen(super.autoLastRun(when));
+  @override
+  String get autoWhen => lengthen(super.autoWhen);
+  @override
+  String get autoOnlyIf => lengthen(super.autoOnlyIf);
+  @override
+  String get autoThen => lengthen(super.autoThen);
+  @override
+  String get autoAlways => lengthen(super.autoAlways);
+  @override
+  String get autoAddCondition => lengthen(super.autoAddCondition);
+  @override
+  String get startLeadCaptured => lengthen(super.startLeadCaptured);
+  @override
+  String get startBandReached => lengthen(super.startBandReached);
+  @override
+  String get startStageChanged => lengthen(super.startStageChanged);
+  @override
+  String get startNoReply => lengthen(super.startNoReply);
+  @override
+  String get startReplied => lengthen(super.startReplied);
+  @override
+  String get startTaskOverdue => lengthen(super.startTaskOverdue);
+  @override
+  String get startEvent => lengthen(super.startEvent);
+  @override
+  String get startBand => lengthen(super.startBand);
+  @override
+  String get startStage => lengthen(super.startStage);
+  @override
+  String get startDays => lengthen(super.startDays);
+  @override
+  String get startDaysBad => lengthen(super.startDaysBad);
+  @override
+  String get condField => lengthen(super.condField);
+  @override
+  String get condDirect => lengthen(super.condDirect);
+  @override
+  String get condDirectYes => lengthen(super.condDirectYes);
+  @override
+  String get condDirectNo => lengthen(super.condDirectNo);
+  @override
+  String get condClient => lengthen(super.condClient);
+  @override
+  String get condClientNew => lengthen(super.condClientNew);
+  @override
+  String get condClientReturning => lengthen(super.condClientReturning);
+  @override
+  String get condBand => lengthen(super.condBand);
+  @override
+  String get condStage => lengthen(super.condStage);
+  @override
+  String get condTag => lengthen(super.condTag);
+  @override
+  String get condTagHelp => lengthen(super.condTagHelp);
+  @override
+  String get condEmpty => lengthen(super.condEmpty);
+  @override
+  String get doWait => lengthen(super.doWait);
+  @override
+  String get doTask => lengthen(super.doTask);
+  @override
+  String get doNotify => lengthen(super.doNotify);
+  @override
+  String get doTag => lengthen(super.doTag);
+  @override
+  String get doStage => lengthen(super.doStage);
+  @override
+  String get doSequence => lengthen(super.doSequence);
+  @override
+  String get doOnlyIf => lengthen(super.doOnlyIf);
+  @override
+  String get doNotifyText => lengthen(super.doNotifyText);
+  @override
+  String get doTagName => lengthen(super.doTagName);
+  @override
+  String get doSequenceWhich => lengthen(super.doSequenceWhich);
+  @override
+  String get doSequenceNone => lengthen(super.doSequenceNone);
+  @override
+  String get doSequenceHelp => lengthen(super.doSequenceHelp);
+  @override
+  String get autoNoSteps => lengthen(super.autoNoSteps);
+  @override
+  String get autoNotFinished => lengthen(super.autoNotFinished);
+  @override
+  String get autoOn => lengthen(super.autoOn);
+  @override
+  String get autoDelete => lengthen(super.autoDelete);
+  @override
+  String autoDeleteTitle(String name) => lengthen(super.autoDeleteTitle(name));
+  @override
+  String get autoDeleteText => lengthen(super.autoDeleteText);
+  @override
+  String autoDeleted(String name) => lengthen(super.autoDeleted(name));
+  @override
+  String get doneForYou => lengthen(super.doneForYou);
+  @override
+  String get doneNone => lengthen(super.doneNone);
+  @override
+  String get comingUp => lengthen(super.comingUp);
+  @override
+  String get comingNone => lengthen(super.comingNone);
+  @override
+  String comingEmail(String title, String name) =>
+      lengthen(super.comingEmail(title, name));
+  @override
+  String comingStep(String title, String name) =>
+      lengthen(super.comingStep(title, name));
+  @override
+  String get comingStop => lengthen(super.comingStop);
+  @override
+  String doneEmail(String title, String name) =>
+      lengthen(super.doneEmail(title, name));
+  @override
+  String doneTask(String title) => lengthen(super.doneTask(title));
+  @override
+  String doneTagged(String title, String tag) =>
+      lengthen(super.doneTagged(title, tag));
+  @override
+  String doneMoved(String title, String stage) =>
+      lengthen(super.doneMoved(title, stage));
+  @override
+  String doneDismissed(String title) => lengthen(super.doneDismissed(title));
+  @override
+  String doneAsked(String title, String name) =>
+      lengthen(super.doneAsked(title, name));
+  @override
+  String doneStarted(String title, String name) =>
+      lengthen(super.doneStarted(title, name));
+  @override
+  String doneStopped(String title, String name) =>
+      lengthen(super.doneStopped(title, name));
+  @override
+  String doneFinished(String title, String name) =>
+      lengthen(super.doneFinished(title, name));
+  @override
+  String doneFailed(String title) => lengthen(super.doneFailed(title));
+  @override
+  String doneBy(String name, String when) => lengthen(super.doneBy(name, when));
+  @override
+  String get undone => lengthen(super.undone);
+  @override
+  String get undoTooLate => lengthen(super.undoTooLate);
+  @override
+  String get notifications => lengthen(super.notifications);
+  @override
+  String notificationsUnread(int count) =>
+      lengthen(super.notificationsUnread(count));
+  @override
+  String get noticesNone => lengthen(super.noticesNone);
+  @override
+  String get noticesNoneText => lengthen(super.noticesNoneText);
+  @override
+  String get noticesRead => lengthen(super.noticesRead);
+  @override
+  String noticeReplied(String name) => lengthen(super.noticeReplied(name));
+  @override
+  String noticeApproval(String title) => lengthen(super.noticeApproval(title));
+  @override
+  String noticeBounced(String name) => lengthen(super.noticeBounced(name));
+  @override
+  String noticeAutomation(String name) =>
+      lengthen(super.noticeAutomation(name));
+  @override
+  String get noticeUnread => lengthen(super.noticeUnread);
+  @override
+  String get noticeKinds => lengthen(super.noticeKinds);
+  @override
+  String get noticeKindsText => lengthen(super.noticeKindsText);
+  @override
+  String get kindWords => lengthen(super.kindWords);
+  @override
+  String get kindReplied => lengthen(super.kindReplied);
+  @override
+  String get kindApproval => lengthen(super.kindApproval);
+  @override
+  String get kindBounced => lengthen(super.kindBounced);
+  @override
+  String get kindAutomation => lengthen(super.kindAutomation);
+  @override
+  String get moreClients => lengthen(super.moreClients);
+  @override
+  String get moreSettings => lengthen(super.moreSettings);
+  @override
+  String questionStart(String title, String name) =>
+      lengthen(super.questionStart(title, name));
+  @override
+  String get questionNo => lengthen(super.questionNo);
+  @override
+  String navApprovals(int count) => lengthen(super.navApprovals(count));
+  @override
+  String get changeAutomation => lengthen(super.changeAutomation);
+  @override
+  String get changeApproval => lengthen(super.changeApproval);
+  @override
+  String get changeNotice => lengthen(super.changeNotice);
+  @override
+  String get autoRules => lengthen(super.autoRules);
 }

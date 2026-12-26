@@ -41,6 +41,9 @@ class MyLead {
     null => null,
   };
 
+  /// The score the server knows, for automations.
+  int? get notedScore => _fields['score'] as int?;
+
   bool get isNew => stage == LeadStage.fresh;
 
   /// When it came into its stage.

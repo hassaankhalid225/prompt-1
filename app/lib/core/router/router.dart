@@ -9,6 +9,9 @@ import 'package:tapish/features/auth/presentation/auth_controller.dart';
 import 'package:tapish/features/auth/presentation/code_screen.dart';
 import 'package:tapish/features/auth/presentation/email_screens.dart';
 import 'package:tapish/features/auth/presentation/link_screens.dart';
+import 'package:tapish/features/automation/presentation/automation_editor.dart';
+import 'package:tapish/features/automation/presentation/automations_screen.dart';
+import 'package:tapish/features/automation/presentation/notices_screen.dart';
 import 'package:tapish/features/crm/presentation/clients_screen.dart';
 import 'package:tapish/features/crm/presentation/forecast_screen.dart';
 import 'package:tapish/features/crm/presentation/pipeline_screen.dart';
@@ -86,8 +89,13 @@ abstract final class Routes {
   static const emailTemplates = '/settings/templates/emails';
   static const newEmailTemplate = '/settings/templates/emails/new';
   static const mail = '/settings/email';
-  static const sequences = '/settings/follow-ups';
-  static const newSequence = '/settings/follow-ups/new';
+  static const automations = '/automations';
+  static const newAutomation = '/automations/new';
+  static const activity = '/automations/activity';
+  static const sequences = '/automations/sequences';
+  static const newSequence = '/automations/sequences/new';
+  static const notices = '/notifications';
+  static const more = '/more';
   static const snippets = '/settings/templates/snippets';
   static const newTemplate = '/settings/templates/new';
   static const newSnippet = '/settings/templates/snippets/new';
@@ -125,6 +133,10 @@ abstract final class Routes {
       path == clients ||
       path.startsWith('$clients/') ||
       path.startsWith('$myLeads/') ||
+      path == notices ||
+      path == more ||
+      path == automations ||
+      path.startsWith('$automations/') ||
       path == settings ||
       path.startsWith('$settings/') ||
       path.startsWith('/onboarding/');
@@ -143,6 +155,7 @@ abstract final class Routes {
       '$myLeads/$id/proposal${panel == null ? '' : '?panel=$panel'}';
   static String client(String id) => '$clients/$id';
   static String editClient(String id) => '$clients/$id/edit';
+  static String automation(String id) => '$automations/rule/$id';
   static String sequence(String id) => '$sequences/$id';
   static String reusableText(String id) => '$templates/text/$id';
   static String workEntry(String kind, String id) =>
@@ -388,6 +401,39 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           StatefulShellBranch(
             routes: [
+              _plain(Routes.automations, (_) => const AutomationsScreen()),
+              _plain(Routes.activity, (_) => const ActivityScreen()),
+              _plain(
+                Routes.newAutomation,
+                (_) => const AutomationEditor(),
+                onExit: mayLeave,
+              ),
+              _plain(
+                Routes.automation(':id'),
+                (state) => AutomationEditor(
+                  key: ValueKey(state.uri.path),
+                  id: state.pathParameters['id'],
+                ),
+                onExit: mayLeave,
+              ),
+              _plain(Routes.sequences, (_) => const SequencesScreen()),
+              _plain(
+                Routes.newSequence,
+                (_) => const SequenceEditor(),
+                onExit: mayLeave,
+              ),
+              _plain(
+                Routes.sequence(':id'),
+                (state) => SequenceEditor(
+                  key: ValueKey(state.uri.path),
+                  id: state.pathParameters['id'],
+                ),
+                onExit: mayLeave,
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
               _settings(Routes.settings, null),
               _settings(Routes.account, const AccountSettings()),
               _settings(Routes.security, const SecurityScreen()),
@@ -444,26 +490,17 @@ final routerProvider = Provider<GoRouter>((ref) {
                 onExit: mayLeave,
               ),
               _settings(Routes.mail, const MailSettings()),
-              _settings(Routes.sequences, const SequencesScreen()),
-              _settings(
-                Routes.newSequence,
-                const SequenceEditor(),
-                onExit: mayLeave,
-              ),
-              _settings(
-                Routes.sequence(':id'),
-                null,
-                screenOf: (state) => SequenceEditor(
-                  key: ValueKey(state.uri.path),
-                  id: state.pathParameters['id'],
-                ),
-                onExit: mayLeave,
-              ),
               _settings(Routes.scoring, const RulesScreen(), onExit: mayLeave),
               _settings(Routes.pipelineSettings, const PipelineSettings()),
               _settings(Routes.workspace, const WorkspaceScreen()),
               _settings(Routes.data, const DataScreen()),
             ],
+          ),
+          StatefulShellBranch(
+            routes: [_plain(Routes.more, (_) => const MoreScreen())],
+          ),
+          StatefulShellBranch(
+            routes: [_plain(Routes.notices, (_) => const NoticesScreen())],
           ),
         ],
       ),
@@ -487,6 +524,16 @@ GoRoute _myLeads(
   onExit: onExit,
   pageBuilder: (_, state) =>
       _page(const ValueKey('my leads'), screen(state.pathParameters['id'])),
+);
+
+GoRoute _plain(
+  String path,
+  Widget Function(GoRouterState state) screen, {
+  ExitCallback? onExit,
+}) => GoRoute(
+  path: path,
+  onExit: onExit,
+  pageBuilder: (_, state) => _page(state.pageKey, screen(state)),
 );
 
 GoRoute _clients(

@@ -11,6 +11,8 @@ import 'package:tapish/core/sync/domain/sync_server.dart';
 import 'package:tapish/features/auth/data/sample_auth.dart';
 import 'package:tapish/features/auth/domain/auth_service.dart';
 import 'package:tapish/features/auth/presentation/auth_controller.dart';
+import 'package:tapish/features/automation/data/automation.dart';
+import 'package:tapish/features/automation/data/memory_automation.dart';
 import 'package:tapish/features/demo/data/demo_providers.dart';
 import 'package:tapish/features/mail/data/mail.dart';
 import 'package:tapish/features/mail/data/memory_mail.dart';
@@ -39,6 +41,9 @@ class DemoServer {
       (SyncTable.messages, 'messages'),
       (SyncTable.enrolments, 'enrolments'),
       (SyncTable.suppressions, 'suppressions'),
+      (SyncTable.activity, 'activity'),
+      (SyncTable.notices, 'notices'),
+      (SyncTable.approvals, 'approvals'),
     ]) {
       for (final row in (file[name]! as List).cast<Map<String, Object?>>()) {
         backend.serverWrites(
@@ -52,6 +57,7 @@ class DemoServer {
   }
 
   late final mail = MemoryMail(backend, rows)..learn();
+  late final automation = MemoryAutomation(backend, rows, mail)..learn();
 
   static Future<DemoServer> load(AssetBundle files) async => DemoServer(
     jsonDecode(await files.loadString('assets/demo/workspace.json'))
@@ -182,6 +188,7 @@ class DemoServer {
     rowServerProvider.overrideWithValue(rows),
     syncServerProvider.overrideWithValue(backend.signIn(person)),
     mailServerProvider.overrideWithValue(mail),
+    automationServerProvider.overrideWithValue(automation),
     aiServerProvider.overrideWithValue(MemoryAi(backend, rows, checks: true)),
     openDatabaseProvider.overrideWithValue((_) => memoryDatabase()),
   ];

@@ -111,6 +111,7 @@ void main() {
     await press(tester, 'Continue');
 
     expect(pathOf(app), '/leads');
+    await tap(tester, find.text('More'));
     await tap(tester, find.text('Settings'));
     expect(now(app).origins, ['upwork', 'other', 'Local meetups']);
     expect(find.textContaining('Pro trial. 21 days left.'), findsOne);
@@ -145,6 +146,7 @@ void main() {
     expect(pathOf(later), '/onboarding/rates');
     await press(tester, 'Skip setup');
     expect(pathOf(later), '/leads');
+    await tap(tester, find.text('More'));
     await tap(tester, find.text('Settings'));
     await press(tester, 'Finish setting up');
     expect(pathOf(later), '/onboarding/skills');
