@@ -1,5 +1,4 @@
 // Runs the real app, with its real files and storage, on a device.
-import 'package:flutter/widgets.dart' show Scrollable;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:tapish/features/my_leads/presentation/my_leads_screen.dart';
@@ -20,7 +19,7 @@ void main() {
     await app.main();
     await waitFor(find.text('Try with sample data'));
     await tester.tap(find.text('Try with sample data'));
-    await waitFor(find.text('3 things need you today.'));
+    await waitFor(find.text('4 things need you today.'));
 
     await tester.tap(find.text('Leads').hitTestable());
     await waitFor(find.byType(LeadRow));
@@ -33,13 +32,10 @@ void main() {
     await waitFor(
       find.text('React dashboard rebuild for an energy company').hitTestable(),
     );
-    // The last stage is below the fold on a phone.
-    final won = find.text('Marketplace MVP for a US startup').hitTestable();
-    await tester.scrollUntilVisible(
-      won,
-      200,
-      scrollable: find.byType(Scrollable).hitTestable().first,
+    // A phone shows one stage at a time.
+    await tester.tap(find.textContaining('Proposal sent').hitTestable().first);
+    await waitFor(
+      find.text('Inventory app, after a discovery call').hitTestable(),
     );
-    expect(won, findsOne);
   });
 }

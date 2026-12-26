@@ -973,8 +973,9 @@ begin
   return private.plan_sequence(workspace, sequence, lead, client, lower(btrim(address)), person, auth.uid(), changes, now()) - 'steps';
 end $$;
 
-create function public.start_sequence(workspace uuid, sequence uuid, lead uuid, client uuid, address text, person text, changes jsonb default '{}')
-returns jsonb
+-- Starts it for a person, or for an automation whose sequence was approved.
+create function private.begin_sequence(workspace uuid, sequence uuid, lead uuid, client uuid, address text, person text, sender uuid,
+  changes jsonb, moment timestamptz) returns jsonb
 language plpgsql security definer set search_path = ''
 as $$
 declare
@@ -982,21 +983,29 @@ declare
   s public.sequences;
   made uuid;
 begin
-  if not private.can_edit(workspace) then
-    raise exception 'no_permission' using errcode = 'insufficient_privilege';
-  end if;
   perform pg_advisory_xact_lock(hashtextextended('mail:' || workspace, 0));
-  plan := private.plan_sequence(workspace, sequence, lead, client, lower(btrim(address)), person, auth.uid(), changes, now());
+  plan := private.plan_sequence(workspace, sequence, lead, client, lower(btrim(address)), person, sender, changes, moment);
   if plan ? 'refused' then return plan; end if;
   perform private.stop_record(lead, client, 'moved');
   select * into s from public.sequences where id = sequence;
   insert into public.enrolments (workspace_id, sequence_id, name, lead_id, client_id, email, person, sender_id, steps, base_day, time_zone, send_at)
-  values (workspace, sequence, s.name, lead, client, lower(btrim(address)), person, auth.uid(), plan -> 'steps',
-    (now() at time zone (plan ->> 'zone'))::date, plan ->> 'zone', s.send_at)
+  values (workspace, sequence, s.name, lead, client, lower(btrim(address)), person, sender, plan -> 'steps',
+    (moment at time zone (plan ->> 'zone'))::date, plan ->> 'zone', s.send_at)
   returning id into made;
   -- Eight seconds in which "Undo" leaves nothing behind.
-  perform private.after_step(made, -1, null, null, now() + interval '8 seconds');
+  perform private.after_step(made, -1, null, null, moment + interval '8 seconds');
   return jsonb_build_object('ok', true, 'id', made);
+end $$;
+
+create function public.start_sequence(workspace uuid, sequence uuid, lead uuid, client uuid, address text, person text, changes jsonb default '{}')
+returns jsonb
+language plpgsql security definer set search_path = ''
+as $$
+begin
+  if not private.can_edit(workspace) then
+    raise exception 'no_permission' using errcode = 'insufficient_privilege';
+  end if;
+  return private.begin_sequence(workspace, sequence, lead, client, address, person, auth.uid(), changes, now());
 end $$;
 
 create function public.change_enrolment(enrolment uuid, action text) returns boolean
@@ -1495,7 +1504,8 @@ revoke execute on function private.is_reserved(text), private.start_mail(uuid), 
   private.blocked_for(uuid, text), private.look_at(uuid, uuid, uuid, text, date, timestamptz), private.sent_on(uuid, date, boolean, boolean),
   private.stop_enrolments(uuid[], text), private.stop_person(uuid, text, text), private.stop_record(uuid, uuid, text),
   private.after_step(uuid, integer, text, uuid, timestamptz), private.run_sequences(timestamptz), private.suppress(uuid, text, text),
-  private.plan_sequence(uuid, uuid, uuid, uuid, text, text, uuid, jsonb, timestamptz), private.wake_mail(), private.add_mail_starters(uuid),
+  private.plan_sequence(uuid, uuid, uuid, uuid, text, text, uuid, jsonb, timestamptz),
+  private.begin_sequence(uuid, uuid, uuid, uuid, text, text, uuid, jsonb, timestamptz), private.wake_mail(), private.add_mail_starters(uuid),
   private.sender_name(uuid, uuid), private.zone_of(uuid, uuid), private.is_marketplace(uuid, uuid), private.day_limit(uuid, timestamptz)
   from authenticated;
 grant execute on function private.good_steps(jsonb), private.is_synced(text) to authenticated, service_role;
