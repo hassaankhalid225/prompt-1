@@ -90,6 +90,7 @@ select test.is((select kind from public.approvals where state = 'waiting'), 'con
 
 -- The contract -------------------------------------------------------------------------------------
 select test.made('contract') as c \gset
+select test.is((select (content #>> '{items,1,name}') || coalesce(content #>> '{items,1,optional}', '') from public.papers where id = :'c'), 'Care', 'with the option that was taken as a part of it');
 select test.is(test.send(:'c', 144000) ->> 'refused', 'noText', 'a contract without a text is not sent');
 update public.papers set content = content || '{"sections":[{"id":"1","title":"Services","body":"The work."}]}' where id = :'c';
 select test.is(test.send(:'c', 144000, '{"signature":{"name":"Ana Reyes","typed":"Ana Reyes"}}') ->> 'number', 'C-0001', 'we sign and send it');

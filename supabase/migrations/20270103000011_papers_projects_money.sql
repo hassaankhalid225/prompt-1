@@ -950,15 +950,23 @@ begin
   return made;
 end $$;
 
+-- What was agreed: the options that were taken, as normal items.
+create function private.chosen(content jsonb) returns jsonb
+language sql immutable set search_path = ''
+as $$
+  select coalesce(jsonb_agg(i - 'optional' - 'picked' order by n), '[]') from jsonb_array_elements(coalesce(content -> 'items', '[]')) with ordinality x (i, n)
+  where not coalesce((i ->> 'optional')::boolean, false) or coalesce((i ->> 'picked')::boolean, false)
+$$;
+
 -- The first invoice: the deposit, or everything.
 create function private.first_invoice(p public.papers) returns jsonb
 language sql stable security definer set search_path = ''
 as $$
   select jsonb_strip_nulls(jsonb_build_object(
     'items', case when (p.totals ->> 'deposit')::bigint > 0
-      then jsonb_build_array(jsonb_build_object('id', 'deposit', 'name', 'Deposit for ' || p.title, 'qty', 1000, 'price', (p.totals ->> 'deposit')::bigint))
-      else (select coalesce(jsonb_agg(i - 'optional' - 'picked' order by n), '[]') from jsonb_array_elements(coalesce(p.content -> 'items', '[]')) with ordinality x (i, n)
-        where not coalesce((i ->> 'optional')::boolean, false) or coalesce((i ->> 'picked')::boolean, false)) end,
+      then jsonb_build_array(jsonb_build_object('id', 'deposit', 'name', 'Deposit for ' || p.title,
+        'details', case when jsonb_array_length(p.totals -> 'taxes') > 0 then 'A part of the agreed ' || private.write_money(p.total_minor, p.currency, (select w.number_style from public.workspaces w where w.id = p.workspace_id)) || ', taxes included' end, 'qty', 1000, 'price', (p.totals ->> 'deposit')::bigint))
+      else private.chosen(p.content) end,
     'discount', case when (p.totals ->> 'deposit')::bigint = 0 then p.content -> 'discount' end,
     'taxes', case when (p.totals ->> 'deposit')::bigint = 0 then p.content -> 'taxes' end,
     'is_deposit', (p.totals ->> 'deposit')::bigint > 0,
@@ -1001,8 +1009,8 @@ begin
   if (select a.level from public.autopilot a where a.workspace_id = p.workspace_id) = 'manual' then return; end if;
   if next = 'contract' then
     -- The clauses are put in by the app when the draft is opened, if the workspace has none of its own.
-    perform private.prepare(p, 'contract', (p.content - 'sections' - 'next') || jsonb_build_object('sections', coalesce((select s.clauses from public.paper_settings s where s.workspace_id = p.workspace_id), '[]'),
-      'scope', p.content -> 'sections'), p.title, null, moment);
+    perform private.prepare(p, 'contract', (p.content - 'sections' - 'next' - 'terms' - 'notes') || jsonb_build_object('sections', coalesce((select s.clauses from public.paper_settings s where s.workspace_id = p.workspace_id), '[]'),
+      'scope', p.content -> 'sections', 'items', private.chosen(p.content)), p.title, null, moment);
   elsif next = 'invoice' then
     perform private.start_work(p, moment);
   end if;

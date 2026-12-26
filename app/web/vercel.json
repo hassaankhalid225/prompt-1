@@ -4,6 +4,7 @@
   "rewrites": [
     { "source": "/stop/:key", "destination": "/stop.html" },
     { "source": "/b/:path*", "destination": "/book.html" },
+    { "source": "/(p|c|i|portal)/:key", "destination": "/paper.html" },
     { "source": "/((?!.*\\.).*)", "destination": "/index.html" }
   ],
   "headers": [
