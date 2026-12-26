@@ -130,7 +130,12 @@ Run from `/app` (setup of a fresh machine: `tool/cloud_setup.sh`). Details: `app
   local Supabase (how to start it is at the top of the file).
 - `node supabase/e2e/plan.js` buys, changes and cancels a plan the same way, with test payments
   (`BILLING_SIMULATED=true` in `supabase/functions/.env`). `node supabase/e2e/team.js` lets two
-  people work in one workspace. The walks share `walk.js`.
+  people work in one workspace. `node supabase/e2e/staff.js` opens the staff panel (it empties the
+  staff list of the local database first). The walks share `walk.js`.
+- The staff panel is `app/web/admin.html` with `app/web/public/admin.js`. The first person is added
+  in the SQL editor: `select private.first_staff('address', 'Name');`, then they sign in at `/admin`
+  within 48 hours. The address must have no workspace.
+- `supabase/functions/_shared/problem.ts` reports unexpected errors of the functions to the panel.
 - The billing function is `supabase/functions/billing` (same Deno commands). Its messages go to
   `public.apply_billing` in one shape. The payment page is `app/web/pay.html`.
 - `ai_evals/`: the evaluation set of drafting and reading. Its README says how to run it with a key.

@@ -14,8 +14,8 @@ Read this file and `CLAUDE.md` at the start of every session, then continue from
 | 3 | Lead capture, inbox, scoring, proposal studio | Done; gate passed 2026-12-26 |
 | 4 | CRM, follow-ups, automation, calendar, email | Done; gate passed 2026-12-26 |
 | 5 | Contracts, projects, invoices, client portal | Done; gate passed 2026-12-26 |
-| 6 | Subscriptions, teams, analytics, assistant, admin | In progress |
-| 7 | Remaining integrations, accessibility, performance, security | Not started |
+| 6 | Subscriptions, teams, analytics, assistant, admin | Done; gate passed 2026-12-26 |
+| 7 | Remaining integrations, accessibility, performance, security | In progress |
 | 8 | Landing page, store assets, deployment, handover | Not started |
 
 ## Owner's change of direction (2026-12-24)
@@ -97,6 +97,16 @@ adds a payment link), invoices in the law of any country, the contract texts by 
 Supabase project, iOS, a real phone, a screen reader on the public pages. The journey script is run
 by hand, not by CI.
 
+Phase 6 gate: on a local Supabase, with test payments, four walks passed in a browser one after
+the other: `journey.js` (new account to paid invoice), `team.js` (two people in one workspace),
+`plan.js` (buy, change, cancel and take up a plan again) and `staff.js` (help, support access,
+features, suspension). All SQL files, 17 sync tests, 399 app tests and the tests of the four
+functions pass; web and Android (debug) build. "Works in test mode" means our own stand-in for
+the payment service: **no real sandbox of Paddle, Polar or RevenueCat was reached**, because
+there is no account. On mobile the paid state and the plan pages are tested with widget tests
+and the simulated store only. Not tested: a real AI answer, a real email, a hosted Supabase
+project, iOS, a real phone.
+
 1. Phase 6. Gate: "Paid access works on web and mobile in test mode". Modules: `docs/prd/`
    01 (plans, teams) and 06 (analytics, assistant, admin).
 
@@ -119,7 +129,13 @@ by hand, not by CI.
      that wait for a yes, history, ratings. Checked: SQL, Deno, app and `test_server` tests, and
      `journey.js` on the local Supabase with the sample assistant. **Not tested: an answer from
      the real AI**, because there is no key.
-   - Next: 6e admin.
+   - 6e, admin: done (migrations 18 and 19, `app/web/admin.html`, `lib/features/support`,
+     decisions 198 to 207). The staff panel with 14 places, help and answers in the app, support
+     access, audit log, feature switches, error reports of the app and the functions, "Report
+     this" on the public pages. Checked with two browsers on the local Supabase
+     (`supabase/e2e/staff.js`): both steps of signing in, every page, a limit, a message and its
+     answer, access asked, given and ended, a feature switched off, a workspace suspended and
+     restored. Its emails were only written to the queue. Not looked at on a phone.
 
 2. Phase 2, for reference:
    - Migration 1: accounts, workspaces, roles, trial, onboarding, goals, profile, history.
@@ -168,7 +184,7 @@ by hand, not by CI.
      scheduled there; that it removes after 30 days is checked in the database tests only.
      On a phone the export opens the share sheet; that has not been tried.
 
-Live demo: https://tapish-one.vercel.app (decision 86), put there by hand with
+Live demo, updated after the Phase 6 gate: https://tapish-one.vercel.app (decision 86), put there by hand with
 `app/tool/deploy_web.sh`; a push does not update it. Checked in Chromium on a phone and a
 desktop size. It has sample data only: no sign-in and no sync.
 

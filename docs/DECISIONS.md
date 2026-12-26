@@ -201,3 +201,13 @@ One line per decision, newest at the bottom. Format: date, decision, reason.
 | 195 | 2026-12-26 | A proposed automation has no "Edit" on its card: it is created switched off and changed in the builder | The builder already has every check |
 | 196 | 2026-12-26 | A waiting change is listed in Today for the person who asked, and opens its conversation | The conversation shows the whole card with its reason |
 | 197 | 2026-12-26 | Deleted conversations are blanked on the server after an hour | Time for "Undo", and well inside the 24 hours of the PRD |
+| 198 | 2026-12-26 | Staff sign in with a code by email and an authenticator app, without a password; a lost app is reset by another Super admin | Nothing to leak or guess, and no reset by email that would skip the second step |
+| 199 | 2026-12-26 | The staff panel is a light web page (`/admin`) outside the Flutter app, on two server functions (`staff_read`, `staff_change`) | Customers never load staff code, and there is one gate to check |
+| 200 | 2026-12-26 | Support view shows records as plain lists and fields, only while the owner allows it, and the owner sees every look | Enough to answer a question, and no way to change or send anything |
+| 201 | 2026-12-26 | A suspended workspace can be read, exported and deleted; nothing can be changed, sent or shown in public | The data stays the customer's |
+| 202 | 2026-12-26 | Only three parts can be switched off: assistant, weekly summary, purchases | A switch that nobody needs is one more thing to test |
+| 203 | 2026-12-26 | Messages to support are written in the app and answered there and by email; replies by email are not read in | It works before a mail domain exists, and the conversation is in one place |
+| 204 | 2026-12-26 | Not in the panel: refunds, editing jobs, a mark for test workspaces, suggested answers | Refunds belong to the payment service; suggested answers need the help articles of Phase 7 |
+| 205 | 2026-12-26 | Errors are reported to our own database with kind, place, version and screen only, and the demo reports nothing | No outside service, and no words of a customer leave the device |
+| 206 | 2026-12-26 | The audit log records every workspace and shows on the Team plan; it has no device or IP address and no refused changes | A change of plan shows the last 90 days at once; the server does not know the device for sure |
+| 207 | 2026-12-26 | The list of addresses that nobody may write to keeps a fingerprint and the first letter only | The list itself must not be a list of addresses worth stealing |
