@@ -12,8 +12,8 @@ Read this file and `CLAUDE.md` at the start of every session, then continue from
 | 1 | Repository, CI, architecture, design system, app shell, Demo Mode | Done; gate passed 2026-12-25 |
 | 2 | Auth, workspaces, onboarding, database, offline sync | Done; gate passed 2026-12-26 |
 | 3 | Lead capture, inbox, scoring, proposal studio | Done; gate passed 2026-12-26 |
-| 4 | CRM, follow-ups, automation, calendar, email | In progress |
-| 5 | Contracts, projects, invoices, client portal | Not started |
+| 4 | CRM, follow-ups, automation, calendar, email | Done; gate passed 2026-12-26 |
+| 5 | Contracts, projects, invoices, client portal | In progress |
 | 6 | Subscriptions, teams, analytics, assistant, admin | Not started |
 | 7 | Remaining integrations, accessibility, performance, security | Not started |
 | 8 | Landing page, store assets, deployment, handover | Not started |
@@ -77,16 +77,22 @@ emulator). A pasted job becomes a scored lead and a draft; without an AI key the
 labelled sample. Not tested: real AI answers (no key), a hosted Supabase project, iOS, a real
 phone.
 
-1. Phase 4, in four parts. Gate: "A sequence runs end to end and stops on reply".
-   - 4a CRM: built. Migration 7 (clients, contacts, tasks), Today, tasks with series and one
-     next step for each lead, the pipeline with forecast, won and lost with Undo, snooze,
-     clients with people, notes and history, pipeline settings. The demo is now the real app
-     with a server in memory (decision 123). Tested: rules, screens in the demo, sync on the
-     memory server and on the real database functions, access tests. Not tested: these
-     screens in a browser against a Supabase project.
-   - 4b Email and sequences: next (`docs/prd/`, module of follow-ups and inbox).
-   - 4c Approvals, Activity, Autopilot settings, drafts for hot leads, automations.
-   - 4d Calendar and booking page.
+Phase 4 gate: `supabase/e2e/sequence.ts` ran on a local Supabase: a person signs up, starts a
+sequence of three emails and approves the first; the second goes by itself; a signed reply
+arrives and the third never goes. The mail service in it is a stand-in, and days pass by moving
+the time of the next step. 294 app tests, the sync and free-time tests against the real database
+functions, the access tests and the mail function's tests pass; web and Android (debug) build.
+Not tested: a real email (no Resend key or domain), the Cloudflare worker that takes replies in,
+these screens in a browser against a Supabase project (the public pages were), a hosted
+Supabase project, iOS, a real phone, a screen reader on the public pages.
+
+1. Phase 5. Gate: "Full journey from lead to paid invoice works". Modules:
+   `docs/prd/03_proposals_contracts.md` and `docs/prd/05_projects_time_invoices_portal.md`.
+   - 5a Business details, items with prices, proposals as documents, contracts, the client's
+     page, signing with a record.
+   - 5b Projects, tasks, time.
+   - 5c Invoices, payments, reminders, PDF.
+   - 5d Client portal.
 
 2. Phase 2, for reference:
    - Migration 1: accounts, workspaces, roles, trial, onboarding, goals, profile, history.

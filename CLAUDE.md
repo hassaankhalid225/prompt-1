@@ -91,7 +91,8 @@ Run from `/app` (setup of a fresh machine: `tool/cloud_setup.sh`). Details: `app
 - Generated, never edited by hand: `tokens.g.dart` and `icons.g.dart`
   (`dart run tool/generate_design.dart`), `lib/l10n/gen` (`flutter gen-l10n`),
   `currencies.g.dart` and `regions.g.dart` (`npm install && npm run build` in `tool/regions`),
-  `long_strings.g.dart` (`dart run tool/generate_long_text.dart`), `local_store.g.dart`
+  `long_strings.g.dart` (`dart run tool/generate_long_text.dart`), `zone_links.g.dart`
+  (`dart run tool/generate_zone_links.dart`), `local_store.g.dart`
   (`dart run build_runner build`), launcher icons
   (`node tool/render_icons.js`). CI fails when the Dart ones are out of date.
 - CI (`.github/workflows/app.yml`): checks and tests, web build, Android build plus a run on
@@ -117,6 +118,9 @@ Run from `/app` (setup of a fresh machine: `tool/cloud_setup.sh`). Details: `app
   After a wanted change of the sample drafter: `UPDATE_CASES=1 deno test --allow-read
   --allow-write --allow-env tests/sample_test.ts`; the app has the same drafter in
   `features/studio/domain/sample_drafter.dart` and is tested with the same cases.
+- The mail function is `supabase/functions/mail` (same Deno commands). `deno run -A
+  supabase/e2e/sequence.ts` proves a sequence from start to reply on the running local Supabase.
+- Public pages without Flutter: `app/web/book.html`, `stop.html` and `app/web/public/`.
 - `ai_evals/`: the evaluation set of drafting and reading. Its README says how to run it with a key.
 
 Rules in the code, checked by tests:

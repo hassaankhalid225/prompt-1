@@ -135,3 +135,26 @@ One line per decision, newest at the bottom. Format: date, decision, reason.
 | 129 | 2026-12-26 | Days in a stage are whole periods of 24 hours | A lead moved last night is not one day old in the morning |
 | 130 | 2026-12-26 | Not built in the CRM, and not visible: own stages, list view of the pipeline, saved views, bulk actions, merging doubles, files, custom repeat intervals, reminders of tasks (they come with notifications) | Each needs more than it gives a person who works alone; the warning about a double is there |
 | 131 | 2026-12-26 | A workspace adds up to 15 lost reasons of its own to the 8 built-in ones | Enough to learn from, short enough to choose from |
+| 132 | 2026-12-26 | Emails are plain text without CC, attachments or rich text for now | The first use is a short personal email; less can go wrong |
+| 133 | 2026-12-26 | Emails are sent from an address of the workspace on our domain, with replies to a private address; the address name is generated and cannot be changed. The person's own address is the one they sign in with | No mailbox password is asked for, and nobody can pretend to be a known company |
+| 134 | 2026-12-26 | The postal address and business name in an email come from the workspace details, and without an address no email goes to a stranger | Anti-spam law asks for it |
+| 135 | 2026-12-26 | An enrolment keeps its own copy of the steps, and a change for one person only alters words | Nothing is ever sent that the person did not see when they pressed "Start" |
+| 136 | 2026-12-26 | No sequence and no email for a lead from a marketplace | Their rules; it gets people banned |
+| 137 | 2026-12-26 | Emails and automations are decided in the database; the mail function only hands over and takes in | One place for the rules, and it is tested with plain SQL |
+| 138 | 2026-12-26 | Resend sends; a small Cloudflare worker takes replies in | Both have a free start; both sit behind an interface with a fake |
+| 139 | 2026-12-26 | What a person asked for (unsubscribe, complaint, "stop") cannot be removed from the do-not-email list | It is their choice, not the user's |
+| 140 | 2026-12-26 | The stop page and the booking page are small static pages without Flutter | A stranger opens them on any phone; they are some kilobytes instead of megabytes |
+| 141 | 2026-12-26 | The actions of an automation start no other automation | No loops |
+| 142 | 2026-12-26 | Autopilot starts a sequence by itself only when its exact words were approved before. Hot leads get no AI draft by themselves yet | The limits of decision 40; an unasked AI draft costs money |
+| 143 | 2026-12-26 | Notifications are inside the app until Phase 7 | Push and email need services of their own |
+| 144 | 2026-12-26 | Built-in automations have a switch only; the builder has no test run and no run history | Activity shows what happened |
+| 145 | 2026-12-26 | Under a width of 1200 the navigation gets "More"; follow-ups live under Automations | Five places fit a phone |
+| 146 | 2026-12-26 | A booking page is one row with its meeting types and hours as checked JSON | They are always read and saved together |
+| 147 | 2026-12-26 | The public pages call a few database functions with the publishable key; four functions are open to signed-out visitors | No server of our own in between; every one is limited and tested |
+| 148 | 2026-12-26 | Without a mail service a booking is confirmed on the screen only, and the app says so | Nothing pretends that an email went |
+| 149 | 2026-12-26 | No puzzle for visitors yet: a hidden field and ten tries an hour for each network | Add one when abuse shows up |
+| 150 | 2026-12-26 | The private calendar address and Google Calendar wait for Phase 7. A booking page has no photo or logo yet | They belong to the integrations and to branding |
+| 151 | 2026-12-26 | The app works out the free times itself for the demo, and a test compares it with the database on made-up pages | Two calculations of one rule drift apart without a test |
+| 152 | 2026-12-26 | The small time zone data is used with a generated list of links for the names it leaves out (`tool/generate_zone_links.dart`) | The complete data is 1.9 MB; the small one lacks names such as Europe/Amsterdam |
+| 153 | 2026-12-26 | The week view has 24 hours on every day, also when clocks change; the calendar shows only the next step of a follow-up; the task of a booking is shown as the booking | Simple to read; the later steps may never happen |
+| 154 | 2026-12-26 | "Mine" and "Everyone" in the calendar wait for teams (Phase 6) | Nobody can invite a teammate yet |
