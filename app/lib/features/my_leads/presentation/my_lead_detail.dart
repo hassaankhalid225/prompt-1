@@ -32,6 +32,8 @@ import 'package:tapish/features/papers/presentation/papers_screen.dart';
 import 'package:tapish/features/scoring/data/scores.dart';
 import 'package:tapish/features/scoring/presentation/score_words.dart';
 import 'package:tapish/features/studio/presentation/read_with_ai.dart';
+import 'package:tapish/features/support/data/my_support.dart';
+import 'package:tapish/features/support/domain/support.dart';
 import 'package:tapish/features/sync/presentation/conflicts.dart';
 import 'package:tapish/features/team/data/my_team.dart';
 import 'package:tapish/features/team/presentation/assigned.dart';
@@ -202,11 +204,13 @@ class MyLeadDetail extends ConsumerWidget {
                     onPressed: onBack,
                   ),
                 const Spacer(),
-                TapishIconButton(
-                  icon: TapishIcons.assistant,
-                  label: s.astAsk,
-                  onPressed: () => context.go(Routes.askAbout('lead', lead.id)),
-                ),
+                if (ref.watch(featureProvider(Feature.assistant)))
+                  TapishIconButton(
+                    icon: TapishIcons.assistant,
+                    label: s.astAsk,
+                    onPressed: () =>
+                        context.go(Routes.askAbout('lead', lead.id)),
+                  ),
                 TapishIconButton(
                   icon: TapishIcons.edit,
                   label: s.editLead,

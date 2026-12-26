@@ -9,6 +9,7 @@ import 'package:tapish/features/auth/domain/auth_rules.dart';
 import 'package:tapish/features/auth/domain/auth_service.dart';
 import 'package:tapish/features/auth/presentation/auth_controller.dart';
 import 'package:tapish/features/auth/presentation/auth_parts.dart';
+import 'package:tapish/features/support/data/my_support.dart';
 import 'package:tapish/features/sync/data/device_holder.dart';
 import 'package:tapish/features/sync/presentation/left_behind.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
@@ -240,6 +241,8 @@ class _EmailScreenState extends ConsumerState<EmailScreen> {
             s.newHere: () =>
                 context.go(Routes.withNext(Routes.createAccount, next)),
             s.trySample: () => context.go(Routes.today),
+            if (ref.watch(supportServerProvider) != null)
+              s.helpAsk: () => context.go(Routes.contact),
           },
           EmailTask.resetPassword => {
             s.backToSignIn: () => context.go(Routes.signIn),

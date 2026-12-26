@@ -1,3 +1,4 @@
+import { caller, note } from "../_shared/problem.ts";
 import { type About, Assistant, type AssistantEvent } from "./assistant.ts";
 import { ClaudeProvider } from "./claude.ts";
 import { NotSignedIn, RestDatabase } from "./database.ts";
@@ -12,6 +13,7 @@ const keyOf = (dictionary: string, single: string) => {
   const keys = env(dictionary);
   return (keys ? (JSON.parse(keys) as Record<string, string>).default : undefined) ?? env(single) ?? "";
 };
+const tell = caller(env("SUPABASE_URL") ?? "", keyOf("SUPABASE_SECRET_KEYS", "SUPABASE_SERVICE_ROLE_KEY"));
 type Effort = "low" | "medium" | "high";
 
 const key = env("ANTHROPIC_API_KEY");
@@ -68,10 +70,10 @@ function stream(work: (send: (event: Event | AssistantEvent) => void) => Promise
   const put = (text: string) => void writer.write(encoder.encode(text)).catch(() => {});
   const alive = setInterval(() => put(": alive\n\n"), 10_000);
   const done = work((event) => put(`data: ${JSON.stringify(event)}\n\n`))
-    .catch((error) => {
+    .catch(async (error) => {
       if (error instanceof NotSignedIn) return put('data: {"event":"failed","reason":"not_signed_in"}\n\n');
-      console.error(error instanceof Error ? error.message : "error");
       put('data: {"event":"failed","reason":"error"}\n\n');
+      await note(error, "ai", tell);
     })
     .finally(() => {
       clearInterval(alive);
@@ -143,7 +145,7 @@ Deno.serve(async (request) => {
     }
   } catch (error) {
     if (error instanceof NotSignedIn) return json({ error: "not_signed_in" }, 401);
-    console.error(error instanceof Error ? error.message : "error");
+    await note(error, "ai", tell);
     return json({ error: "server" }, 500);
   }
 });

@@ -1,3 +1,4 @@
+import { note } from "../_shared/problem.ts";
 import { Paddle } from "./paddle.ts";
 import { answer, type Call, NotAllowed } from "./service.ts";
 import { Simulated } from "./simulated.ts";
@@ -60,7 +61,7 @@ Deno.serve(async (request) => {
   try {
     return await answer(request, call, settings);
   } catch (error) {
-    console.error(error instanceof Error ? error.message : "error");
+    await note(error, "billing", call);
     return Response.json({ error: "server" }, {
       status: 500,
       headers: { "access-control-allow-origin": "*" },

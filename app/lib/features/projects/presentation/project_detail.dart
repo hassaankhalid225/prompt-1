@@ -24,6 +24,8 @@ import 'package:tapish/features/projects/domain/project.dart';
 import 'package:tapish/features/projects/presentation/project_form.dart';
 import 'package:tapish/features/projects/presentation/projects_screen.dart';
 import 'package:tapish/features/projects/presentation/time_parts.dart';
+import 'package:tapish/features/support/data/my_support.dart';
+import 'package:tapish/features/support/domain/support.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
 
 /// PROJ-02: the work, its parts, its time and its money.
@@ -91,11 +93,12 @@ class ProjectDetail extends ConsumerWidget {
       title: p.name,
       back: Routes.projects,
       actions: [
-        TapishIconButton(
-          icon: TapishIcons.assistant,
-          label: s.astAsk,
-          onPressed: () => context.go(Routes.askAbout('project', p.id)),
-        ),
+        if (ref.watch(featureProvider(Feature.assistant)))
+          TapishIconButton(
+            icon: TapishIcons.assistant,
+            label: s.astAsk,
+            onPressed: () => context.go(Routes.askAbout('project', p.id)),
+          ),
         TapishIconButton(
           icon: TapishIcons.edit,
           label: s.changeProjectTitle,

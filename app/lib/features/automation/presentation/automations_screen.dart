@@ -19,6 +19,8 @@ import 'package:tapish/features/mail/domain/mail.dart';
 import 'package:tapish/features/onboarding/presentation/about_you_screen.dart';
 import 'package:tapish/features/settings/presentation/settings_page.dart';
 import 'package:tapish/features/shell/presentation/screen_header.dart';
+import 'package:tapish/features/support/data/my_support.dart';
+import 'package:tapish/features/support/domain/support.dart';
 import 'package:tapish/features/workspace/presentation/workspace_controller.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
 
@@ -327,12 +329,13 @@ class ActivityScreen extends ConsumerWidget {
                       ],
                     ),
                   ),
-                  TapishIconButton(
-                    icon: TapishIcons.assistant,
-                    label: s.astAskWhy,
-                    onPressed: () =>
-                        context.go(Routes.askAbout('activity', item.id)),
-                  ),
+                  if (ref.watch(featureProvider(Feature.assistant)))
+                    TapishIconButton(
+                      icon: TapishIcons.assistant,
+                      label: s.astAskWhy,
+                      onPressed: () =>
+                          context.go(Routes.askAbout('activity', item.id)),
+                    ),
                   if (item.canUndo)
                     TapishButton(
                       label: s.undo,

@@ -30,6 +30,8 @@ import 'package:tapish/features/papers/presentation/send_paper.dart';
 import 'package:tapish/features/projects/data/projects.dart';
 import 'package:tapish/features/projects/domain/project.dart';
 import 'package:tapish/features/settings/presentation/data_screen.dart';
+import 'package:tapish/features/support/data/my_support.dart';
+import 'package:tapish/features/support/domain/support.dart';
 import 'package:tapish/features/sync/presentation/device.dart';
 import 'package:tapish/features/workspace/presentation/workspace_controller.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
@@ -353,11 +355,12 @@ class _PaperDetailState extends ConsumerState<PaperDetail> {
       title: p.title.isEmpty ? paperName(s, p) : p.title,
       back: Routes.papers(p.kind),
       actions: [
-        TapishIconButton(
-          icon: TapishIcons.assistant,
-          label: s.astAsk,
-          onPressed: () => context.go(Routes.askAbout('paper', p.id)),
-        ),
+        if (ref.watch(featureProvider(Feature.assistant)))
+          TapishIconButton(
+            icon: TapishIcons.assistant,
+            label: s.astAsk,
+            onPressed: () => context.go(Routes.askAbout('paper', p.id)),
+          ),
         TapishIconButton(
           icon: TapishIcons.more,
           label: s.moreFor(paperName(s, p)),

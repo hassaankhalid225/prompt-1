@@ -18,6 +18,8 @@ import 'package:tapish/features/papers/data/papers.dart';
 import 'package:tapish/features/papers/domain/paper.dart';
 import 'package:tapish/features/settings/presentation/settings_page.dart';
 import 'package:tapish/features/shell/presentation/screen_header.dart';
+import 'package:tapish/features/support/data/my_support.dart';
+import 'package:tapish/features/support/domain/support.dart';
 import 'package:tapish/features/workspace/presentation/workspace_controller.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
 
@@ -79,6 +81,13 @@ class NoticesScreen extends ConsumerWidget {
             ? Routes.paper(paper)
             : notice.kind == 'plan'
             ? Routes.billing
+            : notice.kind == 'support'
+            ? switch (notice.words.split(':').first) {
+                'answered' => Routes.help,
+                'asked' || 'ended' => Routes.supportAccess,
+                'exported' => Routes.auditLog,
+                _ => Routes.settings,
+              }
             : notice.kind == 'approval'
             ? Routes.today
             : notice.kind == 'team' && notice.words.startsWith('task:')
@@ -194,11 +203,11 @@ class NoticesScreen extends ConsumerWidget {
 }
 
 /// SHELL-02: the places that have no room in the bar of a phone.
-class MoreScreen extends StatelessWidget {
+class MoreScreen extends ConsumerWidget {
   const MoreScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final s = Strings.of(context);
     return ListView(
       padding: EdgeInsets.only(
@@ -241,12 +250,14 @@ class MoreScreen extends StatelessWidget {
           ),
           (s.settings, s.moreSettings, TapishIcons.settings, Routes.settings),
         ])
-          MenuRow(
-            label: name,
-            detail: line,
-            icon: icon,
-            onPressed: () => context.go(path),
-          ),
+          if (path != Routes.assistant ||
+              ref.watch(featureProvider(Feature.assistant)))
+            MenuRow(
+              label: name,
+              detail: line,
+              icon: icon,
+              onPressed: () => context.go(path),
+            ),
       ],
     );
   }

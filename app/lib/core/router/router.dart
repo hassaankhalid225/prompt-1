@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tapish/core/design/components/unsaved.dart';
 import 'package:tapish/core/design/theme.dart';
+import 'package:tapish/core/errors/error_reporter.dart';
 import 'package:tapish/features/analytics/domain/view.dart';
 import 'package:tapish/features/analytics/presentation/analytics_screen.dart';
 import 'package:tapish/features/assistant/presentation/assistant_screen.dart';
@@ -65,6 +66,12 @@ import 'package:tapish/features/shell/presentation/shell.dart';
 import 'package:tapish/features/studio/presentation/ai_help.dart';
 import 'package:tapish/features/studio/presentation/studio_screen.dart';
 import 'package:tapish/features/studio/presentation/templates_screen.dart';
+import 'package:tapish/features/support/data/my_support.dart';
+import 'package:tapish/features/support/domain/support.dart';
+import 'package:tapish/features/support/presentation/audit_screen.dart';
+import 'package:tapish/features/support/presentation/contact_form.dart';
+import 'package:tapish/features/support/presentation/help_screen.dart';
+import 'package:tapish/features/support/presentation/support_access_screen.dart';
 import 'package:tapish/features/sync/presentation/left_behind.dart';
 import 'package:tapish/features/sync/presentation/sync_screen.dart';
 import 'package:tapish/features/team/data/my_team.dart';
@@ -102,6 +109,12 @@ abstract final class Routes {
   static const link = '/auth/link';
   static const deleting = '/sign-in?deleting=1';
   static const settings = '/settings';
+  static const help = '/settings/help';
+  static String helpMessage(String id) => '$help/$id';
+  static const contact = '/help/contact';
+  static const helpMessages = '/help/messages';
+  static const supportAccess = '/settings/support-access';
+  static const auditLog = '/settings/audit-log';
   static const account = '/settings/account';
   static const security = '/settings/security';
   static const region = '/settings/region';
@@ -284,12 +297,33 @@ String? _guard(Ref ref, Uri uri) {
       path == Routes.setPassword ||
       Routes._needsAccount(path);
   if (!withAccounts) {
-    return path == '/' || forAccounts ? Routes.welcome : null;
+    return path == '/' ||
+            forAccounts ||
+            path == Routes.contact ||
+            path == Routes.helpMessages
+        ? Routes.welcome
+        : null;
   }
   if (path == '/') {
     if (signedIn) return Routes.home;
     if (flow.waiting) return Routes.checkEmail;
     return flow.signedInBefore ? Routes.signIn : Routes.welcome;
+  }
+  final helped = ref.read(supportServerProvider) != null;
+  if (path == Routes.contact || path == Routes.helpMessages) {
+    if (!helped) return Routes.home;
+    if (signedIn) return Routes.help;
+    return path == Routes.contact
+        ? null
+        : Routes.withNext(Routes.signIn, Routes.help);
+  }
+  if (!helped &&
+      (path == Routes.supportAccess || path.startsWith(Routes.help))) {
+    return Routes.settings;
+  }
+  if (path.startsWith(Routes.assistant) &&
+      !ref.read(featureProvider(Feature.assistant))) {
+    return Routes.today;
   }
   if (signedIn) {
     final blocked = ref.read(leftBehindProvider.notifier).blocks;
@@ -394,6 +428,11 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
         ),
       ),
+      GoRoute(
+        path: Routes.contact,
+        pageBuilder: (_, state) => _page(state.pageKey, const ContactScreen()),
+      ),
+      GoRoute(path: Routes.helpMessages, redirect: (_, _) => Routes.welcome),
       GoRoute(
         path: Routes.invitation,
         redirect: (_, _) =>
@@ -762,6 +801,17 @@ final routerProvider = Provider<GoRouter>((ref) {
               ),
               _settings(Routes.team, const TeamScreen()),
               _settings(Routes.billing, const BillingScreen()),
+              _settings(Routes.help, const HelpScreen()),
+              _settings(
+                Routes.helpMessage(':id'),
+                null,
+                screenOf: (state) => HelpMessageScreen(
+                  state.pathParameters['id']!,
+                  key: ValueKey(state.uri),
+                ),
+              ),
+              _settings(Routes.supportAccess, const SupportAccessScreen()),
+              _settings(Routes.auditLog, const ManagersOnly(AuditScreen())),
               _plain(Routes.plans, (_) => const PlansScreen()),
               _settings(Routes.planHistory, const PlanHistoryScreen()),
               _settings(
@@ -786,6 +836,12 @@ final routerProvider = Provider<GoRouter>((ref) {
     errorPageBuilder: (_, state) => _page(
       state.pageKey,
       const Scaffold(body: SafeArea(child: NotFoundScreen())),
+    ),
+  );
+  // A report of an error names the screen it happened on.
+  router.routerDelegate.addListener(
+    () => RemoteErrorReporter.at(
+      router.routerDelegate.currentConfiguration.uri.path,
     ),
   );
   ref.onDispose(router.dispose);

@@ -36,6 +36,8 @@ import 'package:tapish/features/settings/presentation/data_screen.dart';
 import 'package:tapish/features/studio/data/memory_ai.dart';
 import 'package:tapish/features/studio/data/my_studio.dart';
 import 'package:tapish/features/studio/domain/ai_server.dart';
+import 'package:tapish/features/support/data/memory_support.dart';
+import 'package:tapish/features/support/data/my_support.dart';
 import 'package:tapish/features/sync/presentation/device.dart';
 import 'package:tapish/features/sync/presentation/web_notices.dart';
 import 'package:tapish/features/team/data/memory_team.dart';
@@ -72,6 +74,7 @@ Future<ProviderContainer> openApp(
   SyncServer? sync,
   MemoryBackend? records,
   MemoryTeam? team,
+  MemorySupport? support,
   AiServer? ai,
   AssistantServer? assistant,
   MailServer? mail,
@@ -131,6 +134,9 @@ Future<ProviderContainer> openApp(
               (memory is MemoryRows
                   ? MemoryTeam(backend, memory, () => auth?.account?.email)
                   : null),
+        ),
+        supportServerProvider.overrideWithValue(
+          support ?? (memory is MemoryRows ? MemorySupport(memory) : null),
         ),
         syncServerProvider.overrideWithValue(sync ?? backend.signIn('sample')),
         openDatabaseProvider.overrideWithValue(

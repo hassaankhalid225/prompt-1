@@ -1,3 +1,4 @@
+import { note } from "../_shared/problem.ts";
 import { print } from "./printer.ts";
 import { answer, type Call } from "./service.ts";
 
@@ -30,7 +31,7 @@ Deno.serve(async (request) => {
   try {
     return await answer(request, call, print);
   } catch (error) {
-    console.error(error instanceof Error ? error.message : "error");
+    await note(error, "papers", call);
     return Response.json({ error: "server" }, { status: 500 });
   }
 });

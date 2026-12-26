@@ -326,6 +326,8 @@ class _TapishFieldState extends State<TapishField> {
             ),
           ),
         Semantics(
+          // Its name is the label alone, not also the words that follow it.
+          container: true,
           label: widget.label,
           child: TextField(
             controller: widget.controller,

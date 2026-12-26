@@ -7,9 +7,12 @@ import 'package:tapish/core/server/row_server.dart';
 /// Everything a person can take with them (SET-09). The records are read from
 /// the server with the person's own access.
 class Export {
-  const Export(this._server);
+  const Export(this._server, {this.audit});
 
   final RowServer _server;
+
+  /// Reads the audit log, for who may have it.
+  final Future<List<Map<String, Object?>>> Function(String id)? audit;
 
   /// The tables of a workspace, by the field that names the workspace.
   static const _tables = {
@@ -94,6 +97,7 @@ Dates are year-month-day and times are UTC. Amounts in fields that end in
 "_minor" are in the smallest unit of their currency: 1050 with USD is 10.50.
 Records with a "deleted_at" time were deleted in the app.
 change_history holds what a record contained before each change.
+audit_log holds who changed what, as far back as it is kept.
 ''';
 
   Future<Uint8List> workspace(String id) async {
@@ -112,6 +116,9 @@ change_history holds what a record contained before each change.
       ];
       add('json/$table.json', _pretty.convert(rows));
       if (_asCsv.contains(table)) add('csv/$table.csv', csv(rows));
+    }
+    if (audit case final read?) {
+      add('json/audit_log.json', _pretty.convert(await read(id)));
     }
     return ZipEncoder().encodeBytes(archive);
   }

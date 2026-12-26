@@ -14,7 +14,7 @@ function totp(secret, at = Date.now()) {
   return String((mac.readUInt32BE(from) & 0x7fffffff) % 1e6).padStart(6, '0');
 }
 
-walk(async ({ page: app, workspace, me, site, sql, same, at, open, shot, another, code }) => {
+walk(async ({ page: app, click, fill, workspace, me, site, sql, same, at, open, shot, another, code }) => {
   const address = `dana${Date.now()}@staff.example`;
   sql(`update workspaces set name = 'Northlight Studio' where id = '${workspace}'`);
   // Only on this throwaway database: the panel wants to be opened by its first person.
@@ -64,10 +64,64 @@ walk(async ({ page: app, workspace, me, site, sql, same, at, open, shot, another
   await press('Apply');
   same(sql(`select most from private.overrides where workspace_id = '${workspace}'`), '90', 'staff give a higher limit');
   same(sql(`select words from notices where workspace_id = '${workspace}' and kind = 'support'`).startsWith('did:Your monthly limit for AI proposal drafts is 90'), true, 'and the owner is told');
+
+  // The owner writes to us, and lets us look.
+  await open('/settings/help');
+  await fill('Your message', 'The total of my last invoice looks wrong to me');
+  await click('Send message', 1500);
+  await shot('help-sent');
+  const number = sql(`select 'T-' || no from private.tickets where workspace_id = '${workspace}'`);
+  await visit('/support?state=new');
+  await page.getByRole('link', { name: number }).click();
+  await page.waitForTimeout(1200);
+  await page.getByLabel('Your answer').fill('Can we look at the invoice with you?');
+  await press('Read again and send');
+  await staff.shot('staff-answer');
+  await press('Send');
+  await staff.shot('staff-ticket');
+  const id = sql(`select id from private.tickets where workspace_id = '${workspace}'`);
+  await visit(`/workspaces/${workspace}?view=clients`);
+  same(await page.getByText('Support view.').count(), 0, 'without the owner nobody looks');
+  await visit(`/workspaces/${workspace}`);
+  await press('Ask for support access');
+  await page.getByLabel('Reason').fill(`To find the wrong total (${number})`);
+  await press('Ask');
+  await open(`/settings/help/${id}`);
+  await shot('help-answer');
+  await open('/settings/support-access');
+  await shot('access-asked');
+  await click('Allow for 24 hours', 1800);
+  await visit(`/workspaces/${workspace}?view=clients`);
+  same(await page.getByText('Support view.').count(), 1, 'with the owner staff may read');
+  await staff.shot('staff-view');
+  await open('/settings/support-access');
+  await shot('access-looks');
+  await click('End access now', 1800);
+  await visit(`/workspaces/${workspace}?view=clients`);
+  same(await page.getByText('Support view.').count(), 0, 'and no more once access ended');
+
+  await visit('/features');
+  await page.getByRole('button', { name: 'Turn off for everyone now' }).first().click();
+  await page.getByLabel('Reason').fill('Answers are wrong today');
+  await press('Turn off');
+  await open('/today');
+  await app.waitForTimeout(1500);
+  same(await app.getByRole('button', { name: 'Assistant' }).count(), 0, 'a feature that is off is gone in the app');
+  sql(`update private.flags set state = 'all' where key = 'assistant'`);
+
+  sql(`update entitlements set paid_plan = 'team', state = 'active', access_until = now() + interval '30 days' where workspace_id = '${workspace}'`);
+  await open('/settings/audit-log');
+  await app.waitForTimeout(1500);
+  await shot('audit-log');
+
+  await visit(`/workspaces/${workspace}`);
   await press('Suspend the workspace');
   await page.getByLabel('Reason').fill('Sends unwanted emails');
   await press('Suspend');
   same(sql(`select count(*) from private.suspensions where workspace_id = '${workspace}'`), '1', 'a workspace is suspended');
+  await open('/today');
+  await app.waitForTimeout(1500);
+  await shot('suspended');
   await press('Restore the workspace');
   await page.getByLabel('Reason').fill('The list is clean now');
   await press('Restore');

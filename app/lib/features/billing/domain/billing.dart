@@ -71,6 +71,13 @@ class BillingState {
   PlanName? get granted => PlanName.parse(json['granted']);
   DateTime? get grantedUntil => _time('granted_until');
 
+  /// Limits that support set for a time.
+  List<({String kind, DateTime until})> get given => [
+    for (final one in (json['given'] as List?) ?? const [])
+      if (one case {'kind': final String kind, 'until': final String until})
+        (kind: kind, until: DateTime.parse(until)),
+  ];
+
   /// Whether this person may buy, change and cancel.
   bool get manages => json['manages'] == true;
 

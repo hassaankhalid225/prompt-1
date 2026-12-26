@@ -27,6 +27,8 @@ import 'package:tapish/features/settings/data/export.dart';
 import 'package:tapish/features/settings/presentation/data_screen.dart'
     show saveFileProvider;
 import 'package:tapish/features/shell/presentation/screen_header.dart';
+import 'package:tapish/features/support/data/my_support.dart';
+import 'package:tapish/features/support/domain/support.dart';
 import 'package:tapish/features/team/data/my_team.dart';
 import 'package:tapish/features/workspace/presentation/workspace_controller.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
@@ -59,7 +61,12 @@ class AnalyticsScreen extends ConsumerWidget {
     final team = ref.watch(teamProvider).value;
     final reports = [
       for (final report in Report.values)
-        if (report != Report.team || (team?.onTeam ?? false)) report,
+        if (switch (report) {
+          Report.team => team?.onTeam ?? false,
+          Report.week => ref.watch(featureProvider(Feature.weeklySummary)),
+          _ => true,
+        })
+          report,
     ];
     final report = reports.contains(view.report)
         ? view.report

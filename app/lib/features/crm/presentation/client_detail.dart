@@ -26,6 +26,8 @@ import 'package:tapish/features/my_leads/presentation/my_lead_detail.dart';
 import 'package:tapish/features/papers/presentation/papers_screen.dart';
 import 'package:tapish/features/papers/presentation/portal_panel.dart';
 import 'package:tapish/features/projects/presentation/projects_screen.dart';
+import 'package:tapish/features/support/data/my_support.dart';
+import 'package:tapish/features/support/domain/support.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
 
 List<Widget> clientMarks(Strings s, Client client) => [
@@ -227,12 +229,13 @@ class ClientDetail extends ConsumerWidget {
                     onPressed: onBack,
                   ),
                 const Spacer(),
-                TapishIconButton(
-                  icon: TapishIcons.assistant,
-                  label: s.astAsk,
-                  onPressed: () =>
-                      context.go(Routes.askAbout('client', client.id)),
-                ),
+                if (ref.watch(featureProvider(Feature.assistant)))
+                  TapishIconButton(
+                    icon: TapishIcons.assistant,
+                    label: s.astAsk,
+                    onPressed: () =>
+                        context.go(Routes.askAbout('client', client.id)),
+                  ),
                 TapishIconButton(
                   icon: TapishIcons.edit,
                   label: s.changeClientTitle,

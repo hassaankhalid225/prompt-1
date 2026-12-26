@@ -320,6 +320,9 @@
   }
 
   if (parts[0] === "manage" && parts[1]) manage(parts[1], undefined, location.search.slice(1));
-  else if (parts[0]) start(parts[0], parts[1]);
+  else if (parts[0]) {
+    start(parts[0], parts[1]);
+    reportable("page", parts[0], "Report this page");
+  }
   else gone();
 }

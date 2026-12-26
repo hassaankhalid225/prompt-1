@@ -16,6 +16,8 @@ import 'package:tapish/features/billing/presentation/billing_words.dart';
 import 'package:tapish/features/billing/presentation/buy_plan.dart';
 import 'package:tapish/features/billing/presentation/cancel_plan.dart';
 import 'package:tapish/features/settings/presentation/settings_page.dart';
+import 'package:tapish/features/support/data/my_support.dart';
+import 'package:tapish/features/support/domain/support.dart';
 import 'package:tapish/features/workspace/presentation/workspace_controller.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
 
@@ -205,6 +207,7 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
                 }),
               ),
             if (act &&
+                ref.watch(featureProvider(Feature.purchases)) &&
                 b.state == PaidState.active &&
                 b.next == null &&
                 b.period == PlanPeriod.month)
@@ -298,6 +301,14 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
                   s.usedOf(f.integer(b.used[key] ?? 0), f.integer(most)),
                   (b.used[key] ?? 0) / most,
                 ),
+            for (final (:kind, :until) in b.given)
+              quiet(
+                s.planGivenLine(switch (kind) {
+                  'drafts' => s.planDrafts,
+                  'messages' => s.meterMessages,
+                  _ => s.planReadings,
+                }, f.day(until.toLocal())),
+              ),
             quiet(s.meterAgain(f.day(DateTime(now.year, now.month + 1)))),
           ],
         ),

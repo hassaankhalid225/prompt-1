@@ -186,6 +186,7 @@ void main() {
     '/analytics/forecast', '/analytics/time', '/analytics/done',
     '/analytics/week', '/analytics/costs', '/assistant',
     '/assistant?about=lead&id=lead-1', '/assistant/history',
+    '/settings/audit-log',
   ]) {
     testWidgets('$path fits every width and text size', (tester) async {
       for (final width in [320.0, 600.0, 840.0, 1200.0, 1600.0]) {
@@ -257,6 +258,7 @@ void main() {
       'lib/features/assistant/data/supabase_assistant.dart',
       'lib/features/billing/data/supabase_billing.dart',
       'lib/features/team/data/supabase_team.dart',
+      'lib/features/support/data/supabase_support.dart',
       // Asks nothing in the demo: it has no shop.
       'lib/features/billing/data/stores.dart',
       'lib/features/calendar/data/supabase_booking.dart',

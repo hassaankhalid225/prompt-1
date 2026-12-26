@@ -392,5 +392,8 @@
 
   if (!link) unknown();
   else if (place === "portal") portal();
-  else load();
+  else {
+    load();
+    reportable("paper", link, "Report this document");
+  }
 }

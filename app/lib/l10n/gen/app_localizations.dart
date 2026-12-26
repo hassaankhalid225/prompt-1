@@ -18503,6 +18503,666 @@ abstract class Strings {
   /// In en, this message translates to:
   /// **'Rename conversation'**
   String get chatRenameTitle;
+
+  /// Settings row and title of the page
+  ///
+  /// In en, this message translates to:
+  /// **'Help'**
+  String get helpTitle;
+
+  /// Under the title
+  ///
+  /// In en, this message translates to:
+  /// **'Write to us. A person at Tapish reads every message and answers here and by email.'**
+  String get helpText;
+
+  /// Under the settings row
+  ///
+  /// In en, this message translates to:
+  /// **'Write to us and read our answers'**
+  String get helpLine;
+
+  /// Choice in the form
+  ///
+  /// In en, this message translates to:
+  /// **'What is it about?'**
+  String get helpTopic;
+
+  /// Topic of a message
+  ///
+  /// In en, this message translates to:
+  /// **'Something is not working'**
+  String get helpProblem;
+
+  /// Topic of a message
+  ///
+  /// In en, this message translates to:
+  /// **'How to do something'**
+  String get helpHowTo;
+
+  /// Topic of a message
+  ///
+  /// In en, this message translates to:
+  /// **'Plan or payment'**
+  String get helpPlan;
+
+  /// Topic of a message
+  ///
+  /// In en, this message translates to:
+  /// **'Account or sign-in'**
+  String get helpAccount;
+
+  /// Topic of a message
+  ///
+  /// In en, this message translates to:
+  /// **'Abuse or safety'**
+  String get helpAbuse;
+
+  /// Topic of a message
+  ///
+  /// In en, this message translates to:
+  /// **'An idea'**
+  String get helpIdea;
+
+  /// Field
+  ///
+  /// In en, this message translates to:
+  /// **'Your message'**
+  String get helpWords;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Send message'**
+  String get helpSend;
+
+  /// Under the form
+  ///
+  /// In en, this message translates to:
+  /// **'We answer by email. The app version and the type of device go along.'**
+  String get helpAlong;
+
+  /// Under the form
+  ///
+  /// In en, this message translates to:
+  /// **'We answer here and by email to {email}. The app version and the type of device go along. We cannot see your records unless you allow it.'**
+  String helpAlongSignedIn(String email);
+
+  /// After sending
+  ///
+  /// In en, this message translates to:
+  /// **'We have your message. Its number is {number}.'**
+  String helpSent(String number);
+
+  /// After sending
+  ///
+  /// In en, this message translates to:
+  /// **'A person reads it and answers by email.'**
+  String get helpSentText;
+
+  /// Problem with the message
+  ///
+  /// In en, this message translates to:
+  /// **'Write at least 10 characters.'**
+  String get helpTooShort;
+
+  /// Problem with an answer
+  ///
+  /// In en, this message translates to:
+  /// **'Write something first.'**
+  String get helpEmpty;
+
+  /// Problem with the address
+  ///
+  /// In en, this message translates to:
+  /// **'This is not an email address.'**
+  String get helpAddressWrong;
+
+  /// Limit for a day
+  ///
+  /// In en, this message translates to:
+  /// **'That is a lot of messages for one day. Write in an earlier message, or try again tomorrow.'**
+  String get helpTooMany;
+
+  /// No connection
+  ///
+  /// In en, this message translates to:
+  /// **'This needs a connection. Your text is still here.'**
+  String get helpOffline;
+
+  /// Any other problem
+  ///
+  /// In en, this message translates to:
+  /// **'This did not work. Try again in a moment.'**
+  String get helpFailed;
+
+  /// Heading over earlier messages
+  ///
+  /// In en, this message translates to:
+  /// **'Your messages'**
+  String get helpMine;
+
+  /// State of a message
+  ///
+  /// In en, this message translates to:
+  /// **'Answered'**
+  String get helpAnswered;
+
+  /// State of a message
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for our answer'**
+  String get helpWaiting;
+
+  /// State of a message
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get helpClosed;
+
+  /// Unknown address
+  ///
+  /// In en, this message translates to:
+  /// **'This message is not here. It may belong to another account.'**
+  String get helpGone;
+
+  /// Who wrote it
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get helpYou;
+
+  /// Who wrote it
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, Tapish support'**
+  String helpFrom(String name);
+
+  /// Field
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer'**
+  String get helpAnswer;
+
+  /// Short message
+  ///
+  /// In en, this message translates to:
+  /// **'Sent.'**
+  String get helpAnswerSent;
+
+  /// Settings row and title of the page
+  ///
+  /// In en, this message translates to:
+  /// **'Support access'**
+  String get accessTitle;
+
+  /// Under the title
+  ///
+  /// In en, this message translates to:
+  /// **'Tapish staff cannot see your leads, clients, documents or messages. If you ask for help, you can let them look for a limited time. They can only read. They can never change, send or sign anything.'**
+  String get accessText;
+
+  /// Under the settings row
+  ///
+  /// In en, this message translates to:
+  /// **'Off. Our staff cannot see your records.'**
+  String get accessLine;
+
+  /// Banner while access is on
+  ///
+  /// In en, this message translates to:
+  /// **'Support can look until {time}.'**
+  String accessUntil(String time);
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'End access now'**
+  String get accessEnd;
+
+  /// Heading of a question
+  ///
+  /// In en, this message translates to:
+  /// **'Tapish support asked to look · {when}'**
+  String accessAsked(String when);
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'No thanks'**
+  String get accessNo;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Allow for 24 hours'**
+  String get accessDay;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Allow for 3 days'**
+  String get accessThreeDays;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Allow for 7 days'**
+  String get accessWeek;
+
+  /// Short message
+  ///
+  /// In en, this message translates to:
+  /// **'Support can look now. You see here what they open.'**
+  String get accessOn;
+
+  /// Short message
+  ///
+  /// In en, this message translates to:
+  /// **'Support cannot look.'**
+  String get accessOff;
+
+  /// Heading
+  ///
+  /// In en, this message translates to:
+  /// **'What support looked at'**
+  String get accessLooks;
+
+  /// Empty list
+  ///
+  /// In en, this message translates to:
+  /// **'Support has never looked at this workspace.'**
+  String get accessNever;
+
+  /// For everyone else
+  ///
+  /// In en, this message translates to:
+  /// **'Only the workspace owner can open this.'**
+  String get accessOwnerOnly;
+
+  /// Settings row and title of the page
+  ///
+  /// In en, this message translates to:
+  /// **'Audit log'**
+  String get auditLog;
+
+  /// Under the title
+  ///
+  /// In en, this message translates to:
+  /// **'Who changed what in this workspace. Nobody can change this list.'**
+  String get auditText;
+
+  /// Under the settings row
+  ///
+  /// In en, this message translates to:
+  /// **'See who did what. Part of the Team plan.'**
+  String get auditLine;
+
+  /// On other plans
+  ///
+  /// In en, this message translates to:
+  /// **'The audit log is part of the Team plan. We already keep the last 90 days for you.'**
+  String get auditTeamOnly;
+
+  /// Field
+  ///
+  /// In en, this message translates to:
+  /// **'Search by title or number'**
+  String get auditSearch;
+
+  /// Choice
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get auditPeriod;
+
+  /// Choice of a period
+  ///
+  /// In en, this message translates to:
+  /// **'Last {n} days'**
+  String auditDays(int n);
+
+  /// Choice of a period
+  ///
+  /// In en, this message translates to:
+  /// **'Last 12 months'**
+  String get auditYear;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Save as a spreadsheet (CSV)'**
+  String get auditSave;
+
+  /// Empty list
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing recorded for these filters.'**
+  String get auditNone;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'The audit log didn’t load. It needs a connection.'**
+  String get auditFailed;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Show older entries'**
+  String get auditMore;
+
+  /// Stands for an empty value: from nothing to 300
+  ///
+  /// In en, this message translates to:
+  /// **'nothing'**
+  String get auditNothing;
+
+  /// One changed field
+  ///
+  /// In en, this message translates to:
+  /// **'{field}: from {before} to {after}'**
+  String auditChange(String field, String before, String after);
+
+  /// A changed field with a long text
+  ///
+  /// In en, this message translates to:
+  /// **'{field}: changed'**
+  String auditChangeLong(String field);
+
+  /// A kind of record with its title
+  ///
+  /// In en, this message translates to:
+  /// **'{kind}: {title}'**
+  String auditNamed(String kind, String title);
+
+  /// Line of the audit log
+  ///
+  /// In en, this message translates to:
+  /// **'Created. {name}'**
+  String auditCreated(String name);
+
+  /// Line of the audit log
+  ///
+  /// In en, this message translates to:
+  /// **'Changed. {name}'**
+  String auditChanged(String name);
+
+  /// Line of the audit log
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted. {name}'**
+  String auditDeleted(String name);
+
+  /// Line of the audit log
+  ///
+  /// In en, this message translates to:
+  /// **'Restored. {name}'**
+  String auditRestored(String name);
+
+  /// Line of the audit log
+  ///
+  /// In en, this message translates to:
+  /// **'Exported. {name}'**
+  String auditExported(String name);
+
+  /// Line about support
+  ///
+  /// In en, this message translates to:
+  /// **'Looked at your records: {what}'**
+  String auditSupportLooked(String what);
+
+  /// Line about support
+  ///
+  /// In en, this message translates to:
+  /// **'Asked for support access. Reason: {reason}'**
+  String auditSupportAsked(String reason);
+
+  /// Line about support
+  ///
+  /// In en, this message translates to:
+  /// **'{what}. Reason: {reason}'**
+  String auditSupportDid(String what, String reason);
+
+  /// Kind of record
+  ///
+  /// In en, this message translates to:
+  /// **'Lead'**
+  String get auditLead;
+
+  /// Kind of record
+  ///
+  /// In en, this message translates to:
+  /// **'Client'**
+  String get auditClient;
+
+  /// Kind of record
+  ///
+  /// In en, this message translates to:
+  /// **'Document'**
+  String get auditPaper;
+
+  /// Kind of record
+  ///
+  /// In en, this message translates to:
+  /// **'Project'**
+  String get auditProject;
+
+  /// Kind of record
+  ///
+  /// In en, this message translates to:
+  /// **'Payment'**
+  String get auditPayment;
+
+  /// Kind of record
+  ///
+  /// In en, this message translates to:
+  /// **'Cost'**
+  String get auditCost;
+
+  /// Kind of record
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring invoice'**
+  String get auditSchedule;
+
+  /// Kind of record
+  ///
+  /// In en, this message translates to:
+  /// **'Automation'**
+  String get auditAutomation;
+
+  /// Kind of record
+  ///
+  /// In en, this message translates to:
+  /// **'Sequence'**
+  String get auditSequence;
+
+  /// Kind of record
+  ///
+  /// In en, this message translates to:
+  /// **'Template'**
+  String get auditTemplate;
+
+  /// Kind of record
+  ///
+  /// In en, this message translates to:
+  /// **'Workspace'**
+  String get auditWorkspace;
+
+  /// Kind of record
+  ///
+  /// In en, this message translates to:
+  /// **'Person'**
+  String get auditMember;
+
+  /// Kind of record
+  ///
+  /// In en, this message translates to:
+  /// **'Autopilot'**
+  String get auditAutopilot;
+
+  /// Kind of record
+  ///
+  /// In en, this message translates to:
+  /// **'Document settings'**
+  String get auditPaperSettings;
+
+  /// Kind of record
+  ///
+  /// In en, this message translates to:
+  /// **'Email settings'**
+  String get auditMailSettings;
+
+  /// Kind of record
+  ///
+  /// In en, this message translates to:
+  /// **'Scoring rules'**
+  String get auditScoring;
+
+  /// Kind of record
+  ///
+  /// In en, this message translates to:
+  /// **'Approval'**
+  String get auditApproval;
+
+  /// Kind of record
+  ///
+  /// In en, this message translates to:
+  /// **'Do not contact'**
+  String get auditBlocked;
+
+  /// Kind of record
+  ///
+  /// In en, this message translates to:
+  /// **'Booking page'**
+  String get auditBooking;
+
+  /// Kind of record
+  ///
+  /// In en, this message translates to:
+  /// **'Goal'**
+  String get auditGoal;
+
+  /// Line of the plan table
+  ///
+  /// In en, this message translates to:
+  /// **'Audit log'**
+  String get rowAudit;
+
+  /// Notice
+  ///
+  /// In en, this message translates to:
+  /// **'Tapish support asks to look at this workspace: {reason}'**
+  String supportNoticeAsked(String reason);
+
+  /// Notice
+  ///
+  /// In en, this message translates to:
+  /// **'Support access has ended.'**
+  String get supportNoticeEnded;
+
+  /// Notice
+  ///
+  /// In en, this message translates to:
+  /// **'We answered your message {number}.'**
+  String supportNoticeAnswered(String number);
+
+  /// Banner in the whole app
+  ///
+  /// In en, this message translates to:
+  /// **'This workspace is suspended. You can read, export and delete, but nothing can be changed or sent.'**
+  String get suspendedTitle;
+
+  /// Banner in the whole app
+  ///
+  /// In en, this message translates to:
+  /// **'Reason: {reason}'**
+  String suspendedReason(String reason);
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Write to us'**
+  String get suspendedHelp;
+
+  /// On the plans page
+  ///
+  /// In en, this message translates to:
+  /// **'Plans cannot be bought or changed for the moment. What you have stays as it is.'**
+  String get plansPaused;
+
+  /// A change by support and its end
+  ///
+  /// In en, this message translates to:
+  /// **'{what}: set by Tapish support until {date}'**
+  String planGivenLine(String what, String date);
+
+  /// Link on the sign-in screen
+  ///
+  /// In en, this message translates to:
+  /// **'Contact us'**
+  String get helpAsk;
+
+  /// A list that support opened
+  ///
+  /// In en, this message translates to:
+  /// **'List: {kind}'**
+  String accessLookedList(String kind);
+
+  /// What support did
+  ///
+  /// In en, this message translates to:
+  /// **'Gave a plan'**
+  String get didGivePlan;
+
+  /// What support did
+  ///
+  /// In en, this message translates to:
+  /// **'Made the trial longer'**
+  String get didExtendTrial;
+
+  /// What support did
+  ///
+  /// In en, this message translates to:
+  /// **'Changed a limit'**
+  String get didLimit;
+
+  /// What support did
+  ///
+  /// In en, this message translates to:
+  /// **'Ended a change of the plan or a limit'**
+  String get didEndLimit;
+
+  /// What support did
+  ///
+  /// In en, this message translates to:
+  /// **'Paused the sending of emails'**
+  String get didPause;
+
+  /// What support did
+  ///
+  /// In en, this message translates to:
+  /// **'Ended the pause of sending'**
+  String get didResume;
+
+  /// What support did
+  ///
+  /// In en, this message translates to:
+  /// **'Suspended the workspace'**
+  String get didSuspend;
+
+  /// What support did
+  ///
+  /// In en, this message translates to:
+  /// **'Restored the workspace'**
+  String get didRestore;
+
+  /// What support did
+  ///
+  /// In en, this message translates to:
+  /// **'Changed a feature for this workspace'**
+  String get didFeature;
 }
 
 class _StringsDelegate extends LocalizationsDelegate<Strings> {

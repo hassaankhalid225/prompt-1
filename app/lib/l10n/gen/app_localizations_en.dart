@@ -11438,4 +11438,387 @@ class StringsEn extends Strings {
 
   @override
   String get chatRenameTitle => 'Rename conversation';
+
+  @override
+  String get helpTitle => 'Help';
+
+  @override
+  String get helpText =>
+      'Write to us. A person at Tapish reads every message and answers here and by email.';
+
+  @override
+  String get helpLine => 'Write to us and read our answers';
+
+  @override
+  String get helpTopic => 'What is it about?';
+
+  @override
+  String get helpProblem => 'Something is not working';
+
+  @override
+  String get helpHowTo => 'How to do something';
+
+  @override
+  String get helpPlan => 'Plan or payment';
+
+  @override
+  String get helpAccount => 'Account or sign-in';
+
+  @override
+  String get helpAbuse => 'Abuse or safety';
+
+  @override
+  String get helpIdea => 'An idea';
+
+  @override
+  String get helpWords => 'Your message';
+
+  @override
+  String get helpSend => 'Send message';
+
+  @override
+  String get helpAlong =>
+      'We answer by email. The app version and the type of device go along.';
+
+  @override
+  String helpAlongSignedIn(String email) {
+    return 'We answer here and by email to $email. The app version and the type of device go along. We cannot see your records unless you allow it.';
+  }
+
+  @override
+  String helpSent(String number) {
+    return 'We have your message. Its number is $number.';
+  }
+
+  @override
+  String get helpSentText => 'A person reads it and answers by email.';
+
+  @override
+  String get helpTooShort => 'Write at least 10 characters.';
+
+  @override
+  String get helpEmpty => 'Write something first.';
+
+  @override
+  String get helpAddressWrong => 'This is not an email address.';
+
+  @override
+  String get helpTooMany =>
+      'That is a lot of messages for one day. Write in an earlier message, or try again tomorrow.';
+
+  @override
+  String get helpOffline => 'This needs a connection. Your text is still here.';
+
+  @override
+  String get helpFailed => 'This did not work. Try again in a moment.';
+
+  @override
+  String get helpMine => 'Your messages';
+
+  @override
+  String get helpAnswered => 'Answered';
+
+  @override
+  String get helpWaiting => 'Waiting for our answer';
+
+  @override
+  String get helpClosed => 'Closed';
+
+  @override
+  String get helpGone =>
+      'This message is not here. It may belong to another account.';
+
+  @override
+  String get helpYou => 'You';
+
+  @override
+  String helpFrom(String name) {
+    return '$name, Tapish support';
+  }
+
+  @override
+  String get helpAnswer => 'Your answer';
+
+  @override
+  String get helpAnswerSent => 'Sent.';
+
+  @override
+  String get accessTitle => 'Support access';
+
+  @override
+  String get accessText =>
+      'Tapish staff cannot see your leads, clients, documents or messages. If you ask for help, you can let them look for a limited time. They can only read. They can never change, send or sign anything.';
+
+  @override
+  String get accessLine => 'Off. Our staff cannot see your records.';
+
+  @override
+  String accessUntil(String time) {
+    return 'Support can look until $time.';
+  }
+
+  @override
+  String get accessEnd => 'End access now';
+
+  @override
+  String accessAsked(String when) {
+    return 'Tapish support asked to look · $when';
+  }
+
+  @override
+  String get accessNo => 'No thanks';
+
+  @override
+  String get accessDay => 'Allow for 24 hours';
+
+  @override
+  String get accessThreeDays => 'Allow for 3 days';
+
+  @override
+  String get accessWeek => 'Allow for 7 days';
+
+  @override
+  String get accessOn => 'Support can look now. You see here what they open.';
+
+  @override
+  String get accessOff => 'Support cannot look.';
+
+  @override
+  String get accessLooks => 'What support looked at';
+
+  @override
+  String get accessNever => 'Support has never looked at this workspace.';
+
+  @override
+  String get accessOwnerOnly => 'Only the workspace owner can open this.';
+
+  @override
+  String get auditLog => 'Audit log';
+
+  @override
+  String get auditText =>
+      'Who changed what in this workspace. Nobody can change this list.';
+
+  @override
+  String get auditLine => 'See who did what. Part of the Team plan.';
+
+  @override
+  String get auditTeamOnly =>
+      'The audit log is part of the Team plan. We already keep the last 90 days for you.';
+
+  @override
+  String get auditSearch => 'Search by title or number';
+
+  @override
+  String get auditPeriod => 'Period';
+
+  @override
+  String auditDays(int n) {
+    return 'Last $n days';
+  }
+
+  @override
+  String get auditYear => 'Last 12 months';
+
+  @override
+  String get auditSave => 'Save as a spreadsheet (CSV)';
+
+  @override
+  String get auditNone => 'Nothing recorded for these filters.';
+
+  @override
+  String get auditFailed => 'The audit log didn’t load. It needs a connection.';
+
+  @override
+  String get auditMore => 'Show older entries';
+
+  @override
+  String get auditNothing => 'nothing';
+
+  @override
+  String auditChange(String field, String before, String after) {
+    return '$field: from $before to $after';
+  }
+
+  @override
+  String auditChangeLong(String field) {
+    return '$field: changed';
+  }
+
+  @override
+  String auditNamed(String kind, String title) {
+    return '$kind: $title';
+  }
+
+  @override
+  String auditCreated(String name) {
+    return 'Created. $name';
+  }
+
+  @override
+  String auditChanged(String name) {
+    return 'Changed. $name';
+  }
+
+  @override
+  String auditDeleted(String name) {
+    return 'Deleted. $name';
+  }
+
+  @override
+  String auditRestored(String name) {
+    return 'Restored. $name';
+  }
+
+  @override
+  String auditExported(String name) {
+    return 'Exported. $name';
+  }
+
+  @override
+  String auditSupportLooked(String what) {
+    return 'Looked at your records: $what';
+  }
+
+  @override
+  String auditSupportAsked(String reason) {
+    return 'Asked for support access. Reason: $reason';
+  }
+
+  @override
+  String auditSupportDid(String what, String reason) {
+    return '$what. Reason: $reason';
+  }
+
+  @override
+  String get auditLead => 'Lead';
+
+  @override
+  String get auditClient => 'Client';
+
+  @override
+  String get auditPaper => 'Document';
+
+  @override
+  String get auditProject => 'Project';
+
+  @override
+  String get auditPayment => 'Payment';
+
+  @override
+  String get auditCost => 'Cost';
+
+  @override
+  String get auditSchedule => 'Recurring invoice';
+
+  @override
+  String get auditAutomation => 'Automation';
+
+  @override
+  String get auditSequence => 'Sequence';
+
+  @override
+  String get auditTemplate => 'Template';
+
+  @override
+  String get auditWorkspace => 'Workspace';
+
+  @override
+  String get auditMember => 'Person';
+
+  @override
+  String get auditAutopilot => 'Autopilot';
+
+  @override
+  String get auditPaperSettings => 'Document settings';
+
+  @override
+  String get auditMailSettings => 'Email settings';
+
+  @override
+  String get auditScoring => 'Scoring rules';
+
+  @override
+  String get auditApproval => 'Approval';
+
+  @override
+  String get auditBlocked => 'Do not contact';
+
+  @override
+  String get auditBooking => 'Booking page';
+
+  @override
+  String get auditGoal => 'Goal';
+
+  @override
+  String get rowAudit => 'Audit log';
+
+  @override
+  String supportNoticeAsked(String reason) {
+    return 'Tapish support asks to look at this workspace: $reason';
+  }
+
+  @override
+  String get supportNoticeEnded => 'Support access has ended.';
+
+  @override
+  String supportNoticeAnswered(String number) {
+    return 'We answered your message $number.';
+  }
+
+  @override
+  String get suspendedTitle =>
+      'This workspace is suspended. You can read, export and delete, but nothing can be changed or sent.';
+
+  @override
+  String suspendedReason(String reason) {
+    return 'Reason: $reason';
+  }
+
+  @override
+  String get suspendedHelp => 'Write to us';
+
+  @override
+  String get plansPaused =>
+      'Plans cannot be bought or changed for the moment. What you have stays as it is.';
+
+  @override
+  String planGivenLine(String what, String date) {
+    return '$what: set by Tapish support until $date';
+  }
+
+  @override
+  String get helpAsk => 'Contact us';
+
+  @override
+  String accessLookedList(String kind) {
+    return 'List: $kind';
+  }
+
+  @override
+  String get didGivePlan => 'Gave a plan';
+
+  @override
+  String get didExtendTrial => 'Made the trial longer';
+
+  @override
+  String get didLimit => 'Changed a limit';
+
+  @override
+  String get didEndLimit => 'Ended a change of the plan or a limit';
+
+  @override
+  String get didPause => 'Paused the sending of emails';
+
+  @override
+  String get didResume => 'Ended the pause of sending';
+
+  @override
+  String get didSuspend => 'Suspended the workspace';
+
+  @override
+  String get didRestore => 'Restored the workspace';
+
+  @override
+  String get didFeature => 'Changed a feature for this workspace';
 }

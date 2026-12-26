@@ -15,6 +15,8 @@ import 'package:tapish/features/billing/presentation/billing_words.dart';
 import 'package:tapish/features/billing/presentation/buy_plan.dart';
 import 'package:tapish/features/billing/presentation/cancel_plan.dart';
 import 'package:tapish/features/settings/presentation/settings_page.dart';
+import 'package:tapish/features/support/data/my_support.dart';
+import 'package:tapish/features/support/domain/support.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
 
 /// BILL-02.
@@ -57,6 +59,7 @@ class _PlansScreenState extends ConsumerState<PlansScreen> {
         b != null &&
         b.manages &&
         (!b.isPaid || b.channel == shop.channel);
+    final selling = ref.watch(featureProvider(Feature.purchases));
     final rows = planRows(s, f);
 
     Widget? button(PlanName plan) {
@@ -71,7 +74,7 @@ class _PlansScreenState extends ConsumerState<PlansScreen> {
               )
             : null;
       }
-      if (price(plan, _period) == null) return null;
+      if (!selling || price(plan, _period) == null) return null;
       // Down and to another period at once, or to a shorter period, is
       // cancelling and buying again.
       final can =
@@ -160,6 +163,7 @@ class _PlansScreenState extends ConsumerState<PlansScreen> {
       maxWidth: 1080,
       children: [
         if (shop?.test ?? false) TapishBanner(title: s.planTestMode),
+        if (!selling) TapishBanner(title: s.plansPaused),
         if (!online)
           TapishBanner(title: s.plansOffline, kind: BannerKind.offline)
         else if (failed)

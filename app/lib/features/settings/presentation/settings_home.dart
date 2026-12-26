@@ -17,8 +17,10 @@ import 'package:tapish/features/settings/presentation/account_settings.dart';
 import 'package:tapish/features/settings/presentation/profile_screen.dart';
 import 'package:tapish/features/shell/presentation/screen_header.dart';
 import 'package:tapish/features/shell/presentation/shell.dart';
+import 'package:tapish/features/support/data/my_support.dart';
 import 'package:tapish/features/sync/presentation/sign_out.dart';
 import 'package:tapish/features/team/data/my_team.dart';
+import 'package:tapish/features/team/domain/team.dart';
 import 'package:tapish/features/team/presentation/team_words.dart';
 import 'package:tapish/features/team/presentation/workspaces.dart';
 import 'package:tapish/features/workspace/domain/my_workspace.dart';
@@ -68,6 +70,8 @@ class SettingsHome extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final helped = ref.watch(supportServerProvider) != null;
+    final supportUntil = ref.watch(roomProvider.select((r) => r.supportUntil));
     final s = Strings.of(context);
     final f = Formats.of(context);
     final c = context.colors;
@@ -280,6 +284,24 @@ class SettingsHome extends ConsumerWidget {
                     ? s.planTrialName
                     : planWord(s, plan.plan),
               ),
+              if (manages)
+                row(
+                  s.auditLog,
+                  TapishIcons.proposals,
+                  Routes.auditLog,
+                  s.auditLine,
+                ),
+              if (helped && workspace?.role == MemberRole.owner)
+                row(
+                  s.accessTitle,
+                  TapishIcons.eye,
+                  Routes.supportAccess,
+                  supportUntil == null || supportUntil.isBefore(DateTime.now())
+                      ? s.accessLine
+                      : s.accessUntil(f.day(supportUntil.toLocal())),
+                ),
+              if (helped)
+                row(s.helpTitle, TapishIcons.help, Routes.help, s.helpLine),
               if (!demo)
                 row(s.data, TapishIcons.download, Routes.data, s.dataLine),
               if (!demo)

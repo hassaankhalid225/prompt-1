@@ -46,4 +46,5 @@
   }
 
   safely(async () => question(await call("look")))();
+  reportable("email", link, "Report this email");
 }

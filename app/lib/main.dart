@@ -5,6 +5,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show Supabase;
 import 'package:tapish/core/errors/error_reporter.dart';
+import 'package:tapish/core/platform/app_version.dart';
+import 'package:tapish/core/platform/platform_name.dart';
 import 'package:tapish/core/server/memory_rows.dart';
 import 'package:tapish/core/server/row_server.dart';
 import 'package:tapish/core/server/supabase_rows.dart';
@@ -45,6 +47,10 @@ import 'package:tapish/features/studio/data/memory_ai.dart';
 import 'package:tapish/features/studio/data/my_studio.dart';
 import 'package:tapish/features/studio/data/supabase_ai.dart';
 import 'package:tapish/features/studio/domain/ai_server.dart';
+import 'package:tapish/features/support/data/memory_support.dart';
+import 'package:tapish/features/support/data/my_support.dart';
+import 'package:tapish/features/support/data/supabase_support.dart';
+import 'package:tapish/features/support/domain/support.dart';
 import 'package:tapish/features/sync/presentation/device.dart';
 import 'package:tapish/features/team/data/memory_team.dart';
 import 'package:tapish/features/team/data/my_team.dart';
@@ -75,6 +81,7 @@ Future<
     BillingServer,
     TeamServer,
     AssistantServer?,
+    SupportServer,
   )?
 >
 _connect() async {
@@ -93,6 +100,7 @@ _connect() async {
       SupabaseBilling(client),
       SupabaseTeam(client),
       SupabaseAssistant(client),
+      SupabaseSupport(client),
     );
   }
   if (!_sample) return null;
@@ -112,13 +120,29 @@ _connect() async {
     MemoryBilling(backend, rows),
     MemoryTeam(backend, rows, () => auth.account?.email),
     null,
+    MemorySupport(rows),
   );
 }
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   usePathUrlStrategy();
-  const ErrorReporter reporter = LocalErrorReporter();
+  final preferences = await SharedPreferences.getInstance();
+  final server = await _connect();
+  final reporter = _url.isEmpty || _key.isEmpty
+      ? const LocalErrorReporter()
+      : RemoteErrorReporter(
+          // The demo makes no request.
+          quiet: () => preferences.getBool(DemoSwitch.key) ?? false,
+          send: (report) => Supabase.instance.client.rpc<void>(
+            'report_problem',
+            params: {
+              ...report,
+              'platform': platformName,
+              'version': appVersion,
+            },
+          ),
+        );
   final flutterHandler = FlutterError.onError;
   FlutterError.onError = (details) {
     if (kDebugMode) flutterHandler?.call(details);
@@ -135,8 +159,6 @@ Future<void> main() async {
       ], await rootBundle.loadString('assets/fonts/$font-OFL.txt'));
     }
   });
-  final preferences = await SharedPreferences.getInstance();
-  final server = await _connect();
   final inDemo = preferences.getBool(DemoSwitch.key) ?? false;
   runApp(
     AppRoot(
@@ -154,6 +176,7 @@ Future<void> main() async {
         billingServerProvider.overrideWithValue(server?.$9),
         teamServerProvider.overrideWithValue(server?.$10),
         assistantServerProvider.overrideWithValue(server?.$11),
+        supportServerProvider.overrideWithValue(server?.$12),
       ],
     ),
   );

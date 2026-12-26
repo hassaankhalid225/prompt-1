@@ -6315,4 +6315,236 @@ class LongStrings extends StringsEn {
   String chatDelete(String title) => lengthen(super.chatDelete(title));
   @override
   String get chatRenameTitle => lengthen(super.chatRenameTitle);
+  @override
+  String get helpTitle => lengthen(super.helpTitle);
+  @override
+  String get helpText => lengthen(super.helpText);
+  @override
+  String get helpLine => lengthen(super.helpLine);
+  @override
+  String get helpTopic => lengthen(super.helpTopic);
+  @override
+  String get helpProblem => lengthen(super.helpProblem);
+  @override
+  String get helpHowTo => lengthen(super.helpHowTo);
+  @override
+  String get helpPlan => lengthen(super.helpPlan);
+  @override
+  String get helpAccount => lengthen(super.helpAccount);
+  @override
+  String get helpAbuse => lengthen(super.helpAbuse);
+  @override
+  String get helpIdea => lengthen(super.helpIdea);
+  @override
+  String get helpWords => lengthen(super.helpWords);
+  @override
+  String get helpSend => lengthen(super.helpSend);
+  @override
+  String get helpAlong => lengthen(super.helpAlong);
+  @override
+  String helpAlongSignedIn(String email) =>
+      lengthen(super.helpAlongSignedIn(email));
+  @override
+  String helpSent(String number) => lengthen(super.helpSent(number));
+  @override
+  String get helpSentText => lengthen(super.helpSentText);
+  @override
+  String get helpTooShort => lengthen(super.helpTooShort);
+  @override
+  String get helpEmpty => lengthen(super.helpEmpty);
+  @override
+  String get helpAddressWrong => lengthen(super.helpAddressWrong);
+  @override
+  String get helpTooMany => lengthen(super.helpTooMany);
+  @override
+  String get helpOffline => lengthen(super.helpOffline);
+  @override
+  String get helpFailed => lengthen(super.helpFailed);
+  @override
+  String get helpMine => lengthen(super.helpMine);
+  @override
+  String get helpAnswered => lengthen(super.helpAnswered);
+  @override
+  String get helpWaiting => lengthen(super.helpWaiting);
+  @override
+  String get helpClosed => lengthen(super.helpClosed);
+  @override
+  String get helpGone => lengthen(super.helpGone);
+  @override
+  String get helpYou => lengthen(super.helpYou);
+  @override
+  String helpFrom(String name) => lengthen(super.helpFrom(name));
+  @override
+  String get helpAnswer => lengthen(super.helpAnswer);
+  @override
+  String get helpAnswerSent => lengthen(super.helpAnswerSent);
+  @override
+  String get accessTitle => lengthen(super.accessTitle);
+  @override
+  String get accessText => lengthen(super.accessText);
+  @override
+  String get accessLine => lengthen(super.accessLine);
+  @override
+  String accessUntil(String time) => lengthen(super.accessUntil(time));
+  @override
+  String get accessEnd => lengthen(super.accessEnd);
+  @override
+  String accessAsked(String when) => lengthen(super.accessAsked(when));
+  @override
+  String get accessNo => lengthen(super.accessNo);
+  @override
+  String get accessDay => lengthen(super.accessDay);
+  @override
+  String get accessThreeDays => lengthen(super.accessThreeDays);
+  @override
+  String get accessWeek => lengthen(super.accessWeek);
+  @override
+  String get accessOn => lengthen(super.accessOn);
+  @override
+  String get accessOff => lengthen(super.accessOff);
+  @override
+  String get accessLooks => lengthen(super.accessLooks);
+  @override
+  String get accessNever => lengthen(super.accessNever);
+  @override
+  String get accessOwnerOnly => lengthen(super.accessOwnerOnly);
+  @override
+  String get auditLog => lengthen(super.auditLog);
+  @override
+  String get auditText => lengthen(super.auditText);
+  @override
+  String get auditLine => lengthen(super.auditLine);
+  @override
+  String get auditTeamOnly => lengthen(super.auditTeamOnly);
+  @override
+  String get auditSearch => lengthen(super.auditSearch);
+  @override
+  String get auditPeriod => lengthen(super.auditPeriod);
+  @override
+  String auditDays(int n) => lengthen(super.auditDays(n));
+  @override
+  String get auditYear => lengthen(super.auditYear);
+  @override
+  String get auditSave => lengthen(super.auditSave);
+  @override
+  String get auditNone => lengthen(super.auditNone);
+  @override
+  String get auditFailed => lengthen(super.auditFailed);
+  @override
+  String get auditMore => lengthen(super.auditMore);
+  @override
+  String get auditNothing => lengthen(super.auditNothing);
+  @override
+  String auditChange(String field, String before, String after) =>
+      lengthen(super.auditChange(field, before, after));
+  @override
+  String auditChangeLong(String field) =>
+      lengthen(super.auditChangeLong(field));
+  @override
+  String auditNamed(String kind, String title) =>
+      lengthen(super.auditNamed(kind, title));
+  @override
+  String auditCreated(String name) => lengthen(super.auditCreated(name));
+  @override
+  String auditChanged(String name) => lengthen(super.auditChanged(name));
+  @override
+  String auditDeleted(String name) => lengthen(super.auditDeleted(name));
+  @override
+  String auditRestored(String name) => lengthen(super.auditRestored(name));
+  @override
+  String auditExported(String name) => lengthen(super.auditExported(name));
+  @override
+  String auditSupportLooked(String what) =>
+      lengthen(super.auditSupportLooked(what));
+  @override
+  String auditSupportAsked(String reason) =>
+      lengthen(super.auditSupportAsked(reason));
+  @override
+  String auditSupportDid(String what, String reason) =>
+      lengthen(super.auditSupportDid(what, reason));
+  @override
+  String get auditLead => lengthen(super.auditLead);
+  @override
+  String get auditClient => lengthen(super.auditClient);
+  @override
+  String get auditPaper => lengthen(super.auditPaper);
+  @override
+  String get auditProject => lengthen(super.auditProject);
+  @override
+  String get auditPayment => lengthen(super.auditPayment);
+  @override
+  String get auditCost => lengthen(super.auditCost);
+  @override
+  String get auditSchedule => lengthen(super.auditSchedule);
+  @override
+  String get auditAutomation => lengthen(super.auditAutomation);
+  @override
+  String get auditSequence => lengthen(super.auditSequence);
+  @override
+  String get auditTemplate => lengthen(super.auditTemplate);
+  @override
+  String get auditWorkspace => lengthen(super.auditWorkspace);
+  @override
+  String get auditMember => lengthen(super.auditMember);
+  @override
+  String get auditAutopilot => lengthen(super.auditAutopilot);
+  @override
+  String get auditPaperSettings => lengthen(super.auditPaperSettings);
+  @override
+  String get auditMailSettings => lengthen(super.auditMailSettings);
+  @override
+  String get auditScoring => lengthen(super.auditScoring);
+  @override
+  String get auditApproval => lengthen(super.auditApproval);
+  @override
+  String get auditBlocked => lengthen(super.auditBlocked);
+  @override
+  String get auditBooking => lengthen(super.auditBooking);
+  @override
+  String get auditGoal => lengthen(super.auditGoal);
+  @override
+  String get rowAudit => lengthen(super.rowAudit);
+  @override
+  String supportNoticeAsked(String reason) =>
+      lengthen(super.supportNoticeAsked(reason));
+  @override
+  String get supportNoticeEnded => lengthen(super.supportNoticeEnded);
+  @override
+  String supportNoticeAnswered(String number) =>
+      lengthen(super.supportNoticeAnswered(number));
+  @override
+  String get suspendedTitle => lengthen(super.suspendedTitle);
+  @override
+  String suspendedReason(String reason) =>
+      lengthen(super.suspendedReason(reason));
+  @override
+  String get suspendedHelp => lengthen(super.suspendedHelp);
+  @override
+  String get plansPaused => lengthen(super.plansPaused);
+  @override
+  String planGivenLine(String what, String date) =>
+      lengthen(super.planGivenLine(what, date));
+  @override
+  String get helpAsk => lengthen(super.helpAsk);
+  @override
+  String accessLookedList(String kind) =>
+      lengthen(super.accessLookedList(kind));
+  @override
+  String get didGivePlan => lengthen(super.didGivePlan);
+  @override
+  String get didExtendTrial => lengthen(super.didExtendTrial);
+  @override
+  String get didLimit => lengthen(super.didLimit);
+  @override
+  String get didEndLimit => lengthen(super.didEndLimit);
+  @override
+  String get didPause => lengthen(super.didPause);
+  @override
+  String get didResume => lengthen(super.didResume);
+  @override
+  String get didSuspend => lengthen(super.didSuspend);
+  @override
+  String get didRestore => lengthen(super.didRestore);
+  @override
+  String get didFeature => lengthen(super.didFeature);
 }

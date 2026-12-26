@@ -5,6 +5,7 @@ import 'package:tapish/core/format/formats.dart';
 import 'package:tapish/features/automation/domain/automation.dart';
 import 'package:tapish/features/billing/domain/billing.dart';
 import 'package:tapish/features/billing/presentation/billing_words.dart';
+import 'package:tapish/features/support/presentation/support_words.dart';
 import 'package:tapish/features/team/presentation/team_words.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
 
@@ -127,6 +128,7 @@ String _planNotice(Strings s, Formats f, String words) {
 String noticeWords(Strings s, Formats f, Notice notice) =>
     switch (notice.kind) {
       'team' => teamNotice(s, notice.words),
+      'support' => supportNotice(s, notice.words),
       'plan' => _planNotice(s, f, notice.words),
       'replied' => s.noticeReplied(notice.words),
       'approval' => s.noticeApproval(notice.words),

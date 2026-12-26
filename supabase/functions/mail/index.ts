@@ -1,3 +1,4 @@
+import { note } from "../_shared/problem.ts";
 import { paperFrom } from "./papers.ts";
 import { NoSender, ResendSender } from "./sender.ts";
 import { answer, type Call } from "./service.ts";
@@ -47,7 +48,7 @@ Deno.serve(async (request) => {
   try {
     return await answer(request, call, sender, settings);
   } catch (error) {
-    console.error(error instanceof Error ? error.message : "error");
+    await note(error, "mail", call);
     return Response.json({ error: "server" }, { status: 500 });
   }
 });

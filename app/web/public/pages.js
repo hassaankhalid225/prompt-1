@@ -32,7 +32,8 @@ async function ask(path, body) {
     signal: AbortSignal.timeout(20000),
   });
   if (!response.ok) throw new Error(String(response.status));
-  return await response.json();
+  const text = await response.text();
+  return text ? JSON.parse(text) : null;
 }
 
 /** Runs what a button does once at a time. */
@@ -48,4 +49,29 @@ function press(label, run, kind) {
     }
   });
   return button;
+}
+
+/** Under the page: tells us about an unwanted email or a bad page. The link says whose it is. */
+function reportable(kind, link, title) {
+  if (!link || !window.tapishServer.url) return;
+  const words = h("textarea", { id: "report", maxlength: 2000, rows: 4 });
+  const problem = h("p", { class: "problem", role: "alert" });
+  const box = h("details", null,
+    h("summary", null, title),
+    h("label", { for: "report" }, "What is wrong with it?"), words,
+    h("p", { class: "soft" }, "This goes to the people who run Tapish, not to the sender."), problem,
+    press("Send report", async () => {
+      problem.textContent = "";
+      if (!words.value.trim()) {
+        problem.textContent = "Please write a few words.";
+        return words.focus();
+      }
+      try {
+        await ask("/rest/v1/rpc/report_abuse", { kind, link, words: words.value });
+        box.replaceWith(h("p", { role: "status" }, "Thank you. A person at Tapish looks at it."));
+      } catch {
+        problem.textContent = "This did not work. Please try again later.";
+      }
+    }));
+  document.body.append(h("footer", { class: "report" }, box));
 }

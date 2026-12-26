@@ -17,6 +17,8 @@ import 'package:tapish/features/automation/presentation/notices_screen.dart';
 import 'package:tapish/features/demo/data/demo_providers.dart';
 import 'package:tapish/features/projects/presentation/time_parts.dart';
 import 'package:tapish/features/settings/presentation/keep_account.dart';
+import 'package:tapish/features/support/data/my_support.dart';
+import 'package:tapish/features/support/domain/support.dart';
 import 'package:tapish/features/sync/presentation/device.dart';
 import 'package:tapish/features/sync/presentation/sync_mark.dart';
 import 'package:tapish/features/sync/presentation/web_notices.dart';
@@ -46,8 +48,9 @@ enum WindowSize {
 }
 
 /// Where a place stands: in every form, only in the sidebar, or only in the
-/// bar and the rail.
-enum _Where { all, sidebar, bar }
+/// bar and the rail. A place that is switched off keeps its number and stands
+/// nowhere.
+enum _Where { all, sidebar, bar, nowhere }
 
 typedef _Place = ({
   String name,
@@ -110,7 +113,14 @@ class _TapishShellState extends ConsumerState<TapishShell> {
         ),
         (s.calendar, TapishIcons.calendar, Routes.calendar, _Where.sidebar),
         (s.analytics, TapishIcons.analytics, Routes.analytics, _Where.sidebar),
-        (s.assistant, TapishIcons.assistant, Routes.assistant, _Where.sidebar),
+        (
+          s.assistant,
+          TapishIcons.assistant,
+          Routes.assistant,
+          ref.watch(featureProvider(Feature.assistant))
+              ? _Where.sidebar
+              : _Where.nowhere,
+        ),
         (
           s.automations,
           TapishIcons.automations,
@@ -306,7 +316,7 @@ class _Navigation extends StatelessWidget {
     final items = [
       for (final (i, p) in places.indexed)
         if (p.where == _Where.all ||
-            (p.where == _Where.sidebar) == size.hasSidebar)
+            p.where == (size.hasSidebar ? _Where.sidebar : _Where.bar))
           _NavItem(
             place: p,
             current:

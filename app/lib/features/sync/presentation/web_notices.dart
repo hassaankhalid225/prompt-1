@@ -2,11 +2,14 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:tapish/core/design/components/controls.dart';
 import 'package:tapish/core/design/components/surfaces.dart';
 import 'package:tapish/core/design/theme.dart';
 import 'package:tapish/core/platform/leave_warning.dart';
 import 'package:tapish/core/platform/new_version.dart';
+import 'package:tapish/core/router/router.dart';
+import 'package:tapish/features/support/data/my_support.dart';
 import 'package:tapish/features/sync/presentation/device.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
 
@@ -52,6 +55,7 @@ class WebNotices extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final s = Strings.of(context);
     final storage = ref.watch(storageNoticeProvider);
+    final suspended = ref.watch(roomProvider.select((r) => r.suspended));
     final Widget? banner;
     if (ref.watch(newVersionProvider)) {
       banner = TapishBanner(
@@ -65,6 +69,17 @@ class WebNotices extends ConsumerWidget {
             warnBeforeLeaving(on: false);
             reloadPage();
           },
+        ),
+      );
+    } else if (suspended != null) {
+      banner = TapishBanner(
+        kind: BannerKind.error,
+        title: s.suspendedTitle,
+        text: s.suspendedReason(suspended),
+        action: TapishButton(
+          label: s.suspendedHelp,
+          kind: ButtonKind.secondary,
+          onPressed: () => GoRouter.of(context).go(Routes.help),
         ),
       );
     } else if (storage != null) {

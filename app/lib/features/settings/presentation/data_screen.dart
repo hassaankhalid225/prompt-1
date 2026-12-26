@@ -14,8 +14,10 @@ import 'package:tapish/features/auth/presentation/auth_parts.dart';
 import 'package:tapish/features/settings/data/export.dart';
 import 'package:tapish/features/settings/presentation/confirm_identity.dart';
 import 'package:tapish/features/settings/presentation/settings_page.dart';
+import 'package:tapish/features/support/data/my_support.dart';
 import 'package:tapish/features/sync/presentation/device.dart';
 import 'package:tapish/features/sync/presentation/sign_out.dart';
+import 'package:tapish/features/team/domain/team.dart';
 import 'package:tapish/features/workspace/presentation/workspace_controller.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
 
@@ -77,8 +79,12 @@ class _DataScreenState extends ConsumerState<DataScreen> {
     // What waits on this device belongs in the export too.
     await ref.read(deviceProvider)?.engine.sync();
     final workspace = ref.read(myWorkspaceProvider).requireValue;
-    final bytes = await Export(ref.read(rowServerProvider)!)
-        .workspace(workspace.id);
+    final bytes = await Export(
+      ref.read(rowServerProvider)!,
+      audit: workspace.role == MemberRole.owner
+          ? ref.read(supportServerProvider)?.wholeAudit
+          : null,
+    ).workspace(workspace.id);
     await ref.read(saveFileProvider)(
       _fileName(workspace.name, 'zip'),
       bytes,

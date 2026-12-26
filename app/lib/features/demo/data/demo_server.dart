@@ -27,6 +27,7 @@ import 'package:tapish/features/papers/data/papers.dart';
 import 'package:tapish/features/studio/data/memory_ai.dart';
 import 'package:tapish/features/studio/data/my_studio.dart';
 import 'package:tapish/features/studio/domain/ai_server.dart';
+import 'package:tapish/features/support/data/my_support.dart';
 import 'package:tapish/features/sync/presentation/device.dart';
 import 'package:tapish/features/team/data/memory_team.dart';
 import 'package:tapish/features/team/data/my_team.dart';
@@ -252,6 +253,8 @@ class DemoServer {
       MemoryTeam(backend, rows, () => auth.account?.email),
     ),
     assistantServerProvider.overrideWithValue(assistant),
+    // Nobody answers in the demo, and nobody looks at it.
+    supportServerProvider.overrideWithValue(null),
     aiServerProvider.overrideWithValue(
       ai ?? MemoryAi(backend, rows, checks: true),
     ),

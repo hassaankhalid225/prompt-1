@@ -54,6 +54,7 @@ List<PlanRow> planRows(Strings s, Formats f) {
     row(s.rowRules, s.rowNo, s.rowYes, s.rowYes),
     row(s.rowSchedules, s.rowNo, s.rowYes, s.rowYes),
     row(s.rowTeam, s.rowNo, s.rowNo, s.rowYes),
+    row(s.rowAudit, s.rowNo, s.rowNo, s.rowYes),
     all(s.rowExport, s.rowYes),
   ];
 }
