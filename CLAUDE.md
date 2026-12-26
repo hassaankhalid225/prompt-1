@@ -86,7 +86,7 @@ Run from `/app` (setup of a fresh machine: `tool/cloud_setup.sh`). Details: `app
 - `flutter test --update-goldens` after a wanted change of look; then view the pictures.
 - `flutter build web --release --wasm --no-web-resources-cdn [--dart-define=GALLERY=true]`
 - `flutter build apk --debug`
-- `tool/deploy_web.sh` builds the web app and puts it on Vercel (project `tapish`). In a cloud
+- `tool/deploy_web.sh` builds the web app and puts it on Vercel (project `tapish`; now the demo). In a cloud
   session the proxy adds the token, so `VERCEL_TOKEN` can be any placeholder.
 - Generated, never edited by hand: `tokens.g.dart` and `icons.g.dart`
   (`dart run tool/generate_design.dart`), `lib/l10n/gen` (`flutter gen-l10n`),
@@ -171,6 +171,15 @@ Run from `/app` (setup of a fresh machine: `tool/cloud_setup.sh`). Details: `app
 - A text shared from another app opens `/leads/new/paste?text=…`: `ShareActivity.kt` on Android,
   `share_target` in `web/manifest.json` for the installed web app. iOS has none yet.
 - `ai_evals/`: the evaluation set of drafting and reading. Its README says how to run it with a key.
+- The public website is `site/` (`node site/build.js`; `DRAFTS=true` shows the legal drafts). It is
+  published only after the owner's yes (`site/deploy.sh`). `site/company.json` holds the owner's details.
+- Store pictures: `node store/screens.js <folder>` and `node store/graphics.js`; texts: `docs/STORE.md`.
+- Deployment, rollback, backup, restore, watch: `docs/OPERATIONS.md`. The settings of a server are one
+  file (`.env.example`); `tool/server/env.js` knows what follows from it (`node --test
+  tool/server/env.test.js`). A new setting goes into both. In a cloud session set `NODE_USE_ENV_PROXY=1`
+  for the tools that ask services.
+- Migrations only add, and all run in one session (`create or replace` for helpers in `pg_temp`).
+- iOS: `.github/workflows/ios.yml` builds and walks it on a simulator; `codemagic.yaml` signs.
 
 Rules in the code, checked by tests:
 

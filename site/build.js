@@ -33,6 +33,8 @@ function markdown(text) {
   const html = [];
   let list = null;
   let table = false;
+  let part = '';
+  let tables = 0;
   let code = null;
   const close = () => { if (list) html.push(`</${list}>`); if (table) html.push('</tbody></table></div>'); list = null; table = false; };
   for (const line of text.split('\n')) {
@@ -51,11 +53,12 @@ function markdown(text) {
     } else if (line.startsWith('|')) {
       const cells = line.slice(1, -1).split('|').map((c) => inline(c.trim()));
       if (/^[|\s:-]+$/.test(line)) continue;
-      if (!table) { close(); html.push(`<div class="wide" tabindex="0" role="region" aria-label="Table"><table><thead><tr>${cells.map((c) => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>`); table = true; }
+      if (!table) { close(); tables += 1; html.push(`<div class="wide" tabindex="0" role="region" aria-label="Table ${tables}${part && `: ${esc(part)}`}"><table><thead><tr>${cells.map((c) => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>`); table = true; }
       else html.push(`<tr>${cells.map((c) => `<td>${c}</td>`).join('')}</tr>`);
     } else {
       close();
       const head = /^(#{2,3}) (.*)$/.exec(line);
+      if (head) part = head[2];
       if (head) html.push(`<h${head[1].length}>${inline(head[2])}</h${head[1].length}>`);
       else if (line.trim()) html.push(`<p>${inline(line)}</p>`);
     }

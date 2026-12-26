@@ -16,7 +16,7 @@ Read this file and `CLAUDE.md` at the start of every session, then continue from
 | 5 | Contracts, projects, invoices, client portal | Done; gate passed 2026-12-26 |
 | 6 | Subscriptions, teams, analytics, assistant, admin | Done; gate passed 2026-12-26 |
 | 7 | Remaining integrations, accessibility, performance, security | Done; gate passed 2026-12-26 |
-| 8 | Landing page, store assets, deployment, handover | In progress |
+| 8 | Landing page, store assets, deployment, handover | Everything that needs no account of the owner is done, 2026-12-26. Open: the real server, publishing, stores |
 
 ## Owner's change of direction (2026-12-24)
 
@@ -239,9 +239,47 @@ said nothing about it. Both are repaired. Android debug build made here; release
 CI. Not tested: iOS, a real phone (so the start under 2 seconds and smooth scrolling are not
 proven), a hosted server, any real outside service.
 
+## Phase 8: steps
+
+- 8a, website: done, **not published** (decisions 280, 281). `site/`: home, prices, help centre. Checked
+  in a browser on phone and desktop, light and dark; axe finds nothing.
+- 8b, legal: drafts of terms, privacy, refunds, data processing and deleting an account
+  (`site/legal`, decisions 282, 283). **No lawyer has read them.** The app links to them with `LEGAL_SITE`.
+- 8c, stores: pictures, icon, banner (`store/`), texts and answers to the forms (`docs/STORE.md`).
+  Nothing was submitted.
+- 8d, deployment: `tool/deploy.js`, `rollback.js`, `backup.sh`, `restore.sh`, `check_keys.js`,
+  `watch.js` and their workflows, migration 28 (decisions 284 to 292). Tried: restore of the local
+  database (all tables the same), the web part of deployment and rollback on the demo at Vercel, watch,
+  a signed Android bundle with a throwaway key. Not tried: anything on a hosted Supabase, the backup of
+  a hosted project, Codemagic.
+- 8e, documents: `README.md`, `SETUP_FOR_OWNER.md`, `docs/ARCHITECTURE.md`, `API.md`, `OPERATIONS.md`,
+  `LAUNCH_PLAN.md`, `HANDOVER.md`.
+- iOS ran for the first time: release build without signing, and the walk through the demo on a
+  simulator of GitHub's Mac (run 51960213608).
+
+Found on the way and repaired: a new server would have stopped at migration 20, because the tests applied
+each migration in a session of its own; `vercel rollback` without an address does nothing; after a
+rollback Vercel does not put a new deployment online unless it is promoted.
+
+Phase 8 gate, 2026-12-26, for what can be done without the owner's accounts: 750 app tests, 18 sync tests,
+1,415 SQL checks, 122 tests of the functions, 13 walks on the local Supabase after the restore, web,
+Android (signed bundle) and iOS builds. Cold start on GitHub's slow emulator: 5.1 s the first time, then
+1.9 to 2.4 s; no proof for a phone. What is simulated or untried: `docs/HANDOVER.md`.
+
+**The brief's "production web deployed" is not reached**: only the demo is online.
+
+## Next
+
+1. The owner does items 1 to 6 of `SETUP_FOR_OWNER.md`. Then: `tool/check_keys.js`, staging, production.
+2. Publish the website after the owner's yes: `site/deploy.sh`.
+3. With an AI key: `ai_evals`, then set the allowances of the plans.
+4. Android closed test. iOS after Apple's payout to Pakistan is confirmed.
+5. Small: the lead page has "Write a proposal" (text) and "New proposal" (document), which people may
+   mix up; an iPhone share extension.
+
 ## Known issues
 
-- iOS cannot be built in a Linux cloud session. It needs a Mac or a hosted macOS runner.
+- iOS cannot be built in a Linux cloud session; `.github/workflows/ios.yml` builds it on GitHub’s Mac.
 - Reddit, G2 and Capterra could not be opened during research, and nobody was interviewed.
   There is no first-hand evidence yet that users want to hand this work to an automatic
   system. The research was done for a Pakistan-first plan; the international case rests on

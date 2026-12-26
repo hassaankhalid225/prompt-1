@@ -73,6 +73,15 @@ with each function.
 | 14 | A form or an email could be very large; one line of a mail header could take very long to read | Low | Limits on bytes; the reader works in one pass |
 | 15 | Emails of the app were kept forever; two imports at once could pass the daily limit; the campaign of a page passed other parameters on | Low | Kept 30 days; one after the other; only the campaign |
 
+## Added in Phase 8
+
+- `public.service_state` answers anybody, but only with the names of parts that are behind, no numbers.
+- The settings of a server are one repository secret. Who may change workflows in the repository can read
+  it: keep the repository private and give write access to nobody who does not need it.
+- Backups are encrypted (AES-256) and kept 30 days. The password follows from `OWN_SECRET`.
+- Tools give each program only the keys it needs, write them to files only the user may read, and
+  delete those afterwards.
+
 ## Accepted risks
 
 - **The local database on a phone is not encrypted by us.** Android and iOS encrypt the storage of
