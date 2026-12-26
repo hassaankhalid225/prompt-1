@@ -1,5 +1,5 @@
 import { fold, icsText, icsTime } from "../_shared/ics.ts";
-import { type Email, escaped, named, oneLine, type Places } from "./compose.ts";
+import { type Email, escaped, named, oneLine, type Places, unlinked } from "./compose.ts";
 
 /** One email as public.booking_mail_work gives it out. */
 export interface BookingWork {
@@ -94,7 +94,7 @@ export function composeBooking(work: BookingWork, places: Places): Email {
   const when = moment(work.starts, work.zone);
   const minutes = Math.round((Date.parse(work.ends) - Date.parse(work.starts)) / 60000);
   const what = `${work.title} with ${work.person}`;
-  const lines: { text: string; link?: string }[] = [{ text: `Hello ${oneLine(work.to_name)},` }];
+  const lines: { text: string; link?: string }[] = [{ text: `Hello ${unlinked(oneLine(work.to_name))},` }];
   const details = () => {
     lines.push({ text: `${what}\n${when}\n${minutes} minutes\n${whereWords(work)}` });
     if (work.note.trim()) lines.push({ text: work.note.trim() });

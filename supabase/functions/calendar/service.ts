@@ -1,6 +1,7 @@
 import { fold, icsText, icsTime } from "../_shared/ics.ts";
 import { busyTimes } from "./busy.ts";
 import type { Got } from "./fetch.ts";
+import { textOf } from "../_shared/read.ts";
 
 export type Call = (name: string, args: Record<string, unknown>) => Promise<unknown>;
 export interface Settings {
@@ -78,12 +79,18 @@ interface Work {
 
 /** Reads calendars that are due, or the one given. Returns what came of each. */
 export async function readDue(call: Call, read: Settings["read"], one?: string) {
-  const due = await call("outside_work", { most: 10, one: one ?? null }) as Work[];
+  const due = await call("outside_work", { most: 5, one: one ?? null }) as Work[];
   return await Promise.all(due.map(async (work) => {
     // One that was just added or is asked for by hand is read as a whole.
-    const got = await read(work.address, one ? null : work.mark);
-    const times = typeof got.body === "string" ? busyTimes(got.body, work.zone) : null;
-    const trouble = got.problem ?? (typeof got.body === "string" && !times ? "notCalendar" : null);
+    const got = await read(work.address, one ? null : work.mark).catch((): Got => ({ problem: "connect" }));
+    let times: ReturnType<typeof busyTimes> = null;
+    try {
+      if (typeof got.body === "string") times = busyTimes(got.body, work.zone);
+    } catch {
+      // A file that breaks the reader is no calendar, and the others are read all the same.
+    }
+    const trouble = got.problem ??
+      (times === "big" ? "big" : typeof got.body === "string" && !times ? "notCalendar" : null);
     await call("outside_done", {
       calendar: work.id,
       times: trouble ? null : times,
@@ -126,13 +133,13 @@ export async function answer(request: Request, call: Call, settings: Settings): 
     }
     case "read": {
       const authorization = request.headers.get("authorization");
-      const text = await request.text();
+      const text = await textOf(request, 1000) ?? "";
       const id = /^\{\s*"id"\s*:\s*"([0-9a-f-]{36})"\s*\}$/.exec(text)?.[1];
       if (!authorization || !id) return json({ error: "value" }, 400);
       if (await settings.as(authorization)("owns_calendar", { calendar: id }) !== true) {
         return json({ error: "role" }, 403);
       }
-      return json((await readDue(call, settings.read, id))[0] ?? { problem: "gone" });
+      return json((await readDue(call, settings.read, id))[0] ?? { problem: "soon" });
     }
   }
   return json({ error: "not_found" }, 404);

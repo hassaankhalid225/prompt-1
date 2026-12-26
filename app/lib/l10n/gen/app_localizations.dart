@@ -23873,6 +23873,18 @@ abstract class Strings {
   /// In en, this message translates to:
   /// **'Help articles'**
   String get foundArticles;
+
+  /// Why a sequence did not start.
+  ///
+  /// In en, this message translates to:
+  /// **'The Free plan runs one follow-up sequence at a time, and another one is running now. Wait until it ends, or choose a plan without this limit.'**
+  String get errPlanSequences;
+
+  /// Tag on a received email whose sender address could not be checked
+  ///
+  /// In en, this message translates to:
+  /// **'Sender not confirmed'**
+  String get unprovenSender;
 }
 
 class _StringsDelegate extends LocalizationsDelegate<Strings> {

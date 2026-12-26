@@ -192,7 +192,7 @@
           return manage(answer.link, "You are booked");
         case "taken": return book(page, kind, now, "That time was just taken. Please pick another.");
         case "off": return gone();
-        case "form": return mark(answer.field in fields ? answer.field : "need", "Please check this answer.");
+        case "form": return mark(answer.field in fields ? answer.field : "need", answer.field === "name" ? "Please write your name without a link or address." : "Please check this answer.");
         default: general.textContent = {
           most: `This email address already has the most bookings it can hold with ${page.person}. Change or cancel one first.`,
           tries: "Too many tries. Please wait a few minutes and try again.",
@@ -227,7 +227,7 @@
   // One booking --------------------------------------------------------------------
 
   const icsTime = (at) => new Date(at).toISOString().replace(/[-:]|\.\d+/g, "");
-  const icsText = (text) => text.replace(/\\/g, "\\\\").replace(/\r?\n/g, "\\n").replace(/([,;])/g, "\\$1");
+  const icsText = (text) => text.replace(/\\/g, "\\\\").replace(/\r\n?|\n/g, "\\n").replace(/([,;])/g, "\\$1");
   function saveFile(b) {
     const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Tapish//Booking//EN", "METHOD:PUBLISH", "BEGIN:VEVENT", `UID:${b.uid}@tapish`, `SEQUENCE:${b.moves}`,
       `DTSTAMP:${icsTime(Date.now())}`, `DTSTART:${icsTime(b.starts)}`, `DTEND:${icsTime(b.ends)}`, `SUMMARY:${icsText(`${b.title} with ${b.person}`)}`,

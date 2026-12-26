@@ -53,6 +53,7 @@ const settings = {
   app: site,
   page: paddle && token ? { token, sandbox: paddle.test } : undefined,
   storeSecret: env("REVENUECAT_WEBHOOK_SECRET"),
+  storeSandbox: env("STORES_SANDBOX") === "true",
   as: (authorization: string) => caller(publishable, authorization),
 };
 const call = caller(secret, secret.startsWith("sb_") ? undefined : `Bearer ${secret}`);

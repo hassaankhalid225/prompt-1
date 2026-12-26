@@ -9,7 +9,7 @@ cd "$(dirname "$0")/.."
 export VERCEL_TELEMETRY_DISABLED=1
 : "${VERCEL_TOKEN:?Set VERCEL_TOKEN first}"
 rm -rf build/web
-flutter build web --release --no-web-resources-cdn "$@"
+flutter build web --release --wasm --no-web-resources-cdn "$@"
 site=$(mktemp -d)
 trap 'rm -rf "$site"' EXIT
 cp -r build/web/. "$site"
@@ -17,6 +17,9 @@ cp -r build/web/. "$site"
 value() { for a in "${args[@]}"; do case "$a" in --dart-define="$1"=*) echo "${a#*=*=}" ;; esac; done; }
 args=("$@")
 printf 'window.tapishServer = { url: "%s", key: "%s" };\n' "$(value SUPABASE_URL)" "$(value SUPABASE_PUBLISHABLE_KEY)" > "$site/public/server.js"
+# The pages may talk to our own server and to nobody else.
+server=$(value SUPABASE_URL)
+sed -i "s#connect-src 'self' https: wss:#connect-src 'self'${server:+ $server ${server/https:/wss:}}#" "$site/vercel.json"
 cd "$site"
 npx --yes vercel@latest link --yes --project tapish
 npx --yes vercel@latest deploy --prod --yes

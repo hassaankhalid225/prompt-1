@@ -12,8 +12,9 @@ export function results(raw) {
 /** Whether the address in From is really the sender's. */
 export function proven(raw, from) {
   // Words in quotes or brackets are free text.
-  const field = results(raw)?.replace(/"[^"]*"|\([^()]*\)/g, "");
-  if (!field) return false;
+  const field = results(raw)?.replace(/"(?:\\.|[^"\\])*"/g, "").replace(/\([^()]*\)/g, "");
+  // A quote that is left over means that the words were not read as they were meant.
+  if (!field || /["()\\]/.test(field)) return false;
   const domain = from.toLowerCase().split("@").at(-1);
   const parts = field.toLowerCase().split(";").map((p) => p.trim());
   const value = (part, name) => new RegExp(`(?:^|\\s)${name}=@?([^\\s;]+)`).exec(part)?.[1];
@@ -33,7 +34,7 @@ export function proven(raw, from) {
 /** Words of a quoted earlier email stay: the app folds them. */
 export function toReport(mail, envelope, raw) {
   const header = (name) => mail.headers.find((h) => h.key === name)?.value ?? "";
-  const plain = mail.text?.trim() || (mail.html ?? "")
+  const plain = mail.text?.trim() || (mail.html ?? "").slice(0, 200_000)
     .replace(/<(style|script)[\s\S]*?<\/\1>/gi, "").replace(/<(br|\/p|\/div)[^>]*>/gi, "\n")
     .replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").trim();
   const from = mail.from?.address || envelope.from;

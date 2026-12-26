@@ -19,7 +19,7 @@
     : show(title, ...children);
 
   const mistakes = {
-    empty: "Please fill this in.", email: "Please check this email address.", choice: "Please choose one from the list.",
+    empty: "Please fill this in.", email: "Please check this email address.", name: "Please write your name without a link or address.", choice: "Please choose one from the list.",
     long: "This is too long.", number: "Please enter a number.", date: "Please enter a date.",
   };
   const input = { email: ["email", "email"], phone: ["tel", "tel"], name: ["text", "name"], company: ["text", "organization"], website: ["url", "url"], date: ["date", "off"] };

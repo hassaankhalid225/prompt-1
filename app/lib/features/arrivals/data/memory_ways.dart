@@ -143,16 +143,7 @@ class MemoryWays implements WaysServer {
 
   String _plan(String workspaceId) {
     if (plan case final plan?) return plan;
-    final e = _table('entitlements')
-        .where((e) => e['workspace_id'] == workspaceId)
-        .firstOrNull;
-    final paid = e?['paid_plan'] as String? ?? 'free';
-    final trial = DateTime.tryParse('${e?['trial_ends_at']}');
-    return paid != 'free'
-        ? paid
-        : trial != null && trial.isAfter(_now())
-        ? 'pro'
-        : 'free';
+    return _rows.planOf(workspaceId);
   }
 
   Iterable<Json> _of(List<Json> all, String workspaceId) => all.where(

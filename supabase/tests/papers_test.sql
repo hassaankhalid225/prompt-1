@@ -3,6 +3,7 @@ set client_min_messages = notice;
 insert into auth.users (id, email, raw_user_meta_data) values
   ('a0000000-0000-0000-0000-000000000001', 'ana@northlight.example', '{"name":"Ana Reyes"}'),
   ('b0000000-0000-0000-0000-000000000001', 'ben@harbour.example', '{"name":"Ben"}');
+insert into private.server_settings values ('site_url', 'https://app.example/');
 \set ana '''a0000000-0000-0000-0000-000000000001'''
 \set ben '''b0000000-0000-0000-0000-000000000001'''
 \set a '''aaaaaaaa-0000-0000-0000-000000000000'''
@@ -67,6 +68,7 @@ select test.refused($$select public.change_paper('50000000-0000-0000-0000-000000
 reset role; set role anon; select test.sign_in(null);
 select test.refused('select * from public.papers', array['42501'], 'a visitor reads no table');
 select test.refused($$select public.paper_job('x', 'sent')$$, array['42501'], 'nor asks for the job of the printer');
+reset role; update public.messages set status = 'sent' where paper_id = :p; set role anon;
 select test.is(public.open_paper('nothing') ->> 'state', 'unknown', 'an unknown link says nothing');
 select test.is(public.open_paper(test.key(:p)) -> 'paper' ->> 'title', 'A site for the clinic', 'the client reads it');
 select test.is(public.open_paper(test.key(:p))::text like '%sara@clinic%', true, 'with the address it was written to');
@@ -79,7 +81,7 @@ select test.is(public.answer_paper(test.key(:p), 'ask', '{"name":"Sara","text":"
 select test.is(public.answer_paper(test.key(:p), 'accept', '{"version":1,"name":"Sara Holt","agree":true,"picks":["b"],"total":120000}') ->> 'result', 'changed', 'the sum that is accepted is the one that was shown');
 select test.is(public.answer_paper(test.key(:p), 'accept', '{"version":1,"name":"Sara Holt","agree":false,"picks":["b"],"total":144000}') ->> 'result', 'form', 'and has to be agreed to');
 select test.is(public.answer_paper(test.key(:p), 'accept', '{"version":1,"name":"Sara Holt","agree":true,"picks":["b"],"total":144000}') ->> 'status', 'accepted', 'accepted');
-reset role; select test.is((select wrote_at is not null from private.addresses where email = 'sara@clinic.example'), true, 'who answered is no stranger any more'); set role anon;
+reset role; select test.is((select count(*) from private.addresses where email = 'sara@clinic.example' and wrote_at is not null), 1::bigint, 'who answered is no stranger any more'); set role anon;
 select test.is(public.answer_paper(test.key(:p), 'accept', '{"version":1,"name":"X Y","agree":true,"picks":[],"total":120000}') ->> 'result', 'state', 'once');
 reset role; set role authenticated; select test.sign_in(:ana);
 select test.is((select stage || won_minor from public.leads where id = :lead), 'won144000', 'the lead is won');

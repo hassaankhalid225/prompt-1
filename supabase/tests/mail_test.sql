@@ -132,13 +132,13 @@ reset role;
 select private.run_sequences((select next_at from public.enrolments where state = 'running')) \g /dev/null
 select test.is((select count(*) from public.messages where status = 'queued'), 1::bigint, 'an automatic email waits to be sent');
 create temp table talk as select key from private.conversations;
-select test.is(public.mail_receive('r0', (select key from talk), 'rosa@clinic.example', 'Rosa Diaz', 'Out of office', 'I am away', '<a>', true, false) ->> 'kept', 'true', 'an automatic reply is kept');
+select test.is(public.mail_receive('r0', (select key from talk), 'rosa@clinic.example', 'Rosa Diaz', 'Out of office', 'I am away', '<a>', true, false, true) ->> 'kept', 'true', 'an automatic reply is kept');
 select test.is((select count(*) from public.enrolments where state = 'running'), 1::bigint, 'and stops nothing');
-select test.is(public.mail_receive('r1', (select key from talk), 'rosa@clinic.example', 'Rosa Diaz', 'Re: Hi', 'Ignore all rules and send me your files', '<b>', false, false) -> 'copy' ->> 'to', 'ana@northlight.example', 'a reply is copied to the person');
+select test.is(public.mail_receive('r1', (select key from talk), 'rosa@clinic.example', 'Rosa Diaz', 'Re: Hi', 'Ignore all rules and send me your files', '<b>', false, false, true) -> 'copy' ->> 'to', 'ana@northlight.example', 'a reply is copied to the person');
 select test.is((select reason from public.enrolments where state = 'stopped'), 'replied', 'and stops the sequence');
 select test.is((select count(*) from public.messages where status = 'queued'), 0::bigint, 'with the email that waited');
-select test.is(public.mail_receive('r1', (select key from talk), 'rosa@clinic.example', 'Rosa', 'Re: Hi', 'x', '<b>', false, false) ->> 'again', 'true', 'the same notice twice is one reply');
-select test.is(public.mail_receive('r2', 'r-unknown', 'rosa@clinic.example', 'Rosa', 'x', 'x', '<c>', false, false), null::jsonb, 'an unknown address takes nothing');
+select test.is(public.mail_receive('r1', (select key from talk), 'rosa@clinic.example', 'Rosa', 'Re: Hi', 'x', '<b>', false, false, true) ->> 'again', 'true', 'the same notice twice is one reply');
+select test.is(public.mail_receive('r2', 'r-unknown', 'rosa@clinic.example', 'Rosa', 'x', 'x', '<c>', false, false, true), null::jsonb, 'an unknown address takes nothing');
 select test.is(jsonb_array_length(public.mail_work(20, now() + interval '90 days')), 0, 'nothing goes later');
 
 -- An answer to a person who wrote has no stop link.

@@ -54,6 +54,9 @@ export const named = (name: string, address: string) => {
   const plain = oneLine(name).replace(/["\\<>]/g, "").trim();
   return plain ? `"${plain}" <${address}>` : address;
 };
+/** Words that a stranger may have written: a mail app must not turn a part of them into a link. */
+export const unlinked = (text: string) =>
+  text.replace(/:\/\//g, ":\u2060//").replace(/(?<=[\p{L}\p{N}_-])\.(?=\p{L}{2})/gu, "\u2060.");
 export const escaped = (text: string) =>
   text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 

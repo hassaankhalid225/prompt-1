@@ -17,6 +17,23 @@ class MemoryRows implements RowServer {
   List<Map<String, Object?>> _table(String name) =>
       tables.putIfAbsent(name, () => []);
 
+  /// The plan that counts now, as public.current_plan says it.
+  String planOf(String workspaceId) {
+    final row = _table('entitlements')
+        .where((e) => e['workspace_id'] == workspaceId)
+        .firstOrNull;
+    final now = _now();
+    bool runs(String field) =>
+        DateTime.tryParse('${row?[field]}')?.isAfter(now) ?? false;
+    final paid = row?['paid_plan'] as String? ?? 'free';
+    return paid != 'free' &&
+            (row?['access_until'] == null || runs('access_until'))
+        ? paid
+        : runs('trial_ends_at')
+        ? 'pro'
+        : 'free';
+  }
+
   String _start() {
     if (failure case final failure?) throw failure;
     final me = person();

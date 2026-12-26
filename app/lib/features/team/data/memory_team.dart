@@ -63,19 +63,8 @@ class MemoryTeam implements TeamServer {
     return name.isEmpty ? (emails[person] ?? '').split('@').first : name;
   }
 
-  PlanName _plan(String workspaceId) {
-    final e = _table('entitlements')
-        .firstWhere((row) => row['workspace_id'] == workspaceId);
-    final until = e['access_until'] as String?;
-    final paid = PlanName.parse(e['paid_plan']) ?? PlanName.free;
-    if (paid != PlanName.free &&
-        (until == null || DateTime.parse(until).isAfter(_now()))) {
-      return paid;
-    }
-    return DateTime.parse(e['trial_ends_at']! as String).isAfter(_now())
-        ? PlanName.pro
-        : PlanName.free;
-  }
+  PlanName _plan(String workspaceId) =>
+      PlanName.parse(_rows.planOf(workspaceId))!;
 
   Iterable<Map<String, Object?>> _waiting(String workspaceId) => _table(
     'invitations',

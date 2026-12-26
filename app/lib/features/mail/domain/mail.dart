@@ -70,6 +70,9 @@ class Message {
   bool get automaticReply => fields['automatic_reply'] == true;
   bool get junk => fields['junk'] == true;
   bool get newAddress => fields['new_address'] == true;
+
+  /// Nothing vouched for the address of the sender.
+  bool get unproven => fields['unproven'] == true;
   bool get isAutomatic => fields['how'] == 'sequence';
 
   /// Can still be written.

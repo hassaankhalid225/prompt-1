@@ -105,6 +105,8 @@ export interface AssistantTimes {
 }
 
 const mostLookups = 8;
+/** Letters of one lookup that go to the provider. */
+const mostFound = 40_000;
 const mostCards = 5;
 const kinds = new Set([
   "lead",
@@ -447,11 +449,14 @@ export class Assistant {
         : Array.isArray(value)
         ? value.slice(0, 40).map(cut)
         : value && typeof value === "object"
-        ? Object.fromEntries(Object.entries(value).map(([key, v]) => [key, cut(v)]))
+        ? Object.fromEntries(Object.entries(value).slice(0, 40).map(([key, v]) => [key.slice(0, 60), cut(v)]))
         : value;
+    // The app sends these records, so their number and size is not taken on trust.
+    const kept = cut(out) as unknown[];
+    while (kept.length > 1 && JSON.stringify(kept).length > mostFound) kept.pop();
     const content = JSON.stringify({
       total: typeof result.total === "number" ? result.total : records.length,
-      records: cut(out),
+      records: kept,
       ...(typeof result.note === "string" ? { note: result.note.slice(0, 500) } : {}),
       ...(text ? { text_from_outside: mask.hide(text) } : {}),
     });

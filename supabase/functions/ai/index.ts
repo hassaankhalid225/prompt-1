@@ -1,3 +1,4 @@
+import { textOf } from "../_shared/read.ts";
 import { caller, note } from "../_shared/problem.ts";
 import { type About, Assistant, type AssistantEvent } from "./assistant.ts";
 import { ClaudeProvider } from "./claude.ts";
@@ -93,8 +94,8 @@ Deno.serve(async (request) => {
   if (!authorization) return json({ error: "not_signed_in" }, 401);
   let body: Record<string, unknown>;
   try {
-    const text = await request.text();
-    if (text.length > 400_000) return json({ error: "too_long" }, 413);
+    const text = await textOf(request, 1_200_000);
+    if (text === null || text.length > 400_000) return json({ error: "too_long" }, 413);
     body = JSON.parse(text);
   } catch {
     return json({ error: "not_json" }, 400);

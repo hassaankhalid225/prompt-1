@@ -413,6 +413,15 @@ class MemoryMail implements MailServer {
               client['archived_at'] != null) {
       return {'refused': 'ended'};
     }
+    if (_rows.planOf(start.workspaceId) == 'free' &&
+        _all(SyncTable.enrolments).any(
+          (e) =>
+              e['workspace_id'] == start.workspaceId &&
+              e['sequence_id'] != start.sequenceId &&
+              const {'running', 'review'}.contains(e['state']),
+        )) {
+      return {'refused': 'plan'};
+    }
     final email = start.email.trim().toLowerCase();
     if (!_isEmail(email)) return {'refused': 'noAddress'};
     final json = _look(start.workspaceId, start.leadId, start.clientId, email);

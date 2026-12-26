@@ -61,6 +61,18 @@ function spentOn(model: string, usage: Usage) {
   };
 }
 
+/**
+ * What a request that ended early has cost: what the provider said so far, and for the words that had
+ * arrived a guess on the high side. Without any word from it, the question alone is counted.
+ */
+function spentSoFar(model: string, begun: Usage | null, asked: number, soFar: string, signal: AbortSignal) {
+  if (!begun && !signal.aborted) return {};
+  return spentOn(model, {
+    ...(begun ?? { input_tokens: Math.ceil(asked / 3) }),
+    output_tokens: Math.max(begun?.output_tokens ?? 0, Math.ceil(soFar.length / 3)),
+  });
+}
+
 /** Why a request ended with an error. */
 function troubleOf(error: unknown, signal: AbortSignal): { outcome: Outcome; detail?: string } {
   if (signal.aborted) return { outcome: signal.reason === "stopped" ? "stopped" : "timed_out" };
@@ -92,6 +104,7 @@ export class ClaudeProvider implements AiProvider {
 
   private async send(question: Question, model: string, strong: boolean): Promise<Answer | "unknown_model"> {
     let soFar = "";
+    let begun: Usage | null = null;
     const ended = (outcome: Outcome, more: Partial<Answer> = {}): Answer => ({
       outcome,
       partial: soFar,
@@ -127,6 +140,10 @@ export class ClaudeProvider implements AiProvider {
         messages: [{ role: "user", content: question.content }],
       }, { signal: question.signal });
       for await (const event of stream) {
+        if (event.type === "message_start") begun = event.message.usage;
+        if (event.type === "message_delta" && begun) {
+          begun = { ...begun, output_tokens: event.usage.output_tokens };
+        }
         if (event.type === "content_block_start" && event.content_block.type === "text") soFar = "";
         if (event.type === "content_block_delta" && event.delta.type === "text_delta") {
           soFar += event.delta.text;
@@ -157,7 +174,8 @@ export class ClaudeProvider implements AiProvider {
         return "unknown_model";
       }
       const { outcome, detail } = troubleOf(error, question.signal);
-      return ended(outcome, { detail });
+      const asked = question.instructions.length + (question.profile?.length ?? 0) + question.content.length;
+      return ended(outcome, { ...spentSoFar(model, begun, asked, soFar, question.signal), detail });
     }
   }
 
@@ -168,6 +186,7 @@ export class ClaudeProvider implements AiProvider {
 
   private async step(talk: Talk, model: string): Promise<Reply | "unknown_model"> {
     let soFar = "";
+    let begun: Usage | null = null;
     const ended = (outcome: Outcome, more: Partial<Reply> = {}): Reply => ({
       outcome,
       text: soFar,
@@ -199,6 +218,10 @@ export class ClaudeProvider implements AiProvider {
         messages: talk.messages as Anthropic.Beta.Messages.BetaMessageParam[],
       }, { signal: talk.signal });
       for await (const event of stream) {
+        if (event.type === "message_start") begun = event.message.usage;
+        if (event.type === "message_delta" && begun) {
+          begun = { ...begun, output_tokens: event.usage.output_tokens };
+        }
         if (event.type === "content_block_start" && event.content_block.type === "text" && soFar) {
           soFar += "\n\n";
         }
@@ -234,7 +257,8 @@ export class ClaudeProvider implements AiProvider {
         return "unknown_model";
       }
       const { outcome, detail } = troubleOf(error, talk.signal);
-      return ended(outcome, { detail });
+      const asked = talk.instructions.length + talk.profile.length + JSON.stringify(talk.messages).length;
+      return ended(outcome, { ...spentSoFar(model, begun, asked, soFar, talk.signal), detail });
     }
   }
 }

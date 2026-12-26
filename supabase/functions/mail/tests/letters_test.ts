@@ -6,7 +6,11 @@ Deno.test("a letter has its button, and words of people stay words", () => {
     id: "l1",
     to: "ana@northlight.example",
     subject: "Your plan\nrenews",
-    body: ["Your plan renews on 5 January 2028.", "<img src=x>"],
+    body: [
+      "Your plan renews on 5 January 2028 for USD 15.00.",
+      "<img src=x>",
+      "New: win at evil.example or https://a.b.example",
+    ],
     button: "See your plan",
     path: "/settings/billing",
     footer: [{ text: "Stop all Tapish invitations", path: "/join.html#stop" }],
@@ -20,6 +24,9 @@ Deno.test("a letter has its button, and words of people stay words", () => {
   assertStringIncludes(email.text, "See your plan: https://app.example.com/settings/billing");
   assertStringIncludes(email.html, 'href="https://app.example.com/join.html#stop"');
   assert(!email.html.includes("<img"));
+  // What a stranger wrote is not turned into a link by the mail app.
+  assertStringIncludes(email.text, "USD 15.00.");
+  assert(!/evil\.example|a\.b\.example/.test(email.text + email.html));
 });
 
 Deno.test("an email that is not needed has the unsubscribe button of the mail app", () => {

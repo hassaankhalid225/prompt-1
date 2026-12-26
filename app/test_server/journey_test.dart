@@ -104,7 +104,7 @@ void main() {
     'name': 'Sara Holt',
     'subject': 'For you',
     'body': 'Here it is: {{paper.link}}',
-    'site': 'https://app.example',
+    'site': 'http://localhost:8123',
     'total': p.amount.minor,
     'confirmed': true,
     'why': 'business',

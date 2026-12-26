@@ -283,7 +283,7 @@ Deno.test("paddle: a no of the service is no plan", async () => {
 
 Deno.test("the stores: signed messages become the same events", async () => {
   const now = Date.parse("2027-01-01T10:00:00Z");
-  const read = async (event: object, secret = "s") => {
+  const read = async (event: object, secret = "s", sandbox = false) => {
     const body = JSON.stringify({
       api_version: "1.0",
       event: {
@@ -294,6 +294,7 @@ Deno.test("the stores: signed messages become the same events", async () => {
         original_transaction_id: "GPA.1",
         store: "PLAY_STORE",
         expiration_at_ms: now + 86_400_000,
+        environment: "PRODUCTION",
         currency: "USD",
         price_in_purchased_currency: 15,
         ...event,
@@ -306,6 +307,7 @@ Deno.test("the stores: signed messages become the same events", async () => {
       body,
       "s",
       now,
+      sandbox,
     );
   };
   assertEquals(await read({ type: "RENEWAL" }, "other"), null);
@@ -330,4 +332,9 @@ Deno.test("the stores: signed messages become the same events", async () => {
     60000,
   );
   assertEquals(await read({ type: "TEST" }), []);
+  // A purchase in a test account gives a plan only on a test server.
+  const test = { type: "INITIAL_PURCHASE", environment: "SANDBOX" };
+  assertEquals(await read(test), []);
+  assertEquals(await read({ type: "INITIAL_PURCHASE", store: "TEST_STORE" }), []);
+  assertEquals((await read(test, "s", true))!.length, 1);
 });

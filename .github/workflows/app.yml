@@ -57,6 +57,8 @@ jobs:
       - run: dart format --output none --set-exit-if-changed lib test test_server tool integration_test
       - run: flutter analyze --fatal-infos
       - run: flutter test --coverage
+      - name: No package has a known security problem
+        run: python3 ../tool/known_problems.py
       - name: Coverage of domain, data and formats is 80% or more
         run: dart run tool/check_coverage.dart
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7

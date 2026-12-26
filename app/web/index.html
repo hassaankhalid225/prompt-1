@@ -17,10 +17,17 @@
   <style>
     html { background: #F7F5EF; color: #14181F; }
     @media (prefers-color-scheme: dark) { html { background: #121110; color: #F7F5EF; } }
+    #start { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 16px; font: 500 28px/1 Georgia, serif; }
+    #start i { display: block; width: 96px; height: 2px; overflow: hidden; background: rgb(128 128 128 / .3); }
+    #start i::after { content: ""; display: block; width: 40%; height: 100%; background: currentColor; animation: go 1.2s ease-in-out infinite alternate; }
+    @keyframes go { to { transform: translateX(150%); } }
+    @media (prefers-reduced-motion: reduce) { #start i::after { width: 100%; animation: none; opacity: .5; } }
     noscript { display: block; padding: 24px; font: 16px/1.5 sans-serif; }
   </style>
 </head>
 <body>
+  <!-- Until the app draws its first picture. flutter_bootstrap.js takes it away. -->
+  <div id="start" role="status" aria-label="Tapish is loading">Tapish<i></i></div>
   <noscript>Tapish needs JavaScript. Turn it on in your browser and load the page again.</noscript>
   <script src="flutter_bootstrap.js" async></script>
 </body>

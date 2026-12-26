@@ -24,7 +24,8 @@ export function unchunk(bytes: Uint8Array): Uint8Array {
   while (at < bytes.length) {
     const end = bytes.indexOf(10, at);
     if (end < 0) break;
-    const size = parseInt(new TextDecoder().decode(bytes.subarray(at, end)), 16);
+    const line = new TextDecoder().decode(bytes.subarray(at, Math.min(end, at + 100)));
+    const size = parseInt(/^[0-9a-f]{1,8}(?=[;\s]|$)/i.exec(line)?.[0] ?? "0", 16);
     if (!size) break;
     parts.push(bytes.subarray(end + 1, end + 1 + size));
     at = end + 1 + size + 2;
@@ -107,7 +108,10 @@ export const reader =
       ) {
         return { problem: "connect" };
       }
-      return { body: new TextDecoder().decode(chunked ? unchunk(raw) : raw), mark: line("etag") };
+      return {
+        body: new TextDecoder().decode(chunked ? unchunk(raw) : raw),
+        mark: line("etag")?.replaceAll("\0", "").slice(0, 200),
+      };
     }
 
     let timer: ReturnType<typeof setTimeout> | undefined;

@@ -1,3 +1,4 @@
+import { textOf } from "../_shared/read.ts";
 import type { Read } from "./engine.ts";
 import { isSigned, same } from "./signature.ts";
 import { leadOf } from "./webhook.ts";
@@ -91,8 +92,8 @@ export async function answer(
       return page ? json({ ...page, check: settings.siteKey ?? null }) : json({ state: "none" }, 404);
     }
     if (request.method !== "POST") return json({ error: "method" }, 405);
-    const text = await request.text();
-    if (text.length > 65_536) return json({ error: "too_large" }, 413);
+    const text = await textOf(request, 65_536);
+    if (text === null) return json({ error: "too_large" }, 413);
     let body: { form?: unknown; entry?: Record<string, unknown>; check?: unknown };
     try {
       body = JSON.parse(text);
@@ -137,8 +138,8 @@ export async function answer(
     if (!/^application\/json\b/i.test(request.headers.get("content-type") ?? "")) {
       return refuse(415, "json_required");
     }
-    const text = await request.text();
-    if (new TextEncoder().encode(text).length > 262_144) return refuse(413, "too_large");
+    const text = await textOf(request, 262_144);
+    if (text === null) return refuse(413, "too_large");
     const inHeader = request.headers.get("idempotency-key");
     const signature = request.headers.get("x-tapish-signature");
     if (found.signed && !await isSigned(signature, inHeader ?? "", text, found.secret)) {

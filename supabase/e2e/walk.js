@@ -9,19 +9,29 @@ const path = require('path');
 const [root, pictures] = process.argv.slice(2);
 const mailbox = 'http://127.0.0.1:54324';
 const types = {
-  '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.wasm': 'application/wasm',
+  '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.wasm': 'application/wasm',
   '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.ttf': 'font/ttf', '.otf': 'font/otf',
 };
 
 fs.writeFileSync(path.join(root, 'public/server.js'),
   `window.tapishServer = { url: "${process.env.URL}", key: "${process.env.KEY}" };\n`);
+// The rules of the real host: which page answers an address, and the headers, so that a page that
+// they would break fails here first.
+const host = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8'));
+const rule = (source) => new RegExp(`^${source.replace(/:\w+\*/g, '.*').replace(/:\w+/g, '[^/]+')}$`);
 const server = http.createServer((ask, answer) => {
   const at = decodeURIComponent(ask.url.split('?')[0]);
   let file = path.join(root, at);
   if (!file.startsWith(root) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
-    file = path.join(root, /^\/(p|c|i|portal)\//.test(at) ? 'paper.html' : /^\/admin(\/|$)/.test(at) ? 'admin.html' : at.startsWith('/f/') ? 'form.html' : at.startsWith('/emails/') ? 'emails.html' : 'index.html');
+    const to = host.rewrites.find((r) => r.destination.startsWith('/') && rule(r.source).test(at));
+    if (!to) return answer.writeHead(404).end();
+    file = path.join(root, to.destination);
   }
-  answer.writeHead(200, { 'content-type': types[path.extname(file)] || 'application/octet-stream' });
+  const headers = { 'content-type': types[path.extname(file)] || 'application/octet-stream' };
+  for (const h of host.headers.filter((r) => rule(r.source).test(at))) {
+    for (const { key, value } of h.headers) headers[key] = value.replace("connect-src 'self'", `connect-src 'self' ${process.env.URL} ${process.env.URL.replace('http', 'ws')}`);
+  }
+  answer.writeHead(200, headers);
   fs.createReadStream(file).pipe(answer);
 });
 
@@ -48,11 +58,23 @@ module.exports = async (steps, options = {}) => {
   let step = '';
   let n = 0;
   const errors = [];
-  for (const p of [page, client]) p.on('pageerror', (e) => errors.push(e.stack || e.message));
+  const listen = (p) => {
+    p.on('pageerror', (e) => errors.push(e.stack || e.message));
+    p.on('console', (m) => { if (/Content Security Policy/.test(m.text())) errors.push(m.text()); });
+  };
+  [page, client].forEach(listen);
 
   // What a person can do on a page.
+  // With AXE=<file of axe-core> the public pages are checked for people who use other ways to see and press.
+  const look = async (page, name) => {
+    if (!process.env.AXE || await page.locator('flt-glass-pane, flutter-view').count()) return;
+    if (!await page.evaluate(() => !!window.axe)) await page.evaluate(require('fs').readFileSync(process.env.AXE, 'utf8'));
+    const { violations } = await page.evaluate(() => window.axe.run({ runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] }));
+    console.log(`axe ${name}: ${violations.length} found`);
+    for (const v of violations) console.log(`  AXE ${name} ${v.impact} ${v.id}: ${v.nodes.map((x) => x.target.join(' ')).slice(0, 4).join(' | ')}`);
+  };
   const hands = (page) => {
-    const shot = (name) => pictures && page.screenshot({ path: path.join(pictures, `${++n}-${name}.png`) });
+    const shot = async (name) => { await look(page, name); if (pictures) await page.screenshot({ path: path.join(pictures, `${++n}-${name}.png`) }); };
     const button = (name) => page.getByRole('button', { name, exact: typeof name === 'string' }).last();
     const click = async (name, wait = 900) => {
       step = `press ${name}`;
@@ -96,7 +118,7 @@ module.exports = async (steps, options = {}) => {
   const another = async (options = {}) => {
     const theirs = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 2, locale: 'en-GB', timezoneId: 'Europe/London', ...options });
     const page = await theirs.newPage();
-    page.on('pageerror', (e) => errors.push(e.stack || e.message));
+    listen(page);
     return hands(page);
   };
 
@@ -107,7 +129,7 @@ module.exports = async (steps, options = {}) => {
     await click('Skip setup', 2500);
     const workspace = sql(`select m.workspace_id from memberships m join auth.users u on u.id = m.account_id where u.email = '${me}'`);
     const at = (name) => { step = name; };
-    await steps({ page, client, me, workspace, site, sql, open, click, fill, same, shot, button, at, join, another, code });
+    await steps({ page, look, client, me, workspace, site, sql, open, click, fill, same, shot, button, at, join, another, code });
     if (errors.length) throw new Error(errors.join('\n'));
   } catch (e) {
     console.log(`FAILED at "${step}": ${e.message.slice(0, 600)}`);

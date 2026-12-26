@@ -1,3 +1,4 @@
+import { textOf } from "../_shared/read.ts";
 import { type Post, signed } from "./send.ts";
 
 /** Calls a function of supabase/migrations/20270112000022_api_and_events.sql. */
@@ -28,25 +29,6 @@ function same(a: string, b: string): boolean {
   let differs = x.length ^ y.length;
   for (let i = 0; i < x.length; i++) differs |= x[i] ^ (y[i] ?? 0);
   return differs === 0;
-}
-
-/** Reads at most [most] bytes; null when there is more. */
-async function textOf(request: Request, most: number): Promise<string | null> {
-  if (!request.body) return "";
-  const parts: Uint8Array[] = [];
-  let size = 0;
-  for await (const part of request.body) {
-    size += part.length;
-    if (size > most) return null;
-    parts.push(part);
-  }
-  const all = new Uint8Array(size);
-  let at = 0;
-  for (const part of parts) {
-    all.set(part, at);
-    at += part.length;
-  }
-  return new TextDecoder().decode(all);
 }
 
 /** Sends the events that are due, several at a time. */

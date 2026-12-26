@@ -1,3 +1,4 @@
+import { textOf } from "../_shared/read.ts";
 import { type Alert, type Channels, sendAlert } from "./channels.ts";
 
 export type Call = (name: string, args: Record<string, unknown>) => Promise<unknown>;
@@ -44,8 +45,8 @@ export async function answer(request: Request, call: Call, settings: Settings): 
   const { channels, slack, bot } = settings;
   const what = new URL(request.url).pathname.split("/").at(-1);
   const ask = channels.ask ?? fetch;
-  const body = request.method === "POST" ? await request.text() : "";
-  if (body.length > 100_000) return json({ error: "too_long" }, 413);
+  const body = request.method === "POST" ? await textOf(request, 100_000) : "";
+  if (body === null) return json({ error: "too_long" }, 413);
   const read = () => {
     try {
       const value = JSON.parse(body);

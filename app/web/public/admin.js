@@ -112,7 +112,7 @@
   // Columns are [name, cell, isNumber].
   const table = (columns, rows, none) => rows?.length
     ? h("div", { class: "scroll" }, h("table", {},
-      h("thead", {}, h("tr", {}, columns.map(([name, , n]) => h("th", { scope: "col", class: n ? "n" : null }, name)))),
+      h("thead", {}, h("tr", {}, columns.map(([name, , n]) => name ? h("th", { scope: "col", class: n ? "n" : null }, name) : h("td", {})))),
       h("tbody", {}, rows.map((row) => h("tr", {}, columns.map(([, cell, n]) => h("td", { class: n ? "n" : null }, cell(row) ?? "")))))))
     : h("p", { class: "soft" }, none);
   const part = (title, ...children) => h("section", {}, h("h2", {}, title), children);

@@ -199,6 +199,27 @@ void main() {
     expect(after['state'], 'running');
   });
 
+  test('the Free plan runs one sequence at a time', () async {
+    final w = _World();
+    expect(
+      (await w.mail.start(w.start('afterProposal', lead: 'lead-4'))).refused,
+      isNull,
+    );
+    w.demo.rows.tables['entitlements']!.first.addAll({
+      'paid_plan': 'free',
+      'trial_ends_at': '2020-01-01T00:00:00Z',
+    });
+    final leads = w.rows(SyncTable.leads);
+    final free = leads.entries.firstWhere(
+      (l) =>
+          l.key != 'lead-4' &&
+          l.value['marketplace'] == null &&
+          const {'fresh', 'contacted'}.contains(l.value['stage']),
+    );
+    final other = await w.mail.start(w.start('afterCall', lead: free.key));
+    expect(other.refused, 'plan');
+  });
+
   test('a sequence can be paused, taken up again and removed', () async {
     final w = _World();
     await w.mail.start(w.start('afterProposal', lead: 'lead-4'));

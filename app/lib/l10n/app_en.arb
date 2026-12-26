@@ -7927,5 +7927,9 @@
   "licences": "Licences",
   "@licences": {"description": "Row that opens the list of open-source licences"},
   "foundArticles": "Help articles",
-  "@foundArticles": {"description": "Heading of a group of search results"}
+  "@foundArticles": {"description": "Heading of a group of search results"},
+  "errPlanSequences": "The Free plan runs one follow-up sequence at a time, and another one is running now. Wait until it ends, or choose a plan without this limit.",
+  "@errPlanSequences": {"description": "Why a sequence did not start."},
+  "unprovenSender": "Sender not confirmed",
+  "@unprovenSender": {"description": "Tag on a received email whose sender address could not be checked"}
 }

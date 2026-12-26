@@ -104,7 +104,11 @@ select public.outside_done(test.kept('cal')::uuid, null, 'etag2') \g /dev/null
 set role authenticated;
 select test.is((select count(*) from public.busy_times where deleted_at is null), 1::bigint, 'no change leaves everything');
 set role service_role;
-select count(public.outside_done(test.kept('cal')::uuid, null, null, 'gone')) from generate_series(1, 7) \g /dev/null
+do $$ begin for i in 1..7 loop
+  perform public.outside_work(20, null, now() + i * interval '1 day');
+  perform public.outside_done(test.kept('cal')::uuid, null, null, 'gone', now() + i * interval '1 day');
+end loop; end $$;
+select test.is(jsonb_array_length(public.outside_work(20, test.kept('cal')::uuid, now() + interval '7 days 30 seconds')), 0, 'by hand it is read once a minute');
 set role authenticated;
 select test.is((select count(*) from public.notices where words = 'calendarStopped:Work'), 1::bigint, 'after six failures she is told, once');
 select test.is(public.my_calendars(:a) #>> '{outside,0,problem}', 'gone', 'and sees why');

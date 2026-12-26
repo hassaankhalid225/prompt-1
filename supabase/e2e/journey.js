@@ -8,7 +8,7 @@
 // Needs Playwright with Chromium. The emails with codes come from the local mailbox.
 const walk = require('./walk');
 
-walk(async ({ page, client, workspace, site, sql, open, click, fill, same, shot, button, at }) => {
+walk(async ({ page, look, client, workspace, site, sql, open, click, fill, same, shot, button, at }) => {
   const paper = (kind, field) => sql(`select ${field} from papers where workspace_id = '${workspace}' and kind = '${kind}'`);
   const key = (kind) => sql(`select key from private.paper_links where paper_id = '${paper(kind, 'id')}'`);
   const send = async () => {
@@ -53,7 +53,10 @@ walk(async ({ page, client, workspace, site, sql, open, click, fill, same, shot,
 
   at('the client accepts');
   await client.goto(`${site}/p/${key('proposal')}`);
+  await client.waitForSelector('button:text-is("Accept")');
+  await look(client, 'proposal');
   await client.click('button:text-is("Accept")');
+  await look(client, 'proposal-accept');
   await client.check('#agree');
   await client.fill('#name', 'Sara Holt');
   await client.click('button:text-is("Accept")');
@@ -72,6 +75,7 @@ walk(async ({ page, client, workspace, site, sql, open, click, fill, same, shot,
   at('the client signs');
   await client.goto(`${site}/c/${key('contract')}`);
   await client.waitForSelector('#typed');
+  await look(client, 'contract');
   await client.fill('#name', 'Sara Holt');
   await client.fill('#email', 'sara@holt.example');
   await client.fill('#typed', 'Sara Holt');
@@ -88,6 +92,10 @@ walk(async ({ page, client, workspace, site, sql, open, click, fill, same, shot,
   await click('Check and send', 2500);
   await send();
   same(paper('invoice', "number || ' ' || status"), 'INV-0001 sent', 'the invoice is sent');
+  await client.goto(`${site}/i/${key('invoice')}`);
+  await client.waitForSelector('h1');
+  await client.waitForTimeout(1500);
+  await look(client, 'invoice');
   await click('Record a payment');
   await click('Save', 2500);
   await shot('invoice-paid');

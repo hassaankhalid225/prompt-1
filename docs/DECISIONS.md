@@ -272,3 +272,14 @@ One line per decision, newest at the bottom. Format: date, decision, reason.
 | 266 | 2026-12-26 | One article for all platforms, without pictures | Pictures of screens go out of date with every change; the articles name the buttons and open the right screen |
 | 267 | 2026-12-26 | A suggested answer to a message of a customer only fills the box of the staff; "Approve and send" and "Discard" of the PRD are left out | It then goes the same way as a written answer, with the same reading before sending. A suggestion that is not used needs no button |
 | 268 | 2026-12-26 | Suggestions with a promise, a date, a link or an account change are thrown away by fixed rules on the server; their cost counts for the product, not for the customer | A text of an AI must not bind the business, and the customer did not ask for it |
+| 269 | 2026-12-26 | The web app is a WebAssembly build | In the same browser it opened faster than the JavaScript build (2.2 s on cable, 4.8 s on 4G) and is smaller; browsers without it get JavaScript by themselves |
+| 270 | 2026-12-26 | Budget for the first visit on the web: 5 MB over the wire | Measured 4.1 MB. Flutter alone is about 3 MB, so less is not realistic; later visits come from the cache |
+| 271 | 2026-12-26 | Letters that our fonts lack come through our own site (`/fallback-fonts`), which passes them on from Google Fonts | The browser then talks to nobody else, and the content security policy stays narrow |
+| 272 | 2026-12-26 | One test opens every screen and checks contrast, names, size and keyboard focus; the chips of the month in the calendar may be smaller than 48 px | The same appointments are in the list view at full size |
+| 273 | 2026-12-26 | The address of the site is the server setting `site_url`; without it only localhost is taken | A value from the app could lead clients to another site |
+| 274 | 2026-12-26 | Only the first ten stopped AI answers of a person in a month are given back | The PRD gives a stopped answer back; without a limit that is free use at our cost |
+| 275 | 2026-12-26 | A reply whose sender cannot be proven is kept and marked, but not forwarded and not counted as contact | Throwing it away could lose a real client; trusting it helps swindlers |
+| 276 | 2026-12-26 | On Free only one sequence runs at a time, checked on the server; what runs when a plan ends runs to its end | The plan page promises it; breaking off in the middle would harm the customer's client |
+| 277 | 2026-12-26 | Purchases of the stores' test systems count only with `STORES_SANDBOX=true` | A test purchase is free and must not open a paid plan |
+| 278 | 2026-12-26 | Words of customers in emails of the app cannot become links | Our address would vouch for them |
+| 279 | 2026-12-26 | Emails of the app (codes, invitations, notices) are deleted after 30 days | Nobody needs them longer, and they hold addresses |

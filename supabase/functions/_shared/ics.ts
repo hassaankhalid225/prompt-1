@@ -1,6 +1,6 @@
 export const icsTime = (at: string) => new Date(at).toISOString().replace(/[-:]|\.\d+/g, "");
 export const icsText = (text: string) =>
-  text.replace(/\\/g, "\\\\").replace(/\r?\n/g, "\\n").replace(/([,;])/g, "\\$1");
+  text.replace(/\\/g, "\\\\").replace(/\r\n?|\n/g, "\\n").replace(/([,;])/g, "\\$1");
 /** A line of a calendar file holds at most 75 bytes. */
 export function fold(line: string): string {
   const bytes = new TextEncoder();

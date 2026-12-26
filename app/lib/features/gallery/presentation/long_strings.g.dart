@@ -8140,4 +8140,8 @@ class LongStrings extends StringsEn {
   String get licences => lengthen(super.licences);
   @override
   String get foundArticles => lengthen(super.foundArticles);
+  @override
+  String get errPlanSequences => lengthen(super.errPlanSequences);
+  @override
+  String get unprovenSender => lengthen(super.unprovenSender);
 }

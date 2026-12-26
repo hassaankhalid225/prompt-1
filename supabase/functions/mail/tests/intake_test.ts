@@ -31,3 +31,19 @@ Deno.test("only a clear yes counts", () => {
   const { mail } = intake({ id: "1", from: "a@b.example", text: "Hi", proven: "true" }, "k");
   assertEquals([mail.proven, mail.first, mail.marketplace], [false, null, ""]);
 });
+
+Deno.test("words that are made to keep the server busy are read as fast as others", () => {
+  const begun = performance.now();
+  for (
+    const text of [
+      "-".repeat(1_000_000),
+      "- ".repeat(500_000) + "x",
+      "-- fwd --\nFrom: " + "a@".repeat(400_000),
+      "-- fwd --\nFrom: " + "a.".repeat(400_000) + "@",
+      "-- fwd --\n" + " ".repeat(800_000) + "From: x",
+      ("-- a" + "-".repeat(150) + "x\n").repeat(5000),
+    ]
+  ) intake({ id: "1", from: "a@b.example", text }, "k");
+  const took = performance.now() - begun;
+  if (took > 500) throw new Error(`took ${Math.round(took)} ms`);
+});

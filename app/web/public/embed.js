@@ -5,7 +5,9 @@
   const script = document.currentScript;
   const home = new URL(script.src).origin;
   const frame = document.createElement("iframe");
-  frame.src = `${home}/f/${encodeURIComponent(script.dataset.form)}?embed=1${location.search.replace("?", "&")}`;
+  // Only the name of the campaign goes along. The rest of an address can hold private things.
+  const campaign = new URLSearchParams(location.search).get("utm_campaign");
+  frame.src = `${home}/f/${encodeURIComponent(script.dataset.form)}?embed=1${campaign ? `&utm_campaign=${encodeURIComponent(campaign)}` : ""}`;
   frame.title = script.dataset.title || "Contact form";
   frame.style.cssText = "width:100%;height:640px;border:0;color-scheme:light dark";
   script.after(frame);

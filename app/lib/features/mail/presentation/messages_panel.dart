@@ -357,6 +357,8 @@ class _MessageRowState extends ConsumerState<MessageRow> {
               if (m.automaticReply)
                 ReasonTag(s.automaticReply, sign: ReasonSign.minus),
               if (m.junk) ReasonTag(s.junkMail, sign: ReasonSign.flag),
+              if (m.unproven)
+                ReasonTag(s.unprovenSender, sign: ReasonSign.flag),
               if (m.newAddress) Text(s.otherAddress(m.email), style: small),
               if (m.waiting) const WaitingTag(),
             ],

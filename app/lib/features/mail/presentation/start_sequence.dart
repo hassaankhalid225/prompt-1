@@ -279,17 +279,22 @@ class _StartSequenceState extends ConsumerState<StartSequence> {
               child: TapishBanner(
                 kind: BannerKind.warning,
                 title: warning,
-                action: refused == 'noPostalAddress'
-                    ? TapishButton(
-                        label: s.addPostal,
-                        kind: ButtonKind.secondary,
-                        onPressed: () {
-                          final router = GoRouter.of(context);
-                          Navigator.pop(context);
-                          router.go(Routes.mail);
-                        },
-                      )
-                    : null,
+                action: switch (switch (refused) {
+                  'noPostalAddress' => (s.addPostal, Routes.mail),
+                  'plan' => (s.planSee, Routes.plans),
+                  _ => null,
+                }) {
+                  (final label, final place) => TapishButton(
+                    label: label,
+                    kind: ButtonKind.secondary,
+                    onPressed: () {
+                      final router = GoRouter.of(context);
+                      Navigator.pop(context);
+                      router.go(place);
+                    },
+                  ),
+                  _ => null,
+                },
               ),
             ),
           if (plan != null && refused == null) ...[

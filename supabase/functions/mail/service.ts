@@ -1,3 +1,4 @@
+import { textOf } from "../_shared/read.ts";
 import { intake, intakeKey } from "./intake.ts";
 import { compose, type Places, type Work } from "./compose.ts";
 import { type BookingWork, composeBooking } from "./booking.ts";
@@ -128,8 +129,8 @@ export async function answer(
   if (request.method !== "POST") return json({ error: "method" }, 405);
   const url = new URL(request.url);
   const what = url.pathname.split("/").at(-1);
-  const body = await request.text();
-  if (body.length > 1_000_000) return json({ error: "too_long" }, 413);
+  const body = await textOf(request, 1_000_000);
+  if (body === null) return json({ error: "too_long" }, 413);
   const read = () => {
     try {
       const value = JSON.parse(body);
@@ -198,6 +199,7 @@ export async function answer(
         header: word("header"),
         automatic: mail.automatic === true,
         spam: mail.spam === true,
+        proven: mail.proven === true,
       }) as { copy?: { to: string; from_name: string; reply_to: string } } | null;
       if (kept === null) return json({ error: "no_such_address" }, 404);
       if (kept.copy) {

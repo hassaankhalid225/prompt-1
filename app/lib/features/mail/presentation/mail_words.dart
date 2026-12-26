@@ -81,6 +81,7 @@ String refusedWords(Strings s, Formats f, MailAnswer answer) {
     'firstLimit' => s.errFirst(look.firstLimit),
     'off' => s.errOff,
     'ended' => s.errEnded,
+    'plan' => s.errPlanSequences,
     'offline' => s.errOffline,
     _ => s.errGone,
   };

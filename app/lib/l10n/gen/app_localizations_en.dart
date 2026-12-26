@@ -14645,4 +14645,11 @@ class StringsEn extends Strings {
 
   @override
   String get foundArticles => 'Help articles';
+
+  @override
+  String get errPlanSequences =>
+      'The Free plan runs one follow-up sequence at a time, and another one is running now. Wait until it ends, or choose a plan without this limit.';
+
+  @override
+  String get unprovenSender => 'Sender not confirmed';
 }

@@ -1,8 +1,8 @@
 import { assertEquals, assertMatch, assertRejects } from "@std/assert";
 import type { Net } from "../../_shared/internet.ts";
 import { caller } from "../../_shared/problem.ts";
-import { busyTimes, clockIn } from "../busy.ts";
-import { reader } from "../fetch.ts";
+import { type Busy, busyTimes, clockIn } from "../busy.ts";
+import { reader, unchunk } from "../fetch.ts";
 import { answer, type Item, readDue, type Settings } from "../service.ts";
 
 const now = Date.parse("2027-01-04T00:00:00Z");
@@ -10,7 +10,9 @@ const calendar = (...events: string[]) =>
   ["BEGIN:VCALENDAR", "VERSION:2.0", ...events, "END:VCALENDAR", ""].join("\r\n");
 const event = (...lines: string[]) => ["BEGIN:VEVENT", ...lines, "END:VEVENT"].join("\r\n");
 const times = (text: string, zone = "UTC") =>
-  busyTimes(text, zone, now)?.map(([a, b, d]) => `${a.slice(0, 16)} ${b.slice(0, 16)}${d ? " day" : ""}`);
+  (busyTimes(text, zone, now) as Busy[] | null)?.map(([a, b, d]) =>
+    `${a.slice(0, 16)} ${b.slice(0, 16)}${d ? " day" : ""}`
+  );
 
 Deno.test("times in UTC, in a named zone, in the person's own and in one that the file explains", () => {
   assertEquals(
@@ -271,4 +273,61 @@ Deno.test("a call of the database returns its answer, and says when it was refus
   assertEquals(await call(200, "[1]"), [1]);
   assertEquals(await call(200, ""), null);
   await assertRejects(() => call(403, '{"code": "42501", "message": "A text"}'), Error, "work: 403 42501");
+});
+
+Deno.test("no file keeps the reader busy for long", () => {
+  const quick = (text: string) => {
+    const begun = performance.now();
+    const found = busyTimes(text, "Europe/Berlin", now) as Busy[] | null;
+    const took = performance.now() - begun;
+    if (took > 4000) throw new Error(`took ${Math.round(took)} ms`);
+    return found;
+  };
+  const good = event("UID:good", "DTSTART:20270105T100000Z", "DTEND:20270105T110000Z");
+  for (
+    const rule of [
+      "FREQ=DAILY;BYMONTH=2;BYMONTHDAY=30",
+      "FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=30",
+      "FREQ=DAILY;INTERVAL=7;BYDAY=WE",
+      "FREQ=HOURLY;INTERVAL=24;BYHOUR=5",
+      "FREQ=MONTHLY;INTERVAL=12;BYMONTH=5",
+      "FREQ=MONTHLY;INTERVAL=12;BYDAY=5MO",
+      "FREQ=DAILY;INTERVAL=999999999",
+    ]
+  ) {
+    // The others are still read.
+    assertEquals(
+      quick(calendar(event("UID:bad", "DTSTART:20270104T100000Z", "DURATION:PT1H", `RRULE:${rule}`), good))
+        ?.some((b) => b[0] === "2027-01-05T10:00:00.000Z"),
+      true,
+      rule,
+    );
+  }
+  quick(
+    calendar(event("UID:1", "DTSTART:20270104T100000Z", "DURATION:P999999999D", "RRULE:FREQ=DAILY"), good),
+  );
+  const lasting = quick(calendar(event("UID:1", "DTSTART:20270104T100000Z", "DTEND:99991231T000000Z")))!;
+  assertEquals(lasting.length < 20, true);
+  quick(
+    calendar(
+      ...Array.from(
+        { length: 40_000 },
+        (_, i) => event(`UID:${i}`, "DTSTART:20270105T100000", "RRULE:FREQ=DAILY"),
+      ),
+    ),
+  );
+  // Ten years of a full calendar of a person are read.
+  const years = Array.from({ length: 10_000 }, (_, i) => {
+    const day = new Date(now - i * 9 * 3_600_000).toISOString().slice(0, 10).replaceAll("-", "");
+    return event(`UID:o${i}`, `DTSTART:${day}T100000`, `DTEND:${day}T110000`, "SUMMARY:Something");
+  });
+  assertEquals(quick(calendar(...years, good))?.at(-1)?.[0], "2027-01-05T10:00:00.000Z");
+});
+
+Deno.test("a size that is no size ends a file in pieces", () => {
+  const bytes = (text: string) => new TextEncoder().encode(text);
+  const text = (all: Uint8Array) => new TextDecoder().decode(all);
+  assertEquals(text(unchunk(bytes("3;x=1\r\nabc\r\n2\r\nde\r\n0\r\n\r\n"))), "abcde");
+  assertEquals(text(unchunk(bytes("3\r\nabc\r\n-5\r\nde\r\n0\r\n\r\n"))), "abc");
+  assertEquals(text(unchunk(bytes("zz\r\nabc\r\n"))), "");
 });

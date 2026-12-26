@@ -1,3 +1,4 @@
+import { textOf } from "../_shared/read.ts";
 import type { Paddle } from "./paddle.ts";
 import {
   BillingFailed,
@@ -23,6 +24,8 @@ export interface Settings {
   /** Where the app is. The payment page may stand on another address. */
   app: string;
   storeSecret?: string;
+  /** Test purchases of the phone stores count too. */
+  storeSandbox?: boolean;
   /** Calls the database as the person of this request. Throws NotAllowed. */
   as: (authorization: string) => Call;
 }
@@ -64,8 +67,8 @@ export async function answer(request: Request, call: Call, settings: Settings): 
   if (request.method === "OPTIONS") return new Response(null, { headers: cors });
   if (request.method !== "POST") return json({ error: "method" }, 405);
   const what = new URL(request.url).pathname.split("/").at(-1);
-  const text = await request.text();
-  if (text.length > 500_000) return json({ error: "too_long" }, 413);
+  const text = await textOf(request, 500_000);
+  if (text === null) return json({ error: "too_long" }, 413);
   const { web } = settings;
 
   // The services ------------------------------------------------------------
@@ -77,7 +80,7 @@ export async function answer(request: Request, call: Call, settings: Settings): 
   }
   if (what === "stores") {
     const events = settings.storeSecret
-      ? await readStores(request.headers, text, settings.storeSecret)
+      ? await readStores(request.headers, text, settings.storeSecret, undefined, settings.storeSandbox)
       : null;
     if (!events) return json({ error: "signature" }, 401);
     await take(events, call, null);

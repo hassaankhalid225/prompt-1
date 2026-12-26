@@ -18,6 +18,7 @@ interface StoreEvent {
   currency?: string | null;
   price_in_purchased_currency?: number | null;
   cancel_reason?: string;
+  environment?: string;
 }
 
 const channels: Record<string, string> = {
@@ -34,6 +35,7 @@ export async function readStores(
   body: string,
   secret: string,
   now = Date.now(),
+  sandbox = false,
 ): Promise<Event[] | null> {
   const signed = headers.get("x-revenuecat-webhook-signature");
   if (signed) {
@@ -45,6 +47,8 @@ export async function readStores(
   } else if (!same(headers.get("authorization") ?? "", `Bearer ${secret}`)) return null;
 
   const e = (JSON.parse(body) as { event: StoreEvent }).event;
+  // A purchase in a test account costs nothing, so it buys nothing.
+  if (!sandbox && (e.environment !== "PRODUCTION" || e.store === "TEST_STORE")) return [];
   const channel = channels[e.store ?? ""];
   // The app signs in to the store service with the id of the workspace.
   const workspace = [e.app_user_id, e.original_app_user_id].find(isId);

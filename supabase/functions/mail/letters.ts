@@ -1,4 +1,4 @@
-import { type Email, escaped, oneLine, type Places } from "./compose.ts";
+import { type Email, escaped, oneLine, type Places, unlinked } from "./compose.ts";
 
 /** One email as public.letter_work gives it out. */
 export interface LetterWork {
@@ -17,6 +17,8 @@ export interface LetterWork {
 export function composeLetter(work: LetterWork, places: Places): Email {
   const link = work.path ? places.site + work.path : null;
   const more = (work.footer ?? []).map((f) => ({ text: f.text, url: places.site + f.path }));
+  // Titles of leads, names and notes stand in these words.
+  const body = work.body.map(unlinked);
   const signed = `Tapish${places.support ? `, ${places.support}` : ""}`;
   return {
     key: `letter-${work.id}`,
@@ -25,13 +27,13 @@ export function composeLetter(work: LetterWork, places: Places): Email {
     replyTo: places.support ?? "",
     subject: oneLine(work.subject),
     text: [
-      ...work.body,
+      ...body,
       ...(link ? [`${work.button}: ${link}`] : []),
       signed,
       ...more.map((m) => `${m.text}: ${m.url}`),
     ].join("\n\n"),
     html: [
-      ...work.body.map((line) => `<p>${escaped(line)}</p>`),
+      ...body.map((line) => `<p>${escaped(line)}</p>`),
       ...(link
         ? [
           `<p><a href="${escaped(link)}" style="display:inline-block;padding:12px 18px;border-radius:8px;` +
