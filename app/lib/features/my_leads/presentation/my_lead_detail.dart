@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -31,6 +33,9 @@ import 'package:tapish/features/scoring/data/scores.dart';
 import 'package:tapish/features/scoring/presentation/score_words.dart';
 import 'package:tapish/features/studio/presentation/read_with_ai.dart';
 import 'package:tapish/features/sync/presentation/conflicts.dart';
+import 'package:tapish/features/team/data/my_team.dart';
+import 'package:tapish/features/team/presentation/assigned.dart';
+import 'package:tapish/features/workspace/presentation/workspace_controller.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
 
 /// "Waiting to sync", on a record that has not been sent.
@@ -296,6 +301,18 @@ class MyLeadDetail extends ConsumerWidget {
                           ending,
                           style: TapishType.bodySm.copyWith(color: c.ink2),
                         ),
+                      if (ref.watch(teammatesProvider).isNotEmpty)
+                        Padding(
+                          padding: const EdgeInsets.only(top: TapishSpace.s3),
+                          child: AssignField(
+                            value: lead.assignedTo,
+                            onPicked: changes == null
+                                ? null
+                                : (id) => unawaited(
+                                    changes.edit(lead.id, {'assigned_to': id}),
+                                  ),
+                          ),
+                        ),
                       if (client != null)
                         MenuRow(
                           label: client.name,
@@ -380,14 +397,15 @@ class MyLeadDetail extends ConsumerWidget {
                             style: TapishType.body.copyWith(color: c.ink),
                           ),
                         ),
-                      Align(
-                        alignment: AlignmentDirectional.centerStart,
-                        child: TapishButton(
-                          label: s.changeRules,
-                          kind: ButtonKind.ghost,
-                          onPressed: () => context.go(Routes.scoring),
+                      if (ref.watch(myWorkspaceProvider).value?.manages ?? true)
+                        Align(
+                          alignment: AlignmentDirectional.centerStart,
+                          child: TapishButton(
+                            label: s.changeRules,
+                            kind: ButtonKind.ghost,
+                            onPressed: () => context.go(Routes.scoring),
+                          ),
                         ),
-                      ),
                       const SizedBox(height: TapishSpace.s6),
                       Semantics(
                         header: true,

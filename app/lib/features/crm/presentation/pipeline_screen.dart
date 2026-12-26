@@ -21,6 +21,8 @@ import 'package:tapish/features/crm/presentation/deal_card.dart';
 import 'package:tapish/features/my_leads/data/my_leads.dart';
 import 'package:tapish/features/shell/presentation/screen_header.dart';
 import 'package:tapish/features/shell/presentation/shell.dart';
+import 'package:tapish/features/team/data/my_team.dart';
+import 'package:tapish/features/team/presentation/assigned.dart';
 import 'package:tapish/features/workspace/presentation/workspace_controller.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
 
@@ -146,12 +148,14 @@ class _PipelineScreenState extends ConsumerState<PipelineScreen> {
     }
     final limit = ref.watch(myWorkspaceProvider).value?.quietDays ?? 7;
     final month = now.subtract(const Duration(days: 30));
+    final mine = ref.watch(shownToMeProvider);
     final all = [
       for (final deal in ref.watch(dealsProvider))
-        if (deal.lead.stage.isOpen ||
-            ((deal.lead.stage == LeadStage.won ||
-                    deal.lead.stage == LeadStage.lost) &&
-                deal.lead.stageAt.isAfter(month)))
+        if (mine(deal.lead.assignedTo) &&
+            (deal.lead.stage.isOpen ||
+                ((deal.lead.stage == LeadStage.won ||
+                        deal.lead.stage == LeadStage.lost) &&
+                    deal.lead.stageAt.isAfter(month))))
           deal,
     ];
     final open = all.where((d) => d.lead.stage.isOpen).length;
@@ -232,7 +236,9 @@ class _PipelineScreenState extends ConsumerState<PipelineScreen> {
           Wrap(
             spacing: TapishSpace.s2,
             crossAxisAlignment: WrapCrossAlignment.center,
+            runSpacing: TapishSpace.s2,
             children: [
+              if (ref.watch(teammatesProvider).isNotEmpty) const MineSwitch(),
               WordChip(
                 text: _sort.word(s),
                 spoken: s.sortIs(_sort.word(s)),
@@ -260,6 +266,14 @@ class _PipelineScreenState extends ConsumerState<PipelineScreen> {
       return ListView(
         children: [
           header,
+          if (ref.watch(teammatesProvider).isNotEmpty)
+            const Padding(
+              padding: EdgeInsets.symmetric(horizontal: TapishSpace.s4),
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: MineSwitch(),
+              ),
+            ),
           StateMessage(
             icon: TapishIcons.pipeline,
             title: s.pipelineEmpty,

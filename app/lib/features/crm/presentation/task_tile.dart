@@ -20,6 +20,8 @@ import 'package:tapish/features/crm/presentation/task_form.dart';
 import 'package:tapish/features/my_leads/data/my_leads.dart';
 import 'package:tapish/features/my_leads/domain/my_lead.dart';
 import 'package:tapish/features/my_leads/presentation/my_lead_detail.dart';
+import 'package:tapish/features/team/data/my_team.dart';
+import 'package:tapish/features/team/presentation/team_words.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
 
 /// Marks a task done and, when a lead has nothing planned any more, asks what
@@ -207,6 +209,9 @@ class TaskTile extends ConsumerWidget {
     final overdue = task.isOverdue(now);
     final due = dueWords(s, f, task, now);
     final record = lead?.title ?? client?.name;
+    final person = ref.watch(teammatesProvider).isEmpty
+        ? null
+        : assignedName(s, ref.watch(teamProvider).value, task.assignedTo);
     return Container(
       decoration: BoxDecoration(
         border: Border(bottom: BorderSide(color: c.rule)),
@@ -293,6 +298,7 @@ class TaskTile extends ConsumerWidget {
                         _Mark(TapishIcons.flag, s.nextStep),
                       if (task.repeat != null)
                         _Mark(TapishIcons.sync, s.repeats),
+                      if (person != null) _Mark(TapishIcons.user, person),
                       if (task.waiting) const WaitingTag(),
                     ],
                   ),

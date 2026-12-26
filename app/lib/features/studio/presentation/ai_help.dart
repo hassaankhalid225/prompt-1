@@ -129,7 +129,7 @@ class AiSettings extends ConsumerWidget {
           kind: CheckKind.toggle,
           label: s.aiForWorkspace,
           value: workspace.aiHelpHere,
-          onChanged: online
+          onChanged: online && workspace.manages
               ? (on) => saveTap(
                   context,
                   ref.read(myWorkspaceProvider.notifier).setWorkspace({

@@ -178,3 +178,12 @@ One line per decision, newest at the bottom. Format: date, decision, reason.
 | 172 | 2026-12-26 | From yearly to monthly is cancelling and buying again, not a change that waits | Paddle has no waiting change of the period; a trick with credits would be hard to explain |
 | 173 | 2026-12-26 | A paid plan has one day of slack after its period | The message about the renewal can arrive a little later; work must not pause for that |
 | 174 | 2026-12-26 | The plans open over the whole page, not beside the settings list | Three plans side by side need the room |
+| 175 | 2026-12-26 | People are invited as Admin or Member; the role Viewer stays in the database and is not offered | Every screen would need a form in which nothing can be changed; nobody asked for it yet |
+| 176 | 2026-12-26 | Someone who is removed, leaves or never had a workspace gets one of their own when they open the app | Nobody stands in front of a closed door |
+| 177 | 2026-12-26 | A notice about a lead or a task goes to the person it belongs to, and to everybody when it belongs to nobody | A team of five would otherwise read each notice five times |
+| 178 | 2026-12-26 | New leads are not handed out by a rule yet; that comes with the ways leads arrive by themselves (Phase 7) | Until then a person adds each lead and can choose |
+| 179 | 2026-12-26 | The sequences of a removed person pause, and their open leads and tasks go to the chosen person | Emails signed by someone who is gone must not go on |
+| 180 | 2026-12-26 | Making someone an Admin and giving the workspace away need a fresh code by email | Both hand over control of the data |
+| 181 | 2026-12-26 | The invitation is a page of the app that works without an account, and no workspace of their own is made before the person answered | An invited person should land in one workspace, not in two |
+| 182 | 2026-12-26 | "Mine" shows what belongs to the person and what belongs to nobody, and one choice counts for leads, pipeline, tasks, calendar and Today; none of it shows for someone who works alone | A lead without a person must not be overlooked |
+| 183 | 2026-12-26 | When access to a workspace ends, the app opens another one, says so, and removes its records from the device, with unsent changes | They could not be sent any more, and the data is not the person's |

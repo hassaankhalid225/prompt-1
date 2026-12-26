@@ -285,7 +285,7 @@ class CrmChanges {
       again = await store.insertRecord(_device.workspaceId, SyncTable.tasks, {
         for (final field in const [
           'title', 'notes', 'lead_id', 'client_id', 'due_at', //
-          'time_zone', 'repeats', 'repeat_until', 'series_start',
+          'time_zone', 'repeats', 'repeat_until', 'series_start', 'assigned_to',
         ])
           if (task.fields[field] != null) field: task.fields[field],
         'due_on': dayText(day),

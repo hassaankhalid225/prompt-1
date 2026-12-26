@@ -198,7 +198,7 @@ abstract class Strings {
   /// **'You are Lena, a full-stack developer in Austin, with clients in eight countries. Look around. Nothing is sent and nothing leaves this device.'**
   String get demoIntro;
 
-  /// Closes the demo card.
+  /// Closes a card for good
   ///
   /// In en, this message translates to:
   /// **'Got it'**
@@ -14783,6 +14783,840 @@ abstract class Strings {
   /// In en, this message translates to:
   /// **'{plan} has ended. Nothing was deleted.'**
   String noticeEnded(String plan);
+
+  /// Name of the settings screen with the people of the workspace
+  ///
+  /// In en, this message translates to:
+  /// **'Team'**
+  String get team;
+
+  /// How many places of the plan are taken; both are numbers
+  ///
+  /// In en, this message translates to:
+  /// **'{used} of {seats} seats used.'**
+  String teamSeats(String used, String seats);
+
+  /// Heading over the people of the workspace
+  ///
+  /// In en, this message translates to:
+  /// **'People'**
+  String get teamPeople;
+
+  /// Marks the signed-in person in the list of people
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get teamYou;
+
+  /// Stands for a person who has not entered a name
+  ///
+  /// In en, this message translates to:
+  /// **'New member'**
+  String get teamNewMember;
+
+  /// How many open leads belong to a person
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 open lead} other{{count} open leads}}'**
+  String teamOpenLeads(int count);
+
+  /// A person who cannot open the workspace because of the plan
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get teamPausedPerson;
+
+  /// Heading over invitations without an answer
+  ///
+  /// In en, this message translates to:
+  /// **'Invitations waiting'**
+  String get teamWaiting;
+
+  /// Second line of an invitation that waits
+  ///
+  /// In en, this message translates to:
+  /// **'{role} · Invited by {name} · Expires {date}'**
+  String teamInvitationLine(String role, String name, String date);
+
+  /// Button that opens the invitation form
+  ///
+  /// In en, this message translates to:
+  /// **'Invite people'**
+  String get teamInvite;
+
+  /// Heading over the list of roles
+  ///
+  /// In en, this message translates to:
+  /// **'What each role can do'**
+  String get teamRoles;
+
+  /// Role: the person the workspace belongs to
+  ///
+  /// In en, this message translates to:
+  /// **'Owner'**
+  String get roleOwner;
+
+  /// Role: may change almost everything
+  ///
+  /// In en, this message translates to:
+  /// **'Admin'**
+  String get roleAdmin;
+
+  /// Role: works with leads and documents
+  ///
+  /// In en, this message translates to:
+  /// **'Member'**
+  String get roleMember;
+
+  /// What an owner can do
+  ///
+  /// In en, this message translates to:
+  /// **'Everything, with the plan, the team and deleting the workspace.'**
+  String get roleOwnerLine;
+
+  /// What an admin can do
+  ///
+  /// In en, this message translates to:
+  /// **'Everything except deleting the workspace or changing its owner.'**
+  String get roleAdminLine;
+
+  /// What a member can do
+  ///
+  /// In en, this message translates to:
+  /// **'Leads, clients, documents, projects and approvals. No team, billing or workspace settings.'**
+  String get roleMemberLine;
+
+  /// Title on the team screen when the plan is for one person
+  ///
+  /// In en, this message translates to:
+  /// **'Work with your team'**
+  String get teamPlanTitle;
+
+  /// What the Team plan brings
+  ///
+  /// In en, this message translates to:
+  /// **'The Team plan has room for 5 people, with roles and leads and tasks that belong to a person.'**
+  String get teamPlanText;
+
+  /// Shown when the team has one person
+  ///
+  /// In en, this message translates to:
+  /// **'It is just you so far. Invite the people you work with.'**
+  String get teamJustYou;
+
+  /// Shown instead of the invite button
+  ///
+  /// In en, this message translates to:
+  /// **'All 5 seats are in use. Remove a person or cancel an invitation to add someone.'**
+  String get teamFull;
+
+  /// Explains paused people after the Team plan ended
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 person is paused} other{{count} people are paused}}. They cannot open the workspace until it is on Team again. Nothing of theirs was deleted.'**
+  String teamPausedText(int count);
+
+  /// Label of the field for the addresses to invite
+  ///
+  /// In en, this message translates to:
+  /// **'Email addresses'**
+  String get teamAddresses;
+
+  /// Help under the field for addresses
+  ///
+  /// In en, this message translates to:
+  /// **'One or more, separated by commas or new lines.'**
+  String get teamAddressesHelp;
+
+  /// Label of the choice of a role
+  ///
+  /// In en, this message translates to:
+  /// **'Role'**
+  String get teamRole;
+
+  /// Label of the note in an invitation
+  ///
+  /// In en, this message translates to:
+  /// **'Add a note (optional)'**
+  String get teamNote;
+
+  /// How many more people fit
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 seat left} other{{count} seats left}}'**
+  String teamSeatsLeft(int count);
+
+  /// Heading over the text of the invitation email
+  ///
+  /// In en, this message translates to:
+  /// **'This is the email they will get'**
+  String get teamMailTitle;
+
+  /// Subject of the invitation email
+  ///
+  /// In en, this message translates to:
+  /// **'{name} invited you to {workspace} on Tapish'**
+  String teamMailSubject(String name, String workspace);
+
+  /// First line of the invitation email
+  ///
+  /// In en, this message translates to:
+  /// **'{name} ({email}) invited you to join {workspace} on Tapish as {role}.'**
+  String teamMailBody(String name, String email, String workspace, String role);
+
+  /// The note of the inviter in the email
+  ///
+  /// In en, this message translates to:
+  /// **'{name} wrote: {note}'**
+  String teamMailNote(String name, String note);
+
+  /// Last line of the invitation email
+  ///
+  /// In en, this message translates to:
+  /// **'The invitation works for 7 days. If you do not know {name}, ignore this email.'**
+  String teamMailEnd(String name);
+
+  /// Button that sends the invitations
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Send 1 invitation} other{Send {count} invitations}}'**
+  String teamSend(int count);
+
+  /// Said after invitations went out
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Invitation sent.} other{{count} invitations sent.}}'**
+  String teamSent(int count);
+
+  /// Problem with one address
+  ///
+  /// In en, this message translates to:
+  /// **'{email} does not look like an email address.'**
+  String teamNotAddress(String email);
+
+  /// Problem with one address
+  ///
+  /// In en, this message translates to:
+  /// **'{email} is already in this workspace.'**
+  String teamIsMember(String email);
+
+  /// Problem with one address
+  ///
+  /// In en, this message translates to:
+  /// **'{email} already has an invitation. Send it again from the Team screen.'**
+  String teamIsInvited(String email);
+
+  /// Problem with one address
+  ///
+  /// In en, this message translates to:
+  /// **'That is your own address.'**
+  String get teamIsYours;
+
+  /// Problem with one address
+  ///
+  /// In en, this message translates to:
+  /// **'{email} has asked not to get invitations. No email was sent.'**
+  String teamIsStopped(String email);
+
+  /// More addresses than free places
+  ///
+  /// In en, this message translates to:
+  /// **'You have {n} seats left. Remove some addresses.'**
+  String teamTooMany(int n);
+
+  /// Limit of invitations for one day
+  ///
+  /// In en, this message translates to:
+  /// **'This workspace has sent 20 invitations today. You can send more tomorrow.'**
+  String get teamEnoughToday;
+
+  /// A change of the team failed
+  ///
+  /// In en, this message translates to:
+  /// **'This did not work. Try again.'**
+  String get teamFailed;
+
+  /// Inviting without the Team plan
+  ///
+  /// In en, this message translates to:
+  /// **'This workspace is not on the Team plan.'**
+  String get teamNoPlan;
+
+  /// Sends an invitation once more
+  ///
+  /// In en, this message translates to:
+  /// **'Send again'**
+  String get teamSendAgain;
+
+  /// Said after an invitation was sent again
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation sent again. It works for 7 more days.'**
+  String get teamSentAgain;
+
+  /// Refusal of sending again too soon
+  ///
+  /// In en, this message translates to:
+  /// **'An invitation can be sent again once an hour.'**
+  String get teamWaitHour;
+
+  /// Takes an invitation back
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel invitation'**
+  String get teamCancelInvitation;
+
+  /// Said after an invitation was taken back
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation cancelled.'**
+  String get teamCancelled;
+
+  /// Button that saves a new role
+  ///
+  /// In en, this message translates to:
+  /// **'Change role'**
+  String get teamChangeRole;
+
+  /// Said after a role was changed
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is now {role}.'**
+  String teamRoleChanged(String name, String role);
+
+  /// Warning before an admin lowers their own role
+  ///
+  /// In en, this message translates to:
+  /// **'You will lose access to team, billing and workspace settings.'**
+  String get teamLowerOwn;
+
+  /// Button that removes a person
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from workspace'**
+  String get teamRemove;
+
+  /// Title of the question before removing a person
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}?'**
+  String teamRemoveTitle(String name);
+
+  /// What removing does
+  ///
+  /// In en, this message translates to:
+  /// **'{name} loses access at once.'**
+  String teamRemoveLine(String name);
+
+  /// What happens to the open work; both are numbers
+  ///
+  /// In en, this message translates to:
+  /// **'Open leads: {leads}. Open tasks: {tasks}. They go to the person you choose.'**
+  String teamRemoveOpen(String leads, String tasks);
+
+  /// What happens to running sequences
+  ///
+  /// In en, this message translates to:
+  /// **'Follow-ups they started are paused, so you can check them first.'**
+  String get teamRemoveRunning;
+
+  /// Label of the choice of the next person
+  ///
+  /// In en, this message translates to:
+  /// **'Give their open leads and tasks to'**
+  String get teamHeir;
+
+  /// A record that belongs to no person
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody'**
+  String get teamNobody;
+
+  /// Said after a person was removed
+  ///
+  /// In en, this message translates to:
+  /// **'{name} was removed.'**
+  String teamRemoved(String name);
+
+  /// Button that confirms removing a person
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get teamRemoveGo;
+
+  /// Button to leave a workspace
+  ///
+  /// In en, this message translates to:
+  /// **'Leave workspace'**
+  String get teamLeave;
+
+  /// Title of the question before leaving
+  ///
+  /// In en, this message translates to:
+  /// **'Leave {workspace}?'**
+  String teamLeaveTitle(String workspace);
+
+  /// What leaving does
+  ///
+  /// In en, this message translates to:
+  /// **'Your open leads and tasks go to {name}. You lose access at once.'**
+  String teamLeaveText(String name);
+
+  /// Said after leaving
+  ///
+  /// In en, this message translates to:
+  /// **'You left {workspace}.'**
+  String teamLeft(String workspace);
+
+  /// Button to give the workspace to somebody else
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer ownership'**
+  String get teamTransfer;
+
+  /// What a transfer means
+  ///
+  /// In en, this message translates to:
+  /// **'The new owner will control the plan, the team and the deletion of this workspace. You will become an Admin. The plan stays with the workspace.'**
+  String get teamTransferText;
+
+  /// Label of the choice of the new owner
+  ///
+  /// In en, this message translates to:
+  /// **'New owner'**
+  String get teamNewOwner;
+
+  /// Button that asks the chosen person
+  ///
+  /// In en, this message translates to:
+  /// **'Ask to take over'**
+  String get teamAskOwner;
+
+  /// Said after a person was asked to take over
+  ///
+  /// In en, this message translates to:
+  /// **'They have 7 days to answer.'**
+  String get teamOwnerAsked;
+
+  /// Shown while a transfer has no answer
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for {name} to accept ownership.'**
+  String teamOwnerWaits(String name);
+
+  /// Takes the question back
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel the transfer'**
+  String get teamOwnerCancel;
+
+  /// Shown to the person who is asked
+  ///
+  /// In en, this message translates to:
+  /// **'{name} wants to make you the owner of this workspace.'**
+  String teamOwnerYou(String name);
+
+  /// What it means to accept
+  ///
+  /// In en, this message translates to:
+  /// **'You would control the plan, the team and the deletion of the workspace.'**
+  String get teamOwnerYouText;
+
+  /// Accepts to become the owner
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get teamAccept;
+
+  /// Says no to an invitation or a transfer
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get teamDecline;
+
+  /// Said after accepting
+  ///
+  /// In en, this message translates to:
+  /// **'You are now the owner.'**
+  String get teamOwnerNow;
+
+  /// Why a person cannot become the owner
+  ///
+  /// In en, this message translates to:
+  /// **'A person can own 3 workspaces at most.'**
+  String get teamOwnsEnough;
+
+  /// End of the sentence that says why a code is needed
+  ///
+  /// In en, this message translates to:
+  /// **'make someone an Admin'**
+  String get teamInviteAdminWhy;
+
+  /// End of the sentence that says why a code is needed
+  ///
+  /// In en, this message translates to:
+  /// **'give this workspace to someone else'**
+  String get teamTransferWhy;
+
+  /// Shown to a member on a screen for managers
+  ///
+  /// In en, this message translates to:
+  /// **'Only the owner and Admins can open this.'**
+  String get managersOnly;
+
+  /// Title of the page of an invitation
+  ///
+  /// In en, this message translates to:
+  /// **'You are invited'**
+  String get invitationTitle;
+
+  /// Says who invited the person to what
+  ///
+  /// In en, this message translates to:
+  /// **'{name} invited you to join {workspace} on Tapish as {role}.'**
+  String invitationText(String name, String workspace, String role);
+
+  /// Button for an invited person without an account
+  ///
+  /// In en, this message translates to:
+  /// **'Create an account to join'**
+  String get invitationCreate;
+
+  /// Button for an invited person with an account
+  ///
+  /// In en, this message translates to:
+  /// **'I already have an account'**
+  String get invitationHave;
+
+  /// Button that accepts an invitation
+  ///
+  /// In en, this message translates to:
+  /// **'Join {workspace}'**
+  String invitationJoin(String workspace);
+
+  /// The wrong person is signed in
+  ///
+  /// In en, this message translates to:
+  /// **'This invitation was sent to {email}. You are signed in as {mine}.'**
+  String invitationOther(String email, String mine);
+
+  /// Another way for the wrong person
+  ///
+  /// In en, this message translates to:
+  /// **'Or ask {name} to invite {mine}.'**
+  String invitationOtherAsk(String name, String mine);
+
+  /// Button for the wrong person
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out and use the invited address'**
+  String get invitationSwitch;
+
+  /// Said after declining
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation declined.'**
+  String get invitationDeclined;
+
+  /// State of an old invitation
+  ///
+  /// In en, this message translates to:
+  /// **'This invitation has expired. Ask {name} to send a new one.'**
+  String invitationEnded(String name);
+
+  /// State of an invitation that was taken back
+  ///
+  /// In en, this message translates to:
+  /// **'This invitation was cancelled.'**
+  String get invitationCancelled;
+
+  /// State of a used invitation
+  ///
+  /// In en, this message translates to:
+  /// **'This invitation was already used.'**
+  String get invitationUsed;
+
+  /// The workspace is being deleted
+  ///
+  /// In en, this message translates to:
+  /// **'This workspace is no longer available.'**
+  String get invitationGone;
+
+  /// The workspace is not on the Team plan
+  ///
+  /// In en, this message translates to:
+  /// **'This workspace cannot add people right now. Ask {name}.'**
+  String invitationClosed(String name);
+
+  /// The link is wrong
+  ///
+  /// In en, this message translates to:
+  /// **'This invitation link is not valid. Check that you copied the whole link.'**
+  String get invitationBroken;
+
+  /// The invitation cannot load
+  ///
+  /// In en, this message translates to:
+  /// **'You are offline. Connect and open the link again.'**
+  String get invitationOffline;
+
+  /// Button that opens the app
+  ///
+  /// In en, this message translates to:
+  /// **'Open Tapish'**
+  String get invitationOpen;
+
+  /// Title of the page to stop invitation emails
+  ///
+  /// In en, this message translates to:
+  /// **'Stop invitations'**
+  String get invitationStopTitle;
+
+  /// What stopping does for one workspace
+  ///
+  /// In en, this message translates to:
+  /// **'You will get no more invitations from this workspace.'**
+  String get invitationStopOne;
+
+  /// What stopping does for all workspaces
+  ///
+  /// In en, this message translates to:
+  /// **'You will get no more invitations from any workspace on Tapish.'**
+  String get invitationStopAll;
+
+  /// Button that stops the emails
+  ///
+  /// In en, this message translates to:
+  /// **'Stop invitations'**
+  String get invitationStopGo;
+
+  /// Said after stopping
+  ///
+  /// In en, this message translates to:
+  /// **'Done. You will get no more of these emails.'**
+  String get invitationStopped;
+
+  /// Title of the list of workspaces
+  ///
+  /// In en, this message translates to:
+  /// **'Workspaces'**
+  String get workspaces;
+
+  /// Spoken name of the button that opens the list; name is the open workspace
+  ///
+  /// In en, this message translates to:
+  /// **'Switch workspace. {name}'**
+  String workspacesOpen(String name);
+
+  /// Second line of a workspace in the list
+  ///
+  /// In en, this message translates to:
+  /// **'{role} · {plan}'**
+  String workspaceLine(String role, String plan);
+
+  /// Second line when two workspaces have one name
+  ///
+  /// In en, this message translates to:
+  /// **'{role} · {plan} · Owner: {name}'**
+  String workspaceOwnerLine(String role, String plan, String name);
+
+  /// Marks the open workspace in the list
+  ///
+  /// In en, this message translates to:
+  /// **'Open now'**
+  String get workspaceNow;
+
+  /// Unread notifications in another workspace
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 unread} other{{count} unread}}'**
+  String workspaceUnread(int count);
+
+  /// The person cannot open this workspace now
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get workspacePaused;
+
+  /// Said when a paused workspace is picked
+  ///
+  /// In en, this message translates to:
+  /// **'{workspace} is on a plan for one person. Ask {name} to move it to the Team plan.'**
+  String workspacePausedText(String workspace, String name);
+
+  /// Said after another workspace opened
+  ///
+  /// In en, this message translates to:
+  /// **'Switched to {workspace}.'**
+  String workspaceSwitched(String workspace);
+
+  /// Said after the person was removed
+  ///
+  /// In en, this message translates to:
+  /// **'You no longer have access to {workspace}.'**
+  String workspaceLost(String workspace);
+
+  /// Button that opens the form for another workspace
+  ///
+  /// In en, this message translates to:
+  /// **'Create a workspace'**
+  String get workspaceNew;
+
+  /// Explains what a workspace is
+  ///
+  /// In en, this message translates to:
+  /// **'A workspace is one business. It has its own leads, clients, documents, team and plan. A new one has Pro features free for 21 days.'**
+  String get workspaceNewText;
+
+  /// Button that makes the workspace
+  ///
+  /// In en, this message translates to:
+  /// **'Create workspace'**
+  String get workspaceMake;
+
+  /// Limit of workspaces
+  ///
+  /// In en, this message translates to:
+  /// **'You own 3 workspaces, which is the most one person can own. Delete one, or pass one to someone else, to create another.'**
+  String get workspaceMost;
+
+  /// An invitation in the list of workspaces
+  ///
+  /// In en, this message translates to:
+  /// **'{workspace} invited you as {role}'**
+  String workspaceInvites(String workspace, String role);
+
+  /// Title of the card for a person who has just joined
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to {workspace}'**
+  String welcomeTo(String workspace);
+
+  /// Who invited the person
+  ///
+  /// In en, this message translates to:
+  /// **'{name} added you as {role}.'**
+  String welcomeAdded(String name, String role);
+
+  /// What the new admin can do
+  ///
+  /// In en, this message translates to:
+  /// **'You can do everything except delete the workspace or change its owner.'**
+  String get welcomeAdmin;
+
+  /// What the new member can do
+  ///
+  /// In en, this message translates to:
+  /// **'You can work on leads, proposals, projects and invoices, and approve what Tapish prepares.'**
+  String get welcomeMember;
+
+  /// Label of the choice of the person a lead or task belongs to
+  ///
+  /// In en, this message translates to:
+  /// **'Assign to'**
+  String get assignTo;
+
+  /// A person who is no longer in the workspace
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (removed)'**
+  String personGone(String name);
+
+  /// Shows only what belongs to the person or to nobody
+  ///
+  /// In en, this message translates to:
+  /// **'Mine'**
+  String get mineOnly;
+
+  /// Shows what belongs to anybody
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone'**
+  String get everyone;
+
+  /// Notification
+  ///
+  /// In en, this message translates to:
+  /// **'A lead was assigned to you: {title}'**
+  String noticeLeadYours(String title);
+
+  /// Notification
+  ///
+  /// In en, this message translates to:
+  /// **'A task was assigned to you: {title}'**
+  String noticeTaskYours(String title);
+
+  /// Notification
+  ///
+  /// In en, this message translates to:
+  /// **'{name} joined the workspace'**
+  String noticeJoined(String name);
+
+  /// Notification; name is an address
+  ///
+  /// In en, this message translates to:
+  /// **'{name} declined the invitation'**
+  String noticeDeclined(String name);
+
+  /// Notification
+  ///
+  /// In en, this message translates to:
+  /// **'{name} left the workspace'**
+  String noticeLeft(String name);
+
+  /// Notification about a new role
+  ///
+  /// In en, this message translates to:
+  /// **'You are now {role}'**
+  String noticeRole(String role);
+
+  /// Notification
+  ///
+  /// In en, this message translates to:
+  /// **'{name} wants to make you the owner'**
+  String noticeOwnerAsk(String name);
+
+  /// Notification
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is now the owner'**
+  String noticeOwnerYes(String name);
+
+  /// Notification
+  ///
+  /// In en, this message translates to:
+  /// **'{name} declined to become the owner'**
+  String noticeOwnerNo(String name);
+
+  /// Choice of notifications to get
+  ///
+  /// In en, this message translates to:
+  /// **'Assigned to me and team changes'**
+  String get noticeKindTeam;
+
+  /// Closes a window
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close;
+
+  /// Greeting when no name is known
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning.'**
+  String get greetingMorningPlain;
+
+  /// Greeting when no name is known
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon.'**
+  String get greetingAfternoonPlain;
+
+  /// Greeting when no name is known
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening.'**
+  String get greetingEveningPlain;
 }
 
 class _StringsDelegate extends LocalizationsDelegate<Strings> {

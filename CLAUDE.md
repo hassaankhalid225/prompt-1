@@ -129,7 +129,8 @@ Run from `/app` (setup of a fresh machine: `tool/cloud_setup.sh`). Details: `app
 - `node supabase/e2e/journey.js` walks from a new account to a paid invoice in a browser on the
   local Supabase (how to start it is at the top of the file).
 - `node supabase/e2e/plan.js` buys, changes and cancels a plan the same way, with test payments
-  (`BILLING_SIMULATED=true` in `supabase/functions/.env`). Both walks share `walk.js`.
+  (`BILLING_SIMULATED=true` in `supabase/functions/.env`). `node supabase/e2e/team.js` lets two
+  people work in one workspace. The walks share `walk.js`.
 - The billing function is `supabase/functions/billing` (same Deno commands). Its messages go to
   `public.apply_billing` in one shape. The payment page is `app/web/pay.html`.
 - `ai_evals/`: the evaluation set of drafting and reading. Its README says how to run it with a key.

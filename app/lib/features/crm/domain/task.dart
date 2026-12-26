@@ -43,6 +43,9 @@ class Task {
   String? get leadId => _text('lead_id');
   String? get clientId => _text('client_id');
   String? get projectId => _text('project_id');
+
+  /// The person of the team it belongs to.
+  String? get assignedTo => _text('assigned_to');
   DateTime? get day => switch (_text('due_on')) {
     final day? => DateTime.parse(day),
     null => null,

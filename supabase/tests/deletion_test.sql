@@ -47,6 +47,8 @@ reset role;
 select test.is(private.remove_deleted(), 0, 'nothing is removed before 30 days');
 update public.accounts set deletion_requested_at = now() - interval '31 days' where id = :ana;
 update public.workspaces set deletion_requested_at = now() - interval '31 days' where id = :a;
+-- The clock runs without a signed-in person.
+select test.sign_in(null);
 select test.is(private.remove_deleted(), 1, 'after 30 days it is');
 select test.is((select count(*) from auth.users where id = :ana), 0::bigint, 'the sign-in is gone');
 select test.is((select count(*) from public.leads), 0::bigint, 'the leads are gone');

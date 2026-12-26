@@ -251,6 +251,7 @@ void main() {
       'lib/features/studio/data/supabase_ai.dart',
       'lib/features/automation/data/supabase_automation.dart',
       'lib/features/billing/data/supabase_billing.dart',
+      'lib/features/team/data/supabase_team.dart',
       // Asks nothing in the demo: it has no shop.
       'lib/features/billing/data/stores.dart',
       'lib/features/calendar/data/supabase_booking.dart',

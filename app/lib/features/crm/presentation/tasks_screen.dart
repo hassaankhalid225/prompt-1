@@ -13,6 +13,8 @@ import 'package:tapish/features/crm/presentation/crm_words.dart';
 import 'package:tapish/features/crm/presentation/task_form.dart';
 import 'package:tapish/features/crm/presentation/task_tile.dart';
 import 'package:tapish/features/shell/presentation/screen_header.dart';
+import 'package:tapish/features/team/data/my_team.dart';
+import 'package:tapish/features/team/presentation/assigned.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
 
 /// TASK-01.
@@ -50,7 +52,11 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
     final now = DateTime.now();
     final tasks = ref.watch(tasksProvider);
     final changes = ref.watch(crmChangesProvider);
-    final all = tasks.value ?? const <Task>[];
+    final mine = ref.watch(shownToMeProvider);
+    final all = [
+      for (final task in tasks.value ?? const <Task>[])
+        if (mine(task.assignedTo)) task,
+    ];
     final open = all.where((t) => t.open).toList()..sort(Task.byDue);
     final done = all.where((t) => !t.open).toList()
       ..sort((a, b) => b.doneAt!.compareTo(a.doneAt!));
@@ -97,6 +103,14 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  if (ref.watch(teammatesProvider).isNotEmpty)
+                    const Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: Padding(
+                        padding: EdgeInsets.only(bottom: TapishSpace.s3),
+                        child: MineSwitch(),
+                      ),
+                    ),
                   TapishField(
                     label: s.addTask,
                     hint: s.quickTask,

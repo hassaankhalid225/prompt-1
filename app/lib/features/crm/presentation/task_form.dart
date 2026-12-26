@@ -14,6 +14,8 @@ import 'package:tapish/features/crm/domain/task.dart';
 import 'package:tapish/features/crm/presentation/crm_words.dart';
 import 'package:tapish/features/my_leads/data/my_leads.dart';
 import 'package:tapish/features/my_leads/domain/my_lead.dart';
+import 'package:tapish/features/team/data/my_team.dart';
+import 'package:tapish/features/team/presentation/assigned.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
 
 /// A date, picked from the calendar, that can be taken away again.
@@ -156,6 +158,7 @@ class _TaskFormState extends ConsumerState<TaskForm> {
   late Repeat? _repeat = _task?.repeat;
   late DateTime? _until = _task?.repeatUntil;
   late bool _next = _task?.marked ?? widget.nextStep;
+  late String? _person = _task?.assignedTo;
   bool _missing = false;
   bool _saving = false;
 
@@ -173,6 +176,7 @@ class _TaskFormState extends ConsumerState<TaskForm> {
       'notes': _notes.text.trim(),
       'lead_id': _lead,
       'client_id': _client,
+      'assigned_to': _person,
       if (_task == null) 'project_id': ?widget.projectId,
       'due_on': day == null ? null : dayText(day),
       'due_at': day == null || _minutes == null ? null : clockText(_minutes!),
@@ -304,6 +308,11 @@ class _TaskFormState extends ConsumerState<TaskForm> {
                 onChanged: (day) => setState(() => _until = day),
               ),
           ],
+          if (ref.watch(teammatesProvider).isNotEmpty)
+            AssignField(
+              value: _person,
+              onPicked: (id) => setState(() => _person = id),
+            ),
           TapishField(
             label: s.taskNotes,
             controller: _notes,

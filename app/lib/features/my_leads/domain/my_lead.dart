@@ -52,6 +52,9 @@ class MyLead {
   DateTime? get snoozedUntil => _time('snoozed_until');
   String? get clientId => _text('client_id');
 
+  /// The person of the team it belongs to.
+  String? get assignedTo => _text('assigned_to');
+
   /// What it was won for, when that is not its value.
   Money? get wonValue => switch (_fields['won_minor']) {
     final int minor => Money(minor, _fields['won_currency']! as String),

@@ -5028,4 +5028,308 @@ class LongStrings extends StringsEn {
   String noticeBought(String plan) => lengthen(super.noticeBought(plan));
   @override
   String noticeEnded(String plan) => lengthen(super.noticeEnded(plan));
+  @override
+  String get team => lengthen(super.team);
+  @override
+  String teamSeats(String used, String seats) =>
+      lengthen(super.teamSeats(used, seats));
+  @override
+  String get teamPeople => lengthen(super.teamPeople);
+  @override
+  String get teamYou => lengthen(super.teamYou);
+  @override
+  String get teamNewMember => lengthen(super.teamNewMember);
+  @override
+  String teamOpenLeads(int count) => lengthen(super.teamOpenLeads(count));
+  @override
+  String get teamPausedPerson => lengthen(super.teamPausedPerson);
+  @override
+  String get teamWaiting => lengthen(super.teamWaiting);
+  @override
+  String teamInvitationLine(String role, String name, String date) =>
+      lengthen(super.teamInvitationLine(role, name, date));
+  @override
+  String get teamInvite => lengthen(super.teamInvite);
+  @override
+  String get teamRoles => lengthen(super.teamRoles);
+  @override
+  String get roleOwner => lengthen(super.roleOwner);
+  @override
+  String get roleAdmin => lengthen(super.roleAdmin);
+  @override
+  String get roleMember => lengthen(super.roleMember);
+  @override
+  String get roleOwnerLine => lengthen(super.roleOwnerLine);
+  @override
+  String get roleAdminLine => lengthen(super.roleAdminLine);
+  @override
+  String get roleMemberLine => lengthen(super.roleMemberLine);
+  @override
+  String get teamPlanTitle => lengthen(super.teamPlanTitle);
+  @override
+  String get teamPlanText => lengthen(super.teamPlanText);
+  @override
+  String get teamJustYou => lengthen(super.teamJustYou);
+  @override
+  String get teamFull => lengthen(super.teamFull);
+  @override
+  String teamPausedText(int count) => lengthen(super.teamPausedText(count));
+  @override
+  String get teamAddresses => lengthen(super.teamAddresses);
+  @override
+  String get teamAddressesHelp => lengthen(super.teamAddressesHelp);
+  @override
+  String get teamRole => lengthen(super.teamRole);
+  @override
+  String get teamNote => lengthen(super.teamNote);
+  @override
+  String teamSeatsLeft(int count) => lengthen(super.teamSeatsLeft(count));
+  @override
+  String get teamMailTitle => lengthen(super.teamMailTitle);
+  @override
+  String teamMailSubject(String name, String workspace) =>
+      lengthen(super.teamMailSubject(name, workspace));
+  @override
+  String teamMailBody(
+    String name,
+    String email,
+    String workspace,
+    String role,
+  ) => lengthen(super.teamMailBody(name, email, workspace, role));
+  @override
+  String teamMailNote(String name, String note) =>
+      lengthen(super.teamMailNote(name, note));
+  @override
+  String teamMailEnd(String name) => lengthen(super.teamMailEnd(name));
+  @override
+  String teamSend(int count) => lengthen(super.teamSend(count));
+  @override
+  String teamSent(int count) => lengthen(super.teamSent(count));
+  @override
+  String teamNotAddress(String email) => lengthen(super.teamNotAddress(email));
+  @override
+  String teamIsMember(String email) => lengthen(super.teamIsMember(email));
+  @override
+  String teamIsInvited(String email) => lengthen(super.teamIsInvited(email));
+  @override
+  String get teamIsYours => lengthen(super.teamIsYours);
+  @override
+  String teamIsStopped(String email) => lengthen(super.teamIsStopped(email));
+  @override
+  String teamTooMany(int n) => lengthen(super.teamTooMany(n));
+  @override
+  String get teamEnoughToday => lengthen(super.teamEnoughToday);
+  @override
+  String get teamFailed => lengthen(super.teamFailed);
+  @override
+  String get teamNoPlan => lengthen(super.teamNoPlan);
+  @override
+  String get teamSendAgain => lengthen(super.teamSendAgain);
+  @override
+  String get teamSentAgain => lengthen(super.teamSentAgain);
+  @override
+  String get teamWaitHour => lengthen(super.teamWaitHour);
+  @override
+  String get teamCancelInvitation => lengthen(super.teamCancelInvitation);
+  @override
+  String get teamCancelled => lengthen(super.teamCancelled);
+  @override
+  String get teamChangeRole => lengthen(super.teamChangeRole);
+  @override
+  String teamRoleChanged(String name, String role) =>
+      lengthen(super.teamRoleChanged(name, role));
+  @override
+  String get teamLowerOwn => lengthen(super.teamLowerOwn);
+  @override
+  String get teamRemove => lengthen(super.teamRemove);
+  @override
+  String teamRemoveTitle(String name) => lengthen(super.teamRemoveTitle(name));
+  @override
+  String teamRemoveLine(String name) => lengthen(super.teamRemoveLine(name));
+  @override
+  String teamRemoveOpen(String leads, String tasks) =>
+      lengthen(super.teamRemoveOpen(leads, tasks));
+  @override
+  String get teamRemoveRunning => lengthen(super.teamRemoveRunning);
+  @override
+  String get teamHeir => lengthen(super.teamHeir);
+  @override
+  String get teamNobody => lengthen(super.teamNobody);
+  @override
+  String teamRemoved(String name) => lengthen(super.teamRemoved(name));
+  @override
+  String get teamRemoveGo => lengthen(super.teamRemoveGo);
+  @override
+  String get teamLeave => lengthen(super.teamLeave);
+  @override
+  String teamLeaveTitle(String workspace) =>
+      lengthen(super.teamLeaveTitle(workspace));
+  @override
+  String teamLeaveText(String name) => lengthen(super.teamLeaveText(name));
+  @override
+  String teamLeft(String workspace) => lengthen(super.teamLeft(workspace));
+  @override
+  String get teamTransfer => lengthen(super.teamTransfer);
+  @override
+  String get teamTransferText => lengthen(super.teamTransferText);
+  @override
+  String get teamNewOwner => lengthen(super.teamNewOwner);
+  @override
+  String get teamAskOwner => lengthen(super.teamAskOwner);
+  @override
+  String get teamOwnerAsked => lengthen(super.teamOwnerAsked);
+  @override
+  String teamOwnerWaits(String name) => lengthen(super.teamOwnerWaits(name));
+  @override
+  String get teamOwnerCancel => lengthen(super.teamOwnerCancel);
+  @override
+  String teamOwnerYou(String name) => lengthen(super.teamOwnerYou(name));
+  @override
+  String get teamOwnerYouText => lengthen(super.teamOwnerYouText);
+  @override
+  String get teamAccept => lengthen(super.teamAccept);
+  @override
+  String get teamDecline => lengthen(super.teamDecline);
+  @override
+  String get teamOwnerNow => lengthen(super.teamOwnerNow);
+  @override
+  String get teamOwnsEnough => lengthen(super.teamOwnsEnough);
+  @override
+  String get teamInviteAdminWhy => lengthen(super.teamInviteAdminWhy);
+  @override
+  String get teamTransferWhy => lengthen(super.teamTransferWhy);
+  @override
+  String get managersOnly => lengthen(super.managersOnly);
+  @override
+  String get invitationTitle => lengthen(super.invitationTitle);
+  @override
+  String invitationText(String name, String workspace, String role) =>
+      lengthen(super.invitationText(name, workspace, role));
+  @override
+  String get invitationCreate => lengthen(super.invitationCreate);
+  @override
+  String get invitationHave => lengthen(super.invitationHave);
+  @override
+  String invitationJoin(String workspace) =>
+      lengthen(super.invitationJoin(workspace));
+  @override
+  String invitationOther(String email, String mine) =>
+      lengthen(super.invitationOther(email, mine));
+  @override
+  String invitationOtherAsk(String name, String mine) =>
+      lengthen(super.invitationOtherAsk(name, mine));
+  @override
+  String get invitationSwitch => lengthen(super.invitationSwitch);
+  @override
+  String get invitationDeclined => lengthen(super.invitationDeclined);
+  @override
+  String invitationEnded(String name) => lengthen(super.invitationEnded(name));
+  @override
+  String get invitationCancelled => lengthen(super.invitationCancelled);
+  @override
+  String get invitationUsed => lengthen(super.invitationUsed);
+  @override
+  String get invitationGone => lengthen(super.invitationGone);
+  @override
+  String invitationClosed(String name) =>
+      lengthen(super.invitationClosed(name));
+  @override
+  String get invitationBroken => lengthen(super.invitationBroken);
+  @override
+  String get invitationOffline => lengthen(super.invitationOffline);
+  @override
+  String get invitationOpen => lengthen(super.invitationOpen);
+  @override
+  String get invitationStopTitle => lengthen(super.invitationStopTitle);
+  @override
+  String get invitationStopOne => lengthen(super.invitationStopOne);
+  @override
+  String get invitationStopAll => lengthen(super.invitationStopAll);
+  @override
+  String get invitationStopGo => lengthen(super.invitationStopGo);
+  @override
+  String get invitationStopped => lengthen(super.invitationStopped);
+  @override
+  String get workspaces => lengthen(super.workspaces);
+  @override
+  String workspacesOpen(String name) => lengthen(super.workspacesOpen(name));
+  @override
+  String workspaceLine(String role, String plan) =>
+      lengthen(super.workspaceLine(role, plan));
+  @override
+  String workspaceOwnerLine(String role, String plan, String name) =>
+      lengthen(super.workspaceOwnerLine(role, plan, name));
+  @override
+  String get workspaceNow => lengthen(super.workspaceNow);
+  @override
+  String workspaceUnread(int count) => lengthen(super.workspaceUnread(count));
+  @override
+  String get workspacePaused => lengthen(super.workspacePaused);
+  @override
+  String workspacePausedText(String workspace, String name) =>
+      lengthen(super.workspacePausedText(workspace, name));
+  @override
+  String workspaceSwitched(String workspace) =>
+      lengthen(super.workspaceSwitched(workspace));
+  @override
+  String workspaceLost(String workspace) =>
+      lengthen(super.workspaceLost(workspace));
+  @override
+  String get workspaceNew => lengthen(super.workspaceNew);
+  @override
+  String get workspaceNewText => lengthen(super.workspaceNewText);
+  @override
+  String get workspaceMake => lengthen(super.workspaceMake);
+  @override
+  String get workspaceMost => lengthen(super.workspaceMost);
+  @override
+  String workspaceInvites(String workspace, String role) =>
+      lengthen(super.workspaceInvites(workspace, role));
+  @override
+  String welcomeTo(String workspace) => lengthen(super.welcomeTo(workspace));
+  @override
+  String welcomeAdded(String name, String role) =>
+      lengthen(super.welcomeAdded(name, role));
+  @override
+  String get welcomeAdmin => lengthen(super.welcomeAdmin);
+  @override
+  String get welcomeMember => lengthen(super.welcomeMember);
+  @override
+  String get assignTo => lengthen(super.assignTo);
+  @override
+  String personGone(String name) => lengthen(super.personGone(name));
+  @override
+  String get mineOnly => lengthen(super.mineOnly);
+  @override
+  String get everyone => lengthen(super.everyone);
+  @override
+  String noticeLeadYours(String title) =>
+      lengthen(super.noticeLeadYours(title));
+  @override
+  String noticeTaskYours(String title) =>
+      lengthen(super.noticeTaskYours(title));
+  @override
+  String noticeJoined(String name) => lengthen(super.noticeJoined(name));
+  @override
+  String noticeDeclined(String name) => lengthen(super.noticeDeclined(name));
+  @override
+  String noticeLeft(String name) => lengthen(super.noticeLeft(name));
+  @override
+  String noticeRole(String role) => lengthen(super.noticeRole(role));
+  @override
+  String noticeOwnerAsk(String name) => lengthen(super.noticeOwnerAsk(name));
+  @override
+  String noticeOwnerYes(String name) => lengthen(super.noticeOwnerYes(name));
+  @override
+  String noticeOwnerNo(String name) => lengthen(super.noticeOwnerNo(name));
+  @override
+  String get noticeKindTeam => lengthen(super.noticeKindTeam);
+  @override
+  String get close => lengthen(super.close);
+  @override
+  String get greetingMorningPlain => lengthen(super.greetingMorningPlain);
+  @override
+  String get greetingAfternoonPlain => lengthen(super.greetingAfternoonPlain);
+  @override
+  String get greetingEveningPlain => lengthen(super.greetingEveningPlain);
 }

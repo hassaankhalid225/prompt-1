@@ -36,6 +36,8 @@ import 'package:tapish/features/studio/data/my_studio.dart';
 import 'package:tapish/features/studio/domain/ai_server.dart';
 import 'package:tapish/features/sync/presentation/device.dart';
 import 'package:tapish/features/sync/presentation/web_notices.dart';
+import 'package:tapish/features/team/data/memory_team.dart';
+import 'package:tapish/features/team/data/my_team.dart';
 import 'package:tapish/features/workspace/presentation/workspace_controller.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
 
@@ -66,6 +68,8 @@ Future<ProviderContainer> openApp(
   Stream<bool>? online,
   RowServer? rows,
   SyncServer? sync,
+  MemoryBackend? records,
+  MemoryTeam? team,
   AiServer? ai,
   MailServer? mail,
   bool onWeb = true,
@@ -86,7 +90,7 @@ Future<ProviderContainer> openApp(
   addTearDown(tester.platformDispatcher.clearAllTestValues);
   SharedPreferences.setMockInitialValues(stored);
   final memory = rows ?? MemoryRows(() => auth?.account?.id);
-  final backend = MemoryBackend();
+  final backend = records ?? MemoryBackend();
   final preferences = await SharedPreferences.getInstance();
   final container = ProviderContainer(
     retry: (_, _) => null,
@@ -117,6 +121,12 @@ Future<ProviderContainer> openApp(
           memory is MemoryRows && sync == null
               ? MemoryBooking(backend, memory)
               : null,
+        ),
+        teamServerProvider.overrideWithValue(
+          team ??
+              (memory is MemoryRows
+                  ? MemoryTeam(backend, memory, () => auth?.account?.email)
+                  : null),
         ),
         syncServerProvider.overrideWithValue(sync ?? backend.signIn('sample')),
         openDatabaseProvider.overrideWithValue(

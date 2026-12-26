@@ -27,6 +27,9 @@ import 'package:tapish/features/shell/presentation/screen_header.dart';
 import 'package:tapish/features/shell/presentation/shell.dart';
 import 'package:tapish/features/sync/presentation/conflicts.dart';
 import 'package:tapish/features/sync/presentation/device.dart';
+import 'package:tapish/features/team/data/my_team.dart';
+import 'package:tapish/features/team/presentation/assigned.dart';
+import 'package:tapish/features/team/presentation/team_words.dart';
 import 'package:tapish/features/workspace/presentation/workspace_controller.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
 
@@ -146,8 +149,13 @@ class _MyLeadsScreenState extends ConsumerState<MyLeadsScreen> {
           );
   }
 
-  Widget _list(BuildContext context, List<MyLead> all) {
+  Widget _list(BuildContext context, List<MyLead> every) {
     final s = Strings.of(context);
+    final mine = ref.watch(shownToMeProvider);
+    final all = [
+      for (final lead in every)
+        if (mine(lead.assignedTo)) lead,
+    ];
     final online = ref.watch(onlineProvider).value ?? true;
     final basis = ref.watch(scoreBasisProvider);
     final scores = ref.watch(scoresProvider);
@@ -218,6 +226,7 @@ class _MyLeadsScreenState extends ConsumerState<MyLeadsScreen> {
                     title: s.offlineNow,
                     text: s.offlineText,
                   ),
+                if (ref.watch(teammatesProvider).isNotEmpty) const MineSwitch(),
                 if (all.isNotEmpty) ...[
                   TapishButton(
                     label: s.addLead,
@@ -321,7 +330,7 @@ class _MyLeadsScreenState extends ConsumerState<MyLeadsScreen> {
 }
 
 /// One lead in a list, with its score and the top reason for it.
-class LeadRow extends StatelessWidget {
+class LeadRow extends ConsumerWidget {
   const LeadRow({
     required this.lead,
     required this.score,
@@ -336,7 +345,7 @@ class LeadRow extends StatelessWidget {
   final bool selected;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final s = Strings.of(context);
     final f = Formats.of(context);
     final budget = lead.budget;
@@ -348,6 +357,8 @@ class LeadRow extends StatelessWidget {
         ?lead.clientName,
         ?lead.marketplace,
         f.age(s, DateTime.now().difference(lead.addedAt)),
+        if (ref.watch(teammatesProvider).isNotEmpty)
+          ?assignedName(s, ref.watch(teamProvider).value, lead.assignedTo),
       ].join(' · '),
       value: budget == null ? s.valueUnknown : budgetWords(s, f, budget),
       valueKnown: budget != null,

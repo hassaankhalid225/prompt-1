@@ -28,6 +28,8 @@ import 'package:tapish/features/demo/data/demo_providers.dart';
 import 'package:tapish/features/mail/data/mail.dart';
 import 'package:tapish/features/mail/domain/mail.dart';
 import 'package:tapish/features/shell/presentation/screen_header.dart';
+import 'package:tapish/features/team/data/my_team.dart';
+import 'package:tapish/features/team/presentation/assigned.dart';
 import 'package:tapish/features/workspace/presentation/workspace_controller.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
 
@@ -152,9 +154,13 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
         : _chosen ?? (phone ? CalendarView.agenda : CalendarView.week);
     final tasks = ref.watch(tasksProvider);
     final bookings = ref.watch(bookingsProvider);
+    final mine = ref.watch(shownToMeProvider);
     final online = ref.watch(onlineProvider).value ?? true;
     final all = calendarItems(
-      tasks: tasks.value ?? const [],
+      tasks: [
+        for (final task in tasks.value ?? const <Task>[])
+          if (mine(task.assignedTo)) task,
+      ],
       enrolments: ref.watch(enrolmentsProvider).value ?? const <Enrolment>[],
       messages: ref.watch(messagesProvider).value ?? const <Message>[],
       bookings: bookings.value ?? const [],
@@ -269,6 +275,8 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
                   runSpacing: TapishSpace.s2,
                   crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
+                    if (ref.watch(teammatesProvider).isNotEmpty)
+                      const MineSwitch(),
                     if (!onlyAgenda)
                       TapishSegmented<CalendarView>(
                         options: {

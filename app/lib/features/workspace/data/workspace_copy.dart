@@ -14,12 +14,17 @@ class WorkspaceCopy {
 
   String get _key => 'workspace.$_accountId';
 
-  void keep(MyWorkspace workspace) =>
-      unawaited(_store.setString(_key, jsonEncode(workspace.toJson())));
+  /// The copy of the open workspace, and one of each that was opened here, to
+  /// switch without a connection.
+  void keep(MyWorkspace workspace) {
+    final text = jsonEncode(workspace.toJson());
+    unawaited(_store.setString(_key, text));
+    unawaited(_store.setString('$_key.${workspace.id}', text));
+  }
 
   /// Null when there is none, or one from another version of the app.
-  MyWorkspace? read() {
-    final text = _store.getString(_key);
+  MyWorkspace? read([String? id]) {
+    final text = _store.getString(id == null ? _key : '$_key.$id');
     if (text == null) return null;
     try {
       return MyWorkspace.fromJson(jsonDecode(text) as Map<String, Object?>);
@@ -28,5 +33,11 @@ class WorkspaceCopy {
     }
   }
 
-  Future<void> remove() => _store.remove(_key);
+  Future<void> forget(String id) => _store.remove('$_key.$id');
+
+  Future<void> remove() async {
+    for (final key in _store.getKeys().toList()) {
+      if (key.startsWith(_key)) await _store.remove(key);
+    }
+  }
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:lead_engine/lead_engine.dart';
 import 'package:tapish/core/format/formats.dart';
+import 'package:tapish/features/team/domain/team.dart';
 
 /// The groups of the profile. The names are the ones of the database.
 enum FactKind {
@@ -98,6 +99,7 @@ class MyWorkspace {
     required this.sample,
     this.savedRules,
     this.rulesVersion = 0,
+    this.role = MemberRole.owner,
   });
 
   factory MyWorkspace.fromJson(Map<String, Object?> json) => MyWorkspace(
@@ -124,11 +126,14 @@ class MyWorkspace {
     },
     savedRules: json['rules'] as Map<String, Object?>?,
     rulesVersion: json['rulesVersion'] as int? ?? 0,
+    // A copy from before there were teams is the person's own.
+    role: MemberRole.parse(json['role'] ?? 'owner'),
   );
 
   Map<String, Object?> toJson() => {
     'rules': savedRules,
     'rulesVersion': rulesVersion,
+    'role': role.name,
     'person': person,
     'workspace': workspace,
     'trialEndsAt': trialEndsAt.toUtc().toIso8601String(),
@@ -156,6 +161,10 @@ class MyWorkspace {
   /// The scoring rules as they were saved last. Null until the first time.
   final Map<String, Object?>? savedRules;
   final int rulesVersion;
+
+  /// What the signed-in person is here.
+  final MemberRole role;
+  bool get manages => role.manages;
 
   /// The rules that score leads. The minimums are the rates of the profile, so
   /// that they are entered in one place.
@@ -246,7 +255,9 @@ class MyWorkspace {
   /// The step the person has reached, or null when setup does not open by
   /// itself any more.
   SetupStep? get openStep {
-    if (setup['setup_skipped_at'] != null || setup['finished_at'] != null) {
+    if (!manages ||
+        setup['setup_skipped_at'] != null ||
+        setup['finished_at'] != null) {
       return null;
     }
     return SetupStep.values
@@ -255,8 +266,9 @@ class MyWorkspace {
   }
 
   /// The first step with something still to fill in.
-  SetupStep? get unfinishedStep =>
-      SetupStep.values.where((step) => !isDone(step)).firstOrNull;
+  SetupStep? get unfinishedStep => manages
+      ? SetupStep.values.where((step) => !isDone(step)).firstOrNull
+      : null;
 
   MyWorkspace copyWith({
     Map<String, Object?>? person,
@@ -277,6 +289,7 @@ class MyWorkspace {
     sample: sample == null ? this.sample : sample(),
     savedRules: savedRules ?? this.savedRules,
     rulesVersion: rulesVersion ?? this.rulesVersion,
+    role: role,
   );
 }
 

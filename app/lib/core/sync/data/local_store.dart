@@ -429,6 +429,19 @@ class LocalStore extends _$LocalStore {
     await delete(positions).go();
   });
 
+  /// Removes everything of a workspace the person is no longer in.
+  Future<void> forget(String workspaceId) => transaction(() async {
+    await (delete(
+      outbox,
+    )..where((e) => e.workspaceId.equals(workspaceId))).go();
+    await (delete(
+      records,
+    )..where((r) => r.workspaceId.equals(workspaceId))).go();
+    await (delete(
+      positions,
+    )..where((p) => p.workspaceId.equals(workspaceId))).go();
+  });
+
   /// Sends a refused change again. The server remembers its answer to the old
   /// key, so it gets a new one.
   Future<void> tryAgain(int seq) => transaction(() async {

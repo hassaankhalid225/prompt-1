@@ -43,6 +43,10 @@ import 'package:tapish/features/studio/data/my_studio.dart';
 import 'package:tapish/features/studio/data/supabase_ai.dart';
 import 'package:tapish/features/studio/domain/ai_server.dart';
 import 'package:tapish/features/sync/presentation/device.dart';
+import 'package:tapish/features/team/data/memory_team.dart';
+import 'package:tapish/features/team/data/my_team.dart';
+import 'package:tapish/features/team/data/supabase_team.dart';
+import 'package:tapish/features/team/domain/team.dart';
 import 'package:tapish/features/workspace/presentation/workspace_controller.dart';
 
 /// The project's address and its publishable key. Both are public by design;
@@ -66,6 +70,7 @@ Future<
     BookingServer,
     PapersServer,
     BillingServer,
+    TeamServer,
   )?
 >
 _connect() async {
@@ -82,6 +87,7 @@ _connect() async {
       SupabaseBooking(client),
       SupabasePapers(client, url: _url),
       SupabaseBilling(client),
+      SupabaseTeam(client),
     );
   }
   if (!_sample) return null;
@@ -99,6 +105,7 @@ _connect() async {
     MemoryBooking(backend, rows),
     MemoryPapers(backend, rows, mail),
     MemoryBilling(backend, rows),
+    MemoryTeam(backend, rows, () => auth.account?.email),
   );
 }
 
@@ -139,6 +146,7 @@ Future<void> main() async {
         bookingServerProvider.overrideWithValue(server?.$7),
         papersServerProvider.overrideWithValue(server?.$8),
         billingServerProvider.overrideWithValue(server?.$9),
+        teamServerProvider.overrideWithValue(server?.$10),
       ],
     ),
   );

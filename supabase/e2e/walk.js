@@ -47,48 +47,66 @@ module.exports = async (steps) => {
   let step = '';
   let n = 0;
   const errors = [];
-  for (const p of [page, client]) p.on('pageerror', (e) => errors.push(e.message));
+  for (const p of [page, client]) p.on('pageerror', (e) => errors.push(e.stack || e.message));
 
-  const shot = (name) => pictures && page.screenshot({ path: path.join(pictures, `${++n}-${name}.png`) });
-  const button = (name) => page.getByRole('button', { name, exact: typeof name === 'string' }).last();
-  const click = async (name, wait = 900) => {
-    step = `press ${name}`;
-    await button(name).click({ timeout: 9000 });
-    await page.waitForTimeout(wait);
+  // What a person can do on a page.
+  const hands = (page) => {
+    const shot = (name) => pictures && page.screenshot({ path: path.join(pictures, `${++n}-${name}.png`) });
+    const button = (name) => page.getByRole('button', { name, exact: typeof name === 'string' }).last();
+    const click = async (name, wait = 900) => {
+      step = `press ${name}`;
+      await button(name).click({ timeout: 9000 });
+      await page.waitForTimeout(wait);
+    };
+    const fill = async (name, text) => {
+      step = `fill ${name}`;
+      await page.getByRole('textbox', { name, exact: typeof name === 'string' }).first().click({ timeout: 9000 });
+      await page.waitForTimeout(350);
+      await page.keyboard.press('Control+A');
+      await page.keyboard.type(text);
+      await page.waitForTimeout(200);
+    };
+    const open = async (at) => {
+      step = `open ${at}`;
+      await page.goto(site + at);
+      await page.waitForTimeout(3000);
+      await page.evaluate(() => document.querySelector('flt-semantics-placeholder')?.click());
+      await page.waitForTimeout(500);
+    };
+    return { page, shot, button, click, fill, open };
   };
-  const fill = async (name, text) => {
-    step = `fill ${name}`;
-    await page.getByRole('textbox', { name, exact: typeof name === 'string' }).first().click({ timeout: 9000 });
-    await page.waitForTimeout(350);
-    await page.keyboard.press('Control+A');
-    await page.keyboard.type(text);
-    await page.waitForTimeout(200);
-  };
-  const open = async (at) => {
-    step = `open ${at}`;
-    await page.goto(site + at);
-    await page.waitForTimeout(3000);
-    await page.evaluate(() => document.querySelector('flt-semantics-placeholder')?.click());
-    await page.waitForTimeout(500);
-  };
+  const { shot, button, click, fill, open } = hands(page);
   const same = (got, wanted, what) => {
     if (got !== wanted) throw new Error(`${what}: ${got}, not ${wanted}`);
     console.log(`ok: ${what}`);
   };
 
-  try {
-    const me = `mia${Date.now()}@example.com`;
-    await open('/create-account');
-    await fill('Email', me);
+  /** Makes an account, from the page to create one or from a page that leads there. */
+  const join = async ({ page, open, fill, click }, from, email) => {
+    await open(from);
+    if (from !== '/create-account') await click(/^Create an account/, 1500);
+    await fill('Email', email);
     await fill('Password', 'a long password 1');
     await click('Create account', 1500);
-    await fill('Code', await code(me));
+    await fill('Code', await code(email));
     await page.waitForTimeout(3000);
+  };
+  /** Another person, in a browser of their own. */
+  const another = async (options = {}) => {
+    const theirs = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 2, locale: 'en-GB', timezoneId: 'Europe/London', ...options });
+    const page = await theirs.newPage();
+    page.on('pageerror', (e) => errors.push(e.stack || e.message));
+    return hands(page);
+  };
+
+  try {
+    const me = `mia${Date.now()}@example.com`;
+    await join(hands(page), '/create-account', me);
     await fill('Your name', 'Mia Novak');
     await click('Skip setup', 2500);
     const workspace = sql(`select m.workspace_id from memberships m join auth.users u on u.id = m.account_id where u.email = '${me}'`);
     const at = (name) => { step = name; };
-    await steps({ page, client, me, workspace, site, sql, open, click, fill, same, shot, button, at });
+    await steps({ page, client, me, workspace, site, sql, open, click, fill, same, shot, button, at, join, another });
     if (errors.length) throw new Error(errors.join('\n'));
   } catch (e) {
     console.log(`FAILED at "${step}": ${e.message.slice(0, 600)}`);

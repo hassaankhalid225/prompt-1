@@ -77,20 +77,21 @@ class _AboutYouScreenState extends ConsumerState<AboutYouScreen> {
               keyboard: TextInputType.name,
               save: change.setAccountName,
             ),
-          _Choice(
-            label: s.iWork,
-            child: TapishSegmented<bool>(
-              options: {false: s.onMyOwn, true: s.withTeam},
-              value: workspace.withTeam,
-              onChanged: enabled
-                  ? (team) => saveTap(
-                      context,
-                      change.setWorkspace({'works_with_team': team}),
-                    )
-                  : null,
+          if (workspace.manages)
+            _Choice(
+              label: s.iWork,
+              child: TapishSegmented<bool>(
+                options: {false: s.onMyOwn, true: s.withTeam},
+                value: workspace.withTeam,
+                onChanged: enabled
+                    ? (team) => saveTap(
+                        context,
+                        change.setWorkspace({'works_with_team': team}),
+                      )
+                    : null,
+              ),
             ),
-          ),
-          if (workspace.withTeam)
+          if (workspace.withTeam && workspace.manages)
             SavingField(
               key: _team,
               label: s.teamName,

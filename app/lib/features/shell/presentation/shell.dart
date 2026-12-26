@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:ui';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -6,8 +7,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:tapish/core/design/components/controls.dart';
 import 'package:tapish/core/design/components/pressable.dart';
 import 'package:tapish/core/design/components/status.dart';
+import 'package:tapish/core/design/components/surfaces.dart';
 import 'package:tapish/core/design/theme.dart';
 import 'package:tapish/core/router/router.dart';
+import 'package:tapish/core/sync/data/sync_engine.dart';
 import 'package:tapish/core/sync/domain/sync_server.dart';
 import 'package:tapish/features/automation/data/automation.dart';
 import 'package:tapish/features/automation/presentation/notices_screen.dart';
@@ -17,6 +20,7 @@ import 'package:tapish/features/settings/presentation/keep_account.dart';
 import 'package:tapish/features/sync/presentation/device.dart';
 import 'package:tapish/features/sync/presentation/sync_mark.dart';
 import 'package:tapish/features/sync/presentation/web_notices.dart';
+import 'package:tapish/features/team/presentation/workspaces.dart';
 import 'package:tapish/features/workspace/presentation/workspace_controller.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
 
@@ -122,7 +126,20 @@ class _TapishShellState extends ConsumerState<TapishShell> {
         : current < 0
         ? s.notFoundWindow
         : places[current].name;
-    ref.watch(scoreReporterProvider);
+    ref
+      ..watch(scoreReporterProvider)
+      ..listen(syncStatusProvider.select((sync) => sync.phase), (_, phase) {
+        // Taken out of the workspace, or paused in it.
+        if (phase == SyncPhase.accessEnded) {
+          unawaited(ref.read(myWorkspaceProvider.notifier).again());
+        }
+      })
+      ..listen(lostWorkspaceProvider, (_, lost) {
+        if (lost == null) return;
+        showTapishSnack(context, s.workspaceLost(lost.name));
+        unawaited(ref.read(deviceProvider)?.store.forget(lost.id));
+        GoRouter.of(context).go(Routes.today);
+      });
 
     // Opening the current place again goes back to its first screen.
     void open(int i) => shell.goBranch(i, initialLocation: i == current);
@@ -161,6 +178,7 @@ class _TapishShellState extends ConsumerState<TapishShell> {
       onOpen: open,
       size: size,
       workspace: ref.watch(myWorkspaceProvider).value?.name ?? '',
+      onWorkspace: demo ? null : () => showWorkspaces(context),
       approvals: ref.watch(waitingForYesProvider),
       mark: const Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -258,6 +276,7 @@ class _Navigation extends StatelessWidget {
     required this.onOpen,
     required this.size,
     required this.workspace,
+    required this.onWorkspace,
     required this.approvals,
     required this.mark,
   });
@@ -267,6 +286,9 @@ class _Navigation extends StatelessWidget {
   final ValueChanged<int> onOpen;
   final WindowSize size;
   final String workspace;
+
+  /// Opens the list of workspaces. The demo has one.
+  final VoidCallback? onWorkspace;
 
   /// How much waits for a yes, on Today.
   final int approvals;
@@ -307,6 +329,23 @@ class _Navigation extends StatelessWidget {
         style: TapishType.titleSm.copyWith(color: c.onInk),
       ),
     );
+    Widget switcher(Widget child) => onWorkspace == null
+        ? child
+        : Pressable(
+            label: s.workspacesOpen(workspace),
+            onPressed: onWorkspace,
+            radius: TapishRadius.sm,
+            builder: (context, state) => ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: TapishSize.touch),
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: state.hover ? c.selectedWash : null,
+                  borderRadius: BorderRadius.circular(TapishRadius.sm),
+                ),
+                child: Center(widthFactor: 1, heightFactor: 1, child: child),
+              ),
+            ),
+          );
     final edge = BoxDecoration(
       color: c.bg2,
       border: BorderDirectional(end: BorderSide(color: c.rule)),
@@ -325,7 +364,7 @@ class _Navigation extends StatelessWidget {
             child: Column(
               spacing: TapishSpace.s2,
               children: [
-                Tooltip(message: workspace, child: initial),
+                Tooltip(message: workspace, child: switcher(initial)),
                 const SizedBox(height: TapishSpace.s2),
                 ...items,
               ],
@@ -342,20 +381,28 @@ class _Navigation extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Padding(
-                padding: const EdgeInsets.all(TapishSpace.s2),
-                child: Row(
-                  spacing: TapishSpace.s3,
-                  children: [
-                    ExcludeSemantics(child: initial),
-                    Expanded(
-                      child: Text(
-                        workspace,
-                        overflow: TextOverflow.ellipsis,
-                        style: TapishType.headingSm.copyWith(color: c.ink),
+              switcher(
+                Padding(
+                  padding: const EdgeInsets.all(TapishSpace.s2),
+                  child: Row(
+                    spacing: TapishSpace.s3,
+                    children: [
+                      ExcludeSemantics(child: initial),
+                      Expanded(
+                        child: Text(
+                          workspace,
+                          overflow: TextOverflow.ellipsis,
+                          style: TapishType.headingSm.copyWith(color: c.ink),
+                        ),
                       ),
-                    ),
-                  ],
+                      if (onWorkspace != null)
+                        TapishIcon(
+                          TapishIcons.sort,
+                          size: TapishSize.iconSm,
+                          color: c.ink2,
+                        ),
+                    ],
+                  ),
                 ),
               ),
               const SizedBox(height: TapishSpace.s3),

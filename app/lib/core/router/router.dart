@@ -63,6 +63,10 @@ import 'package:tapish/features/studio/presentation/studio_screen.dart';
 import 'package:tapish/features/studio/presentation/templates_screen.dart';
 import 'package:tapish/features/sync/presentation/left_behind.dart';
 import 'package:tapish/features/sync/presentation/sync_screen.dart';
+import 'package:tapish/features/team/data/my_team.dart';
+import 'package:tapish/features/team/presentation/invitation_screen.dart';
+import 'package:tapish/features/team/presentation/managers_only.dart';
+import 'package:tapish/features/team/presentation/team_screen.dart';
 import 'package:tapish/features/today/presentation/today_screen.dart';
 import 'package:tapish/features/welcome/presentation/welcome_screen.dart';
 import 'package:tapish/features/workspace/domain/my_workspace.dart';
@@ -101,6 +105,9 @@ abstract final class Routes {
   static const profile = '/settings/profile';
   static const workspace = '/settings/workspace';
   static const billing = '/settings/billing';
+  static const team = '/settings/team';
+  static const invitation = '/invitation';
+  static const stopInvitations = '/invitation/stop';
   static const plans = '/settings/billing/plans';
   static const planHistory = '/settings/billing/history';
   static const planReturn = '/settings/billing/return';
@@ -371,6 +378,30 @@ final routerProvider = Provider<GoRouter>((ref) {
         ),
       ),
       GoRoute(
+        path: Routes.invitation,
+        redirect: (_, _) =>
+            ref.read(teamServerProvider) == null ? Routes.welcome : null,
+        pageBuilder: (_, state) => _page(
+          state.pageKey,
+          InvitationScreen(
+            key: ValueKey(state.uri),
+            linkKey: state.uri.queryParameters['key'] ?? '',
+          ),
+        ),
+      ),
+      GoRoute(
+        path: Routes.stopInvitations,
+        redirect: (_, _) =>
+            ref.read(teamServerProvider) == null ? Routes.welcome : null,
+        pageBuilder: (_, state) => _page(
+          state.pageKey,
+          StopInvitationsScreen(
+            linkKey: state.uri.queryParameters['key'] ?? '',
+            all: state.uri.queryParameters.containsKey('all'),
+          ),
+        ),
+      ),
+      GoRoute(
         path: Routes.home,
         pageBuilder: (_, state) => _page(state.pageKey, const HomeScreen()),
       ),
@@ -550,14 +581,16 @@ final routerProvider = Provider<GoRouter>((ref) {
               _plain(Routes.activity, (_) => const ActivityScreen()),
               _plain(
                 Routes.newAutomation,
-                (_) => const AutomationEditor(),
+                (_) => const ManagersOnly(AutomationEditor()),
                 onExit: mayLeave,
               ),
               _plain(
                 Routes.automation(':id'),
-                (state) => AutomationEditor(
-                  key: ValueKey(state.uri.path),
-                  id: state.pathParameters['id'],
+                (state) => ManagersOnly(
+                  AutomationEditor(
+                    key: ValueKey(state.uri.path),
+                    id: state.pathParameters['id'],
+                  ),
                 ),
                 onExit: mayLeave,
               ),
@@ -592,11 +625,11 @@ final routerProvider = Provider<GoRouter>((ref) {
               ),
               _settings(
                 Routes.profilePart('rates'),
-                const RatesScreen(inSettings: true),
+                const ManagersOnly(RatesScreen(inSettings: true)),
               ),
               _settings(
                 Routes.profilePart('sources'),
-                const OriginsScreen(inSettings: true),
+                const ManagersOnly(OriginsScreen(inSettings: true)),
               ),
               _settings(Routes.profilePart('work'), const WorkScreen()),
               for (final kind in [FactKind.result, FactKind.client])
@@ -635,7 +668,10 @@ final routerProvider = Provider<GoRouter>((ref) {
                 onExit: mayLeave,
               ),
               _settings(Routes.mail, const MailSettings()),
-              _settings(Routes.paperSettings, const PaperSettingsScreen()),
+              _settings(
+                Routes.paperSettings,
+                const ManagersOnly(PaperSettingsScreen()),
+              ),
               _settings(Routes.clauses, const ClausesScreen()),
               _settings(Routes.bookingPage, const BookingSettings()),
               _settings(Routes.bookingHours, const BookingHours()),
@@ -653,9 +689,20 @@ final routerProvider = Provider<GoRouter>((ref) {
                 ),
                 onExit: mayLeave,
               ),
-              _settings(Routes.scoring, const RulesScreen(), onExit: mayLeave),
-              _settings(Routes.pipelineSettings, const PipelineSettings()),
-              _settings(Routes.workspace, const WorkspaceScreen()),
+              _settings(
+                Routes.scoring,
+                const ManagersOnly(RulesScreen()),
+                onExit: mayLeave,
+              ),
+              _settings(
+                Routes.pipelineSettings,
+                const ManagersOnly(PipelineSettings()),
+              ),
+              _settings(
+                Routes.workspace,
+                const ManagersOnly(WorkspaceScreen()),
+              ),
+              _settings(Routes.team, const TeamScreen()),
               _settings(Routes.billing, const BillingScreen()),
               _plain(Routes.plans, (_) => const PlansScreen()),
               _settings(Routes.planHistory, const PlanHistoryScreen()),

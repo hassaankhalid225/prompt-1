@@ -11,6 +11,7 @@ import 'package:tapish/features/billing/data/my_billing.dart';
 import 'package:tapish/features/demo/data/demo_providers.dart';
 import 'package:tapish/features/sync/data/device_holder.dart';
 import 'package:tapish/features/sync/presentation/device.dart';
+import 'package:tapish/features/team/data/my_team.dart';
 import 'package:tapish/features/workspace/data/workspace_copy.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
 
@@ -48,6 +49,7 @@ Future<void> clearAndSignOut(
   await container.read(deviceProvider)?.clear();
   if (account != null) await WorkspaceCopy(preferences, account.id).remove();
   await preferences.remove(BillingNotifier.kept);
+  await preferences.remove(TeamNotifier.kept);
   await DeviceHolder(preferences).forget();
   await auth?.signOut(everywhere: everywhere);
 }

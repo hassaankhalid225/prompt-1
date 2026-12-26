@@ -12,6 +12,7 @@ import 'package:tapish/core/sync/domain/sync_server.dart';
 import 'package:tapish/features/auth/domain/auth_service.dart';
 import 'package:tapish/features/auth/presentation/auth_controller.dart';
 import 'package:tapish/features/demo/data/demo_providers.dart';
+import 'package:tapish/features/team/domain/team.dart';
 import 'package:tapish/features/workspace/data/workspace_copy.dart';
 import 'package:tapish/features/workspace/data/workspace_repository.dart';
 import 'package:tapish/features/workspace/domain/my_workspace.dart';
@@ -44,10 +45,46 @@ final devicePlaceProvider = FutureProvider<DevicePlace>((ref) async {
   );
 });
 
+/// Whether a screen of the signed-in app has asked for the workspace. What
+/// stands around every screen must not be the first to ask: opening makes a
+/// workspace for a new person, and an invited one is to have none before they
+/// answered.
+class WorkspaceWantedNotifier extends Notifier<bool> {
+  @override
+  bool build() {
+    ref.watch(accountProvider);
+    return false;
+  }
+
+  void wanted() => state = true;
+}
+
+final workspaceWantedProvider = NotifierProvider<WorkspaceWantedNotifier, bool>(
+  WorkspaceWantedNotifier.new,
+);
+
+/// The workspace that was closed to the person while it was open.
+class LostWorkspaceNotifier extends Notifier<({String id, String name})?> {
+  @override
+  ({String id, String name})? build() => null;
+
+  void say(MyWorkspace workspace) =>
+      state = (id: workspace.id, name: workspace.name);
+}
+
+final lostWorkspaceProvider =
+    NotifierProvider<LostWorkspaceNotifier, ({String id, String name})?>(
+      LostWorkspaceNotifier.new,
+    );
+
 /// The open workspace. Each change is stored on the server first and shown
 /// then; a change that fails throws its SyncFailure and changes nothing.
 class MyWorkspaceNotifier extends AsyncNotifier<MyWorkspace> {
   Future<void> _last = Future.value();
+  late WorkspaceCopy _copy;
+
+  /// The one the person chose. Null until the device or the server says.
+  String? _wanted;
 
   WorkspaceRepository get _repository =>
       WorkspaceRepository(ref.read(rowServerProvider)!);
@@ -56,8 +93,16 @@ class MyWorkspaceNotifier extends AsyncNotifier<MyWorkspace> {
   Future<MyWorkspace> build() async {
     final account = ref.watch(accountProvider);
     if (account == null) throw const SignInNeeded();
+    // Not while this provider is being built.
+    scheduleMicrotask(() {
+      if (ref.mounted) ref.read(workspaceWantedProvider.notifier).wanted();
+    });
     final place = await ref.watch(devicePlaceProvider.future);
-    final copy = WorkspaceCopy(ref.read(preferencesProvider), account.id);
+    final copy = _copy = WorkspaceCopy(
+      ref.read(preferencesProvider),
+      account.id,
+    );
+    _wanted = null;
     listenSelf((_, next) {
       if (next case AsyncData(:final value)) copy.keep(value);
     });
@@ -74,14 +119,67 @@ class MyWorkspaceNotifier extends AsyncNotifier<MyWorkspace> {
     return kept;
   }
 
+  /// Opens another workspace of the person. Without a connection only one that
+  /// this device has open before; else it throws [NoConnection].
+  Future<void> switchTo(String id) => _change((now) async {
+    if (now.id == id) return (now, null);
+    final account = ref.read(accountProvider)!;
+    final place = await ref.read(devicePlaceProvider.future);
+    MyWorkspace next;
+    try {
+      next = await _repository.open(account, place, wanted: id);
+    } on NoConnection {
+      final kept = _copy.read(id);
+      if (kept == null) rethrow;
+      next = kept;
+    }
+    if (next.id != id) throw const AccessEnded();
+    _wanted = id;
+    return (next, null);
+  });
+
+  /// Makes one more workspace and opens it.
+  Future<void> create(
+    String name, {
+    required String currency,
+    required bool team,
+  }) async {
+    final id = await _repository.create(
+      ref.read(accountProvider)!,
+      await ref.read(devicePlaceProvider.future),
+      name,
+      currency: currency,
+      team: team,
+    );
+    await switchTo(id);
+  }
+
+  /// Asks the server again: a role changed, or access ended. Opens another
+  /// workspace when this one is closed to the person.
+  Future<void> again() async => await _refresh(
+    ref.read(accountProvider)!,
+    await ref.read(devicePlaceProvider.future),
+  );
+
   Future<void> _refresh(Account account, DevicePlace place) async {
     try {
       await future;
-      await _change((now) async {
-        final fresh = await _repository.open(account, place);
+      final lost = await _change((now) async {
+        final fresh = await _repository.open(
+          account,
+          place,
+          wanted: _wanted ?? now.id,
+        );
         final same = ref.read(accountProvider)?.id == account.id;
-        return (same ? fresh : now, null);
+        if (!same) return (now, null);
+        return (fresh, fresh.id == now.id ? null : now);
       });
+      if (lost == null) return;
+      // Said once the other workspace is open: what is left of this one is
+      // then removed from the device.
+      _wanted = null;
+      await _copy.forget(lost.id);
+      ref.read(lostWorkspaceProvider.notifier).say(lost);
     } on SyncFailure catch (failure, stack) {
       if (failure is NoConnection || failure is ServerTrouble) return;
       if (ref.read(accountProvider)?.id != account.id) return;
@@ -114,7 +212,7 @@ class MyWorkspaceNotifier extends AsyncNotifier<MyWorkspace> {
     // The workspace of someone on their own carries their name, until it was
     // given another one.
     final given = WorkspaceName.startingFrom(now.accountName, account.email);
-    if (!now.withTeam && now.name == given) {
+    if (now.role == MemberRole.owner && !now.withTeam && now.name == given) {
       final fields = {'name': WorkspaceName.startingFrom(name, account.email)};
       await _repository.saveWorkspace(now.id, fields);
       next = next.copyWith(workspace: fields);
@@ -288,7 +386,8 @@ class MyWorkspaceNotifier extends AsyncNotifier<MyWorkspace> {
 
 /// How the signed-in person reads dates and numbers.
 final myFormatsProvider = Provider<Formats>(
-  (ref) => ref.watch(accountProvider) == null
+  (ref) =>
+      ref.watch(accountProvider) == null || !ref.watch(workspaceWantedProvider)
       ? const Formats()
       : ref.watch(myWorkspaceProvider.select((w) => w.value?.formats)) ??
             const Formats(),

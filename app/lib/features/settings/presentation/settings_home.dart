@@ -18,6 +18,9 @@ import 'package:tapish/features/settings/presentation/profile_screen.dart';
 import 'package:tapish/features/shell/presentation/screen_header.dart';
 import 'package:tapish/features/shell/presentation/shell.dart';
 import 'package:tapish/features/sync/presentation/sign_out.dart';
+import 'package:tapish/features/team/data/my_team.dart';
+import 'package:tapish/features/team/presentation/team_words.dart';
+import 'package:tapish/features/team/presentation/workspaces.dart';
 import 'package:tapish/features/workspace/domain/my_workspace.dart';
 import 'package:tapish/features/workspace/presentation/workspace_controller.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
@@ -72,6 +75,8 @@ class SettingsHome extends ConsumerWidget {
     // The demo has no account, no server and nothing to take away.
     final demo = ref.watch(demoProvider);
     final workspace = ref.watch(myWorkspaceProvider).value;
+    final manages = workspace?.manages ?? true;
+    final team = ref.watch(teamProvider).value;
     final plan = ref.watch(billingProvider).value;
     final theme = ref.watch(demoSettingsProvider.select((s) => s.theme));
 
@@ -187,30 +192,33 @@ class SettingsHome extends ConsumerWidget {
                         workspace.all(FactKind.service).length,
                       ),
               ),
-              row(
-                s.scoringRules,
-                TapishIcons.leads,
-                Routes.scoring,
-                s.rulesLine,
-              ),
-              row(
-                s.pipelineSettings,
-                TapishIcons.pipeline,
-                Routes.pipelineSettings,
-                s.pipelineSettingsLine,
-              ),
+              if (manages)
+                row(
+                  s.scoringRules,
+                  TapishIcons.leads,
+                  Routes.scoring,
+                  s.rulesLine,
+                ),
+              if (manages)
+                row(
+                  s.pipelineSettings,
+                  TapishIcons.pipeline,
+                  Routes.pipelineSettings,
+                  s.pipelineSettingsLine,
+                ),
               row(
                 s.mailSettings,
                 TapishIcons.mail,
                 Routes.mail,
                 s.mailSettingsLine,
               ),
-              row(
-                s.paperSettings,
-                TapishIcons.receipt,
-                Routes.paperSettings,
-                s.paperSettingsLine,
-              ),
+              if (manages)
+                row(
+                  s.paperSettings,
+                  TapishIcons.receipt,
+                  Routes.paperSettings,
+                  s.paperSettingsLine,
+                ),
               row(
                 s.bookingSettings,
                 TapishIcons.calendar,
@@ -240,16 +248,27 @@ class SettingsHome extends ConsumerWidget {
                         workspace.name.characters.take(40).toString(),
                       ),
               ),
+              if (manages)
+                row(
+                  s.workspaceDetails,
+                  TapishIcons.settings,
+                  Routes.workspace,
+                  workspace == null
+                      ? null
+                      : [
+                          ?regions[workspace.country]?.$1,
+                          workspace.currency,
+                        ].join(' · '),
+                ),
               row(
-                s.workspaceDetails,
-                TapishIcons.settings,
-                Routes.workspace,
-                workspace == null
+                s.team,
+                TapishIcons.clients,
+                Routes.team,
+                team == null
                     ? null
-                    : [
-                        ?regions[workspace.country]?.$1,
-                        workspace.currency,
-                      ].join(' · '),
+                    : team.onTeam
+                    ? s.teamSeats(f.integer(team.used), f.integer(team.seats))
+                    : team.role.word(s),
               ),
               row(
                 s.billing,
@@ -263,6 +282,13 @@ class SettingsHome extends ConsumerWidget {
               ),
               if (!demo)
                 row(s.data, TapishIcons.download, Routes.data, s.dataLine),
+              if (!demo)
+                MenuRow(
+                  label: s.workspaces,
+                  icon: TapishIcons.sort,
+                  detail: workspace?.name,
+                  onPressed: () => showWorkspaces(context),
+                ),
               if (!demo)
                 Padding(
                   padding: const EdgeInsets.all(TapishSpace.s3),

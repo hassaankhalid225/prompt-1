@@ -81,6 +81,10 @@ class NoticesScreen extends ConsumerWidget {
             ? Routes.billing
             : notice.kind == 'approval'
             ? Routes.today
+            : notice.kind == 'team' && notice.words.startsWith('task:')
+            ? Routes.tasks
+            : notice.kind == 'team' && notice.leadId == null
+            ? Routes.team
             : notice.leadId != null
             ? Routes.myLead(notice.leadId!)
             : notice.clientId != null
@@ -137,6 +141,7 @@ class NoticesScreen extends ConsumerWidget {
                             'document' => TapishIcons.contracts,
                             'paid' || 'plan' => TapishIcons.money,
                             'automation' => TapishIcons.automations,
+                            'team' => TapishIcons.clients,
                             _ => TapishIcons.bell,
                           },
                           detail: [
@@ -161,6 +166,7 @@ class NoticesScreen extends ConsumerWidget {
                           ('words', s.kindWords),
                           ('bounced', s.kindBounced),
                           ('automation', s.kindAutomation),
+                          ('team', s.noticeKindTeam),
                         ])
                           TapishCheck(
                             kind: CheckKind.toggle,

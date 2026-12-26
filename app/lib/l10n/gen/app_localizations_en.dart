@@ -9077,4 +9077,587 @@ class StringsEn extends Strings {
   String noticeEnded(String plan) {
     return '$plan has ended. Nothing was deleted.';
   }
+
+  @override
+  String get team => 'Team';
+
+  @override
+  String teamSeats(String used, String seats) {
+    return '$used of $seats seats used.';
+  }
+
+  @override
+  String get teamPeople => 'People';
+
+  @override
+  String get teamYou => 'You';
+
+  @override
+  String get teamNewMember => 'New member';
+
+  @override
+  String teamOpenLeads(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count open leads',
+      one: '1 open lead',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get teamPausedPerson => 'Paused';
+
+  @override
+  String get teamWaiting => 'Invitations waiting';
+
+  @override
+  String teamInvitationLine(String role, String name, String date) {
+    return '$role · Invited by $name · Expires $date';
+  }
+
+  @override
+  String get teamInvite => 'Invite people';
+
+  @override
+  String get teamRoles => 'What each role can do';
+
+  @override
+  String get roleOwner => 'Owner';
+
+  @override
+  String get roleAdmin => 'Admin';
+
+  @override
+  String get roleMember => 'Member';
+
+  @override
+  String get roleOwnerLine =>
+      'Everything, with the plan, the team and deleting the workspace.';
+
+  @override
+  String get roleAdminLine =>
+      'Everything except deleting the workspace or changing its owner.';
+
+  @override
+  String get roleMemberLine =>
+      'Leads, clients, documents, projects and approvals. No team, billing or workspace settings.';
+
+  @override
+  String get teamPlanTitle => 'Work with your team';
+
+  @override
+  String get teamPlanText =>
+      'The Team plan has room for 5 people, with roles and leads and tasks that belong to a person.';
+
+  @override
+  String get teamJustYou =>
+      'It is just you so far. Invite the people you work with.';
+
+  @override
+  String get teamFull =>
+      'All 5 seats are in use. Remove a person or cancel an invitation to add someone.';
+
+  @override
+  String teamPausedText(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people are paused',
+      one: '1 person is paused',
+    );
+    return '$_temp0. They cannot open the workspace until it is on Team again. Nothing of theirs was deleted.';
+  }
+
+  @override
+  String get teamAddresses => 'Email addresses';
+
+  @override
+  String get teamAddressesHelp =>
+      'One or more, separated by commas or new lines.';
+
+  @override
+  String get teamRole => 'Role';
+
+  @override
+  String get teamNote => 'Add a note (optional)';
+
+  @override
+  String teamSeatsLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count seats left',
+      one: '1 seat left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get teamMailTitle => 'This is the email they will get';
+
+  @override
+  String teamMailSubject(String name, String workspace) {
+    return '$name invited you to $workspace on Tapish';
+  }
+
+  @override
+  String teamMailBody(
+    String name,
+    String email,
+    String workspace,
+    String role,
+  ) {
+    return '$name ($email) invited you to join $workspace on Tapish as $role.';
+  }
+
+  @override
+  String teamMailNote(String name, String note) {
+    return '$name wrote: $note';
+  }
+
+  @override
+  String teamMailEnd(String name) {
+    return 'The invitation works for 7 days. If you do not know $name, ignore this email.';
+  }
+
+  @override
+  String teamSend(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Send $count invitations',
+      one: 'Send 1 invitation',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String teamSent(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count invitations sent.',
+      one: 'Invitation sent.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String teamNotAddress(String email) {
+    return '$email does not look like an email address.';
+  }
+
+  @override
+  String teamIsMember(String email) {
+    return '$email is already in this workspace.';
+  }
+
+  @override
+  String teamIsInvited(String email) {
+    return '$email already has an invitation. Send it again from the Team screen.';
+  }
+
+  @override
+  String get teamIsYours => 'That is your own address.';
+
+  @override
+  String teamIsStopped(String email) {
+    return '$email has asked not to get invitations. No email was sent.';
+  }
+
+  @override
+  String teamTooMany(int n) {
+    return 'You have $n seats left. Remove some addresses.';
+  }
+
+  @override
+  String get teamEnoughToday =>
+      'This workspace has sent 20 invitations today. You can send more tomorrow.';
+
+  @override
+  String get teamFailed => 'This did not work. Try again.';
+
+  @override
+  String get teamNoPlan => 'This workspace is not on the Team plan.';
+
+  @override
+  String get teamSendAgain => 'Send again';
+
+  @override
+  String get teamSentAgain =>
+      'Invitation sent again. It works for 7 more days.';
+
+  @override
+  String get teamWaitHour => 'An invitation can be sent again once an hour.';
+
+  @override
+  String get teamCancelInvitation => 'Cancel invitation';
+
+  @override
+  String get teamCancelled => 'Invitation cancelled.';
+
+  @override
+  String get teamChangeRole => 'Change role';
+
+  @override
+  String teamRoleChanged(String name, String role) {
+    return '$name is now $role.';
+  }
+
+  @override
+  String get teamLowerOwn =>
+      'You will lose access to team, billing and workspace settings.';
+
+  @override
+  String get teamRemove => 'Remove from workspace';
+
+  @override
+  String teamRemoveTitle(String name) {
+    return 'Remove $name?';
+  }
+
+  @override
+  String teamRemoveLine(String name) {
+    return '$name loses access at once.';
+  }
+
+  @override
+  String teamRemoveOpen(String leads, String tasks) {
+    return 'Open leads: $leads. Open tasks: $tasks. They go to the person you choose.';
+  }
+
+  @override
+  String get teamRemoveRunning =>
+      'Follow-ups they started are paused, so you can check them first.';
+
+  @override
+  String get teamHeir => 'Give their open leads and tasks to';
+
+  @override
+  String get teamNobody => 'Nobody';
+
+  @override
+  String teamRemoved(String name) {
+    return '$name was removed.';
+  }
+
+  @override
+  String get teamRemoveGo => 'Remove';
+
+  @override
+  String get teamLeave => 'Leave workspace';
+
+  @override
+  String teamLeaveTitle(String workspace) {
+    return 'Leave $workspace?';
+  }
+
+  @override
+  String teamLeaveText(String name) {
+    return 'Your open leads and tasks go to $name. You lose access at once.';
+  }
+
+  @override
+  String teamLeft(String workspace) {
+    return 'You left $workspace.';
+  }
+
+  @override
+  String get teamTransfer => 'Transfer ownership';
+
+  @override
+  String get teamTransferText =>
+      'The new owner will control the plan, the team and the deletion of this workspace. You will become an Admin. The plan stays with the workspace.';
+
+  @override
+  String get teamNewOwner => 'New owner';
+
+  @override
+  String get teamAskOwner => 'Ask to take over';
+
+  @override
+  String get teamOwnerAsked => 'They have 7 days to answer.';
+
+  @override
+  String teamOwnerWaits(String name) {
+    return 'Waiting for $name to accept ownership.';
+  }
+
+  @override
+  String get teamOwnerCancel => 'Cancel the transfer';
+
+  @override
+  String teamOwnerYou(String name) {
+    return '$name wants to make you the owner of this workspace.';
+  }
+
+  @override
+  String get teamOwnerYouText =>
+      'You would control the plan, the team and the deletion of the workspace.';
+
+  @override
+  String get teamAccept => 'Accept';
+
+  @override
+  String get teamDecline => 'Decline';
+
+  @override
+  String get teamOwnerNow => 'You are now the owner.';
+
+  @override
+  String get teamOwnsEnough => 'A person can own 3 workspaces at most.';
+
+  @override
+  String get teamInviteAdminWhy => 'make someone an Admin';
+
+  @override
+  String get teamTransferWhy => 'give this workspace to someone else';
+
+  @override
+  String get managersOnly => 'Only the owner and Admins can open this.';
+
+  @override
+  String get invitationTitle => 'You are invited';
+
+  @override
+  String invitationText(String name, String workspace, String role) {
+    return '$name invited you to join $workspace on Tapish as $role.';
+  }
+
+  @override
+  String get invitationCreate => 'Create an account to join';
+
+  @override
+  String get invitationHave => 'I already have an account';
+
+  @override
+  String invitationJoin(String workspace) {
+    return 'Join $workspace';
+  }
+
+  @override
+  String invitationOther(String email, String mine) {
+    return 'This invitation was sent to $email. You are signed in as $mine.';
+  }
+
+  @override
+  String invitationOtherAsk(String name, String mine) {
+    return 'Or ask $name to invite $mine.';
+  }
+
+  @override
+  String get invitationSwitch => 'Sign out and use the invited address';
+
+  @override
+  String get invitationDeclined => 'Invitation declined.';
+
+  @override
+  String invitationEnded(String name) {
+    return 'This invitation has expired. Ask $name to send a new one.';
+  }
+
+  @override
+  String get invitationCancelled => 'This invitation was cancelled.';
+
+  @override
+  String get invitationUsed => 'This invitation was already used.';
+
+  @override
+  String get invitationGone => 'This workspace is no longer available.';
+
+  @override
+  String invitationClosed(String name) {
+    return 'This workspace cannot add people right now. Ask $name.';
+  }
+
+  @override
+  String get invitationBroken =>
+      'This invitation link is not valid. Check that you copied the whole link.';
+
+  @override
+  String get invitationOffline =>
+      'You are offline. Connect and open the link again.';
+
+  @override
+  String get invitationOpen => 'Open Tapish';
+
+  @override
+  String get invitationStopTitle => 'Stop invitations';
+
+  @override
+  String get invitationStopOne =>
+      'You will get no more invitations from this workspace.';
+
+  @override
+  String get invitationStopAll =>
+      'You will get no more invitations from any workspace on Tapish.';
+
+  @override
+  String get invitationStopGo => 'Stop invitations';
+
+  @override
+  String get invitationStopped => 'Done. You will get no more of these emails.';
+
+  @override
+  String get workspaces => 'Workspaces';
+
+  @override
+  String workspacesOpen(String name) {
+    return 'Switch workspace. $name';
+  }
+
+  @override
+  String workspaceLine(String role, String plan) {
+    return '$role · $plan';
+  }
+
+  @override
+  String workspaceOwnerLine(String role, String plan, String name) {
+    return '$role · $plan · Owner: $name';
+  }
+
+  @override
+  String get workspaceNow => 'Open now';
+
+  @override
+  String workspaceUnread(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count unread',
+      one: '1 unread',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get workspacePaused => 'Paused';
+
+  @override
+  String workspacePausedText(String workspace, String name) {
+    return '$workspace is on a plan for one person. Ask $name to move it to the Team plan.';
+  }
+
+  @override
+  String workspaceSwitched(String workspace) {
+    return 'Switched to $workspace.';
+  }
+
+  @override
+  String workspaceLost(String workspace) {
+    return 'You no longer have access to $workspace.';
+  }
+
+  @override
+  String get workspaceNew => 'Create a workspace';
+
+  @override
+  String get workspaceNewText =>
+      'A workspace is one business. It has its own leads, clients, documents, team and plan. A new one has Pro features free for 21 days.';
+
+  @override
+  String get workspaceMake => 'Create workspace';
+
+  @override
+  String get workspaceMost =>
+      'You own 3 workspaces, which is the most one person can own. Delete one, or pass one to someone else, to create another.';
+
+  @override
+  String workspaceInvites(String workspace, String role) {
+    return '$workspace invited you as $role';
+  }
+
+  @override
+  String welcomeTo(String workspace) {
+    return 'Welcome to $workspace';
+  }
+
+  @override
+  String welcomeAdded(String name, String role) {
+    return '$name added you as $role.';
+  }
+
+  @override
+  String get welcomeAdmin =>
+      'You can do everything except delete the workspace or change its owner.';
+
+  @override
+  String get welcomeMember =>
+      'You can work on leads, proposals, projects and invoices, and approve what Tapish prepares.';
+
+  @override
+  String get assignTo => 'Assign to';
+
+  @override
+  String personGone(String name) {
+    return '$name (removed)';
+  }
+
+  @override
+  String get mineOnly => 'Mine';
+
+  @override
+  String get everyone => 'Everyone';
+
+  @override
+  String noticeLeadYours(String title) {
+    return 'A lead was assigned to you: $title';
+  }
+
+  @override
+  String noticeTaskYours(String title) {
+    return 'A task was assigned to you: $title';
+  }
+
+  @override
+  String noticeJoined(String name) {
+    return '$name joined the workspace';
+  }
+
+  @override
+  String noticeDeclined(String name) {
+    return '$name declined the invitation';
+  }
+
+  @override
+  String noticeLeft(String name) {
+    return '$name left the workspace';
+  }
+
+  @override
+  String noticeRole(String role) {
+    return 'You are now $role';
+  }
+
+  @override
+  String noticeOwnerAsk(String name) {
+    return '$name wants to make you the owner';
+  }
+
+  @override
+  String noticeOwnerYes(String name) {
+    return '$name is now the owner';
+  }
+
+  @override
+  String noticeOwnerNo(String name) {
+    return '$name declined to become the owner';
+  }
+
+  @override
+  String get noticeKindTeam => 'Assigned to me and team changes';
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String get greetingMorningPlain => 'Good morning.';
+
+  @override
+  String get greetingAfternoonPlain => 'Good afternoon.';
+
+  @override
+  String get greetingEveningPlain => 'Good evening.';
 }

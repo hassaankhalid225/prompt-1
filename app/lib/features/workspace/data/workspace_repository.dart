@@ -2,6 +2,7 @@ import 'package:tapish/core/format/regions.g.dart';
 import 'package:tapish/core/server/row_server.dart';
 import 'package:tapish/core/sync/domain/sync_server.dart';
 import 'package:tapish/features/auth/domain/auth_service.dart';
+import 'package:tapish/features/team/domain/team.dart';
 import 'package:tapish/features/workspace/domain/my_workspace.dart';
 import 'package:uuid/uuid.dart';
 
@@ -16,7 +17,13 @@ class WorkspaceRepository {
 
   static const _uuid = Uuid();
 
-  Future<MyWorkspace> open(Account account, DevicePlace place) async {
+  /// Opens [wanted] when the person is in it, and otherwise the workspace they
+  /// joined first.
+  Future<MyWorkspace> open(
+    Account account,
+    DevicePlace place, {
+    String? wanted,
+  }) async {
     var person = (await _server.read(
       'accounts',
       where: {'id': account.id},
@@ -26,7 +33,8 @@ class WorkspaceRepository {
     if (person['deletion_requested_at'] case final String asked) {
       throw DeletionAsked(DateTime.parse(asked).add(const Duration(days: 30)));
     }
-    var id = await _joined(account);
+    final joined = await _joined(account, wanted);
+    var id = joined?.id;
     if (id == null) {
       // A person starts with the usual formats of the place they are in.
       if (regions[place.country] case (_, final formats)) {
@@ -73,6 +81,7 @@ class WorkspaceRepository {
         .firstOrNull;
     final latest = rules.isEmpty ? null : latestRules(rules);
     return MyWorkspace(
+      role: joined?.role ?? MemberRole.owner,
       savedRules: latest?['rules'] as Map<String, Object?>?,
       rulesVersion: latest?['version'] as int? ?? 0,
       person: person,
@@ -96,9 +105,10 @@ class WorkspaceRepository {
     );
   }
 
-  /// The workspace this person joined first. A list to switch between comes
-  /// with teams.
-  Future<String?> _joined(Account account) async {
+  Future<({String id, MemberRole role})?> _joined(
+    Account account,
+    String? wanted,
+  ) async {
     final rows = await _server.read(
       'memberships',
       where: {'account_id': account.id, 'state': 'active'},
@@ -107,20 +117,31 @@ class WorkspaceRepository {
       (a, b) =>
           (a['joined_at']! as String).compareTo(b['joined_at']! as String),
     );
-    return rows.firstOrNull?['workspace_id'] as String?;
+    final row =
+        rows.where((row) => row['workspace_id'] == wanted).firstOrNull ??
+        rows.firstOrNull;
+    return row == null
+        ? null
+        : (
+            id: row['workspace_id']! as String,
+            role: MemberRole.parse(row['role']),
+          );
   }
 
   Future<String> _create(
     Account account,
     String accountName,
-    DevicePlace place,
-  ) async {
+    DevicePlace place, {
+    String? id,
+    String? name,
+  }) async {
     // Always the same id for a person, so two devices that sign in for the
-    // first time together make one workspace, not two.
-    final id = _uuid.v5(account.id, 'first workspace');
+    // first time together make one workspace, not two. Someone who left it
+    // for good gets another one.
+    id ??= _uuid.v5(account.id, 'first workspace');
     Future<void> create(String timeZone) => _server.createWorkspace(
-      id: id,
-      name: WorkspaceName.startingFrom(accountName, account.email),
+      id: id!,
+      name: name ?? WorkspaceName.startingFrom(accountName, account.email),
       timeZone: timeZone,
       country: place.country,
     );
@@ -136,6 +157,19 @@ class WorkspaceRepository {
         'number_style': formats.number.name,
       });
     }
+    return id;
+  }
+
+  /// One more workspace of the person's own. Returns its id.
+  Future<String> create(
+    Account account,
+    DevicePlace place,
+    String name, {
+    required String currency,
+    required bool team,
+  }) async {
+    final id = await _create(account, '', place, id: _uuid.v4(), name: name);
+    await saveWorkspace(id, {'currency': currency, 'works_with_team': team});
     return id;
   }
 

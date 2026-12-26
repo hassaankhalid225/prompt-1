@@ -19,6 +19,7 @@ import 'package:tapish/features/mail/domain/mail.dart';
 import 'package:tapish/features/onboarding/presentation/about_you_screen.dart';
 import 'package:tapish/features/settings/presentation/settings_page.dart';
 import 'package:tapish/features/shell/presentation/screen_header.dart';
+import 'package:tapish/features/workspace/presentation/workspace_controller.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
 
 /// The three screens of the place Automations.
@@ -88,9 +89,11 @@ class AutomationsScreen extends ConsumerWidget {
     final c = context.colors;
     final now = DateTime.now();
     final all = ref.watch(automationsProvider).value;
-    final changes = ref.watch(automationChangesProvider);
+    // A member sees the rules of the workspace and changes none.
+    final manages = ref.watch(myWorkspaceProvider).value?.manages ?? true;
+    final changes = manages ? ref.watch(automationChangesProvider) : null;
     final setup = ref.watch(mailSetupProvider).value;
-    final mail = ref.watch(mailChangesProvider);
+    final mail = manages ? ref.watch(mailChangesProvider) : null;
     final own = [
       for (final a in all ?? const <Automation>[])
         if (a.builtIn == null) a,
@@ -118,7 +121,9 @@ class AutomationsScreen extends ConsumerWidget {
             action: TapishButton(
               label: s.autoCarryOn,
               kind: ButtonKind.secondary,
-              onPressed: () => saveTap(context, set({'paused_at': null})),
+              onPressed: mail == null
+                  ? null
+                  : () => saveTap(context, set({'paused_at': null})),
             ),
           ),
         SettingsSection(
@@ -201,7 +206,9 @@ class AutomationsScreen extends ConsumerWidget {
                         if (a.lastRunAt case final at?)
                           s.autoLastRun(momentWords(s, f, at, now)),
                       ].join(' · '),
-                onPressed: () => context.go(Routes.automation(a.id)),
+                onPressed: manages
+                    ? () => context.go(Routes.automation(a.id))
+                    : null,
               ),
             Align(
               alignment: AlignmentDirectional.centerStart,

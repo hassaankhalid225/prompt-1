@@ -144,12 +144,13 @@ class _DataScreenState extends ConsumerState<DataScreen> {
           title: s.export,
           text: s.exportText,
           children: [
-            OnlineButton(
-              label: s.exportWorkspace,
-              kind: ButtonKind.secondary,
-              busy: _busy == _Task.workspace,
-              onPressed: ready ? _exportWorkspace : null,
-            ),
+            if (ref.watch(myWorkspaceProvider).value?.manages ?? true)
+              OnlineButton(
+                label: s.exportWorkspace,
+                kind: ButtonKind.secondary,
+                busy: _busy == _Task.workspace,
+                onPressed: ready ? _exportWorkspace : null,
+              ),
             OnlineButton(
               label: s.exportAccount,
               kind: ButtonKind.secondary,

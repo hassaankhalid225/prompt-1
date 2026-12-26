@@ -107,16 +107,17 @@ class MailSettings extends ConsumerWidget {
                     '${setup.state.address}@${setup.state.domain}',
                   ),
             children: [
-              SavingField(
-                label: s.postalAddress,
-                initial: workspace.workspace['address'] as String? ?? '',
-                lines: 3,
-                longest: 300,
-                help: s.postalHelp,
-                save: (text) => change.setWorkspace({
-                  'address': text.isEmpty ? null : text,
-                }),
-              ),
+              if (workspace.manages)
+                SavingField(
+                  label: s.postalAddress,
+                  initial: workspace.workspace['address'] as String? ?? '',
+                  lines: 3,
+                  longest: 300,
+                  help: s.postalHelp,
+                  save: (text) => change.setWorkspace({
+                    'address': text.isEmpty ? null : text,
+                  }),
+                ),
               TapishCheck(
                 kind: CheckKind.toggle,
                 label: s.withBusiness,
@@ -145,77 +146,78 @@ class MailSettings extends ConsumerWidget {
               ),
             ],
           ),
-          SettingsSection(
-            title: s.autopilotTitle,
-            text: s.autopilotText,
-            children: [
-              TapishCheck(
-                kind: CheckKind.toggle,
-                label: s.autopilotPause,
-                value: setup.paused,
-                onChanged: (on) => saveTap(
-                  context,
-                  autopilot({
-                    'paused_at': on
-                        ? DateTime.now().toUtc().toIso8601String()
-                        : null,
-                  }),
+          if (workspace.manages)
+            SettingsSection(
+              title: s.autopilotTitle,
+              text: s.autopilotText,
+              children: [
+                TapishCheck(
+                  kind: CheckKind.toggle,
+                  label: s.autopilotPause,
+                  value: setup.paused,
+                  onChanged: (on) => saveTap(
+                    context,
+                    autopilot({
+                      'paused_at': on
+                          ? DateTime.now().toUtc().toIso8601String()
+                          : null,
+                    }),
+                  ),
                 ),
-              ),
-              ChoiceField<int>(
-                label: s.autopilotFrom,
-                value: minutesOf(setup.opens),
-                options: timesOfDay(f, also: minutesOf(setup.opens)),
-                onPicked: (at) => hours(opens: clockText(at)),
-              ),
-              ChoiceField<int>(
-                label: s.autopilotUntil,
-                value: minutesOf(setup.closes),
-                options: timesOfDay(f, also: minutesOf(setup.closes)),
-                onPicked: (at) => hours(closes: clockText(at)),
-              ),
-              Text(
-                s.autopilotDays,
-                style: TapishType.label.copyWith(color: c.ink),
-              ),
-              Wrap(
-                spacing: TapishSpace.s4,
-                children: [
-                  for (final (i, day) in weekdays(s).indexed)
-                    TapishCheck(
-                      label: day,
-                      value: setup.days.contains(i + 1),
-                      // One day always stays.
-                      onChanged:
-                          setup.days.length == 1 && setup.days.contains(i + 1)
-                          ? null
-                          : (on) => saveTap(
-                              context,
-                              autopilot({
-                                'days': [
-                                  for (var d = 1; d <= 7; d++)
-                                    if (d == i + 1
-                                        ? on
-                                        : setup.days.contains(d))
-                                      d,
-                                ],
-                              }),
-                            ),
-                    ),
-                ],
-              ),
-              ChoiceField<int>(
-                label: s.autopilotCancel,
-                value: setup.cancelMinutes,
-                options: {
-                  for (final n in {0, 5, 10, 30, 60, setup.cancelMinutes})
-                    n: s.cancelMinutes(n),
-                },
-                onPicked: (n) =>
-                    saveTap(context, autopilot({'cancel_minutes': n})),
-              ),
-            ],
-          ),
+                ChoiceField<int>(
+                  label: s.autopilotFrom,
+                  value: minutesOf(setup.opens),
+                  options: timesOfDay(f, also: minutesOf(setup.opens)),
+                  onPicked: (at) => hours(opens: clockText(at)),
+                ),
+                ChoiceField<int>(
+                  label: s.autopilotUntil,
+                  value: minutesOf(setup.closes),
+                  options: timesOfDay(f, also: minutesOf(setup.closes)),
+                  onPicked: (at) => hours(closes: clockText(at)),
+                ),
+                Text(
+                  s.autopilotDays,
+                  style: TapishType.label.copyWith(color: c.ink),
+                ),
+                Wrap(
+                  spacing: TapishSpace.s4,
+                  children: [
+                    for (final (i, day) in weekdays(s).indexed)
+                      TapishCheck(
+                        label: day,
+                        value: setup.days.contains(i + 1),
+                        // One day always stays.
+                        onChanged:
+                            setup.days.length == 1 && setup.days.contains(i + 1)
+                            ? null
+                            : (on) => saveTap(
+                                context,
+                                autopilot({
+                                  'days': [
+                                    for (var d = 1; d <= 7; d++)
+                                      if (d == i + 1
+                                          ? on
+                                          : setup.days.contains(d))
+                                        d,
+                                  ],
+                                }),
+                              ),
+                      ),
+                  ],
+                ),
+                ChoiceField<int>(
+                  label: s.autopilotCancel,
+                  value: setup.cancelMinutes,
+                  options: {
+                    for (final n in {0, 5, 10, 30, 60, setup.cancelMinutes})
+                      n: s.cancelMinutes(n),
+                  },
+                  onPicked: (n) =>
+                      saveTap(context, autopilot({'cancel_minutes': n})),
+                ),
+              ],
+            ),
         ],
         const _Blocked(),
       ],
@@ -231,6 +233,7 @@ class _Blocked extends ConsumerWidget {
     final s = Strings.of(context);
     final c = context.colors;
     final changes = ref.watch(mailChangesProvider);
+    final manages = ref.watch(myWorkspaceProvider).value?.manages ?? true;
     final all = [
       ...ref.watch(suppressionsProvider).value ?? const <Suppression>[],
     ]..sort((a, b) => a.email.compareTo(b.email));
@@ -261,7 +264,8 @@ class _Blocked extends ConsumerWidget {
                 ),
               ),
               // What the person themself asked for stays.
-              if (const {'doNotContact', 'bounced'}.contains(item.reason))
+              if (manages &&
+                  const {'doNotContact', 'bounced'}.contains(item.reason))
                 TapishIconButton(
                   icon: TapishIcons.trash,
                   label: s.removeItem(item.email),

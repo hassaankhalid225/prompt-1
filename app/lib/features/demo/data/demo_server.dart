@@ -25,6 +25,8 @@ import 'package:tapish/features/papers/data/papers.dart';
 import 'package:tapish/features/studio/data/memory_ai.dart';
 import 'package:tapish/features/studio/data/my_studio.dart';
 import 'package:tapish/features/sync/presentation/device.dart';
+import 'package:tapish/features/team/data/memory_team.dart';
+import 'package:tapish/features/team/data/my_team.dart';
 import 'package:tapish/features/workspace/presentation/workspace_controller.dart';
 
 /// The demo is the real app with a server in memory that is filled from a
@@ -237,6 +239,9 @@ class DemoServer {
     papersServerProvider.overrideWithValue(papers),
     billingServerProvider.overrideWithValue(
       MemoryBilling(backend, rows, sells: false),
+    ),
+    teamServerProvider.overrideWithValue(
+      MemoryTeam(backend, rows, () => auth.account?.email),
     ),
     aiServerProvider.overrideWithValue(MemoryAi(backend, rows, checks: true)),
     openDatabaseProvider.overrideWithValue((_) => memoryDatabase()),

@@ -106,7 +106,11 @@ by hand, not by CI.
      off, cancel, resume. Paddle and RevenueCat are written from their documentation and tested
      with messages of our own making; no real message, payment or store was ever used. The phone
      store plays in tests only (`STORE_SIMULATED=true` for a build by hand).
-   - Next: 6b team, 6c analytics, 6d assistant, 6e admin.
+   - 6b, team: done (migration 15, `lib/features/team`, decisions 175 to 183). Checked with two
+     people in two browsers on the local Supabase (`supabase/e2e/team.js`): invited, joined from
+     the link in the letter, a lead handed over, the notification, removed, own workspace after
+     that. The invitation letter was read from the database, not from a real mailbox.
+   - Next: 6c analytics, 6d assistant, 6e admin.
 
 2. Phase 2, for reference:
    - Migration 1: accounts, workspaces, roles, trial, onboarding, goals, profile, history.

@@ -29,10 +29,15 @@ import 'package:tapish/features/scoring/data/scores.dart';
 import 'package:tapish/features/shell/presentation/screen_header.dart';
 import 'package:tapish/features/sync/presentation/conflicts.dart';
 import 'package:tapish/features/sync/presentation/device.dart';
+import 'package:tapish/features/team/data/my_team.dart';
+import 'package:tapish/features/team/presentation/assigned.dart';
 import 'package:tapish/features/workspace/presentation/workspace_controller.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
 
 String greeting(Strings s, String name, int hour) => switch (hour) {
+  >= 5 && < 12 when name.isEmpty => s.greetingMorningPlain,
+  >= 12 && < 17 when name.isEmpty => s.greetingAfternoonPlain,
+  _ when name.isEmpty => s.greetingEveningPlain,
   >= 5 && < 12 => s.greetingMorning(name),
   >= 12 && < 17 => s.greetingAfternoon(name),
   _ => s.greetingEvening(name),
@@ -64,9 +69,14 @@ class TodayScreen extends ConsumerWidget {
     }
     final basis = ref.watch(scoreBasisProvider);
     final scores = ref.watch(scoresProvider);
-    final deals = ref.watch(dealsProvider);
-    final open = tasks.requireValue.where((t) => t.open).toList()
-      ..sort(Task.byDue);
+    final mine = ref.watch(shownToMeProvider);
+    final deals = [
+      for (final deal in ref.watch(dealsProvider))
+        if (mine(deal.lead.assignedTo)) deal,
+    ];
+    final open =
+        tasks.requireValue.where((t) => t.open && mine(t.assignedTo)).toList()
+          ..sort(Task.byDue);
     final overdue = open.where((t) => t.isOverdue(now)).toList();
     final today = open.where((t) => t.group(now) == TaskGroup.today).toList();
     final fresh = [
@@ -259,6 +269,10 @@ class TodayScreen extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 spacing: TapishSpace.s3,
                 children: [
+                  if (ref.watch(teamProvider).value?.welcomeBy != null)
+                    const WelcomeCard(),
+                  if (ref.watch(teammatesProvider).isNotEmpty)
+                    const MineSwitch(),
                   if (demo && !introSeen)
                     TapishBanner(
                       title: s.demoIntroTitle,
