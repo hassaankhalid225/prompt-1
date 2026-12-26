@@ -24,4 +24,10 @@ server=$(value SUPABASE_URL)
 sed -i "s#connect-src 'self' blob: https: wss:#connect-src 'self' blob:${server:+ $server ${server/https:/wss:}}#" "$site/vercel.json"
 cd "$site"
 npx --yes vercel@latest link --yes --project "${VERCEL_PROJECT:-tapish}"
-npx --yes vercel@latest deploy --prod --yes
+made="$(npx --yes vercel@latest deploy --prod --yes | tee /dev/stderr | grep -oE '[a-z0-9-]+\.vercel\.app' | head -1)"
+[ -n "$made" ] || { echo "Vercel named no deployment." >&2; exit 1; }
+# After a rollback Vercel keeps the old version online until a new one is promoted.
+said="$(npx --yes vercel@latest promote "$made" --yes 2>&1)" || case "$said" in
+  *"already the current"*) ;;
+  *) echo "$said" >&2; exit 1 ;;
+esac

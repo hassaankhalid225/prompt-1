@@ -12,7 +12,7 @@ tests, not by real customers.
 | All tests pass, no known critical bug | See the run at the end of `docs/PROGRESS.md` |
 | Demo Mode works with no keys | Yes, online at <https://tapish-one.vercel.app> |
 | Production web is deployed | **Only the demo.** The real one needs your accounts, items 1 to 6 of `SETUP_FOR_OWNER.md` |
-| Store builds ready to submit | The signed Android bundle builds with a throwaway key; the real key is made by `tool/make_android_key.sh`. iOS: see below |
+| Store builds ready to submit | The signed Android bundle builds with a throwaway key; the real key is made by `tool/make_android_key.sh`. iOS builds and passes the walk on a simulator (GitHub's Mac); never signed, never on an iPhone |
 | Documents complete | Yes |
 | Launch plan | `docs/LAUNCH_PLAN.md`; untested, like every plan |
 
@@ -32,7 +32,7 @@ tests, not by real customers.
 - Paddle, RevenueCat, Google Play, App Store. Slack, Telegram, push on phones and in browsers over the
   internet. Google, Outlook and Apple calendars. Sign-in with Google and Apple. An authenticator app
   other than our own test. Turnstile. Job boards from a server, apart from reading them once here.
-- A real phone: speed, smooth scrolling, sharing from other apps, screen readers. The cold start on the
+- A real phone (Android or iPhone): speed, smooth scrolling, sharing from other apps, screen readers. The cold start on the
   slow emulator of GitHub was 1.9 to 2.4 s after the first one (5.1 s).
 - Many users at once. No load test was made.
 

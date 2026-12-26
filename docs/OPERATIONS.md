@@ -1,9 +1,9 @@
 # Operations
 
 How to put Tapish online, go back, back up, restore, and what to do when something breaks. Tried here:
-the restore, the key check, the watch, the signed Android bundle, and the deployment of the web app.
-**Not tried yet, because no hosted project exists: the deployment to a hosted Supabase and the rollback.**
-Try both on staging first.
+the restore, the key check, the watch, the signed Android bundle, and deployment and rollback of the web
+app on the demo. **Not tried yet, because no hosted project exists: everything on a hosted Supabase,
+also the rollback of functions.** Try it on staging first.
 
 ## Servers
 
@@ -46,7 +46,8 @@ GitHub, Actions, **Roll back**. Or `node tool/rollback.js production .env.produc
 
 The web app returns to the deployment before, then the functions of that version follow. The database
 stays. It only ever goes forward, and migrations only add, so the older version works with it. One step
-back is possible; on the free plan of Vercel no more than one. To go forward again: Deploy.
+back is possible; on the free plan of Vercel no more than one. To go forward again: Deploy (it also
+promotes the new version, which Vercel does not do by itself after a rollback).
 
 A migration that removes or renames something breaks this. Do it in two versions: first stop using it,
 remove it in a later one.
