@@ -19,7 +19,7 @@ const server = http.createServer((ask, answer) => {
   const at = decodeURIComponent(ask.url.split('?')[0]);
   let file = path.join(root, at);
   if (!file.startsWith(root) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
-    file = path.join(root, /^\/(p|c|i|portal)\//.test(at) ? 'paper.html' : /^\/admin(\/|$)/.test(at) ? 'admin.html' : 'index.html');
+    file = path.join(root, /^\/(p|c|i|portal)\//.test(at) ? 'paper.html' : /^\/admin(\/|$)/.test(at) ? 'admin.html' : at.startsWith('/f/') ? 'form.html' : 'index.html');
   }
   answer.writeHead(200, { 'content-type': types[path.extname(file)] || 'application/octet-stream' });
   fs.createReadStream(file).pipe(answer);

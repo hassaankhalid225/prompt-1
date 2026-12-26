@@ -138,6 +138,12 @@ Run from `/app` (setup of a fresh machine: `tool/cloud_setup.sh`). Details: `app
 - `supabase/functions/_shared/problem.ts` reports unexpected errors of the functions to the panel.
 - The billing function is `supabase/functions/billing` (same Deno commands). Its messages go to
   `public.apply_billing` in one shape. The payment page is `app/web/pay.html`.
+- The function for arriving leads is `supabase/functions/leads` (same Deno commands): forms
+  (`app/web/form.html`, `/f/key`), webhooks, and reading and scoring what arrived. It uses
+  `packages/lead_engine` (shared with the app); after a change there: `dart test`, then
+  `packages/lead_engine/tool/build_server.sh`. `supabase/email-worker` hands emails over.
+- `SECRET=<MAIL_WORKER_SECRET> node supabase/e2e/arrive.js` walks a form, a webhook, an email and a
+  spreadsheet to leads, like journey.js.
 - `ai_evals/`: the evaluation set of drafting and reading. Its README says how to run it with a key.
 
 Rules in the code, checked by tests:

@@ -190,6 +190,18 @@ desktop size. It has sample data only: no sign-in and no sync.
 
 Open: choose a daily exchange-rate feed in Phase 3 (a fixed table is used until then).
 
+## Phase 7: steps
+
+- 7a, leads that arrive by themselves: done 2026-12-26. Forms with a public page and a script for
+  other websites, webhook, email, spreadsheet, held items, handing out to a team (decisions 208 to
+  218). `supabase/e2e/arrive.js` passed on the local Supabase. The email went straight into the
+  database there: the Cloudflare worker, real email and Turnstile have never run against the real
+  services. The notice under a form gets its link when the legal pages exist (Phase 8).
+- 7b job boards; 7c public API, keys, outgoing webhooks; 7d notifications (email, push, quiet hours,
+  weekly summary by email, Slack and Telegram); 7e calendars, sharing into the app, WhatsApp; 7f
+  search everywhere, commands and shortcuts, two-step sign-in, change of email, devices; 7g help
+  articles, accessibility, performance, security. Then the gate.
+
 ## Known issues
 
 - iOS cannot be built in a Linux cloud session. It needs a Mac or a hosted macOS runner.

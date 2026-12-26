@@ -211,3 +211,14 @@ One line per decision, newest at the bottom. Format: date, decision, reason.
 | 205 | 2026-12-26 | Errors are reported to our own database with kind, place, version and screen only, and the demo reports nothing | No outside service, and no words of a customer leave the device |
 | 206 | 2026-12-26 | The audit log records every workspace and shows on the Team plan; it has no device or IP address and no refused changes | A change of plan shows the last 90 days at once; the server does not know the device for sure |
 | 207 | 2026-12-26 | The list of addresses that nobody may write to keeps a fingerprint and the first letter only | The list itself must not be a list of addresses worth stealing |
+| 208 | 2026-12-26 | A form is written as a draft and goes live with "Publish"; it does not save by itself | A half-changed form must not be what visitors see |
+| 209 | 2026-12-26 | The form stands in another website through a small script that fits the height, not a bare frame | No scroll bar inside a page, and the owner of the site copies one line |
+| 210 | 2026-12-26 | Of the check results in the head of an email only the one that our own mail service adds is read; an email that passes DMARC counts as proven | A sender's name can be typed by anybody |
+| 211 | 2026-12-26 | An email from a sender who is not on the list, and an entry that looks like spam, waits 14 days in Held items; nothing is prepared or sent for it | Work that runs by itself must not start from a stranger's trick |
+| 212 | 2026-12-26 | An address that was typed into a form or read from a text gets no automatic email until the user says it is right | Somebody could type the address of another person |
+| 213 | 2026-12-26 | A webhook needs its token and a signature over time, key and body; without the signature only 60 requests an hour are taken, and only when the user turned the signature off | A copied request does nothing, and simple tools can still be used |
+| 214 | 2026-12-26 | A spreadsheet is read on the device, checked and shown before anything is added, up to 2,000 rows and 5 MB; every import can be undone; the user confirms the right to contact the people | Nothing unread reaches the server, and bought lists are not wanted |
+| 215 | 2026-12-26 | In a spreadsheet a lead is the same as another by address and title; a closed app ends an import, which can be tried again without doubles | Simple and safe; 2,000 rows take seconds |
+| 216 | 2026-12-26 | New leads go to nobody, to one person, or round the team (Team plan) | Closes decision 178 |
+| 217 | 2026-12-26 | In the demo the ways can be built and tried, and a line says that nothing arrives from outside | The demo makes no network request |
+| 218 | 2026-12-26 | Not built: a test entry button on a form, a notification address outside the team, columns for lead type and upper budget in a spreadsheet | A visitor's view and the preview already show the form; the rest was asked for by nobody |

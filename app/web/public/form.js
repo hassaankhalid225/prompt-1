@@ -63,7 +63,8 @@
         problem.textContent = why ? mistakes[why] ?? "Please check this." : "";
         node.setAttribute("aria-invalid", why ? "true" : "false");
       };
-      node.addEventListener("change", () => tell(""));
+      // While typing: a line that goes away on leaving the field would move the button under the pointer.
+      for (const event of ["input", "change"]) box.addEventListener(event, () => { if (problem.textContent) tell(""); });
       return { f, box, node, read, tell, needed };
     });
     const trap = h("input", { type: "text", name: "website2", tabindex: "-1", autocomplete: "off", "aria-hidden": "true" });

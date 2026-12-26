@@ -626,13 +626,14 @@ class _FieldCardState extends State<_FieldCard> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(name, style: TapishType.body.copyWith(color: c.ink)),
-                      Text(
-                        [
-                          if (name != kind) kind,
-                          if (field.required) s.fieldRequired,
-                        ].join(' · '),
-                        style: TapishType.caption.copyWith(color: c.ink2),
-                      ),
+                      if (name != kind || field.required)
+                        Text(
+                          [
+                            if (name != kind) kind,
+                            if (field.required) s.fieldRequired,
+                          ].join(' · '),
+                          style: TapishType.caption.copyWith(color: c.ink2),
+                        ),
                       if (widget.error case final error?)
                         Text(
                           error,
