@@ -513,10 +513,10 @@ as $$
       (select l.client_company from public.leads l where l.id = lead),
       (select coalesce(nullif(c.company, ''), case when c.kind = 'company' then c.name end) from public.clients c where c.id = client))), ''),
     'lead.title', (select l.title from public.leads l where l.id = lead),
-    'me.name', nullif(a.name, ''),
-    'me.first_name', nullif(split_part(a.name, ' ', 1), ''),
-    'me.email', u.email,
-    'workspace.name', w.name))
+    'my.name', nullif(a.name, ''),
+    'my.first_name', nullif(split_part(a.name, ' ', 1), ''),
+    'my.email', u.email,
+    'my.business_name', w.name))
   from public.workspaces w
   left join public.accounts a on a.id = sender
   left join auth.users u on u.id = sender
@@ -937,7 +937,9 @@ begin
       waits := 0;
     end if;
     if step ->> 'kind' = 'email' then
-      step := step || coalesce(changes -> (step ->> 'id'), '{}');
+      -- Only the words can be other ones for this person, not how it is sent.
+      step := step || jsonb_strip_nulls(jsonb_build_object(
+        'subject', changes -> (step ->> 'id') -> 'subject', 'body', changes -> (step ->> 'id') -> 'body'));
       subject := private.fill(step ->> 'subject', facts);
       body := private.fill(step ->> 'body', facts);
       asks := case
@@ -1422,8 +1424,8 @@ as $$
   insert into public.templates (id, workspace_id, kind, name, subject, body, starter)
   select gen_random_uuid(), workspace, 'email', s.name, s.subject, s.body, s.starter
   from (values
-    ('checkingIn', 'Checking in', 'Checking in', E'Hi {{client.first_name}},\n\nI wanted to check in. Is there anything you need from me?\n\n{{me.first_name}}'),
-    ('thanksForWriting', 'Thanks for your enquiry', 'Thanks for your enquiry', E'Hi {{client.first_name}},\n\nThank you for getting in touch. I have read your message and I would like to know a little more:\n\n[[Ask one or two questions about the work]]\n\n{{me.first_name}}')
+    ('checkingIn', 'Checking in', 'Checking in', E'Hi {{client.first_name}},\n\nI wanted to check in. Is there anything you need from me?\n\n{{my.first_name}}'),
+    ('thanksForWriting', 'Thanks for your enquiry', 'Thanks for your enquiry', E'Hi {{client.first_name}},\n\nThank you for getting in touch. I have read your message and I would like to know a little more:\n\n[[Ask one or two questions about the work]]\n\n{{my.first_name}}')
   ) s (starter, name, subject, body)
   where not exists (select 1 from public.templates t where t.workspace_id = workspace and t.starter = s.starter and t.kind = 'email'
     and t.deleted_at is null and t.version = 1);
@@ -1431,9 +1433,9 @@ as $$
   insert into public.sequences (id, workspace_id, name, target, is_on, steps, starter)
   select gen_random_uuid(), workspace, s.name, s.target, true, s.steps::jsonb, s.starter
   from (values
-    ('afterProposal', 'After a proposal', 'leads', '[{"id":"1","kind":"wait","days":2},{"id":"2","kind":"email","auto":true,"subject":"Any questions about the proposal?","body":"Hi {{client.first_name}},\n\nI sent you a proposal a few days ago. If anything is unclear, or you would like changes, just reply to this email.\n\n{{me.first_name}}"},{"id":"3","kind":"wait","days":3},{"id":"4","kind":"email","auto":true,"subject":"Following up on the proposal","body":"Hi {{client.first_name}},\n\nA quick follow-up on the proposal I sent. If the timing or the scope needs to change, tell me and I will adjust it.\n\n{{me.first_name}}"},{"id":"5","kind":"wait","days":5},{"id":"6","kind":"email","auto":true,"subject":"Should I keep this open?","body":"Hi {{client.first_name}},\n\nI have not heard back, so I will assume the timing is not right and close this on my side. If you would like to pick it up again, reply any time and I will be glad to help.\n\n{{me.first_name}}"},{"id":"7","kind":"wait","days":4},{"id":"8","kind":"task","days":0,"title":"No reply from {{client.name}}. Mark the lead as lost or plan a next step."}]'),
-    ('afterCall', 'After a call', 'leads', '[{"id":"1","kind":"email","auto":false,"subject":"Thanks for the call","body":"Hi {{client.first_name}},\n\nThank you for your time today. Here is what I understood:\n\n[[Write what you agreed on the call]]\n\nNext step: [[Write the next step]]\n\n{{me.first_name}}"},{"id":"2","kind":"wait","days":3},{"id":"3","kind":"email","auto":true,"subject":"Next steps after our call","body":"Hi {{client.first_name}},\n\nI wanted to check whether you had any more thoughts after our call. I am happy to answer questions or send a proposal.\n\n{{me.first_name}}"},{"id":"4","kind":"wait","days":4},{"id":"5","kind":"task","days":0,"title":"No reply from {{client.name}} after the call. Plan a next step or mark the lead as lost."}]'),
-    ('pastClient', 'Re-contact a past client', 'clients', '[{"id":"1","kind":"wait","days":90},{"id":"2","kind":"email","auto":false,"subject":"Checking in","body":"Hi {{client.first_name}},\n\nIt has been a while since we last worked together. [[Add one line about their project or news]]\n\nIf you have anything coming up that I can help with, I would be glad to hear about it.\n\n{{me.first_name}}"}]')
+    ('afterProposal', 'After a proposal', 'leads', '[{"id":"1","kind":"wait","days":2},{"id":"2","kind":"email","auto":true,"subject":"Any questions about the proposal?","body":"Hi {{client.first_name}},\n\nI sent you a proposal a few days ago. If anything is unclear, or you would like changes, just reply to this email.\n\n{{my.first_name}}"},{"id":"3","kind":"wait","days":3},{"id":"4","kind":"email","auto":true,"subject":"Following up on the proposal","body":"Hi {{client.first_name}},\n\nA quick follow-up on the proposal I sent. If the timing or the scope needs to change, tell me and I will adjust it.\n\n{{my.first_name}}"},{"id":"5","kind":"wait","days":5},{"id":"6","kind":"email","auto":true,"subject":"Should I keep this open?","body":"Hi {{client.first_name}},\n\nI have not heard back, so I will assume the timing is not right and close this on my side. If you would like to pick it up again, reply any time and I will be glad to help.\n\n{{my.first_name}}"},{"id":"7","kind":"wait","days":4},{"id":"8","kind":"task","days":0,"title":"No reply from {{client.name}}. Mark the lead as lost or plan a next step."}]'),
+    ('afterCall', 'After a call', 'leads', '[{"id":"1","kind":"email","auto":false,"subject":"Thanks for the call","body":"Hi {{client.first_name}},\n\nThank you for your time today. Here is what I understood:\n\n[[Write what you agreed on the call]]\n\nNext step: [[Write the next step]]\n\n{{my.first_name}}"},{"id":"2","kind":"wait","days":3},{"id":"3","kind":"email","auto":true,"subject":"Next steps after our call","body":"Hi {{client.first_name}},\n\nI wanted to check whether you had any more thoughts after our call. I am happy to answer questions or send a proposal.\n\n{{my.first_name}}"},{"id":"4","kind":"wait","days":4},{"id":"5","kind":"task","days":0,"title":"No reply from {{client.name}} after the call. Plan a next step or mark the lead as lost."}]'),
+    ('pastClient', 'Re-contact a past client', 'clients', '[{"id":"1","kind":"wait","days":90},{"id":"2","kind":"email","auto":false,"subject":"Checking in","body":"Hi {{client.first_name}},\n\nIt has been a while since we last worked together. [[Add one line about their project or news]]\n\nIf you have anything coming up that I can help with, I would be glad to hear about it.\n\n{{my.first_name}}"}]')
   ) s (starter, name, target, steps)
   where not exists (select 1 from public.sequences q where q.workspace_id = workspace and q.deleted_at is null
     and (q.starter = s.starter or lower(q.name) = lower(s.name)));

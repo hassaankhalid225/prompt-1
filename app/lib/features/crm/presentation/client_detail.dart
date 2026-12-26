@@ -16,6 +16,9 @@ import 'package:tapish/features/crm/domain/task.dart';
 import 'package:tapish/features/crm/presentation/client_form.dart';
 import 'package:tapish/features/crm/presentation/crm_words.dart';
 import 'package:tapish/features/crm/presentation/task_tile.dart';
+import 'package:tapish/features/mail/data/mail.dart';
+import 'package:tapish/features/mail/domain/mail.dart';
+import 'package:tapish/features/mail/presentation/messages_panel.dart';
 import 'package:tapish/features/my_leads/data/my_leads.dart';
 import 'package:tapish/features/my_leads/domain/my_lead.dart';
 import 'package:tapish/features/my_leads/presentation/lead_notes.dart';
@@ -174,6 +177,14 @@ class ClientDetail extends ConsumerWidget {
       for (final note in ref.watch(notesProvider).value ?? const <LeadNote>[])
         if (note.clientId == client.id || leads.any((l) => l.id == note.leadId))
           (note.addedAt, s.eventNote),
+      for (final m in ref.watch(messagesProvider).value ?? const <Message>[])
+        if (m.clientId == client.id || leads.any((l) => l.id == m.leadId))
+          if (m.isTheirs)
+            (m.at, s.eventReply(m.who))
+          else if (const {
+            MailStatus.sent, MailStatus.delivered, MailStatus.logged, //
+          }.contains(m.status))
+            (m.at, s.eventMail(m.who)),
     ]..sort((a, b) => b.$1.compareTo(a.$1));
 
     Widget heading(String text) => Padding(
@@ -313,6 +324,15 @@ class ClientDetail extends ConsumerWidget {
                         ),
                       const SizedBox(height: TapishSpace.s6),
                       TasksPanel(clientId: client.id),
+                      const SizedBox(height: TapishSpace.s6),
+                      MessagesPanel(
+                        name: client.name,
+                        clientId: client.id,
+                        canEmail:
+                            client.marketplace == null &&
+                            client.doNotContactAt == null,
+                        canFollowUp: client.archivedAt == null,
+                      ),
                       heading(s.people),
                       if (people.isEmpty) Text(s.noPeople, style: small),
                       for (final person in people)

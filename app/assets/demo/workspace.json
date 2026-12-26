@@ -8,13 +8,20 @@
     "country": "US",
     "currency": "USD",
     "time_zone": "America/Chicago",
-    "lead_origins": ["upwork", "referrals", "website", "email", "boards"],
+    "lead_origins": [
+      "upwork",
+      "referrals",
+      "website",
+      "email",
+      "boards"
+    ],
     "paper_size": "letter",
     "stage_chances": {
       "contacted": 20,
       "proposalSent": 40,
       "negotiating": 70
-    }
+    },
+    "address": "Northlight Studio\n1200 Example Avenue, Suite 4\nAustin, TX 78701"
   },
   "profile": [
     {
@@ -607,6 +614,210 @@
       "client_id": "client-2",
       "body": "Four milestones. Payment within 30 days of each.",
       "created_at": "@-11d"
+    }
+  ],
+  "messages": [
+    {
+      "id": "message-1",
+      "other_name": "Priya Raman",
+      "other_email": "priya@ramansupply.example",
+      "lead_id": "lead-5",
+      "direction": "out",
+      "status": "delivered",
+      "how": "hand",
+      "subject": "Proposal for the inventory app",
+      "body": "Hi Priya,\n\nThank you for the call on Tuesday. I have sent you the proposal with the scope, the three milestones and the price we spoke about.\n\nIf something is unclear, just reply to this email.\n\nLena",
+      "happened_at": "@-6d"
+    },
+    {
+      "id": "message-2",
+      "other_name": "Priya Raman",
+      "other_email": "priya@ramansupply.example",
+      "lead_id": "lead-5",
+      "direction": "out",
+      "status": "delivered",
+      "how": "sequence",
+      "enrolment_id": "enrolment-1",
+      "sequence_name": "After a proposal",
+      "step": 1,
+      "subject": "Any questions about the proposal?",
+      "body": "Hi Priya,\n\nI sent you a proposal a few days ago. If anything is unclear, or you would like changes, just reply to this email.\n\nLena",
+      "happened_at": "@-4d"
+    },
+    {
+      "id": "message-3",
+      "other_name": "Priya Raman",
+      "other_email": "priya@ramansupply.example",
+      "lead_id": "lead-5",
+      "direction": "out",
+      "status": "review",
+      "how": "sequence",
+      "enrolment_id": "enrolment-1",
+      "sequence_name": "After a proposal",
+      "step": 3,
+      "asks": "ask",
+      "subject": "Following up on the proposal",
+      "body": "Hi Priya,\n\nA quick follow-up on the proposal I sent. If the timing or the scope needs to change, tell me and I will adjust it.\n\nLena",
+      "happened_at": "@-2h"
+    },
+    {
+      "id": "message-4",
+      "lead_id": "lead-4",
+      "other_name": "Amelia Clarke",
+      "other_email": "amelia@hollinhome.example",
+      "direction": "out",
+      "status": "delivered",
+      "how": "hand",
+      "subject": "Speed test of your shop",
+      "body": "Hi Amelia,\n\nI ran the first tests. The product pages load in 6.8 seconds on a phone, and most of that is images. I can bring this down before the sale.\n\nLena",
+      "happened_at": "@-5d"
+    },
+    {
+      "id": "message-5",
+      "lead_id": "lead-4",
+      "other_name": "Amelia Clarke",
+      "other_email": "amelia@hollinhome.example",
+      "direction": "in",
+      "status": "received",
+      "subject": "Re: Speed test of your shop",
+      "body": "Hi Lena,\n\nThat is worse than I thought. Could you send me a before and after for one page, so I can show it to my partner? Then we can talk about the price.\n\nAmelia",
+      "happened_at": "@-4d"
+    },
+    {
+      "id": "message-6",
+      "lead_id": "lead-2",
+      "other_name": "Sanne de Wit",
+      "other_email": "sanne@windveld.example",
+      "direction": "out",
+      "status": "delivered",
+      "how": "hand",
+      "subject": "Re: Dashboard rebuild",
+      "body": "Hi Sanne,\n\nThanks for writing. I have read the brief and will send you a first plan tomorrow.\n\nLena",
+      "happened_at": "@-4h"
+    },
+    {
+      "id": "message-7",
+      "client_id": "client-1",
+      "other_name": "Oliver Finch",
+      "other_email": "oliver@harbourfinch.example",
+      "direction": "loggedIn",
+      "status": "logged",
+      "channel": "phone",
+      "body": "Happy with the last release. Wants to add push messages in spring.",
+      "happened_at": "@-8d"
+    },
+    {
+      "id": "message-8",
+      "lead_id": "lead-3",
+      "other_name": "Tunde",
+      "direction": "loggedOut",
+      "status": "logged",
+      "channel": "marketplace",
+      "body": "Sent the proposal on Upwork and offered a short call.",
+      "happened_at": "@-2d"
+    }
+  ],
+  "enrolments": [
+    {
+      "id": "enrolment-1",
+      "lead_id": "lead-5",
+      "name": "After a proposal",
+      "email": "priya@ramansupply.example",
+      "person": "Priya Raman",
+      "state": "review",
+      "steps": [
+        {
+          "id": "1",
+          "kind": "wait",
+          "days": 2
+        },
+        {
+          "id": "2",
+          "kind": "email",
+          "auto": true,
+          "subject": "Any questions about the proposal?",
+          "body": "Hi {{client.first_name}},\n\nI sent you a proposal a few days ago. If anything is unclear, or you would like changes, just reply to this email.\n\n{{my.first_name}}"
+        },
+        {
+          "id": "3",
+          "kind": "wait",
+          "days": 3
+        },
+        {
+          "id": "4",
+          "kind": "email",
+          "auto": false,
+          "subject": "Following up on the proposal",
+          "body": "Hi {{client.first_name}},\n\nA quick follow-up on the proposal I sent. If the timing or the scope needs to change, tell me and I will adjust it.\n\n{{my.first_name}}"
+        },
+        {
+          "id": "5",
+          "kind": "wait",
+          "days": 5
+        },
+        {
+          "id": "6",
+          "kind": "email",
+          "auto": true,
+          "subject": "Should I keep this open?",
+          "body": "Hi {{client.first_name}},\n\nI have not heard back, so I will assume the timing is not right and close this on my side. If you would like to pick it up again, reply any time and I will be glad to help.\n\n{{my.first_name}}"
+        },
+        {
+          "id": "7",
+          "kind": "wait",
+          "days": 4
+        },
+        {
+          "id": "8",
+          "kind": "task",
+          "days": 0,
+          "title": "No reply from {{client.name}}. Mark the lead as lost or plan a next step."
+        }
+      ],
+      "position": 3,
+      "results": [
+        {
+          "step": 1,
+          "result": "sent"
+        }
+      ],
+      "send_at": "10:00",
+      "created_at": "@-6d"
+    },
+    {
+      "id": "enrolment-2",
+      "client_id": "client-4",
+      "name": "Re-contact a past client",
+      "email": "noor@halabi.example",
+      "person": "Noor Halabi",
+      "state": "running",
+      "steps": [
+        {
+          "id": "1",
+          "kind": "wait",
+          "days": 90
+        },
+        {
+          "id": "2",
+          "kind": "email",
+          "auto": false,
+          "subject": "Checking in",
+          "body": "Hi {{client.first_name}},\n\nIt has been a while since we last worked together. [[Add one line about their project or news]]\n\nIf you have anything coming up that I can help with, I would be glad to hear about it.\n\n{{my.first_name}}"
+        }
+      ],
+      "position": 1,
+      "next_at": "@+12d",
+      "results": [],
+      "send_at": "10:00",
+      "created_at": "@-78d"
+    }
+  ],
+  "suppressions": [
+    {
+      "id": "suppression-1",
+      "email": "reception@limdental.example",
+      "reason": "unsubscribed",
+      "created_at": "@-19d"
     }
   ]
 }

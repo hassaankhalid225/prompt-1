@@ -12,6 +12,8 @@ import 'package:tapish/features/auth/data/sample_auth.dart';
 import 'package:tapish/features/auth/domain/auth_service.dart';
 import 'package:tapish/features/auth/presentation/auth_controller.dart';
 import 'package:tapish/features/demo/data/demo_providers.dart';
+import 'package:tapish/features/mail/data/mail.dart';
+import 'package:tapish/features/mail/data/memory_mail.dart';
 import 'package:tapish/features/studio/data/memory_ai.dart';
 import 'package:tapish/features/studio/data/my_studio.dart';
 import 'package:tapish/features/sync/presentation/device.dart';
@@ -34,6 +36,9 @@ class DemoServer {
       (SyncTable.contacts, 'contacts'),
       (SyncTable.tasks, 'tasks'),
       (SyncTable.notes, 'notes'),
+      (SyncTable.messages, 'messages'),
+      (SyncTable.enrolments, 'enrolments'),
+      (SyncTable.suppressions, 'suppressions'),
     ]) {
       for (final row in (file[name]! as List).cast<Map<String, Object?>>()) {
         backend.serverWrites(
@@ -45,6 +50,8 @@ class DemoServer {
       }
     }
   }
+
+  late final mail = MemoryMail(backend, rows)..learn();
 
   static Future<DemoServer> load(AssetBundle files) async => DemoServer(
     jsonDecode(await files.loadString('assets/demo/workspace.json'))
@@ -135,6 +142,9 @@ class DemoServer {
           'finished_at': joined.toIso8601String(),
         },
       ],
+      'autopilot': [
+        {'workspace_id': workspace},
+      ],
       'goals': [
         {
           'workspace_id': workspace,
@@ -171,6 +181,7 @@ class DemoServer {
     authServiceProvider.overrideWithValue(auth),
     rowServerProvider.overrideWithValue(rows),
     syncServerProvider.overrideWithValue(backend.signIn(person)),
+    mailServerProvider.overrideWithValue(mail),
     aiServerProvider.overrideWithValue(MemoryAi(backend, rows, checks: true)),
     openDatabaseProvider.overrideWithValue((_) => memoryDatabase()),
   ];

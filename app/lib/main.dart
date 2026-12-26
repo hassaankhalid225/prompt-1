@@ -18,6 +18,10 @@ import 'package:tapish/features/auth/presentation/auth_controller.dart';
 import 'package:tapish/features/demo/data/demo_providers.dart';
 import 'package:tapish/features/demo/data/demo_server.dart';
 import 'package:tapish/features/demo/presentation/app_root.dart';
+import 'package:tapish/features/mail/data/mail.dart';
+import 'package:tapish/features/mail/data/memory_mail.dart';
+import 'package:tapish/features/mail/data/supabase_mail.dart';
+import 'package:tapish/features/mail/domain/mail.dart';
 import 'package:tapish/features/studio/data/memory_ai.dart';
 import 'package:tapish/features/studio/data/my_studio.dart';
 import 'package:tapish/features/studio/data/supabase_ai.dart';
@@ -35,7 +39,8 @@ const _key = String.fromEnvironment('SUPABASE_PUBLISHABLE_KEY');
 const _sample = bool.fromEnvironment('SAMPLE_ACCOUNTS');
 
 /// Sign-in and the rows behind it, or nothing in a build without a server.
-Future<(AuthService, RowServer, SyncServer, AiServer)?> _connect() async {
+Future<(AuthService, RowServer, SyncServer, AiServer, MailServer)?>
+_connect() async {
   if (_url.isNotEmpty && _key.isNotEmpty) {
     final auth = await SupabaseAuth.connect(url: _url, publishableKey: _key);
     final client = Supabase.instance.client;
@@ -44,13 +49,20 @@ Future<(AuthService, RowServer, SyncServer, AiServer)?> _connect() async {
       SupabaseRows(client),
       SupabaseSync(client),
       SupabaseAi(client),
+      SupabaseMail(client),
     );
   }
   if (!_sample) return null;
   final auth = SampleAuth();
   final rows = MemoryRows(() => auth.account?.id);
   final backend = MemoryBackend();
-  return (auth, rows, backend.signIn('sample'), MemoryAi(backend, rows));
+  return (
+    auth,
+    rows,
+    backend.signIn('sample'),
+    MemoryAi(backend, rows),
+    MemoryMail(backend, rows),
+  );
 }
 
 Future<void> main() async {
@@ -85,6 +97,7 @@ Future<void> main() async {
         rowServerProvider.overrideWithValue(server?.$2),
         syncServerProvider.overrideWithValue(server?.$3),
         aiServerProvider.overrideWithValue(server?.$4),
+        mailServerProvider.overrideWithValue(server?.$5),
       ],
     ),
   );

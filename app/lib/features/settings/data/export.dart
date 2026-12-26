@@ -27,6 +27,12 @@ class Export {
     'clients': 'workspace_id',
     'contacts': 'workspace_id',
     'tasks': 'workspace_id',
+    'messages': 'workspace_id',
+    'suppressions': 'workspace_id',
+    'sequences': 'workspace_id',
+    'enrolments': 'workspace_id',
+    'senders': 'workspace_id',
+    'autopilot': 'workspace_id',
     'change_history': 'workspace_id',
   };
 
@@ -35,9 +41,16 @@ class Export {
   static const _long = {
     'leads', 'notes', 'change_history', 'profile_facts', //
     'drafts', 'draft_versions', 'templates', 'clients', 'contacts', 'tasks',
+    'messages', 'suppressions', 'sequences', 'enrolments',
   };
   static const _asCsv = {
-    'leads', 'clients', 'contacts', 'tasks', 'notes', 'profile_facts', //
+    'leads',
+    'clients',
+    'contacts',
+    'tasks',
+    'notes',
+    'messages',
+    'profile_facts', //
   };
 
   /// How the server keeps a record, of no use to a person.
@@ -47,7 +60,7 @@ class Export {
 Tapish export
 
 json/  every record with all of its fields, one file for each kind.
-csv/   leads, clients, contacts, tasks, notes and the profile for a spreadsheet program.
+csv/   leads, clients, contacts, tasks, notes, messages and the profile for a spreadsheet program.
 
 Dates are year-month-day and times are UTC. Amounts in fields that end in
 "_minor" are in the smallest unit of their currency: 1050 with USD is 10.50.

@@ -15,7 +15,17 @@ enum SyncTable {
 
   /// The people at the clients.
   contacts('contacts'),
-  tasks('tasks');
+  tasks('tasks'),
+
+  /// Emails and messages that were noted by hand.
+  messages('messages'),
+
+  /// Addresses that are not written to.
+  suppressions('suppressions'),
+  sequences('sequences'),
+
+  /// The leads and clients in a sequence. Only the server writes them.
+  enrolments('enrolments');
 
   const SyncTable(this.onServer);
 

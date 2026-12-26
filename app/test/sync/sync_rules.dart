@@ -350,7 +350,10 @@ void syncRules(Future<Device> Function({bool second}) connect) {
       final ana = await connect();
       final mia = await connect(second: true);
       await ana.engine.sync();
-      final starters = await ana.records(SyncTable.templates);
+      final starters = [
+        for (final text in await ana.records(SyncTable.templates))
+          if (text.fields['kind'] != 'email') text,
+      ];
       expect(
         {for (final text in starters) text.fields['name']: text.fields['body']},
         {for (final text in starterTexts) text.name: text.body},
@@ -371,7 +374,7 @@ void syncRules(Future<Device> Function({bool second}) connect) {
       await mia.engine.sync();
       final names = [
         for (final text in await mia.records(SyncTable.templates))
-          text.fields['name'],
+          if (text.fields['kind'] != 'email') text.fields['name'],
       ];
       expect(names, containsAll(['Mine', 'Hours']));
       expect(names, hasLength(starterTexts.length));

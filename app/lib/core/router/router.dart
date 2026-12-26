@@ -18,6 +18,8 @@ import 'package:tapish/features/demo/data/demo_providers.dart';
 import 'package:tapish/features/demo/presentation/enter_demo.dart';
 import 'package:tapish/features/gallery/presentation/gallery_screen.dart';
 import 'package:tapish/features/gallery/presentation/text_page.dart';
+import 'package:tapish/features/mail/presentation/mail_settings.dart';
+import 'package:tapish/features/mail/presentation/sequences_screen.dart';
 import 'package:tapish/features/my_leads/presentation/my_leads_screen.dart';
 import 'package:tapish/features/onboarding/presentation/about_you_screen.dart';
 import 'package:tapish/features/onboarding/presentation/origins_screen.dart';
@@ -81,6 +83,11 @@ abstract final class Routes {
   static const scoring = '/settings/scoring';
   static const ai = '/settings/ai';
   static const templates = '/settings/templates';
+  static const emailTemplates = '/settings/templates/emails';
+  static const newEmailTemplate = '/settings/templates/emails/new';
+  static const mail = '/settings/email';
+  static const sequences = '/settings/follow-ups';
+  static const newSequence = '/settings/follow-ups/new';
   static const snippets = '/settings/templates/snippets';
   static const newTemplate = '/settings/templates/new';
   static const newSnippet = '/settings/templates/snippets/new';
@@ -136,6 +143,7 @@ abstract final class Routes {
       '$myLeads/$id/proposal${panel == null ? '' : '?panel=$panel'}';
   static String client(String id) => '$clients/$id';
   static String editClient(String id) => '$clients/$id/edit';
+  static String sequence(String id) => '$sequences/$id';
   static String reusableText(String id) => '$templates/text/$id';
   static String workEntry(String kind, String id) =>
       '${profilePart('work')}/$kind/$id';
@@ -413,14 +421,15 @@ final routerProvider = Provider<GoRouter>((ref) {
                 ),
               _settings(Routes.ai, const AiSettings()),
               _settings(Routes.templates, const TemplatesScreen()),
-              _settings(Routes.snippets, const TemplatesScreen(snippets: true)),
-              for (final snippet in [false, true])
+              for (final kind in TextKind.values.skip(1))
+                _settings(kind.path, TemplatesScreen(kind: kind)),
+              for (final kind in TextKind.values)
                 _settings(
-                  snippet ? Routes.newSnippet : Routes.newTemplate,
+                  kind.newPath,
                   null,
                   screenOf: (state) => TextEditor(
                     key: state.pageKey,
-                    snippet: snippet,
+                    kind: kind,
                     body: state.extra as String?,
                   ),
                   onExit: mayLeave,
@@ -429,6 +438,22 @@ final routerProvider = Provider<GoRouter>((ref) {
                 Routes.reusableText(':id'),
                 null,
                 screenOf: (state) => TextEditor(
+                  key: ValueKey(state.uri.path),
+                  id: state.pathParameters['id'],
+                ),
+                onExit: mayLeave,
+              ),
+              _settings(Routes.mail, const MailSettings()),
+              _settings(Routes.sequences, const SequencesScreen()),
+              _settings(
+                Routes.newSequence,
+                const SequenceEditor(),
+                onExit: mayLeave,
+              ),
+              _settings(
+                Routes.sequence(':id'),
+                null,
+                screenOf: (state) => SequenceEditor(
                   key: ValueKey(state.uri.path),
                   id: state.pathParameters['id'],
                 ),

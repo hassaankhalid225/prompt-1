@@ -442,6 +442,10 @@ class ReusableText {
   final Map<String, Object?> fields;
 
   bool get isSnippet => fields['kind'] == 'snippet';
+  bool get isEmail => fields['kind'] == 'email';
+
+  /// Of an email.
+  String get subject => fields['subject'] as String? ?? '';
   String get name => fields['name'] as String? ?? '';
   String get body => fields['body'] as String? ?? '';
   DraftLength get length =>

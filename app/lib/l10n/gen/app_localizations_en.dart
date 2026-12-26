@@ -3725,7 +3725,7 @@ class StringsEn extends Strings {
   String get templates => 'Templates';
 
   @override
-  String get templatesLine => 'Reply templates and snippets';
+  String get templatesLine => 'Replies, snippets and emails';
 
   @override
   String get templatesText =>
@@ -4968,5 +4968,815 @@ class StringsEn extends Strings {
   @override
   String shelfClosed(int n) {
     return 'Closed $n';
+  }
+
+  @override
+  String get messages => 'Messages';
+
+  @override
+  String get noMessages => 'No messages yet.';
+
+  @override
+  String get writeEmail => 'Write an email';
+
+  @override
+  String get logMessage => 'Log a message';
+
+  @override
+  String get startFollowUps => 'Start follow-ups';
+
+  @override
+  String mailToYou(String name) {
+    return '$name wrote';
+  }
+
+  @override
+  String mailFromYou(String name) {
+    return 'You wrote to $name';
+  }
+
+  @override
+  String mailBySequence(String name) {
+    return 'From “$name”';
+  }
+
+  @override
+  String get mailDraft => 'Draft';
+
+  @override
+  String get mailReview => 'Waits for your yes';
+
+  @override
+  String mailQueued(String when) {
+    return 'Goes out $when';
+  }
+
+  @override
+  String get mailSoon => 'Goes out in a few seconds';
+
+  @override
+  String get mailSending => 'Being sent';
+
+  @override
+  String get mailSent => 'Sent';
+
+  @override
+  String get mailDelivered => 'Delivered';
+
+  @override
+  String get mailDelayed => 'Delayed. The mail service keeps trying.';
+
+  @override
+  String get mailBounced => 'Did not arrive. The address does not work.';
+
+  @override
+  String get mailComplained => 'Marked as spam by the receiver';
+
+  @override
+  String get mailNotSent => 'Not sent';
+
+  @override
+  String get mailCancelled => 'Stopped before it was sent';
+
+  @override
+  String get mailSimulated =>
+      'Not really sent. This server has no mail service.';
+
+  @override
+  String get mailDemo => 'Demo: not really sent';
+
+  @override
+  String get heldQuiet => 'Held back until working hours where they are';
+
+  @override
+  String get heldLimit => 'Held back by a sending limit';
+
+  @override
+  String get heldPaused => 'Held back because sending is paused';
+
+  @override
+  String get automaticReply => 'Automatic reply';
+
+  @override
+  String get junkMail => 'Looks like spam';
+
+  @override
+  String otherAddress(String email) {
+    return 'From another address: $email';
+  }
+
+  @override
+  String loggedBy(String channel) {
+    return 'Noted by hand · $channel';
+  }
+
+  @override
+  String get channelEmail => 'Email';
+
+  @override
+  String get channelMarketplace => 'Marketplace';
+
+  @override
+  String get channelWhatsapp => 'WhatsApp';
+
+  @override
+  String get channelPhone => 'Phone call';
+
+  @override
+  String get channelPerson => 'In person';
+
+  @override
+  String get channelOther => 'Other';
+
+  @override
+  String get readAll => 'Read all';
+
+  @override
+  String get stopSending => 'Stop';
+
+  @override
+  String get mailStopped => 'Stopped. Nothing was sent.';
+
+  @override
+  String get mailTooLate => 'Too late. It is already on its way.';
+
+  @override
+  String get openDraft => 'Continue';
+
+  @override
+  String get reviewIt => 'Look at it';
+
+  @override
+  String get deleteMessage => 'Delete message';
+
+  @override
+  String get messageDeleted => 'Message deleted.';
+
+  @override
+  String get answerIt => 'Answer';
+
+  @override
+  String composeTitle(String name) {
+    return 'Email to $name';
+  }
+
+  @override
+  String get composeNoName => 'New email';
+
+  @override
+  String get mailTo => 'To';
+
+  @override
+  String get mailToHelp => 'One person at a time.';
+
+  @override
+  String get otherEmail => 'Another address';
+
+  @override
+  String get mailSubject => 'Subject';
+
+  @override
+  String get mailBody => 'Message';
+
+  @override
+  String get useTemplate => 'Start from a template';
+
+  @override
+  String get whenToSend => 'When';
+
+  @override
+  String get sendNow => 'Now';
+
+  @override
+  String sendTomorrow(String time) {
+    return 'Tomorrow at $time';
+  }
+
+  @override
+  String get sendLater => 'Pick a day and time';
+
+  @override
+  String get sendIt => 'Send';
+
+  @override
+  String get scheduleIt => 'Schedule';
+
+  @override
+  String get saveDraft => 'Keep as a draft';
+
+  @override
+  String get draftKept => 'Kept as a draft.';
+
+  @override
+  String mailGoing(String name) {
+    return 'Sending to $name…';
+  }
+
+  @override
+  String mailScheduled(String when) {
+    return 'Goes out $when.';
+  }
+
+  @override
+  String get mailHow =>
+      'It is sent from your Tapish address. Answers come back here and to your own mailbox.';
+
+  @override
+  String get firstReviewTitle => 'Check it once';
+
+  @override
+  String firstReviewText(String email) {
+    return 'This is the first email to $email. Read it as they will get it.';
+  }
+
+  @override
+  String get whyWrite => 'Why are you writing to them?';
+
+  @override
+  String get whyAsked => 'They asked me to, or gave me the address for this';
+
+  @override
+  String get whyWorked => 'We have worked together';
+
+  @override
+  String get whyBusiness =>
+      'Their business may need what I do, and the address is public';
+
+  @override
+  String get lawNote =>
+      'Laws about email differ by country. Write only to people who can expect it. A link to stop your emails and your postal address are added at the end.';
+
+  @override
+  String get followUpEnd =>
+      'Your postal address and an unsubscribe link are added at the end.';
+
+  @override
+  String get sendThis => 'Send this email';
+
+  @override
+  String get backToWriting => 'Change it';
+
+  @override
+  String get errNoAddress =>
+      'Enter an email address that works, such as name@example.com.';
+
+  @override
+  String get errNoSubject => 'Add a subject.';
+
+  @override
+  String get errNoMessage => 'Write a message.';
+
+  @override
+  String get errFillIn => 'Fill in the parts in [[double brackets]] first.';
+
+  @override
+  String get errMissing =>
+      'A field has no value here. Replace the words in double curly brackets.';
+
+  @override
+  String get errBadTime => 'Pick a time that has not passed.';
+
+  @override
+  String get errTooLong => 'The text is too long.';
+
+  @override
+  String get errNameReserved =>
+      'This name cannot be used to send emails. Change it in your account or workspace.';
+
+  @override
+  String errMarketplace(String name) {
+    return 'This lead came from $name. Its rules keep the talk there, so Tapish does not email this client.';
+  }
+
+  @override
+  String get errPostal =>
+      'Add your postal address first. The law asks for it in emails to people who did not write to you.';
+
+  @override
+  String get addPostal => 'Add address';
+
+  @override
+  String errPaused(String day) {
+    return 'Sending to new people is paused until $day, because some emails were reported or did not arrive.';
+  }
+
+  @override
+  String errDaily(int n) {
+    return 'You have sent $n emails today, which is the limit. Try again tomorrow.';
+  }
+
+  @override
+  String errFirst(int n) {
+    return 'You can write to $n new people a day. Try again tomorrow.';
+  }
+
+  @override
+  String get errGone => 'This email is no longer here.';
+
+  @override
+  String get errOff => 'This sequence is switched off.';
+
+  @override
+  String get errEnded =>
+      'This lead or client is closed, so nothing more is sent.';
+
+  @override
+  String get errOffline =>
+      'You are offline. The draft is kept; send it when you are connected.';
+
+  @override
+  String get blockedBounced => 'Emails to this address did not arrive.';
+
+  @override
+  String get blockedComplained =>
+      'This person marked an email from you as spam.';
+
+  @override
+  String get blockedUnsubscribed =>
+      'This person stopped your follow-up emails. You can still answer them by hand.';
+
+  @override
+  String get blockedAsked => 'This person asked you not to email them.';
+
+  @override
+  String get blockedByYou => 'This address is on your do-not-email list.';
+
+  @override
+  String get logTitle => 'Log a message';
+
+  @override
+  String get logText =>
+      'For calls, chats and messages that went another way. Your follow-ups stop when they have written.';
+
+  @override
+  String get theyWrote => 'They wrote or called';
+
+  @override
+  String get iWrote => 'I wrote or called';
+
+  @override
+  String get logChannel => 'How';
+
+  @override
+  String get logWhat => 'What was said';
+
+  @override
+  String get logSave => 'Save';
+
+  @override
+  String get messageLogged => 'Message saved.';
+
+  @override
+  String get logWhen => 'Day';
+
+  @override
+  String get seqTitle => 'Follow-ups';
+
+  @override
+  String get seqLine => 'Emails and tasks that run by themselves';
+
+  @override
+  String get seqText =>
+      'A sequence sends emails and makes tasks over some days. It stops when the person answers.';
+
+  @override
+  String seqRunning(String name) {
+    return 'Follow-ups are on: $name';
+  }
+
+  @override
+  String seqReview(String name) {
+    return 'Follow-ups wait for you: $name';
+  }
+
+  @override
+  String seqPaused(String name) {
+    return 'Follow-ups are paused: $name';
+  }
+
+  @override
+  String seqNext(int done, int n, String when) {
+    return '$done of $n steps done. Next: $when.';
+  }
+
+  @override
+  String seqProgress(int done, int n) {
+    return '$done of $n steps done.';
+  }
+
+  @override
+  String get seqPause => 'Pause';
+
+  @override
+  String get seqResume => 'Go on';
+
+  @override
+  String get seqRemove => 'Stop follow-ups';
+
+  @override
+  String get seqStopped => 'Follow-ups stopped.';
+
+  @override
+  String seqEnded(String name, String when, String reason) {
+    return '$name ended $when: $reason';
+  }
+
+  @override
+  String get endReplied => 'they answered';
+
+  @override
+  String get endLead => 'the lead was closed';
+
+  @override
+  String get endUnsubscribed => 'they do not want follow-ups';
+
+  @override
+  String get endFailed => 'the email did not arrive';
+
+  @override
+  String get endByYou => 'you stopped them';
+
+  @override
+  String get endMoved => 'another sequence started';
+
+  @override
+  String get endNotReviewed => 'a text waited 14 days for your yes';
+
+  @override
+  String get endDone => 'all steps are done';
+
+  @override
+  String startTitle(String name) {
+    return 'Start follow-ups for $name';
+  }
+
+  @override
+  String get startWhich => 'Sequence';
+
+  @override
+  String get startNone =>
+      'No sequence is switched on for this. Make one in the settings.';
+
+  @override
+  String get startPlan => 'What will happen';
+
+  @override
+  String startStep(String when, String what) {
+    return '$when · $what';
+  }
+
+  @override
+  String get stepEmail => 'Email';
+
+  @override
+  String get stepTask => 'Task';
+
+  @override
+  String stepWait(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days',
+      one: '1 day',
+    );
+    return 'Wait $_temp0';
+  }
+
+  @override
+  String get stepAuto => 'Goes by itself';
+
+  @override
+  String get stepAsks => 'Asks you first';
+
+  @override
+  String get stepFirst =>
+      'Asks you first, because it is the first email to this address';
+
+  @override
+  String get stepFill => 'Asks you first, because a part must be filled in';
+
+  @override
+  String get stepChange => 'Change for this person';
+
+  @override
+  String startReplaces(String name) {
+    return 'This takes the place of “$name”.';
+  }
+
+  @override
+  String get startYes => 'Start';
+
+  @override
+  String get startNote =>
+      'When you press Start you say yes to these exact texts. Each automatic email waits 10 minutes in which you can stop it.';
+
+  @override
+  String get seqStarted => 'Follow-ups started.';
+
+  @override
+  String get approvals => 'Waiting for your yes';
+
+  @override
+  String approvalLine(String name, String subject) {
+    return '$name · $subject';
+  }
+
+  @override
+  String get approveTitle => 'Send this email?';
+
+  @override
+  String get approveYes => 'Send';
+
+  @override
+  String get approveSkip => 'Leave it out';
+
+  @override
+  String get approveSkipped => 'Left out. The next steps go on.';
+
+  @override
+  String get newSequence => 'New sequence';
+
+  @override
+  String get editSequence => 'Change sequence';
+
+  @override
+  String get backToSequences => 'Back to follow-ups';
+
+  @override
+  String get seqForLeads => 'For leads';
+
+  @override
+  String get seqForClients => 'For clients';
+
+  @override
+  String seqSteps(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n steps',
+      one: '1 step',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get seqOn => 'Switched on';
+
+  @override
+  String get seqOffWord => 'Off';
+
+  @override
+  String get seqTarget => 'Who is it for';
+
+  @override
+  String get seqTime => 'Time of day';
+
+  @override
+  String get seqTimeHelp =>
+      'Where the client is. Weekends and hours outside your sending times are skipped.';
+
+  @override
+  String get seqAddWait => 'Add a wait';
+
+  @override
+  String get seqAddEmail => 'Add an email';
+
+  @override
+  String get seqAddTask => 'Add a task';
+
+  @override
+  String get seqDays => 'Days';
+
+  @override
+  String get seqDaysBad => 'Enter 1 to 365.';
+
+  @override
+  String get seqTaskTitle => 'Task';
+
+  @override
+  String get seqAuto => 'Send by itself';
+
+  @override
+  String get seqAutoOff =>
+      'This text has a part to fill in or a title from outside, so it always asks first.';
+
+  @override
+  String seqNumber(int n, String what) {
+    return '$n. $what';
+  }
+
+  @override
+  String get seqNotFinished => 'Fill in every step before you switch it on.';
+
+  @override
+  String get seqNoSteps => 'Add at least one step.';
+
+  @override
+  String seqDeleted(String name) {
+    return '$name deleted. Its follow-ups have stopped.';
+  }
+
+  @override
+  String deleteSequenceTitle(String name) {
+    return 'Delete “$name”?';
+  }
+
+  @override
+  String get deleteSequenceText => 'Everyone in it stops getting follow-ups.';
+
+  @override
+  String get deleteSequence => 'Delete sequence';
+
+  @override
+  String get seqGone => 'This sequence is no longer here.';
+
+  @override
+  String seqRunningIn(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other:
+          '$n people are in it now. Changes reach only those who start later.',
+      one: '1 person is in it now. Changes reach only those who start later.',
+      zero: 'Nobody is in it now.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mailSettings => 'Email and automation';
+
+  @override
+  String get mailSettingsLine => 'How your emails look and when they go';
+
+  @override
+  String get mailOffServer =>
+      'This server has no mail service yet, so emails are kept here and not really sent.';
+
+  @override
+  String get mailInDemo =>
+      'In the demo nothing is really sent. You can try all of it safely.';
+
+  @override
+  String get mailFrom => 'Your emails';
+
+  @override
+  String mailFromText(String address) {
+    return 'They come from $address.';
+  }
+
+  @override
+  String get mailFromNone =>
+      'They come from an address that Tapish makes for your workspace.';
+
+  @override
+  String get postalAddress => 'Postal address';
+
+  @override
+  String get postalHelp =>
+      'Shown at the end of follow-ups and first emails, as the law asks.';
+
+  @override
+  String get withBusiness => 'Show the business name after my name';
+
+  @override
+  String get signature => 'Signature';
+
+  @override
+  String get signatureHelp =>
+      'Added under every email. Your name and email address follow it.';
+
+  @override
+  String get copyReplies => 'Send me a copy of every answer';
+
+  @override
+  String mailToday(int today, int limit) {
+    return '$today of $limit emails sent today.';
+  }
+
+  @override
+  String get mailPausedTitle => 'Sending to new people is paused';
+
+  @override
+  String pausedSpam(String day) {
+    return 'Some people marked your emails as spam. It starts again on $day. You can still answer people who wrote to you.';
+  }
+
+  @override
+  String pausedBounces(String day) {
+    return 'Too many emails did not arrive. It starts again on $day. You can still answer people who wrote to you.';
+  }
+
+  @override
+  String get autopilotTitle => 'Automatic emails';
+
+  @override
+  String get autopilotText =>
+      'They only go to people you put in a sequence, with the texts you said yes to.';
+
+  @override
+  String get autopilotPause => 'Pause everything automatic';
+
+  @override
+  String get autopilotFrom => 'Not before';
+
+  @override
+  String get autopilotUntil => 'Not after';
+
+  @override
+  String get autopilotDays => 'On these days';
+
+  @override
+  String get autopilotCancel => 'Time to stop one';
+
+  @override
+  String cancelMinutes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n minutes',
+      zero: 'None',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hoursBad => 'The end must be after the start.';
+
+  @override
+  String get blockedText => 'Nothing is sent to these addresses.';
+
+  @override
+  String get blockedNone => 'No address is on the list.';
+
+  @override
+  String get blockAdd => 'Add address';
+
+  @override
+  String blockRemoved(String email) {
+    return '$email can be emailed again.';
+  }
+
+  @override
+  String get mailNeedsNet =>
+      'Sending and automation settings need a connection.';
+
+  @override
+  String get emailTemplates => 'Emails';
+
+  @override
+  String get newEmailTemplate => 'New email template';
+
+  @override
+  String get editEmailTemplate => 'Change email template';
+
+  @override
+  String get noEmailTemplates => 'No email templates yet.';
+
+  @override
+  String get fieldMyFirst => 'Your first name';
+
+  @override
+  String changeMessage(String title) {
+    return 'A message for $title';
+  }
+
+  @override
+  String get changeBlocked => 'A change to the do-not-email list';
+
+  @override
+  String get changeSequence => 'A change to a follow-up sequence';
+
+  @override
+  String eventMail(String name) {
+    return 'You wrote to $name';
+  }
+
+  @override
+  String eventReply(String name) {
+    return '$name answered';
+  }
+
+  @override
+  String get tuesday => 'Tuesday';
+
+  @override
+  String get wednesday => 'Wednesday';
+
+  @override
+  String get thursday => 'Thursday';
+
+  @override
+  String get friday => 'Friday';
+
+  @override
+  String get doNotEmail => 'Do not email';
+
+  @override
+  String get nameTaken => 'Another one has this name. Pick a different one.';
+
+  @override
+  String mailUnsentTo(String name) {
+    return 'To $name';
   }
 }

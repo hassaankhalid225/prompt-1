@@ -24,11 +24,29 @@ import 'package:tapish/l10n/gen/app_localizations.dart';
 /// How many of each kind a workspace holds.
 const _most = 200;
 
-/// TPL-01: the reply templates or the snippets.
-class TemplatesScreen extends ConsumerStatefulWidget {
-  const TemplatesScreen({super.key, this.snippets = false});
+/// The kinds of reusable texts. The names are the ones of the database.
+enum TextKind {
+  reply(Routes.templates, Routes.newTemplate),
+  snippet(Routes.snippets, Routes.newSnippet),
+  email(Routes.emailTemplates, Routes.newEmailTemplate);
 
-  final bool snippets;
+  const TextKind(this.path, this.newPath);
+
+  final String path;
+  final String newPath;
+
+  static TextKind of(ReusableText text) => text.isSnippet
+      ? snippet
+      : text.isEmail
+      ? email
+      : reply;
+}
+
+/// TPL-01: the texts of one kind.
+class TemplatesScreen extends ConsumerStatefulWidget {
+  const TemplatesScreen({super.key, this.kind = TextKind.reply});
+
+  final TextKind kind;
 
   @override
   ConsumerState<TemplatesScreen> createState() => _TemplatesScreenState();
@@ -59,11 +77,12 @@ class _TemplatesScreenState extends ConsumerState<TemplatesScreen> {
   }
 
   Future<void> _copy(TextChanges changes, ReusableText text) => changes.add({
-    'kind': text.isSnippet ? 'snippet' : 'reply',
+    'kind': TextKind.of(text).name,
+    if (text.isEmail) 'subject': text.subject,
     'name': Strings.of(context)
         .copyOf(text.name.characters.take(70).toString()),
     'body': text.body,
-    if (!text.isSnippet) 'length': text.length.name,
+    if (TextKind.of(text) == TextKind.reply) 'length': text.length.name,
     'tags': text.tags,
   });
 
@@ -86,11 +105,11 @@ class _TemplatesScreenState extends ConsumerState<TemplatesScreen> {
     final all = ref.watch(textsProvider).value;
     final changes = ref.watch(textChangesProvider);
     final online = ref.watch(onlineProvider).value ?? true;
-    final snippets = widget.snippets;
+    final kind = widget.kind;
     final typed = _search.text.trim().toLowerCase();
     final mine = [
       for (final text in all ?? const <ReusableText>[])
-        if (text.isSnippet == snippets) text,
+        if (TextKind.of(text) == kind) text,
     ];
     final shown = [
       for (final text in mine)
@@ -103,11 +122,14 @@ class _TemplatesScreenState extends ConsumerState<TemplatesScreen> {
       title: s.templates,
       text: s.templatesText,
       children: [
-        TapishSegmented<bool>(
-          options: {false: s.replyTemplates, true: s.panelSnippets},
-          value: snippets,
-          onChanged: (snippets) =>
-              context.go(snippets ? Routes.snippets : Routes.templates),
+        TapishSegmented<TextKind>(
+          options: {
+            TextKind.reply: s.replyTemplates,
+            TextKind.snippet: s.panelSnippets,
+            TextKind.email: s.emailTemplates,
+          },
+          value: kind,
+          onChanged: (kind) => context.go(kind.path),
         ),
         if (all == null)
           ListSkeleton(label: s.startLoading)
@@ -118,13 +140,15 @@ class _TemplatesScreenState extends ConsumerState<TemplatesScreen> {
             Align(
               alignment: AlignmentDirectional.centerStart,
               child: TapishButton(
-                label: snippets ? s.newSnippet : s.newTemplate,
+                label: switch (kind) {
+                  TextKind.reply => s.newTemplate,
+                  TextKind.snippet => s.newSnippet,
+                  TextKind.email => s.newEmailTemplate,
+                },
                 icon: TapishIcons.plus,
                 onPressed: changes == null
                     ? null
-                    : () => context.go(
-                        snippets ? Routes.newSnippet : Routes.newTemplate,
-                      ),
+                    : () => context.go(kind.newPath),
               ),
             ),
           if (mine.length > 5)
@@ -137,10 +161,11 @@ class _TemplatesScreenState extends ConsumerState<TemplatesScreen> {
               onChanged: (_) => setState(() {}),
             ),
           if (mine.isEmpty)
-            Text(
-              snippets ? s.snippetsEmpty : s.noTemplates,
-              style: TapishType.body.copyWith(color: c.ink2),
-            )
+            Text(switch (kind) {
+              TextKind.reply => s.noTemplates,
+              TextKind.snippet => s.snippetsEmpty,
+              TextKind.email => s.noEmailTemplates,
+            }, style: TapishType.body.copyWith(color: c.ink2))
           else if (shown.isEmpty)
             Text(
               s.nothingMatches(_search.text.trim()),
@@ -154,11 +179,14 @@ class _TemplatesScreenState extends ConsumerState<TemplatesScreen> {
                     Expanded(
                       child: MenuRow(
                         label: text.name,
-                        icon: snippets
-                            ? TapishIcons.bookmark
-                            : TapishIcons.proposals,
+                        icon: switch (kind) {
+                          TextKind.reply => TapishIcons.proposals,
+                          TextKind.snippet => TapishIcons.bookmark,
+                          TextKind.email => TapishIcons.mail,
+                        },
                         detail: [
-                          if (!snippets) text.length.word(s),
+                          if (kind == TextKind.reply) text.length.word(s),
+                          if (kind == TextKind.email) text.subject,
                           if (text.isStarter) s.starterWord,
                           ...text.tags,
                         ].join(' · '),
@@ -212,11 +240,11 @@ class _TemplatesScreenState extends ConsumerState<TemplatesScreen> {
 /// TPL-02 for reply templates, TPL-05 for snippets, with the field picker of
 /// TPL-07.
 class TextEditor extends ConsumerStatefulWidget {
-  const TextEditor({super.key, this.id, this.snippet = false, this.body});
+  const TextEditor({super.key, this.id, this.kind = TextKind.reply, this.body});
 
   /// Null for a new one.
   final String? id;
-  final bool snippet;
+  final TextKind kind;
 
   /// What a new one starts with.
   final String? body;
@@ -227,6 +255,7 @@ class TextEditor extends ConsumerStatefulWidget {
 
 class _TextEditorState extends ConsumerState<TextEditor> {
   final _name = TextEditingController();
+  final _subject = TextEditingController();
   late final _body = TextEditingController(text: widget.body);
   DraftLength _length = DraftLength.short;
   List<String> _tags = const [];
@@ -235,11 +264,17 @@ class _TextEditorState extends ConsumerState<TextEditor> {
   bool _edited = false;
   bool _asked = false;
 
-  bool get _isSnippet => _held?.isSnippet ?? widget.snippet;
+  TextKind get _kind => switch (_held) {
+    final held? => TextKind.of(held),
+    null => widget.kind,
+  };
+  bool get _isSnippet => _kind == TextKind.snippet;
+  bool get _isEmail => _kind == TextKind.email;
 
   @override
   void dispose() {
     _name.dispose();
+    _subject.dispose();
     _body.dispose();
     super.dispose();
   }
@@ -251,6 +286,7 @@ class _TextEditorState extends ConsumerState<TextEditor> {
     if (held == null) return;
     _held = held;
     _name.text = held.name;
+    _subject.text = held.subject;
     _body.text = held.body;
     _length = held.length;
     _tags = held.tags;
@@ -263,35 +299,29 @@ class _TextEditorState extends ConsumerState<TextEditor> {
     setState(() => _asked = true);
     final name = _name.text.trim();
     final body = _body.text.trim();
-    if (name.isEmpty || body.isEmpty) return;
+    final subject = _subject.text.trim();
+    if (name.isEmpty || body.isEmpty || (_isEmail && subject.isEmpty)) return;
     final router = GoRouter.of(context);
     final fields = {
       'name': name,
       'body': body,
-      if (!_isSnippet) 'length': _length.name,
+      if (_kind == TextKind.reply) 'length': _length.name,
+      if (_isEmail) 'subject': subject,
       'tags': _tags,
     };
     if (_held case final held?) {
       await changes.edit(held.id, fields);
     } else {
-      await changes.add({'kind': _isSnippet ? 'snippet' : 'reply', ...fields});
+      await changes.add({'kind': _kind.name, ...fields});
     }
     if (!mounted) return;
     ref.read(unsavedProvider.notifier).set(unsaved: false);
     showTapishSnack(context, s.saved);
-    router.go(_isSnippet ? Routes.snippets : Routes.templates);
+    router.go(_kind.path);
   }
 
   void _insert(String field) {
-    final piece = '{{$field}}';
-    final held = _body.selection;
-    final (start, end) = held.isValid
-        ? (held.start, held.end)
-        : (_body.text.length, _body.text.length);
-    _body.value = TextEditingValue(
-      text: _body.text.replaceRange(start, end, piece),
-      selection: TextSelection.collapsed(offset: start + piece.length),
-    );
+    insertField(_body, field);
     _touch();
   }
 
@@ -301,7 +331,7 @@ class _TextEditorState extends ConsumerState<TextEditor> {
     final c = context.colors;
     final all = ref.watch(textsProvider).value;
     final changes = ref.watch(textChangesProvider);
-    final back = widget.snippet ? Routes.snippets : Routes.templates;
+    final back = widget.kind.path;
     if (all == null) {
       return SettingsPage(
         title: s.templates,
@@ -332,9 +362,17 @@ class _TextEditorState extends ConsumerState<TextEditor> {
       changed: _edited,
       child: SettingsPage(
         title: _held == null
-            ? (_isSnippet ? s.newSnippet : s.newTemplate)
-            : (_isSnippet ? s.editSnippet : s.editTemplate),
-        backTo: _isSnippet ? Routes.snippets : Routes.templates,
+            ? switch (_kind) {
+                TextKind.reply => s.newTemplate,
+                TextKind.snippet => s.newSnippet,
+                TextKind.email => s.newEmailTemplate,
+              }
+            : switch (_kind) {
+                TextKind.reply => s.editTemplate,
+                TextKind.snippet => s.editSnippet,
+                TextKind.email => s.editEmailTemplate,
+              },
+        backTo: _kind.path,
         backLabel: s.backToTemplates,
         children: [
           TapishField(
@@ -344,7 +382,20 @@ class _TextEditorState extends ConsumerState<TextEditor> {
             inputFormatters: [LengthLimitingTextInputFormatter(80)],
             onChanged: (_) => _touch(),
           ),
-          if (!_isSnippet)
+          if (_isEmail)
+            TapishField(
+              label: s.mailSubject,
+              controller: _subject,
+              error: _asked && _subject.text.trim().isEmpty
+                  ? s.errNoSubject
+                  : null,
+              inputFormatters: [
+                FilteringTextInputFormatter.singleLineFormatter,
+                LengthLimitingTextInputFormatter(200),
+              ],
+              onChanged: (_) => _touch(),
+            ),
+          if (_kind == TextKind.reply)
             ChoiceField<DraftLength>(
               label: s.briefLength,
               value: _length,
@@ -375,18 +426,14 @@ class _TextEditorState extends ConsumerState<TextEditor> {
             title: s.addField,
             text: s.addFieldText,
             children: [
-              Wrap(
-                spacing: TapishSpace.s2,
-                runSpacing: TapishSpace.s2,
-                children: [
+              FieldChips(
+                fields: {
                   for (final field in Fields.all)
-                    PickChip(
-                      text: names[field]!,
-                      adds: true,
-                      spoken: s.addItem(names[field]!),
-                      onPressed: () => _insert(field),
-                    ),
-                ],
+                    // The server fills the fields of an email, and it knows
+                    // no words for a day.
+                    if (!_isEmail || field != 'today') field: names[field]!,
+                },
+                onAdd: _insert,
               ),
             ],
           ),
@@ -416,4 +463,41 @@ class _TextEditorState extends ConsumerState<TextEditor> {
       ),
     );
   }
+}
+
+/// Puts a field where the cursor is, or at the end.
+void insertField(TextEditingController text, String field) {
+  final piece = '{{$field}}';
+  final held = text.selection;
+  final (start, end) = held.isValid
+      ? (held.start, held.end)
+      : (text.text.length, text.text.length);
+  text.value = TextEditingValue(
+    text: text.text.replaceRange(start, end, piece),
+    selection: TextSelection.collapsed(offset: start + piece.length),
+  );
+}
+
+/// The fields that a text can use, to press.
+class FieldChips extends StatelessWidget {
+  const FieldChips({required this.fields, required this.onAdd, super.key});
+
+  /// Their names by what stands in the text.
+  final Map<String, String> fields;
+  final ValueChanged<String> onAdd;
+
+  @override
+  Widget build(BuildContext context) => Wrap(
+    spacing: TapishSpace.s2,
+    runSpacing: TapishSpace.s2,
+    children: [
+      for (final MapEntry(key: field, value: name) in fields.entries)
+        PickChip(
+          text: name,
+          adds: true,
+          spoken: Strings.of(context).addItem(name),
+          onPressed: () => onAdd(field),
+        ),
+    ],
+  );
 }

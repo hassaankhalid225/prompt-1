@@ -93,6 +93,16 @@ List<ReusableText> sortTexts(List<ReusableText> texts) => texts
         : a.name.toLowerCase().compareTo(b.name.toLowerCase());
   });
 
+/// What a text says about its writer.
+final Provider<({String name, String business})> studioNamesProvider =
+    Provider.autoDispose<({String name, String business})>((ref) {
+      final workspace = ref.watch(myWorkspaceProvider).value;
+      return (
+        name: workspace?.accountName ?? '',
+        business: workspace?.name ?? '',
+      );
+    });
+
 /// Null while it loads or when the lead is not there.
 final ProviderFamily<StudioData?, String> studioProvider = Provider.autoDispose
     .family<StudioData?, String>((ref, id) {
@@ -135,7 +145,11 @@ final ProviderFamily<StudioData?, String> studioProvider = Provider.autoDispose
         ),
         draft: drafts.firstOrNull,
         versions: ref.watch(_versionsProvider(id)).value ?? const [],
-        texts: ref.watch(textsProvider).value ?? const [],
+        texts: [
+          for (final text
+              in ref.watch(textsProvider).value ?? const <ReusableText>[])
+            if (!text.isEmail) text,
+        ],
         facts: workspace.facts,
         fields: {
           'my.name': workspace.accountName,

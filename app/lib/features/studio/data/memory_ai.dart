@@ -1,6 +1,5 @@
 import 'package:tapish/core/server/memory_rows.dart';
 import 'package:tapish/core/sync/data/memory_sync.dart';
-import 'package:tapish/core/sync/domain/starter_texts.dart';
 import 'package:tapish/core/sync/domain/sync_server.dart';
 import 'package:tapish/features/studio/domain/ai_server.dart';
 import 'package:tapish/features/studio/domain/draft.dart';
@@ -136,24 +135,6 @@ class MemoryAi implements AiServer {
   Future<AiEvent> read(String leadId) async => _notHere;
 
   @override
-  Future<void> restoreStarters(String workspaceId) async {
-    final held = _backend.tables[SyncTable.templates]!.values;
-    for (final item in starterTexts) {
-      if (held.any(
-        (t) =>
-            t['workspace_id'] == workspaceId &&
-            t['starter'] == item.starter &&
-            t['deleted_at'] == null &&
-            t['version'] == 1,
-      )) {
-        continue;
-      }
-      _backend.serverWrites(
-        SyncTable.templates,
-        const Uuid().v4(),
-        workspaceId,
-        {...item.toFields(), 'shared': true},
-      );
-    }
-  }
+  Future<void> restoreStarters(String workspaceId) async =>
+      _backend.restoreStarters(workspaceId);
 }

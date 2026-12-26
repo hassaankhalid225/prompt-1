@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:tapish/core/design/components/controls.dart';
 import 'package:tapish/core/router/router.dart';
 import 'package:tapish/core/server/memory_rows.dart';
+import 'package:tapish/core/sync/domain/starter_mail.dart';
 import 'package:tapish/core/sync/domain/starter_texts.dart';
 import 'package:tapish/features/auth/data/sample_auth.dart';
 import 'package:tapish/features/studio/data/my_studio.dart';
@@ -90,7 +91,10 @@ void main() {
     await tester.pumpAndSettle(const Duration(seconds: 1));
     await tap(tester, find.text('Restore starter set'));
     await tester.pumpAndSettle(const Duration(seconds: 1));
-    expect(texts(app), hasLength(starterTexts.length + 1));
+    expect(
+      texts(app),
+      hasLength(starterTexts.length + starterEmails.length + 1),
+    );
   });
 
   testWidgets('a result, a client and the years join the profile', (

@@ -38,7 +38,7 @@ void main() {
       );
       await tester.pumpAndSettle();
     }
-    expect(find.text('3 things need you today.'), findsOne);
+    expect(find.text('4 things need you today.'), findsOne);
     expect(store.getBool(DemoSwitch.key), isTrue);
 
     await tester.tap(find.text('Got it'));
@@ -248,6 +248,7 @@ void main() {
       'lib/core/server/supabase_call.dart',
       'lib/core/sync/data/supabase_sync.dart',
       'lib/features/studio/data/supabase_ai.dart',
+      'lib/features/mail/data/supabase_mail.dart',
       // Opens the project once, when the build has its address.
       'lib/main.dart',
     };

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
 
+import 'package:tapish/core/sync/domain/starter_mail.dart';
 import 'package:tapish/core/sync/domain/starter_texts.dart';
 import 'package:tapish/core/sync/domain/sync_server.dart';
 import 'package:uuid/uuid.dart';
@@ -19,21 +20,67 @@ class MemoryBackend {
   /// Workspaces that have their starter texts.
   final Set<String> _started = {};
 
+  /// Told of each change by a person, with the record before and after it.
+  final List<
+    void Function(
+      SyncTable table,
+      Map<String, Object?>? before,
+      Map<String, Object?> after,
+    )
+  >
+  watchers = [];
+
   void _start(String workspaceId) {
-    if (!_started.add(workspaceId)) return;
-    for (final item in starterTexts) {
+    if (_started.add(workspaceId)) restoreStarters(workspaceId);
+  }
+
+  /// Adds each starter text that is not there as it was.
+  void restoreStarters(String workspaceId) {
+    void add(SyncTable table, Map<String, Object?> fields) {
+      final there = tables[table]!.values.any(
+        (held) =>
+            held['workspace_id'] == workspaceId &&
+            held['starter'] == fields['starter'] &&
+            held['deleted_at'] == null &&
+            (held['version'] == 1 || table == SyncTable.sequences),
+      );
+      if (there) return;
       final id = const Uuid().v4();
-      tables[SyncTable.templates]![id] = {
+      tables[table]![id] = {
         'id': id,
         'workspace_id': workspaceId,
-        'shared': true,
         'deleted_at': null,
         'created_at': DateTime.now().toUtc().toIso8601String(),
         'version': 1,
         'versions': <String, Object?>{},
-        ...item.toFields(),
+        ...fields,
         'sync_id': clock++,
       };
+    }
+
+    for (final item in starterTexts) {
+      add(SyncTable.templates, {'shared': true, ...item.toFields()});
+    }
+    for (final (starter, name, subject, body) in starterEmails) {
+      add(SyncTable.templates, {
+        'shared': true,
+        'kind': 'email',
+        'starter': starter,
+        'name': name,
+        'subject': subject,
+        'body': body,
+        'tags': const <String>[],
+      });
+    }
+    for (final (starter, name, target, steps) in starterSequences) {
+      add(SyncTable.sequences, {
+        'starter': starter,
+        'name': name,
+        'target': target,
+        'is_on': true,
+        'send_at': '10:00',
+        'steps': stepsOf(steps),
+      });
     }
   }
 
@@ -164,6 +211,15 @@ class MemoryServer implements SyncServer {
       }
     }
     final fields = {...change.fields};
+    if (change.table == SyncTable.messages &&
+        !const {
+          null, 'draft', 'review', 'notSent', 'logged', //
+        }.contains(present?['status'])) {
+      return refuse(RefusalReason.noPermission);
+    }
+    if (fields['other_email'] case final String email) {
+      fields['other_email'] = email.trim().toLowerCase();
+    }
     final isDraft = change.table == SyncTable.drafts;
     final isVersion = change.table == SyncTable.draftVersions;
     if ((isDraft || isVersion) && fields['paragraphs'] != null) {
@@ -229,8 +285,14 @@ class MemoryServer implements SyncServer {
           },
         );
       }
-    } else if (!isVersion && change.table != SyncTable.templates) {
+    } else if (!const {
+      SyncTable.draftVersions, SyncTable.templates, SyncTable.messages, //
+      SyncTable.suppressions, SyncTable.sequences,
+    }.contains(change.table)) {
       _noteConflicts(change, present, record, conflicts);
+    }
+    for (final watch in backend.watchers) {
+      watch(change.table, present, record);
     }
     backend._signs.add(change.workspaceId);
     return ChangeAnswer(
@@ -265,6 +327,21 @@ class MemoryServer implements SyncServer {
                       lead['deleted_at'] == null,
                 )),
       SyncTable.leads => has('won_minor') != has('won_currency'),
+      SyncTable.messages =>
+        has('lead_id') == has('client_id') ||
+            !const {
+              'draft', 'review', 'notSent', 'logged', //
+            }.contains(record['status']),
+      SyncTable.enrolments => true,
+      SyncTable.sequences => backend.tables[table]!.values.any(
+        (other) =>
+            other['id'] != record['id'] &&
+            other['workspace_id'] == record['workspace_id'] &&
+            other['deleted_at'] == null &&
+            !has('deleted_at') &&
+            '${other['name']}'.toLowerCase() ==
+                '${record['name']}'.toLowerCase(),
+      ),
       _ => false,
     };
   }

@@ -21,6 +21,7 @@ import 'package:tapish/features/crm/presentation/close_lead.dart';
 import 'package:tapish/features/crm/presentation/crm_words.dart';
 import 'package:tapish/features/crm/presentation/snooze.dart';
 import 'package:tapish/features/crm/presentation/task_tile.dart';
+import 'package:tapish/features/mail/presentation/messages_panel.dart';
 import 'package:tapish/features/my_leads/data/my_leads.dart';
 import 'package:tapish/features/my_leads/domain/my_lead.dart';
 import 'package:tapish/features/my_leads/presentation/lead_notes.dart';
@@ -332,6 +333,13 @@ class MyLeadDetail extends ConsumerWidget {
                       ),
                       const SizedBox(height: TapishSpace.s6),
                       TasksPanel(lead: lead),
+                      const SizedBox(height: TapishSpace.s6),
+                      MessagesPanel(
+                        name: clientOf(lead),
+                        leadId: lead.id,
+                        canEmail: lead.marketplace == null,
+                        canFollowUp: goesOn,
+                      ),
                       const SizedBox(height: TapishSpace.s6),
                       Ledger(
                         score: score.score,

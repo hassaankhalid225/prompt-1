@@ -73,6 +73,7 @@ class MemoryRows implements RowServer {
       'setup_skipped_at': null,
       'finished_at': null,
     });
+    _table('autopilot').add({'workspace_id': id});
     _table('goals').add({
       'workspace_id': id,
       'income_minor': null,

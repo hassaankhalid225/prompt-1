@@ -11,6 +11,8 @@ import 'package:tapish/features/crm/domain/pipeline.dart';
 import 'package:tapish/features/crm/domain/task.dart';
 import 'package:tapish/features/crm/presentation/task_tile.dart';
 import 'package:tapish/features/demo/data/demo_providers.dart';
+import 'package:tapish/features/mail/data/mail.dart';
+import 'package:tapish/features/mail/presentation/compose.dart';
 import 'package:tapish/features/my_leads/data/my_leads.dart';
 import 'package:tapish/features/my_leads/presentation/my_leads_screen.dart';
 import 'package:tapish/features/scoring/data/scores.dart';
@@ -87,7 +89,21 @@ class TodayScreen extends ConsumerWidget {
       rules: basis.rules,
       selected: false,
     );
+    final approvals = ref.watch(approvalsProvider);
     final work = <Widget>[
+      _Group(
+        title: s.approvals,
+        count: approvals.length,
+        rows: [
+          for (final m in approvals)
+            MenuRow(
+              label: s.approvalLine(m.who, m.subject),
+              icon: TapishIcons.mail,
+              detail: m.sequenceName,
+              onPressed: () => showApproval(context, m),
+            ),
+        ],
+      ),
       _Group(
         title: s.overdue,
         count: overdue.length,
@@ -139,11 +155,11 @@ class TodayScreen extends ConsumerWidget {
         rows: [for (final deal in back.take(5)) row(deal)],
       ),
     ];
-    final needs = overdue.length + today.length + hot.length + back.length;
+    final toDo = approvals.length + overdue.length + today.length;
+    final needs = toDo + hot.length + back.length;
     return LayoutBuilder(
       builder: (context, box) {
-        final both =
-            overdue.length + today.length > 0 && hot.length + back.length > 0;
+        final both = toDo > 0 && hot.length + back.length > 0;
         final wide = box.maxWidth >= 760 && both;
         return ListView(
           padding: EdgeInsets.only(

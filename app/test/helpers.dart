@@ -23,6 +23,9 @@ import 'package:tapish/features/auth/domain/auth_service.dart';
 import 'package:tapish/features/auth/presentation/auth_controller.dart';
 import 'package:tapish/features/demo/data/demo_providers.dart';
 import 'package:tapish/features/demo/data/demo_server.dart';
+import 'package:tapish/features/mail/data/mail.dart';
+import 'package:tapish/features/mail/data/memory_mail.dart';
+import 'package:tapish/features/mail/domain/mail.dart';
 import 'package:tapish/features/settings/presentation/data_screen.dart';
 import 'package:tapish/features/studio/data/memory_ai.dart';
 import 'package:tapish/features/studio/data/my_studio.dart';
@@ -60,6 +63,7 @@ Future<ProviderContainer> openApp(
   RowServer? rows,
   SyncServer? sync,
   AiServer? ai,
+  MailServer? mail,
   QueryExecutor? database,
   QueryExecutor Function(String name)? databases,
   Future<String?> Function()? version,
@@ -92,6 +96,12 @@ Future<ProviderContainer> openApp(
           ai ??
               (memory is MemoryRows && sync == null
                   ? MemoryAi(backend, memory)
+                  : null),
+        ),
+        mailServerProvider.overrideWithValue(
+          mail ??
+              (memory is MemoryRows && sync == null
+                  ? MemoryMail(backend, memory)
                   : null),
         ),
         syncServerProvider.overrideWithValue(sync ?? backend.signIn('sample')),

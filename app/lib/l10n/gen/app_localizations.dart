@@ -6075,7 +6075,7 @@ abstract class Strings {
   /// Under the settings row
   ///
   /// In en, this message translates to:
-  /// **'Reply templates and snippets'**
+  /// **'Replies, snippets and emails'**
   String get templatesLine;
 
   /// Under the title
@@ -8063,6 +8063,1356 @@ abstract class Strings {
   /// In en, this message translates to:
   /// **'Closed {n}'**
   String shelfClosed(int n);
+
+  /// Heading on a lead and a client.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages'**
+  String get messages;
+
+  /// Under the heading of messages.
+  ///
+  /// In en, this message translates to:
+  /// **'No messages yet.'**
+  String get noMessages;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Write an email'**
+  String get writeEmail;
+
+  /// Button. Notes a message that went another way.
+  ///
+  /// In en, this message translates to:
+  /// **'Log a message'**
+  String get logMessage;
+
+  /// Button. Puts a lead or client in a sequence.
+  ///
+  /// In en, this message translates to:
+  /// **'Start follow-ups'**
+  String get startFollowUps;
+
+  /// A message from the other person.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} wrote'**
+  String mailToYou(String name);
+
+  /// A message to the other person.
+  ///
+  /// In en, this message translates to:
+  /// **'You wrote to {name}'**
+  String mailFromYou(String name);
+
+  /// Which sequence sent it.
+  ///
+  /// In en, this message translates to:
+  /// **'From “{name}”'**
+  String mailBySequence(String name);
+
+  /// Status of an email.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft'**
+  String get mailDraft;
+
+  /// Status of an email.
+  ///
+  /// In en, this message translates to:
+  /// **'Waits for your yes'**
+  String get mailReview;
+
+  /// Status. When is a day and time.
+  ///
+  /// In en, this message translates to:
+  /// **'Goes out {when}'**
+  String mailQueued(String when);
+
+  /// Status of an email.
+  ///
+  /// In en, this message translates to:
+  /// **'Goes out in a few seconds'**
+  String get mailSoon;
+
+  /// Status of an email.
+  ///
+  /// In en, this message translates to:
+  /// **'Being sent'**
+  String get mailSending;
+
+  /// Status of an email.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get mailSent;
+
+  /// Status of an email.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered'**
+  String get mailDelivered;
+
+  /// Status of an email.
+  ///
+  /// In en, this message translates to:
+  /// **'Delayed. The mail service keeps trying.'**
+  String get mailDelayed;
+
+  /// Status of an email.
+  ///
+  /// In en, this message translates to:
+  /// **'Did not arrive. The address does not work.'**
+  String get mailBounced;
+
+  /// Status of an email.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked as spam by the receiver'**
+  String get mailComplained;
+
+  /// Status of an email.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sent'**
+  String get mailNotSent;
+
+  /// Status of an email.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped before it was sent'**
+  String get mailCancelled;
+
+  /// Under an email in a build without a mail service.
+  ///
+  /// In en, this message translates to:
+  /// **'Not really sent. This server has no mail service.'**
+  String get mailSimulated;
+
+  /// Under an email in the demo.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo: not really sent'**
+  String get mailDemo;
+
+  /// Why an automatic email waits.
+  ///
+  /// In en, this message translates to:
+  /// **'Held back until working hours where they are'**
+  String get heldQuiet;
+
+  /// Why an automatic email waits.
+  ///
+  /// In en, this message translates to:
+  /// **'Held back by a sending limit'**
+  String get heldLimit;
+
+  /// Why an email waits.
+  ///
+  /// In en, this message translates to:
+  /// **'Held back because sending is paused'**
+  String get heldPaused;
+
+  /// Mark on a received email.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic reply'**
+  String get automaticReply;
+
+  /// Mark on a received email.
+  ///
+  /// In en, this message translates to:
+  /// **'Looks like spam'**
+  String get junkMail;
+
+  /// Mark on a received email.
+  ///
+  /// In en, this message translates to:
+  /// **'From another address: {email}'**
+  String otherAddress(String email);
+
+  /// Under a noted message.
+  ///
+  /// In en, this message translates to:
+  /// **'Noted by hand · {channel}'**
+  String loggedBy(String channel);
+
+  /// How a message went.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get channelEmail;
+
+  /// How a message went.
+  ///
+  /// In en, this message translates to:
+  /// **'Marketplace'**
+  String get channelMarketplace;
+
+  /// How a message went.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp'**
+  String get channelWhatsapp;
+
+  /// How a message went.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone call'**
+  String get channelPhone;
+
+  /// How a message went.
+  ///
+  /// In en, this message translates to:
+  /// **'In person'**
+  String get channelPerson;
+
+  /// How a message went.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get channelOther;
+
+  /// Unfolds a long message.
+  ///
+  /// In en, this message translates to:
+  /// **'Read all'**
+  String get readAll;
+
+  /// Button on an email that has not gone.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get stopSending;
+
+  /// Short message.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped. Nothing was sent.'**
+  String get mailStopped;
+
+  /// Short message.
+  ///
+  /// In en, this message translates to:
+  /// **'Too late. It is already on its way.'**
+  String get mailTooLate;
+
+  /// Button on a draft.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get openDraft;
+
+  /// Button on an email that waits for a yes.
+  ///
+  /// In en, this message translates to:
+  /// **'Look at it'**
+  String get reviewIt;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete message'**
+  String get deleteMessage;
+
+  /// Short message with Undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Message deleted.'**
+  String get messageDeleted;
+
+  /// Button on a received email.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer'**
+  String get answerIt;
+
+  /// Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Email to {name}'**
+  String composeTitle(String name);
+
+  /// Title.
+  ///
+  /// In en, this message translates to:
+  /// **'New email'**
+  String get composeNoName;
+
+  /// Field.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get mailTo;
+
+  /// Under the field.
+  ///
+  /// In en, this message translates to:
+  /// **'One person at a time.'**
+  String get mailToHelp;
+
+  /// Choice in the list of addresses.
+  ///
+  /// In en, this message translates to:
+  /// **'Another address'**
+  String get otherEmail;
+
+  /// Field.
+  ///
+  /// In en, this message translates to:
+  /// **'Subject'**
+  String get mailSubject;
+
+  /// Field.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get mailBody;
+
+  /// Field.
+  ///
+  /// In en, this message translates to:
+  /// **'Start from a template'**
+  String get useTemplate;
+
+  /// Field.
+  ///
+  /// In en, this message translates to:
+  /// **'When'**
+  String get whenToSend;
+
+  /// Choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Now'**
+  String get sendNow;
+
+  /// Choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow at {time}'**
+  String sendTomorrow(String time);
+
+  /// Choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a day and time'**
+  String get sendLater;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get sendIt;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule'**
+  String get scheduleIt;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep as a draft'**
+  String get saveDraft;
+
+  /// Short message.
+  ///
+  /// In en, this message translates to:
+  /// **'Kept as a draft.'**
+  String get draftKept;
+
+  /// Short message with Undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending to {name}…'**
+  String mailGoing(String name);
+
+  /// Short message with Undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Goes out {when}.'**
+  String mailScheduled(String when);
+
+  /// Under the form.
+  ///
+  /// In en, this message translates to:
+  /// **'It is sent from your Tapish address. Answers come back here and to your own mailbox.'**
+  String get mailHow;
+
+  /// Title before the first email to somebody.
+  ///
+  /// In en, this message translates to:
+  /// **'Check it once'**
+  String get firstReviewTitle;
+
+  /// Under the title.
+  ///
+  /// In en, this message translates to:
+  /// **'This is the first email to {email}. Read it as they will get it.'**
+  String firstReviewText(String email);
+
+  /// Question before the first email to somebody.
+  ///
+  /// In en, this message translates to:
+  /// **'Why are you writing to them?'**
+  String get whyWrite;
+
+  /// Answer.
+  ///
+  /// In en, this message translates to:
+  /// **'They asked me to, or gave me the address for this'**
+  String get whyAsked;
+
+  /// Answer.
+  ///
+  /// In en, this message translates to:
+  /// **'We have worked together'**
+  String get whyWorked;
+
+  /// Answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Their business may need what I do, and the address is public'**
+  String get whyBusiness;
+
+  /// Before the first email to somebody.
+  ///
+  /// In en, this message translates to:
+  /// **'Laws about email differ by country. Write only to people who can expect it. A link to stop your emails and your postal address are added at the end.'**
+  String get lawNote;
+
+  /// About automatic emails.
+  ///
+  /// In en, this message translates to:
+  /// **'Your postal address and an unsubscribe link are added at the end.'**
+  String get followUpEnd;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Send this email'**
+  String get sendThis;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Change it'**
+  String get backToWriting;
+
+  /// Why an email was not sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an email address that works, such as name@example.com.'**
+  String get errNoAddress;
+
+  /// Why an email was not sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a subject.'**
+  String get errNoSubject;
+
+  /// Why an email was not sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a message.'**
+  String get errNoMessage;
+
+  /// Why an email was not sent. The brackets are signs in the text.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in the parts in [[double brackets]] first.'**
+  String get errFillIn;
+
+  /// Why an email was not sent.
+  ///
+  /// In en, this message translates to:
+  /// **'A field has no value here. Replace the words in double curly brackets.'**
+  String get errMissing;
+
+  /// Why an email was not sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a time that has not passed.'**
+  String get errBadTime;
+
+  /// Why an email was not sent.
+  ///
+  /// In en, this message translates to:
+  /// **'The text is too long.'**
+  String get errTooLong;
+
+  /// Why an email was not sent.
+  ///
+  /// In en, this message translates to:
+  /// **'This name cannot be used to send emails. Change it in your account or workspace.'**
+  String get errNameReserved;
+
+  /// Why an email was not sent.
+  ///
+  /// In en, this message translates to:
+  /// **'This lead came from {name}. Its rules keep the talk there, so Tapish does not email this client.'**
+  String errMarketplace(String name);
+
+  /// Why an email was not sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your postal address first. The law asks for it in emails to people who did not write to you.'**
+  String get errPostal;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Add address'**
+  String get addPostal;
+
+  /// Why an email was not sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending to new people is paused until {day}, because some emails were reported or did not arrive.'**
+  String errPaused(String day);
+
+  /// Why an email was not sent.
+  ///
+  /// In en, this message translates to:
+  /// **'You have sent {n} emails today, which is the limit. Try again tomorrow.'**
+  String errDaily(int n);
+
+  /// Why an email was not sent.
+  ///
+  /// In en, this message translates to:
+  /// **'You can write to {n} new people a day. Try again tomorrow.'**
+  String errFirst(int n);
+
+  /// Why an email was not sent.
+  ///
+  /// In en, this message translates to:
+  /// **'This email is no longer here.'**
+  String get errGone;
+
+  /// Why a sequence did not start.
+  ///
+  /// In en, this message translates to:
+  /// **'This sequence is switched off.'**
+  String get errOff;
+
+  /// Why a sequence did not start.
+  ///
+  /// In en, this message translates to:
+  /// **'This lead or client is closed, so nothing more is sent.'**
+  String get errEnded;
+
+  /// Why an email was not sent.
+  ///
+  /// In en, this message translates to:
+  /// **'You are offline. The draft is kept; send it when you are connected.'**
+  String get errOffline;
+
+  /// Why an address is blocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Emails to this address did not arrive.'**
+  String get blockedBounced;
+
+  /// Why an address is blocked.
+  ///
+  /// In en, this message translates to:
+  /// **'This person marked an email from you as spam.'**
+  String get blockedComplained;
+
+  /// Why an address is blocked.
+  ///
+  /// In en, this message translates to:
+  /// **'This person stopped your follow-up emails. You can still answer them by hand.'**
+  String get blockedUnsubscribed;
+
+  /// Why an address is blocked.
+  ///
+  /// In en, this message translates to:
+  /// **'This person asked you not to email them.'**
+  String get blockedAsked;
+
+  /// Why an address is blocked.
+  ///
+  /// In en, this message translates to:
+  /// **'This address is on your do-not-email list.'**
+  String get blockedByYou;
+
+  /// Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Log a message'**
+  String get logTitle;
+
+  /// Under the title.
+  ///
+  /// In en, this message translates to:
+  /// **'For calls, chats and messages that went another way. Your follow-ups stop when they have written.'**
+  String get logText;
+
+  /// Choice.
+  ///
+  /// In en, this message translates to:
+  /// **'They wrote or called'**
+  String get theyWrote;
+
+  /// Choice.
+  ///
+  /// In en, this message translates to:
+  /// **'I wrote or called'**
+  String get iWrote;
+
+  /// Field.
+  ///
+  /// In en, this message translates to:
+  /// **'How'**
+  String get logChannel;
+
+  /// Field.
+  ///
+  /// In en, this message translates to:
+  /// **'What was said'**
+  String get logWhat;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get logSave;
+
+  /// Short message.
+  ///
+  /// In en, this message translates to:
+  /// **'Message saved.'**
+  String get messageLogged;
+
+  /// Field.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get logWhen;
+
+  /// Name of the feature, title of its settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow-ups'**
+  String get seqTitle;
+
+  /// Under the title in the list of settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Emails and tasks that run by themselves'**
+  String get seqLine;
+
+  /// Under the title.
+  ///
+  /// In en, this message translates to:
+  /// **'A sequence sends emails and makes tasks over some days. It stops when the person answers.'**
+  String get seqText;
+
+  /// Title of a box on a lead.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow-ups are on: {name}'**
+  String seqRunning(String name);
+
+  /// Title of a box on a lead.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow-ups wait for you: {name}'**
+  String seqReview(String name);
+
+  /// Title of a box on a lead.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow-ups are paused: {name}'**
+  String seqPaused(String name);
+
+  /// In the box. When is a day and time.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {n} steps done. Next: {when}.'**
+  String seqNext(int done, int n, String when);
+
+  /// In the box.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {n} steps done.'**
+  String seqProgress(int done, int n);
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get seqPause;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Go on'**
+  String get seqResume;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop follow-ups'**
+  String get seqRemove;
+
+  /// Short message.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow-ups stopped.'**
+  String get seqStopped;
+
+  /// Under the messages. When is a day.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} ended {when}: {reason}'**
+  String seqEnded(String name, String when, String reason);
+
+  /// Why follow-ups ended.
+  ///
+  /// In en, this message translates to:
+  /// **'they answered'**
+  String get endReplied;
+
+  /// Why follow-ups ended.
+  ///
+  /// In en, this message translates to:
+  /// **'the lead was closed'**
+  String get endLead;
+
+  /// Why follow-ups ended.
+  ///
+  /// In en, this message translates to:
+  /// **'they do not want follow-ups'**
+  String get endUnsubscribed;
+
+  /// Why follow-ups ended.
+  ///
+  /// In en, this message translates to:
+  /// **'the email did not arrive'**
+  String get endFailed;
+
+  /// Why follow-ups ended.
+  ///
+  /// In en, this message translates to:
+  /// **'you stopped them'**
+  String get endByYou;
+
+  /// Why follow-ups ended.
+  ///
+  /// In en, this message translates to:
+  /// **'another sequence started'**
+  String get endMoved;
+
+  /// Why follow-ups ended.
+  ///
+  /// In en, this message translates to:
+  /// **'a text waited 14 days for your yes'**
+  String get endNotReviewed;
+
+  /// Why follow-ups ended.
+  ///
+  /// In en, this message translates to:
+  /// **'all steps are done'**
+  String get endDone;
+
+  /// Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Start follow-ups for {name}'**
+  String startTitle(String name);
+
+  /// Field.
+  ///
+  /// In en, this message translates to:
+  /// **'Sequence'**
+  String get startWhich;
+
+  /// Under the title.
+  ///
+  /// In en, this message translates to:
+  /// **'No sequence is switched on for this. Make one in the settings.'**
+  String get startNone;
+
+  /// Heading.
+  ///
+  /// In en, this message translates to:
+  /// **'What will happen'**
+  String get startPlan;
+
+  /// One step. When is a day.
+  ///
+  /// In en, this message translates to:
+  /// **'{when} · {what}'**
+  String startStep(String when, String what);
+
+  /// A step.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get stepEmail;
+
+  /// A step.
+  ///
+  /// In en, this message translates to:
+  /// **'Task'**
+  String get stepTask;
+
+  /// A step.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait {n, plural, =1{1 day} other{{n} days}}'**
+  String stepWait(int n);
+
+  /// How an email of a sequence is sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Goes by itself'**
+  String get stepAuto;
+
+  /// How an email of a sequence is sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Asks you first'**
+  String get stepAsks;
+
+  /// How an email of a sequence is sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Asks you first, because it is the first email to this address'**
+  String get stepFirst;
+
+  /// How an email of a sequence is sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Asks you first, because a part must be filled in'**
+  String get stepFill;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Change for this person'**
+  String get stepChange;
+
+  /// Before starting.
+  ///
+  /// In en, this message translates to:
+  /// **'This takes the place of “{name}”.'**
+  String startReplaces(String name);
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get startYes;
+
+  /// Before starting.
+  ///
+  /// In en, this message translates to:
+  /// **'When you press Start you say yes to these exact texts. Each automatic email waits 10 minutes in which you can stop it.'**
+  String get startNote;
+
+  /// Short message with Undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow-ups started.'**
+  String get seqStarted;
+
+  /// Heading on Today.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for your yes'**
+  String get approvals;
+
+  /// One waiting email.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · {subject}'**
+  String approvalLine(String name, String subject);
+
+  /// Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Send this email?'**
+  String get approveTitle;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get approveYes;
+
+  /// Button. Skips one email of a sequence.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave it out'**
+  String get approveSkip;
+
+  /// Short message.
+  ///
+  /// In en, this message translates to:
+  /// **'Left out. The next steps go on.'**
+  String get approveSkipped;
+
+  /// Button and title.
+  ///
+  /// In en, this message translates to:
+  /// **'New sequence'**
+  String get newSequence;
+
+  /// Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Change sequence'**
+  String get editSequence;
+
+  /// Way back.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to follow-ups'**
+  String get backToSequences;
+
+  /// Under a sequence.
+  ///
+  /// In en, this message translates to:
+  /// **'For leads'**
+  String get seqForLeads;
+
+  /// Under a sequence.
+  ///
+  /// In en, this message translates to:
+  /// **'For clients'**
+  String get seqForClients;
+
+  /// Under a sequence.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 step} other{{n} steps}}'**
+  String seqSteps(int n);
+
+  /// Switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Switched on'**
+  String get seqOn;
+
+  /// Under a sequence.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get seqOffWord;
+
+  /// Field.
+  ///
+  /// In en, this message translates to:
+  /// **'Who is it for'**
+  String get seqTarget;
+
+  /// Field.
+  ///
+  /// In en, this message translates to:
+  /// **'Time of day'**
+  String get seqTime;
+
+  /// Under the field.
+  ///
+  /// In en, this message translates to:
+  /// **'Where the client is. Weekends and hours outside your sending times are skipped.'**
+  String get seqTimeHelp;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a wait'**
+  String get seqAddWait;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an email'**
+  String get seqAddEmail;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a task'**
+  String get seqAddTask;
+
+  /// Field.
+  ///
+  /// In en, this message translates to:
+  /// **'Days'**
+  String get seqDays;
+
+  /// Message under a field.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter 1 to 365.'**
+  String get seqDaysBad;
+
+  /// Field.
+  ///
+  /// In en, this message translates to:
+  /// **'Task'**
+  String get seqTaskTitle;
+
+  /// Switch on an email.
+  ///
+  /// In en, this message translates to:
+  /// **'Send by itself'**
+  String get seqAuto;
+
+  /// Under the switch.
+  ///
+  /// In en, this message translates to:
+  /// **'This text has a part to fill in or a title from outside, so it always asks first.'**
+  String get seqAutoOff;
+
+  /// Heading of a step.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}. {what}'**
+  String seqNumber(int n, String what);
+
+  /// Message.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in every step before you switch it on.'**
+  String get seqNotFinished;
+
+  /// Message.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one step.'**
+  String get seqNoSteps;
+
+  /// Short message.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} deleted. Its follow-ups have stopped.'**
+  String seqDeleted(String name);
+
+  /// Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete “{name}”?'**
+  String deleteSequenceTitle(String name);
+
+  /// Under the title.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone in it stops getting follow-ups.'**
+  String get deleteSequenceText;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete sequence'**
+  String get deleteSequence;
+
+  /// Message.
+  ///
+  /// In en, this message translates to:
+  /// **'This sequence is no longer here.'**
+  String get seqGone;
+
+  /// Under a sequence.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{Nobody is in it now.} =1{1 person is in it now. Changes reach only those who start later.} other{{n} people are in it now. Changes reach only those who start later.}}'**
+  String seqRunningIn(int n);
+
+  /// Title and entry in the settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Email and automation'**
+  String get mailSettings;
+
+  /// Under the title in the list of settings.
+  ///
+  /// In en, this message translates to:
+  /// **'How your emails look and when they go'**
+  String get mailSettingsLine;
+
+  /// Box in the settings.
+  ///
+  /// In en, this message translates to:
+  /// **'This server has no mail service yet, so emails are kept here and not really sent.'**
+  String get mailOffServer;
+
+  /// Box in the settings.
+  ///
+  /// In en, this message translates to:
+  /// **'In the demo nothing is really sent. You can try all of it safely.'**
+  String get mailInDemo;
+
+  /// Heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Your emails'**
+  String get mailFrom;
+
+  /// Under the heading. Address is an email address.
+  ///
+  /// In en, this message translates to:
+  /// **'They come from {address}.'**
+  String mailFromText(String address);
+
+  /// Under the heading.
+  ///
+  /// In en, this message translates to:
+  /// **'They come from an address that Tapish makes for your workspace.'**
+  String get mailFromNone;
+
+  /// Field.
+  ///
+  /// In en, this message translates to:
+  /// **'Postal address'**
+  String get postalAddress;
+
+  /// Under the field.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown at the end of follow-ups and first emails, as the law asks.'**
+  String get postalHelp;
+
+  /// Switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the business name after my name'**
+  String get withBusiness;
+
+  /// Field.
+  ///
+  /// In en, this message translates to:
+  /// **'Signature'**
+  String get signature;
+
+  /// Under the field.
+  ///
+  /// In en, this message translates to:
+  /// **'Added under every email. Your name and email address follow it.'**
+  String get signatureHelp;
+
+  /// Switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Send me a copy of every answer'**
+  String get copyReplies;
+
+  /// In the settings.
+  ///
+  /// In en, this message translates to:
+  /// **'{today} of {limit} emails sent today.'**
+  String mailToday(int today, int limit);
+
+  /// Box in the settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending to new people is paused'**
+  String get mailPausedTitle;
+
+  /// In the box.
+  ///
+  /// In en, this message translates to:
+  /// **'Some people marked your emails as spam. It starts again on {day}. You can still answer people who wrote to you.'**
+  String pausedSpam(String day);
+
+  /// In the box.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many emails did not arrive. It starts again on {day}. You can still answer people who wrote to you.'**
+  String pausedBounces(String day);
+
+  /// Heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic emails'**
+  String get autopilotTitle;
+
+  /// Under the heading.
+  ///
+  /// In en, this message translates to:
+  /// **'They only go to people you put in a sequence, with the texts you said yes to.'**
+  String get autopilotText;
+
+  /// Switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause everything automatic'**
+  String get autopilotPause;
+
+  /// Field. A time.
+  ///
+  /// In en, this message translates to:
+  /// **'Not before'**
+  String get autopilotFrom;
+
+  /// Field. A time.
+  ///
+  /// In en, this message translates to:
+  /// **'Not after'**
+  String get autopilotUntil;
+
+  /// Heading.
+  ///
+  /// In en, this message translates to:
+  /// **'On these days'**
+  String get autopilotDays;
+
+  /// Field. How long an automatic email waits.
+  ///
+  /// In en, this message translates to:
+  /// **'Time to stop one'**
+  String get autopilotCancel;
+
+  /// Choice.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{None} other{{n} minutes}}'**
+  String cancelMinutes(int n);
+
+  /// Message.
+  ///
+  /// In en, this message translates to:
+  /// **'The end must be after the start.'**
+  String get hoursBad;
+
+  /// Under the heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is sent to these addresses.'**
+  String get blockedText;
+
+  /// Under the heading.
+  ///
+  /// In en, this message translates to:
+  /// **'No address is on the list.'**
+  String get blockedNone;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Add address'**
+  String get blockAdd;
+
+  /// Short message.
+  ///
+  /// In en, this message translates to:
+  /// **'{email} can be emailed again.'**
+  String blockRemoved(String email);
+
+  /// Box in the settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending and automation settings need a connection.'**
+  String get mailNeedsNet;
+
+  /// Choice between kinds of texts.
+  ///
+  /// In en, this message translates to:
+  /// **'Emails'**
+  String get emailTemplates;
+
+  /// Button and title.
+  ///
+  /// In en, this message translates to:
+  /// **'New email template'**
+  String get newEmailTemplate;
+
+  /// Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Change email template'**
+  String get editEmailTemplate;
+
+  /// Empty list.
+  ///
+  /// In en, this message translates to:
+  /// **'No email templates yet.'**
+  String get noEmailTemplates;
+
+  /// A field for templates.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first name'**
+  String get fieldMyFirst;
+
+  /// A change that waits to be sent.
+  ///
+  /// In en, this message translates to:
+  /// **'A message for {title}'**
+  String changeMessage(String title);
+
+  /// A change that waits to be sent.
+  ///
+  /// In en, this message translates to:
+  /// **'A change to the do-not-email list'**
+  String get changeBlocked;
+
+  /// A change that waits to be sent.
+  ///
+  /// In en, this message translates to:
+  /// **'A change to a follow-up sequence'**
+  String get changeSequence;
+
+  /// In the history of a client.
+  ///
+  /// In en, this message translates to:
+  /// **'You wrote to {name}'**
+  String eventMail(String name);
+
+  /// In the history of a client.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} answered'**
+  String eventReply(String name);
+
+  /// Day of the week.
+  ///
+  /// In en, this message translates to:
+  /// **'Tuesday'**
+  String get tuesday;
+
+  /// Day of the week.
+  ///
+  /// In en, this message translates to:
+  /// **'Wednesday'**
+  String get wednesday;
+
+  /// Day of the week.
+  ///
+  /// In en, this message translates to:
+  /// **'Thursday'**
+  String get thursday;
+
+  /// Day of the week.
+  ///
+  /// In en, this message translates to:
+  /// **'Friday'**
+  String get friday;
+
+  /// Heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Do not email'**
+  String get doNotEmail;
+
+  /// Message under a field.
+  ///
+  /// In en, this message translates to:
+  /// **'Another one has this name. Pick a different one.'**
+  String get nameTaken;
+
+  /// An email that has not been sent.
+  ///
+  /// In en, this message translates to:
+  /// **'To {name}'**
+  String mailUnsentTo(String name);
 }
 
 class _StringsDelegate extends LocalizationsDelegate<Strings> {

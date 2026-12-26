@@ -197,6 +197,18 @@ class SettingsHome extends ConsumerWidget {
                 s.pipelineSettingsLine,
               ),
               row(
+                s.seqTitle,
+                TapishIcons.automations,
+                Routes.sequences,
+                s.seqLine,
+              ),
+              row(
+                s.mailSettings,
+                TapishIcons.mail,
+                Routes.mail,
+                s.mailSettingsLine,
+              ),
+              row(
                 s.templates,
                 TapishIcons.proposals,
                 Routes.templates,
