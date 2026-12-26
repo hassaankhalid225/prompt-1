@@ -19,6 +19,10 @@ import 'package:tapish/features/automation/data/automation.dart';
 import 'package:tapish/features/automation/data/memory_automation.dart';
 import 'package:tapish/features/automation/data/supabase_automation.dart';
 import 'package:tapish/features/automation/domain/automation.dart';
+import 'package:tapish/features/billing/data/memory_billing.dart';
+import 'package:tapish/features/billing/data/my_billing.dart';
+import 'package:tapish/features/billing/data/supabase_billing.dart';
+import 'package:tapish/features/billing/domain/billing.dart';
 import 'package:tapish/features/calendar/data/calendar.dart';
 import 'package:tapish/features/calendar/data/memory_booking.dart';
 import 'package:tapish/features/calendar/data/supabase_booking.dart';
@@ -61,6 +65,7 @@ Future<
     AutomationServer,
     BookingServer,
     PapersServer,
+    BillingServer,
   )?
 >
 _connect() async {
@@ -76,6 +81,7 @@ _connect() async {
       SupabaseAutomation(client),
       SupabaseBooking(client),
       SupabasePapers(client, url: _url),
+      SupabaseBilling(client),
     );
   }
   if (!_sample) return null;
@@ -92,6 +98,7 @@ _connect() async {
     MemoryAutomation(backend, rows, mail),
     MemoryBooking(backend, rows),
     MemoryPapers(backend, rows, mail),
+    MemoryBilling(backend, rows),
   );
 }
 
@@ -131,6 +138,7 @@ Future<void> main() async {
         automationServerProvider.overrideWithValue(server?.$6),
         bookingServerProvider.overrideWithValue(server?.$7),
         papersServerProvider.overrideWithValue(server?.$8),
+        billingServerProvider.overrideWithValue(server?.$9),
       ],
     ),
   );

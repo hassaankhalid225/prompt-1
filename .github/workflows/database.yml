@@ -43,6 +43,9 @@ jobs:
       - name: Papers function
         working-directory: supabase/functions/papers
         run: deno fmt --check && deno lint && deno check . && deno test --frozen --allow-read --allow-env
+      - name: Billing function
+        working-directory: supabase/functions/billing
+        run: deno fmt --check && deno lint && deno check . && deno test --frozen --allow-read --allow-env
       - name: Evaluation set with the written replies (no model is asked)
         working-directory: ai_evals
         run: python3 make_drafts.py && python3 make_readings.py && git diff --exit-code . && deno run --allow-read --allow-env run.ts

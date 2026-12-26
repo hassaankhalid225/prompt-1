@@ -10,6 +10,8 @@ import 'package:tapish/core/format/regions.g.dart';
 import 'package:tapish/core/platform/app_version.dart';
 import 'package:tapish/core/router/router.dart';
 import 'package:tapish/features/auth/presentation/auth_controller.dart';
+import 'package:tapish/features/billing/data/my_billing.dart';
+import 'package:tapish/features/billing/presentation/billing_words.dart';
 import 'package:tapish/features/demo/data/demo_providers.dart';
 import 'package:tapish/features/settings/presentation/account_settings.dart';
 import 'package:tapish/features/settings/presentation/profile_screen.dart';
@@ -70,6 +72,7 @@ class SettingsHome extends ConsumerWidget {
     // The demo has no account, no server and nothing to take away.
     final demo = ref.watch(demoProvider);
     final workspace = ref.watch(myWorkspaceProvider).value;
+    final plan = ref.watch(billingProvider).value;
     final theme = ref.watch(demoSettingsProvider.select((s) => s.theme));
 
     Widget row(String label, TapishIconData icon, String path, [String? now]) {
@@ -248,16 +251,18 @@ class SettingsHome extends ConsumerWidget {
                         workspace.currency,
                       ].join(' · '),
               ),
+              row(
+                s.billing,
+                TapishIcons.money,
+                Routes.billing,
+                plan == null
+                    ? null
+                    : plan.isTrial(DateTime.now())
+                    ? s.planTrialName
+                    : planWord(s, plan.plan),
+              ),
               if (!demo)
                 row(s.data, TapishIcons.download, Routes.data, s.dataLine),
-              if (workspace != null && !demo)
-                Padding(
-                  padding: const EdgeInsets.all(TapishSpace.s3),
-                  child: Text(switch (workspace.trialDaysLeft(DateTime.now())) {
-                    0 => s.trialOver,
-                    final days => s.trialLeft(days),
-                  }, style: TapishType.bodySm.copyWith(color: c.ink2)),
-                ),
               if (!demo)
                 Padding(
                   padding: const EdgeInsets.all(TapishSpace.s3),

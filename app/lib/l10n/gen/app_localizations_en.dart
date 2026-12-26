@@ -793,20 +793,6 @@ class StringsEn extends Strings {
       'Leads from a marketplace stay on that marketplace for messages and payment.';
 
   @override
-  String trialLeft(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: 'Pro trial. $n days left.',
-      one: 'Pro trial. 1 day left.',
-    );
-    return '$_temp0 No card on file and nothing will be charged.';
-  }
-
-  @override
-  String get trialOver => 'Your trial has ended. You are on Free.';
-
-  @override
   String get finishSetup => 'Finish setting up';
 
   @override
@@ -8417,4 +8403,678 @@ class StringsEn extends Strings {
 
   @override
   String get startInvoiceOverdue => 'An invoice is overdue';
+
+  @override
+  String get billing => 'Plan and billing';
+
+  @override
+  String get planFree => 'Free';
+
+  @override
+  String get planPro => 'Pro';
+
+  @override
+  String get planTeam => 'Team';
+
+  @override
+  String get planTrialName => 'Pro trial';
+
+  @override
+  String planTrial(int n, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days left.',
+      one: '1 day left.',
+    );
+    return '$_temp0 It ends on $date. Then this workspace moves to Free by itself. There is no card on file and nothing will be charged.';
+  }
+
+  @override
+  String planTrialToday(String time) {
+    return 'It ends today at $time. Then this workspace moves to Free by itself. There is no card on file and nothing will be charged.';
+  }
+
+  @override
+  String get planFreeLine => 'No charge.';
+
+  @override
+  String planTrialEnded(String date) {
+    return 'Your trial ended on $date. You are on Free. Nothing was deleted.';
+  }
+
+  @override
+  String planPaid(String period, String price, String date) {
+    return '$period. $price. Renews on $date.';
+  }
+
+  @override
+  String planPaidPlain(String period, String date) {
+    return '$period. Renews on $date.';
+  }
+
+  @override
+  String get planNoEnd => 'Active.';
+
+  @override
+  String planCancelled(String date) {
+    return 'Yours until $date. It will not renew. After that this workspace moves to Free.';
+  }
+
+  @override
+  String planWaits(String plan, String date) {
+    return 'Changes to $plan on $date.';
+  }
+
+  @override
+  String planKeep(String plan) {
+    return 'Keep $plan';
+  }
+
+  @override
+  String planProblem(String date, String plan) {
+    return 'We could not take the payment for your renewal. Update your payment method by $date to keep $plan.';
+  }
+
+  @override
+  String planGiven(String date) {
+    return 'Yours until $date, given by Tapish support. Nothing is charged.';
+  }
+
+  @override
+  String planByWeb(String seller) {
+    return 'Billed by $seller';
+  }
+
+  @override
+  String get planByWebPlain => 'Billed on the web';
+
+  @override
+  String planByStore(String store) {
+    return 'Billed through $store';
+  }
+
+  @override
+  String get storeApple => 'the App Store';
+
+  @override
+  String get storeGoogle => 'Google Play';
+
+  @override
+  String get planMonthly => 'Monthly';
+
+  @override
+  String get planYearly => 'Yearly';
+
+  @override
+  String planPriceMonth(String price) {
+    return '$price a month';
+  }
+
+  @override
+  String planPriceYear(String price) {
+    return '$price a year';
+  }
+
+  @override
+  String planPriceStays(String price) {
+    return 'Your price stays $price for as long as you stay subscribed. We will not raise it.';
+  }
+
+  @override
+  String planReminder(String email) {
+    return 'We will email $email 7 days before your plan renews.';
+  }
+
+  @override
+  String get planPausedTitle => 'Paused when your plan changed';
+
+  @override
+  String get planPausedKept => 'Nothing was deleted.';
+
+  @override
+  String get pausedLevel => 'Autopilot level: now Assisted';
+
+  @override
+  String pausedAutomations(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n automations of your own',
+      one: '1 automation of your own',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pausedSchedules(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n recurring invoices',
+      one: '1 recurring invoice',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pausedPeople(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n people',
+      one: '1 person',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planMonth => 'This month';
+
+  @override
+  String get meterPapers => 'Proposals, contracts and invoices sent';
+
+  @override
+  String get planDrafts => 'AI proposal drafts';
+
+  @override
+  String get meterMessages => 'Assistant messages';
+
+  @override
+  String get planReadings => 'AI lead readings';
+
+  @override
+  String get meterSequences => 'Sequences running';
+
+  @override
+  String get meterPeople => 'People';
+
+  @override
+  String meterAgain(String date) {
+    return 'Monthly counts start again on $date.';
+  }
+
+  @override
+  String get planIncluded => 'What is included';
+
+  @override
+  String get planSee => 'See plans';
+
+  @override
+  String get planToYear => 'Switch to yearly';
+
+  @override
+  String get planPayMethod => 'Update payment method';
+
+  @override
+  String get planHistory => 'Billing history';
+
+  @override
+  String get planCancel => 'Cancel plan';
+
+  @override
+  String get planResume => 'Resume plan';
+
+  @override
+  String planResumed(String date) {
+    return 'Your plan will renew on $date.';
+  }
+
+  @override
+  String planKept(String plan) {
+    return 'You keep $plan.';
+  }
+
+  @override
+  String planManageStore(String store) {
+    return 'Manage in $store';
+  }
+
+  @override
+  String get planRestore => 'Restore purchases';
+
+  @override
+  String get planRestored => 'Your purchase is active here.';
+
+  @override
+  String get planRestoredNone =>
+      'This store account has no plan for this workspace.';
+
+  @override
+  String get planOnlyManagers =>
+      'Only the owner and admins can change the plan.';
+
+  @override
+  String planOtherStore(String store) {
+    return 'This plan is billed through $store. Change or cancel it in the Tapish app on your phone, or in the subscription settings of $store.';
+  }
+
+  @override
+  String get planOtherApp =>
+      'This plan was not bought in this app, so it cannot be changed here.';
+
+  @override
+  String get planNoPage =>
+      'The payment service has no page for this right now.';
+
+  @override
+  String get planFailed => 'That did not work. Nothing changed. Try again.';
+
+  @override
+  String get planLoadFailed => 'We could not load your plan. Try again.';
+
+  @override
+  String get planTestMode => 'Test mode: no real money moves.';
+
+  @override
+  String get plansTitle => 'Plans';
+
+  @override
+  String plansSave(int n) {
+    return 'Save $n%';
+  }
+
+  @override
+  String get planYours => 'Your plan';
+
+  @override
+  String planMonthOfYear(String price) {
+    return '$price a month, billed yearly';
+  }
+
+  @override
+  String get plansOnePrice => 'One price in every country.';
+
+  @override
+  String get plansTax =>
+      'Taxes such as VAT, GST or sales tax may be added at checkout, depending on your country.';
+
+  @override
+  String get plansNoCard => 'No card needed for the trial.';
+
+  @override
+  String get plansStays =>
+      'Your price stays the same for as long as you stay subscribed.';
+
+  @override
+  String get plansCancel =>
+      'Cancel in the app at any time. You keep your plan until the end of the period you paid for.';
+
+  @override
+  String get plansData => 'Your data is always yours to export, on every plan.';
+
+  @override
+  String plansChoose(String plan) {
+    return 'Choose $plan';
+  }
+
+  @override
+  String get plansToFree => 'Move to Free';
+
+  @override
+  String get plansNoPrices => 'We could not load prices. Try again.';
+
+  @override
+  String get plansOffline =>
+      'You are offline. Prices show when you are back online.';
+
+  @override
+  String get plansList => 'List prices in US dollars';
+
+  @override
+  String get plansFreeLevel =>
+      'On Free, Tapish prepares the work and you send it with one tap.';
+
+  @override
+  String get rowPeople => 'People';
+
+  @override
+  String get rowPeopleFive => 'Up to 5';
+
+  @override
+  String get rowLeads => 'Leads, pipeline, clients and scoring';
+
+  @override
+  String get rowUnlimited => 'Unlimited';
+
+  @override
+  String get rowSent => 'Proposals, contracts and invoices sent per month';
+
+  @override
+  String get rowSentFree => '3 in total';
+
+  @override
+  String get rowDrafts => 'AI proposal drafts per month';
+
+  @override
+  String get rowMessages => 'Assistant messages per month';
+
+  @override
+  String get rowReadings => 'AI readings of leads per month';
+
+  @override
+  String rowShared(String n) {
+    return '$n, shared';
+  }
+
+  @override
+  String get rowSequences => 'Follow-up sequences running';
+
+  @override
+  String get rowLevel => 'Automation level';
+
+  @override
+  String get rowLevelFree => 'Manual or Assisted';
+
+  @override
+  String get rowLevelPaid => 'Manual, Assisted or Autopilot';
+
+  @override
+  String get rowRules => 'Own automation rules';
+
+  @override
+  String get rowSchedules => 'Recurring invoices';
+
+  @override
+  String get rowTeam => 'Roles, assignment and team reports';
+
+  @override
+  String get rowExport => 'Export and account deletion';
+
+  @override
+  String get rowYes => 'Yes';
+
+  @override
+  String get rowNo => 'No';
+
+  @override
+  String buyTitle(String plan, String period, String workspace) {
+    return '$plan, $period, for $workspace';
+  }
+
+  @override
+  String buyPrice(String price, String date) {
+    return '$price. Renews on $date until you cancel.';
+  }
+
+  @override
+  String buyTrial(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n trial days',
+      one: '1 trial day',
+    );
+    return 'Your paid plan starts today. The $_temp0 you have left are not added.';
+  }
+
+  @override
+  String buyToday(String amount, String price) {
+    return 'Today you pay $amount. This covers the time left in your current period. After that: $price.';
+  }
+
+  @override
+  String buyLater(String date, String plan) {
+    return 'This change starts on $date. Until then you keep $plan. You pay nothing today.';
+  }
+
+  @override
+  String buyPeople(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n people',
+      one: '1 person',
+    );
+    return '$_temp0 will be paused when Team ends. Nothing of theirs is deleted.';
+  }
+
+  @override
+  String buySeller(String seller) {
+    return 'You will pay on a page run by our payment partner, $seller. Tapish never sees your card number.';
+  }
+
+  @override
+  String get buyGo => 'Continue to payment';
+
+  @override
+  String get buyChange => 'Change plan';
+
+  @override
+  String buyChanged(String plan) {
+    return 'You are on $plan.';
+  }
+
+  @override
+  String buyChangedLater(String plan, String date) {
+    return 'You move to $plan on $date.';
+  }
+
+  @override
+  String get buyHasPlan =>
+      'This workspace already has a plan. Nothing was charged.';
+
+  @override
+  String get buyFailed =>
+      'The payment did not go through. No money was taken. Try again, or use another way to pay.';
+
+  @override
+  String get buyWaiting =>
+      'Your purchase is waiting for approval. Your plan will change when it is approved.';
+
+  @override
+  String get buyOther =>
+      'This store account already pays for another workspace. One store account can pay for one workspace.';
+
+  @override
+  String returnThanks(String plan) {
+    return 'You are on $plan. Thank you.';
+  }
+
+  @override
+  String get returnPaused =>
+      'Some things were paused earlier. Turn them back on when you are ready.';
+
+  @override
+  String get returnChecking => 'Checking your payment…';
+
+  @override
+  String get returnSlow =>
+      'Your payment is still being confirmed. This can take a few minutes. You can keep working. We will tell you here and by email.';
+
+  @override
+  String get returnNone => 'No payment was taken.';
+
+  @override
+  String get returnDone => 'Done';
+
+  @override
+  String leaveTitle(String plan) {
+    return 'Cancel $plan?';
+  }
+
+  @override
+  String leaveKeep(String plan, String date) {
+    return 'You keep $plan until $date. You will not be charged again.';
+  }
+
+  @override
+  String get leaveNow =>
+      'Your plan ends now, because the new period has not been paid.';
+
+  @override
+  String leaveFree(String date) {
+    return 'On $date this workspace moves to Free. Nothing is deleted.';
+  }
+
+  @override
+  String get leaveWhat => 'What changes on that date';
+
+  @override
+  String get leaveLevel =>
+      'Autopilot goes back to Assisted. Tapish still prepares everything and you send it with one tap.';
+
+  @override
+  String leaveAutomations(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n automations of your own',
+      one: '1 automation of your own',
+    );
+    return '$_temp0 will be paused.';
+  }
+
+  @override
+  String leaveSchedules(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n recurring invoices',
+      one: '1 recurring invoice',
+    );
+    return '$_temp0 will be paused.';
+  }
+
+  @override
+  String leavePeople(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n people',
+      one: '1 person',
+    );
+    return '$_temp0 will be paused. Only the owner will be able to open the workspace.';
+  }
+
+  @override
+  String get leaveLimits => 'Monthly limits go down to the Free numbers.';
+
+  @override
+  String get leaveExport =>
+      'You can export everything at any time, on any plan.';
+
+  @override
+  String get leaveNoRefund =>
+      'Cancelling stops the next payment. It does not refund the time left.';
+
+  @override
+  String get leaveStay => 'Keep my plan';
+
+  @override
+  String get leaveWhy => 'Why are you leaving? (optional)';
+
+  @override
+  String get leavePrice => 'Too expensive';
+
+  @override
+  String get leaveRare => 'I do not use it enough';
+
+  @override
+  String get leaveMissing => 'Something is missing';
+
+  @override
+  String get leaveBroken => 'Something did not work';
+
+  @override
+  String get leaveMoving => 'I am moving to another tool';
+
+  @override
+  String get leaveWords => 'Anything else? (optional)';
+
+  @override
+  String leaveDone(String plan, String date) {
+    return 'Your plan is cancelled. You keep $plan until $date.';
+  }
+
+  @override
+  String get leaveDoneNow => 'Your plan has ended. You are on Free.';
+
+  @override
+  String get leaveFailed => 'Your plan was not cancelled. Try again.';
+
+  @override
+  String leaveStore(String store) {
+    return 'Your plan is billed by $store. The last step happens on the screen of $store.';
+  }
+
+  @override
+  String leaveGoStore(String store) {
+    return 'Continue to $store';
+  }
+
+  @override
+  String get leaveStill => 'Your plan is still active.';
+
+  @override
+  String get historyNone => 'No payments yet.';
+
+  @override
+  String get historyDetails => 'Billing details';
+
+  @override
+  String get historyReceipt => 'Receipt';
+
+  @override
+  String get historyNoReceipt => 'There is no receipt for this payment.';
+
+  @override
+  String get historyPaid => 'Paid';
+
+  @override
+  String get historyRefunded => 'Refunded';
+
+  @override
+  String get historyFailed => 'Failed';
+
+  @override
+  String historyFor(String plan, String period) {
+    return '$plan, $period';
+  }
+
+  @override
+  String historyStore(String store) {
+    return 'Your receipts are in your account with $store.';
+  }
+
+  @override
+  String historyStoreOpen(String store) {
+    return 'Open $store subscriptions';
+  }
+
+  @override
+  String get historyOther =>
+      'This plan was not bought in this app. Its receipts are sent by email.';
+
+  @override
+  String get historyClosed => 'Only the owner and admins can see payments.';
+
+  @override
+  String noticeTrialEnds(String date) {
+    return 'Your Pro trial ends on $date. Nothing will be charged.';
+  }
+
+  @override
+  String get noticeTrialOver =>
+      'Your trial has ended. You are on Free. Nothing was deleted.';
+
+  @override
+  String noticeRenews(String date) {
+    return 'Your plan renews on $date.';
+  }
+
+  @override
+  String noticeProblem(String date) {
+    return 'We could not take your payment. Update your payment method by $date.';
+  }
+
+  @override
+  String noticeBought(String plan) {
+    return 'This workspace is now on $plan.';
+  }
+
+  @override
+  String noticeEnded(String plan) {
+    return '$plan has ended. Nothing was deleted.';
+  }
 }

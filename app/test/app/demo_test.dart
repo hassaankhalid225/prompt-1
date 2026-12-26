@@ -240,7 +240,8 @@ void main() {
 
   test('only the server files can reach the network', () {
     final network = RegExp(
-      'HttpClient|package:http|dart:html|WebSocket|package:dio|package:supabase',
+      'HttpClient|package:http|dart:html|WebSocket|package:dio|package:supabase'
+      '|package:purchases_flutter',
     );
     const allowed = {
       'lib/features/auth/data/supabase_auth.dart',
@@ -249,6 +250,9 @@ void main() {
       'lib/core/sync/data/supabase_sync.dart',
       'lib/features/studio/data/supabase_ai.dart',
       'lib/features/automation/data/supabase_automation.dart',
+      'lib/features/billing/data/supabase_billing.dart',
+      // Asks nothing in the demo: it has no shop.
+      'lib/features/billing/data/stores.dart',
       'lib/features/calendar/data/supabase_booking.dart',
       'lib/features/mail/data/supabase_mail.dart',
       'lib/features/papers/data/supabase_papers.dart',

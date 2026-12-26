@@ -100,6 +100,14 @@ by hand, not by CI.
 1. Phase 6. Gate: "Paid access works on web and mobile in test mode". Modules: `docs/prd/`
    01 (plans, teams) and 06 (analytics, assistant, admin).
 
+   - 6a, plans and billing: done (migration 14, function `billing`, `lib/features/billing`,
+     `app/web/pay.html`). Checked in a browser on the local Supabase with test payments
+     (`supabase/e2e/plan.js`): leave without paying, buy, move up, wait for a lower plan, call it
+     off, cancel, resume. Paddle and RevenueCat are written from their documentation and tested
+     with messages of our own making; no real message, payment or store was ever used. The phone
+     store plays in tests only (`STORE_SIMULATED=true` for a build by hand).
+   - Next: 6b team, 6c analytics, 6d assistant, 6e admin.
+
 2. Phase 2, for reference:
    - Migration 1: accounts, workspaces, roles, trial, onboarding, goals, profile, history.
    - Migration 2: leads, notes, conflicts, `push_changes` and `pull_changes`.

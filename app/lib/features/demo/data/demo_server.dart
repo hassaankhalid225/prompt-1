@@ -13,6 +13,8 @@ import 'package:tapish/features/auth/domain/auth_service.dart';
 import 'package:tapish/features/auth/presentation/auth_controller.dart';
 import 'package:tapish/features/automation/data/automation.dart';
 import 'package:tapish/features/automation/data/memory_automation.dart';
+import 'package:tapish/features/billing/data/memory_billing.dart';
+import 'package:tapish/features/billing/data/my_billing.dart';
 import 'package:tapish/features/calendar/data/calendar.dart';
 import 'package:tapish/features/calendar/data/memory_booking.dart';
 import 'package:tapish/features/demo/data/demo_providers.dart';
@@ -233,6 +235,9 @@ class DemoServer {
     automationServerProvider.overrideWithValue(automation),
     bookingServerProvider.overrideWithValue(booking),
     papersServerProvider.overrideWithValue(papers),
+    billingServerProvider.overrideWithValue(
+      MemoryBilling(backend, rows, sells: false),
+    ),
     aiServerProvider.overrideWithValue(MemoryAi(backend, rows, checks: true)),
     openDatabaseProvider.overrideWithValue((_) => memoryDatabase()),
   ];

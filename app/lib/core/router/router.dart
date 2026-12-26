@@ -12,6 +12,10 @@ import 'package:tapish/features/auth/presentation/link_screens.dart';
 import 'package:tapish/features/automation/presentation/automation_editor.dart';
 import 'package:tapish/features/automation/presentation/automations_screen.dart';
 import 'package:tapish/features/automation/presentation/notices_screen.dart';
+import 'package:tapish/features/billing/presentation/billing_screen.dart';
+import 'package:tapish/features/billing/presentation/buy_plan.dart';
+import 'package:tapish/features/billing/presentation/plan_history.dart';
+import 'package:tapish/features/billing/presentation/plans_screen.dart';
 import 'package:tapish/features/calendar/presentation/booking_details.dart';
 import 'package:tapish/features/calendar/presentation/booking_hours.dart';
 import 'package:tapish/features/calendar/presentation/booking_settings.dart';
@@ -96,6 +100,10 @@ abstract final class Routes {
   static const appearance = '/settings/appearance';
   static const profile = '/settings/profile';
   static const workspace = '/settings/workspace';
+  static const billing = '/settings/billing';
+  static const plans = '/settings/billing/plans';
+  static const planHistory = '/settings/billing/history';
+  static const planReturn = '/settings/billing/return';
   static const data = '/settings/data';
   static const sync = '/settings/sync';
   static const scoring = '/settings/scoring';
@@ -648,6 +656,16 @@ final routerProvider = Provider<GoRouter>((ref) {
               _settings(Routes.scoring, const RulesScreen(), onExit: mayLeave),
               _settings(Routes.pipelineSettings, const PipelineSettings()),
               _settings(Routes.workspace, const WorkspaceScreen()),
+              _settings(Routes.billing, const BillingScreen()),
+              _plain(Routes.plans, (_) => const PlansScreen()),
+              _settings(Routes.planHistory, const PlanHistoryScreen()),
+              _settings(
+                Routes.planReturn,
+                null,
+                screenOf: (state) => PlanReturnScreen(
+                  left: state.uri.queryParameters.containsKey('left'),
+                ),
+              ),
               _settings(Routes.data, const DataScreen()),
             ],
           ),

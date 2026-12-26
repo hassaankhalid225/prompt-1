@@ -21,6 +21,8 @@ import 'package:tapish/core/sync/data/memory_sync.dart';
 import 'package:tapish/core/sync/domain/sync_server.dart';
 import 'package:tapish/features/auth/domain/auth_service.dart';
 import 'package:tapish/features/auth/presentation/auth_controller.dart';
+import 'package:tapish/features/billing/data/memory_billing.dart';
+import 'package:tapish/features/billing/data/my_billing.dart';
 import 'package:tapish/features/calendar/data/calendar.dart';
 import 'package:tapish/features/calendar/data/memory_booking.dart';
 import 'package:tapish/features/demo/data/demo_providers.dart';
@@ -66,6 +68,7 @@ Future<ProviderContainer> openApp(
   SyncServer? sync,
   AiServer? ai,
   MailServer? mail,
+  bool onWeb = true,
   QueryExecutor? database,
   QueryExecutor Function(String name)? databases,
   Future<String?> Function()? version,
@@ -89,6 +92,7 @@ Future<ProviderContainer> openApp(
     retry: (_, _) => null,
     overrides: [
       demoSwitchProvider.overrideWithValue(TestDemoSwitch()),
+      onWebProvider.overrideWithValue(onWeb),
       if (demo == null) preferencesProvider.overrideWithValue(preferences),
       ...?demo?.overrides(preferences),
       if (demo == null) ...[
@@ -105,6 +109,9 @@ Future<ProviderContainer> openApp(
               (memory is MemoryRows && sync == null
                   ? MemoryMail(backend, memory)
                   : null),
+        ),
+        billingServerProvider.overrideWithValue(
+          memory is MemoryRows ? MemoryBilling(backend, memory) : null,
         ),
         bookingServerProvider.overrideWithValue(
           memory is MemoryRows && sync == null

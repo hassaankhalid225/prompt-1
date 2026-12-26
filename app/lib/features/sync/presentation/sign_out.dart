@@ -7,6 +7,7 @@ import 'package:tapish/core/design/theme.dart';
 import 'package:tapish/core/network/online.dart';
 import 'package:tapish/core/router/router.dart';
 import 'package:tapish/features/auth/presentation/auth_controller.dart';
+import 'package:tapish/features/billing/data/my_billing.dart';
 import 'package:tapish/features/demo/data/demo_providers.dart';
 import 'package:tapish/features/sync/data/device_holder.dart';
 import 'package:tapish/features/sync/presentation/device.dart';
@@ -46,6 +47,7 @@ Future<void> clearAndSignOut(
   final auth = container.read(authServiceProvider);
   await container.read(deviceProvider)?.clear();
   if (account != null) await WorkspaceCopy(preferences, account.id).remove();
+  await preferences.remove(BillingNotifier.kept);
   await DeviceHolder(preferences).forget();
   await auth?.signOut(everywhere: everywhere);
 }

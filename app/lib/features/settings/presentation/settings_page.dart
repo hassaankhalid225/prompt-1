@@ -15,6 +15,7 @@ class SettingsPage extends StatelessWidget {
     this.text,
     this.backTo = Routes.settings,
     this.backLabel,
+    this.maxWidth = 560,
   });
 
   final String title;
@@ -27,6 +28,7 @@ class SettingsPage extends StatelessWidget {
 
   /// The words for the way back, where it is neither settings nor the profile.
   final String? backLabel;
+  final double maxWidth;
 
   @override
   Widget build(BuildContext context) {
@@ -48,7 +50,7 @@ class SettingsPage extends StatelessWidget {
         Align(
           alignment: AlignmentDirectional.topStart,
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 560),
+            constraints: BoxConstraints(maxWidth: maxWidth),
             child: Padding(
               padding: const EdgeInsets.all(TapishSpace.s4),
               child: Column(

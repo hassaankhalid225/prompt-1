@@ -1416,18 +1416,6 @@ abstract class Strings {
   /// **'Leads from a marketplace stay on that marketplace for messages and payment.'**
   String get originsMarketplace;
 
-  /// Account screen.
-  ///
-  /// In en, this message translates to:
-  /// **'{n, plural, =1{Pro trial. 1 day left.} other{Pro trial. {n} days left.}} No card on file and nothing will be charged.'**
-  String trialLeft(int n);
-
-  /// Account screen.
-  ///
-  /// In en, this message translates to:
-  /// **'Your trial has ended. You are on Free.'**
-  String get trialOver;
-
   /// Button: opens the first unfinished setup step.
   ///
   /// In en, this message translates to:
@@ -13817,6 +13805,984 @@ abstract class Strings {
   /// In en, this message translates to:
   /// **'An invoice is overdue'**
   String get startInvoiceOverdue;
+
+  /// Settings item and title
+  ///
+  /// In en, this message translates to:
+  /// **'Plan and billing'**
+  String get billing;
+
+  /// Name of a plan
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get planFree;
+
+  /// Name of a plan
+  ///
+  /// In en, this message translates to:
+  /// **'Pro'**
+  String get planPro;
+
+  /// Name of a plan
+  ///
+  /// In en, this message translates to:
+  /// **'Team'**
+  String get planTeam;
+
+  /// Heading of the plan card
+  ///
+  /// In en, this message translates to:
+  /// **'Pro trial'**
+  String get planTrialName;
+
+  /// Status of the trial
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 day left.} other{{n} days left.}} It ends on {date}. Then this workspace moves to Free by itself. There is no card on file and nothing will be charged.'**
+  String planTrial(int n, String date);
+
+  /// Status of the trial on its last day
+  ///
+  /// In en, this message translates to:
+  /// **'It ends today at {time}. Then this workspace moves to Free by itself. There is no card on file and nothing will be charged.'**
+  String planTrialToday(String time);
+
+  /// Status of the free plan
+  ///
+  /// In en, this message translates to:
+  /// **'No charge.'**
+  String get planFreeLine;
+
+  /// Status after the trial
+  ///
+  /// In en, this message translates to:
+  /// **'Your trial ended on {date}. You are on Free. Nothing was deleted.'**
+  String planTrialEnded(String date);
+
+  /// Status of a paid plan
+  ///
+  /// In en, this message translates to:
+  /// **'{period}. {price}. Renews on {date}.'**
+  String planPaid(String period, String price, String date);
+
+  /// Status of a paid plan for people who do not see prices
+  ///
+  /// In en, this message translates to:
+  /// **'{period}. Renews on {date}.'**
+  String planPaidPlain(String period, String date);
+
+  /// Status of a plan without an end
+  ///
+  /// In en, this message translates to:
+  /// **'Active.'**
+  String get planNoEnd;
+
+  /// Status of a cancelled plan
+  ///
+  /// In en, this message translates to:
+  /// **'Yours until {date}. It will not renew. After that this workspace moves to Free.'**
+  String planCancelled(String date);
+
+  /// A lower plan that waits
+  ///
+  /// In en, this message translates to:
+  /// **'Changes to {plan} on {date}.'**
+  String planWaits(String plan, String date);
+
+  /// Button that takes a waiting change back
+  ///
+  /// In en, this message translates to:
+  /// **'Keep {plan}'**
+  String planKeep(String plan);
+
+  /// Status after a failed payment
+  ///
+  /// In en, this message translates to:
+  /// **'We could not take the payment for your renewal. Update your payment method by {date} to keep {plan}.'**
+  String planProblem(String date, String plan);
+
+  /// Status of a plan from support
+  ///
+  /// In en, this message translates to:
+  /// **'Yours until {date}, given by Tapish support. Nothing is charged.'**
+  String planGiven(String date);
+
+  /// Who bills the plan
+  ///
+  /// In en, this message translates to:
+  /// **'Billed by {seller}'**
+  String planByWeb(String seller);
+
+  /// Who bills the plan when the name is not known
+  ///
+  /// In en, this message translates to:
+  /// **'Billed on the web'**
+  String get planByWebPlain;
+
+  /// Who bills the plan
+  ///
+  /// In en, this message translates to:
+  /// **'Billed through {store}'**
+  String planByStore(String store);
+
+  /// Name of a store inside a sentence
+  ///
+  /// In en, this message translates to:
+  /// **'the App Store'**
+  String get storeApple;
+
+  /// Name of a store inside a sentence
+  ///
+  /// In en, this message translates to:
+  /// **'Google Play'**
+  String get storeGoogle;
+
+  /// Billing period
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get planMonthly;
+
+  /// Billing period
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly'**
+  String get planYearly;
+
+  /// Price of a plan
+  ///
+  /// In en, this message translates to:
+  /// **'{price} a month'**
+  String planPriceMonth(String price);
+
+  /// Price of a plan
+  ///
+  /// In en, this message translates to:
+  /// **'{price} a year'**
+  String planPriceYear(String price);
+
+  /// Promise about the price
+  ///
+  /// In en, this message translates to:
+  /// **'Your price stays {price} for as long as you stay subscribed. We will not raise it.'**
+  String planPriceStays(String price);
+
+  /// About the reminder for yearly plans
+  ///
+  /// In en, this message translates to:
+  /// **'We will email {email} 7 days before your plan renews.'**
+  String planReminder(String email);
+
+  /// Heading
+  ///
+  /// In en, this message translates to:
+  /// **'Paused when your plan changed'**
+  String get planPausedTitle;
+
+  /// Under the paused things
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was deleted.'**
+  String get planPausedKept;
+
+  /// One paused thing
+  ///
+  /// In en, this message translates to:
+  /// **'Autopilot level: now Assisted'**
+  String get pausedLevel;
+
+  /// One paused thing
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 automation of your own} other{{n} automations of your own}}'**
+  String pausedAutomations(int n);
+
+  /// One paused thing
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 recurring invoice} other{{n} recurring invoices}}'**
+  String pausedSchedules(int n);
+
+  /// One paused thing
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 person} other{{n} people}}'**
+  String pausedPeople(int n);
+
+  /// Heading above the meters
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get planMonth;
+
+  /// Meter
+  ///
+  /// In en, this message translates to:
+  /// **'Proposals, contracts and invoices sent'**
+  String get meterPapers;
+
+  /// Meter
+  ///
+  /// In en, this message translates to:
+  /// **'AI proposal drafts'**
+  String get planDrafts;
+
+  /// Meter
+  ///
+  /// In en, this message translates to:
+  /// **'Assistant messages'**
+  String get meterMessages;
+
+  /// Meter
+  ///
+  /// In en, this message translates to:
+  /// **'AI lead readings'**
+  String get planReadings;
+
+  /// Meter
+  ///
+  /// In en, this message translates to:
+  /// **'Sequences running'**
+  String get meterSequences;
+
+  /// Meter
+  ///
+  /// In en, this message translates to:
+  /// **'People'**
+  String get meterPeople;
+
+  /// Under the meters
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly counts start again on {date}.'**
+  String meterAgain(String date);
+
+  /// Heading
+  ///
+  /// In en, this message translates to:
+  /// **'What is included'**
+  String get planIncluded;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'See plans'**
+  String get planSee;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to yearly'**
+  String get planToYear;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Update payment method'**
+  String get planPayMethod;
+
+  /// Button and title
+  ///
+  /// In en, this message translates to:
+  /// **'Billing history'**
+  String get planHistory;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel plan'**
+  String get planCancel;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Resume plan'**
+  String get planResume;
+
+  /// Short message
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan will renew on {date}.'**
+  String planResumed(String date);
+
+  /// Short message
+  ///
+  /// In en, this message translates to:
+  /// **'You keep {plan}.'**
+  String planKept(String plan);
+
+  /// Button that opens the store
+  ///
+  /// In en, this message translates to:
+  /// **'Manage in {store}'**
+  String planManageStore(String store);
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Restore purchases'**
+  String get planRestore;
+
+  /// Short message
+  ///
+  /// In en, this message translates to:
+  /// **'Your purchase is active here.'**
+  String get planRestored;
+
+  /// Short message
+  ///
+  /// In en, this message translates to:
+  /// **'This store account has no plan for this workspace.'**
+  String get planRestoredNone;
+
+  /// Line for others
+  ///
+  /// In en, this message translates to:
+  /// **'Only the owner and admins can change the plan.'**
+  String get planOnlyManagers;
+
+  /// Line on the web
+  ///
+  /// In en, this message translates to:
+  /// **'This plan is billed through {store}. Change or cancel it in the Tapish app on your phone, or in the subscription settings of {store}.'**
+  String planOtherStore(String store);
+
+  /// Line in a phone app
+  ///
+  /// In en, this message translates to:
+  /// **'This plan was not bought in this app, so it cannot be changed here.'**
+  String get planOtherApp;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'The payment service has no page for this right now.'**
+  String get planNoPage;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'That did not work. Nothing changed. Try again.'**
+  String get planFailed;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'We could not load your plan. Try again.'**
+  String get planLoadFailed;
+
+  /// Notice while payments are simulated
+  ///
+  /// In en, this message translates to:
+  /// **'Test mode: no real money moves.'**
+  String get planTestMode;
+
+  /// Title of the comparison
+  ///
+  /// In en, this message translates to:
+  /// **'Plans'**
+  String get plansTitle;
+
+  /// Beside Yearly
+  ///
+  /// In en, this message translates to:
+  /// **'Save {n}%'**
+  String plansSave(int n);
+
+  /// Mark on the current plan
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan'**
+  String get planYours;
+
+  /// Under a yearly price
+  ///
+  /// In en, this message translates to:
+  /// **'{price} a month, billed yearly'**
+  String planMonthOfYear(String price);
+
+  /// Promise
+  ///
+  /// In en, this message translates to:
+  /// **'One price in every country.'**
+  String get plansOnePrice;
+
+  /// About taxes
+  ///
+  /// In en, this message translates to:
+  /// **'Taxes such as VAT, GST or sales tax may be added at checkout, depending on your country.'**
+  String get plansTax;
+
+  /// Promise
+  ///
+  /// In en, this message translates to:
+  /// **'No card needed for the trial.'**
+  String get plansNoCard;
+
+  /// Promise
+  ///
+  /// In en, this message translates to:
+  /// **'Your price stays the same for as long as you stay subscribed.'**
+  String get plansStays;
+
+  /// Promise
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel in the app at any time. You keep your plan until the end of the period you paid for.'**
+  String get plansCancel;
+
+  /// Promise
+  ///
+  /// In en, this message translates to:
+  /// **'Your data is always yours to export, on every plan.'**
+  String get plansData;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Choose {plan}'**
+  String plansChoose(String plan);
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Move to Free'**
+  String get plansToFree;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'We could not load prices. Try again.'**
+  String get plansNoPrices;
+
+  /// Notice
+  ///
+  /// In en, this message translates to:
+  /// **'You are offline. Prices show when you are back online.'**
+  String get plansOffline;
+
+  /// Heading where nothing can be bought
+  ///
+  /// In en, this message translates to:
+  /// **'List prices in US dollars'**
+  String get plansList;
+
+  /// Under the plans
+  ///
+  /// In en, this message translates to:
+  /// **'On Free, Tapish prepares the work and you send it with one tap.'**
+  String get plansFreeLevel;
+
+  /// Row of the plans
+  ///
+  /// In en, this message translates to:
+  /// **'People'**
+  String get rowPeople;
+
+  /// Value of a row
+  ///
+  /// In en, this message translates to:
+  /// **'Up to 5'**
+  String get rowPeopleFive;
+
+  /// Row of the plans
+  ///
+  /// In en, this message translates to:
+  /// **'Leads, pipeline, clients and scoring'**
+  String get rowLeads;
+
+  /// Value of a row
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited'**
+  String get rowUnlimited;
+
+  /// Row of the plans
+  ///
+  /// In en, this message translates to:
+  /// **'Proposals, contracts and invoices sent per month'**
+  String get rowSent;
+
+  /// Value of a row
+  ///
+  /// In en, this message translates to:
+  /// **'3 in total'**
+  String get rowSentFree;
+
+  /// Row of the plans
+  ///
+  /// In en, this message translates to:
+  /// **'AI proposal drafts per month'**
+  String get rowDrafts;
+
+  /// Row of the plans
+  ///
+  /// In en, this message translates to:
+  /// **'Assistant messages per month'**
+  String get rowMessages;
+
+  /// Row of the plans
+  ///
+  /// In en, this message translates to:
+  /// **'AI readings of leads per month'**
+  String get rowReadings;
+
+  /// Value of a row for a team
+  ///
+  /// In en, this message translates to:
+  /// **'{n}, shared'**
+  String rowShared(String n);
+
+  /// Row of the plans
+  ///
+  /// In en, this message translates to:
+  /// **'Follow-up sequences running'**
+  String get rowSequences;
+
+  /// Row of the plans
+  ///
+  /// In en, this message translates to:
+  /// **'Automation level'**
+  String get rowLevel;
+
+  /// Value of a row
+  ///
+  /// In en, this message translates to:
+  /// **'Manual or Assisted'**
+  String get rowLevelFree;
+
+  /// Value of a row
+  ///
+  /// In en, this message translates to:
+  /// **'Manual, Assisted or Autopilot'**
+  String get rowLevelPaid;
+
+  /// Row of the plans
+  ///
+  /// In en, this message translates to:
+  /// **'Own automation rules'**
+  String get rowRules;
+
+  /// Row of the plans
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring invoices'**
+  String get rowSchedules;
+
+  /// Row of the plans
+  ///
+  /// In en, this message translates to:
+  /// **'Roles, assignment and team reports'**
+  String get rowTeam;
+
+  /// Row of the plans
+  ///
+  /// In en, this message translates to:
+  /// **'Export and account deletion'**
+  String get rowExport;
+
+  /// Value of a row
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get rowYes;
+
+  /// Value of a row
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get rowNo;
+
+  /// Title of the confirmation
+  ///
+  /// In en, this message translates to:
+  /// **'{plan}, {period}, for {workspace}'**
+  String buyTitle(String plan, String period, String workspace);
+
+  /// In the confirmation
+  ///
+  /// In en, this message translates to:
+  /// **'{price}. Renews on {date} until you cancel.'**
+  String buyPrice(String price, String date);
+
+  /// In the confirmation during the trial
+  ///
+  /// In en, this message translates to:
+  /// **'Your paid plan starts today. The {n, plural, =1{1 trial day} other{{n} trial days}} you have left are not added.'**
+  String buyTrial(int n);
+
+  /// In the confirmation of a higher plan
+  ///
+  /// In en, this message translates to:
+  /// **'Today you pay {amount}. This covers the time left in your current period. After that: {price}.'**
+  String buyToday(String amount, String price);
+
+  /// In the confirmation of a lower plan
+  ///
+  /// In en, this message translates to:
+  /// **'This change starts on {date}. Until then you keep {plan}. You pay nothing today.'**
+  String buyLater(String date, String plan);
+
+  /// Warning before a lower plan
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 person} other{{n} people}} will be paused when Team ends. Nothing of theirs is deleted.'**
+  String buyPeople(int n);
+
+  /// In the confirmation
+  ///
+  /// In en, this message translates to:
+  /// **'You will pay on a page run by our payment partner, {seller}. Tapish never sees your card number.'**
+  String buySeller(String seller);
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Continue to payment'**
+  String get buyGo;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Change plan'**
+  String get buyChange;
+
+  /// Short message
+  ///
+  /// In en, this message translates to:
+  /// **'You are on {plan}.'**
+  String buyChanged(String plan);
+
+  /// Short message
+  ///
+  /// In en, this message translates to:
+  /// **'You move to {plan} on {date}.'**
+  String buyChangedLater(String plan, String date);
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'This workspace already has a plan. Nothing was charged.'**
+  String get buyHasPlan;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'The payment did not go through. No money was taken. Try again, or use another way to pay.'**
+  String get buyFailed;
+
+  /// After a purchase in a store
+  ///
+  /// In en, this message translates to:
+  /// **'Your purchase is waiting for approval. Your plan will change when it is approved.'**
+  String get buyWaiting;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'This store account already pays for another workspace. One store account can pay for one workspace.'**
+  String get buyOther;
+
+  /// After paying
+  ///
+  /// In en, this message translates to:
+  /// **'You are on {plan}. Thank you.'**
+  String returnThanks(String plan);
+
+  /// After paying
+  ///
+  /// In en, this message translates to:
+  /// **'Some things were paused earlier. Turn them back on when you are ready.'**
+  String get returnPaused;
+
+  /// After paying
+  ///
+  /// In en, this message translates to:
+  /// **'Checking your payment…'**
+  String get returnChecking;
+
+  /// After paying
+  ///
+  /// In en, this message translates to:
+  /// **'Your payment is still being confirmed. This can take a few minutes. You can keep working. We will tell you here and by email.'**
+  String get returnSlow;
+
+  /// After leaving the payment page
+  ///
+  /// In en, this message translates to:
+  /// **'No payment was taken.'**
+  String get returnNone;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get returnDone;
+
+  /// Title
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel {plan}?'**
+  String leaveTitle(String plan);
+
+  /// First step
+  ///
+  /// In en, this message translates to:
+  /// **'You keep {plan} until {date}. You will not be charged again.'**
+  String leaveKeep(String plan, String date);
+
+  /// First step while a payment is open
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan ends now, because the new period has not been paid.'**
+  String get leaveNow;
+
+  /// First step
+  ///
+  /// In en, this message translates to:
+  /// **'On {date} this workspace moves to Free. Nothing is deleted.'**
+  String leaveFree(String date);
+
+  /// Heading
+  ///
+  /// In en, this message translates to:
+  /// **'What changes on that date'**
+  String get leaveWhat;
+
+  /// One change
+  ///
+  /// In en, this message translates to:
+  /// **'Autopilot goes back to Assisted. Tapish still prepares everything and you send it with one tap.'**
+  String get leaveLevel;
+
+  /// One change
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 automation of your own} other{{n} automations of your own}} will be paused.'**
+  String leaveAutomations(int n);
+
+  /// One change
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 recurring invoice} other{{n} recurring invoices}} will be paused.'**
+  String leaveSchedules(int n);
+
+  /// One change
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 person} other{{n} people}} will be paused. Only the owner will be able to open the workspace.'**
+  String leavePeople(int n);
+
+  /// One change
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly limits go down to the Free numbers.'**
+  String get leaveLimits;
+
+  /// First step
+  ///
+  /// In en, this message translates to:
+  /// **'You can export everything at any time, on any plan.'**
+  String get leaveExport;
+
+  /// First step for a yearly plan
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelling stops the next payment. It does not refund the time left.'**
+  String get leaveNoRefund;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Keep my plan'**
+  String get leaveStay;
+
+  /// Question
+  ///
+  /// In en, this message translates to:
+  /// **'Why are you leaving? (optional)'**
+  String get leaveWhy;
+
+  /// A reason
+  ///
+  /// In en, this message translates to:
+  /// **'Too expensive'**
+  String get leavePrice;
+
+  /// A reason
+  ///
+  /// In en, this message translates to:
+  /// **'I do not use it enough'**
+  String get leaveRare;
+
+  /// A reason
+  ///
+  /// In en, this message translates to:
+  /// **'Something is missing'**
+  String get leaveMissing;
+
+  /// A reason
+  ///
+  /// In en, this message translates to:
+  /// **'Something did not work'**
+  String get leaveBroken;
+
+  /// A reason
+  ///
+  /// In en, this message translates to:
+  /// **'I am moving to another tool'**
+  String get leaveMoving;
+
+  /// Text field
+  ///
+  /// In en, this message translates to:
+  /// **'Anything else? (optional)'**
+  String get leaveWords;
+
+  /// After cancelling
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan is cancelled. You keep {plan} until {date}.'**
+  String leaveDone(String plan, String date);
+
+  /// After cancelling
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan has ended. You are on Free.'**
+  String get leaveDoneNow;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan was not cancelled. Try again.'**
+  String get leaveFailed;
+
+  /// Second step for a store
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan is billed by {store}. The last step happens on the screen of {store}.'**
+  String leaveStore(String store);
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Continue to {store}'**
+  String leaveGoStore(String store);
+
+  /// After coming back from the store
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan is still active.'**
+  String get leaveStill;
+
+  /// Empty list
+  ///
+  /// In en, this message translates to:
+  /// **'No payments yet.'**
+  String get historyNone;
+
+  /// Button to the page of the payment service
+  ///
+  /// In en, this message translates to:
+  /// **'Billing details'**
+  String get historyDetails;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt'**
+  String get historyReceipt;
+
+  /// Short message
+  ///
+  /// In en, this message translates to:
+  /// **'There is no receipt for this payment.'**
+  String get historyNoReceipt;
+
+  /// State of a payment
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get historyPaid;
+
+  /// State of a payment
+  ///
+  /// In en, this message translates to:
+  /// **'Refunded'**
+  String get historyRefunded;
+
+  /// State of a payment
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get historyFailed;
+
+  /// What was paid for
+  ///
+  /// In en, this message translates to:
+  /// **'{plan}, {period}'**
+  String historyFor(String plan, String period);
+
+  /// In place of the list
+  ///
+  /// In en, this message translates to:
+  /// **'Your receipts are in your account with {store}.'**
+  String historyStore(String store);
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Open {store} subscriptions'**
+  String historyStoreOpen(String store);
+
+  /// In place of the list
+  ///
+  /// In en, this message translates to:
+  /// **'This plan was not bought in this app. Its receipts are sent by email.'**
+  String get historyOther;
+
+  /// In place of the list
+  ///
+  /// In en, this message translates to:
+  /// **'Only the owner and admins can see payments.'**
+  String get historyClosed;
+
+  /// Notice
+  ///
+  /// In en, this message translates to:
+  /// **'Your Pro trial ends on {date}. Nothing will be charged.'**
+  String noticeTrialEnds(String date);
+
+  /// Notice
+  ///
+  /// In en, this message translates to:
+  /// **'Your trial has ended. You are on Free. Nothing was deleted.'**
+  String get noticeTrialOver;
+
+  /// Notice
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan renews on {date}.'**
+  String noticeRenews(String date);
+
+  /// Notice
+  ///
+  /// In en, this message translates to:
+  /// **'We could not take your payment. Update your payment method by {date}.'**
+  String noticeProblem(String date);
+
+  /// Notice
+  ///
+  /// In en, this message translates to:
+  /// **'This workspace is now on {plan}.'**
+  String noticeBought(String plan);
+
+  /// Notice
+  ///
+  /// In en, this message translates to:
+  /// **'{plan} has ended. Nothing was deleted.'**
+  String noticeEnded(String plan);
 }
 
 class _StringsDelegate extends LocalizationsDelegate<Strings> {

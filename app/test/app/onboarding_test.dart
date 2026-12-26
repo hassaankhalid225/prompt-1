@@ -114,7 +114,7 @@ void main() {
     await tap(tester, find.text('More'));
     await tap(tester, find.text('Settings'));
     expect(now(app).origins, ['upwork', 'other', 'Local meetups']);
-    expect(find.textContaining('Pro trial. 21 days left.'), findsOne);
+    expect(find.text('Pro trial'), findsOne);
     expect(find.text('Finish setting up'), findsNothing);
 
     // Everything is on the server: another device sees the same.

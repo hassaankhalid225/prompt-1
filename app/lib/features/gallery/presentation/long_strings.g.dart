@@ -455,10 +455,6 @@ class LongStrings extends StringsEn {
   @override
   String get originsMarketplace => lengthen(super.originsMarketplace);
   @override
-  String trialLeft(int n) => lengthen(super.trialLeft(n));
-  @override
-  String get trialOver => lengthen(super.trialOver);
-  @override
   String get finishSetup => lengthen(super.finishSetup);
   @override
   String accountWindow(String screen) => lengthen(super.accountWindow(screen));
@@ -4691,4 +4687,345 @@ class LongStrings extends StringsEn {
   String get startInvoicePaid => lengthen(super.startInvoicePaid);
   @override
   String get startInvoiceOverdue => lengthen(super.startInvoiceOverdue);
+  @override
+  String get billing => lengthen(super.billing);
+  @override
+  String get planFree => lengthen(super.planFree);
+  @override
+  String get planPro => lengthen(super.planPro);
+  @override
+  String get planTeam => lengthen(super.planTeam);
+  @override
+  String get planTrialName => lengthen(super.planTrialName);
+  @override
+  String planTrial(int n, String date) => lengthen(super.planTrial(n, date));
+  @override
+  String planTrialToday(String time) => lengthen(super.planTrialToday(time));
+  @override
+  String get planFreeLine => lengthen(super.planFreeLine);
+  @override
+  String planTrialEnded(String date) => lengthen(super.planTrialEnded(date));
+  @override
+  String planPaid(String period, String price, String date) =>
+      lengthen(super.planPaid(period, price, date));
+  @override
+  String planPaidPlain(String period, String date) =>
+      lengthen(super.planPaidPlain(period, date));
+  @override
+  String get planNoEnd => lengthen(super.planNoEnd);
+  @override
+  String planCancelled(String date) => lengthen(super.planCancelled(date));
+  @override
+  String planWaits(String plan, String date) =>
+      lengthen(super.planWaits(plan, date));
+  @override
+  String planKeep(String plan) => lengthen(super.planKeep(plan));
+  @override
+  String planProblem(String date, String plan) =>
+      lengthen(super.planProblem(date, plan));
+  @override
+  String planGiven(String date) => lengthen(super.planGiven(date));
+  @override
+  String planByWeb(String seller) => lengthen(super.planByWeb(seller));
+  @override
+  String get planByWebPlain => lengthen(super.planByWebPlain);
+  @override
+  String planByStore(String store) => lengthen(super.planByStore(store));
+  @override
+  String get storeApple => lengthen(super.storeApple);
+  @override
+  String get storeGoogle => lengthen(super.storeGoogle);
+  @override
+  String get planMonthly => lengthen(super.planMonthly);
+  @override
+  String get planYearly => lengthen(super.planYearly);
+  @override
+  String planPriceMonth(String price) => lengthen(super.planPriceMonth(price));
+  @override
+  String planPriceYear(String price) => lengthen(super.planPriceYear(price));
+  @override
+  String planPriceStays(String price) => lengthen(super.planPriceStays(price));
+  @override
+  String planReminder(String email) => lengthen(super.planReminder(email));
+  @override
+  String get planPausedTitle => lengthen(super.planPausedTitle);
+  @override
+  String get planPausedKept => lengthen(super.planPausedKept);
+  @override
+  String get pausedLevel => lengthen(super.pausedLevel);
+  @override
+  String pausedAutomations(int n) => lengthen(super.pausedAutomations(n));
+  @override
+  String pausedSchedules(int n) => lengthen(super.pausedSchedules(n));
+  @override
+  String pausedPeople(int n) => lengthen(super.pausedPeople(n));
+  @override
+  String get planMonth => lengthen(super.planMonth);
+  @override
+  String get meterPapers => lengthen(super.meterPapers);
+  @override
+  String get planDrafts => lengthen(super.planDrafts);
+  @override
+  String get meterMessages => lengthen(super.meterMessages);
+  @override
+  String get planReadings => lengthen(super.planReadings);
+  @override
+  String get meterSequences => lengthen(super.meterSequences);
+  @override
+  String get meterPeople => lengthen(super.meterPeople);
+  @override
+  String meterAgain(String date) => lengthen(super.meterAgain(date));
+  @override
+  String get planIncluded => lengthen(super.planIncluded);
+  @override
+  String get planSee => lengthen(super.planSee);
+  @override
+  String get planToYear => lengthen(super.planToYear);
+  @override
+  String get planPayMethod => lengthen(super.planPayMethod);
+  @override
+  String get planHistory => lengthen(super.planHistory);
+  @override
+  String get planCancel => lengthen(super.planCancel);
+  @override
+  String get planResume => lengthen(super.planResume);
+  @override
+  String planResumed(String date) => lengthen(super.planResumed(date));
+  @override
+  String planKept(String plan) => lengthen(super.planKept(plan));
+  @override
+  String planManageStore(String store) =>
+      lengthen(super.planManageStore(store));
+  @override
+  String get planRestore => lengthen(super.planRestore);
+  @override
+  String get planRestored => lengthen(super.planRestored);
+  @override
+  String get planRestoredNone => lengthen(super.planRestoredNone);
+  @override
+  String get planOnlyManagers => lengthen(super.planOnlyManagers);
+  @override
+  String planOtherStore(String store) => lengthen(super.planOtherStore(store));
+  @override
+  String get planOtherApp => lengthen(super.planOtherApp);
+  @override
+  String get planNoPage => lengthen(super.planNoPage);
+  @override
+  String get planFailed => lengthen(super.planFailed);
+  @override
+  String get planLoadFailed => lengthen(super.planLoadFailed);
+  @override
+  String get planTestMode => lengthen(super.planTestMode);
+  @override
+  String get plansTitle => lengthen(super.plansTitle);
+  @override
+  String plansSave(int n) => lengthen(super.plansSave(n));
+  @override
+  String get planYours => lengthen(super.planYours);
+  @override
+  String planMonthOfYear(String price) =>
+      lengthen(super.planMonthOfYear(price));
+  @override
+  String get plansOnePrice => lengthen(super.plansOnePrice);
+  @override
+  String get plansTax => lengthen(super.plansTax);
+  @override
+  String get plansNoCard => lengthen(super.plansNoCard);
+  @override
+  String get plansStays => lengthen(super.plansStays);
+  @override
+  String get plansCancel => lengthen(super.plansCancel);
+  @override
+  String get plansData => lengthen(super.plansData);
+  @override
+  String plansChoose(String plan) => lengthen(super.plansChoose(plan));
+  @override
+  String get plansToFree => lengthen(super.plansToFree);
+  @override
+  String get plansNoPrices => lengthen(super.plansNoPrices);
+  @override
+  String get plansOffline => lengthen(super.plansOffline);
+  @override
+  String get plansList => lengthen(super.plansList);
+  @override
+  String get plansFreeLevel => lengthen(super.plansFreeLevel);
+  @override
+  String get rowPeople => lengthen(super.rowPeople);
+  @override
+  String get rowPeopleFive => lengthen(super.rowPeopleFive);
+  @override
+  String get rowLeads => lengthen(super.rowLeads);
+  @override
+  String get rowUnlimited => lengthen(super.rowUnlimited);
+  @override
+  String get rowSent => lengthen(super.rowSent);
+  @override
+  String get rowSentFree => lengthen(super.rowSentFree);
+  @override
+  String get rowDrafts => lengthen(super.rowDrafts);
+  @override
+  String get rowMessages => lengthen(super.rowMessages);
+  @override
+  String get rowReadings => lengthen(super.rowReadings);
+  @override
+  String rowShared(String n) => lengthen(super.rowShared(n));
+  @override
+  String get rowSequences => lengthen(super.rowSequences);
+  @override
+  String get rowLevel => lengthen(super.rowLevel);
+  @override
+  String get rowLevelFree => lengthen(super.rowLevelFree);
+  @override
+  String get rowLevelPaid => lengthen(super.rowLevelPaid);
+  @override
+  String get rowRules => lengthen(super.rowRules);
+  @override
+  String get rowSchedules => lengthen(super.rowSchedules);
+  @override
+  String get rowTeam => lengthen(super.rowTeam);
+  @override
+  String get rowExport => lengthen(super.rowExport);
+  @override
+  String get rowYes => lengthen(super.rowYes);
+  @override
+  String get rowNo => lengthen(super.rowNo);
+  @override
+  String buyTitle(String plan, String period, String workspace) =>
+      lengthen(super.buyTitle(plan, period, workspace));
+  @override
+  String buyPrice(String price, String date) =>
+      lengthen(super.buyPrice(price, date));
+  @override
+  String buyTrial(int n) => lengthen(super.buyTrial(n));
+  @override
+  String buyToday(String amount, String price) =>
+      lengthen(super.buyToday(amount, price));
+  @override
+  String buyLater(String date, String plan) =>
+      lengthen(super.buyLater(date, plan));
+  @override
+  String buyPeople(int n) => lengthen(super.buyPeople(n));
+  @override
+  String buySeller(String seller) => lengthen(super.buySeller(seller));
+  @override
+  String get buyGo => lengthen(super.buyGo);
+  @override
+  String get buyChange => lengthen(super.buyChange);
+  @override
+  String buyChanged(String plan) => lengthen(super.buyChanged(plan));
+  @override
+  String buyChangedLater(String plan, String date) =>
+      lengthen(super.buyChangedLater(plan, date));
+  @override
+  String get buyHasPlan => lengthen(super.buyHasPlan);
+  @override
+  String get buyFailed => lengthen(super.buyFailed);
+  @override
+  String get buyWaiting => lengthen(super.buyWaiting);
+  @override
+  String get buyOther => lengthen(super.buyOther);
+  @override
+  String returnThanks(String plan) => lengthen(super.returnThanks(plan));
+  @override
+  String get returnPaused => lengthen(super.returnPaused);
+  @override
+  String get returnChecking => lengthen(super.returnChecking);
+  @override
+  String get returnSlow => lengthen(super.returnSlow);
+  @override
+  String get returnNone => lengthen(super.returnNone);
+  @override
+  String get returnDone => lengthen(super.returnDone);
+  @override
+  String leaveTitle(String plan) => lengthen(super.leaveTitle(plan));
+  @override
+  String leaveKeep(String plan, String date) =>
+      lengthen(super.leaveKeep(plan, date));
+  @override
+  String get leaveNow => lengthen(super.leaveNow);
+  @override
+  String leaveFree(String date) => lengthen(super.leaveFree(date));
+  @override
+  String get leaveWhat => lengthen(super.leaveWhat);
+  @override
+  String get leaveLevel => lengthen(super.leaveLevel);
+  @override
+  String leaveAutomations(int n) => lengthen(super.leaveAutomations(n));
+  @override
+  String leaveSchedules(int n) => lengthen(super.leaveSchedules(n));
+  @override
+  String leavePeople(int n) => lengthen(super.leavePeople(n));
+  @override
+  String get leaveLimits => lengthen(super.leaveLimits);
+  @override
+  String get leaveExport => lengthen(super.leaveExport);
+  @override
+  String get leaveNoRefund => lengthen(super.leaveNoRefund);
+  @override
+  String get leaveStay => lengthen(super.leaveStay);
+  @override
+  String get leaveWhy => lengthen(super.leaveWhy);
+  @override
+  String get leavePrice => lengthen(super.leavePrice);
+  @override
+  String get leaveRare => lengthen(super.leaveRare);
+  @override
+  String get leaveMissing => lengthen(super.leaveMissing);
+  @override
+  String get leaveBroken => lengthen(super.leaveBroken);
+  @override
+  String get leaveMoving => lengthen(super.leaveMoving);
+  @override
+  String get leaveWords => lengthen(super.leaveWords);
+  @override
+  String leaveDone(String plan, String date) =>
+      lengthen(super.leaveDone(plan, date));
+  @override
+  String get leaveDoneNow => lengthen(super.leaveDoneNow);
+  @override
+  String get leaveFailed => lengthen(super.leaveFailed);
+  @override
+  String leaveStore(String store) => lengthen(super.leaveStore(store));
+  @override
+  String leaveGoStore(String store) => lengthen(super.leaveGoStore(store));
+  @override
+  String get leaveStill => lengthen(super.leaveStill);
+  @override
+  String get historyNone => lengthen(super.historyNone);
+  @override
+  String get historyDetails => lengthen(super.historyDetails);
+  @override
+  String get historyReceipt => lengthen(super.historyReceipt);
+  @override
+  String get historyNoReceipt => lengthen(super.historyNoReceipt);
+  @override
+  String get historyPaid => lengthen(super.historyPaid);
+  @override
+  String get historyRefunded => lengthen(super.historyRefunded);
+  @override
+  String get historyFailed => lengthen(super.historyFailed);
+  @override
+  String historyFor(String plan, String period) =>
+      lengthen(super.historyFor(plan, period));
+  @override
+  String historyStore(String store) => lengthen(super.historyStore(store));
+  @override
+  String historyStoreOpen(String store) =>
+      lengthen(super.historyStoreOpen(store));
+  @override
+  String get historyOther => lengthen(super.historyOther);
+  @override
+  String get historyClosed => lengthen(super.historyClosed);
+  @override
+  String noticeTrialEnds(String date) => lengthen(super.noticeTrialEnds(date));
+  @override
+  String get noticeTrialOver => lengthen(super.noticeTrialOver);
+  @override
+  String noticeRenews(String date) => lengthen(super.noticeRenews(date));
+  @override
+  String noticeProblem(String date) => lengthen(super.noticeProblem(date));
+  @override
+  String noticeBought(String plan) => lengthen(super.noticeBought(plan));
+  @override
+  String noticeEnded(String plan) => lengthen(super.noticeEnded(plan));
 }

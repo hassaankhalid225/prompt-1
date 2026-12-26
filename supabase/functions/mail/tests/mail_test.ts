@@ -126,7 +126,7 @@ Deno.test("Resend gets the key against sending twice", async () => {
 });
 
 Deno.test("only the scheduler starts the sending", async () => {
-  const { call } = recorder({ mail_work: [], booking_mail_work: [], paper_code_work: [] });
+  const { call } = recorder({ mail_work: [], letter_work: [], booking_mail_work: [], paper_code_work: [] });
   assertEquals((await answer(post("mail", "{}"), call, new NoSender(), settings)).status, 401);
   assertEquals(
     (await answer(post("mail", "{}", { "x-worker-secret": "x" }), call, new NoSender(), settings)).status,

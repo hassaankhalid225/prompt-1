@@ -77,6 +77,8 @@ class NoticesScreen extends ConsumerWidget {
       context.go(
         paper != null && const {'document', 'paid'}.contains(notice.kind)
             ? Routes.paper(paper)
+            : notice.kind == 'plan'
+            ? Routes.billing
             : notice.kind == 'approval'
             ? Routes.today
             : notice.leadId != null
@@ -127,13 +129,13 @@ class NoticesScreen extends ConsumerWidget {
                     children: [
                       for (final n in all.take(100))
                         MenuRow(
-                          label: noticeWords(s, n),
+                          label: noticeWords(s, f, n),
                           icon: switch (n.kind) {
                             'replied' || 'bounced' => TapishIcons.mail,
                             'booked' => TapishIcons.calendar,
                             'approval' => TapishIcons.check,
                             'document' => TapishIcons.contracts,
-                            'paid' => TapishIcons.money,
+                            'paid' || 'plan' => TapishIcons.money,
                             'automation' => TapishIcons.automations,
                             _ => TapishIcons.bell,
                           },

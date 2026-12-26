@@ -1,7 +1,10 @@
 import 'package:tapish/core/design/components/lead_parts.dart';
 import 'package:tapish/core/design/components/status.dart';
 import 'package:tapish/core/design/theme.dart';
+import 'package:tapish/core/format/formats.dart';
 import 'package:tapish/features/automation/domain/automation.dart';
+import 'package:tapish/features/billing/domain/billing.dart';
+import 'package:tapish/features/billing/presentation/billing_words.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
 
 String stageWord(Strings s, Object? stage) =>
@@ -99,10 +102,33 @@ String doneWords(Strings s, Done done) {
   };
 }
 
-String noticeWords(Strings s, Notice notice) => switch (notice.kind) {
-  'replied' => s.noticeReplied(notice.words),
-  'approval' => s.noticeApproval(notice.words),
-  'bounced' => s.noticeBounced(notice.words),
-  'automation' => s.noticeAutomation(notice.words),
-  _ => notice.words,
-};
+/// Notices about the plan say what happened and when, or which plan.
+String _planNotice(Strings s, Formats f, String words) {
+  final at = words.indexOf(':');
+  if (at < 0) return words;
+  final about = words.substring(at + 1);
+  final day = switch (DateTime.tryParse(about)) {
+    final time? => f.day(time.toLocal()),
+    _ => about,
+  };
+  final plan = planWord(s, PlanName.parse(about) ?? PlanName.pro);
+  return switch (words.substring(0, at)) {
+    'trialEnds' => s.noticeTrialEnds(day),
+    'trialOver' => s.noticeTrialOver,
+    'renews' => s.noticeRenews(day),
+    'problem' => s.noticeProblem(day),
+    'bought' => s.noticeBought(plan),
+    'ended' => s.noticeEnded(plan),
+    _ => words,
+  };
+}
+
+String noticeWords(Strings s, Formats f, Notice notice) =>
+    switch (notice.kind) {
+      'plan' => _planNotice(s, f, notice.words),
+      'replied' => s.noticeReplied(notice.words),
+      'approval' => s.noticeApproval(notice.words),
+      'bounced' => s.noticeBounced(notice.words),
+      'automation' => s.noticeAutomation(notice.words),
+      _ => notice.words,
+    };

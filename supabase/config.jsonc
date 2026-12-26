@@ -17,7 +17,7 @@
   "storage": { "enabled": true, "file_size_limit": "10MiB" },
   "analytics": { "enabled": false },
   // The sign-in is checked by the database, which gets the token of the person.
-  "functions": { "ai": { "verify_jwt": false }, "mail": { "verify_jwt": false }, "papers": { "verify_jwt": false } },
+  "functions": { "ai": { "verify_jwt": false }, "mail": { "verify_jwt": false }, "papers": { "verify_jwt": false }, "billing": { "verify_jwt": false } },
   "auth": {
     "enabled": true,
     "site_url": "http://localhost:8123",

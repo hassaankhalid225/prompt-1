@@ -1,5 +1,6 @@
 import { compose, type Places, type Work } from "./compose.ts";
 import { type BookingWork, composeBooking } from "./booking.ts";
+import { composeLetter, type LetterWork } from "./letters.ts";
 import { type CodeWork, composeCode, type GetPaper } from "./papers.ts";
 import type { MailSender } from "./sender.ts";
 import { isFromResend, isFromWorker, same } from "./signature.ts";
@@ -87,6 +88,22 @@ export async function sendCodes(call: Call, sender: MailSender, places: Places):
       problem = error instanceof Error ? error.message : "error";
     }
     await call("paper_code_done", { code: item.id, problem });
+  }
+  return sent;
+}
+
+/** What Tapish itself writes: about the plan and the team. */
+export async function sendLetters(call: Call, sender: MailSender, places: Places): Promise<number> {
+  let sent = 0;
+  for (const item of await call("letter_work", { most: 20 }) as LetterWork[]) {
+    let problem: string | null = null;
+    try {
+      await sender.send(composeLetter(item, places));
+      sent++;
+    } catch (error) {
+      problem = error instanceof Error ? error.message : "error";
+    }
+    await call("letter_done", { letter: item.id, problem, simulated: sender.simulated });
   }
   return sent;
 }
@@ -196,7 +213,8 @@ export async function answer(
       // Somebody waits for a code, so these go first.
       const codes = await sendCodes(call, sender, settings.places);
       const sent = await sendDue(call, sender, settings.places, settings.getPaper);
-      return json({ sent: codes + sent + await sendBookings(call, sender, settings.places) });
+      const letters = await sendLetters(call, sender, settings.places);
+      return json({ sent: codes + letters + sent + await sendBookings(call, sender, settings.places) });
     }
   }
   return json({ error: "path" }, 404);

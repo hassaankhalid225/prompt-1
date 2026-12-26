@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -159,7 +161,14 @@ class AiSettings extends ConsumerWidget {
                 (s.meterDrafts, 'drafts'),
                 (s.meterReadings, 'readings'),
               ])
-                _Meter(name, ai.used[kind] ?? 0, ai.limits[kind] ?? 0),
+                TapishMeter(
+                  name,
+                  s.usedOf(
+                    f.integer(ai.used[kind] ?? 0),
+                    f.integer(ai.limits[kind] ?? 0),
+                  ),
+                  (ai.used[kind] ?? 0) / math.max(1, ai.limits[kind] ?? 0),
+                ),
           ],
         ),
         list(s.aiSent, [
@@ -176,56 +185,6 @@ class AiSettings extends ConsumerWidget {
         Text(s.aiMissed, style: TapishType.bodySm.copyWith(color: c.ink2)),
         Text(s.aiMaker, style: TapishType.bodySm.copyWith(color: c.ink2)),
       ],
-    );
-  }
-}
-
-class _Meter extends StatelessWidget {
-  const _Meter(this.name, this.used, this.most);
-
-  final String name;
-  final int used;
-  final int most;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.colors;
-    final f = Formats.of(context);
-    final share = most == 0 ? 0.0 : (used / most).clamp(0.0, 1.0);
-    return MergeSemantics(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: TapishSpace.s1h,
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  name,
-                  style: TapishType.body.copyWith(color: c.ink),
-                ),
-              ),
-              Text(
-                Strings.of(context).usedOf(f.integer(used), f.integer(most)),
-                style: TapishType.label.copyWith(color: c.ink2),
-              ),
-            ],
-          ),
-          Container(
-            height: TapishSpace.s1h,
-            alignment: AlignmentDirectional.centerStart,
-            decoration: BoxDecoration(
-              color: c.bg2,
-              border: Border.all(color: c.rule),
-              borderRadius: BorderRadius.circular(TapishRadius.xs),
-            ),
-            child: FractionallySizedBox(
-              widthFactor: share,
-              child: ColoredBox(color: c.ink),
-            ),
-          ),
-        ],
-      ),
     );
   }
 }

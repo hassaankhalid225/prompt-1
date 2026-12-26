@@ -502,3 +502,55 @@ class MenuRow extends StatelessWidget {
     );
   }
 }
+
+/// How much of a limit is used.
+class TapishMeter extends StatelessWidget {
+  const TapishMeter(this.name, this.value, this.share, {super.key});
+
+  final String name;
+
+  /// The amounts in words.
+  final String value;
+
+  /// From 0 to 1; more is shown as full.
+  final double share;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return MergeSemantics(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: TapishSpace.s1h,
+        children: [
+          Row(
+            spacing: TapishSpace.s2,
+            children: [
+              Expanded(
+                child: Text(
+                  name,
+                  style: TapishType.body.copyWith(color: c.ink),
+                ),
+              ),
+              Text(value, style: TapishType.label.copyWith(color: c.ink2)),
+            ],
+          ),
+          Container(
+            height: TapishSpace.s1h,
+            alignment: AlignmentDirectional.centerStart,
+            decoration: BoxDecoration(
+              color: c.bg2,
+              border: Border.all(color: c.rule),
+              borderRadius: BorderRadius.circular(TapishRadius.xs),
+            ),
+            child: FractionallySizedBox(
+              widthFactor: share.clamp(0, 1),
+              heightFactor: 1,
+              child: ColoredBox(color: c.ink),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
