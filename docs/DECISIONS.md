@@ -222,3 +222,12 @@ One line per decision, newest at the bottom. Format: date, decision, reason.
 | 216 | 2026-12-26 | New leads go to nobody, to one person, or round the team (Team plan) | Closes decision 178 |
 | 217 | 2026-12-26 | In the demo the ways can be built and tried, and a line says that nothing arrives from outside | The demo makes no network request |
 | 218 | 2026-12-26 | Not built: a test entry button on a form, a notification address outside the team, columns for lead type and upper budget in a spreadsheet | A visitor's view and the preview already show the form; the rest was asked for by nobody |
+| 219 | 2026-12-26 | Suggestions from job boards need a connection and are not kept on the device | They change every hour, and only a saved lead is the user's own record |
+| 220 | 2026-12-26 | Himalayas is asked for contract and temporary work only, Jobicy for its 1,000 newest listings an hour | Its other listings are jobs, not projects, and one request for each 20 of them would be needless load |
+| 221 | 2026-12-26 | A search has one score line: above it to the inbox, below it to Suggestions | A second line for hiding and a third for drafts would need explaining |
+| 222 | 2026-12-26 | A saved search is stored with a button, and "Run now" starts it on the server | A half-typed search must not run; the preview already shows what it finds |
+| 223 | 2026-12-26 | Only pay by the hour counts as a budget in the score; other pay is shown as the board wrote it | A yearly wage compared with a project rate would be a wrong number |
+| 224 | 2026-12-26 | The score of a suggestion is worked out on the device when it is shown, with the rules of now; the server's score decides where a match goes | The number and its reasons always agree |
+| 225 | 2026-12-26 | When a board closes a listing its text is removed from the lead, and the user's own notes stay | The terms of the boards ask for it |
+| 226 | 2026-12-26 | The demo has one made-up board and six made-up listings | The demo makes no request, and no real company is shown in it |
+| 227 | 2026-12-26 | Enter keeps the browser's line open in fields that take one word after another | Opening it anew lost the next word when a screen reader was on |

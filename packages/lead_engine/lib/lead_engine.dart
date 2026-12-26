@@ -5,6 +5,7 @@ library;
 
 export 'src/duplicates.dart';
 export 'src/facts.dart';
+export 'src/listings.dart';
 export 'src/marketplaces.dart';
 export 'src/reader.dart';
 export 'src/rules.dart';

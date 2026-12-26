@@ -174,6 +174,7 @@ class FactChipsState extends ConsumerState<FactChips> implements Saves {
               ? widget.emptyHint ?? widget.help
               : widget.help,
           textInputAction: TextInputAction.done,
+          keepsFocus: true,
           onSubmitted: (_) async {
             await commit();
             _focus.requestFocus();

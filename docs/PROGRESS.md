@@ -197,7 +197,14 @@ Open: choose a daily exchange-rate feed in Phase 3 (a fixed table is used until 
   218). `supabase/e2e/arrive.js` passed on the local Supabase. The email went straight into the
   database there: the Cloudflare worker, real email and Turnstile have never run against the real
   services. The notice under a form gets its link when the legal pages exist (Phase 8).
-- 7b job boards; 7c public API, keys, outgoing webhooks; 7d notifications (email, push, quiet hours,
+- 7b, job boards: done 2026-12-26. Saved searches over Jobicy, Himalayas and Remote OK, suggestions
+  with a score, strong matches as leads, closed listings (decisions 219 to 227).
+  `supabase/e2e/boards.js` passed on the local Supabase with made-up listings; a search over the
+  real listings of that day (1,300 of three boards) worked too. Not run: the hourly timer against
+  the real boards on a hosted project.
+- Found on the way and repaired: with a screen reader on, the second word typed into a list of words
+  was lost in a browser.
+- 7c public API, keys, outgoing webhooks; 7d notifications (email, push, quiet hours,
   weekly summary by email, Slack and Telegram); 7e calendars, sharing into the app, WhatsApp; 7f
   search everywhere, commands and shortcuts, two-step sign-in, change of email, devices; 7g help
   articles, accessibility, performance, security. Then the gate.

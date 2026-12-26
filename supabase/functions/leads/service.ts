@@ -14,6 +14,8 @@ export interface Settings {
   check?: SpamCheck;
   read: (work: Record<string, unknown>) => Read;
   site: string;
+  /** Asks the job boards and runs the saved searches. */
+  boards?: () => Promise<{ boards: number; searches: number }>;
 }
 
 /** Whether a person filled in the form. "none": nobody could say. */
@@ -177,10 +179,15 @@ export async function answer(
     return json(result);
   }
 
-  if (what === undefined && request.method === "POST") {
+  if ((what === undefined || what === "boards") && request.method === "POST") {
     const secret = request.headers.get("x-worker-secret");
     if (!settings.workerSecret || !secret || !same(secret, settings.workerSecret)) {
       return json({ error: "secret" }, 401);
+    }
+    if (what === "boards") {
+      const result = await settings.boards?.() ?? { boards: 0, searches: 0 };
+      soon();
+      return json(result);
     }
     return json({ read: await readAll(call, settings.read) });
   }

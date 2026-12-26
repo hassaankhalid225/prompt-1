@@ -28,6 +28,9 @@ import 'package:tapish/features/auth/domain/auth_service.dart';
 import 'package:tapish/features/auth/presentation/auth_controller.dart';
 import 'package:tapish/features/billing/data/memory_billing.dart';
 import 'package:tapish/features/billing/data/my_billing.dart';
+import 'package:tapish/features/boards/data/memory_boards.dart';
+import 'package:tapish/features/boards/data/my_boards.dart';
+import 'package:tapish/features/boards/domain/boards.dart';
 import 'package:tapish/features/calendar/data/calendar.dart';
 import 'package:tapish/features/calendar/data/memory_booking.dart';
 import 'package:tapish/features/demo/data/demo_providers.dart';
@@ -79,6 +82,7 @@ Future<ProviderContainer> openApp(
   MemoryTeam? team,
   MemorySupport? support,
   WaysServer? ways,
+  BoardsServer? boards,
   Future<PickedFile?> Function()? pickSheet,
   AiServer? ai,
   AssistantServer? assistant,
@@ -142,6 +146,10 @@ Future<ProviderContainer> openApp(
         ),
         waysServerProvider.overrideWithValue(
           ways ?? (memory is MemoryRows ? MemoryWays(backend, memory) : null),
+        ),
+        boardsServerProvider.overrideWithValue(
+          boards ??
+              (memory is MemoryRows ? MemoryBoards(backend, memory) : null),
         ),
         supportServerProvider.overrideWithValue(
           support ?? (memory is MemoryRows ? MemorySupport(memory) : null),

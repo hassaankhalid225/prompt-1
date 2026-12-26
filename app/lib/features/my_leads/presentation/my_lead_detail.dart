@@ -16,6 +16,7 @@ import 'package:tapish/core/format/regions.g.dart';
 import 'package:tapish/core/format/web_address.dart';
 import 'package:tapish/core/platform/open_link.dart';
 import 'package:tapish/core/router/router.dart';
+import 'package:tapish/features/boards/presentation/board_words.dart';
 import 'package:tapish/features/crm/data/crm.dart';
 import 'package:tapish/features/crm/domain/client.dart';
 import 'package:tapish/features/crm/domain/pipeline.dart';
@@ -267,6 +268,27 @@ class MyLeadDetail extends ConsumerWidget {
                           icon: TapishIcons.lock,
                           title: s.marketplaceTitle,
                           text: s.marketplaceText(name),
+                        ),
+                        const SizedBox(height: TapishSpace.s5),
+                      ],
+                      if (lead.source == LeadSource.jobBoard) ...[
+                        TapishBanner(
+                          icon: TapishIcons.search,
+                          title: lead.listingClosed
+                              ? s.listingClosed
+                              : s.listingFrom(lead.via ?? ''),
+                          text: lead.listingClosed
+                              ? s.listingClosedText(lead.via ?? '')
+                              : null,
+                          action: lead.link == null
+                              ? null
+                              : TapishButton(
+                                  label: s.listingOpen,
+                                  icon: TapishIcons.external,
+                                  kind: ButtonKind.secondary,
+                                  onPressed: () =>
+                                      openListing(context, ref, lead.link!),
+                                ),
                         ),
                         const SizedBox(height: TapishSpace.s5),
                       ],

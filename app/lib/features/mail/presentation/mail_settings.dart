@@ -353,6 +353,7 @@ class _BlockDialogState extends State<_BlockDialog> {
         error: _bad ? s.errNoAddress : null,
         inputFormatters: [LengthLimitingTextInputFormatter(254)],
         onChanged: (_) => setState(() => _bad = false),
+        keepsFocus: true,
         onSubmitted: (_) => _add(),
       ),
     );

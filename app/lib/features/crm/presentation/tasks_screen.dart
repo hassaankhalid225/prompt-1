@@ -121,6 +121,7 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
                     enabled: changes != null,
                     textInputAction: TextInputAction.done,
                     inputFormatters: [LengthLimitingTextInputFormatter(200)],
+                    keepsFocus: true,
                     onSubmitted: (_) => _add(changes!),
                   ),
                   const SizedBox(height: TapishSpace.s2),

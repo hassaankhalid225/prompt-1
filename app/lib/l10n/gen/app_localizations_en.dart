@@ -12939,4 +12939,338 @@ class StringsEn extends Strings {
   String moveDown(String item) {
     return 'Move “$item” down';
   }
+
+  @override
+  String get boards => 'Job boards';
+
+  @override
+  String get boardsLine => 'Saved searches bring in matching public listings';
+
+  @override
+  String get boardsText =>
+      'Public listings from boards whose terms allow it. Tapish never applies for you.';
+
+  @override
+  String boardLine(String board) {
+    return 'Listings are shown with a credit and a link to $board.';
+  }
+
+  @override
+  String get boardSource => 'Tapish checks each board once an hour.';
+
+  @override
+  String get boardNoneOn => 'Switch on at least one board to search it.';
+
+  @override
+  String get boardsOff => 'This page is not available.';
+
+  @override
+  String get boardsDemo =>
+      'Sample board and sample listings. The demo asks no real board.';
+
+  @override
+  String get searchesTitle => 'Saved searches';
+
+  @override
+  String get searchNew => 'New search';
+
+  @override
+  String get searchEdit => 'Saved search';
+
+  @override
+  String get searchesNone =>
+      'No saved search yet. A search looks for listings that match your keywords, as often as you choose.';
+
+  @override
+  String get searchFirst =>
+      'Saved searches bring in public listings that match your skills. Strong matches go to your inbox. The rest wait here.';
+
+  @override
+  String get searchAskOwner => 'Ask an owner or admin to set up a search.';
+
+  @override
+  String searchDefault(int n) {
+    return 'Search $n';
+  }
+
+  @override
+  String searchToday(int n) {
+    return 'Added to your inbox by searches today: $n of 30.';
+  }
+
+  @override
+  String get searchHourly => 'Every hour';
+
+  @override
+  String searchDaily(String time) {
+    return 'Every day at $time';
+  }
+
+  @override
+  String searchWeekly(String day, String time) {
+    return 'Every week on $day at $time';
+  }
+
+  @override
+  String searchInbox(int n) {
+    return 'Inbox at $n or more, the rest suggested';
+  }
+
+  @override
+  String get searchOnlySuggest => 'Suggestions only';
+
+  @override
+  String get searchOn => 'On';
+
+  @override
+  String get searchPaused => 'Paused';
+
+  @override
+  String searchLast(String time, int added, int n) {
+    return 'Last run: $time. $added added to your inbox, $n suggested.';
+  }
+
+  @override
+  String searchNext(String time) {
+    return 'Next run: $time';
+  }
+
+  @override
+  String get searchRun => 'Run now';
+
+  @override
+  String get searchRunning =>
+      'The search runs now. New matches appear in a moment.';
+
+  @override
+  String get searchDeleted => 'Search deleted.';
+
+  @override
+  String get searchName => 'Give this search a name.';
+
+  @override
+  String get searchBoards => 'Boards';
+
+  @override
+  String get searchBoardsBad => 'Choose at least one board.';
+
+  @override
+  String get searchLook => 'Keywords to look for';
+
+  @override
+  String get searchLookAdd => 'Add a keyword';
+
+  @override
+  String get searchLookBad => 'Add at least one keyword to look for.';
+
+  @override
+  String get searchLeave => 'Keywords to leave out';
+
+  @override
+  String get searchLeaveAdd => 'Add a keyword to leave out';
+
+  @override
+  String get searchContract => 'Contract and freelance only';
+
+  @override
+  String get searchEvery => 'Run this search';
+
+  @override
+  String searchZone(String zone) {
+    return 'Times are in the workspace’s time zone, $zone.';
+  }
+
+  @override
+  String get searchAdd => 'Add strong matches to my inbox';
+
+  @override
+  String get searchScore => 'Estimated score of at least';
+
+  @override
+  String get searchScoreBad => 'Enter a score from 0 to 100.';
+
+  @override
+  String get searchLimit =>
+      'Other matches wait under Suggestions. All searches together add at most 30 listings a day to your inbox.';
+
+  @override
+  String get searchPromise =>
+      'Tapish adds the listing as a lead and scores it. It never applies for you. You apply on the board yourself.';
+
+  @override
+  String get searchCreate => 'Create search';
+
+  @override
+  String get searchPreview => 'What it finds now';
+
+  @override
+  String get searchPreviewNone =>
+      'No listing matches right now. The search will keep looking.';
+
+  @override
+  String searchPreviewCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n listings of the last 7 days match.',
+      one: '1 listing of the last 7 days matches.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String searchPreviewSplit(int count, int added, int kept) {
+    return 'Of the newest $count, $added would go to your inbox and $kept to Suggestions.';
+  }
+
+  @override
+  String get searchFull =>
+      'A workspace can have 10 saved searches. Delete one to add another.';
+
+  @override
+  String get searchGone => 'This search does not exist or was deleted.';
+
+  @override
+  String get searchBack => 'Back to job boards';
+
+  @override
+  String get searchNobody => 'Only owners and admins can change searches.';
+
+  @override
+  String get suggestions => 'Suggestions';
+
+  @override
+  String suggestionsLine(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n job board suggestions',
+      one: '1 job board suggestion',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get suggestionsText =>
+      'Public listings that your searches found and did not add to your inbox.';
+
+  @override
+  String get suggestionsNone =>
+      'No suggestions right now. Your searches keep looking.';
+
+  @override
+  String get suggestionsFilterNone => 'Nothing here matches your filter.';
+
+  @override
+  String get suggestionsFilter => 'Filter by a word';
+
+  @override
+  String get suggestionsBest => 'Best match';
+
+  @override
+  String get suggestionsNew => 'Newest';
+
+  @override
+  String get suggestionScore => 'Estimated score';
+
+  @override
+  String suggestionVia(String board) {
+    return 'via $board';
+  }
+
+  @override
+  String suggestionBy(String name) {
+    return 'Search: $name';
+  }
+
+  @override
+  String suggestionPosted(String time) {
+    return 'Posted: $time';
+  }
+
+  @override
+  String get suggestionLine => 'Below this search’s line';
+
+  @override
+  String get suggestionMost => 'Today’s limit of 30 was reached';
+
+  @override
+  String get suggestionOnly => 'This search only suggests';
+
+  @override
+  String get suggestionSave => 'Save as lead';
+
+  @override
+  String get suggestionHide => 'Hide';
+
+  @override
+  String get suggestionSaved => 'Saved to your inbox.';
+
+  @override
+  String get suggestionHidden => 'Hidden.';
+
+  @override
+  String get suggestionGone => 'This listing has closed or was removed.';
+
+  @override
+  String get suggestionsBack => 'Back to suggestions';
+
+  @override
+  String suggestionOriginal(String board) {
+    return 'From $board. View the original listing.';
+  }
+
+  @override
+  String suggestionApply(String board) {
+    return 'Apply on $board';
+  }
+
+  @override
+  String get suggestionMore => 'Show more';
+
+  @override
+  String payFrom(String amount) {
+    return 'From $amount';
+  }
+
+  @override
+  String payDay(String amount) {
+    return '$amount a day';
+  }
+
+  @override
+  String payWeek(String amount) {
+    return '$amount a week';
+  }
+
+  @override
+  String payMonth(String amount) {
+    return '$amount a month';
+  }
+
+  @override
+  String payYear(String amount) {
+    return '$amount a year';
+  }
+
+  @override
+  String get listingClosed => 'This listing has closed.';
+
+  @override
+  String listingClosedText(String board) {
+    return '$board closed it, so its text was removed. Your own notes and changes are still here.';
+  }
+
+  @override
+  String listingFrom(String board) {
+    return 'From $board';
+  }
+
+  @override
+  String get listingOpen => 'View the original listing';
+
+  @override
+  String noticeBoard(String title) {
+    return 'A hot listing was added: $title';
+  }
 }

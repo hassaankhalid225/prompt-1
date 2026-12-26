@@ -1,4 +1,5 @@
 import { note } from "../_shared/problem.ts";
+import { named, runBoards } from "./boards.ts";
 import { read } from "./engine.ts";
 import { answer, type Call, turnstile } from "./service.ts";
 
@@ -37,6 +38,12 @@ const settings = {
   check: check && siteKey ? turnstile(check) : undefined,
   read,
   site: (env("SITE_URL") ?? "http://localhost:8123").replace(/\/$/, ""),
+  boards: () =>
+    runBoards(call, read, {
+      enabled: named(env("JOB_FEEDS_ENABLED")),
+      keys: { himalayas: env("HIMALAYAS_API_KEY") },
+      agent: "Tapish/1.0 (job board reader)",
+    }),
 };
 const later = (work: Promise<unknown>) => {
   if (typeof EdgeRuntime !== "undefined") EdgeRuntime.waitUntil(work);

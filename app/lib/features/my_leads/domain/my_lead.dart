@@ -41,6 +41,9 @@ class MyLead {
   bool get addressUnproven =>
       const {'typed', 'read'}.contains(_fields['address_state']);
 
+  /// The board ended the listing, and its text is gone from here.
+  bool get listingClosed => _text('listing_closed_at') != null;
+
   /// A lead that this one looks like.
   String? get looksLike => _text('looks_like');
   LeadStage get stage =>

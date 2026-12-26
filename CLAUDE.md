@@ -142,6 +142,7 @@ Run from `/app` (setup of a fresh machine: `tool/cloud_setup.sh`). Details: `app
   (`app/web/form.html`, `/f/key`), webhooks, and reading and scoring what arrived. It uses
   `packages/lead_engine` (shared with the app); after a change there: `dart test`, then
   `packages/lead_engine/tool/build_server.sh`. `supabase/email-worker` hands emails over.
+- `node supabase/e2e/boards.js` (same way, `JOB_FEEDS_ENABLED=jobicy`) walks a saved search to a lead.
 - `SECRET=<MAIL_WORKER_SECRET> node supabase/e2e/arrive.js` walks a form, a webhook, an email and a
   spreadsheet to leads, like journey.js.
 - `ai_evals/`: the evaluation set of drafting and reading. Its README says how to run it with a key.

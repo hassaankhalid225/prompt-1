@@ -45,7 +45,9 @@ void main() {
           now: now,
           today: today,
         );
-    final found = reading.fields();
+    final found = row['source'] == 'jobBoard'
+        ? listingFields(reading.fields())
+        : reading.fields();
     // What the way of the lead gave stays.
     final sources = {
       ...found['field_sources']! as Map<String, Object?>,

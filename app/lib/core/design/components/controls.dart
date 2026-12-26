@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tapish/core/design/components/pressable.dart';
@@ -260,6 +261,7 @@ class TapishField extends StatefulWidget {
     this.lines = 1,
     this.onChanged,
     this.onSubmitted,
+    this.keepsFocus = false,
     this.focusNode,
     this.keyboard,
     this.autofill,
@@ -281,6 +283,10 @@ class TapishField extends StatefulWidget {
   final int lines;
   final ValueChanged<String>? onChanged;
   final ValueChanged<String>? onSubmitted;
+
+  /// For a field that takes one thing after another: Enter does not leave it.
+  /// Leaving and coming back would lose what is typed next in a browser.
+  final bool keepsFocus;
   final FocusNode? focusNode;
   final TextInputType? keyboard;
   final Iterable<String>? autofill;
@@ -334,6 +340,9 @@ class _TapishFieldState extends State<TapishField> {
             enabled: widget.enabled,
             onChanged: widget.onChanged,
             onSubmitted: widget.onSubmitted,
+            onEditingComplete: widget.keepsFocus
+                ? widget.controller?.clearComposing ?? () {}
+                : null,
             focusNode: widget.focusNode,
             keyboardType: widget.keyboard,
             autofillHints: widget.enabled ? widget.autofill : null,
@@ -341,7 +350,11 @@ class _TapishFieldState extends State<TapishField> {
             autocorrect: !widget.obscured && widget.autofill == null,
             enableSuggestions: !widget.obscured && widget.autofill == null,
             inputFormatters: widget.inputFormatters,
-            textInputAction: widget.textInputAction,
+            // Any other action opens the line to the browser anew, and with a
+            // screen reader on nothing typed after that arrives.
+            textInputAction: widget.keepsFocus && kIsWeb
+                ? TextInputAction.unspecified
+                : widget.textInputAction,
             minLines: widget.lines,
             maxLines: widget.lines,
             style: (widget.style ?? TapishType.bodyLg).copyWith(

@@ -6,6 +6,7 @@ import 'package:tapish/core/design/theme.dart';
 import 'package:tapish/core/router/router.dart';
 import 'package:tapish/features/arrivals/domain/ways.dart';
 import 'package:tapish/features/arrivals/presentation/arrival_words.dart';
+import 'package:tapish/features/boards/data/my_boards.dart';
 import 'package:tapish/features/workspace/presentation/workspace_controller.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
 
@@ -66,6 +67,8 @@ class WaysScreen extends ConsumerWidget {
                 Routes.importLeads,
                 s.waysImportLine,
               ),
+              if (ref.watch(boardsProvider).value?.boards.isNotEmpty ?? false)
+                row(s.boards, TapishIcons.search, Routes.boards, s.boardsLine),
               row(
                 s.waysHeld,
                 TapishIcons.hourglass,

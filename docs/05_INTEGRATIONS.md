@@ -441,7 +441,11 @@ Contacting a person found on Hacker News or Reddit is processing of personal dat
 | No onward sharing | No spam networks or misleading job databases | No passing jobs to other boards, aggregators, Google Jobs or LinkedIn Jobs; show only in apps we operate | Not stated |
 | Cost | Free. A commercial key costs $0.010 once per job for the direct application link; status checks are free. | Free | Free |
 
-How the product follows these rules (proposal, not tested):
+Read again on 2026-12-26 while building. Built as said here, with these choices: Jobicy is asked for
+its newest 1,000 listings each hour; Himalayas only for contract and temporary work, 200 an hour;
+Remote OK for the one page that it gives. No listing is sent to the AI by itself.
+
+How the product follows these rules (written before building):
 
 - One scheduled server job per board, once an hour, at a minute other than 00. The app never calls a board directly.
 - Each feed lead shows "via Jobicy", "via Himalayas" or "via Remote OK" in plain text, with a visible link to the listing on that board. The link is a normal link.

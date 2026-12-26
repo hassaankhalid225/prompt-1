@@ -7167,4 +7167,185 @@ class LongStrings extends StringsEn {
   String get auditHook => lengthen(super.auditHook);
   @override
   String moveDown(String item) => lengthen(super.moveDown(item));
+  @override
+  String get boards => lengthen(super.boards);
+  @override
+  String get boardsLine => lengthen(super.boardsLine);
+  @override
+  String get boardsText => lengthen(super.boardsText);
+  @override
+  String boardLine(String board) => lengthen(super.boardLine(board));
+  @override
+  String get boardSource => lengthen(super.boardSource);
+  @override
+  String get boardNoneOn => lengthen(super.boardNoneOn);
+  @override
+  String get boardsOff => lengthen(super.boardsOff);
+  @override
+  String get boardsDemo => lengthen(super.boardsDemo);
+  @override
+  String get searchesTitle => lengthen(super.searchesTitle);
+  @override
+  String get searchNew => lengthen(super.searchNew);
+  @override
+  String get searchEdit => lengthen(super.searchEdit);
+  @override
+  String get searchesNone => lengthen(super.searchesNone);
+  @override
+  String get searchFirst => lengthen(super.searchFirst);
+  @override
+  String get searchAskOwner => lengthen(super.searchAskOwner);
+  @override
+  String searchDefault(int n) => lengthen(super.searchDefault(n));
+  @override
+  String searchToday(int n) => lengthen(super.searchToday(n));
+  @override
+  String get searchHourly => lengthen(super.searchHourly);
+  @override
+  String searchDaily(String time) => lengthen(super.searchDaily(time));
+  @override
+  String searchWeekly(String day, String time) =>
+      lengthen(super.searchWeekly(day, time));
+  @override
+  String searchInbox(int n) => lengthen(super.searchInbox(n));
+  @override
+  String get searchOnlySuggest => lengthen(super.searchOnlySuggest);
+  @override
+  String get searchOn => lengthen(super.searchOn);
+  @override
+  String get searchPaused => lengthen(super.searchPaused);
+  @override
+  String searchLast(String time, int added, int n) =>
+      lengthen(super.searchLast(time, added, n));
+  @override
+  String searchNext(String time) => lengthen(super.searchNext(time));
+  @override
+  String get searchRun => lengthen(super.searchRun);
+  @override
+  String get searchRunning => lengthen(super.searchRunning);
+  @override
+  String get searchDeleted => lengthen(super.searchDeleted);
+  @override
+  String get searchName => lengthen(super.searchName);
+  @override
+  String get searchBoards => lengthen(super.searchBoards);
+  @override
+  String get searchBoardsBad => lengthen(super.searchBoardsBad);
+  @override
+  String get searchLook => lengthen(super.searchLook);
+  @override
+  String get searchLookAdd => lengthen(super.searchLookAdd);
+  @override
+  String get searchLookBad => lengthen(super.searchLookBad);
+  @override
+  String get searchLeave => lengthen(super.searchLeave);
+  @override
+  String get searchLeaveAdd => lengthen(super.searchLeaveAdd);
+  @override
+  String get searchContract => lengthen(super.searchContract);
+  @override
+  String get searchEvery => lengthen(super.searchEvery);
+  @override
+  String searchZone(String zone) => lengthen(super.searchZone(zone));
+  @override
+  String get searchAdd => lengthen(super.searchAdd);
+  @override
+  String get searchScore => lengthen(super.searchScore);
+  @override
+  String get searchScoreBad => lengthen(super.searchScoreBad);
+  @override
+  String get searchLimit => lengthen(super.searchLimit);
+  @override
+  String get searchPromise => lengthen(super.searchPromise);
+  @override
+  String get searchCreate => lengthen(super.searchCreate);
+  @override
+  String get searchPreview => lengthen(super.searchPreview);
+  @override
+  String get searchPreviewNone => lengthen(super.searchPreviewNone);
+  @override
+  String searchPreviewCount(int n) => lengthen(super.searchPreviewCount(n));
+  @override
+  String searchPreviewSplit(int count, int added, int kept) =>
+      lengthen(super.searchPreviewSplit(count, added, kept));
+  @override
+  String get searchFull => lengthen(super.searchFull);
+  @override
+  String get searchGone => lengthen(super.searchGone);
+  @override
+  String get searchBack => lengthen(super.searchBack);
+  @override
+  String get searchNobody => lengthen(super.searchNobody);
+  @override
+  String get suggestions => lengthen(super.suggestions);
+  @override
+  String suggestionsLine(int n) => lengthen(super.suggestionsLine(n));
+  @override
+  String get suggestionsText => lengthen(super.suggestionsText);
+  @override
+  String get suggestionsNone => lengthen(super.suggestionsNone);
+  @override
+  String get suggestionsFilterNone => lengthen(super.suggestionsFilterNone);
+  @override
+  String get suggestionsFilter => lengthen(super.suggestionsFilter);
+  @override
+  String get suggestionsBest => lengthen(super.suggestionsBest);
+  @override
+  String get suggestionsNew => lengthen(super.suggestionsNew);
+  @override
+  String get suggestionScore => lengthen(super.suggestionScore);
+  @override
+  String suggestionVia(String board) => lengthen(super.suggestionVia(board));
+  @override
+  String suggestionBy(String name) => lengthen(super.suggestionBy(name));
+  @override
+  String suggestionPosted(String time) =>
+      lengthen(super.suggestionPosted(time));
+  @override
+  String get suggestionLine => lengthen(super.suggestionLine);
+  @override
+  String get suggestionMost => lengthen(super.suggestionMost);
+  @override
+  String get suggestionOnly => lengthen(super.suggestionOnly);
+  @override
+  String get suggestionSave => lengthen(super.suggestionSave);
+  @override
+  String get suggestionHide => lengthen(super.suggestionHide);
+  @override
+  String get suggestionSaved => lengthen(super.suggestionSaved);
+  @override
+  String get suggestionHidden => lengthen(super.suggestionHidden);
+  @override
+  String get suggestionGone => lengthen(super.suggestionGone);
+  @override
+  String get suggestionsBack => lengthen(super.suggestionsBack);
+  @override
+  String suggestionOriginal(String board) =>
+      lengthen(super.suggestionOriginal(board));
+  @override
+  String suggestionApply(String board) =>
+      lengthen(super.suggestionApply(board));
+  @override
+  String get suggestionMore => lengthen(super.suggestionMore);
+  @override
+  String payFrom(String amount) => lengthen(super.payFrom(amount));
+  @override
+  String payDay(String amount) => lengthen(super.payDay(amount));
+  @override
+  String payWeek(String amount) => lengthen(super.payWeek(amount));
+  @override
+  String payMonth(String amount) => lengthen(super.payMonth(amount));
+  @override
+  String payYear(String amount) => lengthen(super.payYear(amount));
+  @override
+  String get listingClosed => lengthen(super.listingClosed);
+  @override
+  String listingClosedText(String board) =>
+      lengthen(super.listingClosedText(board));
+  @override
+  String listingFrom(String board) => lengthen(super.listingFrom(board));
+  @override
+  String get listingOpen => lengthen(super.listingOpen);
+  @override
+  String noticeBoard(String title) => lengthen(super.noticeBoard(title));
 }

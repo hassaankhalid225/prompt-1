@@ -131,6 +131,7 @@ class WordListState extends State<WordList> {
           help: widget.help,
           inputFormatters: [LengthLimitingTextInputFormatter(500)],
           textInputAction: TextInputAction.done,
+          keepsFocus: true,
           onSubmitted: (_) {
             commit();
             _focus.requestFocus();

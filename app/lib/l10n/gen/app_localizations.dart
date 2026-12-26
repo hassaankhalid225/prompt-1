@@ -21005,6 +21005,528 @@ abstract class Strings {
   /// In en, this message translates to:
   /// **'Move “{item}” down'**
   String moveDown(String item);
+
+  /// Name of the screens and of the row in the ways leads arrive
+  ///
+  /// In en, this message translates to:
+  /// **'Job boards'**
+  String get boards;
+
+  /// Line under "Job boards"
+  ///
+  /// In en, this message translates to:
+  /// **'Saved searches bring in matching public listings'**
+  String get boardsLine;
+
+  /// Text at the top of the settings of job boards
+  ///
+  /// In en, this message translates to:
+  /// **'Public listings from boards whose terms allow it. Tapish never applies for you.'**
+  String get boardsText;
+
+  /// Under the switch of a board
+  ///
+  /// In en, this message translates to:
+  /// **'Listings are shown with a credit and a link to {board}.'**
+  String boardLine(String board);
+
+  /// Under the list of suggestions
+  ///
+  /// In en, this message translates to:
+  /// **'Tapish checks each board once an hour.'**
+  String get boardSource;
+
+  /// Shown when no board is on
+  ///
+  /// In en, this message translates to:
+  /// **'Switch on at least one board to search it.'**
+  String get boardNoneOn;
+
+  /// Shown when the server reads no job board
+  ///
+  /// In en, this message translates to:
+  /// **'This page is not available.'**
+  String get boardsOff;
+
+  /// Banner in the demo
+  ///
+  /// In en, this message translates to:
+  /// **'Sample board and sample listings. The demo asks no real board.'**
+  String get boardsDemo;
+
+  /// Heading and link
+  ///
+  /// In en, this message translates to:
+  /// **'Saved searches'**
+  String get searchesTitle;
+
+  /// Button and page title
+  ///
+  /// In en, this message translates to:
+  /// **'New search'**
+  String get searchNew;
+
+  /// Page title for an existing search
+  ///
+  /// In en, this message translates to:
+  /// **'Saved search'**
+  String get searchEdit;
+
+  /// Empty list of searches
+  ///
+  /// In en, this message translates to:
+  /// **'No saved search yet. A search looks for listings that match your keywords, as often as you choose.'**
+  String get searchesNone;
+
+  /// Shown when there is no search yet
+  ///
+  /// In en, this message translates to:
+  /// **'Saved searches bring in public listings that match your skills. Strong matches go to your inbox. The rest wait here.'**
+  String get searchFirst;
+
+  /// For a member when there is no search
+  ///
+  /// In en, this message translates to:
+  /// **'Ask an owner or admin to set up a search.'**
+  String get searchAskOwner;
+
+  /// Name of a new search
+  ///
+  /// In en, this message translates to:
+  /// **'Search {n}'**
+  String searchDefault(int n);
+
+  /// Under the list of searches
+  ///
+  /// In en, this message translates to:
+  /// **'Added to your inbox by searches today: {n} of 30.'**
+  String searchToday(int n);
+
+  /// How often a search runs
+  ///
+  /// In en, this message translates to:
+  /// **'Every hour'**
+  String get searchHourly;
+
+  /// How often a search runs
+  ///
+  /// In en, this message translates to:
+  /// **'Every day at {time}'**
+  String searchDaily(String time);
+
+  /// How often a search runs
+  ///
+  /// In en, this message translates to:
+  /// **'Every week on {day} at {time}'**
+  String searchWeekly(String day, String time);
+
+  /// Where the matches of a search go
+  ///
+  /// In en, this message translates to:
+  /// **'Inbox at {n} or more, the rest suggested'**
+  String searchInbox(int n);
+
+  /// Where the matches of a search go
+  ///
+  /// In en, this message translates to:
+  /// **'Suggestions only'**
+  String get searchOnlySuggest;
+
+  /// A search that runs
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get searchOn;
+
+  /// A search that does not run
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get searchPaused;
+
+  /// What the last run of a search did
+  ///
+  /// In en, this message translates to:
+  /// **'Last run: {time}. {added} added to your inbox, {n} suggested.'**
+  String searchLast(String time, int added, int n);
+
+  /// When a search runs next
+  ///
+  /// In en, this message translates to:
+  /// **'Next run: {time}'**
+  String searchNext(String time);
+
+  /// Button on a search
+  ///
+  /// In en, this message translates to:
+  /// **'Run now'**
+  String get searchRun;
+
+  /// After "Run now"
+  ///
+  /// In en, this message translates to:
+  /// **'The search runs now. New matches appear in a moment.'**
+  String get searchRunning;
+
+  /// Snack with Undo
+  ///
+  /// In en, this message translates to:
+  /// **'Search deleted.'**
+  String get searchDeleted;
+
+  /// Error under the name
+  ///
+  /// In en, this message translates to:
+  /// **'Give this search a name.'**
+  String get searchName;
+
+  /// Label of the boards of a search
+  ///
+  /// In en, this message translates to:
+  /// **'Boards'**
+  String get searchBoards;
+
+  /// Error under the boards
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one board.'**
+  String get searchBoardsBad;
+
+  /// Label
+  ///
+  /// In en, this message translates to:
+  /// **'Keywords to look for'**
+  String get searchLook;
+
+  /// Label of the field for one more keyword
+  ///
+  /// In en, this message translates to:
+  /// **'Add a keyword'**
+  String get searchLookAdd;
+
+  /// Error under the keywords
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one keyword to look for.'**
+  String get searchLookBad;
+
+  /// Label
+  ///
+  /// In en, this message translates to:
+  /// **'Keywords to leave out'**
+  String get searchLeave;
+
+  /// Label of the field for one more blocked keyword
+  ///
+  /// In en, this message translates to:
+  /// **'Add a keyword to leave out'**
+  String get searchLeaveAdd;
+
+  /// Switch
+  ///
+  /// In en, this message translates to:
+  /// **'Contract and freelance only'**
+  String get searchContract;
+
+  /// Label of how often
+  ///
+  /// In en, this message translates to:
+  /// **'Run this search'**
+  String get searchEvery;
+
+  /// Under the time of a search
+  ///
+  /// In en, this message translates to:
+  /// **'Times are in the workspace’s time zone, {zone}.'**
+  String searchZone(String zone);
+
+  /// Switch
+  ///
+  /// In en, this message translates to:
+  /// **'Add strong matches to my inbox'**
+  String get searchAdd;
+
+  /// Label of the score line
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated score of at least'**
+  String get searchScore;
+
+  /// Error under the score
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a score from 0 to 100.'**
+  String get searchScoreBad;
+
+  /// Under the score line
+  ///
+  /// In en, this message translates to:
+  /// **'Other matches wait under Suggestions. All searches together add at most 30 listings a day to your inbox.'**
+  String get searchLimit;
+
+  /// Note on the page of a search
+  ///
+  /// In en, this message translates to:
+  /// **'Tapish adds the listing as a lead and scores it. It never applies for you. You apply on the board yourself.'**
+  String get searchPromise;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Create search'**
+  String get searchCreate;
+
+  /// Heading of the preview
+  ///
+  /// In en, this message translates to:
+  /// **'What it finds now'**
+  String get searchPreview;
+
+  /// Empty preview
+  ///
+  /// In en, this message translates to:
+  /// **'No listing matches right now. The search will keep looking.'**
+  String get searchPreviewNone;
+
+  /// Preview
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{1 listing of the last 7 days matches.} other{{n} listings of the last 7 days match.}}'**
+  String searchPreviewCount(int n);
+
+  /// Preview, how the matches divide
+  ///
+  /// In en, this message translates to:
+  /// **'Of the newest {count}, {added} would go to your inbox and {kept} to Suggestions.'**
+  String searchPreviewSplit(int count, int added, int kept);
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'A workspace can have 10 saved searches. Delete one to add another.'**
+  String get searchFull;
+
+  /// Page of an unknown search
+  ///
+  /// In en, this message translates to:
+  /// **'This search does not exist or was deleted.'**
+  String get searchGone;
+
+  /// Way back
+  ///
+  /// In en, this message translates to:
+  /// **'Back to job boards'**
+  String get searchBack;
+
+  /// For members
+  ///
+  /// In en, this message translates to:
+  /// **'Only owners and admins can change searches.'**
+  String get searchNobody;
+
+  /// Title of the list of listings
+  ///
+  /// In en, this message translates to:
+  /// **'Suggestions'**
+  String get suggestions;
+
+  /// Row above the leads
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{1 job board suggestion} other{{n} job board suggestions}}'**
+  String suggestionsLine(int n);
+
+  /// Text at the top of the suggestions
+  ///
+  /// In en, this message translates to:
+  /// **'Public listings that your searches found and did not add to your inbox.'**
+  String get suggestionsText;
+
+  /// Empty list
+  ///
+  /// In en, this message translates to:
+  /// **'No suggestions right now. Your searches keep looking.'**
+  String get suggestionsNone;
+
+  /// Empty list after a filter
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here matches your filter.'**
+  String get suggestionsFilterNone;
+
+  /// Label of the filter field
+  ///
+  /// In en, this message translates to:
+  /// **'Filter by a word'**
+  String get suggestionsFilter;
+
+  /// Sort choice
+  ///
+  /// In en, this message translates to:
+  /// **'Best match'**
+  String get suggestionsBest;
+
+  /// Sort choice
+  ///
+  /// In en, this message translates to:
+  /// **'Newest'**
+  String get suggestionsNew;
+
+  /// Beside the score of a listing
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated score'**
+  String get suggestionScore;
+
+  /// Credit link to the listing on the board
+  ///
+  /// In en, this message translates to:
+  /// **'via {board}'**
+  String suggestionVia(String board);
+
+  /// The search that found a listing
+  ///
+  /// In en, this message translates to:
+  /// **'Search: {name}'**
+  String suggestionBy(String name);
+
+  /// When a listing was posted
+  ///
+  /// In en, this message translates to:
+  /// **'Posted: {time}'**
+  String suggestionPosted(String time);
+
+  /// Why a listing was not added by itself
+  ///
+  /// In en, this message translates to:
+  /// **'Below this search’s line'**
+  String get suggestionLine;
+
+  /// Why a listing was not added by itself
+  ///
+  /// In en, this message translates to:
+  /// **'Today’s limit of 30 was reached'**
+  String get suggestionMost;
+
+  /// Why a listing was not added by itself
+  ///
+  /// In en, this message translates to:
+  /// **'This search only suggests'**
+  String get suggestionOnly;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Save as lead'**
+  String get suggestionSave;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Hide'**
+  String get suggestionHide;
+
+  /// Snack with Open
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to your inbox.'**
+  String get suggestionSaved;
+
+  /// Snack with Undo
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden.'**
+  String get suggestionHidden;
+
+  /// Page of an unknown listing
+  ///
+  /// In en, this message translates to:
+  /// **'This listing has closed or was removed.'**
+  String get suggestionGone;
+
+  /// Way back
+  ///
+  /// In en, this message translates to:
+  /// **'Back to suggestions'**
+  String get suggestionsBack;
+
+  /// Credit link on the page of a listing
+  ///
+  /// In en, this message translates to:
+  /// **'From {board}. View the original listing.'**
+  String suggestionOriginal(String board);
+
+  /// Button to the board’s own link
+  ///
+  /// In en, this message translates to:
+  /// **'Apply on {board}'**
+  String suggestionApply(String board);
+
+  /// Button for the next 30 listings
+  ///
+  /// In en, this message translates to:
+  /// **'Show more'**
+  String get suggestionMore;
+
+  /// Pay without an upper end
+  ///
+  /// In en, this message translates to:
+  /// **'From {amount}'**
+  String payFrom(String amount);
+
+  /// Pay
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} a day'**
+  String payDay(String amount);
+
+  /// Pay
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} a week'**
+  String payWeek(String amount);
+
+  /// Pay
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} a month'**
+  String payMonth(String amount);
+
+  /// Pay
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} a year'**
+  String payYear(String amount);
+
+  /// Banner on a lead
+  ///
+  /// In en, this message translates to:
+  /// **'This listing has closed.'**
+  String get listingClosed;
+
+  /// Text of the banner on a lead
+  ///
+  /// In en, this message translates to:
+  /// **'{board} closed it, so its text was removed. Your own notes and changes are still here.'**
+  String listingClosedText(String board);
+
+  /// Heading of the credit on a lead from a board
+  ///
+  /// In en, this message translates to:
+  /// **'From {board}'**
+  String listingFrom(String board);
+
+  /// Button on a lead from a board
+  ///
+  /// In en, this message translates to:
+  /// **'View the original listing'**
+  String get listingOpen;
+
+  /// Notice
+  ///
+  /// In en, this message translates to:
+  /// **'A hot listing was added: {title}'**
+  String noticeBoard(String title);
 }
 
 class _StringsDelegate extends LocalizationsDelegate<Strings> {

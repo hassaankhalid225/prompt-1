@@ -225,6 +225,7 @@ class _BriefPanelState extends State<BriefPanel> {
                 LengthLimitingTextInputFormatter(Brief.longestPoint),
               ],
               onChanged: (_) => setState(() {}),
+              keepsFocus: true,
               onSubmitted: _addPoint,
             ),
             Align(

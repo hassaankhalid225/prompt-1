@@ -29,6 +29,9 @@ import 'package:tapish/features/billing/presentation/billing_screen.dart';
 import 'package:tapish/features/billing/presentation/buy_plan.dart';
 import 'package:tapish/features/billing/presentation/plan_history.dart';
 import 'package:tapish/features/billing/presentation/plans_screen.dart';
+import 'package:tapish/features/boards/presentation/boards_screen.dart';
+import 'package:tapish/features/boards/presentation/search_editor.dart';
+import 'package:tapish/features/boards/presentation/suggestions_screen.dart';
 import 'package:tapish/features/calendar/presentation/booking_details.dart';
 import 'package:tapish/features/calendar/presentation/booking_hours.dart';
 import 'package:tapish/features/calendar/presentation/booking_settings.dart';
@@ -124,6 +127,10 @@ abstract final class Routes {
   static const handout = '/settings/capture/assignment';
   static const heldItems = '/leads/held';
   static const importLeads = '/leads/import';
+  static const suggestions = '/leads/suggestions';
+  static String suggestion(String id) => '/leads/suggestions/$id';
+  static const boards = '/settings/capture/feeds';
+  static String jobSearch(String id) => '/settings/capture/feeds/$id';
   static const settings = '/settings';
   static const help = '/settings/help';
   static String helpMessage(String id) => '$help/$id';
@@ -546,6 +553,11 @@ final routerProvider = Provider<GoRouter>((ref) {
               ),
               _plain(Routes.heldItems, (_) => const HeldScreen()),
               _plain(Routes.importLeads, (_) => const ImportScreen()),
+              _plain(Routes.suggestions, (_) => const SuggestionsScreen()),
+              _plain(
+                Routes.suggestion(':id'),
+                (state) => SuggestionScreen(state.pathParameters['id']!),
+              ),
               _myLeads(
                 '${Routes.myLeads}/:id',
                 (id) => MyLeadsScreen(openId: id),
@@ -833,6 +845,17 @@ final routerProvider = Provider<GoRouter>((ref) {
               _settings(Routes.leadHooks, const HooksScreen()),
               _settings(Routes.mailIn, const MailInScreen()),
               _settings(Routes.handout, const HandoutScreen()),
+              _settings(Routes.boards, const BoardsScreen()),
+              _plain(
+                Routes.jobSearch(':id'),
+                (state) => ManagersOnly(
+                  SearchEditor(
+                    state.pathParameters['id']!,
+                    key: ValueKey(state.uri.path),
+                  ),
+                ),
+                onExit: mayLeave,
+              ),
               _plain(
                 Routes.leadForm(':id'),
                 (state) => ManagersOnly(
