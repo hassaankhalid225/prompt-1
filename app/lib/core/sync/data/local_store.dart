@@ -325,7 +325,8 @@ class LocalStore extends _$LocalStore {
     } else if (last != null &&
         !last.sent &&
         last.refusal == null &&
-        !deletesNew) {
+        !deletesNew &&
+        !await _pointsAhead(record.workspaceId, last.seq, fields)) {
       await (update(outbox)..where((e) => e.seq.equals(last.seq))).write(
         OutboxCompanion(
           fields: Value(jsonEncode({..._decode(last.fields), ...fields})),
@@ -346,6 +347,32 @@ class LocalStore extends _$LocalStore {
     await _show(table, id, record.workspaceId);
   });
 
+  /// Whether a change names a record that is only made after [seq]. It must be
+  /// sent after that record, so it cannot join the earlier change.
+  Future<bool> _pointsAhead(
+    String workspaceId,
+    int seq,
+    Map<String, Object?> fields,
+  ) async {
+    final ids = [
+      for (final MapEntry(:key, :value) in fields.entries)
+        if (key.endsWith('_id') && value is String) value,
+    ];
+    if (ids.isEmpty) return false;
+    final made =
+        await (select(outbox)
+              ..where(
+                (e) =>
+                    e.workspaceId.equals(workspaceId) &
+                    e.seq.isBiggerThanValue(seq) &
+                    e.recordId.isIn(ids) &
+                    e.change.equalsValue(ChangeKind.insert),
+              )
+              ..limit(1))
+            .get();
+    return made.isNotEmpty;
+  }
+
   /// Deleting keeps the record, so it can be undone here and on the server.
   Future<void> deleteRecord(SyncTable table, String id) =>
       updateRecord(table, id, {'deleted_at': _now().toUtc().toIso8601String()});
@@ -363,12 +390,14 @@ class LocalStore extends _$LocalStore {
       final all = await (select(
         outbox,
       )..where((e) => e.workspaceId.equals(entry.workspaceId))).get();
-      // Its notes, its draft and the versions of that.
+      // Its notes, tasks and people, its draft and the versions of that.
       final parts = {
         for (final e in all)
           if (e.change == ChangeKind.insert)
             if (_decode(e.fields) case final fields
                 when fields['lead_id'] == entry.recordId ||
+                    (e.kind != SyncTable.leads &&
+                        fields['client_id'] == entry.recordId) ||
                     fields['draft_id'] == entry.recordId)
               e.recordId,
       };

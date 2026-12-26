@@ -14,7 +14,6 @@ import 'package:tapish/features/crm/domain/task.dart';
 import 'package:tapish/features/crm/presentation/crm_words.dart';
 import 'package:tapish/features/my_leads/data/my_leads.dart';
 import 'package:tapish/features/my_leads/domain/my_lead.dart';
-import 'package:tapish/features/workspace/presentation/workspace_controller.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
 
 /// A date, picked from the calendar, that can be taken away again.
@@ -159,9 +158,7 @@ class _TaskFormState extends ConsumerState<TaskForm> {
       'client_id': _client,
       'due_on': day == null ? null : dayText(day),
       'due_at': day == null || _minutes == null ? null : clockText(_minutes!),
-      'time_zone': day == null || _minutes == null
-          ? null
-          : ref.read(myWorkspaceProvider).value?.timeZone,
+      if (day == null || _minutes == null) 'time_zone': null,
       'repeats': day == null ? null : _repeat?.name,
       'repeat_until': day == null || _repeat == null || _until == null
           ? null

@@ -12,6 +12,7 @@ import 'package:tapish/features/my_leads/data/my_leads.dart';
 import 'package:tapish/features/my_leads/domain/my_lead.dart';
 import 'package:tapish/features/scoring/data/scores.dart';
 import 'package:tapish/features/sync/presentation/device.dart';
+import 'package:tapish/features/workspace/presentation/workspace_controller.dart';
 
 StreamProvider<List<T>> _all<T>(
   SyncTable table,
@@ -97,10 +98,22 @@ class Finished {
 /// stored on the device first, so they work without a connection.
 @immutable
 class CrmChanges {
-  const CrmChanges(this._device, {this.now = DateTime.now});
+  const CrmChanges(
+    this._device, {
+    required this.timeZone,
+    this.now = DateTime.now,
+  });
 
   final Device _device;
   final DateTime Function() now;
+
+  /// Of the workspace. A task with a time is meant there.
+  final String timeZone;
+
+  Map<String, Object?> _inZone(Map<String, Object?> task) => {
+    ...task,
+    if (task['due_at'] != null) 'time_zone': timeZone,
+  };
 
   String get _time => now().toUtc().toIso8601String();
 
@@ -229,7 +242,7 @@ class CrmChanges {
   Future<String> addTask(Map<String, Object?> fields) => _do((store) async {
     final marked = fields['next_step'] as bool? ?? false;
     final id = await store.insertRecord(_device.workspaceId, SyncTable.tasks, {
-      ...fields,
+      ..._inZone(fields),
       'next_step': false,
     });
     await _mark(store, fields['lead_id'] as String?, marked ? id : null);
@@ -240,7 +253,7 @@ class CrmChanges {
       _do((store) async {
         final marked = fields['next_step'];
         await store.updateRecord(SyncTable.tasks, task.id, {
-          ...fields,
+          ..._inZone(fields),
           if (fields.containsKey('lead_id') && fields['lead_id'] != task.leadId)
             'next_step': false,
         });
@@ -437,5 +450,10 @@ class CrmChanges {
 final Provider<CrmChanges?> crmChangesProvider =
     Provider.autoDispose<CrmChanges?>((ref) {
       final device = ref.watch(deviceProvider);
-      return device == null ? null : CrmChanges(device);
+      final zone = ref.watch(
+        myWorkspaceProvider.select((w) => w.value?.timeZone),
+      );
+      return device == null || zone == null
+          ? null
+          : CrmChanges(device, timeZone: zone);
     });

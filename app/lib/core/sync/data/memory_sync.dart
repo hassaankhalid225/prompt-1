@@ -209,6 +209,9 @@ class MemoryServer implements SyncServer {
       'versions': versions,
       'sync_id': backend.clock++,
     };
+    if (_breaksRule(change.table, record)) {
+      return refuse(RefusalReason.valueNotAllowed);
+    }
     table[change.recordId] = record;
     if (isDraft) {
       if (conflicts.contains('paragraphs') &&
@@ -235,6 +238,35 @@ class MemoryServer implements SyncServer {
       record: jsonDecode(jsonEncode(record)) as Map<String, Object?>,
       conflicts: conflicts,
     );
+  }
+
+  /// The rules between fields and records that the database checks.
+  bool _breaksRule(SyncTable table, Map<String, Object?> record) {
+    bool has(String field) => record[field] != null;
+    bool missing(String field, SyncTable of) =>
+        has(field) && !backend.tables[of]!.containsKey(record[field]);
+    if (missing('client_id', SyncTable.clients) ||
+        missing('lead_id', SyncTable.leads) ||
+        missing('won_from', SyncTable.leads)) {
+      return true;
+    }
+    return switch (table) {
+      SyncTable.tasks =>
+        (has('lead_id') && has('client_id')) ||
+            (has('due_at') && !(has('due_on') && has('time_zone'))) ||
+            (has('repeats') && !(has('due_on') && has('series_start'))) ||
+            (record['next_step'] == true && !has('lead_id')),
+      SyncTable.clients =>
+        has('hourly_minor') != has('hourly_currency') ||
+            (has('deleted_at') &&
+                backend.tables[SyncTable.leads]!.values.any(
+                  (lead) =>
+                      lead['client_id'] == record['id'] &&
+                      lead['deleted_at'] == null,
+                )),
+      SyncTable.leads => has('won_minor') != has('won_currency'),
+      _ => false,
+    };
   }
 
   static bool _same(Object? a, Object? b) =>

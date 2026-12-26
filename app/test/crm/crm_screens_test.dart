@@ -7,11 +7,13 @@ import 'package:tapish/core/design/components/controls.dart';
 import 'package:tapish/core/design/components/status.dart';
 import 'package:tapish/core/design/components/surfaces.dart';
 import 'package:tapish/core/format/formats.dart';
+import 'package:tapish/core/sync/data/local_store.dart';
 import 'package:tapish/features/crm/data/crm.dart';
 import 'package:tapish/features/crm/domain/client.dart';
 import 'package:tapish/features/crm/domain/task.dart';
 import 'package:tapish/features/my_leads/data/my_leads.dart';
 import 'package:tapish/features/my_leads/domain/my_lead.dart';
+import 'package:tapish/features/sync/presentation/device.dart';
 import 'package:tapish/features/workspace/presentation/workspace_controller.dart';
 import 'package:tapish/l10n/gen/app_localizations_en.dart';
 
@@ -63,6 +65,14 @@ class _Crm {
     );
     final crm = _Crm(app);
     await tester.pumpAndSettle();
+    // Whatever a test does, the server must take it.
+    final refused = <String>{};
+    app.listen(waitingChangesProvider, (_, changes) {
+      for (final WaitingChange(:entry) in changes.value ?? const []) {
+        if (entry.refusal != null) refused.add(entry.fields);
+      }
+    });
+    addTearDown(() => expect(refused, isEmpty));
     return crm;
   }
 

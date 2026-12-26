@@ -79,6 +79,7 @@ void syncRules(Future<Device> Function({bool second}) connect) {
         'lead_id': id,
         'due_on': '2027-01-20',
         'due_at': '10:00',
+        'time_zone': 'Europe/Rome',
         'next_step': true,
       });
       await ana.edit(id, {
@@ -94,7 +95,8 @@ void syncRules(Future<Device> Function({bool second}) connect) {
       expect(await mia.field('client_id'), client);
       expect(await mia.field('won_minor'), 90000);
       final got = (await mia.records(SyncTable.clients)).single.fields;
-      expect((got['name'], got['tags']), ('Rosa Bakery', ['food']));
+      expect(got['name'], 'Rosa Bakery');
+      expect(got['tags'], ['food']);
       expect(
         (await mia.records(SyncTable.contacts)).single.fields['email'],
         'rosa@bakery.example',
