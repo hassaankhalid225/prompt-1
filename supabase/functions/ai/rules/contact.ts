@@ -9,8 +9,21 @@ const street =
   /^(?=.*\d).*\b(?:street|avenue|road|boulevard|lane|drive|square|suite|str\.|straße|strasse|rue|calle|via|platz|plaza)\b.*$/gim;
 
 export class Masked {
-  private readonly values = new Map<string, string>();
+  private readonly values: Map<string, string>;
   private readonly counts: Record<string, number> = {};
+
+  /** [known] are the pairs of an earlier part of the same answer. */
+  constructor(known: [string, string][] = []) {
+    this.values = new Map(known);
+    for (const [name] of known) {
+      const [, kind, n] = /^\[(\w+) (\d+)\]$/.exec(name)!;
+      this.counts[kind] = Math.max(this.counts[kind] ?? 0, Number(n));
+    }
+  }
+
+  get pairs(): [string, string][] {
+    return [...this.values];
+  }
 
   /** The text with "[email 1]" and the like in place of what could be recognised. */
   hide(text: string): string {

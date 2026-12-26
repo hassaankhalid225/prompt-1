@@ -1,5 +1,5 @@
 import Anthropic from "@anthropic-ai/sdk";
-import type { AiProvider, Answer, Outcome, Question, Task } from "./provider.ts";
+import type { AiProvider, Answer, Call, Outcome, Question, Reply, Talk, Task } from "./provider.ts";
 
 /** US dollars for a million tokens: in, read from the cache, written to it, out. Checked 2026-12-25. */
 const prices: Record<string, [number, number, number, number]> = {
@@ -31,8 +31,43 @@ export interface ClaudeSettings {
   effort: { strong: "low" | "medium" | "high"; small: "low" | "medium" | "high" };
 }
 
-const strongTasks: Task[] = ["draft", "change"];
-const mostTokens: Record<Task, number> = { read: 8000, draft: 12000, change: 12000, check: 8000 };
+const strongTasks: Task[] = ["draft", "change", "assist_draft"];
+const mostTokens: Record<Task, number> = {
+  read: 8000,
+  draft: 12000,
+  change: 12000,
+  check: 8000,
+  assist_draft: 8000,
+};
+const mostForStep = 8000;
+
+type Usage = {
+  input_tokens: number;
+  output_tokens: number;
+  cache_read_input_tokens?: number | null;
+  cache_creation_input_tokens?: number | null;
+};
+function spentOn(model: string, usage: Usage) {
+  const read = usage.cache_read_input_tokens ?? 0;
+  const written = usage.cache_creation_input_tokens ?? 0;
+  return {
+    model,
+    tokensIn: usage.input_tokens,
+    cacheRead: read,
+    cacheWritten: written,
+    tokensOut: usage.output_tokens,
+    costMicros: costMicros(model, usage.input_tokens, read, written, usage.output_tokens),
+  };
+}
+
+/** Why a request ended with an error. */
+function troubleOf(error: unknown, signal: AbortSignal): { outcome: Outcome; detail?: string } {
+  if (signal.aborted) return { outcome: signal.reason === "stopped" ? "stopped" : "timed_out" };
+  if (error instanceof Anthropic.APIError) {
+    return { outcome: "provider_error", detail: `${error.status ?? "connection"}` };
+  }
+  return { outcome: "provider_error", detail: error instanceof Error ? error.name : "unknown" };
+}
 
 export class ClaudeProvider implements AiProvider {
   constructor(private readonly settings: ClaudeSettings, fetcher?: typeof fetch) {
@@ -98,17 +133,7 @@ export class ClaudeProvider implements AiProvider {
         }
       }
       const message = await stream.finalMessage();
-      const usage = message.usage;
-      const read = usage.cache_read_input_tokens ?? 0;
-      const written = usage.cache_creation_input_tokens ?? 0;
-      const spent = {
-        model: message.model,
-        tokensIn: usage.input_tokens,
-        cacheRead: read,
-        cacheWritten: written,
-        tokensOut: usage.output_tokens,
-        costMicros: costMicros(message.model, usage.input_tokens, read, written, usage.output_tokens),
-      };
+      const spent = spentOn(message.model, message.usage);
       if (message.stop_reason === "refusal") {
         const details = message.stop_details;
         return ended("refused", {
@@ -127,17 +152,88 @@ export class ClaudeProvider implements AiProvider {
         return ended("shape", { ...spent, detail: "not_json" });
       }
     } catch (error) {
-      if (question.signal.aborted) {
-        const reason = question.signal.reason === "stopped" ? "stopped" : "timed_out";
-        return ended(reason);
-      }
       if (error instanceof Anthropic.NotFoundError && strong && model !== this.settings.strongFallback) {
         return "unknown_model";
       }
-      if (error instanceof Anthropic.APIError) {
-        return ended("provider_error", { detail: `${error.status ?? "connection"}` });
+      const { outcome, detail } = troubleOf(error, question.signal);
+      return ended(outcome, { detail });
+    }
+  }
+
+  async converse(talk: Talk): Promise<Reply> {
+    const reply = await this.step(talk, this.settings.strongModel);
+    return reply === "unknown_model" ? await this.step(talk, this.settings.strongFallback) as Reply : reply;
+  }
+
+  private async step(talk: Talk, model: string): Promise<Reply | "unknown_model"> {
+    let soFar = "";
+    const ended = (outcome: Outcome, more: Partial<Reply> = {}): Reply => ({
+      outcome,
+      text: soFar,
+      calls: [],
+      model,
+      tokensIn: 0,
+      cacheRead: 0,
+      cacheWritten: 0,
+      tokensOut: 0,
+      costMicros: 0,
+      ...more,
+    });
+    try {
+      const stream = this.client.beta.messages.stream({
+        model,
+        max_tokens: mostForStep,
+        thinking: { type: "adaptive" },
+        // Looking things up and saying what was found needs little thinking.
+        output_config: { effort: "low" },
+        betas: ["server-side-fallback-2026-07-01"],
+        fallbacks: "default",
+        // The steps of one answer repeat everything before them.
+        cache_control: { type: "ephemeral" },
+        tools: talk.tools,
+        system: [
+          { type: "text", text: talk.instructions, cache_control: { type: "ephemeral" } },
+          { type: "text", text: talk.profile, cache_control: { type: "ephemeral" } },
+        ],
+        messages: talk.messages as Anthropic.Beta.Messages.BetaMessageParam[],
+      }, { signal: talk.signal });
+      for await (const event of stream) {
+        if (event.type === "content_block_start" && event.content_block.type === "text" && soFar) {
+          soFar += "\n\n";
+        }
+        if (event.type === "content_block_delta" && event.delta.type === "text_delta") {
+          soFar += event.delta.text;
+          talk.onText?.(soFar);
+        }
       }
-      return ended("provider_error", { detail: error instanceof Error ? error.name : "unknown" });
+      const message = await stream.finalMessage();
+      const spent = spentOn(message.model, message.usage);
+      if (message.stop_reason === "refusal") {
+        const details = message.stop_details;
+        return ended("refused", {
+          ...spent,
+          detail: details && "category" in details ? details.category ?? undefined : undefined,
+        });
+      }
+      // Calls of an answer that ended in any other way may be cut short, so none of them is run.
+      if (message.stop_reason !== "end_turn" && message.stop_reason !== "tool_use") {
+        return ended("shape", { ...spent, detail: message.stop_reason ?? undefined });
+      }
+      const calls: Call[] = [];
+      if (message.stop_reason === "tool_use") {
+        for (const block of message.content) {
+          if (block.type === "tool_use") {
+            calls.push({ id: block.id, name: block.name, input: (block.input ?? {}) as Call["input"] });
+          }
+        }
+      }
+      return ended("ok", { ...spent, content: message.content, calls });
+    } catch (error) {
+      if (error instanceof Anthropic.NotFoundError && model !== this.settings.strongFallback) {
+        return "unknown_model";
+      }
+      const { outcome, detail } = troubleOf(error, talk.signal);
+      return ended(outcome, { detail });
     }
   }
 }

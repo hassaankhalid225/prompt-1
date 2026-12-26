@@ -2,6 +2,7 @@ import type { Answer } from "./provider.ts";
 import type { Brief, Fact } from "./rules/facts.ts";
 import type { Claim, Paragraph } from "./rules/claims.ts";
 import type { Lead } from "./rules/drafting.ts";
+import type { About, AssistantDatabase, Finished, Opened, Work } from "./assistant.ts";
 
 /** What public.ai_start answers when the task may run. */
 export interface Started {
@@ -61,7 +62,7 @@ export interface Database {
 export class NotSignedIn extends Error {}
 
 /** Starts as the person, so that the database checks who they are. Everything after that as the server. */
-export class RestDatabase implements Database {
+export class RestDatabase implements Database, AssistantDatabase {
   constructor(
     private readonly url: string,
     private readonly keys: { publishable: string; secret: string },
@@ -136,5 +137,29 @@ export class RestDatabase implements Database {
   }
   async saveReading(task: string, result: { groups: unknown; flags: unknown }) {
     return await this.call("ai_save_reading", { task_id: task, result });
+  }
+
+  // The assistant: supabase/migrations/20270108000017_assistant.sql.
+
+  async open(ask: { workspace: string; chat: string; message: string; words: string; about: About | null }) {
+    return await this.call("assistant_start", ask, true) as Opened | Refused;
+  }
+  async resume(task: string) {
+    return await this.call("assistant_resume", { task_id: task }, true) as Work | null;
+  }
+  async keep(task: string, work: Work) {
+    await this.call("assistant_keep", { task_id: task, work });
+  }
+  async closedLeads(task: string, leads: string[]) {
+    return await this.call("assistant_closed_leads", { task_id: task, leads }) as string[];
+  }
+  async target(kind: string, id: string) {
+    return await this.call("assistant_target", { kind, id }, true) as Record<string, unknown> | null;
+  }
+  async finish(task: string, result: Finished) {
+    await this.call("assistant_finish", { task_id: task, result });
+  }
+  async giveUp(task: string, reason: string) {
+    await this.call("assistant_fail", { task_id: task, reason });
   }
 }

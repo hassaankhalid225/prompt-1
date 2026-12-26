@@ -1,3 +1,4 @@
+import { type About, Assistant, type AssistantEvent } from "./assistant.ts";
 import { ClaudeProvider } from "./claude.ts";
 import { NotSignedIn, RestDatabase } from "./database.ts";
 import { instructionsVersion } from "./rules/drafting.ts";
@@ -52,8 +53,15 @@ function changeOf(value: unknown): Change | null {
   return null;
 }
 
+function aboutOf(value: unknown): About | null {
+  const a = value as Record<string, unknown> | null;
+  return a && typeof a.kind === "string" && typeof a.id === "string" && typeof a.title === "string"
+    ? { kind: a.kind.slice(0, 20), id: a.id.slice(0, 300), title: a.title.slice(0, 200) }
+    : null;
+}
+
 /** Sends what happens while it happens. The work goes on when the app is closed. */
-function stream(work: (send: (event: Event) => void) => Promise<void>): Response {
+function stream(work: (send: (event: Event | AssistantEvent) => void) => Promise<void>): Response {
   const encoder = new TextEncoder();
   const { readable, writable } = new TransformStream<Uint8Array, Uint8Array>();
   const writer = writable.getWriter();
@@ -83,14 +91,12 @@ Deno.serve(async (request) => {
   let body: Record<string, unknown>;
   try {
     const text = await request.text();
-    if (text.length > 100_000) return json({ error: "too_long" }, 413);
+    if (text.length > 400_000) return json({ error: "too_long" }, 413);
     body = JSON.parse(text);
   } catch {
     return json({ error: "not_json" }, 400);
   }
   if (body.task === "about") return json({ sample: provider === null });
-  if (!isId(body.lead)) return json({ error: "lead" }, 400);
-  const lead = body.lead;
   const database = new RestDatabase(
     env("SUPABASE_URL") ?? "",
     {
@@ -100,6 +106,24 @@ Deno.serve(async (request) => {
     authorization,
     instructionsVersion,
   );
+  if (body.task === "assist") {
+    // Without a key the app answers by itself, with its sample assistant.
+    if (!provider) return json({ error: "sample" }, 409);
+    const assistant = new Assistant(database, provider);
+    if (isId(body.go_on)) {
+      const task = body.go_on;
+      return stream((send) => assistant.goOn(task, (body.results ?? {}) as Record<string, unknown>, send));
+    }
+    const { workspace, chat, message, words } = body;
+    if (!isId(workspace) || !isId(chat) || !isId(message) || typeof words !== "string") {
+      return json({ error: "message" }, 400);
+    }
+    return stream((send) =>
+      assistant.ask({ workspace, chat, message, words, about: aboutOf(body.about) }, send)
+    );
+  }
+  if (!isId(body.lead)) return json({ error: "lead" }, 400);
+  const lead = body.lead;
   const service = new AiService(database, provider);
   try {
     switch (body.task) {

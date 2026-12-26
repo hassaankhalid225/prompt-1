@@ -29,6 +29,9 @@ class Script implements AiProvider {
     if (!next) throw new Error(`No answer left for ${question.task}`);
     return typeof next === "function" ? await next(question) : next;
   }
+  converse(): Promise<never> {
+    throw new Error("Not asked here");
+  }
 }
 
 class Memory implements Database {

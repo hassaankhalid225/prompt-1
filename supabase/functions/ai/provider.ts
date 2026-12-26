@@ -1,9 +1,41 @@
 /** What an AI provider must be able to do. The rest of the function knows nothing else about it. */
 export interface AiProvider {
   ask(question: Question): Promise<Answer>;
+  /** One step of a conversation with tools. */
+  converse(talk: Talk): Promise<Reply>;
 }
 
-export type Task = "read" | "draft" | "change" | "check";
+export type Task = "read" | "draft" | "change" | "check" | "assist_draft";
+
+export interface Tool {
+  name: string;
+  description: string;
+  input_schema: { type: "object"; [key: string]: unknown };
+}
+
+export interface Talk {
+  instructions: string;
+  profile: string;
+  /** The same for a whole answer: a change would make the earlier steps invalid. */
+  tools: Tool[];
+  /** As the provider writes them. Steps are only ever added at the end. */
+  messages: unknown[];
+  onText?: (soFar: string) => void;
+  signal: AbortSignal;
+}
+
+export interface Call {
+  id: string;
+  name: string;
+  input: Record<string, unknown>;
+}
+
+export interface Reply extends Omit<Answer, "data"> {
+  /** Goes back unchanged with the results of the calls. */
+  content?: unknown;
+  text: string;
+  calls: Call[];
+}
 
 export interface Question {
   task: Task;
