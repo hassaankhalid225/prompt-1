@@ -609,7 +609,7 @@ class SimpleReader {
   );
 
   static final RegExp _noAi = _i(
-    r"(?:\bno (?:ai|chatgpt|gpt|llm)\b|\b(?:do not|don.t|without) us(?:e|ing) (?:ai|chatgpt|gpt)\b|"
+    r'(?:\bno (?:ai|chatgpt|gpt|llm)\b|\b(?:do not|don.t|without) us(?:e|ing) (?:ai|chatgpt|gpt)\b|'
     r'\b(?:ai|chatgpt|gpt)[- ](?:generated|written) (?:proposals?|replies|responses|cover letters?|applications?|bids?)\b)',
   );
 
