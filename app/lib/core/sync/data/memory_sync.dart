@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:math';
 
+import 'package:tapish/core/sync/domain/starter_texts.dart';
 import 'package:tapish/core/sync/domain/sync_server.dart';
 import 'package:uuid/uuid.dart';
 
@@ -13,6 +15,88 @@ class MemoryBackend {
   };
   final Map<String, ChangeAnswer> answers = {};
   int clock = 1;
+
+  /// Workspaces that have their starter texts.
+  final Set<String> _started = {};
+
+  void _start(String workspaceId) {
+    if (!_started.add(workspaceId)) return;
+    for (final item in starterTexts) {
+      final id = const Uuid().v4();
+      tables[SyncTable.templates]![id] = {
+        'id': id,
+        'workspace_id': workspaceId,
+        'shared': true,
+        'deleted_at': null,
+        'created_at': DateTime.now().toUtc().toIso8601String(),
+        'version': 1,
+        'versions': <String, Object?>{},
+        ...item.toFields(),
+        'sync_id': clock++,
+      };
+    }
+  }
+
+  /// Writes what only the server may write into a record.
+  void serverWrites(
+    SyncTable table,
+    String id,
+    String workspaceId,
+    Map<String, Object?> fields,
+  ) {
+    final held = tables[table]![id];
+    final now = DateTime.now().toUtc().toIso8601String();
+    final version = (held?['version'] as int? ?? 0) + 1;
+    tables[table]![id] = {
+      'id': id,
+      'workspace_id': workspaceId,
+      'deleted_at': null,
+      'created_at': now,
+      ...?held,
+      ...fields,
+      'version': version,
+      'versions': {
+        ...?held?['versions'] as Map<String, Object?>?,
+        for (final field in fields.keys)
+          field: {'v': version, 'by': null, 'at': now},
+      },
+      'sync_id': clock++,
+    };
+    _signs.add(workspaceId);
+  }
+
+  /// The next number for a version of this draft.
+  int nextNumber(String draftId) =>
+      1 +
+      tables[SyncTable.draftVersions]!.values
+          .where((v) => v['draft_id'] == draftId)
+          .fold(0, (top, v) => max(top, v['number'] as int? ?? 0));
+
+  /// Whether a paragraph is by the AI and was checked is what the server
+  /// knows of it, whatever a device says.
+  Object? _marked(String draftId, Object? paragraphs) {
+    final known = <Object?, Map<String, Object?>>{};
+    for (final record in [
+      ...tables[SyncTable.draftVersions]!.values.where(
+        (v) => v['draft_id'] == draftId,
+      ),
+      ?tables[SyncTable.drafts]![draftId],
+    ]) {
+      for (final p
+          in (record['paragraphs'] as List? ?? const [])
+              .cast<Map<String, Object?>>()) {
+        if (p['ai'] == true) known[p['id']] = p;
+      }
+    }
+    return [
+      for (final p in (paragraphs! as List).cast<Map<String, Object?>>())
+        {
+          ...p,
+          'ai': known[p['id']]?['ai'] ?? false,
+          'checked': known[p['id']]?['checked'] ?? false,
+        },
+    ];
+  }
 
   /// The names of the people, by their id.
   final Map<String, String> names = {};
@@ -79,16 +163,35 @@ class MemoryServer implements SyncServer {
         return refuse(RefusalReason.recordDeleted, present);
       }
     }
+    final fields = {...change.fields};
+    final isDraft = change.table == SyncTable.drafts;
+    final isVersion = change.table == SyncTable.draftVersions;
+    if ((isDraft || isVersion) && fields['paragraphs'] != null) {
+      final draftId = isDraft ? change.recordId : '${fields['draft_id']}';
+      fields['paragraphs'] = backend._marked(draftId, fields['paragraphs']);
+      if (isVersion) {
+        fields['number'] = backend.nextNumber(draftId);
+        fields['words'] = [
+          for (final p
+              in (fields['paragraphs']! as List).cast<Map<String, Object?>>())
+            ...RegExp(r'\S+').allMatches(p['text']! as String),
+        ].length;
+      }
+    }
+    if (isDraft) fields['lead_id'] = change.recordId;
     final version = (present?['version'] as int? ?? 0) + 1;
     final versions = {...?present?['versions'] as Map<String, Object?>?};
     final conflicts = <String>[];
     final now = DateTime.now().toUtc().toIso8601String();
-    for (final MapEntry(key: field, :value) in change.fields.entries) {
+    for (final MapEntry(key: field, :value) in fields.entries) {
       if (present != null && _same(present[field], value)) continue;
       final held = (versions[field] as Map<String, Object?>?)?['v'] as int?;
       if (present != null &&
           field != 'deleted_at' &&
           change.table != SyncTable.conflicts &&
+          // Nobody wrote a value without a name.
+          ((versions[field] as Map<String, Object?>?)?['by'] != null ||
+              isDraft) &&
           (held ?? 0) > (change.seen[field] ?? 0)) {
         conflicts.add(field);
       }
@@ -99,7 +202,7 @@ class MemoryServer implements SyncServer {
       'created_at': now,
       'created_by': person,
       ...?present,
-      ...change.fields,
+      ...fields,
       'id': change.recordId,
       'workspace_id': change.workspaceId,
       'version': version,
@@ -107,7 +210,25 @@ class MemoryServer implements SyncServer {
       'sync_id': backend.clock++,
     };
     table[change.recordId] = record;
-    _noteConflicts(change, present, record, conflicts);
+    if (isDraft) {
+      if (conflicts.contains('paragraphs') &&
+          (present!['paragraphs'] as List? ?? const []).isNotEmpty) {
+        backend.serverWrites(
+          SyncTable.draftVersions,
+          const Uuid().v4(),
+          change.workspaceId,
+          {
+            'draft_id': change.recordId,
+            'number': backend.nextNumber(change.recordId),
+            'made': 'kept',
+            'paragraphs': present['paragraphs'],
+            'made_at': now,
+          },
+        );
+      }
+    } else if (!isVersion && change.table != SyncTable.templates) {
+      _noteConflicts(change, present, record, conflicts);
+    }
     backend._signs.add(change.workspaceId);
     return ChangeAnswer(
       key: change.key,
@@ -123,7 +244,7 @@ class MemoryServer implements SyncServer {
   static const _silent = {
     'field_sources', 'doubts', 'needs_details', 'cleared_flags', //
     'timeline_stated', 'deliverables_stated', 'marketplace_from',
-    'client_signals', 'budget_kind', 'budget_max_minor', 'posted_at',
+    'client_signals', 'budget_kind', 'budget_max_minor', 'posted_at', 'no_ai',
   };
 
   void _noteConflicts(
@@ -181,6 +302,7 @@ class MemoryServer implements SyncServer {
     PullPosition position,
   ) async {
     _call();
+    backend._start(workspaceId);
     final until = position.until ?? backend.clock;
     final rows =
         backend.tables[table]!.values.where((row) {

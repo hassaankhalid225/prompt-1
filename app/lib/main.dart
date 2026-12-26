@@ -18,6 +18,10 @@ import 'package:tapish/features/auth/data/supabase_auth.dart';
 import 'package:tapish/features/auth/domain/auth_service.dart';
 import 'package:tapish/features/auth/presentation/auth_controller.dart';
 import 'package:tapish/features/demo/data/demo_providers.dart';
+import 'package:tapish/features/studio/data/memory_ai.dart';
+import 'package:tapish/features/studio/data/my_studio.dart';
+import 'package:tapish/features/studio/data/supabase_ai.dart';
+import 'package:tapish/features/studio/domain/ai_server.dart';
 import 'package:tapish/features/sync/presentation/device.dart';
 import 'package:tapish/features/workspace/presentation/workspace_controller.dart';
 
@@ -31,19 +35,22 @@ const _key = String.fromEnvironment('SUPABASE_PUBLISHABLE_KEY');
 const _sample = bool.fromEnvironment('SAMPLE_ACCOUNTS');
 
 /// Sign-in and the rows behind it, or nothing in a build without a server.
-Future<(AuthService, RowServer, SyncServer)?> _connect() async {
+Future<(AuthService, RowServer, SyncServer, AiServer)?> _connect() async {
   if (_url.isNotEmpty && _key.isNotEmpty) {
     final auth = await SupabaseAuth.connect(url: _url, publishableKey: _key);
     final client = Supabase.instance.client;
-    return (auth, SupabaseRows(client), SupabaseSync(client));
+    return (
+      auth,
+      SupabaseRows(client),
+      SupabaseSync(client),
+      SupabaseAi(client),
+    );
   }
   if (!_sample) return null;
   final auth = SampleAuth();
-  return (
-    auth,
-    MemoryRows(() => auth.account?.id),
-    MemoryBackend().signIn('sample'),
-  );
+  final rows = MemoryRows(() => auth.account?.id);
+  final backend = MemoryBackend();
+  return (auth, rows, backend.signIn('sample'), MemoryAi(backend, rows));
 }
 
 Future<void> main() async {
@@ -78,6 +85,7 @@ Future<void> main() async {
         authServiceProvider.overrideWithValue(server?.$1),
         rowServerProvider.overrideWithValue(server?.$2),
         syncServerProvider.overrideWithValue(server?.$3),
+        aiServerProvider.overrideWithValue(server?.$4),
       ],
       child: const TapishApp(),
     ),

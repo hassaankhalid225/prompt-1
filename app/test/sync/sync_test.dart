@@ -125,6 +125,8 @@ void main() {
       await ana.addLead('Lead $i');
     }
     await ana.engine.sync();
+    // The workspace also holds the starter texts, so the end is read off.
+    final end = (await ana.store.position('w', SyncTable.leads)).since;
     final other = backend.signIn('mia')..pageSize = 2;
     final mia = Device(other, 'w');
     final position = await mia.store.position('w', SyncTable.leads);
@@ -132,7 +134,7 @@ void main() {
     await mia.store.takePage('w', SyncTable.leads, position, page);
     expect(await mia.records(), hasLength(2));
     final next = await mia.store.position('w', SyncTable.leads);
-    expect((next.since, next.until, next.afterSync), (0, 6, 2));
+    expect((next.since, next.until, next.afterSync), (0, end, 2));
     await mia.engine.sync();
     expect(await mia.records(), hasLength(5));
   });

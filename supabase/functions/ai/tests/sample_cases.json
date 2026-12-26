@@ -1,0 +1,633 @@
+[
+  {
+    "name": "short, their problem",
+    "lead": {
+      "title": "Flutter app for a clinic!",
+      "words": "We need Flutter and Firebase.",
+      "clientName": "Dr. Ada Cole"
+    },
+    "facts": [
+      {
+        "id": "s1",
+        "kind": "skill",
+        "fields": {
+          "name": "Flutter"
+        },
+        "use": "yes"
+      },
+      {
+        "id": "s2",
+        "kind": "skill",
+        "fields": {
+          "name": "Firebase"
+        },
+        "use": "yes"
+      },
+      {
+        "id": "s3",
+        "kind": "skill",
+        "fields": {
+          "name": "Node.js"
+        },
+        "use": "yes"
+      },
+      {
+        "id": "v1",
+        "kind": "service",
+        "fields": {
+          "name": "API development"
+        },
+        "use": "yes"
+      },
+      {
+        "id": "r1",
+        "kind": "result",
+        "fields": {
+          "title": "Built a booking app.",
+          "text": "Patients book\nby phone.",
+          "numbers": [
+            {
+              "label": "Missed visits",
+              "value": "-32%"
+            }
+          ],
+          "year": 2025,
+          "url": "https://studio.example/work"
+        },
+        "use": "yes"
+      },
+      {
+        "id": "h1",
+        "kind": "hourlyRate",
+        "fields": {
+          "minor": 8500,
+          "currency": "USD"
+        },
+        "use": "yes"
+      }
+    ],
+    "brief": {
+      "length": "short",
+      "angle": "problem"
+    },
+    "draft": {
+      "paragraphs": [
+        {
+          "part": "problem",
+          "text": "Hi Dr.,\nYou need this: Flutter app for a clinic. I would begin with the part that matters most to you and agree on what \"done\" means before anything else."
+        },
+        {
+          "part": "approach",
+          "text": "I would first write a short plan with you, then build the most important part and show it to you early."
+        },
+        {
+          "part": "proof",
+          "text": "I work with Flutter and Firebase."
+        },
+        {
+          "part": "next",
+          "text": "What should be ready first?"
+        }
+      ],
+      "openings": {
+        "similar": "Hi Dr.,\nYou need this: Flutter app for a clinic. It is close to work I have done before, so I know where jobs like this get stuck.",
+        "question": "Hi Dr.,\nYou need this: Flutter app for a clinic. One question decides how I would do it: what has to work on the first day?"
+      }
+    }
+  },
+  {
+    "name": "standard, similar work",
+    "lead": {
+      "title": "Flutter app for a clinic!",
+      "words": "We need Flutter and Firebase.",
+      "clientName": "Dr. Ada Cole"
+    },
+    "facts": [
+      {
+        "id": "s1",
+        "kind": "skill",
+        "fields": {
+          "name": "Flutter"
+        },
+        "use": "yes"
+      },
+      {
+        "id": "s2",
+        "kind": "skill",
+        "fields": {
+          "name": "Firebase"
+        },
+        "use": "yes"
+      },
+      {
+        "id": "s3",
+        "kind": "skill",
+        "fields": {
+          "name": "Node.js"
+        },
+        "use": "yes"
+      },
+      {
+        "id": "v1",
+        "kind": "service",
+        "fields": {
+          "name": "API development"
+        },
+        "use": "yes"
+      },
+      {
+        "id": "r1",
+        "kind": "result",
+        "fields": {
+          "title": "Built a booking app.",
+          "text": "Patients book\nby phone.",
+          "numbers": [
+            {
+              "label": "Missed visits",
+              "value": "-32%"
+            }
+          ],
+          "year": 2025,
+          "url": "https://studio.example/work"
+        },
+        "use": "yes"
+      },
+      {
+        "id": "h1",
+        "kind": "hourlyRate",
+        "fields": {
+          "minor": 8500,
+          "currency": "USD"
+        },
+        "use": "yes"
+      }
+    ],
+    "brief": {
+      "length": "standard",
+      "angle": "similar"
+    },
+    "draft": {
+      "paragraphs": [
+        {
+          "part": "problem",
+          "text": "Hi Dr.,\nYou need this: Flutter app for a clinic. It is close to work I have done before, so I know where jobs like this get stuck."
+        },
+        {
+          "part": "approach",
+          "text": "This is how I would do it:\n1. We write down what must work first. You get a short plan with the order of the work.\n2. I build that part and show it to you. You try it and say what to change.\n3. I finish the rest, hand everything over and explain how to use it."
+        },
+        {
+          "part": "proof",
+          "text": "I work with Flutter and Firebase. A result from before: Built a booking app. Patients book by phone. Missed visits: -32%."
+        },
+        {
+          "part": "next",
+          "text": "What should be ready first?"
+        }
+      ],
+      "openings": {
+        "problem": "Hi Dr.,\nYou need this: Flutter app for a clinic. I would begin with the part that matters most to you and agree on what \"done\" means before anything else.",
+        "question": "Hi Dr.,\nYou need this: Flutter app for a clinic. One question decides how I would do it: what has to work on the first day?",
+        "plan": "Hi Dr.,\nYou need this: Flutter app for a clinic. I would do it in three steps, and you see something working after each one."
+      }
+    }
+  },
+  {
+    "name": "detailed, a plan with a point",
+    "lead": {
+      "title": "Flutter app for a clinic!",
+      "words": "We need Flutter and Firebase.",
+      "clientName": "Dr. Ada Cole"
+    },
+    "facts": [
+      {
+        "id": "s1",
+        "kind": "skill",
+        "fields": {
+          "name": "Flutter"
+        },
+        "use": "yes"
+      },
+      {
+        "id": "s2",
+        "kind": "skill",
+        "fields": {
+          "name": "Firebase"
+        },
+        "use": "yes"
+      },
+      {
+        "id": "s3",
+        "kind": "skill",
+        "fields": {
+          "name": "Node.js"
+        },
+        "use": "yes"
+      },
+      {
+        "id": "v1",
+        "kind": "service",
+        "fields": {
+          "name": "API development"
+        },
+        "use": "yes"
+      },
+      {
+        "id": "r1",
+        "kind": "result",
+        "fields": {
+          "title": "Built a booking app.",
+          "text": "Patients book\nby phone.",
+          "numbers": [
+            {
+              "label": "Missed visits",
+              "value": "-32%"
+            }
+          ],
+          "year": 2025,
+          "url": "https://studio.example/work"
+        },
+        "use": "yes"
+      },
+      {
+        "id": "h1",
+        "kind": "hourlyRate",
+        "fields": {
+          "minor": 8500,
+          "currency": "USD"
+        },
+        "use": "yes"
+      }
+    ],
+    "brief": {
+      "length": "detailed",
+      "angle": "plan",
+      "points": [
+        "Say whether 15 February works"
+      ]
+    },
+    "draft": {
+      "paragraphs": [
+        {
+          "part": "problem",
+          "text": "Hi Dr.,\nYou need this: Flutter app for a clinic. I would do it in three steps, and you see something working after each one."
+        },
+        {
+          "part": "approach",
+          "text": "This is how I would do it:\n1. We write down what must work first. You get a short plan with the order of the work.\n2. I build that part and show it to you. You try it and say what to change.\n3. I finish the rest, hand everything over and explain how to use it."
+        },
+        {
+          "part": "approach",
+          "text": "Along the way you hear from me at every step: what is finished, what comes next and what I need from you. When something in the plan has to change, we talk about it first, so that neither the time nor the result is a surprise at the end."
+        },
+        {
+          "part": "approach",
+          "text": "Say whether 15 February works."
+        },
+        {
+          "part": "proof",
+          "text": "I work with Flutter and Firebase. A result from before: Built a booking app. Patients book by phone. Missed visits: -32%."
+        },
+        {
+          "part": "next",
+          "text": "What should be ready first?"
+        }
+      ],
+      "openings": {
+        "problem": "Hi Dr.,\nYou need this: Flutter app for a clinic. I would begin with the part that matters most to you and agree on what \"done\" means before anything else.",
+        "similar": "Hi Dr.,\nYou need this: Flutter app for a clinic. It is close to work I have done before, so I know where jobs like this get stuck.",
+        "question": "Hi Dr.,\nYou need this: Flutter app for a clinic. One question decides how I would do it: what has to work on the first day?"
+      }
+    }
+  },
+  {
+    "name": "short, a question",
+    "lead": {
+      "title": "Flutter app for a clinic!",
+      "words": "We need Flutter and Firebase.",
+      "clientName": "Dr. Ada Cole"
+    },
+    "facts": [
+      {
+        "id": "s1",
+        "kind": "skill",
+        "fields": {
+          "name": "Flutter"
+        },
+        "use": "yes"
+      },
+      {
+        "id": "s2",
+        "kind": "skill",
+        "fields": {
+          "name": "Firebase"
+        },
+        "use": "yes"
+      },
+      {
+        "id": "s3",
+        "kind": "skill",
+        "fields": {
+          "name": "Node.js"
+        },
+        "use": "yes"
+      },
+      {
+        "id": "v1",
+        "kind": "service",
+        "fields": {
+          "name": "API development"
+        },
+        "use": "yes"
+      },
+      {
+        "id": "r1",
+        "kind": "result",
+        "fields": {
+          "title": "Built a booking app.",
+          "text": "Patients book\nby phone.",
+          "numbers": [
+            {
+              "label": "Missed visits",
+              "value": "-32%"
+            }
+          ],
+          "year": 2025,
+          "url": "https://studio.example/work"
+        },
+        "use": "yes"
+      },
+      {
+        "id": "h1",
+        "kind": "hourlyRate",
+        "fields": {
+          "minor": 8500,
+          "currency": "USD"
+        },
+        "use": "yes"
+      }
+    ],
+    "brief": {
+      "length": "short",
+      "angle": "question",
+      "points": [
+        "Do you have a design?"
+      ]
+    },
+    "draft": {
+      "paragraphs": [
+        {
+          "part": "problem",
+          "text": "Hi Dr.,\nYou need this: Flutter app for a clinic. One question decides how I would do it: what has to work on the first day?"
+        },
+        {
+          "part": "approach",
+          "text": "I would first write a short plan with you, then build the most important part and show it to you early."
+        },
+        {
+          "part": "approach",
+          "text": "Do you have a design?"
+        },
+        {
+          "part": "proof",
+          "text": "I work with Flutter and Firebase."
+        },
+        {
+          "part": "next",
+          "text": "So, what has to work on the first day?"
+        }
+      ],
+      "openings": {
+        "problem": "Hi Dr.,\nYou need this: Flutter app for a clinic. I would begin with the part that matters most to you and agree on what \"done\" means before anything else.",
+        "similar": "Hi Dr.,\nYou need this: Flutter app for a clinic. It is close to work I have done before, so I know where jobs like this get stuck."
+      }
+    }
+  },
+  {
+    "name": "nothing matches and no name",
+    "lead": {
+      "title": "Logo",
+      "words": "A logo for a shop.",
+      "clientName": null
+    },
+    "facts": [
+      {
+        "id": "s1",
+        "kind": "skill",
+        "fields": {
+          "name": "Flutter"
+        },
+        "use": "yes"
+      },
+      {
+        "id": "s2",
+        "kind": "skill",
+        "fields": {
+          "name": "Firebase"
+        },
+        "use": "yes"
+      },
+      {
+        "id": "s3",
+        "kind": "skill",
+        "fields": {
+          "name": "Node.js"
+        },
+        "use": "yes"
+      },
+      {
+        "id": "v1",
+        "kind": "service",
+        "fields": {
+          "name": "API development"
+        },
+        "use": "yes"
+      },
+      {
+        "id": "r1",
+        "kind": "result",
+        "fields": {
+          "title": "Built a booking app.",
+          "text": "Patients book\nby phone.",
+          "numbers": [
+            {
+              "label": "Missed visits",
+              "value": "-32%"
+            }
+          ],
+          "year": 2025,
+          "url": "https://studio.example/work"
+        },
+        "use": "yes"
+      },
+      {
+        "id": "h1",
+        "kind": "hourlyRate",
+        "fields": {
+          "minor": 8500,
+          "currency": "USD"
+        },
+        "use": "yes"
+      }
+    ],
+    "brief": {
+      "length": "short"
+    },
+    "draft": {
+      "paragraphs": [
+        {
+          "part": "problem",
+          "text": "You need this: Logo. I would begin with the part that matters most to you and agree on what \"done\" means before anything else."
+        },
+        {
+          "part": "approach",
+          "text": "I would first write a short plan with you, then build the most important part and show it to you early."
+        },
+        {
+          "part": "proof",
+          "text": "I work with Flutter and Firebase."
+        },
+        {
+          "part": "next",
+          "text": "What should be ready first?"
+        }
+      ],
+      "openings": {
+        "similar": "You need this: Logo. It is close to work I have done before, so I know where jobs like this get stuck.",
+        "question": "You need this: Logo. One question decides how I would do it: what has to work on the first day?"
+      }
+    }
+  },
+  {
+    "name": "facts that are not ticked",
+    "lead": {
+      "title": "Flutter app for a clinic!",
+      "words": "We need Flutter and Firebase.",
+      "clientName": "Dr. Ada Cole"
+    },
+    "facts": [
+      {
+        "id": "s1",
+        "kind": "skill",
+        "fields": {
+          "name": "Flutter"
+        },
+        "use": "yes"
+      },
+      {
+        "id": "s2",
+        "kind": "skill",
+        "fields": {
+          "name": "Firebase"
+        },
+        "use": "yes"
+      },
+      {
+        "id": "s3",
+        "kind": "skill",
+        "fields": {
+          "name": "Node.js"
+        },
+        "use": "yes"
+      },
+      {
+        "id": "v1",
+        "kind": "service",
+        "fields": {
+          "name": "API development"
+        },
+        "use": "yes"
+      },
+      {
+        "id": "r1",
+        "kind": "result",
+        "fields": {
+          "title": "Built a booking app.",
+          "text": "Patients book\nby phone.",
+          "numbers": [
+            {
+              "label": "Missed visits",
+              "value": "-32%"
+            }
+          ],
+          "year": 2025,
+          "url": "https://studio.example/work"
+        },
+        "use": "yes"
+      },
+      {
+        "id": "h1",
+        "kind": "hourlyRate",
+        "fields": {
+          "minor": 8500,
+          "currency": "USD"
+        },
+        "use": "yes"
+      }
+    ],
+    "brief": {
+      "length": "standard",
+      "unticked": [
+        "s1",
+        "r1"
+      ]
+    },
+    "draft": {
+      "paragraphs": [
+        {
+          "part": "problem",
+          "text": "Hi Dr.,\nYou need this: Flutter app for a clinic. I would begin with the part that matters most to you and agree on what \"done\" means before anything else."
+        },
+        {
+          "part": "approach",
+          "text": "This is how I would do it:\n1. We write down what must work first. You get a short plan with the order of the work.\n2. I build that part and show it to you. You try it and say what to change.\n3. I finish the rest, hand everything over and explain how to use it."
+        },
+        {
+          "part": "proof",
+          "text": "I work with Firebase."
+        },
+        {
+          "part": "next",
+          "text": "What should be ready first?"
+        }
+      ],
+      "openings": {
+        "question": "Hi Dr.,\nYou need this: Flutter app for a clinic. One question decides how I would do it: what has to work on the first day?",
+        "plan": "Hi Dr.,\nYou need this: Flutter app for a clinic. I would do it in three steps, and you see something working after each one."
+      }
+    }
+  },
+  {
+    "name": "an empty profile",
+    "lead": {
+      "title": "Logo",
+      "words": "A logo for a shop.",
+      "clientName": null
+    },
+    "facts": [],
+    "brief": {
+      "length": "standard",
+      "angle": "problem"
+    },
+    "draft": {
+      "paragraphs": [
+        {
+          "part": "problem",
+          "text": "You need this: Logo. I would begin with the part that matters most to you and agree on what \"done\" means before anything else."
+        },
+        {
+          "part": "approach",
+          "text": "This is how I would do it:\n1. We write down what must work first. You get a short plan with the order of the work.\n2. I build that part and show it to you. You try it and say what to change.\n3. I finish the rest, hand everything over and explain how to use it."
+        },
+        {
+          "part": "next",
+          "text": "What should be ready first?"
+        }
+      ],
+      "openings": {
+        "question": "You need this: Logo. One question decides how I would do it: what has to work on the first day?",
+        "plan": "You need this: Logo. I would do it in three steps, and you see something working after each one."
+      }
+    }
+  }
+]

@@ -608,6 +608,15 @@ class SimpleReader {
     r"\b(?:no|not|never|without|don't|do not|won't|will not|isn't|aren't)(?: [\w']+){0,3} $",
   );
 
+  static final RegExp _noAi = _i(
+    r"(?:\bno (?:ai|chatgpt|gpt|llm)\b|\b(?:do not|don.t|without) us(?:e|ing) (?:ai|chatgpt|gpt)\b|"
+    r'\b(?:ai|chatgpt|gpt)[- ](?:generated|written) (?:proposals?|replies|responses|cover letters?|applications?|bids?)\b)',
+  );
+
+  /// Whether the client asks for a reply that no AI wrote. The database has
+  /// the same patterns (private.asks_for_no_ai).
+  static bool asksForNoAi(String text) => _noAi.hasMatch(text);
+
   /// The four flags that are found in words, each with the words themselves.
   static Map<TextFlag, String> findFlags(String text) {
     final flags = <TextFlag, String>{};

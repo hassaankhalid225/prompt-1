@@ -41,7 +41,7 @@ class SupabaseSync implements SyncServer {
         'pull_changes',
         params: {
           'workspace': workspaceId,
-          'table_name': table.name,
+          'table_name': table.onServer,
           'since': position.since,
           'until': position.until,
           'after_sync': position.afterSync,

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tapish/core/design/components/controls.dart';
@@ -41,4 +43,33 @@ Future<bool> mayLeaveForm(BuildContext context) async {
   );
   if (leave ?? false) scope.read(unsavedProvider.notifier).set(unsaved: false);
   return leave ?? false;
+}
+
+/// Tells the router that the form in it holds words that are not saved. The
+/// route of the form asks with [mayLeaveForm].
+class UnsavedForm extends ConsumerStatefulWidget {
+  const UnsavedForm({required this.changed, required this.child, super.key});
+
+  final bool changed;
+  final Widget child;
+
+  @override
+  ConsumerState<UnsavedForm> createState() => _UnsavedFormState();
+}
+
+class _UnsavedFormState extends ConsumerState<UnsavedForm> {
+  late final Unsaved _unsaved = ref.read(unsavedProvider.notifier);
+
+  @override
+  void didUpdateWidget(UnsavedForm old) {
+    super.didUpdateWidget(old);
+    if (widget.changed == old.changed) return;
+    // A provider may not change while widgets are being built.
+    scheduleMicrotask(() {
+      if (mounted) _unsaved.set(unsaved: widget.changed);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }

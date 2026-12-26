@@ -2,12 +2,14 @@ import 'package:flutter/foundation.dart';
 import 'package:lead_engine/lead_engine.dart';
 import 'package:tapish/core/format/formats.dart';
 
-/// The groups of the profile that onboarding fills. The names are the ones of
-/// the database.
+/// The groups of the profile. The names are the ones of the database.
 enum FactKind {
   role('yes'),
   skill('yes', most: 50, longest: 40),
   service('yes', most: 20, longest: 60),
+  experience('yes'),
+  result('yes', most: 100, longest: 120),
+  client('yes', most: 100),
   sampleWork('yes', most: 30, longest: 500),
   hourlyRate('ask'),
   minimumProject('ask'),
@@ -35,6 +37,39 @@ class Fact {
   final Map<String, Object?> fields;
 
   String get name => fields['name'] as String? ?? '';
+  String _text(String field) => fields[field] as String? ?? '';
+  String? get url => switch (_text('url')) {
+    '' => null,
+    final url => url,
+  };
+
+  /// The numbers of a past result, such as ("Missed appointments", "-32%").
+  List<(String, String)> get numbers => [
+    for (final entry in fields['numbers'] as List<Object?>? ?? const [])
+      if (entry case {'label': final String label, 'value': final String value})
+        (label, value),
+  ];
+
+  /// The fact in one plain line, as a draft may use it. Amounts have a format
+  /// of their own, so they are not in it.
+  String get words => switch (kind) {
+    FactKind.experience => '${fields['years']}',
+    FactKind.client =>
+      fields['permission'] == 'name' ? name : _text('description'),
+    FactKind.sampleWork => [
+      _text('title'),
+      _text('url'),
+    ].where((part) => part.isNotEmpty).join('. '),
+    FactKind.result => [
+      _text('title'),
+      _text('text'),
+      numbers.map((n) => '${n.$1}: ${n.$2}').join('; '),
+      if (fields['year'] != null) 'Year: ${fields['year']}',
+      _text('url'),
+    ].where((part) => part.isNotEmpty).join('. '),
+    FactKind.hourlyRate || FactKind.minimumProject || FactKind.capacity => '',
+    FactKind.role || FactKind.skill || FactKind.service => name,
+  };
   Money get amount =>
       Money(fields['minor']! as int, fields['currency']! as String);
 }
@@ -155,6 +190,13 @@ class MyWorkspace {
   String get timeZone => workspace['time_zone']! as String;
   List<String> get origins =>
       (workspace['lead_origins']! as List<Object?>).cast<String>();
+
+  /// Null until the person was asked.
+  bool? get aiHelpMine => person['ai_help'] as bool?;
+  bool get aiHelpHere => workspace['ai_help'] as bool? ?? false;
+
+  /// Both switches are on, so this person can ask the AI for something.
+  bool get aiHelp => aiHelpHere && (aiHelpMine ?? false);
 
   Fact? fact(FactKind kind) => facts.where((f) => f.kind == kind).firstOrNull;
   List<Fact> all(FactKind kind) => [

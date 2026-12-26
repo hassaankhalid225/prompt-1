@@ -53,6 +53,20 @@ class MyLead {
   Set<String> get clearedFlags => _words('cleared_flags').toSet();
   bool get needsDetails => _fields['needs_details'] as bool? ?? false;
 
+  /// Whether the client asked for replies without AI. Null until somebody
+  /// looked.
+  bool? get noAi => _fields['no_ai'] as bool?;
+
+  /// False for a board that does not let AI read its text.
+  bool get aiMayRead => _fields['ai_reading_allowed'] as bool? ?? true;
+  bool get aiHasRead => _fields['ai_read_at'] != null;
+
+  /// Goes up when the words of the lead change.
+  int get wordsVersion => switch (_map('versions')['description']) {
+    {'v': final int version} => version,
+    _ => 0,
+  };
+
   /// Who gave a value, when it was not a person.
   Map<String, Object?> get fieldSources => _map('field_sources');
   List<String> get doubts => _words('doubts');

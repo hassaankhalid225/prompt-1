@@ -370,4 +370,23 @@ https://www.upwork.com/jobs/~0123?source=rss
       expect(Duplicates.similarity('ab', 'cd'), 0);
     });
   });
+
+  test('a client who wants no AI', () {
+    for (final text in [
+      'Please, no AI.',
+      "Don't use ChatGPT for your answer",
+      'Do not use AI',
+      'AI-generated proposals will be ignored',
+      'gpt written cover letters go to the bin',
+    ]) {
+      expect(SimpleReader.asksForNoAi(text), isTrue, reason: text);
+    }
+    for (final text in [
+      'We need an AI chatbot',
+      'There is no aircraft yet',
+      'You may use AI',
+    ]) {
+      expect(SimpleReader.asksForNoAi(text), isFalse, reason: text);
+    }
+  });
 }

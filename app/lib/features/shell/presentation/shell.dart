@@ -157,7 +157,10 @@ class _TapishShellState extends ConsumerState<TapishShell> {
                   children: [
                     nav,
                     Expanded(child: content),
-                    if (demo && size == WindowSize.sidebarThreePane)
+                    // The studio fills the third pane itself.
+                    if (demo &&
+                        size == WindowSize.sidebarThreePane &&
+                        !location.endsWith('/proposal'))
                       SidePane(
                         leadId: location.startsWith('$leads/')
                             ? location.split('/').last

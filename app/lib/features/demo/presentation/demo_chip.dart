@@ -7,6 +7,7 @@ import 'package:tapish/core/design/components/surfaces.dart';
 import 'package:tapish/core/design/theme.dart';
 import 'package:tapish/core/router/router.dart';
 import 'package:tapish/features/demo/data/demo_providers.dart';
+import 'package:tapish/features/studio/data/demo_studio.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
 
 /// DEMO-02: always on screen in the demo, always with its word.
@@ -57,7 +58,7 @@ class _DemoMenu extends ConsumerWidget {
           MenuRow(
             label: s.demoReset,
             icon: TapishIcons.retry,
-            onPressed: () => _confirmReset(context, settings),
+            onPressed: () => _confirmReset(context, ref, settings),
           ),
           MenuRow(
             label: s.demoLeave,
@@ -76,6 +77,7 @@ class _DemoMenu extends ConsumerWidget {
   /// DEMO-06.
   Future<void> _confirmReset(
     BuildContext context,
+    WidgetRef ref,
     DemoSettingsNotifier settings,
   ) async {
     final s = Strings.of(context);
@@ -99,6 +101,7 @@ class _DemoMenu extends ConsumerWidget {
     );
     if (!(yes ?? false)) return;
     await settings.reset();
+    ref.read(demoStudioProvider.notifier).reset();
     if (!context.mounted) return;
     showTapishSnack(context, s.demoResetDone);
     Navigator.pop(context);

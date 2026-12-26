@@ -21,12 +21,18 @@ class Export {
     'writing_samples': 'workspace_id',
     'leads': 'workspace_id',
     'notes': 'workspace_id',
+    'drafts': 'workspace_id',
+    'draft_versions': 'workspace_id',
+    'templates': 'workspace_id',
     'change_history': 'workspace_id',
   };
 
   /// Tables that can grow past one answer of the server, by a field that
   /// orders them.
-  static const _long = {'leads', 'notes', 'change_history', 'profile_facts'};
+  static const _long = {
+    'leads', 'notes', 'change_history', 'profile_facts', //
+    'drafts', 'draft_versions', 'templates',
+  };
   static const _asCsv = {'leads', 'notes', 'profile_facts'};
 
   /// How the server keeps a record, of no use to a person.

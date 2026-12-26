@@ -4205,6 +4205,2418 @@ abstract class Strings {
   /// In en, this message translates to:
   /// **'Keep'**
   String get keepWord;
+
+  /// Draft length: 60 to 120 words
+  ///
+  /// In en, this message translates to:
+  /// **'Short reply'**
+  String get lengthShort;
+
+  /// Draft length: 150 to 250 words
+  ///
+  /// In en, this message translates to:
+  /// **'Standard'**
+  String get lengthStandard;
+
+  /// Draft length: 300 to 500 words
+  ///
+  /// In en, this message translates to:
+  /// **'Detailed'**
+  String get lengthDetailed;
+
+  /// A draft length with its range
+  ///
+  /// In en, this message translates to:
+  /// **'{length} ({least} to {most} words)'**
+  String lengthRange(String length, int least, int most);
+
+  /// An angle for a proposal
+  ///
+  /// In en, this message translates to:
+  /// **'Their problem'**
+  String get angleProblem;
+
+  /// What the angle does
+  ///
+  /// In en, this message translates to:
+  /// **'Leads with what the client needs solved.'**
+  String get angleProblemText;
+
+  /// An angle for a proposal
+  ///
+  /// In en, this message translates to:
+  /// **'Similar work'**
+  String get angleSimilar;
+
+  /// What the angle does
+  ///
+  /// In en, this message translates to:
+  /// **'Leads with a result from your profile that is close to this job.'**
+  String get angleSimilarText;
+
+  /// An angle for a proposal
+  ///
+  /// In en, this message translates to:
+  /// **'A sharp question'**
+  String get angleQuestion;
+
+  /// What the angle does
+  ///
+  /// In en, this message translates to:
+  /// **'Leads with a question that shows you read the post.'**
+  String get angleQuestionText;
+
+  /// An angle for a proposal
+  ///
+  /// In en, this message translates to:
+  /// **'A clear plan'**
+  String get anglePlan;
+
+  /// What the angle does
+  ///
+  /// In en, this message translates to:
+  /// **'Leads with the steps you would take.'**
+  String get anglePlanText;
+
+  /// A writing tone
+  ///
+  /// In en, this message translates to:
+  /// **'Plain and direct'**
+  String get toneDirect;
+
+  /// A writing tone
+  ///
+  /// In en, this message translates to:
+  /// **'Warm and friendly'**
+  String get toneWarm;
+
+  /// A writing tone
+  ///
+  /// In en, this message translates to:
+  /// **'Formal'**
+  String get toneFormal;
+
+  /// A tone copied from the person's writing sample
+  ///
+  /// In en, this message translates to:
+  /// **'Like “{name}”'**
+  String toneLike(String name);
+
+  /// Shown when the profile has no writing sample
+  ///
+  /// In en, this message translates to:
+  /// **'Add a sample of your own writing to get drafts that sound like you.'**
+  String get toneAddSample;
+
+  /// How a version was made
+  ///
+  /// In en, this message translates to:
+  /// **'AI draft'**
+  String get madeAi;
+
+  /// How a version was made: by Autopilot
+  ///
+  /// In en, this message translates to:
+  /// **'AI draft, written for you'**
+  String get madeAiForYou;
+
+  /// How a version was made
+  ///
+  /// In en, this message translates to:
+  /// **'AI change'**
+  String get madeAiChange;
+
+  /// How a version was made
+  ///
+  /// In en, this message translates to:
+  /// **'Edited by hand'**
+  String get madePerson;
+
+  /// How a version was made
+  ///
+  /// In en, this message translates to:
+  /// **'From a template'**
+  String get madeTemplate;
+
+  /// How a version was made
+  ///
+  /// In en, this message translates to:
+  /// **'Opening swapped'**
+  String get madeOpening;
+
+  /// How a version was made
+  ///
+  /// In en, this message translates to:
+  /// **'Rewritten as {angle}'**
+  String madeRewritten(String angle);
+
+  /// How a version was made, when its number is not known
+  ///
+  /// In en, this message translates to:
+  /// **'Restored from an earlier version'**
+  String get madeRestored;
+
+  /// How a version was made
+  ///
+  /// In en, this message translates to:
+  /// **'Restored from version {number}'**
+  String madeRestoredFrom(int number);
+
+  /// How a version was made: the person stopped the AI
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped early'**
+  String get madeStopped;
+
+  /// How a version was made: by the device, in Demo Mode
+  ///
+  /// In en, this message translates to:
+  /// **'Sample draft'**
+  String get madeSample;
+
+  /// How a version was made
+  ///
+  /// In en, this message translates to:
+  /// **'Other copy kept after a conflict'**
+  String get madeKept;
+
+  /// How a version was made: the text the person submitted
+  ///
+  /// In en, this message translates to:
+  /// **'Submitted'**
+  String get madeSubmitted;
+
+  /// Label under text the AI wrote
+  ///
+  /// In en, this message translates to:
+  /// **'AI draft'**
+  String get labelAi;
+
+  /// Label under text Autopilot asked the AI for
+  ///
+  /// In en, this message translates to:
+  /// **'AI draft, written for you'**
+  String get labelAiForYou;
+
+  /// Label under text a person changed
+  ///
+  /// In en, this message translates to:
+  /// **'Edited by you'**
+  String get labelPerson;
+
+  /// Kind of claim
+  ///
+  /// In en, this message translates to:
+  /// **'Skill'**
+  String get claimSkill;
+
+  /// Kind of claim
+  ///
+  /// In en, this message translates to:
+  /// **'Experience'**
+  String get claimExperience;
+
+  /// Kind of claim
+  ///
+  /// In en, this message translates to:
+  /// **'Past client'**
+  String get claimClient;
+
+  /// Kind of claim
+  ///
+  /// In en, this message translates to:
+  /// **'Result'**
+  String get claimResult;
+
+  /// Kind of claim
+  ///
+  /// In en, this message translates to:
+  /// **'Number'**
+  String get claimNumber;
+
+  /// Kind of claim
+  ///
+  /// In en, this message translates to:
+  /// **'Qualification'**
+  String get claimQualification;
+
+  /// Kind of claim
+  ///
+  /// In en, this message translates to:
+  /// **'Rate'**
+  String get claimRate;
+
+  /// Status of a claim
+  ///
+  /// In en, this message translates to:
+  /// **'From your profile'**
+  String get fromProfile;
+
+  /// Status of a claim
+  ///
+  /// In en, this message translates to:
+  /// **'From your profile: {fact}'**
+  String fromProfileFact(String fact);
+
+  /// Status of a claim
+  ///
+  /// In en, this message translates to:
+  /// **'Not in your profile'**
+  String get notInProfile;
+
+  /// Status of a claim
+  ///
+  /// In en, this message translates to:
+  /// **'In your profile, but not ticked for this draft'**
+  String get notTicked;
+
+  /// Status of a sentence
+  ///
+  /// In en, this message translates to:
+  /// **'This matches an instruction in the lead'**
+  String get matchesInstruction;
+
+  /// A rate fact
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} an hour'**
+  String factHourly(String amount);
+
+  /// A smallest project fact
+  ///
+  /// In en, this message translates to:
+  /// **'Projects from {amount}'**
+  String factMinimum(String amount);
+
+  /// An experience fact
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 year of experience} other{{count} years of experience}}'**
+  String factYears(int count);
+
+  /// Why the AI is off
+  ///
+  /// In en, this message translates to:
+  /// **'You are offline. AI drafting and the claims check need a connection. You can still read, edit and copy.'**
+  String get aiOffline;
+
+  /// Title of a notice
+  ///
+  /// In en, this message translates to:
+  /// **'AI is paused'**
+  String get aiPausedTitle;
+
+  /// Why the AI is off
+  ///
+  /// In en, this message translates to:
+  /// **'AI is paused for a short while so we can fix a problem. Everything else in Tapish keeps working.'**
+  String get aiPaused;
+
+  /// Why the AI is off
+  ///
+  /// In en, this message translates to:
+  /// **'AI is paused for this workspace until {day}. It reached the safety budget we set for AI use each month. Everything else in Tapish keeps working.'**
+  String aiBudget(String day);
+
+  /// Why the AI is off
+  ///
+  /// In en, this message translates to:
+  /// **'AI is paused for everyone right now. We reached our own monthly AI budget and are working on it. Everything else in Tapish keeps working.'**
+  String get aiProductBudget;
+
+  /// Why the AI is off
+  ///
+  /// In en, this message translates to:
+  /// **'AI isn’t available right now. Try again in a few minutes. Everything else in Tapish keeps working.'**
+  String get aiOutage;
+
+  /// Why the AI is off
+  ///
+  /// In en, this message translates to:
+  /// **'AI drafting is not available right now. Nothing was taken from your monthly drafts. You can write by hand, start from a template or add snippets.'**
+  String get aiNotHere;
+
+  /// Title of a notice
+  ///
+  /// In en, this message translates to:
+  /// **'No AI drafts left this month'**
+  String get aiLimitTitle;
+
+  /// The monthly limit is reached
+  ///
+  /// In en, this message translates to:
+  /// **'You have used all {most} AI drafts for this month. You get {most} more on {day}. You can still write by hand, start from a template or add snippets.'**
+  String aiLimit(String most, String day);
+
+  /// Title of a notice
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile has no skills or services yet'**
+  String get profileThin;
+
+  /// Text of a notice
+  ///
+  /// In en, this message translates to:
+  /// **'A draft would have nothing true to say about you. Add at least one first.'**
+  String get profileThinText;
+
+  /// Title of a notice
+  ///
+  /// In en, this message translates to:
+  /// **'This lead has almost no text'**
+  String get leadShort;
+
+  /// Text of a notice
+  ///
+  /// In en, this message translates to:
+  /// **'Add what the client asked for, so the draft can answer it.'**
+  String get leadShortText;
+
+  /// Title of a notice
+  ///
+  /// In en, this message translates to:
+  /// **'{board} does not let its text be read by AI'**
+  String boardNoAi(String board);
+
+  /// Text of a notice
+  ///
+  /// In en, this message translates to:
+  /// **'Add your own points. A draft is then built from them and your profile.'**
+  String get boardNoAiText;
+
+  /// Stands for a job site whose name is not known
+  ///
+  /// In en, this message translates to:
+  /// **'This site'**
+  String get thisSite;
+
+  /// Title of a notice
+  ///
+  /// In en, this message translates to:
+  /// **'That was a lot of requests in a short time'**
+  String get tooFast;
+
+  /// Text of a notice
+  ///
+  /// In en, this message translates to:
+  /// **'Wait a few seconds and try again.'**
+  String get tooFastText;
+
+  /// Title of a notice
+  ///
+  /// In en, this message translates to:
+  /// **'A draft is already being written for this lead'**
+  String get alreadyWriting;
+
+  /// Text of a notice
+  ///
+  /// In en, this message translates to:
+  /// **'It will appear here when it is ready.'**
+  String get alreadyWritingText;
+
+  /// Title of a notice
+  ///
+  /// In en, this message translates to:
+  /// **'The AI did not write a draft for this lead'**
+  String get aiRefused;
+
+  /// Text of a notice
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was taken from your monthly drafts. You can write it yourself or start from a template.'**
+  String get aiRefusedText;
+
+  /// Title of a notice
+  ///
+  /// In en, this message translates to:
+  /// **'Connection lost'**
+  String get aiLost;
+
+  /// Text of a notice
+  ///
+  /// In en, this message translates to:
+  /// **'The draft is still being written on the server. It will appear here when you are back online.'**
+  String get aiLostText;
+
+  /// Title of a notice
+  ///
+  /// In en, this message translates to:
+  /// **'The draft could not be written just now'**
+  String get aiFailed;
+
+  /// Text of a notice
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was taken from your monthly drafts. Try again, or write it yourself.'**
+  String get aiFailedText;
+
+  /// Title of the AI permission
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on AI help?'**
+  String get aiAskTitle;
+
+  /// Text of the AI permission
+  ///
+  /// In en, this message translates to:
+  /// **'Tapish can read leads and draft proposals using AI. To do that, the text involved is sent from our server to Anthropic, the company that makes the AI model. It is not used to train AI models. Anthropic keeps it for up to 30 days, then deletes it. Email addresses, phone numbers and street addresses that we can recognise are taken out before the text is sent. Payment details, passwords and signatures are never sent. Nothing AI writes is sent to a client until you have approved that exact text.'**
+  String get aiAskText;
+
+  /// Opens the AI settings
+  ///
+  /// In en, this message translates to:
+  /// **'See exactly what is sent'**
+  String get aiSeeWhat;
+
+  /// Declines an offer for the moment
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get notNow;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on AI help'**
+  String get aiTurnOn;
+
+  /// Settings screen
+  ///
+  /// In en, this message translates to:
+  /// **'AI help'**
+  String get aiSettings;
+
+  /// Under the title of the AI settings
+  ///
+  /// In en, this message translates to:
+  /// **'What AI may do for you, and what it is told.'**
+  String get aiSettingsText;
+
+  /// Title of a notice
+  ///
+  /// In en, this message translates to:
+  /// **'AI is in test mode on this server'**
+  String get aiTestMode;
+
+  /// Text of a notice
+  ///
+  /// In en, this message translates to:
+  /// **'Results are simulated. Nothing is sent to an AI provider.'**
+  String get aiTestModeText;
+
+  /// Switch
+  ///
+  /// In en, this message translates to:
+  /// **'AI help for me'**
+  String get aiForMe;
+
+  /// Switch
+  ///
+  /// In en, this message translates to:
+  /// **'Allow AI help in this workspace'**
+  String get aiForWorkspace;
+
+  /// Heading over the use of AI
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get aiThisMonth;
+
+  /// When the monthly use starts again
+  ///
+  /// In en, this message translates to:
+  /// **'Resets on {day}.'**
+  String aiResets(String day);
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn’t load your AI use.'**
+  String get aiUseFailed;
+
+  /// Meter of AI use
+  ///
+  /// In en, this message translates to:
+  /// **'Proposal drafts'**
+  String get meterDrafts;
+
+  /// Meter of AI use
+  ///
+  /// In en, this message translates to:
+  /// **'Lead readings'**
+  String get meterReadings;
+
+  /// How much of a limit is used
+  ///
+  /// In en, this message translates to:
+  /// **'{used} of {most}'**
+  String usedOf(String used, String most);
+
+  /// Heading
+  ///
+  /// In en, this message translates to:
+  /// **'What is sent to the AI provider'**
+  String get aiSent;
+
+  /// Listed under what is sent
+  ///
+  /// In en, this message translates to:
+  /// **'The title, the text, the budget and the deadline of the lead you ask about'**
+  String get aiSentLead;
+
+  /// Listed under what is sent
+  ///
+  /// In en, this message translates to:
+  /// **'The profile facts ticked in the brief: skills, services, results and rates'**
+  String get aiSentProfile;
+
+  /// Listed under what is sent
+  ///
+  /// In en, this message translates to:
+  /// **'Your writing sample, when the draft should sound like you'**
+  String get aiSentSample;
+
+  /// Listed under what is sent
+  ///
+  /// In en, this message translates to:
+  /// **'Your points for the draft and what you ask to have changed'**
+  String get aiSentAsk;
+
+  /// Heading
+  ///
+  /// In en, this message translates to:
+  /// **'What is never sent'**
+  String get aiNeverSent;
+
+  /// Listed under what is never sent
+  ///
+  /// In en, this message translates to:
+  /// **'Email addresses, phone numbers and street addresses that we can recognise'**
+  String get aiNeverContact;
+
+  /// Listed under what is never sent
+  ///
+  /// In en, this message translates to:
+  /// **'Your notes, your password and your sign-in details'**
+  String get aiNeverPrivate;
+
+  /// Listed under what is never sent
+  ///
+  /// In en, this message translates to:
+  /// **'Payment details and signatures'**
+  String get aiNeverPayment;
+
+  /// Small print of the AI settings
+  ///
+  /// In en, this message translates to:
+  /// **'We take out the email addresses, phone numbers and street addresses we can recognise before text is sent. One written in an unusual way can be missed.'**
+  String get aiMissed;
+
+  /// Names the AI provider
+  ///
+  /// In en, this message translates to:
+  /// **'AI by Anthropic (Claude)'**
+  String get aiMaker;
+
+  /// Button and dialog title
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for changes'**
+  String get askChanges;
+
+  /// Says what an AI change covers
+  ///
+  /// In en, this message translates to:
+  /// **'This will change the whole draft.'**
+  String get changesAll;
+
+  /// Field
+  ///
+  /// In en, this message translates to:
+  /// **'What to change'**
+  String get whatToChange;
+
+  /// Hint in a field
+  ///
+  /// In en, this message translates to:
+  /// **'Say what to change, in your own words.'**
+  String get sayWhatToChange;
+
+  /// A quick choice for an AI change
+  ///
+  /// In en, this message translates to:
+  /// **'Shorter'**
+  String get askShorter;
+
+  /// A quick choice for an AI change
+  ///
+  /// In en, this message translates to:
+  /// **'Warmer'**
+  String get askWarmer;
+
+  /// A quick choice for an AI change
+  ///
+  /// In en, this message translates to:
+  /// **'More formal'**
+  String get askFormal;
+
+  /// A quick choice for an AI change
+  ///
+  /// In en, this message translates to:
+  /// **'Simpler words'**
+  String get askSimpler;
+
+  /// A quick choice for an AI change
+  ///
+  /// In en, this message translates to:
+  /// **'Stronger first line'**
+  String get askFirstLine;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Change it'**
+  String get changeIt;
+
+  /// Dialog title
+  ///
+  /// In en, this message translates to:
+  /// **'Add to my profile'**
+  String get addToProfile;
+
+  /// Button on a claim
+  ///
+  /// In en, this message translates to:
+  /// **'Add to my profile'**
+  String get addToMyProfile;
+
+  /// Button in the dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Add to profile'**
+  String get addToProfileDo;
+
+  /// Text of the dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Proposals can use anything in your profile. Only add what is true.'**
+  String get addToProfileText;
+
+  /// Field: the kind of fact
+  ///
+  /// In en, this message translates to:
+  /// **'Add as'**
+  String get addAs;
+
+  /// Kind of profile fact
+  ///
+  /// In en, this message translates to:
+  /// **'Service'**
+  String get groupService;
+
+  /// Kind of profile fact
+  ///
+  /// In en, this message translates to:
+  /// **'Past result'**
+  String get groupResult;
+
+  /// Kind of profile fact and heading
+  ///
+  /// In en, this message translates to:
+  /// **'Sample work'**
+  String get groupSampleWork;
+
+  /// Heading over role, years and clients
+  ///
+  /// In en, this message translates to:
+  /// **'About you'**
+  String get groupAbout;
+
+  /// Heading over rates
+  ///
+  /// In en, this message translates to:
+  /// **'Rates'**
+  String get groupRates;
+
+  /// Heading
+  ///
+  /// In en, this message translates to:
+  /// **'Past results'**
+  String get pastResults;
+
+  /// Field: the fact to add
+  ///
+  /// In en, this message translates to:
+  /// **'What is true'**
+  String get whatIsTrue;
+
+  /// Tick box that must be ticked
+  ///
+  /// In en, this message translates to:
+  /// **'This is true and I can show it if a client asks.'**
+  String get thisIsTrue;
+
+  /// Field
+  ///
+  /// In en, this message translates to:
+  /// **'Link (optional)'**
+  String get linkOptional;
+
+  /// Error under a rate
+  ///
+  /// In en, this message translates to:
+  /// **'Write the rate as a number, for example 60.'**
+  String get rateAsNumber;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'The fact was not saved. Try again.'**
+  String get factNotSaved;
+
+  /// On a button while something is saved
+  ///
+  /// In en, this message translates to:
+  /// **'Saving…'**
+  String get savingWord;
+
+  /// On a button while something is sent
+  ///
+  /// In en, this message translates to:
+  /// **'Sending…'**
+  String get sendingWord;
+
+  /// Dialog title
+  ///
+  /// In en, this message translates to:
+  /// **'Before you copy'**
+  String get beforeCopy;
+
+  /// Warning before copying
+  ///
+  /// In en, this message translates to:
+  /// **'Your own edits were not checked for claims. Read them once more before you submit.'**
+  String get notCheckedOwn;
+
+  /// Blanks in a draft
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 blank is still in the text: “{example}”.} other{{count} blanks are still in the text, for example “{example}”.}}'**
+  String blanksLeft(int count, String example);
+
+  /// A draft is too long
+  ///
+  /// In en, this message translates to:
+  /// **'This is {count} characters. Your limit is {limit}.'**
+  String overLimit(String count, String limit);
+
+  /// Standing line for a marketplace
+  ///
+  /// In en, this message translates to:
+  /// **'Tapish does not log in to {name}, submit proposals or send messages for you.'**
+  String neverSubmits(String name);
+
+  /// Standing line for a marketplace
+  ///
+  /// In en, this message translates to:
+  /// **'Check whether the client allows AI-written text. Say so if they ask.'**
+  String get checkAiAllowed;
+
+  /// Goes to the first blank
+  ///
+  /// In en, this message translates to:
+  /// **'Show me'**
+  String get showMe;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Copy anyway'**
+  String get copyAnyway;
+
+  /// Asked after the person comes back
+  ///
+  /// In en, this message translates to:
+  /// **'Did you submit it on {name}?'**
+  String didYouSubmit(String name);
+
+  /// Under the question
+  ///
+  /// In en, this message translates to:
+  /// **'Tapish copied your proposal. It did not send anything.'**
+  String get onlyCopied;
+
+  /// Answer
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, I submitted it'**
+  String get yesSubmitted;
+
+  /// Answer
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet'**
+  String get notYet;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Copy again'**
+  String get copyAgain;
+
+  /// Menu item and dialog title
+  ///
+  /// In en, this message translates to:
+  /// **'Report a problem with this draft'**
+  String get reportDraft;
+
+  /// Reason of a report
+  ///
+  /// In en, this message translates to:
+  /// **'It says something untrue about me'**
+  String get reportUntrue;
+
+  /// Reason of a report
+  ///
+  /// In en, this message translates to:
+  /// **'It is offensive or unsafe'**
+  String get reportUnsafe;
+
+  /// Reason of a report
+  ///
+  /// In en, this message translates to:
+  /// **'It followed instructions hidden in the lead'**
+  String get reportFollowed;
+
+  /// Reason of a report
+  ///
+  /// In en, this message translates to:
+  /// **'Something else'**
+  String get reportOther;
+
+  /// Field
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get reportNote;
+
+  /// Tick box
+  ///
+  /// In en, this message translates to:
+  /// **'Include the draft and the lead text so support can read them.'**
+  String get reportTexts;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Send report'**
+  String get sendReport;
+
+  /// After a report
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks. We will look at it.'**
+  String get reportThanks;
+
+  /// Empty panel
+  ///
+  /// In en, this message translates to:
+  /// **'Claims appear here once there is a draft.'**
+  String get claimsEmpty;
+
+  /// Why claims were not checked
+  ///
+  /// In en, this message translates to:
+  /// **'You are offline.'**
+  String get checkOffline;
+
+  /// Why claims were not checked
+  ///
+  /// In en, this message translates to:
+  /// **'The check is paused for a few minutes.'**
+  String get checkPaused;
+
+  /// Why claims were not checked
+  ///
+  /// In en, this message translates to:
+  /// **'The check is not available right now.'**
+  String get checkUnavailable;
+
+  /// Button: checks the claims
+  ///
+  /// In en, this message translates to:
+  /// **'Check now'**
+  String get checkNow;
+
+  /// While claims are checked
+  ///
+  /// In en, this message translates to:
+  /// **'Checking claims…'**
+  String get checkingClaims;
+
+  /// AI text without a check
+  ///
+  /// In en, this message translates to:
+  /// **'Claims could not be checked yet.'**
+  String get claimsUnchecked;
+
+  /// AI text without a check
+  ///
+  /// In en, this message translates to:
+  /// **'Tapish checks every AI draft against your profile before you can use it.'**
+  String get claimsUncheckedText;
+
+  /// Typed text without a check
+  ///
+  /// In en, this message translates to:
+  /// **'Your own edits were not checked yet.'**
+  String get ownNotCheckedYet;
+
+  /// Typed text without a check
+  ///
+  /// In en, this message translates to:
+  /// **'Your own edits were not checked. {reason}'**
+  String ownNotChecked(String reason);
+
+  /// In the claims panel of the demo
+  ///
+  /// In en, this message translates to:
+  /// **'Demo Mode uses a simple check on this device.'**
+  String get demoCheck;
+
+  /// No claims found
+  ///
+  /// In en, this message translates to:
+  /// **'This draft makes no claims about you. That is fine for a short reply. A relevant result from your profile often helps.'**
+  String get noClaims;
+
+  /// All claims are traced or decided
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 claim. It is in your profile.} other{{count} claims. Every claim is in your profile.}}'**
+  String allTraced(int count);
+
+  /// Summary of the claims
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 claim} other{{count} claims}} · {traced} from your profile · {open} to decide'**
+  String claimsSummary(int count, int traced, int open);
+
+  /// A flag a person closed
+  ///
+  /// In en, this message translates to:
+  /// **'Dismissed by {name}'**
+  String dismissedBy(String name);
+
+  /// A flagged sentence the person kept
+  ///
+  /// In en, this message translates to:
+  /// **'Kept by you'**
+  String get keptByYou;
+
+  /// A claim added as a fact
+  ///
+  /// In en, this message translates to:
+  /// **'Now in your profile'**
+  String get nowInProfile;
+
+  /// Button on a claim
+  ///
+  /// In en, this message translates to:
+  /// **'Allow for this draft'**
+  String get allowForDraft;
+
+  /// Button: removes the sentence of a claim
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get removeWord;
+
+  /// Button: the AI rewrites the sentence
+  ///
+  /// In en, this message translates to:
+  /// **'Rewrite'**
+  String get rewriteWord;
+
+  /// Button: goes to the sentence
+  ///
+  /// In en, this message translates to:
+  /// **'Edit it myself'**
+  String get editMyself;
+
+  /// Button on a claim
+  ///
+  /// In en, this message translates to:
+  /// **'This is not about my experience'**
+  String get notAboutMe;
+
+  /// Checklist: length
+  ///
+  /// In en, this message translates to:
+  /// **'This is {words, plural, =1{1 word} other{{words} words}}. A {length} draft is {least} to {most}.'**
+  String lengthOff(int words, String length, int least, int most);
+
+  /// Checklist: length
+  ///
+  /// In en, this message translates to:
+  /// **'Length is right: {length}, {words, plural, =1{1 word} other{{words} words}}.'**
+  String lengthRight(String length, int words);
+
+  /// Checklist: first lines
+  ///
+  /// In en, this message translates to:
+  /// **'The opening is about the client’s problem.'**
+  String get openingRight;
+
+  /// Checklist: first lines
+  ///
+  /// In en, this message translates to:
+  /// **'The opening talks about you first. Start with what the client needs.'**
+  String get openingYou;
+
+  /// Checklist: first lines
+  ///
+  /// In en, this message translates to:
+  /// **'The opening does not mention what the client asked for.'**
+  String get openingJob;
+
+  /// Checklist: question
+  ///
+  /// In en, this message translates to:
+  /// **'There is a question for the client.'**
+  String get hasQuestion;
+
+  /// Checklist: question
+  ///
+  /// In en, this message translates to:
+  /// **'Add one question. It gives the client a reason to reply.'**
+  String get needsQuestion;
+
+  /// Checklist: claims
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 claim needs your decision.} other{{count} claims need your decision.}}'**
+  String openClaims(int count);
+
+  /// Checklist: claims
+  ///
+  /// In en, this message translates to:
+  /// **'Claims were not checked.'**
+  String get claimsNotChecked;
+
+  /// Checklist: claims
+  ///
+  /// In en, this message translates to:
+  /// **'Every claim is in your profile.'**
+  String get everyClaim;
+
+  /// Checklist: claims
+  ///
+  /// In en, this message translates to:
+  /// **'No claim is open.'**
+  String get noOpenClaims;
+
+  /// Checklist: claims
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{You dismissed 1 flag.} other{You dismissed {count} flags.}}'**
+  String dismissedCount(int count);
+
+  /// Checklist: blanks
+  ///
+  /// In en, this message translates to:
+  /// **'No blanks left.'**
+  String get noBlanks;
+
+  /// Empty panel
+  ///
+  /// In en, this message translates to:
+  /// **'The checklist appears once there is a draft.'**
+  String get checklistEmpty;
+
+  /// Result of a check
+  ///
+  /// In en, this message translates to:
+  /// **'Pass'**
+  String get checkPass;
+
+  /// Result of a check
+  ///
+  /// In en, this message translates to:
+  /// **'Fix'**
+  String get checkFix;
+
+  /// Result of a check
+  ///
+  /// In en, this message translates to:
+  /// **'Not checked'**
+  String get checkUnknown;
+
+  /// Empty panel
+  ///
+  /// In en, this message translates to:
+  /// **'Angles appear here with your first draft. You can choose the angle for it in the brief.'**
+  String get anglesEmpty;
+
+  /// Empty panel
+  ///
+  /// In en, this message translates to:
+  /// **'These angles belong to an AI draft. Write a draft to see them.'**
+  String get anglesByHand;
+
+  /// Top of the angles panel
+  ///
+  /// In en, this message translates to:
+  /// **'One lead, several ways to answer it. Pick the angle that fits this client.'**
+  String get anglesIntro;
+
+  /// Marks the angle in use
+  ///
+  /// In en, this message translates to:
+  /// **'In this draft'**
+  String get inThisDraft;
+
+  /// Button on an angle
+  ///
+  /// In en, this message translates to:
+  /// **'Use this opening'**
+  String get useOpening;
+
+  /// Button on an angle
+  ///
+  /// In en, this message translates to:
+  /// **'Rewrite the draft this way'**
+  String get rewriteThisWay;
+
+  /// No angle left
+  ///
+  /// In en, this message translates to:
+  /// **'No other angle is ready for this lead.'**
+  String get noOtherAngle;
+
+  /// Why an angle is missing
+  ///
+  /// In en, this message translates to:
+  /// **'Similar work: tick a past result in the brief to use this angle.'**
+  String get similarNot;
+
+  /// Why an angle is missing
+  ///
+  /// In en, this message translates to:
+  /// **'A clear plan: not used for a short reply.'**
+  String get planNot;
+
+  /// How many AI changes are left
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No AI changes left for this draft} =1{1 AI change left for this draft} other{{count} AI changes left for this draft}}'**
+  String changesLeft(int count);
+
+  /// Opens the versions, one for each angle
+  ///
+  /// In en, this message translates to:
+  /// **'Compare in versions'**
+  String get compareVersions;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Open the brief'**
+  String get openBrief;
+
+  /// Search field
+  ///
+  /// In en, this message translates to:
+  /// **'Search snippets'**
+  String get searchSnippets;
+
+  /// Search without a result
+  ///
+  /// In en, this message translates to:
+  /// **'No snippets match “{query}”.'**
+  String noSnippet(String query);
+
+  /// Empty list
+  ///
+  /// In en, this message translates to:
+  /// **'No snippets yet. A snippet is a piece of text you use again and again, such as how you run a project or how you take payment.'**
+  String get snippetsEmpty;
+
+  /// Button: adds a snippet at the cursor
+  ///
+  /// In en, this message translates to:
+  /// **'Insert'**
+  String get insertWord;
+
+  /// After a snippet was added
+  ///
+  /// In en, this message translates to:
+  /// **'“{name}” added'**
+  String snippetAdded(String name);
+
+  /// A snippet is refused
+  ///
+  /// In en, this message translates to:
+  /// **'This snippet does not fit. The draft is near its 10,000 character limit.'**
+  String get snippetTooLong;
+
+  /// Button and screen title
+  ///
+  /// In en, this message translates to:
+  /// **'New snippet'**
+  String get newSnippet;
+
+  /// Empty panel
+  ///
+  /// In en, this message translates to:
+  /// **'Versions appear here as you write. Every AI draft and every restore is kept.'**
+  String get versionsEmpty;
+
+  /// Filter of the versions
+  ///
+  /// In en, this message translates to:
+  /// **'One for each angle'**
+  String get oneEachAngle;
+
+  /// A version
+  ///
+  /// In en, this message translates to:
+  /// **'Version {number}'**
+  String versionNumber(int number);
+
+  /// Length of a text
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 word} other{{count} words}}'**
+  String wordCount(int count);
+
+  /// Length of a text
+  ///
+  /// In en, this message translates to:
+  /// **'{count} characters'**
+  String characterCount(String count);
+
+  /// Button: a version may be removed again
+  ///
+  /// In en, this message translates to:
+  /// **'Stop keeping'**
+  String get unpinWord;
+
+  /// Bottom of the versions
+  ///
+  /// In en, this message translates to:
+  /// **'Tapish keeps the 50 newest versions and any you keep.'**
+  String get versionsKept;
+
+  /// After a restore
+  ///
+  /// In en, this message translates to:
+  /// **'Version restored. The text before it is kept.'**
+  String get versionRestored;
+
+  /// Leaves the comparison
+  ///
+  /// In en, this message translates to:
+  /// **'Show the text'**
+  String get viewText;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Compare with current'**
+  String get compareNow;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get restoreWord;
+
+  /// Heading in a comparison
+  ///
+  /// In en, this message translates to:
+  /// **'That version'**
+  String get thatVersion;
+
+  /// Heading in a comparison
+  ///
+  /// In en, this message translates to:
+  /// **'The text now'**
+  String get textNow;
+
+  /// Panel title
+  ///
+  /// In en, this message translates to:
+  /// **'Brief'**
+  String get briefTitle;
+
+  /// Top of the brief
+  ///
+  /// In en, this message translates to:
+  /// **'These choices shape the next draft. They never change the text you have.'**
+  String get briefText;
+
+  /// Choice in the brief
+  ///
+  /// In en, this message translates to:
+  /// **'Length'**
+  String get briefLength;
+
+  /// Field in the brief
+  ///
+  /// In en, this message translates to:
+  /// **'Character limit (optional)'**
+  String get briefLimit;
+
+  /// Under the field
+  ///
+  /// In en, this message translates to:
+  /// **'Use this when the box you will paste into has a limit.'**
+  String get briefLimitHelp;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'Use a whole number from 200 to 10,000.'**
+  String get briefLimitWrong;
+
+  /// Choice in the brief
+  ///
+  /// In en, this message translates to:
+  /// **'Angle'**
+  String get briefAngle;
+
+  /// Choice in the brief
+  ///
+  /// In en, this message translates to:
+  /// **'Tone'**
+  String get briefTone;
+
+  /// Choice in the brief
+  ///
+  /// In en, this message translates to:
+  /// **'Points to make'**
+  String get briefPoints;
+
+  /// Choice in the brief
+  ///
+  /// In en, this message translates to:
+  /// **'Profile facts to use'**
+  String get briefFacts;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Move “{item}” up'**
+  String moveUp(String item);
+
+  /// No more points fit
+  ///
+  /// In en, this message translates to:
+  /// **'6 points is the most a short reply can carry.'**
+  String get pointsFull;
+
+  /// Field and button
+  ///
+  /// In en, this message translates to:
+  /// **'Add a point'**
+  String get addPoint;
+
+  /// Over suggested points
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested from this lead'**
+  String get suggestedPoints;
+
+  /// A suggested point
+  ///
+  /// In en, this message translates to:
+  /// **'Answer: {question}'**
+  String pointAnswer(String question);
+
+  /// A suggested point
+  ///
+  /// In en, this message translates to:
+  /// **'Say whether {day} works'**
+  String pointDeadline(String day);
+
+  /// A suggested point
+  ///
+  /// In en, this message translates to:
+  /// **'Say what fits in {amount}'**
+  String pointBudget(String amount);
+
+  /// Empty list in the brief
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile has no facts yet. A draft can only say what is in your profile.'**
+  String get noFacts;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Open my profile'**
+  String get openProfile;
+
+  /// Search field
+  ///
+  /// In en, this message translates to:
+  /// **'Search facts'**
+  String get searchFacts;
+
+  /// Button over a group
+  ///
+  /// In en, this message translates to:
+  /// **'Tick all'**
+  String get tickAll;
+
+  /// Button over a group
+  ///
+  /// In en, this message translates to:
+  /// **'Untick all'**
+  String get untickAll;
+
+  /// Beside a fact whose words are in the lead
+  ///
+  /// In en, this message translates to:
+  /// **'Matches this lead'**
+  String get matchesLead;
+
+  /// Tab
+  ///
+  /// In en, this message translates to:
+  /// **'Claims'**
+  String get panelClaims;
+
+  /// Tab
+  ///
+  /// In en, this message translates to:
+  /// **'Checklist'**
+  String get panelChecklist;
+
+  /// Tab
+  ///
+  /// In en, this message translates to:
+  /// **'Angles'**
+  String get panelAngles;
+
+  /// Tab
+  ///
+  /// In en, this message translates to:
+  /// **'Snippets'**
+  String get panelSnippets;
+
+  /// Tab
+  ///
+  /// In en, this message translates to:
+  /// **'Versions'**
+  String get panelVersions;
+
+  /// While the studio loads
+  ///
+  /// In en, this message translates to:
+  /// **'Opening the draft…'**
+  String get openingDraft;
+
+  /// Dialog title
+  ///
+  /// In en, this message translates to:
+  /// **'This draft has used its 5 AI changes'**
+  String get changesUsed;
+
+  /// Dialog text
+  ///
+  /// In en, this message translates to:
+  /// **'One more change uses 1 of your monthly drafts ({left} left).'**
+  String changesUsedText(int left);
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Use 1 draft'**
+  String get useOneDraft;
+
+  /// Dialog title in the demo
+  ///
+  /// In en, this message translates to:
+  /// **'This needs an account'**
+  String get needsAccount;
+
+  /// Dialog text in the demo
+  ///
+  /// In en, this message translates to:
+  /// **'Demo Mode builds sample drafts only.'**
+  String get needsAccountText;
+
+  /// After a sentence was removed
+  ///
+  /// In en, this message translates to:
+  /// **'Sentence removed'**
+  String get sentenceRemoved;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'The text could not be copied. Select it and copy it yourself.'**
+  String get copyFailed;
+
+  /// After the person says it was submitted
+  ///
+  /// In en, this message translates to:
+  /// **'Marked as submitted'**
+  String get markedSubmitted;
+
+  /// Button and dialog title
+  ///
+  /// In en, this message translates to:
+  /// **'Start from a template'**
+  String get startTemplate;
+
+  /// Text of the dialog
+  ///
+  /// In en, this message translates to:
+  /// **'The text you have now is kept in Versions.'**
+  String get templateKeeps;
+
+  /// Empty list
+  ///
+  /// In en, this message translates to:
+  /// **'No reply templates here. Restore the starter set or make your own.'**
+  String get noTemplates;
+
+  /// Title of the studio
+  ///
+  /// In en, this message translates to:
+  /// **'Proposal'**
+  String get proposalTitle;
+
+  /// Menu item
+  ///
+  /// In en, this message translates to:
+  /// **'Rewrite this paragraph'**
+  String get rewriteParagraph;
+
+  /// Menu item
+  ///
+  /// In en, this message translates to:
+  /// **'Save selection as snippet'**
+  String get saveSnippet;
+
+  /// Menu item: goes to the next open claim
+  ///
+  /// In en, this message translates to:
+  /// **'Next flag'**
+  String get nextFlag;
+
+  /// Menu item
+  ///
+  /// In en, this message translates to:
+  /// **'I submitted it'**
+  String get iSubmitted;
+
+  /// Menu item
+  ///
+  /// In en, this message translates to:
+  /// **'Turn AI on for this lead'**
+  String get allowAi;
+
+  /// Menu item: turns AI off for this lead
+  ///
+  /// In en, this message translates to:
+  /// **'The client asked for no AI'**
+  String get askedNoAi;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the lead'**
+  String get backToLead;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the text'**
+  String get backToText;
+
+  /// Hint in the editor
+  ///
+  /// In en, this message translates to:
+  /// **'Type or paste your proposal'**
+  String get typeProposal;
+
+  /// Name of the editor for a screen reader
+  ///
+  /// In en, this message translates to:
+  /// **'Proposal text'**
+  String get proposalText;
+
+  /// The editor is full
+  ///
+  /// In en, this message translates to:
+  /// **'This draft is at the 10,000 character limit.'**
+  String get draftFull;
+
+  /// Under a sample draft
+  ///
+  /// In en, this message translates to:
+  /// **'Sample draft. Built on this device from a template and the sample profile. It was not written by AI.'**
+  String get sampleLine;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Show what the client wrote'**
+  String get showClient;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Hide what the client wrote'**
+  String get hideClient;
+
+  /// Heading
+  ///
+  /// In en, this message translates to:
+  /// **'What the client wrote'**
+  String get clientWrote;
+
+  /// Title of a notice
+  ///
+  /// In en, this message translates to:
+  /// **'You submit this yourself on {name}'**
+  String youSubmit(String name);
+
+  /// Text of a notice
+  ///
+  /// In en, this message translates to:
+  /// **'Tapish never submits, bids or sends messages for you. Keep messages and payment on {name}.'**
+  String keepOn(String name);
+
+  /// A closed lead
+  ///
+  /// In en, this message translates to:
+  /// **'This lead is marked {stage}. Reopen it to write a new draft.'**
+  String leadClosed(String stage);
+
+  /// Title of a notice
+  ///
+  /// In en, this message translates to:
+  /// **'AI drafting is off for this lead'**
+  String get aiOffForLead;
+
+  /// Text of a notice
+  ///
+  /// In en, this message translates to:
+  /// **'This lead says the client does not want AI-written replies. You can write by hand, start from a template or add snippets.'**
+  String get noAiFound;
+
+  /// Text of a notice
+  ///
+  /// In en, this message translates to:
+  /// **'The client asked for no AI. You can write by hand, start from a template or add snippets.'**
+  String get noAiText;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'I read it differently, turn AI on'**
+  String get readDifferently;
+
+  /// Title of a notice
+  ///
+  /// In en, this message translates to:
+  /// **'This draft was changed on another device'**
+  String get changedElsewhere;
+
+  /// Text of a notice
+  ///
+  /// In en, this message translates to:
+  /// **'Both copies are kept in Versions.'**
+  String get changedElsewhereText;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get viewWord;
+
+  /// Title of a notice
+  ///
+  /// In en, this message translates to:
+  /// **'This lead contains text written to steer AI tools'**
+  String get steeringFound;
+
+  /// Text of a notice
+  ///
+  /// In en, this message translates to:
+  /// **'Tapish ignored it. Some clients add a line like this to check that a person read the post. Read it, and if you want to follow it, type that part yourself.'**
+  String get steeringText;
+
+  /// Button: shows the passage found in the lead
+  ///
+  /// In en, this message translates to:
+  /// **'Show the text'**
+  String get showText;
+
+  /// Title of a notice
+  ///
+  /// In en, this message translates to:
+  /// **'There are contact details in this draft'**
+  String get contactInDraft;
+
+  /// Text of a notice
+  ///
+  /// In en, this message translates to:
+  /// **'Marketplaces usually do not allow contact details in a proposal. Check the rules of {name}.'**
+  String contactInDraftText(String name);
+
+  /// Under the notices
+  ///
+  /// In en, this message translates to:
+  /// **'This lead is very long. The draft used the first 12,000 characters.'**
+  String get leadCut;
+
+  /// In the brief line
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{no points} =1{1 point} other{{count} points}}'**
+  String pointsCount(int count);
+
+  /// In the brief line
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 fact} other{{count} facts}}'**
+  String factsCount(int count);
+
+  /// Opens the brief
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get changeWord;
+
+  /// Under the brief line
+  ///
+  /// In en, this message translates to:
+  /// **'Brief changed. Write again to use it.'**
+  String get briefChanged;
+
+  /// Opens the angles
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{See 1 other angle} other{See {count} other angles}}'**
+  String otherAngles(int count);
+
+  /// Heading
+  ///
+  /// In en, this message translates to:
+  /// **'No draft yet'**
+  String get noDraft;
+
+  /// Under the heading
+  ///
+  /// In en, this message translates to:
+  /// **'Tapish can write a first draft from this lead and your profile, or you can write it yourself.'**
+  String get noDraftText;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Write a draft'**
+  String get writeDraft;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Write it myself'**
+  String get writeMyself;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Write it again'**
+  String get writeAgain;
+
+  /// Progress of a draft
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the lead and your profile'**
+  String get stageReading;
+
+  /// Progress of a draft
+  ///
+  /// In en, this message translates to:
+  /// **'Writing'**
+  String get stageWriting;
+
+  /// Progress of a draft
+  ///
+  /// In en, this message translates to:
+  /// **'Checking claims against your profile'**
+  String get stageChecking;
+
+  /// Progress of a draft
+  ///
+  /// In en, this message translates to:
+  /// **'Building a sample draft'**
+  String get stageSample;
+
+  /// Button: stops the writing
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get stopWord;
+
+  /// Notice while writing
+  ///
+  /// In en, this message translates to:
+  /// **'This is taking longer than usual.'**
+  String get takesLonger;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Keep waiting'**
+  String get keepWaiting;
+
+  /// In place of the AI meter
+  ///
+  /// In en, this message translates to:
+  /// **'Demo Mode: sample drafts only'**
+  String get meterDemo;
+
+  /// In place of the AI meter
+  ///
+  /// In en, this message translates to:
+  /// **'AI is in test mode here: sample drafts only'**
+  String get meterNoKey;
+
+  /// The AI meter
+  ///
+  /// In en, this message translates to:
+  /// **'{left} of {most} AI drafts left this month'**
+  String meterLeft(String left, String most);
+
+  /// Why copying is off
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 claim needs your decision before you can copy.} other{{count} claims need your decision before you can copy.}}'**
+  String claimsToDecide(int count);
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Open Claims'**
+  String get openClaimsPanel;
+
+  /// Button for a direct lead
+  ///
+  /// In en, this message translates to:
+  /// **'Copy text'**
+  String get copyProposalText;
+
+  /// Button for a marketplace lead without a link
+  ///
+  /// In en, this message translates to:
+  /// **'Copy proposal'**
+  String get copyProposal;
+
+  /// Button for a marketplace lead
+  ///
+  /// In en, this message translates to:
+  /// **'Copy and open the post'**
+  String get copyAndOpen;
+
+  /// How many checks pass
+  ///
+  /// In en, this message translates to:
+  /// **'{part} of {all}'**
+  String countOf(int part, int all);
+
+  /// Settings screen
+  ///
+  /// In en, this message translates to:
+  /// **'Templates'**
+  String get templates;
+
+  /// Under the settings row
+  ///
+  /// In en, this message translates to:
+  /// **'Reply templates and snippets'**
+  String get templatesLine;
+
+  /// Under the title
+  ///
+  /// In en, this message translates to:
+  /// **'Text you write once and use again. There is no AI in it.'**
+  String get templatesText;
+
+  /// Tab
+  ///
+  /// In en, this message translates to:
+  /// **'Reply templates'**
+  String get replyTemplates;
+
+  /// Button and screen title
+  ///
+  /// In en, this message translates to:
+  /// **'New template'**
+  String get newTemplate;
+
+  /// Screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Edit template'**
+  String get editTemplate;
+
+  /// Screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Edit snippet'**
+  String get editSnippet;
+
+  /// Limit reached
+  ///
+  /// In en, this message translates to:
+  /// **'This workspace has {most} of these, which is the most it can hold. Delete one you no longer use.'**
+  String textsFull(int most);
+
+  /// Search field
+  ///
+  /// In en, this message translates to:
+  /// **'Search templates and snippets'**
+  String get searchTexts;
+
+  /// Search without a result
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing matches “{query}”.'**
+  String nothingMatches(String query);
+
+  /// A template that came with Tapish
+  ///
+  /// In en, this message translates to:
+  /// **'Starter'**
+  String get starterWord;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate “{item}”'**
+  String duplicateItem(String item);
+
+  /// Name of a duplicate
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (copy)'**
+  String copyOf(String name);
+
+  /// After a deletion
+  ///
+  /// In en, this message translates to:
+  /// **'“{name}” deleted'**
+  String textDeleted(String name);
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Restore starter set'**
+  String get restoreStarters;
+
+  /// Under the button
+  ///
+  /// In en, this message translates to:
+  /// **'Adds back every starter that was deleted or edited, as a fresh copy. Nothing of yours is changed.'**
+  String get restoreStartersText;
+
+  /// After the button
+  ///
+  /// In en, this message translates to:
+  /// **'Starter set restored'**
+  String get startersRestored;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Back to templates'**
+  String get backToTemplates;
+
+  /// A template that was deleted
+  ///
+  /// In en, this message translates to:
+  /// **'This text is not here any more.'**
+  String get textGone;
+
+  /// Field
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get nameWord;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'Give it a name.'**
+  String get nameMissing;
+
+  /// Field
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get titleWord;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'Give it a title.'**
+  String get titleMissing;
+
+  /// Field
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get textWord;
+
+  /// Under the text of a template
+  ///
+  /// In en, this message translates to:
+  /// **'Put [square brackets] around what you fill in each time, such as [their main goal].'**
+  String get blanksHelp;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'A snippet needs some text.'**
+  String get snippetNeedsText;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'A template needs some text.'**
+  String get templateNeedsText;
+
+  /// Heading
+  ///
+  /// In en, this message translates to:
+  /// **'Add a field'**
+  String get addField;
+
+  /// Under the heading
+  ///
+  /// In en, this message translates to:
+  /// **'A field is filled in when you use the text.'**
+  String get addFieldText;
+
+  /// A field for a template
+  ///
+  /// In en, this message translates to:
+  /// **'Your name'**
+  String get fieldMyName;
+
+  /// A field for a template
+  ///
+  /// In en, this message translates to:
+  /// **'Your business name'**
+  String get fieldBusiness;
+
+  /// A field for a template
+  ///
+  /// In en, this message translates to:
+  /// **'Client’s name'**
+  String get fieldClientName;
+
+  /// A field for a template
+  ///
+  /// In en, this message translates to:
+  /// **'Client’s first name'**
+  String get fieldClientFirst;
+
+  /// A field for a template
+  ///
+  /// In en, this message translates to:
+  /// **'Client’s company'**
+  String get fieldClientCompany;
+
+  /// A field for a template
+  ///
+  /// In en, this message translates to:
+  /// **'Title of the lead'**
+  String get fieldLeadTitle;
+
+  /// A field for a template
+  ///
+  /// In en, this message translates to:
+  /// **'Today’s date'**
+  String get fieldToday;
+
+  /// Under a starter
+  ///
+  /// In en, this message translates to:
+  /// **'This is a starter. Your changes make it yours, and the starter set can be restored.'**
+  String get starterEdit;
+
+  /// Part of the profile
+  ///
+  /// In en, this message translates to:
+  /// **'Results and clients'**
+  String get workProof;
+
+  /// Under the title
+  ///
+  /// In en, this message translates to:
+  /// **'What a proposal can prove. It never says more than this.'**
+  String get workProofText;
+
+  /// Under the profile row
+  ///
+  /// In en, this message translates to:
+  /// **'{results, plural, =0{No results} =1{1 result} other{{results} results}} · {clients, plural, =0{no clients} =1{1 client} other{{clients} clients}}'**
+  String workLine(int results, int clients);
+
+  /// Field
+  ///
+  /// In en, this message translates to:
+  /// **'Years of experience (optional)'**
+  String get yearsField;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'Use a whole number from 0 to 60.'**
+  String get yearsWrong;
+
+  /// Over the results
+  ///
+  /// In en, this message translates to:
+  /// **'Use real numbers you can show. A proposal repeats them exactly as you type them.'**
+  String get resultsText;
+
+  /// Empty list
+  ///
+  /// In en, this message translates to:
+  /// **'No results yet. One real result with a number does more for a proposal than a list of skills.'**
+  String get resultsEmpty;
+
+  /// Button and screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Add a result'**
+  String get addResult;
+
+  /// Screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Edit result'**
+  String get editResult;
+
+  /// Under the title field
+  ///
+  /// In en, this message translates to:
+  /// **'For example: Rebuilt the checkout for an online shop'**
+  String get resultTitleHelp;
+
+  /// Field
+  ///
+  /// In en, this message translates to:
+  /// **'What you did'**
+  String get whatYouDid;
+
+  /// Heading over the numbers
+  ///
+  /// In en, this message translates to:
+  /// **'Numbers (up to 3)'**
+  String get resultNumbers;
+
+  /// Field, for example Sales
+  ///
+  /// In en, this message translates to:
+  /// **'Number {index}: what it is'**
+  String numberLabel(int index);
+
+  /// Field, for example +38%
+  ///
+  /// In en, this message translates to:
+  /// **'Value {index}'**
+  String numberValue(int index);
+
+  /// Field
+  ///
+  /// In en, this message translates to:
+  /// **'Year (optional)'**
+  String get yearOptional;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a year from 1950 to {year}.'**
+  String yearWrong(String year);
+
+  /// Heading
+  ///
+  /// In en, this message translates to:
+  /// **'Clients you may name'**
+  String get clientsToName;
+
+  /// Under the heading
+  ///
+  /// In en, this message translates to:
+  /// **'Only name a client who agreed to it. If you met a client on a marketplace, check its rules first.'**
+  String get clientsText;
+
+  /// Empty list
+  ///
+  /// In en, this message translates to:
+  /// **'No clients listed. Proposals will not name or describe any client.'**
+  String get clientsEmpty;
+
+  /// Button and screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Add a client'**
+  String get addClient;
+
+  /// Screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Edit client'**
+  String get editClient;
+
+  /// Field
+  ///
+  /// In en, this message translates to:
+  /// **'Client’s name or company'**
+  String get clientNameField;
+
+  /// Field
+  ///
+  /// In en, this message translates to:
+  /// **'How to describe them without the name'**
+  String get clientDescribe;
+
+  /// Under the field
+  ///
+  /// In en, this message translates to:
+  /// **'For example: an online shop in the UK'**
+  String get clientDescribeHelp;
+
+  /// A client that cannot be described
+  ///
+  /// In en, this message translates to:
+  /// **'Add a description, or this client will not be mentioned.'**
+  String get clientNeedsText;
+
+  /// Permission
+  ///
+  /// In en, this message translates to:
+  /// **'I may name them'**
+  String get mayName;
+
+  /// Permission
+  ///
+  /// In en, this message translates to:
+  /// **'Describe them, do not name them'**
+  String get mayDescribe;
+
+  /// Permission
+  ///
+  /// In en, this message translates to:
+  /// **'Do not mention them'**
+  String get mayNot;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Back to results and clients'**
+  String get backToWork;
+
+  /// A setting is on
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get onWord;
+
+  /// A setting is off
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get offWord;
+
+  /// A change that waits to sync
+  ///
+  /// In en, this message translates to:
+  /// **'Proposal for “{title}”'**
+  String changeDraft(String title);
+
+  /// A change that waits to sync
+  ///
+  /// In en, this message translates to:
+  /// **'New template: “{title}”'**
+  String changeNewText(String title);
+
+  /// A change that waits to sync
+  ///
+  /// In en, this message translates to:
+  /// **'Template: “{title}”'**
+  String changeText(String title);
+
+  /// A change that waits to sync
+  ///
+  /// In en, this message translates to:
+  /// **'Template deleted: “{title}”'**
+  String changeTextDeleted(String title);
+
+  /// Button: fills the details of a lead from its text
+  ///
+  /// In en, this message translates to:
+  /// **'Read with AI'**
+  String get readWithAi;
+
+  /// Under the button
+  ///
+  /// In en, this message translates to:
+  /// **'Fills in what the text says and nobody has filled in yet.'**
+  String get readWithAiText;
+
+  /// On the button while the AI reads
+  ///
+  /// In en, this message translates to:
+  /// **'Reading…'**
+  String get readingNow;
+
+  /// After the AI read a lead
+  ///
+  /// In en, this message translates to:
+  /// **'The details are filled in from the text. Check them.'**
+  String get aiReadDone;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'The text could not be read just now. Nothing was counted. Fill in the fields by hand, or try again.'**
+  String get aiReadFailed;
+
+  /// The monthly limit is reached
+  ///
+  /// In en, this message translates to:
+  /// **'You have used all {most} AI readings for this month. You get more on {day}.'**
+  String readingsUsed(String most, String day);
+
+  /// Why the button is off
+  ///
+  /// In en, this message translates to:
+  /// **'You are offline. AI needs a connection.'**
+  String get aiNeedsConnection;
+
+  /// Marks a value the AI took from the text
+  ///
+  /// In en, this message translates to:
+  /// **'Read by AI'**
+  String get readByAi;
+
+  /// Button on a lead
+  ///
+  /// In en, this message translates to:
+  /// **'Write a proposal'**
+  String get writeProposal;
 }
 
 class _StringsDelegate extends LocalizationsDelegate<Strings> {

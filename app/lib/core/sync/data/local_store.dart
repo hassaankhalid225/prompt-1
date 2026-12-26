@@ -193,8 +193,10 @@ class LocalStore extends _$LocalStore {
         r"(select json_extract(l.shown, '$.title') from records l "
         "where l.kind = 'leads' and l.id = "
         r"coalesce(json_extract(r.shown, '$.lead_id'), "
-        r"json_extract(o.fields, '$.lead_id')) "
-        "), '') as lead_title "
+        r"json_extract(o.fields, '$.lead_id'), "
+        r"json_extract(o.fields, '$.draft_id'), "
+        r"json_extract(r.shown, '$.draft_id'), o.record_id) "
+        r"), json_extract(r.shown, '$.name'), '') as lead_title "
         'from outbox o left join records r '
         'on r.kind = o.kind and r.id = o.record_id '
         "where o.workspace_id = ? and o.kind <> 'conflicts' order by o.seq",
@@ -252,15 +254,40 @@ class LocalStore extends _$LocalStore {
   Future<String> insertRecord(
     String workspaceId,
     SyncTable table,
-    Map<String, Object?> fields,
-  ) async {
-    final id = _uuid.v7();
+    Map<String, Object?> fields, {
+    String? withId,
+  }) async {
+    final id = withId ?? _uuid.v7();
     await transaction(() async {
       await _enqueue(workspaceId, table, id, ChangeKind.insert, fields, {});
       await _show(table, id, workspaceId);
     });
     return id;
   }
+
+  /// Edits the record with this id, or makes it when there is none.
+  Future<void> putRecord(
+    String workspaceId,
+    SyncTable table,
+    String id,
+    Map<String, Object?> fields,
+  ) => transaction(() async {
+    if (await _record(table, id).getSingleOrNull() == null) {
+      await insertRecord(workspaceId, table, fields, withId: id);
+    } else {
+      await updateRecord(table, id, fields);
+    }
+  });
+
+  /// Whether a change of this record waits to be sent.
+  Future<bool> isWaiting(SyncTable table, String id) async =>
+      (await (select(outbox)
+                ..where(
+                  (e) => e.kind.equalsValue(table) & e.recordId.equals(id),
+                )
+                ..limit(1))
+              .get())
+          .isNotEmpty;
 
   Future<void> updateRecord(
     SyncTable table,
@@ -336,18 +363,18 @@ class LocalStore extends _$LocalStore {
       final all = await (select(
         outbox,
       )..where((e) => e.workspaceId.equals(entry.workspaceId))).get();
-      final notes = {
+      // Its notes, its draft and the versions of that.
+      final parts = {
         for (final e in all)
-          if (e.kind == SyncTable.notes &&
-              e.change == ChangeKind.insert &&
-              _decode(e.fields)['lead_id'] == entry.recordId)
-            e.recordId,
+          if (e.change == ChangeKind.insert)
+            if (_decode(e.fields) case final fields
+                when fields['lead_id'] == entry.recordId ||
+                    fields['draft_id'] == entry.recordId)
+              e.recordId,
       };
       dropped = [
         for (final e in all)
-          if ((e.kind == entry.kind && e.recordId == entry.recordId) ||
-              (e.kind == SyncTable.notes && notes.contains(e.recordId)))
-            e,
+          if (e.recordId == entry.recordId || parts.contains(e.recordId)) e,
       ];
     }
     await (delete(

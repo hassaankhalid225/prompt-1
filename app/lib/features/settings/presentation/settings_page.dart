@@ -15,6 +15,7 @@ class SettingsPage extends StatelessWidget {
     super.key,
     this.text,
     this.backTo = Routes.settings,
+    this.backLabel,
   });
 
   final String title;
@@ -24,6 +25,9 @@ class SettingsPage extends StatelessWidget {
   /// The screen this one belongs to. The settings list itself stands beside
   /// its screens on wide windows, where no way back to it is needed.
   final String backTo;
+
+  /// The words for the way back, where it is neither settings nor the profile.
+  final String? backLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -38,7 +42,7 @@ class SettingsPage extends StatelessWidget {
           title: title,
           subtitle: text,
           mark: const SyncMark(),
-          backLabel: home ? s.backToSettings : s.backToProfile,
+          backLabel: backLabel ?? (home ? s.backToSettings : s.backToProfile),
           onBack: home && WindowSize.of(context).twoPane
               ? null
               : () => context.go(backTo),

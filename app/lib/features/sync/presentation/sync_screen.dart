@@ -151,6 +151,10 @@ String changeWords(Strings s, WaitingChange change) {
     SyncTable.leads => s.changeLead(title),
     SyncTable.notes when deletes => s.changeNoteDeleted(title),
     SyncTable.notes => s.changeNote(title),
+    SyncTable.drafts || SyncTable.draftVersions => s.changeDraft(title),
+    SyncTable.templates when isNew => s.changeNewText(title),
+    SyncTable.templates when deletes => s.changeTextDeleted(title),
+    SyncTable.templates => s.changeText(title),
     // Closing a notice is not in the list.
     SyncTable.conflicts => '',
   };

@@ -1,6 +1,22 @@
-/// Records that are kept on the device. Leads and notes can be made and edited
-/// offline; a conflict notice comes from the server and can only be closed.
-enum SyncTable { leads, notes, conflicts }
+/// Records that are kept on the device. All can be made and edited offline but
+/// conflict notices, which come from the server and can only be closed.
+enum SyncTable {
+  leads('leads'),
+  notes('notes'),
+  conflicts('conflicts'),
+
+  /// The reply to a lead. It has the id of its lead.
+  drafts('drafts'),
+  draftVersions('draft_versions'),
+
+  /// Reply templates and snippets.
+  templates('templates');
+
+  const SyncTable(this.onServer);
+
+  /// Its name on the server.
+  final String onServer;
+}
 
 /// Whether a change makes a record or edits one.
 enum ChangeKind { insert, update }
@@ -49,7 +65,7 @@ class OutgoingChange {
   Map<String, Object?> toJson() => {
     'key': key,
     'op': kind.name,
-    'table': table.name,
+    'table': table.onServer,
     'id': recordId,
     'workspace': workspaceId,
     'fields': fields,

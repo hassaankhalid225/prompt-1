@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:tapish/features/leads/domain/lead.dart';
+import 'package:tapish/features/workspace/domain/my_workspace.dart';
 
 /// One thing the app did by itself.
 @immutable
@@ -24,6 +25,8 @@ class Workspace {
     required this.firstName,
     required this.leads,
     required this.activity,
+    this.person = '',
+    this.facts = const [],
   });
 
   factory Workspace.fromJson(Map<String, Object?> json) {
@@ -31,6 +34,16 @@ class Workspace {
     return Workspace(
       name: about['name']! as String,
       firstName: about['firstName']! as String,
+      person: about['person']! as String,
+      facts: [
+        for (final (i, fact)
+            in (json['profile']! as List).cast<Map<String, Object?>>().indexed)
+          Fact(
+            'sample-$i',
+            FactKind.values.byName(fact['kind']! as String),
+            {...fact}..remove('kind'),
+          ),
+      ],
       leads: [
         for (final l in (json['leads']! as List).cast<Map<String, Object?>>())
           Lead.fromJson(l),
@@ -50,6 +63,10 @@ class Workspace {
 
   final String name;
   final String firstName;
+  final String person;
+
+  /// The sample profile, for sample drafts.
+  final List<Fact> facts;
   final List<Lead> leads;
   final List<ActivityEntry> activity;
 

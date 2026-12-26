@@ -20,6 +20,7 @@ import 'package:tapish/features/my_leads/presentation/lead_notes.dart';
 import 'package:tapish/features/my_leads/presentation/lead_words.dart';
 import 'package:tapish/features/scoring/data/scores.dart';
 import 'package:tapish/features/scoring/presentation/score_words.dart';
+import 'package:tapish/features/studio/presentation/read_with_ai.dart';
 import 'package:tapish/features/sync/presentation/conflicts.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
 
@@ -193,7 +194,7 @@ class MyLeadDetail extends ConsumerWidget {
         ),
         if (budget != null)
           _Mark(
-            read: lead.fieldSources['value'] == 'rules',
+            source: lead.fieldSources['value'],
             doubt: lead.doubts.contains('currency')
                 ? s.currencyAssumed(budget.currency)
                 : null,
@@ -293,15 +294,25 @@ class MyLeadDetail extends ConsumerWidget {
                       ],
                       StageStepper(lead.stage),
                       const SizedBox(height: TapishSpace.s3),
-                      Align(
-                        alignment: AlignmentDirectional.centerStart,
-                        child: TapishButton(
-                          label: s.setStage,
-                          kind: ButtonKind.secondary,
-                          onPressed: changes == null
-                              ? null
-                              : () => _setStage(context, changes),
-                        ),
+                      Wrap(
+                        spacing: TapishSpace.s2,
+                        runSpacing: TapishSpace.s2,
+                        children: [
+                          TapishButton(
+                            label: s.writeProposal,
+                            icon: TapishIcons.nib,
+                            onPressed: () => context.go(
+                              Routes.proposal((lead: lead.id, demo: false)),
+                            ),
+                          ),
+                          TapishButton(
+                            label: s.setStage,
+                            kind: ButtonKind.secondary,
+                            onPressed: changes == null
+                                ? null
+                                : () => _setStage(context, changes),
+                          ),
+                        ],
                       ),
                       const SizedBox(height: TapishSpace.s6),
                       Ledger(
@@ -352,11 +363,12 @@ class MyLeadDetail extends ConsumerWidget {
                         child: Overline(s.detailsTitle, color: c.ink),
                       ),
                       const SizedBox(height: TapishSpace.s2),
+                      ReadWithAi(lead),
                       for (final (name, value, key) in details)
                         _Detail(
                           name: name,
                           value: value,
-                          read: lead.fieldSources[key] == 'rules',
+                          source: lead.fieldSources[key],
                           doubt: lead.doubts.contains(key) ? s.checkDate : null,
                           copies: const {
                             'client_email', 'client_phone', 'link', //
@@ -415,14 +427,20 @@ class MyLeadDetail extends ConsumerWidget {
 
 /// Who gave a value, when it was not a person, and whether to look at it.
 class _Mark extends StatelessWidget {
-  const _Mark({required this.read, this.doubt});
+  const _Mark({required this.source, this.doubt});
 
-  final bool read;
+  /// "rules", "ai" or a person.
+  final Object? source;
   final String? doubt;
 
   @override
   Widget build(BuildContext context) {
-    final words = [if (read) Strings.of(context).readByRules, ?doubt];
+    final s = Strings.of(context);
+    final words = [
+      if (source == 'rules') s.readByRules,
+      if (source == 'ai') s.readByAi,
+      ?doubt,
+    ];
     return words.isEmpty
         ? const SizedBox.shrink()
         : Text(
@@ -436,7 +454,7 @@ class _Detail extends StatelessWidget {
   const _Detail({
     required this.name,
     required this.value,
-    required this.read,
+    required this.source,
     required this.copies,
     this.doubt,
   });
@@ -445,7 +463,7 @@ class _Detail extends StatelessWidget {
 
   /// Null shows "Not stated".
   final String? value;
-  final bool read;
+  final Object? source;
   final bool copies;
   final String? doubt;
 
@@ -474,7 +492,7 @@ class _Detail extends StatelessWidget {
                       color: value == null ? c.ink3 : c.ink,
                     ),
                   ),
-                  _Mark(read: read, doubt: doubt),
+                  _Mark(source: source, doubt: doubt),
                 ],
               ),
             ),

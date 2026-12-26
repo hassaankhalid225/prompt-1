@@ -1,3 +1,4 @@
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tapish/core/design/components/controls.dart';
 import 'package:tapish/core/design/components/lead_parts.dart';
@@ -6,13 +7,13 @@ import 'package:tapish/core/design/components/surfaces.dart';
 import 'package:tapish/core/design/components/text.dart';
 import 'package:tapish/core/design/theme.dart';
 import 'package:tapish/core/format/formats.dart';
+import 'package:tapish/core/router/router.dart';
 import 'package:tapish/features/demo/domain/workspace.dart';
 import 'package:tapish/features/leads/domain/lead.dart';
 import 'package:tapish/features/leads/presentation/lead_row.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
 
-/// One lead: what it is, why it scored so, and the words that came in. Its
-/// actions join in Phase 3.
+/// One lead: what it is, why it scored so, and the words that came in.
 class LeadDetail extends StatelessWidget {
   const LeadDetail({
     required this.lead,
@@ -112,6 +113,16 @@ class LeadDetail extends StatelessWidget {
           const SizedBox(height: TapishSpace.s4),
         ],
         StageStepper(lead.stage),
+        const SizedBox(height: TapishSpace.s3),
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: TapishButton(
+            label: s.writeProposal,
+            icon: TapishIcons.nib,
+            onPressed: () =>
+                context.go(Routes.proposal((lead: lead.id, demo: true))),
+          ),
+        ),
         const SizedBox(height: TapishSpace.s6),
         Ledger(score: lead.score, entries: _entries(s, lead)),
         const SizedBox(height: TapishSpace.s8),

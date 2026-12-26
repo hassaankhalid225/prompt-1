@@ -25,9 +25,14 @@ import 'package:tapish/features/settings/presentation/profile_screen.dart';
 import 'package:tapish/features/settings/presentation/region_screen.dart';
 import 'package:tapish/features/settings/presentation/security_screen.dart';
 import 'package:tapish/features/settings/presentation/settings_home.dart';
+import 'package:tapish/features/settings/presentation/work_screen.dart';
 import 'package:tapish/features/settings/presentation/workspace_screen.dart';
 import 'package:tapish/features/shell/presentation/not_found_screen.dart';
 import 'package:tapish/features/shell/presentation/shell.dart';
+import 'package:tapish/features/studio/data/studio.dart';
+import 'package:tapish/features/studio/presentation/ai_help.dart';
+import 'package:tapish/features/studio/presentation/studio_screen.dart';
+import 'package:tapish/features/studio/presentation/templates_screen.dart';
 import 'package:tapish/features/sync/presentation/left_behind.dart';
 import 'package:tapish/features/sync/presentation/sync_screen.dart';
 import 'package:tapish/features/today/presentation/today_screen.dart';
@@ -65,6 +70,11 @@ abstract final class Routes {
   static const data = '/settings/data';
   static const sync = '/settings/sync';
   static const scoring = '/settings/scoring';
+  static const ai = '/settings/ai';
+  static const templates = '/settings/templates';
+  static const snippets = '/settings/templates/snippets';
+  static const newTemplate = '/settings/templates/new';
+  static const newSnippet = '/settings/templates/snippets/new';
   static const otherChanges = '/other-changes';
   static const myLeads = '/leads';
   static const newLead = '/leads/new/type';
@@ -108,6 +118,12 @@ abstract final class Routes {
   static String profilePart(String part) => '$profile/$part';
   static String lead(String id) => '$leads/$id';
   static String myLead(String id) => '$myLeads/$id';
+  static String proposal(StudioId id, [String? panel]) =>
+      '${id.demo ? leads : myLeads}/${id.lead}/proposal'
+      '${panel == null ? '' : '?panel=$panel'}';
+  static String reusableText(String id) => '$templates/text/$id';
+  static String workEntry(String kind, String id) =>
+      '${profilePart('work')}/$kind/$id';
   static String editLead(String id) => '$myLeads/$id/edit';
 }
 
@@ -292,6 +308,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                 (id) => MyLeadsScreen(openId: id, task: LeadTask.edit),
                 onExit: mayLeave,
               ),
+              _studio('${Routes.myLeads}/:id/proposal', demo: false),
             ],
           ),
           StatefulShellBranch(
@@ -314,6 +331,41 @@ final routerProvider = Provider<GoRouter>((ref) {
               _settings(
                 Routes.profilePart('sources'),
                 const OriginsScreen(inSettings: true),
+              ),
+              _settings(Routes.profilePart('work'), const WorkScreen()),
+              for (final kind in [FactKind.result, FactKind.client])
+                _settings(
+                  Routes.workEntry(kind.name, ':id'),
+                  null,
+                  screenOf: (state) => WorkEntryScreen(
+                    key: state.pageKey,
+                    kind: kind,
+                    id: state.pathParameters['id']!,
+                  ),
+                  onExit: mayLeave,
+                ),
+              _settings(Routes.ai, const AiSettings()),
+              _settings(Routes.templates, const TemplatesScreen()),
+              _settings(Routes.snippets, const TemplatesScreen(snippets: true)),
+              for (final snippet in [false, true])
+                _settings(
+                  snippet ? Routes.newSnippet : Routes.newTemplate,
+                  null,
+                  screenOf: (state) => TextEditor(
+                    key: state.pageKey,
+                    snippet: snippet,
+                    body: state.extra as String?,
+                  ),
+                  onExit: mayLeave,
+                ),
+              _settings(
+                Routes.reusableText(':id'),
+                null,
+                screenOf: (state) => TextEditor(
+                  key: ValueKey(state.uri.path),
+                  id: state.pathParameters['id'],
+                ),
+                onExit: mayLeave,
               ),
               _settings(Routes.scoring, const RulesScreen(), onExit: mayLeave),
               _settings(Routes.workspace, const WorkspaceScreen()),
@@ -351,6 +403,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                   LeadsScreen(openId: state.pathParameters['id']),
                 ),
               ),
+              _studio('${Routes.leads}/:id/proposal', demo: true),
             ],
           ),
           StatefulShellBranch(
@@ -397,15 +450,31 @@ GoRoute _myLeads(
 );
 
 /// The list of settings and the open screen are one page, as with leads.
-GoRoute _settings(String path, Widget? screen, {ExitCallback? onExit}) =>
-    GoRoute(
-      path: path,
-      onExit: onExit,
-      pageBuilder: (_, _) => _page(
-        const ValueKey('settings'),
-        SettingsFrame(path: path, child: screen),
-      ),
-    );
+GoRoute _settings(
+  String path,
+  Widget? screen, {
+  ExitCallback? onExit,
+  Widget Function(GoRouterState state)? screenOf,
+}) => GoRoute(
+  path: path,
+  onExit: onExit,
+  pageBuilder: (_, state) => _page(
+    const ValueKey('settings'),
+    SettingsFrame(path: path, child: screenOf?.call(state) ?? screen),
+  ),
+);
+
+/// The studio is a page of its own. Its panels are the same page.
+GoRoute _studio(String path, {required bool demo}) => GoRoute(
+  path: path,
+  pageBuilder: (_, state) => _page(
+    ValueKey('studio ${state.pathParameters['id']}'),
+    StudioScreen(
+      id: (lead: state.pathParameters['id']!, demo: demo),
+      panel: StudioPanel.values.asNameMap()[state.uri.queryParameters['panel']],
+    ),
+  ),
+);
 
 String? _next(GoRouterState state) =>
     AuthRules.safeNext(state.uri.queryParameters['next']);

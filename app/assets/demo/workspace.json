@@ -5,7 +5,26 @@
   "person": "Lena Fischer",
   "firstName": "Lena"
  },
- "leads": [
+ "profile": [
+    {"kind": "role", "name": "Full-stack developer"},
+    {"kind": "skill", "name": "Flutter"},
+    {"kind": "skill", "name": "Firebase"},
+    {"kind": "skill", "name": "React"},
+    {"kind": "skill", "name": "TypeScript"},
+    {"kind": "skill", "name": "Node.js"},
+    {"kind": "skill", "name": "PostgreSQL"},
+    {"kind": "skill", "name": "WordPress"},
+    {"kind": "service", "name": "Mobile app development"},
+    {"kind": "service", "name": "Website speed work"},
+    {"kind": "service", "name": "API development"},
+    {"kind": "experience", "years": 9},
+    {"kind": "result", "title": "Built a booking app for a dental group", "text": "Patients book and move visits by phone, in step with the front desk", "numbers": [{"label": "Missed visits", "value": "-32%"}], "year": 2025},
+    {"kind": "result", "title": "Made an online shop load faster", "text": "Smaller images and fewer scripts on every page", "numbers": [{"label": "Load time", "value": "6.1 s to 1.9 s"}], "year": 2024},
+    {"kind": "sampleWork", "title": "Portfolio", "url": "https://northlight.example/work"},
+    {"kind": "hourlyRate", "minor": 8500, "currency": "USD"},
+    {"kind": "minimumProject", "minor": 150000, "currency": "USD"}
+  ],
+  "leads": [
   {
    "id": "1",
    "title": "Flutter app for a clinic booking system",

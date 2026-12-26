@@ -2570,4 +2570,1497 @@ class StringsEn extends Strings {
 
   @override
   String get keepWord => 'Keep';
+
+  @override
+  String get lengthShort => 'Short reply';
+
+  @override
+  String get lengthStandard => 'Standard';
+
+  @override
+  String get lengthDetailed => 'Detailed';
+
+  @override
+  String lengthRange(String length, int least, int most) {
+    return '$length ($least to $most words)';
+  }
+
+  @override
+  String get angleProblem => 'Their problem';
+
+  @override
+  String get angleProblemText => 'Leads with what the client needs solved.';
+
+  @override
+  String get angleSimilar => 'Similar work';
+
+  @override
+  String get angleSimilarText =>
+      'Leads with a result from your profile that is close to this job.';
+
+  @override
+  String get angleQuestion => 'A sharp question';
+
+  @override
+  String get angleQuestionText =>
+      'Leads with a question that shows you read the post.';
+
+  @override
+  String get anglePlan => 'A clear plan';
+
+  @override
+  String get anglePlanText => 'Leads with the steps you would take.';
+
+  @override
+  String get toneDirect => 'Plain and direct';
+
+  @override
+  String get toneWarm => 'Warm and friendly';
+
+  @override
+  String get toneFormal => 'Formal';
+
+  @override
+  String toneLike(String name) {
+    return 'Like “$name”';
+  }
+
+  @override
+  String get toneAddSample =>
+      'Add a sample of your own writing to get drafts that sound like you.';
+
+  @override
+  String get madeAi => 'AI draft';
+
+  @override
+  String get madeAiForYou => 'AI draft, written for you';
+
+  @override
+  String get madeAiChange => 'AI change';
+
+  @override
+  String get madePerson => 'Edited by hand';
+
+  @override
+  String get madeTemplate => 'From a template';
+
+  @override
+  String get madeOpening => 'Opening swapped';
+
+  @override
+  String madeRewritten(String angle) {
+    return 'Rewritten as $angle';
+  }
+
+  @override
+  String get madeRestored => 'Restored from an earlier version';
+
+  @override
+  String madeRestoredFrom(int number) {
+    return 'Restored from version $number';
+  }
+
+  @override
+  String get madeStopped => 'Stopped early';
+
+  @override
+  String get madeSample => 'Sample draft';
+
+  @override
+  String get madeKept => 'Other copy kept after a conflict';
+
+  @override
+  String get madeSubmitted => 'Submitted';
+
+  @override
+  String get labelAi => 'AI draft';
+
+  @override
+  String get labelAiForYou => 'AI draft, written for you';
+
+  @override
+  String get labelPerson => 'Edited by you';
+
+  @override
+  String get claimSkill => 'Skill';
+
+  @override
+  String get claimExperience => 'Experience';
+
+  @override
+  String get claimClient => 'Past client';
+
+  @override
+  String get claimResult => 'Result';
+
+  @override
+  String get claimNumber => 'Number';
+
+  @override
+  String get claimQualification => 'Qualification';
+
+  @override
+  String get claimRate => 'Rate';
+
+  @override
+  String get fromProfile => 'From your profile';
+
+  @override
+  String fromProfileFact(String fact) {
+    return 'From your profile: $fact';
+  }
+
+  @override
+  String get notInProfile => 'Not in your profile';
+
+  @override
+  String get notTicked => 'In your profile, but not ticked for this draft';
+
+  @override
+  String get matchesInstruction => 'This matches an instruction in the lead';
+
+  @override
+  String factHourly(String amount) {
+    return '$amount an hour';
+  }
+
+  @override
+  String factMinimum(String amount) {
+    return 'Projects from $amount';
+  }
+
+  @override
+  String factYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count years of experience',
+      one: '1 year of experience',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get aiOffline =>
+      'You are offline. AI drafting and the claims check need a connection. You can still read, edit and copy.';
+
+  @override
+  String get aiPausedTitle => 'AI is paused';
+
+  @override
+  String get aiPaused =>
+      'AI is paused for a short while so we can fix a problem. Everything else in Tapish keeps working.';
+
+  @override
+  String aiBudget(String day) {
+    return 'AI is paused for this workspace until $day. It reached the safety budget we set for AI use each month. Everything else in Tapish keeps working.';
+  }
+
+  @override
+  String get aiProductBudget =>
+      'AI is paused for everyone right now. We reached our own monthly AI budget and are working on it. Everything else in Tapish keeps working.';
+
+  @override
+  String get aiOutage =>
+      'AI isn’t available right now. Try again in a few minutes. Everything else in Tapish keeps working.';
+
+  @override
+  String get aiNotHere =>
+      'AI drafting is not available right now. Nothing was taken from your monthly drafts. You can write by hand, start from a template or add snippets.';
+
+  @override
+  String get aiLimitTitle => 'No AI drafts left this month';
+
+  @override
+  String aiLimit(String most, String day) {
+    return 'You have used all $most AI drafts for this month. You get $most more on $day. You can still write by hand, start from a template or add snippets.';
+  }
+
+  @override
+  String get profileThin => 'Your profile has no skills or services yet';
+
+  @override
+  String get profileThinText =>
+      'A draft would have nothing true to say about you. Add at least one first.';
+
+  @override
+  String get leadShort => 'This lead has almost no text';
+
+  @override
+  String get leadShortText =>
+      'Add what the client asked for, so the draft can answer it.';
+
+  @override
+  String boardNoAi(String board) {
+    return '$board does not let its text be read by AI';
+  }
+
+  @override
+  String get boardNoAiText =>
+      'Add your own points. A draft is then built from them and your profile.';
+
+  @override
+  String get thisSite => 'This site';
+
+  @override
+  String get tooFast => 'That was a lot of requests in a short time';
+
+  @override
+  String get tooFastText => 'Wait a few seconds and try again.';
+
+  @override
+  String get alreadyWriting => 'A draft is already being written for this lead';
+
+  @override
+  String get alreadyWritingText => 'It will appear here when it is ready.';
+
+  @override
+  String get aiRefused => 'The AI did not write a draft for this lead';
+
+  @override
+  String get aiRefusedText =>
+      'Nothing was taken from your monthly drafts. You can write it yourself or start from a template.';
+
+  @override
+  String get aiLost => 'Connection lost';
+
+  @override
+  String get aiLostText =>
+      'The draft is still being written on the server. It will appear here when you are back online.';
+
+  @override
+  String get aiFailed => 'The draft could not be written just now';
+
+  @override
+  String get aiFailedText =>
+      'Nothing was taken from your monthly drafts. Try again, or write it yourself.';
+
+  @override
+  String get aiAskTitle => 'Turn on AI help?';
+
+  @override
+  String get aiAskText =>
+      'Tapish can read leads and draft proposals using AI. To do that, the text involved is sent from our server to Anthropic, the company that makes the AI model. It is not used to train AI models. Anthropic keeps it for up to 30 days, then deletes it. Email addresses, phone numbers and street addresses that we can recognise are taken out before the text is sent. Payment details, passwords and signatures are never sent. Nothing AI writes is sent to a client until you have approved that exact text.';
+
+  @override
+  String get aiSeeWhat => 'See exactly what is sent';
+
+  @override
+  String get notNow => 'Not now';
+
+  @override
+  String get aiTurnOn => 'Turn on AI help';
+
+  @override
+  String get aiSettings => 'AI help';
+
+  @override
+  String get aiSettingsText => 'What AI may do for you, and what it is told.';
+
+  @override
+  String get aiTestMode => 'AI is in test mode on this server';
+
+  @override
+  String get aiTestModeText =>
+      'Results are simulated. Nothing is sent to an AI provider.';
+
+  @override
+  String get aiForMe => 'AI help for me';
+
+  @override
+  String get aiForWorkspace => 'Allow AI help in this workspace';
+
+  @override
+  String get aiThisMonth => 'This month';
+
+  @override
+  String aiResets(String day) {
+    return 'Resets on $day.';
+  }
+
+  @override
+  String get aiUseFailed => 'We couldn’t load your AI use.';
+
+  @override
+  String get meterDrafts => 'Proposal drafts';
+
+  @override
+  String get meterReadings => 'Lead readings';
+
+  @override
+  String usedOf(String used, String most) {
+    return '$used of $most';
+  }
+
+  @override
+  String get aiSent => 'What is sent to the AI provider';
+
+  @override
+  String get aiSentLead =>
+      'The title, the text, the budget and the deadline of the lead you ask about';
+
+  @override
+  String get aiSentProfile =>
+      'The profile facts ticked in the brief: skills, services, results and rates';
+
+  @override
+  String get aiSentSample =>
+      'Your writing sample, when the draft should sound like you';
+
+  @override
+  String get aiSentAsk =>
+      'Your points for the draft and what you ask to have changed';
+
+  @override
+  String get aiNeverSent => 'What is never sent';
+
+  @override
+  String get aiNeverContact =>
+      'Email addresses, phone numbers and street addresses that we can recognise';
+
+  @override
+  String get aiNeverPrivate =>
+      'Your notes, your password and your sign-in details';
+
+  @override
+  String get aiNeverPayment => 'Payment details and signatures';
+
+  @override
+  String get aiMissed =>
+      'We take out the email addresses, phone numbers and street addresses we can recognise before text is sent. One written in an unusual way can be missed.';
+
+  @override
+  String get aiMaker => 'AI by Anthropic (Claude)';
+
+  @override
+  String get askChanges => 'Ask for changes';
+
+  @override
+  String get changesAll => 'This will change the whole draft.';
+
+  @override
+  String get whatToChange => 'What to change';
+
+  @override
+  String get sayWhatToChange => 'Say what to change, in your own words.';
+
+  @override
+  String get askShorter => 'Shorter';
+
+  @override
+  String get askWarmer => 'Warmer';
+
+  @override
+  String get askFormal => 'More formal';
+
+  @override
+  String get askSimpler => 'Simpler words';
+
+  @override
+  String get askFirstLine => 'Stronger first line';
+
+  @override
+  String get changeIt => 'Change it';
+
+  @override
+  String get addToProfile => 'Add to my profile';
+
+  @override
+  String get addToMyProfile => 'Add to my profile';
+
+  @override
+  String get addToProfileDo => 'Add to profile';
+
+  @override
+  String get addToProfileText =>
+      'Proposals can use anything in your profile. Only add what is true.';
+
+  @override
+  String get addAs => 'Add as';
+
+  @override
+  String get groupService => 'Service';
+
+  @override
+  String get groupResult => 'Past result';
+
+  @override
+  String get groupSampleWork => 'Sample work';
+
+  @override
+  String get groupAbout => 'About you';
+
+  @override
+  String get groupRates => 'Rates';
+
+  @override
+  String get pastResults => 'Past results';
+
+  @override
+  String get whatIsTrue => 'What is true';
+
+  @override
+  String get thisIsTrue => 'This is true and I can show it if a client asks.';
+
+  @override
+  String get linkOptional => 'Link (optional)';
+
+  @override
+  String get rateAsNumber => 'Write the rate as a number, for example 60.';
+
+  @override
+  String get factNotSaved => 'The fact was not saved. Try again.';
+
+  @override
+  String get savingWord => 'Saving…';
+
+  @override
+  String get sendingWord => 'Sending…';
+
+  @override
+  String get beforeCopy => 'Before you copy';
+
+  @override
+  String get notCheckedOwn =>
+      'Your own edits were not checked for claims. Read them once more before you submit.';
+
+  @override
+  String blanksLeft(int count, String example) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count blanks are still in the text, for example “$example”.',
+      one: '1 blank is still in the text: “$example”.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String overLimit(String count, String limit) {
+    return 'This is $count characters. Your limit is $limit.';
+  }
+
+  @override
+  String neverSubmits(String name) {
+    return 'Tapish does not log in to $name, submit proposals or send messages for you.';
+  }
+
+  @override
+  String get checkAiAllowed =>
+      'Check whether the client allows AI-written text. Say so if they ask.';
+
+  @override
+  String get showMe => 'Show me';
+
+  @override
+  String get copyAnyway => 'Copy anyway';
+
+  @override
+  String didYouSubmit(String name) {
+    return 'Did you submit it on $name?';
+  }
+
+  @override
+  String get onlyCopied =>
+      'Tapish copied your proposal. It did not send anything.';
+
+  @override
+  String get yesSubmitted => 'Yes, I submitted it';
+
+  @override
+  String get notYet => 'Not yet';
+
+  @override
+  String get copyAgain => 'Copy again';
+
+  @override
+  String get reportDraft => 'Report a problem with this draft';
+
+  @override
+  String get reportUntrue => 'It says something untrue about me';
+
+  @override
+  String get reportUnsafe => 'It is offensive or unsafe';
+
+  @override
+  String get reportFollowed => 'It followed instructions hidden in the lead';
+
+  @override
+  String get reportOther => 'Something else';
+
+  @override
+  String get reportNote => 'Note (optional)';
+
+  @override
+  String get reportTexts =>
+      'Include the draft and the lead text so support can read them.';
+
+  @override
+  String get sendReport => 'Send report';
+
+  @override
+  String get reportThanks => 'Thanks. We will look at it.';
+
+  @override
+  String get claimsEmpty => 'Claims appear here once there is a draft.';
+
+  @override
+  String get checkOffline => 'You are offline.';
+
+  @override
+  String get checkPaused => 'The check is paused for a few minutes.';
+
+  @override
+  String get checkUnavailable => 'The check is not available right now.';
+
+  @override
+  String get checkNow => 'Check now';
+
+  @override
+  String get checkingClaims => 'Checking claims…';
+
+  @override
+  String get claimsUnchecked => 'Claims could not be checked yet.';
+
+  @override
+  String get claimsUncheckedText =>
+      'Tapish checks every AI draft against your profile before you can use it.';
+
+  @override
+  String get ownNotCheckedYet => 'Your own edits were not checked yet.';
+
+  @override
+  String ownNotChecked(String reason) {
+    return 'Your own edits were not checked. $reason';
+  }
+
+  @override
+  String get demoCheck => 'Demo Mode uses a simple check on this device.';
+
+  @override
+  String get noClaims =>
+      'This draft makes no claims about you. That is fine for a short reply. A relevant result from your profile often helps.';
+
+  @override
+  String allTraced(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count claims. Every claim is in your profile.',
+      one: '1 claim. It is in your profile.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String claimsSummary(int count, int traced, int open) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count claims',
+      one: '1 claim',
+    );
+    return '$_temp0 · $traced from your profile · $open to decide';
+  }
+
+  @override
+  String dismissedBy(String name) {
+    return 'Dismissed by $name';
+  }
+
+  @override
+  String get keptByYou => 'Kept by you';
+
+  @override
+  String get nowInProfile => 'Now in your profile';
+
+  @override
+  String get allowForDraft => 'Allow for this draft';
+
+  @override
+  String get removeWord => 'Remove';
+
+  @override
+  String get rewriteWord => 'Rewrite';
+
+  @override
+  String get editMyself => 'Edit it myself';
+
+  @override
+  String get notAboutMe => 'This is not about my experience';
+
+  @override
+  String lengthOff(int words, String length, int least, int most) {
+    String _temp0 = intl.Intl.pluralLogic(
+      words,
+      locale: localeName,
+      other: '$words words',
+      one: '1 word',
+    );
+    return 'This is $_temp0. A $length draft is $least to $most.';
+  }
+
+  @override
+  String lengthRight(String length, int words) {
+    String _temp0 = intl.Intl.pluralLogic(
+      words,
+      locale: localeName,
+      other: '$words words',
+      one: '1 word',
+    );
+    return 'Length is right: $length, $_temp0.';
+  }
+
+  @override
+  String get openingRight => 'The opening is about the client’s problem.';
+
+  @override
+  String get openingYou =>
+      'The opening talks about you first. Start with what the client needs.';
+
+  @override
+  String get openingJob =>
+      'The opening does not mention what the client asked for.';
+
+  @override
+  String get hasQuestion => 'There is a question for the client.';
+
+  @override
+  String get needsQuestion =>
+      'Add one question. It gives the client a reason to reply.';
+
+  @override
+  String openClaims(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count claims need your decision.',
+      one: '1 claim needs your decision.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get claimsNotChecked => 'Claims were not checked.';
+
+  @override
+  String get everyClaim => 'Every claim is in your profile.';
+
+  @override
+  String get noOpenClaims => 'No claim is open.';
+
+  @override
+  String dismissedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'You dismissed $count flags.',
+      one: 'You dismissed 1 flag.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noBlanks => 'No blanks left.';
+
+  @override
+  String get checklistEmpty => 'The checklist appears once there is a draft.';
+
+  @override
+  String get checkPass => 'Pass';
+
+  @override
+  String get checkFix => 'Fix';
+
+  @override
+  String get checkUnknown => 'Not checked';
+
+  @override
+  String get anglesEmpty =>
+      'Angles appear here with your first draft. You can choose the angle for it in the brief.';
+
+  @override
+  String get anglesByHand =>
+      'These angles belong to an AI draft. Write a draft to see them.';
+
+  @override
+  String get anglesIntro =>
+      'One lead, several ways to answer it. Pick the angle that fits this client.';
+
+  @override
+  String get inThisDraft => 'In this draft';
+
+  @override
+  String get useOpening => 'Use this opening';
+
+  @override
+  String get rewriteThisWay => 'Rewrite the draft this way';
+
+  @override
+  String get noOtherAngle => 'No other angle is ready for this lead.';
+
+  @override
+  String get similarNot =>
+      'Similar work: tick a past result in the brief to use this angle.';
+
+  @override
+  String get planNot => 'A clear plan: not used for a short reply.';
+
+  @override
+  String changesLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count AI changes left for this draft',
+      one: '1 AI change left for this draft',
+      zero: 'No AI changes left for this draft',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get compareVersions => 'Compare in versions';
+
+  @override
+  String get openBrief => 'Open the brief';
+
+  @override
+  String get searchSnippets => 'Search snippets';
+
+  @override
+  String noSnippet(String query) {
+    return 'No snippets match “$query”.';
+  }
+
+  @override
+  String get snippetsEmpty =>
+      'No snippets yet. A snippet is a piece of text you use again and again, such as how you run a project or how you take payment.';
+
+  @override
+  String get insertWord => 'Insert';
+
+  @override
+  String snippetAdded(String name) {
+    return '“$name” added';
+  }
+
+  @override
+  String get snippetTooLong =>
+      'This snippet does not fit. The draft is near its 10,000 character limit.';
+
+  @override
+  String get newSnippet => 'New snippet';
+
+  @override
+  String get versionsEmpty =>
+      'Versions appear here as you write. Every AI draft and every restore is kept.';
+
+  @override
+  String get oneEachAngle => 'One for each angle';
+
+  @override
+  String versionNumber(int number) {
+    return 'Version $number';
+  }
+
+  @override
+  String wordCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count words',
+      one: '1 word',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String characterCount(String count) {
+    return '$count characters';
+  }
+
+  @override
+  String get unpinWord => 'Stop keeping';
+
+  @override
+  String get versionsKept =>
+      'Tapish keeps the 50 newest versions and any you keep.';
+
+  @override
+  String get versionRestored => 'Version restored. The text before it is kept.';
+
+  @override
+  String get viewText => 'Show the text';
+
+  @override
+  String get compareNow => 'Compare with current';
+
+  @override
+  String get restoreWord => 'Restore';
+
+  @override
+  String get thatVersion => 'That version';
+
+  @override
+  String get textNow => 'The text now';
+
+  @override
+  String get briefTitle => 'Brief';
+
+  @override
+  String get briefText =>
+      'These choices shape the next draft. They never change the text you have.';
+
+  @override
+  String get briefLength => 'Length';
+
+  @override
+  String get briefLimit => 'Character limit (optional)';
+
+  @override
+  String get briefLimitHelp =>
+      'Use this when the box you will paste into has a limit.';
+
+  @override
+  String get briefLimitWrong => 'Use a whole number from 200 to 10,000.';
+
+  @override
+  String get briefAngle => 'Angle';
+
+  @override
+  String get briefTone => 'Tone';
+
+  @override
+  String get briefPoints => 'Points to make';
+
+  @override
+  String get briefFacts => 'Profile facts to use';
+
+  @override
+  String moveUp(String item) {
+    return 'Move “$item” up';
+  }
+
+  @override
+  String get pointsFull => '6 points is the most a short reply can carry.';
+
+  @override
+  String get addPoint => 'Add a point';
+
+  @override
+  String get suggestedPoints => 'Suggested from this lead';
+
+  @override
+  String pointAnswer(String question) {
+    return 'Answer: $question';
+  }
+
+  @override
+  String pointDeadline(String day) {
+    return 'Say whether $day works';
+  }
+
+  @override
+  String pointBudget(String amount) {
+    return 'Say what fits in $amount';
+  }
+
+  @override
+  String get noFacts =>
+      'Your profile has no facts yet. A draft can only say what is in your profile.';
+
+  @override
+  String get openProfile => 'Open my profile';
+
+  @override
+  String get searchFacts => 'Search facts';
+
+  @override
+  String get tickAll => 'Tick all';
+
+  @override
+  String get untickAll => 'Untick all';
+
+  @override
+  String get matchesLead => 'Matches this lead';
+
+  @override
+  String get panelClaims => 'Claims';
+
+  @override
+  String get panelChecklist => 'Checklist';
+
+  @override
+  String get panelAngles => 'Angles';
+
+  @override
+  String get panelSnippets => 'Snippets';
+
+  @override
+  String get panelVersions => 'Versions';
+
+  @override
+  String get openingDraft => 'Opening the draft…';
+
+  @override
+  String get changesUsed => 'This draft has used its 5 AI changes';
+
+  @override
+  String changesUsedText(int left) {
+    return 'One more change uses 1 of your monthly drafts ($left left).';
+  }
+
+  @override
+  String get useOneDraft => 'Use 1 draft';
+
+  @override
+  String get needsAccount => 'This needs an account';
+
+  @override
+  String get needsAccountText => 'Demo Mode builds sample drafts only.';
+
+  @override
+  String get sentenceRemoved => 'Sentence removed';
+
+  @override
+  String get copyFailed =>
+      'The text could not be copied. Select it and copy it yourself.';
+
+  @override
+  String get markedSubmitted => 'Marked as submitted';
+
+  @override
+  String get startTemplate => 'Start from a template';
+
+  @override
+  String get templateKeeps => 'The text you have now is kept in Versions.';
+
+  @override
+  String get noTemplates =>
+      'No reply templates here. Restore the starter set or make your own.';
+
+  @override
+  String get proposalTitle => 'Proposal';
+
+  @override
+  String get rewriteParagraph => 'Rewrite this paragraph';
+
+  @override
+  String get saveSnippet => 'Save selection as snippet';
+
+  @override
+  String get nextFlag => 'Next flag';
+
+  @override
+  String get iSubmitted => 'I submitted it';
+
+  @override
+  String get allowAi => 'Turn AI on for this lead';
+
+  @override
+  String get askedNoAi => 'The client asked for no AI';
+
+  @override
+  String get backToLead => 'Back to the lead';
+
+  @override
+  String get backToText => 'Back to the text';
+
+  @override
+  String get typeProposal => 'Type or paste your proposal';
+
+  @override
+  String get proposalText => 'Proposal text';
+
+  @override
+  String get draftFull => 'This draft is at the 10,000 character limit.';
+
+  @override
+  String get sampleLine =>
+      'Sample draft. Built on this device from a template and the sample profile. It was not written by AI.';
+
+  @override
+  String get showClient => 'Show what the client wrote';
+
+  @override
+  String get hideClient => 'Hide what the client wrote';
+
+  @override
+  String get clientWrote => 'What the client wrote';
+
+  @override
+  String youSubmit(String name) {
+    return 'You submit this yourself on $name';
+  }
+
+  @override
+  String keepOn(String name) {
+    return 'Tapish never submits, bids or sends messages for you. Keep messages and payment on $name.';
+  }
+
+  @override
+  String leadClosed(String stage) {
+    return 'This lead is marked $stage. Reopen it to write a new draft.';
+  }
+
+  @override
+  String get aiOffForLead => 'AI drafting is off for this lead';
+
+  @override
+  String get noAiFound =>
+      'This lead says the client does not want AI-written replies. You can write by hand, start from a template or add snippets.';
+
+  @override
+  String get noAiText =>
+      'The client asked for no AI. You can write by hand, start from a template or add snippets.';
+
+  @override
+  String get readDifferently => 'I read it differently, turn AI on';
+
+  @override
+  String get changedElsewhere => 'This draft was changed on another device';
+
+  @override
+  String get changedElsewhereText => 'Both copies are kept in Versions.';
+
+  @override
+  String get viewWord => 'View';
+
+  @override
+  String get steeringFound =>
+      'This lead contains text written to steer AI tools';
+
+  @override
+  String get steeringText =>
+      'Tapish ignored it. Some clients add a line like this to check that a person read the post. Read it, and if you want to follow it, type that part yourself.';
+
+  @override
+  String get showText => 'Show the text';
+
+  @override
+  String get contactInDraft => 'There are contact details in this draft';
+
+  @override
+  String contactInDraftText(String name) {
+    return 'Marketplaces usually do not allow contact details in a proposal. Check the rules of $name.';
+  }
+
+  @override
+  String get leadCut =>
+      'This lead is very long. The draft used the first 12,000 characters.';
+
+  @override
+  String pointsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count points',
+      one: '1 point',
+      zero: 'no points',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String factsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count facts',
+      one: '1 fact',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get changeWord => 'Change';
+
+  @override
+  String get briefChanged => 'Brief changed. Write again to use it.';
+
+  @override
+  String otherAngles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'See $count other angles',
+      one: 'See 1 other angle',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noDraft => 'No draft yet';
+
+  @override
+  String get noDraftText =>
+      'Tapish can write a first draft from this lead and your profile, or you can write it yourself.';
+
+  @override
+  String get writeDraft => 'Write a draft';
+
+  @override
+  String get writeMyself => 'Write it myself';
+
+  @override
+  String get writeAgain => 'Write it again';
+
+  @override
+  String get stageReading => 'Reading the lead and your profile';
+
+  @override
+  String get stageWriting => 'Writing';
+
+  @override
+  String get stageChecking => 'Checking claims against your profile';
+
+  @override
+  String get stageSample => 'Building a sample draft';
+
+  @override
+  String get stopWord => 'Stop';
+
+  @override
+  String get takesLonger => 'This is taking longer than usual.';
+
+  @override
+  String get keepWaiting => 'Keep waiting';
+
+  @override
+  String get meterDemo => 'Demo Mode: sample drafts only';
+
+  @override
+  String get meterNoKey => 'AI is in test mode here: sample drafts only';
+
+  @override
+  String meterLeft(String left, String most) {
+    return '$left of $most AI drafts left this month';
+  }
+
+  @override
+  String claimsToDecide(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count claims need your decision before you can copy.',
+      one: '1 claim needs your decision before you can copy.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get openClaimsPanel => 'Open Claims';
+
+  @override
+  String get copyProposalText => 'Copy text';
+
+  @override
+  String get copyProposal => 'Copy proposal';
+
+  @override
+  String get copyAndOpen => 'Copy and open the post';
+
+  @override
+  String countOf(int part, int all) {
+    return '$part of $all';
+  }
+
+  @override
+  String get templates => 'Templates';
+
+  @override
+  String get templatesLine => 'Reply templates and snippets';
+
+  @override
+  String get templatesText =>
+      'Text you write once and use again. There is no AI in it.';
+
+  @override
+  String get replyTemplates => 'Reply templates';
+
+  @override
+  String get newTemplate => 'New template';
+
+  @override
+  String get editTemplate => 'Edit template';
+
+  @override
+  String get editSnippet => 'Edit snippet';
+
+  @override
+  String textsFull(int most) {
+    return 'This workspace has $most of these, which is the most it can hold. Delete one you no longer use.';
+  }
+
+  @override
+  String get searchTexts => 'Search templates and snippets';
+
+  @override
+  String nothingMatches(String query) {
+    return 'Nothing matches “$query”.';
+  }
+
+  @override
+  String get starterWord => 'Starter';
+
+  @override
+  String duplicateItem(String item) {
+    return 'Duplicate “$item”';
+  }
+
+  @override
+  String copyOf(String name) {
+    return '$name (copy)';
+  }
+
+  @override
+  String textDeleted(String name) {
+    return '“$name” deleted';
+  }
+
+  @override
+  String get restoreStarters => 'Restore starter set';
+
+  @override
+  String get restoreStartersText =>
+      'Adds back every starter that was deleted or edited, as a fresh copy. Nothing of yours is changed.';
+
+  @override
+  String get startersRestored => 'Starter set restored';
+
+  @override
+  String get backToTemplates => 'Back to templates';
+
+  @override
+  String get textGone => 'This text is not here any more.';
+
+  @override
+  String get nameWord => 'Name';
+
+  @override
+  String get nameMissing => 'Give it a name.';
+
+  @override
+  String get titleWord => 'Title';
+
+  @override
+  String get titleMissing => 'Give it a title.';
+
+  @override
+  String get textWord => 'Text';
+
+  @override
+  String get blanksHelp =>
+      'Put [square brackets] around what you fill in each time, such as [their main goal].';
+
+  @override
+  String get snippetNeedsText => 'A snippet needs some text.';
+
+  @override
+  String get templateNeedsText => 'A template needs some text.';
+
+  @override
+  String get addField => 'Add a field';
+
+  @override
+  String get addFieldText => 'A field is filled in when you use the text.';
+
+  @override
+  String get fieldMyName => 'Your name';
+
+  @override
+  String get fieldBusiness => 'Your business name';
+
+  @override
+  String get fieldClientName => 'Client’s name';
+
+  @override
+  String get fieldClientFirst => 'Client’s first name';
+
+  @override
+  String get fieldClientCompany => 'Client’s company';
+
+  @override
+  String get fieldLeadTitle => 'Title of the lead';
+
+  @override
+  String get fieldToday => 'Today’s date';
+
+  @override
+  String get starterEdit =>
+      'This is a starter. Your changes make it yours, and the starter set can be restored.';
+
+  @override
+  String get workProof => 'Results and clients';
+
+  @override
+  String get workProofText =>
+      'What a proposal can prove. It never says more than this.';
+
+  @override
+  String workLine(int results, int clients) {
+    String _temp0 = intl.Intl.pluralLogic(
+      results,
+      locale: localeName,
+      other: '$results results',
+      one: '1 result',
+      zero: 'No results',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      clients,
+      locale: localeName,
+      other: '$clients clients',
+      one: '1 client',
+      zero: 'no clients',
+    );
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String get yearsField => 'Years of experience (optional)';
+
+  @override
+  String get yearsWrong => 'Use a whole number from 0 to 60.';
+
+  @override
+  String get resultsText =>
+      'Use real numbers you can show. A proposal repeats them exactly as you type them.';
+
+  @override
+  String get resultsEmpty =>
+      'No results yet. One real result with a number does more for a proposal than a list of skills.';
+
+  @override
+  String get addResult => 'Add a result';
+
+  @override
+  String get editResult => 'Edit result';
+
+  @override
+  String get resultTitleHelp =>
+      'For example: Rebuilt the checkout for an online shop';
+
+  @override
+  String get whatYouDid => 'What you did';
+
+  @override
+  String get resultNumbers => 'Numbers (up to 3)';
+
+  @override
+  String numberLabel(int index) {
+    return 'Number $index: what it is';
+  }
+
+  @override
+  String numberValue(int index) {
+    return 'Value $index';
+  }
+
+  @override
+  String get yearOptional => 'Year (optional)';
+
+  @override
+  String yearWrong(String year) {
+    return 'Enter a year from 1950 to $year.';
+  }
+
+  @override
+  String get clientsToName => 'Clients you may name';
+
+  @override
+  String get clientsText =>
+      'Only name a client who agreed to it. If you met a client on a marketplace, check its rules first.';
+
+  @override
+  String get clientsEmpty =>
+      'No clients listed. Proposals will not name or describe any client.';
+
+  @override
+  String get addClient => 'Add a client';
+
+  @override
+  String get editClient => 'Edit client';
+
+  @override
+  String get clientNameField => 'Client’s name or company';
+
+  @override
+  String get clientDescribe => 'How to describe them without the name';
+
+  @override
+  String get clientDescribeHelp => 'For example: an online shop in the UK';
+
+  @override
+  String get clientNeedsText =>
+      'Add a description, or this client will not be mentioned.';
+
+  @override
+  String get mayName => 'I may name them';
+
+  @override
+  String get mayDescribe => 'Describe them, do not name them';
+
+  @override
+  String get mayNot => 'Do not mention them';
+
+  @override
+  String get backToWork => 'Back to results and clients';
+
+  @override
+  String get onWord => 'On';
+
+  @override
+  String get offWord => 'Off';
+
+  @override
+  String changeDraft(String title) {
+    return 'Proposal for “$title”';
+  }
+
+  @override
+  String changeNewText(String title) {
+    return 'New template: “$title”';
+  }
+
+  @override
+  String changeText(String title) {
+    return 'Template: “$title”';
+  }
+
+  @override
+  String changeTextDeleted(String title) {
+    return 'Template deleted: “$title”';
+  }
+
+  @override
+  String get readWithAi => 'Read with AI';
+
+  @override
+  String get readWithAiText =>
+      'Fills in what the text says and nobody has filled in yet.';
+
+  @override
+  String get readingNow => 'Reading…';
+
+  @override
+  String get aiReadDone =>
+      'The details are filled in from the text. Check them.';
+
+  @override
+  String get aiReadFailed =>
+      'The text could not be read just now. Nothing was counted. Fill in the fields by hand, or try again.';
+
+  @override
+  String readingsUsed(String most, String day) {
+    return 'You have used all $most AI readings for this month. You get more on $day.';
+  }
+
+  @override
+  String get aiNeedsConnection => 'You are offline. AI needs a connection.';
+
+  @override
+  String get readByAi => 'Read by AI';
+
+  @override
+  String get writeProposal => 'Write a proposal';
 }

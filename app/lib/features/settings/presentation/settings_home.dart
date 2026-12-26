@@ -173,6 +173,22 @@ class SettingsHome extends ConsumerWidget {
                 Routes.scoring,
                 s.rulesLine,
               ),
+              row(
+                s.templates,
+                TapishIcons.proposals,
+                Routes.templates,
+                s.templatesLine,
+              ),
+              row(
+                s.aiSettings,
+                TapishIcons.assistant,
+                Routes.ai,
+                workspace == null
+                    ? null
+                    : workspace.aiHelp
+                    ? s.onWord
+                    : s.offWord,
+              ),
               heading(
                 workspace == null
                     ? s.workspace

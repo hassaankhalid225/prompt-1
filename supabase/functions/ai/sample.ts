@@ -3,7 +3,7 @@
  * the result is no text of an AI and says so. app/lib/features/studio/domain/sample_drafter.dart does the same in
  * the demo; test/studio/sample_drafter_test.dart and tests/sample_test.ts hold both to one list of cases.
  */
-import { type Angle, type Brief, type Fact, factText, isTicked } from "./rules/facts.ts";
+import { type Angle, type Brief, type Fact, isTicked } from "./rules/facts.ts";
 import type { Paragraph } from "./rules/claims.ts";
 
 export interface SampleDraft {
@@ -13,6 +13,17 @@ export interface SampleDraft {
 
 const list = (words: string[]) =>
   words.length < 2 ? words.join("") : `${words.slice(0, -1).join(", ")} and ${words.at(-1)}`;
+
+/** A result as a sentence can carry it: without its year and its link. */
+function told(result: Fact): string {
+  const { title, text, numbers } = result.fields as {
+    title?: string;
+    text?: string;
+    numbers?: { label: string; value: string }[];
+  };
+  return [title, text, (numbers ?? []).map((n) => `${n.label}: ${n.value}`).join("; ")]
+    .map((part) => (part ?? "").replace(/\n+/g, " ").replace(/\.+$/, "")).filter(Boolean).join(". ");
+}
 
 export function sampleDraft(
   lead: { title: string; words: string; clientName: string | null },
@@ -27,7 +38,7 @@ export function sampleDraft(
   const matching = all.filter((name) => text.includes(name.toLowerCase()));
   const skills = (matching.length ? matching : all).slice(0, 2);
   const result = ticked.find((fact) => fact.kind === "result");
-  const resultText = result ? factText(result).replace(/\.+$/, "") : null;
+  const resultText = result ? told(result) : null;
   const long = brief.length === "standard" || brief.length === "detailed";
   const need = `You need this: ${lead.title.trim().replace(/[.!?]+$/, "")}.`;
   const openings: Record<Angle, string> = {

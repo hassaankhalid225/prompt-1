@@ -180,7 +180,8 @@ class MyWorkspaceNotifier extends AsyncNotifier<MyWorkspace> {
         return (now.copyWith(facts: facts), null);
       });
 
-  Future<void> addFact(FactKind kind, Map<String, Object?> fields) =>
+  /// Returns the id of the entry.
+  Future<String> addFact(FactKind kind, Map<String, Object?> fields) =>
       _change((now) async {
         final fact = await _repository.addFact(
           now.id,
@@ -188,8 +189,23 @@ class MyWorkspaceNotifier extends AsyncNotifier<MyWorkspace> {
           fields,
           now.all(kind).length,
         );
-        return (now.copyWith(facts: [...now.facts, fact]), null);
+        return (now.copyWith(facts: [...now.facts, fact]), fact.id);
       });
+
+  Future<void> editFact(Fact fact, Map<String, Object?> fields) => _change((
+    now,
+  ) async {
+    await _repository.saveFact(fact.id, fields);
+    return (
+      now.copyWith(
+        facts: [
+          for (final held in now.facts)
+            if (held.id == fact.id) Fact(fact.id, fact.kind, fields) else held,
+        ],
+      ),
+      null,
+    );
+  });
 
   /// Removes an entry and returns what puts it back in its place.
   Future<Future<void> Function()> removeFact(Fact fact) => _change((now) async {

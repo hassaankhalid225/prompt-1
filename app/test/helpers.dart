@@ -24,6 +24,9 @@ import 'package:tapish/features/auth/presentation/auth_controller.dart';
 import 'package:tapish/features/demo/data/demo_providers.dart';
 import 'package:tapish/features/demo/domain/workspace.dart';
 import 'package:tapish/features/settings/presentation/data_screen.dart';
+import 'package:tapish/features/studio/data/memory_ai.dart';
+import 'package:tapish/features/studio/data/my_studio.dart';
+import 'package:tapish/features/studio/domain/ai_server.dart';
 import 'package:tapish/features/sync/presentation/device.dart';
 import 'package:tapish/features/sync/presentation/web_notices.dart';
 import 'package:tapish/features/workspace/presentation/workspace_controller.dart';
@@ -54,6 +57,7 @@ Future<ProviderContainer> openApp(
   Stream<bool>? online,
   RowServer? rows,
   SyncServer? sync,
+  AiServer? ai,
   QueryExecutor? database,
   QueryExecutor Function(String name)? databases,
   Future<String?> Function()? version,
@@ -70,6 +74,8 @@ Future<ProviderContainer> openApp(
     );
   addTearDown(tester.platformDispatcher.clearAllTestValues);
   SharedPreferences.setMockInitialValues(stored);
+  final memory = rows ?? MemoryRows(() => auth?.account?.id);
+  final backend = MemoryBackend();
   final container = ProviderContainer(
     retry: (_, _) => null,
     overrides: [
@@ -78,17 +84,19 @@ Future<ProviderContainer> openApp(
       ),
       workspaceProvider.overrideWith((ref) => (load ?? readWorkspace)()),
       authServiceProvider.overrideWithValue(auth),
-      rowServerProvider.overrideWithValue(
-        rows ?? MemoryRows(() => auth?.account?.id),
+      rowServerProvider.overrideWithValue(memory),
+      aiServerProvider.overrideWithValue(
+        ai ??
+            (memory is MemoryRows && sync == null
+                ? MemoryAi(backend, memory)
+                : null),
       ),
       if (openLink != null) openLinkProvider.overrideWithValue(openLink),
       if (saveFile != null) saveFileProvider.overrideWithValue(saveFile),
       devicePlaceProvider.overrideWith(
         (ref) => (timeZone: 'Asia/Karachi', country: 'PK'),
       ),
-      syncServerProvider.overrideWithValue(
-        sync ?? MemoryBackend().signIn('sample'),
-      ),
+      syncServerProvider.overrideWithValue(sync ?? backend.signIn('sample')),
       openDatabaseProvider.overrideWithValue(
         (name) => DatabaseConnection(
           databases?.call(name) ?? database ?? NativeDatabase.memory(),

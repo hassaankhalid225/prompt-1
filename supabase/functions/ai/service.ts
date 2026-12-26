@@ -18,6 +18,7 @@ import {
   factIds,
   joined,
   leadWords,
+  onePassage,
   otherAngles,
   paragraphsSoFar,
   passageSchema,
@@ -502,7 +503,7 @@ export class AiService {
   private asPassage(data: unknown): Draft | null {
     const text = (data as { passage?: unknown })?.passage;
     if (typeof text !== "string" || text.trim() === "") return null;
-    return { paragraphs: [{ part: "other", text: text.trim() }], openings: {}, instructions: [] };
+    return { paragraphs: [{ part: "other", text: onePassage(text) }], openings: {}, instructions: [] };
   }
 
   private request(

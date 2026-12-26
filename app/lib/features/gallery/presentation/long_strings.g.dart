@@ -1422,4 +1422,820 @@ class LongStrings extends StringsEn {
   String get linkNotShown => lengthen(super.linkNotShown);
   @override
   String get keepWord => lengthen(super.keepWord);
+  @override
+  String get lengthShort => lengthen(super.lengthShort);
+  @override
+  String get lengthStandard => lengthen(super.lengthStandard);
+  @override
+  String get lengthDetailed => lengthen(super.lengthDetailed);
+  @override
+  String lengthRange(String length, int least, int most) =>
+      lengthen(super.lengthRange(length, least, most));
+  @override
+  String get angleProblem => lengthen(super.angleProblem);
+  @override
+  String get angleProblemText => lengthen(super.angleProblemText);
+  @override
+  String get angleSimilar => lengthen(super.angleSimilar);
+  @override
+  String get angleSimilarText => lengthen(super.angleSimilarText);
+  @override
+  String get angleQuestion => lengthen(super.angleQuestion);
+  @override
+  String get angleQuestionText => lengthen(super.angleQuestionText);
+  @override
+  String get anglePlan => lengthen(super.anglePlan);
+  @override
+  String get anglePlanText => lengthen(super.anglePlanText);
+  @override
+  String get toneDirect => lengthen(super.toneDirect);
+  @override
+  String get toneWarm => lengthen(super.toneWarm);
+  @override
+  String get toneFormal => lengthen(super.toneFormal);
+  @override
+  String toneLike(String name) => lengthen(super.toneLike(name));
+  @override
+  String get toneAddSample => lengthen(super.toneAddSample);
+  @override
+  String get madeAi => lengthen(super.madeAi);
+  @override
+  String get madeAiForYou => lengthen(super.madeAiForYou);
+  @override
+  String get madeAiChange => lengthen(super.madeAiChange);
+  @override
+  String get madePerson => lengthen(super.madePerson);
+  @override
+  String get madeTemplate => lengthen(super.madeTemplate);
+  @override
+  String get madeOpening => lengthen(super.madeOpening);
+  @override
+  String madeRewritten(String angle) => lengthen(super.madeRewritten(angle));
+  @override
+  String get madeRestored => lengthen(super.madeRestored);
+  @override
+  String madeRestoredFrom(int number) =>
+      lengthen(super.madeRestoredFrom(number));
+  @override
+  String get madeStopped => lengthen(super.madeStopped);
+  @override
+  String get madeSample => lengthen(super.madeSample);
+  @override
+  String get madeKept => lengthen(super.madeKept);
+  @override
+  String get madeSubmitted => lengthen(super.madeSubmitted);
+  @override
+  String get labelAi => lengthen(super.labelAi);
+  @override
+  String get labelAiForYou => lengthen(super.labelAiForYou);
+  @override
+  String get labelPerson => lengthen(super.labelPerson);
+  @override
+  String get claimSkill => lengthen(super.claimSkill);
+  @override
+  String get claimExperience => lengthen(super.claimExperience);
+  @override
+  String get claimClient => lengthen(super.claimClient);
+  @override
+  String get claimResult => lengthen(super.claimResult);
+  @override
+  String get claimNumber => lengthen(super.claimNumber);
+  @override
+  String get claimQualification => lengthen(super.claimQualification);
+  @override
+  String get claimRate => lengthen(super.claimRate);
+  @override
+  String get fromProfile => lengthen(super.fromProfile);
+  @override
+  String fromProfileFact(String fact) => lengthen(super.fromProfileFact(fact));
+  @override
+  String get notInProfile => lengthen(super.notInProfile);
+  @override
+  String get notTicked => lengthen(super.notTicked);
+  @override
+  String get matchesInstruction => lengthen(super.matchesInstruction);
+  @override
+  String factHourly(String amount) => lengthen(super.factHourly(amount));
+  @override
+  String factMinimum(String amount) => lengthen(super.factMinimum(amount));
+  @override
+  String factYears(int count) => lengthen(super.factYears(count));
+  @override
+  String get aiOffline => lengthen(super.aiOffline);
+  @override
+  String get aiPausedTitle => lengthen(super.aiPausedTitle);
+  @override
+  String get aiPaused => lengthen(super.aiPaused);
+  @override
+  String aiBudget(String day) => lengthen(super.aiBudget(day));
+  @override
+  String get aiProductBudget => lengthen(super.aiProductBudget);
+  @override
+  String get aiOutage => lengthen(super.aiOutage);
+  @override
+  String get aiNotHere => lengthen(super.aiNotHere);
+  @override
+  String get aiLimitTitle => lengthen(super.aiLimitTitle);
+  @override
+  String aiLimit(String most, String day) => lengthen(super.aiLimit(most, day));
+  @override
+  String get profileThin => lengthen(super.profileThin);
+  @override
+  String get profileThinText => lengthen(super.profileThinText);
+  @override
+  String get leadShort => lengthen(super.leadShort);
+  @override
+  String get leadShortText => lengthen(super.leadShortText);
+  @override
+  String boardNoAi(String board) => lengthen(super.boardNoAi(board));
+  @override
+  String get boardNoAiText => lengthen(super.boardNoAiText);
+  @override
+  String get thisSite => lengthen(super.thisSite);
+  @override
+  String get tooFast => lengthen(super.tooFast);
+  @override
+  String get tooFastText => lengthen(super.tooFastText);
+  @override
+  String get alreadyWriting => lengthen(super.alreadyWriting);
+  @override
+  String get alreadyWritingText => lengthen(super.alreadyWritingText);
+  @override
+  String get aiRefused => lengthen(super.aiRefused);
+  @override
+  String get aiRefusedText => lengthen(super.aiRefusedText);
+  @override
+  String get aiLost => lengthen(super.aiLost);
+  @override
+  String get aiLostText => lengthen(super.aiLostText);
+  @override
+  String get aiFailed => lengthen(super.aiFailed);
+  @override
+  String get aiFailedText => lengthen(super.aiFailedText);
+  @override
+  String get aiAskTitle => lengthen(super.aiAskTitle);
+  @override
+  String get aiAskText => lengthen(super.aiAskText);
+  @override
+  String get aiSeeWhat => lengthen(super.aiSeeWhat);
+  @override
+  String get notNow => lengthen(super.notNow);
+  @override
+  String get aiTurnOn => lengthen(super.aiTurnOn);
+  @override
+  String get aiSettings => lengthen(super.aiSettings);
+  @override
+  String get aiSettingsText => lengthen(super.aiSettingsText);
+  @override
+  String get aiTestMode => lengthen(super.aiTestMode);
+  @override
+  String get aiTestModeText => lengthen(super.aiTestModeText);
+  @override
+  String get aiForMe => lengthen(super.aiForMe);
+  @override
+  String get aiForWorkspace => lengthen(super.aiForWorkspace);
+  @override
+  String get aiThisMonth => lengthen(super.aiThisMonth);
+  @override
+  String aiResets(String day) => lengthen(super.aiResets(day));
+  @override
+  String get aiUseFailed => lengthen(super.aiUseFailed);
+  @override
+  String get meterDrafts => lengthen(super.meterDrafts);
+  @override
+  String get meterReadings => lengthen(super.meterReadings);
+  @override
+  String usedOf(String used, String most) => lengthen(super.usedOf(used, most));
+  @override
+  String get aiSent => lengthen(super.aiSent);
+  @override
+  String get aiSentLead => lengthen(super.aiSentLead);
+  @override
+  String get aiSentProfile => lengthen(super.aiSentProfile);
+  @override
+  String get aiSentSample => lengthen(super.aiSentSample);
+  @override
+  String get aiSentAsk => lengthen(super.aiSentAsk);
+  @override
+  String get aiNeverSent => lengthen(super.aiNeverSent);
+  @override
+  String get aiNeverContact => lengthen(super.aiNeverContact);
+  @override
+  String get aiNeverPrivate => lengthen(super.aiNeverPrivate);
+  @override
+  String get aiNeverPayment => lengthen(super.aiNeverPayment);
+  @override
+  String get aiMissed => lengthen(super.aiMissed);
+  @override
+  String get aiMaker => lengthen(super.aiMaker);
+  @override
+  String get askChanges => lengthen(super.askChanges);
+  @override
+  String get changesAll => lengthen(super.changesAll);
+  @override
+  String get whatToChange => lengthen(super.whatToChange);
+  @override
+  String get sayWhatToChange => lengthen(super.sayWhatToChange);
+  @override
+  String get askShorter => lengthen(super.askShorter);
+  @override
+  String get askWarmer => lengthen(super.askWarmer);
+  @override
+  String get askFormal => lengthen(super.askFormal);
+  @override
+  String get askSimpler => lengthen(super.askSimpler);
+  @override
+  String get askFirstLine => lengthen(super.askFirstLine);
+  @override
+  String get changeIt => lengthen(super.changeIt);
+  @override
+  String get addToProfile => lengthen(super.addToProfile);
+  @override
+  String get addToMyProfile => lengthen(super.addToMyProfile);
+  @override
+  String get addToProfileDo => lengthen(super.addToProfileDo);
+  @override
+  String get addToProfileText => lengthen(super.addToProfileText);
+  @override
+  String get addAs => lengthen(super.addAs);
+  @override
+  String get groupService => lengthen(super.groupService);
+  @override
+  String get groupResult => lengthen(super.groupResult);
+  @override
+  String get groupSampleWork => lengthen(super.groupSampleWork);
+  @override
+  String get groupAbout => lengthen(super.groupAbout);
+  @override
+  String get groupRates => lengthen(super.groupRates);
+  @override
+  String get pastResults => lengthen(super.pastResults);
+  @override
+  String get whatIsTrue => lengthen(super.whatIsTrue);
+  @override
+  String get thisIsTrue => lengthen(super.thisIsTrue);
+  @override
+  String get linkOptional => lengthen(super.linkOptional);
+  @override
+  String get rateAsNumber => lengthen(super.rateAsNumber);
+  @override
+  String get factNotSaved => lengthen(super.factNotSaved);
+  @override
+  String get savingWord => lengthen(super.savingWord);
+  @override
+  String get sendingWord => lengthen(super.sendingWord);
+  @override
+  String get beforeCopy => lengthen(super.beforeCopy);
+  @override
+  String get notCheckedOwn => lengthen(super.notCheckedOwn);
+  @override
+  String blanksLeft(int count, String example) =>
+      lengthen(super.blanksLeft(count, example));
+  @override
+  String overLimit(String count, String limit) =>
+      lengthen(super.overLimit(count, limit));
+  @override
+  String neverSubmits(String name) => lengthen(super.neverSubmits(name));
+  @override
+  String get checkAiAllowed => lengthen(super.checkAiAllowed);
+  @override
+  String get showMe => lengthen(super.showMe);
+  @override
+  String get copyAnyway => lengthen(super.copyAnyway);
+  @override
+  String didYouSubmit(String name) => lengthen(super.didYouSubmit(name));
+  @override
+  String get onlyCopied => lengthen(super.onlyCopied);
+  @override
+  String get yesSubmitted => lengthen(super.yesSubmitted);
+  @override
+  String get notYet => lengthen(super.notYet);
+  @override
+  String get copyAgain => lengthen(super.copyAgain);
+  @override
+  String get reportDraft => lengthen(super.reportDraft);
+  @override
+  String get reportUntrue => lengthen(super.reportUntrue);
+  @override
+  String get reportUnsafe => lengthen(super.reportUnsafe);
+  @override
+  String get reportFollowed => lengthen(super.reportFollowed);
+  @override
+  String get reportOther => lengthen(super.reportOther);
+  @override
+  String get reportNote => lengthen(super.reportNote);
+  @override
+  String get reportTexts => lengthen(super.reportTexts);
+  @override
+  String get sendReport => lengthen(super.sendReport);
+  @override
+  String get reportThanks => lengthen(super.reportThanks);
+  @override
+  String get claimsEmpty => lengthen(super.claimsEmpty);
+  @override
+  String get checkOffline => lengthen(super.checkOffline);
+  @override
+  String get checkPaused => lengthen(super.checkPaused);
+  @override
+  String get checkUnavailable => lengthen(super.checkUnavailable);
+  @override
+  String get checkNow => lengthen(super.checkNow);
+  @override
+  String get checkingClaims => lengthen(super.checkingClaims);
+  @override
+  String get claimsUnchecked => lengthen(super.claimsUnchecked);
+  @override
+  String get claimsUncheckedText => lengthen(super.claimsUncheckedText);
+  @override
+  String get ownNotCheckedYet => lengthen(super.ownNotCheckedYet);
+  @override
+  String ownNotChecked(String reason) => lengthen(super.ownNotChecked(reason));
+  @override
+  String get demoCheck => lengthen(super.demoCheck);
+  @override
+  String get noClaims => lengthen(super.noClaims);
+  @override
+  String allTraced(int count) => lengthen(super.allTraced(count));
+  @override
+  String claimsSummary(int count, int traced, int open) =>
+      lengthen(super.claimsSummary(count, traced, open));
+  @override
+  String dismissedBy(String name) => lengthen(super.dismissedBy(name));
+  @override
+  String get keptByYou => lengthen(super.keptByYou);
+  @override
+  String get nowInProfile => lengthen(super.nowInProfile);
+  @override
+  String get allowForDraft => lengthen(super.allowForDraft);
+  @override
+  String get removeWord => lengthen(super.removeWord);
+  @override
+  String get rewriteWord => lengthen(super.rewriteWord);
+  @override
+  String get editMyself => lengthen(super.editMyself);
+  @override
+  String get notAboutMe => lengthen(super.notAboutMe);
+  @override
+  String lengthOff(int words, String length, int least, int most) =>
+      lengthen(super.lengthOff(words, length, least, most));
+  @override
+  String lengthRight(String length, int words) =>
+      lengthen(super.lengthRight(length, words));
+  @override
+  String get openingRight => lengthen(super.openingRight);
+  @override
+  String get openingYou => lengthen(super.openingYou);
+  @override
+  String get openingJob => lengthen(super.openingJob);
+  @override
+  String get hasQuestion => lengthen(super.hasQuestion);
+  @override
+  String get needsQuestion => lengthen(super.needsQuestion);
+  @override
+  String openClaims(int count) => lengthen(super.openClaims(count));
+  @override
+  String get claimsNotChecked => lengthen(super.claimsNotChecked);
+  @override
+  String get everyClaim => lengthen(super.everyClaim);
+  @override
+  String get noOpenClaims => lengthen(super.noOpenClaims);
+  @override
+  String dismissedCount(int count) => lengthen(super.dismissedCount(count));
+  @override
+  String get noBlanks => lengthen(super.noBlanks);
+  @override
+  String get checklistEmpty => lengthen(super.checklistEmpty);
+  @override
+  String get checkPass => lengthen(super.checkPass);
+  @override
+  String get checkFix => lengthen(super.checkFix);
+  @override
+  String get checkUnknown => lengthen(super.checkUnknown);
+  @override
+  String get anglesEmpty => lengthen(super.anglesEmpty);
+  @override
+  String get anglesByHand => lengthen(super.anglesByHand);
+  @override
+  String get anglesIntro => lengthen(super.anglesIntro);
+  @override
+  String get inThisDraft => lengthen(super.inThisDraft);
+  @override
+  String get useOpening => lengthen(super.useOpening);
+  @override
+  String get rewriteThisWay => lengthen(super.rewriteThisWay);
+  @override
+  String get noOtherAngle => lengthen(super.noOtherAngle);
+  @override
+  String get similarNot => lengthen(super.similarNot);
+  @override
+  String get planNot => lengthen(super.planNot);
+  @override
+  String changesLeft(int count) => lengthen(super.changesLeft(count));
+  @override
+  String get compareVersions => lengthen(super.compareVersions);
+  @override
+  String get openBrief => lengthen(super.openBrief);
+  @override
+  String get searchSnippets => lengthen(super.searchSnippets);
+  @override
+  String noSnippet(String query) => lengthen(super.noSnippet(query));
+  @override
+  String get snippetsEmpty => lengthen(super.snippetsEmpty);
+  @override
+  String get insertWord => lengthen(super.insertWord);
+  @override
+  String snippetAdded(String name) => lengthen(super.snippetAdded(name));
+  @override
+  String get snippetTooLong => lengthen(super.snippetTooLong);
+  @override
+  String get newSnippet => lengthen(super.newSnippet);
+  @override
+  String get versionsEmpty => lengthen(super.versionsEmpty);
+  @override
+  String get oneEachAngle => lengthen(super.oneEachAngle);
+  @override
+  String versionNumber(int number) => lengthen(super.versionNumber(number));
+  @override
+  String wordCount(int count) => lengthen(super.wordCount(count));
+  @override
+  String characterCount(String count) => lengthen(super.characterCount(count));
+  @override
+  String get unpinWord => lengthen(super.unpinWord);
+  @override
+  String get versionsKept => lengthen(super.versionsKept);
+  @override
+  String get versionRestored => lengthen(super.versionRestored);
+  @override
+  String get viewText => lengthen(super.viewText);
+  @override
+  String get compareNow => lengthen(super.compareNow);
+  @override
+  String get restoreWord => lengthen(super.restoreWord);
+  @override
+  String get thatVersion => lengthen(super.thatVersion);
+  @override
+  String get textNow => lengthen(super.textNow);
+  @override
+  String get briefTitle => lengthen(super.briefTitle);
+  @override
+  String get briefText => lengthen(super.briefText);
+  @override
+  String get briefLength => lengthen(super.briefLength);
+  @override
+  String get briefLimit => lengthen(super.briefLimit);
+  @override
+  String get briefLimitHelp => lengthen(super.briefLimitHelp);
+  @override
+  String get briefLimitWrong => lengthen(super.briefLimitWrong);
+  @override
+  String get briefAngle => lengthen(super.briefAngle);
+  @override
+  String get briefTone => lengthen(super.briefTone);
+  @override
+  String get briefPoints => lengthen(super.briefPoints);
+  @override
+  String get briefFacts => lengthen(super.briefFacts);
+  @override
+  String moveUp(String item) => lengthen(super.moveUp(item));
+  @override
+  String get pointsFull => lengthen(super.pointsFull);
+  @override
+  String get addPoint => lengthen(super.addPoint);
+  @override
+  String get suggestedPoints => lengthen(super.suggestedPoints);
+  @override
+  String pointAnswer(String question) => lengthen(super.pointAnswer(question));
+  @override
+  String pointDeadline(String day) => lengthen(super.pointDeadline(day));
+  @override
+  String pointBudget(String amount) => lengthen(super.pointBudget(amount));
+  @override
+  String get noFacts => lengthen(super.noFacts);
+  @override
+  String get openProfile => lengthen(super.openProfile);
+  @override
+  String get searchFacts => lengthen(super.searchFacts);
+  @override
+  String get tickAll => lengthen(super.tickAll);
+  @override
+  String get untickAll => lengthen(super.untickAll);
+  @override
+  String get matchesLead => lengthen(super.matchesLead);
+  @override
+  String get panelClaims => lengthen(super.panelClaims);
+  @override
+  String get panelChecklist => lengthen(super.panelChecklist);
+  @override
+  String get panelAngles => lengthen(super.panelAngles);
+  @override
+  String get panelSnippets => lengthen(super.panelSnippets);
+  @override
+  String get panelVersions => lengthen(super.panelVersions);
+  @override
+  String get openingDraft => lengthen(super.openingDraft);
+  @override
+  String get changesUsed => lengthen(super.changesUsed);
+  @override
+  String changesUsedText(int left) => lengthen(super.changesUsedText(left));
+  @override
+  String get useOneDraft => lengthen(super.useOneDraft);
+  @override
+  String get needsAccount => lengthen(super.needsAccount);
+  @override
+  String get needsAccountText => lengthen(super.needsAccountText);
+  @override
+  String get sentenceRemoved => lengthen(super.sentenceRemoved);
+  @override
+  String get copyFailed => lengthen(super.copyFailed);
+  @override
+  String get markedSubmitted => lengthen(super.markedSubmitted);
+  @override
+  String get startTemplate => lengthen(super.startTemplate);
+  @override
+  String get templateKeeps => lengthen(super.templateKeeps);
+  @override
+  String get noTemplates => lengthen(super.noTemplates);
+  @override
+  String get proposalTitle => lengthen(super.proposalTitle);
+  @override
+  String get rewriteParagraph => lengthen(super.rewriteParagraph);
+  @override
+  String get saveSnippet => lengthen(super.saveSnippet);
+  @override
+  String get nextFlag => lengthen(super.nextFlag);
+  @override
+  String get iSubmitted => lengthen(super.iSubmitted);
+  @override
+  String get allowAi => lengthen(super.allowAi);
+  @override
+  String get askedNoAi => lengthen(super.askedNoAi);
+  @override
+  String get backToLead => lengthen(super.backToLead);
+  @override
+  String get backToText => lengthen(super.backToText);
+  @override
+  String get typeProposal => lengthen(super.typeProposal);
+  @override
+  String get proposalText => lengthen(super.proposalText);
+  @override
+  String get draftFull => lengthen(super.draftFull);
+  @override
+  String get sampleLine => lengthen(super.sampleLine);
+  @override
+  String get showClient => lengthen(super.showClient);
+  @override
+  String get hideClient => lengthen(super.hideClient);
+  @override
+  String get clientWrote => lengthen(super.clientWrote);
+  @override
+  String youSubmit(String name) => lengthen(super.youSubmit(name));
+  @override
+  String keepOn(String name) => lengthen(super.keepOn(name));
+  @override
+  String leadClosed(String stage) => lengthen(super.leadClosed(stage));
+  @override
+  String get aiOffForLead => lengthen(super.aiOffForLead);
+  @override
+  String get noAiFound => lengthen(super.noAiFound);
+  @override
+  String get noAiText => lengthen(super.noAiText);
+  @override
+  String get readDifferently => lengthen(super.readDifferently);
+  @override
+  String get changedElsewhere => lengthen(super.changedElsewhere);
+  @override
+  String get changedElsewhereText => lengthen(super.changedElsewhereText);
+  @override
+  String get viewWord => lengthen(super.viewWord);
+  @override
+  String get steeringFound => lengthen(super.steeringFound);
+  @override
+  String get steeringText => lengthen(super.steeringText);
+  @override
+  String get showText => lengthen(super.showText);
+  @override
+  String get contactInDraft => lengthen(super.contactInDraft);
+  @override
+  String contactInDraftText(String name) =>
+      lengthen(super.contactInDraftText(name));
+  @override
+  String get leadCut => lengthen(super.leadCut);
+  @override
+  String pointsCount(int count) => lengthen(super.pointsCount(count));
+  @override
+  String factsCount(int count) => lengthen(super.factsCount(count));
+  @override
+  String get changeWord => lengthen(super.changeWord);
+  @override
+  String get briefChanged => lengthen(super.briefChanged);
+  @override
+  String otherAngles(int count) => lengthen(super.otherAngles(count));
+  @override
+  String get noDraft => lengthen(super.noDraft);
+  @override
+  String get noDraftText => lengthen(super.noDraftText);
+  @override
+  String get writeDraft => lengthen(super.writeDraft);
+  @override
+  String get writeMyself => lengthen(super.writeMyself);
+  @override
+  String get writeAgain => lengthen(super.writeAgain);
+  @override
+  String get stageReading => lengthen(super.stageReading);
+  @override
+  String get stageWriting => lengthen(super.stageWriting);
+  @override
+  String get stageChecking => lengthen(super.stageChecking);
+  @override
+  String get stageSample => lengthen(super.stageSample);
+  @override
+  String get stopWord => lengthen(super.stopWord);
+  @override
+  String get takesLonger => lengthen(super.takesLonger);
+  @override
+  String get keepWaiting => lengthen(super.keepWaiting);
+  @override
+  String get meterDemo => lengthen(super.meterDemo);
+  @override
+  String get meterNoKey => lengthen(super.meterNoKey);
+  @override
+  String meterLeft(String left, String most) =>
+      lengthen(super.meterLeft(left, most));
+  @override
+  String claimsToDecide(int count) => lengthen(super.claimsToDecide(count));
+  @override
+  String get openClaimsPanel => lengthen(super.openClaimsPanel);
+  @override
+  String get copyProposalText => lengthen(super.copyProposalText);
+  @override
+  String get copyProposal => lengthen(super.copyProposal);
+  @override
+  String get copyAndOpen => lengthen(super.copyAndOpen);
+  @override
+  String countOf(int part, int all) => lengthen(super.countOf(part, all));
+  @override
+  String get templates => lengthen(super.templates);
+  @override
+  String get templatesLine => lengthen(super.templatesLine);
+  @override
+  String get templatesText => lengthen(super.templatesText);
+  @override
+  String get replyTemplates => lengthen(super.replyTemplates);
+  @override
+  String get newTemplate => lengthen(super.newTemplate);
+  @override
+  String get editTemplate => lengthen(super.editTemplate);
+  @override
+  String get editSnippet => lengthen(super.editSnippet);
+  @override
+  String textsFull(int most) => lengthen(super.textsFull(most));
+  @override
+  String get searchTexts => lengthen(super.searchTexts);
+  @override
+  String nothingMatches(String query) => lengthen(super.nothingMatches(query));
+  @override
+  String get starterWord => lengthen(super.starterWord);
+  @override
+  String duplicateItem(String item) => lengthen(super.duplicateItem(item));
+  @override
+  String copyOf(String name) => lengthen(super.copyOf(name));
+  @override
+  String textDeleted(String name) => lengthen(super.textDeleted(name));
+  @override
+  String get restoreStarters => lengthen(super.restoreStarters);
+  @override
+  String get restoreStartersText => lengthen(super.restoreStartersText);
+  @override
+  String get startersRestored => lengthen(super.startersRestored);
+  @override
+  String get backToTemplates => lengthen(super.backToTemplates);
+  @override
+  String get textGone => lengthen(super.textGone);
+  @override
+  String get nameWord => lengthen(super.nameWord);
+  @override
+  String get nameMissing => lengthen(super.nameMissing);
+  @override
+  String get titleWord => lengthen(super.titleWord);
+  @override
+  String get titleMissing => lengthen(super.titleMissing);
+  @override
+  String get textWord => lengthen(super.textWord);
+  @override
+  String get blanksHelp => lengthen(super.blanksHelp);
+  @override
+  String get snippetNeedsText => lengthen(super.snippetNeedsText);
+  @override
+  String get templateNeedsText => lengthen(super.templateNeedsText);
+  @override
+  String get addField => lengthen(super.addField);
+  @override
+  String get addFieldText => lengthen(super.addFieldText);
+  @override
+  String get fieldMyName => lengthen(super.fieldMyName);
+  @override
+  String get fieldBusiness => lengthen(super.fieldBusiness);
+  @override
+  String get fieldClientName => lengthen(super.fieldClientName);
+  @override
+  String get fieldClientFirst => lengthen(super.fieldClientFirst);
+  @override
+  String get fieldClientCompany => lengthen(super.fieldClientCompany);
+  @override
+  String get fieldLeadTitle => lengthen(super.fieldLeadTitle);
+  @override
+  String get fieldToday => lengthen(super.fieldToday);
+  @override
+  String get starterEdit => lengthen(super.starterEdit);
+  @override
+  String get workProof => lengthen(super.workProof);
+  @override
+  String get workProofText => lengthen(super.workProofText);
+  @override
+  String workLine(int results, int clients) =>
+      lengthen(super.workLine(results, clients));
+  @override
+  String get yearsField => lengthen(super.yearsField);
+  @override
+  String get yearsWrong => lengthen(super.yearsWrong);
+  @override
+  String get resultsText => lengthen(super.resultsText);
+  @override
+  String get resultsEmpty => lengthen(super.resultsEmpty);
+  @override
+  String get addResult => lengthen(super.addResult);
+  @override
+  String get editResult => lengthen(super.editResult);
+  @override
+  String get resultTitleHelp => lengthen(super.resultTitleHelp);
+  @override
+  String get whatYouDid => lengthen(super.whatYouDid);
+  @override
+  String get resultNumbers => lengthen(super.resultNumbers);
+  @override
+  String numberLabel(int index) => lengthen(super.numberLabel(index));
+  @override
+  String numberValue(int index) => lengthen(super.numberValue(index));
+  @override
+  String get yearOptional => lengthen(super.yearOptional);
+  @override
+  String yearWrong(String year) => lengthen(super.yearWrong(year));
+  @override
+  String get clientsToName => lengthen(super.clientsToName);
+  @override
+  String get clientsText => lengthen(super.clientsText);
+  @override
+  String get clientsEmpty => lengthen(super.clientsEmpty);
+  @override
+  String get addClient => lengthen(super.addClient);
+  @override
+  String get editClient => lengthen(super.editClient);
+  @override
+  String get clientNameField => lengthen(super.clientNameField);
+  @override
+  String get clientDescribe => lengthen(super.clientDescribe);
+  @override
+  String get clientDescribeHelp => lengthen(super.clientDescribeHelp);
+  @override
+  String get clientNeedsText => lengthen(super.clientNeedsText);
+  @override
+  String get mayName => lengthen(super.mayName);
+  @override
+  String get mayDescribe => lengthen(super.mayDescribe);
+  @override
+  String get mayNot => lengthen(super.mayNot);
+  @override
+  String get backToWork => lengthen(super.backToWork);
+  @override
+  String get onWord => lengthen(super.onWord);
+  @override
+  String get offWord => lengthen(super.offWord);
+  @override
+  String changeDraft(String title) => lengthen(super.changeDraft(title));
+  @override
+  String changeNewText(String title) => lengthen(super.changeNewText(title));
+  @override
+  String changeText(String title) => lengthen(super.changeText(title));
+  @override
+  String changeTextDeleted(String title) =>
+      lengthen(super.changeTextDeleted(title));
+  @override
+  String get readWithAi => lengthen(super.readWithAi);
+  @override
+  String get readWithAiText => lengthen(super.readWithAiText);
+  @override
+  String get readingNow => lengthen(super.readingNow);
+  @override
+  String get aiReadDone => lengthen(super.aiReadDone);
+  @override
+  String get aiReadFailed => lengthen(super.aiReadFailed);
+  @override
+  String readingsUsed(String most, String day) =>
+      lengthen(super.readingsUsed(most, day));
+  @override
+  String get aiNeedsConnection => lengthen(super.aiNeedsConnection);
+  @override
+  String get readByAi => lengthen(super.readByAi);
+  @override
+  String get writeProposal => lengthen(super.writeProposal);
 }

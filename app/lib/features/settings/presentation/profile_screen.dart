@@ -56,6 +56,15 @@ class ProfileScreen extends ConsumerWidget {
                 onPressed: () => context.go(Routes.profilePart('rates')),
               ),
               MenuRow(
+                label: s.workProof,
+                icon: TapishIcons.briefcase,
+                detail: s.workLine(
+                  workspace.all(FactKind.result).length,
+                  workspace.all(FactKind.client).length,
+                ),
+                onPressed: () => context.go(Routes.profilePart('work')),
+              ),
+              MenuRow(
                 label: s.profileSources,
                 icon: TapishIcons.leads,
                 detail: s.placesCount(

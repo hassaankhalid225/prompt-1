@@ -67,7 +67,7 @@ select $expression;
   ) async {
     final afterId = position.afterId;
     final page = await call(
-      'public.pull_changes(${quote(workspaceId)}, ${quote(table.name)}, '
+      'public.pull_changes(${quote(workspaceId)}, ${quote(table.onServer)}, '
       '${position.since}, ${position.until}, ${position.afterSync}, '
       '${afterId == null ? null : quote(afterId)})',
     );

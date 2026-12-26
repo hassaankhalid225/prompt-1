@@ -166,6 +166,9 @@ export interface Draft {
   instructions: string[];
 }
 
+/** An empty line ends a paragraph in the app, so none may stand inside one. */
+export const onePassage = (text: string) => text.trim().replace(/\n[ \t]*(?:\n[ \t]*)+/g, "\n");
+
 /** Null when the answer is not a draft. */
 export function asDraft(data: unknown, wanted: Angle[]): Draft | null {
   const d = data as { paragraphs?: unknown; openings?: unknown; instructions?: unknown };
@@ -174,7 +177,7 @@ export function asDraft(data: unknown, wanted: Angle[]): Draft | null {
   }
   const paragraphs = (d.paragraphs as Draft["paragraphs"])
     .filter((p) => typeof p?.text === "string" && p.text.trim() !== "")
-    .map((p) => ({ part: p.part, text: p.text.trim() }));
+    .map((p) => ({ part: p.part, text: onePassage(p.text) }));
   const order = ["problem", "approach", "proof", "next"];
   const places = paragraphs.map((p) => order.indexOf(p.part));
   if (
@@ -186,7 +189,7 @@ export function asDraft(data: unknown, wanted: Angle[]): Draft | null {
   const openings: Draft["openings"] = {};
   for (const entry of d.openings as { angle: Angle; opening: string }[]) {
     if (wanted.includes(entry?.angle) && typeof entry.opening === "string" && entry.opening.trim()) {
-      openings[entry.angle] = entry.opening.trim();
+      openings[entry.angle] = onePassage(entry.opening);
     }
   }
   return {
