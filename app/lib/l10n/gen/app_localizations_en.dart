@@ -1386,7 +1386,7 @@ class StringsEn extends Strings {
   String get security => 'Security';
 
   @override
-  String get securityLine => 'Password and signed-in devices';
+  String get securityLine => 'Password, two-step verification, devices';
 
   @override
   String get regionFormats => 'Region and formats';

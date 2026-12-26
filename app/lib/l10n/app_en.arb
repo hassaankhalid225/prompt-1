@@ -746,7 +746,7 @@
   "@notSet": {"description": "A value that was not chosen."},
   "security": "Security",
   "@security": {"description": "Settings screen."},
-  "securityLine": "Password and signed-in devices",
+  "securityLine": "Password, two-step verification, devices",
   "@securityLine": {"description": "Under Security in the list."},
   "regionFormats": "Region and formats",
   "@regionFormats": {"description": "Settings screen."},

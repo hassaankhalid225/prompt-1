@@ -73,7 +73,11 @@ class SupabaseAuth implements AuthService {
   }
 
   @override
-  bool get twoStep => _hasApp(_auth.currentUser);
+  Future<bool> hasTwoStep() async {
+    final now = _hasApp((await _call(_auth.getUser)).user);
+    if (now != _hasApp(_auth.currentUser)) await _renew();
+    return now;
+  }
 
   @override
   bool get secondStep =>
@@ -308,7 +312,16 @@ class SupabaseAuth implements AuthService {
     final app = _auth.currentUser!.factors!.firstWhere(
       (f) => f.status == FactorStatus.verified,
     );
-    await _prove(app.id, code);
+    try {
+      await _auth.mfa.challengeAndVerify(factorId: app.id, code: code);
+    } on AuthException catch (error) {
+      if (error.code != 'mfa_factor_not_found') {
+        throw AuthFailure(problemOf(error));
+      }
+      // Turned off on another device in the meantime: nothing is owed.
+      await _renew();
+      return false;
+    }
     try {
       return (await _change('in'))['cancelled'] == true;
     } on AuthFailure {

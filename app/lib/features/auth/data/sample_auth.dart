@@ -52,7 +52,10 @@ class SampleAuth implements AuthService {
   bool get secondStep => _owes;
 
   @override
-  bool get twoStep => _twoStep.containsKey(_inside?.email);
+  Future<bool> hasTwoStep() async {
+    _call();
+    return _twoStep.containsKey(_inside?.email);
+  }
 
   @override
   Stream<Account?> get changes => _changes.stream;

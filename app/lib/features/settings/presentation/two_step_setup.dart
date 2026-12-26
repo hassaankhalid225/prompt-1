@@ -210,9 +210,13 @@ class _RecoveryCodesState extends ConsumerState<RecoveryCodes> {
             runSpacing: TapishSpace.s2,
             children: [
               for (final code in widget.codes)
-                SelectableText(
-                  code,
-                  style: TapishType.numeralMd.copyWith(color: c.ink),
+                ConstrainedBox(
+                  // Two even columns.
+                  constraints: const BoxConstraints(minWidth: 180),
+                  child: SelectableText(
+                    code,
+                    style: TapishType.numeralMd.copyWith(color: c.ink),
+                  ),
                 ),
             ],
           ),

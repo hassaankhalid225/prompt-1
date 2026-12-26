@@ -72,7 +72,7 @@ void main() {
     await press(tester, 'Copy all');
     expect(copied!.split('\n'), hasLength(10));
     // Not before the person said that the codes are kept.
-    expect(auth.twoStep, isTrue);
+    expect(await auth.hasTwoStep(), isTrue);
     await press(tester, 'Done');
     expect(pathOf(app), '/settings/security/two-step');
     await tester.tap(find.text('I have saved these codes'));
@@ -89,7 +89,7 @@ void main() {
     expect(find.textContaining('from your authenticator app'), findsOne);
     await type(tester, 'Code', SampleAuth.code);
     await press(tester, 'Continue');
-    expect(auth.twoStep, isFalse);
+    expect(await auth.hasTwoStep(), isFalse);
   });
 
   testWidgets('without the second step no screen of the account opens', (
@@ -135,7 +135,7 @@ void main() {
     await press(tester, 'Continue');
     expect(pathOf(app), '/settings/security');
     expect(find.textContaining('You used a recovery code'), findsOne);
-    expect(auth.twoStep, isFalse);
+    expect(await auth.hasTwoStep(), isFalse);
   });
 
   testWidgets('without codes there is the slow way, which can be cancelled', (

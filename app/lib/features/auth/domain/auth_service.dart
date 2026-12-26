@@ -169,8 +169,9 @@ abstract interface class AuthService {
   /// app is needed.
   bool get secondStep;
 
-  /// The signed-in account has two-step verification.
-  bool get twoStep;
+  /// Whether the signed-in account has two-step verification. Asks the
+  /// server, because another device may have changed it.
+  Future<bool> hasTwoStep();
 
   /// Finishes signing in, or proves again who is there. True when it
   /// cancelled a reset that was running.

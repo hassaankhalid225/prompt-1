@@ -2331,7 +2331,7 @@ abstract class Strings {
   /// Under Security in the list.
   ///
   /// In en, this message translates to:
-  /// **'Password and signed-in devices'**
+  /// **'Password, two-step verification, devices'**
   String get securityLine;
 
   /// Settings screen.

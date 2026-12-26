@@ -32,24 +32,43 @@ class _ConfirmDialogState extends ConsumerState<_ConfirmDialog> {
   String? _codeError;
   String? _error;
   bool _busy = false;
-  late bool _sent = _app;
+  bool _sent = false;
+
+  /// The code comes from the authenticator app, not from an email.
+  bool _app = false;
   int _wrong = 0;
 
   // Kept, because the dialog may still fade out when the account is gone.
   late final AuthService _auth = ref.read(authServiceProvider)!;
-  late final bool _app = _auth.twoStep;
   late final String _email = ref.read(accountProvider)!.email;
 
   @override
   void initState() {
     super.initState();
-    if (!_app) unawaited(_send());
+    unawaited(_start());
   }
 
   @override
   void dispose() {
     _code.dispose();
     super.dispose();
+  }
+
+  Future<void> _start() async {
+    try {
+      final app = await _auth.hasTwoStep();
+      if (!mounted) return;
+      if (!app) return await _send();
+      setState(() {
+        _app = true;
+        _sent = true;
+      });
+    } on AuthFailure catch (failure) {
+      if (!mounted) return;
+      setState(
+        () => _error = problemText(Strings.of(context), failure.problem),
+      );
+    }
   }
 
   Future<void> _send() async {

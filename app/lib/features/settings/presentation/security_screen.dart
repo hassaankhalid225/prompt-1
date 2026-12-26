@@ -295,6 +295,7 @@ class _VisitRow extends StatelessWidget {
         ),
         if (!visit.here)
           Semantics(
+            container: true,
             label: '${s.visitEnd}: $name',
             button: true,
             excludeSemantics: true,
