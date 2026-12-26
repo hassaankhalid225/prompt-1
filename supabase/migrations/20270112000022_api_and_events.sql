@@ -2,7 +2,7 @@
 -- docs/prd/01_start_account_settings.md; what differs is in docs/DECISIONS.md from 228. The Edge
 -- Function "api" receives and sends; the rules are here.
 
-create function pg_temp.patch(fn regprocedure, was text, becomes text) returns void language plpgsql as $$
+create or replace function pg_temp.patch(fn regprocedure, was text, becomes text) returns void language plpgsql as $$
 declare body text := pg_get_functiondef(fn);
 begin
   if position(was in body) = 0 then raise exception 'patch does not fit %: %', fn, was; end if;

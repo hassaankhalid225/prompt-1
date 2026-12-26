@@ -1,6 +1,6 @@
 -- What a review of the whole database found (docs/SECURITY.md, "Review of January 2027").
 
-create function pg_temp.patch(fn regprocedure, was text, becomes text) returns void language plpgsql as $$
+create or replace function pg_temp.patch(fn regprocedure, was text, becomes text) returns void language plpgsql as $$
 declare body text := pg_get_functiondef(fn);
 begin
   if position(was in body) = 0 then raise exception 'patch does not fit %: %', fn, was; end if;

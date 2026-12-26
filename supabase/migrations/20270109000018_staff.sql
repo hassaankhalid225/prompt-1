@@ -178,11 +178,11 @@ alter table public.notices add constraint notices_kind_check
   check (kind in ('words', 'replied', 'approval', 'bounced', 'automation', 'booked', 'document', 'paid', 'plan', 'team', 'support'));
 
 -- Changes one passage of a function that an earlier migration made. It stops when the passage is not there.
-create function pg_temp.patch(what regprocedure, was text, becomes text) returns void language plpgsql
+create or replace function pg_temp.patch(fn regprocedure, was text, becomes text) returns void language plpgsql
 as $$
-declare body text := pg_get_functiondef(what);
+declare body text := pg_get_functiondef(fn);
 begin
-  if position(was in body) = 0 then raise exception '% has changed', what; end if;
+  if position(was in body) = 0 then raise exception '% has changed', fn; end if;
   execute replace(body, was, becomes);
 end $$;
 

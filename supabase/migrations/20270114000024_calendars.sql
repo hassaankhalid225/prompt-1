@@ -3,7 +3,7 @@
 -- docs/prd/04_pipeline_clients_followups.md; what differs is in docs/DECISIONS.md from 247. The
 -- Edge Function "calendar" writes and reads the files.
 
-create function pg_temp.patch(fn regprocedure, was text, becomes text) returns void language plpgsql as $$
+create or replace function pg_temp.patch(fn regprocedure, was text, becomes text) returns void language plpgsql as $$
 declare body text := pg_get_functiondef(fn);
 begin
   if position(was in body) = 0 then raise exception 'patch does not fit %: %', fn, was; end if;

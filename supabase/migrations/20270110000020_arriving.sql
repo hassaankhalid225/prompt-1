@@ -2,7 +2,7 @@
 -- spreadsheet. Sections 4.2, 4.6 to 4.8 of docs/prd/02_leads_inbox_scoring.md; what differs is in
 -- docs/DECISIONS.md from 208. The Edge Function "leads" receives; the rules are here.
 
-create function pg_temp.patch(fn regprocedure, was text, becomes text) returns void language plpgsql as $$
+create or replace function pg_temp.patch(fn regprocedure, was text, becomes text) returns void language plpgsql as $$
 declare body text := pg_get_functiondef(fn);
 begin
   if position(was in body) = 0 then raise exception 'patch does not fit %: %', fn, was; end if;
