@@ -1,0 +1,156 @@
+import { compose, type Places, type Work } from "./compose.ts";
+import type { MailSender } from "./sender.ts";
+import { isFromResend, isFromWorker, same } from "./signature.ts";
+
+/** Calls a function of supabase/migrations/20261231000008_mail_and_sequences.sql. */
+export type Call = (name: string, args: Record<string, unknown>) => Promise<unknown>;
+
+export interface Settings {
+  places: Places;
+  workerSecret?: string;
+  resendSecret?: string;
+  inboundSecret?: string;
+}
+
+const cors = {
+  "access-control-allow-origin": "*",
+  "access-control-allow-headers": "authorization, apikey, content-type, x-client-info",
+  "access-control-allow-methods": "POST, OPTIONS",
+};
+const json = (body: unknown, status = 200) => Response.json(body, { status, headers: cors });
+
+/** Sends everything that is due. Each email stands alone. */
+export async function sendDue(call: Call, sender: MailSender, places: Places): Promise<number> {
+  let sent = 0;
+  // A limit, so that one call ends in time. The next one goes on.
+  for (let round = 0; round < 5; round++) {
+    const work = await call("mail_work", { most: 20 }) as Work[];
+    for (const item of work) {
+      const email = compose(item, places);
+      let provider: string | null = null;
+      let problem: string | null = null;
+      try {
+        provider = await sender.send(email);
+        sent++;
+      } catch (error) {
+        problem = error instanceof Error ? error.message : "error";
+      }
+      await call("mail_done", {
+        message: item.id,
+        provider,
+        header: email.headers["Message-ID"],
+        problem,
+        simulated: sender.simulated,
+      });
+    }
+    if (work.length < 20) break;
+  }
+  return sent;
+}
+
+const kinds: Record<string, string> = {
+  "email.delivered": "delivered",
+  "email.delivery_delayed": "delayed",
+  "email.bounced": "bounced",
+  "email.suppressed": "bounced",
+  "email.complained": "complained",
+  "email.failed": "failed",
+};
+
+export async function answer(
+  request: Request,
+  call: Call,
+  sender: MailSender,
+  settings: Settings,
+): Promise<Response> {
+  if (request.method === "OPTIONS") return new Response(null, { headers: cors });
+  if (request.method !== "POST") return json({ error: "method" }, 405);
+  const url = new URL(request.url);
+  const what = url.pathname.split("/").at(-1);
+  const body = await request.text();
+  if (body.length > 1_000_000) return json({ error: "too_long" }, 413);
+  const read = () => {
+    try {
+      const value = JSON.parse(body);
+      return typeof value === "object" && value ? value as Record<string, unknown> : {};
+    } catch {
+      return {};
+    }
+  };
+
+  switch (what) {
+    case "about":
+      return json({ simulated: sender.simulated });
+    case "stop": {
+      // The button of a mail app sends a form to the address with the key.
+      const key = url.searchParams.get("key");
+      const { link, action } = key ? { link: key, action: "stop" } : read();
+      if (typeof link !== "string" || !["look", "stop", "undo"].includes(String(action))) {
+        return json({ error: "link" }, 400);
+      }
+      return json(await call("stop_link", { link, action }));
+    }
+    case "events": {
+      if (!settings.resendSecret || !await isFromResend(request.headers, body, settings.resendSecret)) {
+        return json({ error: "signature" }, 401);
+      }
+      const event = read() as { type?: string; data?: { email_id?: string; bounce?: { type?: string } } };
+      let kind = kinds[event.type ?? ""];
+      if (kind === "bounced" && event.data?.bounce?.type === "Transient") kind = "delayed";
+      if (kind && event.data?.email_id) {
+        await call("mail_event", {
+          event: request.headers.get("svix-id"),
+          provider: event.data.email_id,
+          kind,
+        });
+      }
+      return json({ ok: true });
+    }
+    case "inbound": {
+      if (!settings.inboundSecret || !await isFromWorker(request.headers, body, settings.inboundSecret)) {
+        return json({ error: "signature" }, 401);
+      }
+      const mail = read();
+      const word = (name: string) => typeof mail[name] === "string" ? mail[name] as string : "";
+      const kept = await call("mail_receive", {
+        event: `in-${word("id")}`,
+        reply_key: word("to").split("@")[0],
+        address: word("from"),
+        sender_name: word("name"),
+        subject: word("subject"),
+        body: word("text"),
+        header: word("header"),
+        automatic: mail.automatic === true,
+        spam: mail.spam === true,
+      }) as { copy?: { to: string; from_name: string; reply_to: string } } | null;
+      if (kept === null) return json({ error: "no_such_address" }, 404);
+      if (kept.copy) {
+        const { places } = settings;
+        // Best effort: the reply itself is stored.
+        await sender.send({
+          key: `copy-${word("id")}`,
+          from: `"${
+            kept.copy.from_name.replace(/["\\<>\r\n]/g, "")
+          } via Tapish" <replies@${places.sendDomain}>`,
+          to: kept.copy.to,
+          replyTo: kept.copy.reply_to,
+          subject: word("subject").replace(/\s*[\r\n]+\s*/g, " "),
+          text:
+            `${word("text")}\n\n--\nReply in Tapish to keep the conversation in one place: ${places.site}\n` +
+            "A reply from your own mailbox goes straight to them and will not show in Tapish.",
+          html: "",
+          headers: {},
+        }).catch(() => console.error("copy of a reply not sent"));
+      }
+      return json({ ok: true });
+    }
+    case "mail": {
+      const secret = request.headers.get("x-worker-secret");
+      if (!settings.workerSecret || !secret || !same(secret, settings.workerSecret)) {
+        return json({ error: "secret" }, 401);
+      }
+      return json({ sent: await sendDue(call, sender, settings.places) });
+    }
+  }
+  return json({ error: "path" }, 404);
+}

@@ -1,0 +1,6 @@
+name = "tapish-email"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+FUNCTION_URL = "https://YOUR-PROJECT.supabase.co/functions/v1/mail/inbound"

@@ -1279,6 +1279,10 @@ begin
     update public.messages set status = kind where id = m.id and status in ('sent', 'delayed');
     return;
   end if;
+  if kind = 'failed' then
+    update public.messages set status = 'notSent' where id = m.id and status in ('sent', 'delayed');
+    return;
+  end if;
   if kind not in ('bounced', 'complained') or m.status = kind then return; end if;
   update public.messages set status = kind where id = m.id;
   perform private.suppress(m.workspace_id, m.other_email, kind);
