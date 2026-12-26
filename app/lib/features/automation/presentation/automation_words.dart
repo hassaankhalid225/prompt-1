@@ -41,6 +41,7 @@ extension ActionWords on ActionKind {
     ActionKind.tag => s.doTag,
     ActionKind.stage => s.doStage,
     ActionKind.sequence => s.doSequence,
+    ActionKind.webhook => s.doHook,
     ActionKind.onlyIf => s.doOnlyIf,
     ActionKind.dismiss => s.autoDismiss,
   };
@@ -52,6 +53,7 @@ extension ActionWords on ActionKind {
     ActionKind.tag => TapishIcons.leads,
     ActionKind.stage => TapishIcons.pipeline,
     ActionKind.sequence => TapishIcons.mail,
+    ActionKind.webhook => TapishIcons.link,
     ActionKind.onlyIf || ActionKind.dismiss => TapishIcons.eye,
   };
 }

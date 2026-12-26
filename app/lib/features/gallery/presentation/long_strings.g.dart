@@ -7348,4 +7348,282 @@ class LongStrings extends StringsEn {
   String get listingOpen => lengthen(super.listingOpen);
   @override
   String noticeBoard(String title) => lengthen(super.noticeBoard(title));
+  @override
+  String get apiTitle => lengthen(super.apiTitle);
+  @override
+  String get apiLine => lengthen(super.apiLine);
+  @override
+  String get apiText => lengthen(super.apiText);
+  @override
+  String get apiPlan => lengthen(super.apiPlan);
+  @override
+  String get apiPaused => lengthen(super.apiPaused);
+  @override
+  String get apiDemo => lengthen(super.apiDemo);
+  @override
+  String get apiKeys => lengthen(super.apiKeys);
+  @override
+  String get apiKeysNone => lengthen(super.apiKeysNone);
+  @override
+  String get apiKeysFull => lengthen(super.apiKeysFull);
+  @override
+  String get apiKeyNew => lengthen(super.apiKeyNew);
+  @override
+  String get apiKeyCreate => lengthen(super.apiKeyCreate);
+  @override
+  String get apiKeyMay => lengthen(super.apiKeyMay);
+  @override
+  String get apiMayRead => lengthen(super.apiMayRead);
+  @override
+  String get apiMayReadHelp => lengthen(super.apiMayReadHelp);
+  @override
+  String get apiMayLeads => lengthen(super.apiMayLeads);
+  @override
+  String get apiMayLeadsHelp => lengthen(super.apiMayLeadsHelp);
+  @override
+  String get apiMayClients => lengthen(super.apiMayClients);
+  @override
+  String get apiMayClientsHelp => lengthen(super.apiMayClientsHelp);
+  @override
+  String get apiMayBad => lengthen(super.apiMayBad);
+  @override
+  String get apiExpires => lengthen(super.apiExpires);
+  @override
+  String get apiNever => lengthen(super.apiNever);
+  @override
+  String apiIn(int days) => lengthen(super.apiIn(days));
+  @override
+  String get apiInYear => lengthen(super.apiInYear);
+  @override
+  String get apiKeyWhy => lengthen(super.apiKeyWhy);
+  @override
+  String get apiKeyOnce => lengthen(super.apiKeyOnce);
+  @override
+  String get apiOnceText => lengthen(super.apiOnceText);
+  @override
+  String get apiOnceDone => lengthen(super.apiOnceDone);
+  @override
+  String get apiKeyWord => lengthen(super.apiKeyWord);
+  @override
+  String get apiKeyName => lengthen(super.apiKeyName);
+  @override
+  String get apiKeyRevoke => lengthen(super.apiKeyRevoke);
+  @override
+  String apiKeyRevokeTitle(String name) =>
+      lengthen(super.apiKeyRevokeTitle(name));
+  @override
+  String get apiKeyRevokeText => lengthen(super.apiKeyRevokeText);
+  @override
+  String get apiKeyRevokeYes => lengthen(super.apiKeyRevokeYes);
+  @override
+  String get apiKeyAgain => lengthen(super.apiKeyAgain);
+  @override
+  String apiKeyMade(String name, String when) =>
+      lengthen(super.apiKeyMade(name, when));
+  @override
+  String apiKeyUsed(String when) => lengthen(super.apiKeyUsed(when));
+  @override
+  String get apiKeyUnused => lengthen(super.apiKeyUnused);
+  @override
+  String apiKeyEnds(String when) => lengthen(super.apiKeyEnds(when));
+  @override
+  String apiKeyLimited(String when) => lengthen(super.apiKeyLimited(when));
+  @override
+  String apiKeyLeft(String name) => lengthen(super.apiKeyLeft(name));
+  @override
+  String get apiActive => lengthen(super.apiActive);
+  @override
+  String get apiExpired => lengthen(super.apiExpired);
+  @override
+  String get apiRevoked => lengthen(super.apiRevoked);
+  @override
+  String get apiPausedPlan => lengthen(super.apiPausedPlan);
+  @override
+  String get apiHooks => lengthen(super.apiHooks);
+  @override
+  String get apiHooksText => lengthen(super.apiHooksText);
+  @override
+  String get apiHooksNone => lengthen(super.apiHooksNone);
+  @override
+  String get apiHooksFull => lengthen(super.apiHooksFull);
+  @override
+  String get apiHookNew => lengthen(super.apiHookNew);
+  @override
+  String get apiHookEdit => lengthen(super.apiHookEdit);
+  @override
+  String apiHookEvents(int count) => lengthen(super.apiHookEvents(count));
+  @override
+  String apiHookGood(String when) => lengthen(super.apiHookGood(when));
+  @override
+  String apiHookBad(String when) => lengthen(super.apiHookBad(when));
+  @override
+  String get apiHookQuiet => lengthen(super.apiHookQuiet);
+  @override
+  String get apiHookFailing => lengthen(super.apiHookFailing);
+  @override
+  String get apiHookFailingText => lengthen(super.apiHookFailingText);
+  @override
+  String get apiHookCheck => lengthen(super.apiHookCheck);
+  @override
+  String apiHookCheckText(String name) =>
+      lengthen(super.apiHookCheckText(name));
+  @override
+  String get apiHookKeep => lengthen(super.apiHookKeep);
+  @override
+  String get apiHookKeepWhy => lengthen(super.apiHookKeepWhy);
+  @override
+  String get apiHookOn => lengthen(super.apiHookOn);
+  @override
+  String get apiHookSwitch => lengthen(super.apiHookSwitch);
+  @override
+  String get apiHookAddress => lengthen(super.apiHookAddress);
+  @override
+  String get apiHookAddressHelp => lengthen(super.apiHookAddressHelp);
+  @override
+  String get apiHookAbout => lengthen(super.apiHookAbout);
+  @override
+  String get apiHookWhich => lengthen(super.apiHookWhich);
+  @override
+  String get apiHookTrust => lengthen(super.apiHookTrust);
+  @override
+  String get apiHookWhy => lengthen(super.apiHookWhy);
+  @override
+  String get apiHookHttps => lengthen(super.apiHookHttps);
+  @override
+  String get apiHookPort => lengthen(super.apiHookPort);
+  @override
+  String get apiHookBadAddress => lengthen(super.apiHookBadAddress);
+  @override
+  String get apiHookSame => lengthen(super.apiHookSame);
+  @override
+  String get apiHookNoEvent => lengthen(super.apiHookNoEvent);
+  @override
+  String get apiHookBusy => lengthen(super.apiHookBusy);
+  @override
+  String get apiHookOffNow => lengthen(super.apiHookOffNow);
+  @override
+  String get apiHookGone => lengthen(super.apiHookGone);
+  @override
+  String get apiHookSecret => lengthen(super.apiHookSecret);
+  @override
+  String get apiHookSecretOnce => lengthen(super.apiHookSecretOnce);
+  @override
+  String get apiHookTest => lengthen(super.apiHookTest);
+  @override
+  String get apiHookTested => lengthen(super.apiHookTested);
+  @override
+  String get apiHookNewSecret => lengthen(super.apiHookNewSecret);
+  @override
+  String get apiHookNewSecretTitle => lengthen(super.apiHookNewSecretTitle);
+  @override
+  String get apiHookNewSecretText => lengthen(super.apiHookNewSecretText);
+  @override
+  String get apiHookNewSecretWhy => lengthen(super.apiHookNewSecretWhy);
+  @override
+  String get apiHookDeleteTitle => lengthen(super.apiHookDeleteTitle);
+  @override
+  String get apiHookDeleteText => lengthen(super.apiHookDeleteText);
+  @override
+  String get apiBack => lengthen(super.apiBack);
+  @override
+  String get apiLog => lengthen(super.apiLog);
+  @override
+  String get apiLogText => lengthen(super.apiLogText);
+  @override
+  String get apiLogAll => lengthen(super.apiLogAll);
+  @override
+  String get apiLogFailed => lengthen(super.apiLogFailed);
+  @override
+  String get apiLogNoneFailed => lengthen(super.apiLogNoneFailed);
+  @override
+  String get apiLogArrived => lengthen(super.apiLogArrived);
+  @override
+  String apiLogNext(String when) => lengthen(super.apiLogNext(when));
+  @override
+  String get apiLogWaiting => lengthen(super.apiLogWaiting);
+  @override
+  String apiLogTries(int count) => lengthen(super.apiLogTries(count));
+  @override
+  String apiLogCode(String code) => lengthen(super.apiLogCode(code));
+  @override
+  String apiLogTook(int n) => lengthen(super.apiLogTook(n));
+  @override
+  String get apiLogNobody => lengthen(super.apiLogNobody);
+  @override
+  String get apiLogPrivate => lengthen(super.apiLogPrivate);
+  @override
+  String get apiLogLate => lengthen(super.apiLogLate);
+  @override
+  String get apiLogMessage => lengthen(super.apiLogMessage);
+  @override
+  String get apiLogReply => lengthen(super.apiLogReply);
+  @override
+  String get apiLogAgain => lengthen(super.apiLogAgain);
+  @override
+  String get apiLogAgainDone => lengthen(super.apiLogAgainDone);
+  @override
+  String get apiLogRefresh => lengthen(super.apiLogRefresh);
+  @override
+  String get apiEventLeadNew => lengthen(super.apiEventLeadNew);
+  @override
+  String get apiEventLeadScored => lengthen(super.apiEventLeadScored);
+  @override
+  String get apiEventLeadMoved => lengthen(super.apiEventLeadMoved);
+  @override
+  String get apiEventProposalSent => lengthen(super.apiEventProposalSent);
+  @override
+  String get apiEventProposalSeen => lengthen(super.apiEventProposalSeen);
+  @override
+  String get apiEventProposalYes => lengthen(super.apiEventProposalYes);
+  @override
+  String get apiEventProposalNo => lengthen(super.apiEventProposalNo);
+  @override
+  String get apiEventSigned => lengthen(super.apiEventSigned);
+  @override
+  String get apiEventInvoiceSent => lengthen(super.apiEventInvoiceSent);
+  @override
+  String get apiEventInvoiceSeen => lengthen(super.apiEventInvoiceSeen);
+  @override
+  String get apiEventInvoicePaid => lengthen(super.apiEventInvoicePaid);
+  @override
+  String get apiEventInvoiceLate => lengthen(super.apiEventInvoiceLate);
+  @override
+  String get apiEventPayment => lengthen(super.apiEventPayment);
+  @override
+  String get apiEventBooking => lengthen(super.apiEventBooking);
+  @override
+  String get apiEventClient => lengthen(super.apiEventClient);
+  @override
+  String get apiEventTest => lengthen(super.apiEventTest);
+  @override
+  String get apiEventAutomation => lengthen(super.apiEventAutomation);
+  @override
+  String get apiUse => lengthen(super.apiUse);
+  @override
+  String get apiUseText => lengthen(super.apiUseText);
+  @override
+  String get apiUseAddress => lengthen(super.apiUseAddress);
+  @override
+  String get apiUseRoutes => lengthen(super.apiUseRoutes);
+  @override
+  String get doHook => lengthen(super.doHook);
+  @override
+  String get doHookWhich => lengthen(super.doHookWhich);
+  @override
+  String get doHookNone => lengthen(super.doHookNone);
+  @override
+  String get doHookGone => lengthen(super.doHookGone);
+  @override
+  String noticeKeyMade(String name) => lengthen(super.noticeKeyMade(name));
+  @override
+  String noticeKeyGone(String name) => lengthen(super.noticeKeyGone(name));
+  @override
+  String noticeHookStopped(String name) =>
+      lengthen(super.noticeHookStopped(name));
+  @override
+  String noticeSetupLeft(String name) => lengthen(super.noticeSetupLeft(name));
+  @override
+  String get auditKey => lengthen(super.auditKey);
+  @override
+  String get auditEndpoint => lengthen(super.auditEndpoint);
 }

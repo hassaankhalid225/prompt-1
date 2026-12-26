@@ -145,6 +145,9 @@ Run from `/app` (setup of a fresh machine: `tool/cloud_setup.sh`). Details: `app
 - `node supabase/e2e/boards.js` (same way, `JOB_FEEDS_ENABLED=jobicy`) walks a saved search to a lead.
 - `SECRET=<MAIL_WORKER_SECRET> node supabase/e2e/arrive.js` walks a form, a webhook, an email and a
   spreadsheet to leads, like journey.js.
+- The public API and outgoing webhooks are `supabase/functions/api` (same Deno commands); the routes
+  are in `public.api_call`. `SERVICE=<secret key> node supabase/e2e/program.js` walks them, started
+  like journey.js; port 443 must be free. Never set `WEBHOOKS_TO_THIS_MACHINE` on a server.
 - `ai_evals/`: the evaluation set of drafting and reading. Its README says how to run it with a key.
 
 Rules in the code, checked by tests:

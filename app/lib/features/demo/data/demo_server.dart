@@ -8,6 +8,8 @@ import 'package:tapish/core/server/memory_rows.dart';
 import 'package:tapish/core/sync/data/memory_database.dart';
 import 'package:tapish/core/sync/data/memory_sync.dart';
 import 'package:tapish/core/sync/domain/sync_server.dart';
+import 'package:tapish/features/api/data/memory_api.dart';
+import 'package:tapish/features/api/data/my_api.dart';
 import 'package:tapish/features/arrivals/data/memory_ways.dart';
 import 'package:tapish/features/arrivals/data/my_ways.dart';
 import 'package:tapish/features/assistant/data/chats.dart';
@@ -86,6 +88,7 @@ class DemoServer {
   late final booking = MemoryBooking(backend, rows);
   late final ways = MemoryWays(backend, rows)..learn();
   late final boards = MemoryBoards(backend, rows)..learn();
+  late final api = MemoryApi(rows)..learn();
   late final automation = MemoryAutomation(backend, rows, mail)..learn();
 
   static Future<DemoServer> load(AssetBundle files) async => DemoServer(
@@ -253,6 +256,7 @@ class DemoServer {
     bookingServerProvider.overrideWithValue(booking),
     waysServerProvider.overrideWithValue(ways),
     boardsServerProvider.overrideWithValue(boards),
+    apiServerProvider.overrideWithValue(api),
     papersServerProvider.overrideWithValue(papers),
     billingServerProvider.overrideWithValue(
       MemoryBilling(backend, rows, sells: false),

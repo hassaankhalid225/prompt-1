@@ -215,6 +215,43 @@ class CopyLine extends StatelessWidget {
   }
 }
 
+/// Something to paste into a program.
+class CodeBlock extends StatelessWidget {
+  const CodeBlock(this.text, {super.key});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = Strings.of(context);
+    final c = context.colors;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: TapishSpace.s2,
+      children: [
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(TapishSpace.s3),
+          decoration: BoxDecoration(
+            color: c.bg2,
+            borderRadius: BorderRadius.circular(TapishRadius.md),
+          ),
+          child: SelectableText(
+            text,
+            style: TapishType.caption.copyWith(color: c.ink),
+          ),
+        ),
+        TapishButton(
+          label: s.hookCopyExample,
+          icon: TapishIcons.copy,
+          kind: ButtonKind.ghost,
+          onPressed: () => copyText(context, text),
+        ),
+      ],
+    );
+  }
+}
+
 /// A budget range as visitors and the owner read it.
 String budgetRange(Strings s, Formats f, BudgetRange range, String currency) =>
     rangeWords(f, range, currency, upTo: s.rangeUpTo, orMore: s.rangeOrMore);

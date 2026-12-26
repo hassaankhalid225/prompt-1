@@ -7,6 +7,8 @@ import 'package:tapish/core/design/theme.dart';
 import 'package:tapish/core/errors/error_reporter.dart';
 import 'package:tapish/features/analytics/domain/view.dart';
 import 'package:tapish/features/analytics/presentation/analytics_screen.dart';
+import 'package:tapish/features/api/presentation/api_screen.dart';
+import 'package:tapish/features/api/presentation/endpoint_screen.dart';
 import 'package:tapish/features/arrivals/presentation/form_editor.dart';
 import 'package:tapish/features/arrivals/presentation/forms_screen.dart';
 import 'package:tapish/features/arrivals/presentation/handout_screen.dart';
@@ -131,6 +133,8 @@ abstract final class Routes {
   static String suggestion(String id) => '/leads/suggestions/$id';
   static const boards = '/settings/capture/feeds';
   static String jobSearch(String id) => '/settings/capture/feeds/$id';
+  static const api = '/settings/api';
+  static String endpoint(String id) => '$api/webhooks/$id';
   static const settings = '/settings';
   static const help = '/settings/help';
   static String helpMessage(String id) => '$help/$id';
@@ -846,6 +850,15 @@ final routerProvider = Provider<GoRouter>((ref) {
               _settings(Routes.mailIn, const MailInScreen()),
               _settings(Routes.handout, const HandoutScreen()),
               _settings(Routes.boards, const BoardsScreen()),
+              _settings(Routes.api, const ApiScreen()),
+              _plain(
+                Routes.endpoint(':id'),
+                (state) => EndpointScreen(
+                  state.pathParameters['id']!,
+                  key: ValueKey(state.uri.path),
+                ),
+                onExit: mayLeave,
+              ),
               _plain(
                 Routes.jobSearch(':id'),
                 (state) => ManagersOnly(

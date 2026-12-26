@@ -261,6 +261,9 @@ class MemoryAutomation implements AutomationServer {
             {'title': lead()!['title'], 'stage': to, 'score': lead()!['score']},
             {'stage': stage, 'from': to},
           );
+        case ActionKind.webhook:
+          // The demo and the tests send nothing.
+          break;
         case ActionKind.sequence:
           _follow(automation, step, onRecord, '${email ?? ''}', person, did);
       }

@@ -21527,6 +21527,828 @@ abstract class Strings {
   /// In en, this message translates to:
   /// **'A hot listing was added: {title}'**
   String noticeBoard(String title);
+
+  /// Title and settings row
+  ///
+  /// In en, this message translates to:
+  /// **'API and webhooks'**
+  String get apiTitle;
+
+  /// Settings row, line under the title
+  ///
+  /// In en, this message translates to:
+  /// **'Let other programs work with your data'**
+  String get apiLine;
+
+  /// Under the title
+  ///
+  /// In en, this message translates to:
+  /// **'An API key lets another program work with this workspace. Treat it like a password. A key can never send a proposal, contract, invoice or email, sign anything, delete anything, record a payment or change settings.'**
+  String get apiText;
+
+  /// The plan does not include it
+  ///
+  /// In en, this message translates to:
+  /// **'API keys and webhooks let other tools work with your Tapish data. Included in Pro and Team.'**
+  String get apiPlan;
+
+  /// After a plan has ended
+  ///
+  /// In en, this message translates to:
+  /// **'Your keys and webhooks are paused because this workspace is on Free. Nothing was deleted.'**
+  String get apiPaused;
+
+  /// Banner in the demo
+  ///
+  /// In en, this message translates to:
+  /// **'This is the demo. Keys work on this screen only, and nothing is sent.'**
+  String get apiDemo;
+
+  /// Section
+  ///
+  /// In en, this message translates to:
+  /// **'API keys'**
+  String get apiKeys;
+
+  /// Empty
+  ///
+  /// In en, this message translates to:
+  /// **'No API keys yet. Create one to connect another tool.'**
+  String get apiKeysNone;
+
+  /// Limit
+  ///
+  /// In en, this message translates to:
+  /// **'A workspace can have 10 active keys. Revoke one to add another.'**
+  String get apiKeysFull;
+
+  /// Button and title of the dialog
+  ///
+  /// In en, this message translates to:
+  /// **'New key'**
+  String get apiKeyNew;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Create key'**
+  String get apiKeyCreate;
+
+  /// Label over tick boxes
+  ///
+  /// In en, this message translates to:
+  /// **'What this key may do'**
+  String get apiKeyMay;
+
+  /// A right of a key
+  ///
+  /// In en, this message translates to:
+  /// **'Read'**
+  String get apiMayRead;
+
+  /// Under Read
+  ///
+  /// In en, this message translates to:
+  /// **'Leads with their notes and tasks, clients, people, proposals, contracts, invoices, payments, projects and time.'**
+  String get apiMayReadHelp;
+
+  /// A right of a key
+  ///
+  /// In en, this message translates to:
+  /// **'Add and change leads'**
+  String get apiMayLeads;
+
+  /// Under the right
+  ///
+  /// In en, this message translates to:
+  /// **'Leads with their notes and tasks.'**
+  String get apiMayLeadsHelp;
+
+  /// A right of a key
+  ///
+  /// In en, this message translates to:
+  /// **'Add and change clients'**
+  String get apiMayClients;
+
+  /// Under the right
+  ///
+  /// In en, this message translates to:
+  /// **'Clients and the people there. A person that a program added gets no automatic email before they write to you.'**
+  String get apiMayClientsHelp;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one thing this key may do.'**
+  String get apiMayBad;
+
+  /// Label of a choice
+  ///
+  /// In en, this message translates to:
+  /// **'Expires'**
+  String get apiExpires;
+
+  /// Choice for the end of a key
+  ///
+  /// In en, this message translates to:
+  /// **'Never'**
+  String get apiNever;
+
+  /// Choice for the end of a key
+  ///
+  /// In en, this message translates to:
+  /// **'In {days} days'**
+  String apiIn(int days);
+
+  /// Choice for the end of a key
+  ///
+  /// In en, this message translates to:
+  /// **'In 1 year'**
+  String get apiInYear;
+
+  /// End of the sentence that says why a code is needed
+  ///
+  /// In en, this message translates to:
+  /// **'create an API key'**
+  String get apiKeyWhy;
+
+  /// Title
+  ///
+  /// In en, this message translates to:
+  /// **'Copy this key now'**
+  String get apiKeyOnce;
+
+  /// Under the title
+  ///
+  /// In en, this message translates to:
+  /// **'It will not be shown again.'**
+  String get apiOnceText;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'I have copied it'**
+  String get apiOnceDone;
+
+  /// Label of the value to copy
+  ///
+  /// In en, this message translates to:
+  /// **'Key'**
+  String get apiKeyWord;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'Another active key has this name.'**
+  String get apiKeyName;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Revoke'**
+  String get apiKeyRevoke;
+
+  /// Confirmation
+  ///
+  /// In en, this message translates to:
+  /// **'Revoke “{name}”?'**
+  String apiKeyRevokeTitle(String name);
+
+  /// Confirmation
+  ///
+  /// In en, this message translates to:
+  /// **'Programs that use it stop working at once. This cannot be undone.'**
+  String get apiKeyRevokeText;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Revoke key'**
+  String get apiKeyRevokeYes;
+
+  /// Button on a key that was revoked because its maker left
+  ///
+  /// In en, this message translates to:
+  /// **'Make a new one like it'**
+  String get apiKeyAgain;
+
+  /// Line of a key
+  ///
+  /// In en, this message translates to:
+  /// **'Made by {name}, {when}'**
+  String apiKeyMade(String name, String when);
+
+  /// Line of a key
+  ///
+  /// In en, this message translates to:
+  /// **'Last used: {when}'**
+  String apiKeyUsed(String when);
+
+  /// Line of a key
+  ///
+  /// In en, this message translates to:
+  /// **'Never used'**
+  String get apiKeyUnused;
+
+  /// Line of a key
+  ///
+  /// In en, this message translates to:
+  /// **'Expires: {when}'**
+  String apiKeyEnds(String when);
+
+  /// Line of a key
+  ///
+  /// In en, this message translates to:
+  /// **'Reached its limit of 60 requests in a minute: {when}'**
+  String apiKeyLimited(String when);
+
+  /// Line of a key
+  ///
+  /// In en, this message translates to:
+  /// **'Revoked because {name} no longer manages this workspace.'**
+  String apiKeyLeft(String name);
+
+  /// State of a key
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get apiActive;
+
+  /// State of a key
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get apiExpired;
+
+  /// State of a key
+  ///
+  /// In en, this message translates to:
+  /// **'Revoked'**
+  String get apiRevoked;
+
+  /// State of a key or webhook
+  ///
+  /// In en, this message translates to:
+  /// **'Paused: plan'**
+  String get apiPausedPlan;
+
+  /// Section
+  ///
+  /// In en, this message translates to:
+  /// **'Outgoing webhooks'**
+  String get apiHooks;
+
+  /// Under the section title
+  ///
+  /// In en, this message translates to:
+  /// **'Tapish tells an address of yours when something happens here, so that another program can react.'**
+  String get apiHooksText;
+
+  /// Empty
+  ///
+  /// In en, this message translates to:
+  /// **'No endpoints yet. Add one to send events to another tool.'**
+  String get apiHooksNone;
+
+  /// Limit
+  ///
+  /// In en, this message translates to:
+  /// **'A workspace can have 5 endpoints. Delete one to add another.'**
+  String get apiHooksFull;
+
+  /// Button and title
+  ///
+  /// In en, this message translates to:
+  /// **'New endpoint'**
+  String get apiHookNew;
+
+  /// Title
+  ///
+  /// In en, this message translates to:
+  /// **'Endpoint'**
+  String get apiHookEdit;
+
+  /// How many events an endpoint gets
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 event} other{{count} events}}'**
+  String apiHookEvents(int count);
+
+  /// Line of an endpoint
+  ///
+  /// In en, this message translates to:
+  /// **'Last delivery: arrived, {when}'**
+  String apiHookGood(String when);
+
+  /// Line of an endpoint
+  ///
+  /// In en, this message translates to:
+  /// **'Last delivery: failed, {when}'**
+  String apiHookBad(String when);
+
+  /// Line of an endpoint and empty log
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing has been sent to this address yet.'**
+  String get apiHookQuiet;
+
+  /// State of an endpoint
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped after failures'**
+  String get apiHookFailing;
+
+  /// Banner
+  ///
+  /// In en, this message translates to:
+  /// **'Tapish stopped sending to this address because nothing got through for 3 days. Fix the receiving side, then turn it on again.'**
+  String get apiHookFailingText;
+
+  /// State of an endpoint
+  ///
+  /// In en, this message translates to:
+  /// **'Paused: needs a check'**
+  String get apiHookCheck;
+
+  /// Banner
+  ///
+  /// In en, this message translates to:
+  /// **'Paused because {name}, who set this up, no longer manages this workspace. Should Tapish keep sending these events to this address? You get a new secret, and the old one stops at once.'**
+  String apiHookCheckText(String name);
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Keep and take over'**
+  String get apiHookKeep;
+
+  /// End of the sentence that says why a code is needed
+  ///
+  /// In en, this message translates to:
+  /// **'take over an endpoint'**
+  String get apiHookKeepWhy;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on again'**
+  String get apiHookOn;
+
+  /// Switch
+  ///
+  /// In en, this message translates to:
+  /// **'Send events to this address'**
+  String get apiHookSwitch;
+
+  /// Label
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get apiHookAddress;
+
+  /// Help under the address
+  ///
+  /// In en, this message translates to:
+  /// **'Starts with https://'**
+  String get apiHookAddressHelp;
+
+  /// Label
+  ///
+  /// In en, this message translates to:
+  /// **'What it is for'**
+  String get apiHookAbout;
+
+  /// Label over tick boxes
+  ///
+  /// In en, this message translates to:
+  /// **'Events to send'**
+  String get apiHookWhich;
+
+  /// Line under the form
+  ///
+  /// In en, this message translates to:
+  /// **'Events include client names and amounts. Send them only to a tool you trust.'**
+  String get apiHookTrust;
+
+  /// End of the sentence that says why a code is needed
+  ///
+  /// In en, this message translates to:
+  /// **'choose where your data goes'**
+  String get apiHookWhy;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'The address must start with https://.'**
+  String get apiHookHttps;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'Use the standard https port. Leave the port out of the address.'**
+  String get apiHookPort;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'This is not a public web address. Check the spelling.'**
+  String get apiHookBadAddress;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'This address is already on your list.'**
+  String get apiHookSame;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one event.'**
+  String get apiHookNoEvent;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'Wait a minute before the next test.'**
+  String get apiHookBusy;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'Turn it on first.'**
+  String get apiHookOffNow;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'This endpoint does not exist any more.'**
+  String get apiHookGone;
+
+  /// Label of the value to copy
+  ///
+  /// In en, this message translates to:
+  /// **'Signing secret'**
+  String get apiHookSecret;
+
+  /// Title
+  ///
+  /// In en, this message translates to:
+  /// **'Copy this secret now'**
+  String get apiHookSecretOnce;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Send a test'**
+  String get apiHookTest;
+
+  /// Message
+  ///
+  /// In en, this message translates to:
+  /// **'A test is on its way. Its result appears below.'**
+  String get apiHookTested;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Create a new secret'**
+  String get apiHookNewSecret;
+
+  /// Confirmation
+  ///
+  /// In en, this message translates to:
+  /// **'Create a new secret?'**
+  String get apiHookNewSecretTitle;
+
+  /// Confirmation
+  ///
+  /// In en, this message translates to:
+  /// **'The old secret keeps working for 24 hours, then stops.'**
+  String get apiHookNewSecretText;
+
+  /// End of the sentence that says why a code is needed
+  ///
+  /// In en, this message translates to:
+  /// **'create a new secret'**
+  String get apiHookNewSecretWhy;
+
+  /// Confirmation
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this endpoint?'**
+  String get apiHookDeleteTitle;
+
+  /// Confirmation
+  ///
+  /// In en, this message translates to:
+  /// **'Tapish stops sending to it, and its delivery log is deleted.'**
+  String get apiHookDeleteText;
+
+  /// Back button
+  ///
+  /// In en, this message translates to:
+  /// **'Back to API and webhooks'**
+  String get apiBack;
+
+  /// Section
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery log'**
+  String get apiLog;
+
+  /// Under the section title
+  ///
+  /// In en, this message translates to:
+  /// **'The last 30 days, newest first.'**
+  String get apiLogText;
+
+  /// Filter
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get apiLogAll;
+
+  /// Filter and state
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get apiLogFailed;
+
+  /// Empty filter
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing failed.'**
+  String get apiLogNoneFailed;
+
+  /// State of a delivery
+  ///
+  /// In en, this message translates to:
+  /// **'Arrived'**
+  String get apiLogArrived;
+
+  /// State of a delivery
+  ///
+  /// In en, this message translates to:
+  /// **'Failed, next try: {when}'**
+  String apiLogNext(String when);
+
+  /// State of a delivery
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting'**
+  String get apiLogWaiting;
+
+  /// How often it was tried
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 try} other{{count} tries}}'**
+  String apiLogTries(int count);
+
+  /// The number a server answered
+  ///
+  /// In en, this message translates to:
+  /// **'Answer {code}'**
+  String apiLogCode(String code);
+
+  /// How long it took
+  ///
+  /// In en, this message translates to:
+  /// **'{n} ms'**
+  String apiLogTook(int n);
+
+  /// Nobody answered
+  ///
+  /// In en, this message translates to:
+  /// **'No answer'**
+  String get apiLogNobody;
+
+  /// Why it was not sent
+  ///
+  /// In en, this message translates to:
+  /// **'The address points to a private network'**
+  String get apiLogPrivate;
+
+  /// Why it failed
+  ///
+  /// In en, this message translates to:
+  /// **'No answer within 10 seconds'**
+  String get apiLogLate;
+
+  /// Label
+  ///
+  /// In en, this message translates to:
+  /// **'What was sent'**
+  String get apiLogMessage;
+
+  /// Label
+  ///
+  /// In en, this message translates to:
+  /// **'What came back'**
+  String get apiLogReply;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Send again'**
+  String get apiLogAgain;
+
+  /// Message
+  ///
+  /// In en, this message translates to:
+  /// **'It is on its way again.'**
+  String get apiLogAgainDone;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Check again'**
+  String get apiLogRefresh;
+
+  /// Event
+  ///
+  /// In en, this message translates to:
+  /// **'A lead arrives or is added'**
+  String get apiEventLeadNew;
+
+  /// Event
+  ///
+  /// In en, this message translates to:
+  /// **'A lead gets a score'**
+  String get apiEventLeadScored;
+
+  /// Event
+  ///
+  /// In en, this message translates to:
+  /// **'A lead changes its stage'**
+  String get apiEventLeadMoved;
+
+  /// Event
+  ///
+  /// In en, this message translates to:
+  /// **'A proposal is sent'**
+  String get apiEventProposalSent;
+
+  /// Event
+  ///
+  /// In en, this message translates to:
+  /// **'A proposal is viewed'**
+  String get apiEventProposalSeen;
+
+  /// Event
+  ///
+  /// In en, this message translates to:
+  /// **'A proposal is accepted'**
+  String get apiEventProposalYes;
+
+  /// Event
+  ///
+  /// In en, this message translates to:
+  /// **'A proposal is declined'**
+  String get apiEventProposalNo;
+
+  /// Event
+  ///
+  /// In en, this message translates to:
+  /// **'A contract is signed'**
+  String get apiEventSigned;
+
+  /// Event
+  ///
+  /// In en, this message translates to:
+  /// **'An invoice is sent'**
+  String get apiEventInvoiceSent;
+
+  /// Event
+  ///
+  /// In en, this message translates to:
+  /// **'An invoice is viewed'**
+  String get apiEventInvoiceSeen;
+
+  /// Event
+  ///
+  /// In en, this message translates to:
+  /// **'An invoice is paid'**
+  String get apiEventInvoicePaid;
+
+  /// Event
+  ///
+  /// In en, this message translates to:
+  /// **'An invoice is overdue'**
+  String get apiEventInvoiceLate;
+
+  /// Event
+  ///
+  /// In en, this message translates to:
+  /// **'A payment is recorded'**
+  String get apiEventPayment;
+
+  /// Event
+  ///
+  /// In en, this message translates to:
+  /// **'A call is booked'**
+  String get apiEventBooking;
+
+  /// Event
+  ///
+  /// In en, this message translates to:
+  /// **'A client is added'**
+  String get apiEventClient;
+
+  /// Event
+  ///
+  /// In en, this message translates to:
+  /// **'A test'**
+  String get apiEventTest;
+
+  /// Event
+  ///
+  /// In en, this message translates to:
+  /// **'An automation'**
+  String get apiEventAutomation;
+
+  /// Section
+  ///
+  /// In en, this message translates to:
+  /// **'How to use the API'**
+  String get apiUse;
+
+  /// Under the section title
+  ///
+  /// In en, this message translates to:
+  /// **'Requests go to the address below and carry the key. Lists come in pages of up to 100, and a new record needs its own Idempotency-Key, so that a repeated request makes it only once.'**
+  String get apiUseText;
+
+  /// Label of the value to copy
+  ///
+  /// In en, this message translates to:
+  /// **'Address of the API'**
+  String get apiUseAddress;
+
+  /// What can be asked for
+  ///
+  /// In en, this message translates to:
+  /// **'Read: leads, clients, people, proposals, contracts, invoices, payments, projects, time-entries. Add and change: leads, notes, tasks, clients, people.'**
+  String get apiUseRoutes;
+
+  /// Step of an automation
+  ///
+  /// In en, this message translates to:
+  /// **'Tell another program'**
+  String get doHook;
+
+  /// Label
+  ///
+  /// In en, this message translates to:
+  /// **'Endpoint'**
+  String get doHookWhich;
+
+  /// No endpoint to choose
+  ///
+  /// In en, this message translates to:
+  /// **'There is no endpoint yet. An owner or admin adds one in Settings, API and webhooks.'**
+  String get doHookNone;
+
+  /// Error of a step
+  ///
+  /// In en, this message translates to:
+  /// **'The endpoint of this step does not exist any more.'**
+  String get doHookGone;
+
+  /// Notice
+  ///
+  /// In en, this message translates to:
+  /// **'A new API key was made: {name}'**
+  String noticeKeyMade(String name);
+
+  /// Notice
+  ///
+  /// In en, this message translates to:
+  /// **'An API key was revoked: {name}'**
+  String noticeKeyGone(String name);
+
+  /// Notice. Name is an address.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing got through to {name} for 3 days, so Tapish stopped sending to it.'**
+  String noticeHookStopped(String name);
+
+  /// Notice
+  ///
+  /// In en, this message translates to:
+  /// **'{name} no longer manages this workspace. Their API keys and webhooks were switched off. Keep what you still need.'**
+  String noticeSetupLeft(String name);
+
+  /// Kind of record
+  ///
+  /// In en, this message translates to:
+  /// **'API key'**
+  String get auditKey;
+
+  /// Kind of record
+  ///
+  /// In en, this message translates to:
+  /// **'Webhook address'**
+  String get auditEndpoint;
 }
 
 class _StringsDelegate extends LocalizationsDelegate<Strings> {

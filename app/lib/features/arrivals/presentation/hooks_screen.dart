@@ -115,7 +115,7 @@ class HooksScreen extends ConsumerWidget {
             title: s.hookWhat,
             text: s.hookWhatText,
             children: [
-              _Code(
+              CodeBlock(
                 hookExample(
                   '${address ?? 'https://example.com/hook'}/'
                   '${ways.hooks.firstOrNull?.id ?? 'ENDPOINT'}',
@@ -129,42 +129,6 @@ class HooksScreen extends ConsumerWidget {
           ),
         ],
       ),
-    );
-  }
-}
-
-class _Code extends StatelessWidget {
-  const _Code(this.text);
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    final s = Strings.of(context);
-    final c = context.colors;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: TapishSpace.s2,
-      children: [
-        Container(
-          width: double.infinity,
-          padding: const EdgeInsets.all(TapishSpace.s3),
-          decoration: BoxDecoration(
-            color: c.bg2,
-            borderRadius: BorderRadius.circular(TapishRadius.md),
-          ),
-          child: SelectableText(
-            text,
-            style: TapishType.caption.copyWith(color: c.ink),
-          ),
-        ),
-        TapishButton(
-          label: s.hookCopyExample,
-          icon: TapishIcons.copy,
-          kind: ButtonKind.ghost,
-          onPressed: () => copyText(context, text),
-        ),
-      ],
     );
   }
 }

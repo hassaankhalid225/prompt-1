@@ -13,6 +13,10 @@ import 'package:tapish/core/server/supabase_rows.dart';
 import 'package:tapish/core/sync/data/memory_sync.dart';
 import 'package:tapish/core/sync/data/supabase_sync.dart';
 import 'package:tapish/core/sync/domain/sync_server.dart';
+import 'package:tapish/features/api/data/memory_api.dart';
+import 'package:tapish/features/api/data/my_api.dart';
+import 'package:tapish/features/api/data/supabase_api.dart';
+import 'package:tapish/features/api/domain/api.dart';
 import 'package:tapish/features/arrivals/data/memory_ways.dart';
 import 'package:tapish/features/arrivals/data/my_ways.dart';
 import 'package:tapish/features/arrivals/data/supabase_ways.dart';
@@ -92,6 +96,7 @@ Future<
     SupportServer,
     WaysServer,
     BoardsServer,
+    ApiServer,
   )?
 >
 _connect() async {
@@ -113,6 +118,7 @@ _connect() async {
       SupabaseSupport(client),
       SupabaseWays(client),
       SupabaseBoards(client),
+      SupabaseApi(client),
     );
   }
   if (!_sample) return null;
@@ -135,6 +141,7 @@ _connect() async {
     MemorySupport(rows),
     MemoryWays(backend, rows),
     MemoryBoards(backend, rows),
+    MemoryApi(rows),
   );
 }
 
@@ -193,6 +200,10 @@ Future<void> main() async {
         supportServerProvider.overrideWithValue(server?.$12),
         waysServerProvider.overrideWithValue(server?.$13),
         boardsServerProvider.overrideWithValue(server?.$14),
+        apiServerProvider.overrideWithValue(server?.$15),
+        apiAddressProvider.overrideWithValue(
+          _url.isEmpty ? null : '$_url/functions/v1/api/v1',
+        ),
         hookAddressProvider.overrideWithValue(
           _url.isEmpty ? null : '$_url/functions/v1/leads/hook',
         ),

@@ -9,6 +9,8 @@ import 'package:tapish/core/design/components/surfaces.dart';
 import 'package:tapish/core/design/components/unsaved.dart';
 import 'package:tapish/core/design/theme.dart';
 import 'package:tapish/core/router/router.dart';
+import 'package:tapish/features/api/data/my_api.dart';
+import 'package:tapish/features/api/domain/api.dart' show Endpoint;
 import 'package:tapish/features/automation/data/automation.dart';
 import 'package:tapish/features/automation/domain/automation.dart';
 import 'package:tapish/features/automation/presentation/automation_words.dart';
@@ -55,6 +57,7 @@ class _Step {
       kind = ActionKind.values.byName('${json['kind']}'),
       stage = '${json['to'] ?? json['stage'] ?? 'contacted'}',
       sequence = json['sequence'] as String?,
+      endpoint = json['endpoint'] as String?,
       words = TextEditingController(
         text: '${json['title'] ?? json['text'] ?? json['tag'] ?? ''}',
       ),
@@ -68,6 +71,7 @@ class _Step {
   final ActionKind kind;
   String stage;
   String? sequence;
+  String? endpoint;
   final int due;
   final TextEditingController words;
   final TextEditingController days;
@@ -78,6 +82,7 @@ class _Step {
     ActionKind.notify ||
     ActionKind.tag => words.text.trim().isNotEmpty,
     ActionKind.sequence => sequence != null,
+    ActionKind.webhook => endpoint != null,
     _ => true,
   };
 
@@ -92,6 +97,7 @@ class _Step {
       ActionKind.stage => {'to': stage},
       ActionKind.onlyIf => {'stage': stage},
       ActionKind.sequence => {'sequence': sequence},
+      ActionKind.webhook => {'endpoint': endpoint},
       ActionKind.dismiss => const {},
     },
   };
@@ -272,6 +278,10 @@ class _AutomationEditorState extends ConsumerState<AutomationEditor> {
       for (final q in ref.watch(sequencesProvider).value ?? const <Sequence>[])
         if (q.isOn && q.forLeads) q.id: q.name,
     };
+    final endpoints = {
+      for (final e in ref.watch(apiProvider).value?.endpoints ?? <Endpoint>[])
+        e.id: e.about.isEmpty ? e.address : e.about,
+    };
     return UnsavedForm(
       changed: _edited,
       child: SettingsPage(
@@ -377,6 +387,7 @@ class _AutomationEditorState extends ConsumerState<AutomationEditor> {
               asked: _asked,
               fields: fields,
               sequences: sequences,
+              endpoints: endpoints,
               onChanged: _touch,
               onUp: i == 0
                   ? null
@@ -574,6 +585,7 @@ class _StepPart extends StatelessWidget {
     required this.asked,
     required this.fields,
     required this.sequences,
+    required this.endpoints,
     required this.onChanged,
     required this.onUp,
     required this.onRemove,
@@ -585,6 +597,7 @@ class _StepPart extends StatelessWidget {
   final bool asked;
   final Map<String, String> fields;
   final Map<String, String> sequences;
+  final Map<String, String> endpoints;
   final void Function([VoidCallback? change]) onChanged;
   final VoidCallback? onUp;
   final VoidCallback onRemove;
@@ -664,6 +677,21 @@ class _StepPart extends StatelessWidget {
               options: sequences,
               help: s.doSequenceHelp,
               onPicked: (id) => onChanged(() => step.sequence = id),
+            ),
+        ],
+        ActionKind.webhook => [
+          if (endpoints.isEmpty && step.endpoint == null)
+            Text(s.doHookNone)
+          else
+            ChoiceField<String>(
+              label: s.doHookWhich,
+              value: step.endpoint,
+              options: {
+                ...endpoints,
+                if (step.endpoint case final id? when endpoints[id] == null)
+                  id: s.doHookGone,
+              },
+              onPicked: (id) => onChanged(() => step.endpoint = id),
             ),
         ],
         ActionKind.dismiss => const [],

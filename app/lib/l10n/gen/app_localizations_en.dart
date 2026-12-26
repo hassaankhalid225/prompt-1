@@ -13273,4 +13273,486 @@ class StringsEn extends Strings {
   String noticeBoard(String title) {
     return 'A hot listing was added: $title';
   }
+
+  @override
+  String get apiTitle => 'API and webhooks';
+
+  @override
+  String get apiLine => 'Let other programs work with your data';
+
+  @override
+  String get apiText =>
+      'An API key lets another program work with this workspace. Treat it like a password. A key can never send a proposal, contract, invoice or email, sign anything, delete anything, record a payment or change settings.';
+
+  @override
+  String get apiPlan =>
+      'API keys and webhooks let other tools work with your Tapish data. Included in Pro and Team.';
+
+  @override
+  String get apiPaused =>
+      'Your keys and webhooks are paused because this workspace is on Free. Nothing was deleted.';
+
+  @override
+  String get apiDemo =>
+      'This is the demo. Keys work on this screen only, and nothing is sent.';
+
+  @override
+  String get apiKeys => 'API keys';
+
+  @override
+  String get apiKeysNone =>
+      'No API keys yet. Create one to connect another tool.';
+
+  @override
+  String get apiKeysFull =>
+      'A workspace can have 10 active keys. Revoke one to add another.';
+
+  @override
+  String get apiKeyNew => 'New key';
+
+  @override
+  String get apiKeyCreate => 'Create key';
+
+  @override
+  String get apiKeyMay => 'What this key may do';
+
+  @override
+  String get apiMayRead => 'Read';
+
+  @override
+  String get apiMayReadHelp =>
+      'Leads with their notes and tasks, clients, people, proposals, contracts, invoices, payments, projects and time.';
+
+  @override
+  String get apiMayLeads => 'Add and change leads';
+
+  @override
+  String get apiMayLeadsHelp => 'Leads with their notes and tasks.';
+
+  @override
+  String get apiMayClients => 'Add and change clients';
+
+  @override
+  String get apiMayClientsHelp =>
+      'Clients and the people there. A person that a program added gets no automatic email before they write to you.';
+
+  @override
+  String get apiMayBad => 'Choose at least one thing this key may do.';
+
+  @override
+  String get apiExpires => 'Expires';
+
+  @override
+  String get apiNever => 'Never';
+
+  @override
+  String apiIn(int days) {
+    return 'In $days days';
+  }
+
+  @override
+  String get apiInYear => 'In 1 year';
+
+  @override
+  String get apiKeyWhy => 'create an API key';
+
+  @override
+  String get apiKeyOnce => 'Copy this key now';
+
+  @override
+  String get apiOnceText => 'It will not be shown again.';
+
+  @override
+  String get apiOnceDone => 'I have copied it';
+
+  @override
+  String get apiKeyWord => 'Key';
+
+  @override
+  String get apiKeyName => 'Another active key has this name.';
+
+  @override
+  String get apiKeyRevoke => 'Revoke';
+
+  @override
+  String apiKeyRevokeTitle(String name) {
+    return 'Revoke “$name”?';
+  }
+
+  @override
+  String get apiKeyRevokeText =>
+      'Programs that use it stop working at once. This cannot be undone.';
+
+  @override
+  String get apiKeyRevokeYes => 'Revoke key';
+
+  @override
+  String get apiKeyAgain => 'Make a new one like it';
+
+  @override
+  String apiKeyMade(String name, String when) {
+    return 'Made by $name, $when';
+  }
+
+  @override
+  String apiKeyUsed(String when) {
+    return 'Last used: $when';
+  }
+
+  @override
+  String get apiKeyUnused => 'Never used';
+
+  @override
+  String apiKeyEnds(String when) {
+    return 'Expires: $when';
+  }
+
+  @override
+  String apiKeyLimited(String when) {
+    return 'Reached its limit of 60 requests in a minute: $when';
+  }
+
+  @override
+  String apiKeyLeft(String name) {
+    return 'Revoked because $name no longer manages this workspace.';
+  }
+
+  @override
+  String get apiActive => 'Active';
+
+  @override
+  String get apiExpired => 'Expired';
+
+  @override
+  String get apiRevoked => 'Revoked';
+
+  @override
+  String get apiPausedPlan => 'Paused: plan';
+
+  @override
+  String get apiHooks => 'Outgoing webhooks';
+
+  @override
+  String get apiHooksText =>
+      'Tapish tells an address of yours when something happens here, so that another program can react.';
+
+  @override
+  String get apiHooksNone =>
+      'No endpoints yet. Add one to send events to another tool.';
+
+  @override
+  String get apiHooksFull =>
+      'A workspace can have 5 endpoints. Delete one to add another.';
+
+  @override
+  String get apiHookNew => 'New endpoint';
+
+  @override
+  String get apiHookEdit => 'Endpoint';
+
+  @override
+  String apiHookEvents(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count events',
+      one: '1 event',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String apiHookGood(String when) {
+    return 'Last delivery: arrived, $when';
+  }
+
+  @override
+  String apiHookBad(String when) {
+    return 'Last delivery: failed, $when';
+  }
+
+  @override
+  String get apiHookQuiet => 'Nothing has been sent to this address yet.';
+
+  @override
+  String get apiHookFailing => 'Stopped after failures';
+
+  @override
+  String get apiHookFailingText =>
+      'Tapish stopped sending to this address because nothing got through for 3 days. Fix the receiving side, then turn it on again.';
+
+  @override
+  String get apiHookCheck => 'Paused: needs a check';
+
+  @override
+  String apiHookCheckText(String name) {
+    return 'Paused because $name, who set this up, no longer manages this workspace. Should Tapish keep sending these events to this address? You get a new secret, and the old one stops at once.';
+  }
+
+  @override
+  String get apiHookKeep => 'Keep and take over';
+
+  @override
+  String get apiHookKeepWhy => 'take over an endpoint';
+
+  @override
+  String get apiHookOn => 'Turn on again';
+
+  @override
+  String get apiHookSwitch => 'Send events to this address';
+
+  @override
+  String get apiHookAddress => 'Address';
+
+  @override
+  String get apiHookAddressHelp => 'Starts with https://';
+
+  @override
+  String get apiHookAbout => 'What it is for';
+
+  @override
+  String get apiHookWhich => 'Events to send';
+
+  @override
+  String get apiHookTrust =>
+      'Events include client names and amounts. Send them only to a tool you trust.';
+
+  @override
+  String get apiHookWhy => 'choose where your data goes';
+
+  @override
+  String get apiHookHttps => 'The address must start with https://.';
+
+  @override
+  String get apiHookPort =>
+      'Use the standard https port. Leave the port out of the address.';
+
+  @override
+  String get apiHookBadAddress =>
+      'This is not a public web address. Check the spelling.';
+
+  @override
+  String get apiHookSame => 'This address is already on your list.';
+
+  @override
+  String get apiHookNoEvent => 'Choose at least one event.';
+
+  @override
+  String get apiHookBusy => 'Wait a minute before the next test.';
+
+  @override
+  String get apiHookOffNow => 'Turn it on first.';
+
+  @override
+  String get apiHookGone => 'This endpoint does not exist any more.';
+
+  @override
+  String get apiHookSecret => 'Signing secret';
+
+  @override
+  String get apiHookSecretOnce => 'Copy this secret now';
+
+  @override
+  String get apiHookTest => 'Send a test';
+
+  @override
+  String get apiHookTested => 'A test is on its way. Its result appears below.';
+
+  @override
+  String get apiHookNewSecret => 'Create a new secret';
+
+  @override
+  String get apiHookNewSecretTitle => 'Create a new secret?';
+
+  @override
+  String get apiHookNewSecretText =>
+      'The old secret keeps working for 24 hours, then stops.';
+
+  @override
+  String get apiHookNewSecretWhy => 'create a new secret';
+
+  @override
+  String get apiHookDeleteTitle => 'Delete this endpoint?';
+
+  @override
+  String get apiHookDeleteText =>
+      'Tapish stops sending to it, and its delivery log is deleted.';
+
+  @override
+  String get apiBack => 'Back to API and webhooks';
+
+  @override
+  String get apiLog => 'Delivery log';
+
+  @override
+  String get apiLogText => 'The last 30 days, newest first.';
+
+  @override
+  String get apiLogAll => 'All';
+
+  @override
+  String get apiLogFailed => 'Failed';
+
+  @override
+  String get apiLogNoneFailed => 'Nothing failed.';
+
+  @override
+  String get apiLogArrived => 'Arrived';
+
+  @override
+  String apiLogNext(String when) {
+    return 'Failed, next try: $when';
+  }
+
+  @override
+  String get apiLogWaiting => 'Waiting';
+
+  @override
+  String apiLogTries(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tries',
+      one: '1 try',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String apiLogCode(String code) {
+    return 'Answer $code';
+  }
+
+  @override
+  String apiLogTook(int n) {
+    return '$n ms';
+  }
+
+  @override
+  String get apiLogNobody => 'No answer';
+
+  @override
+  String get apiLogPrivate => 'The address points to a private network';
+
+  @override
+  String get apiLogLate => 'No answer within 10 seconds';
+
+  @override
+  String get apiLogMessage => 'What was sent';
+
+  @override
+  String get apiLogReply => 'What came back';
+
+  @override
+  String get apiLogAgain => 'Send again';
+
+  @override
+  String get apiLogAgainDone => 'It is on its way again.';
+
+  @override
+  String get apiLogRefresh => 'Check again';
+
+  @override
+  String get apiEventLeadNew => 'A lead arrives or is added';
+
+  @override
+  String get apiEventLeadScored => 'A lead gets a score';
+
+  @override
+  String get apiEventLeadMoved => 'A lead changes its stage';
+
+  @override
+  String get apiEventProposalSent => 'A proposal is sent';
+
+  @override
+  String get apiEventProposalSeen => 'A proposal is viewed';
+
+  @override
+  String get apiEventProposalYes => 'A proposal is accepted';
+
+  @override
+  String get apiEventProposalNo => 'A proposal is declined';
+
+  @override
+  String get apiEventSigned => 'A contract is signed';
+
+  @override
+  String get apiEventInvoiceSent => 'An invoice is sent';
+
+  @override
+  String get apiEventInvoiceSeen => 'An invoice is viewed';
+
+  @override
+  String get apiEventInvoicePaid => 'An invoice is paid';
+
+  @override
+  String get apiEventInvoiceLate => 'An invoice is overdue';
+
+  @override
+  String get apiEventPayment => 'A payment is recorded';
+
+  @override
+  String get apiEventBooking => 'A call is booked';
+
+  @override
+  String get apiEventClient => 'A client is added';
+
+  @override
+  String get apiEventTest => 'A test';
+
+  @override
+  String get apiEventAutomation => 'An automation';
+
+  @override
+  String get apiUse => 'How to use the API';
+
+  @override
+  String get apiUseText =>
+      'Requests go to the address below and carry the key. Lists come in pages of up to 100, and a new record needs its own Idempotency-Key, so that a repeated request makes it only once.';
+
+  @override
+  String get apiUseAddress => 'Address of the API';
+
+  @override
+  String get apiUseRoutes =>
+      'Read: leads, clients, people, proposals, contracts, invoices, payments, projects, time-entries. Add and change: leads, notes, tasks, clients, people.';
+
+  @override
+  String get doHook => 'Tell another program';
+
+  @override
+  String get doHookWhich => 'Endpoint';
+
+  @override
+  String get doHookNone =>
+      'There is no endpoint yet. An owner or admin adds one in Settings, API and webhooks.';
+
+  @override
+  String get doHookGone => 'The endpoint of this step does not exist any more.';
+
+  @override
+  String noticeKeyMade(String name) {
+    return 'A new API key was made: $name';
+  }
+
+  @override
+  String noticeKeyGone(String name) {
+    return 'An API key was revoked: $name';
+  }
+
+  @override
+  String noticeHookStopped(String name) {
+    return 'Nothing got through to $name for 3 days, so Tapish stopped sending to it.';
+  }
+
+  @override
+  String noticeSetupLeft(String name) {
+    return '$name no longer manages this workspace. Their API keys and webhooks were switched off. Keep what you still need.';
+  }
+
+  @override
+  String get auditKey => 'API key';
+
+  @override
+  String get auditEndpoint => 'Webhook address';
 }

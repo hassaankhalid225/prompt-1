@@ -231,3 +231,13 @@ One line per decision, newest at the bottom. Format: date, decision, reason.
 | 225 | 2026-12-26 | When a board closes a listing its text is removed from the lead, and the user's own notes stay | The terms of the boards ask for it |
 | 226 | 2026-12-26 | The demo has one made-up board and six made-up listings | The demo makes no request, and no real company is shown in it |
 | 227 | 2026-12-26 | Enter keeps the browser's line open in fields that take one word after another | Opening it anew lost the next word when a screen reader was on |
+| 228 | 2026-12-26 | The API is one database function with a table of routes; the Edge Function `api` only carries requests to it | One place decides what a key may see, and it is tested with the rest of the access rules |
+| 229 | 2026-12-26 | A person made through the API belongs to a client, and Won and Lost are not set by a key | People stand on clients in this product, and closing a lead asks for an amount or a reason |
+| 230 | 2026-12-26 | A stage that a key changes starts no automation; a lead it adds starts the usual ones | Two programs that answer each other would run for ever |
+| 231 | 2026-12-26 | Notes and tasks made by a key show no person, and the audit log says "API key: name" | Nobody in the team wrote them |
+| 232 | 2026-12-26 | Making a key or an endpoint, and changing where data goes or which, asks for a code by email; switching off or deleting does not | The first gives data away, the second takes it back |
+| 233 | 2026-12-26 | What someone set up is switched off when they stop being an admin, and each row can be taken over; there is no separate list of it | The rows already say why they are off |
+| 234 | 2026-12-26 | Keys and endpoints stand on one screen without tabs | Both lists are short |
+| 235 | 2026-12-26 | The function connects to the address it has checked, not to the name, and follows no redirect | A name that changes between the check and the call must not reach anything inside |
+| 236 | 2026-12-26 | Browsers cannot call the API from a page (no CORS) | A key in a page would be public |
+| 237 | 2026-12-26 | A webhook step in an automation tells one of the endpoints, once a day for each record | One list of addresses to watch over, and no loops |

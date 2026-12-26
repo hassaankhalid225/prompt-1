@@ -35,6 +35,7 @@ enum ActionKind {
   tag,
   stage,
   sequence,
+  webhook,
   onlyIf,
   dismiss;
 

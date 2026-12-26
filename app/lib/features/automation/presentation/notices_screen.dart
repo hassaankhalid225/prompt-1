@@ -98,6 +98,14 @@ class NoticesScreen extends ConsumerWidget {
             ? Routes.today
             : notice.kind == 'team' && notice.words.startsWith('task:')
             ? Routes.tasks
+            : notice.kind == 'team' &&
+                  const {
+                    'keyMade',
+                    'keyGone',
+                    'hookStopped',
+                    'setupLeft',
+                  }.contains(notice.words.split(':').first)
+            ? Routes.api
             : notice.kind == 'team' && notice.leadId == null
             ? Routes.team
             : notice.leadId != null

@@ -204,7 +204,12 @@ Open: choose a daily exchange-rate feed in Phase 3 (a fixed table is used until 
   the real boards on a hosted project.
 - Found on the way and repaired: with a screen reader on, the second word typed into a list of words
   was lost in a browser.
-- 7c public API, keys, outgoing webhooks; 7d notifications (email, push, quiet hours,
+- 7c, API keys, public API and outgoing webhooks: done 2026-12-26 (decisions 228 to 237).
+  `supabase/tests/api_test.sql` (96 checks), 7 tests of the function `api`, and
+  `supabase/e2e/program.js` on the local Supabase: a key, a lead and a client through the API, a
+  signed event received over TLS, a failure sent again, a key revoked. Not run: an endpoint on the
+  internet, Zapier or Make, and the timer on a hosted project.
+- 7d notifications (email, push, quiet hours,
   weekly summary by email, Slack and Telegram); 7e calendars, sharing into the app, WhatsApp; 7f
   search everywhere, commands and shortcuts, two-step sign-in, change of email, devices; 7g help
   articles, accessibility, performance, security. Then the gate.

@@ -19,6 +19,9 @@ import 'package:tapish/core/server/memory_rows.dart';
 import 'package:tapish/core/server/row_server.dart';
 import 'package:tapish/core/sync/data/memory_sync.dart';
 import 'package:tapish/core/sync/domain/sync_server.dart';
+import 'package:tapish/features/api/data/memory_api.dart';
+import 'package:tapish/features/api/data/my_api.dart';
+import 'package:tapish/features/api/domain/api.dart';
 import 'package:tapish/features/arrivals/data/memory_ways.dart';
 import 'package:tapish/features/arrivals/data/my_ways.dart';
 import 'package:tapish/features/arrivals/domain/ways.dart';
@@ -83,6 +86,7 @@ Future<ProviderContainer> openApp(
   MemorySupport? support,
   WaysServer? ways,
   BoardsServer? boards,
+  ApiServer? api,
   Future<PickedFile?> Function()? pickSheet,
   AiServer? ai,
   AssistantServer? assistant,
@@ -146,6 +150,9 @@ Future<ProviderContainer> openApp(
         ),
         waysServerProvider.overrideWithValue(
           ways ?? (memory is MemoryRows ? MemoryWays(backend, memory) : null),
+        ),
+        apiServerProvider.overrideWithValue(
+          api ?? (memory is MemoryRows ? MemoryApi(memory) : null),
         ),
         boardsServerProvider.overrideWithValue(
           boards ??

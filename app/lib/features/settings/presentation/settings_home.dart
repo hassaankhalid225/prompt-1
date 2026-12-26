@@ -211,6 +211,8 @@ class SettingsHome extends ConsumerWidget {
                   s.pipelineSettingsLine,
                 ),
               row(s.waysTitle, TapishIcons.capture, Routes.capture, s.waysLine),
+              if (manages)
+                row(s.apiTitle, TapishIcons.link, Routes.api, s.apiLine),
               row(
                 s.mailSettings,
                 TapishIcons.mail,
