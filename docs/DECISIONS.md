@@ -283,3 +283,17 @@ One line per decision, newest at the bottom. Format: date, decision, reason.
 | 277 | 2026-12-26 | Purchases of the stores' test systems count only with `STORES_SANDBOX=true` | A test purchase is free and must not open a paid plan |
 | 278 | 2026-12-26 | Words of customers in emails of the app cannot become links | Our address would vouch for them |
 | 279 | 2026-12-26 | Emails of the app (codes, invitations, notices) are deleted after 30 days | Nobody needs them longer, and they hold addresses |
+| 280 | 2026-12-26 | The public website is a small static site of its own (`site/`), made by one script without packages | Search engines read it and it opens at once; the Flutter app does neither |
+| 281 | 2026-12-26 | The website stays hidden from search engines without `SITE_URL`, and is published only after the owner says yes | Publishing is the owner’s decision |
+| 282 | 2026-12-26 | Legal pages are built only when `site/company.json` says that they were reviewed; until then they are marked drafts, and the app has no link to them | Unreviewed terms must not bind anybody |
+| 283 | 2026-12-26 | Refund: 14 days on a first payment and on a yearly renewal | It covers the right of withdrawal in the EU and UK and is easy to explain |
+| 284 | 2026-12-26 | The host is Vercel, which the owner chose; its Pro plan is needed before there are customers | Its terms allow the free plan only for personal, non-commercial use |
+| 285 | 2026-12-26 | All settings of a server are one text (the filled-in `.env.example`) in one repository secret | One thing to paste for the owner. GitHub’s environment secrets need a paid plan in a private repository |
+| 286 | 2026-12-26 | Secrets that only our own parts share are derived from `OWN_SECRET` | The owner invents and copies one word in place of six |
+| 287 | 2026-12-26 | Staging follows the default branch after green tests; production is started by hand | A person decides when customers get a change |
+| 288 | 2026-12-26 | Rolling back returns the web app and the functions; the database only goes forward, so migrations only add | Undoing a migration loses what was written since |
+| 289 | 2026-12-26 | Backups hold data only, are encrypted and kept 30 days; the tables come from the migrations. Production needs a private repository | Tested by a restore. Longer would break the promise of the privacy policy |
+| 290 | 2026-12-26 | All migrations are tested in one session, as Supabase applies them | The first restore showed that a new server would have stopped at migration 20 |
+| 291 | 2026-12-26 | Watching from outside: a run on GitHub each hour that asks for a public answer without numbers (`service_state`); from inside: emails to the staff | No further account. More often would use up the free minutes of a private repository |
+| 292 | 2026-12-26 | iOS is built and tried on GitHub’s Mac while the repository is public; the signed build is made by Codemagic | It costs nothing now and is the first time the iOS app runs at all |
+| 293 | 2026-12-26 | The guide for the owner is in Roman Urdu | That is how the owner writes |
