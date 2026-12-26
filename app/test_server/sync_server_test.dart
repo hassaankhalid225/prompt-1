@@ -60,18 +60,20 @@ select $expression;
   Stream<void> changes(String workspaceId) => const Stream.empty();
 
   @override
-  Future<PullPage> pull(
+  Future<List<PullPage>> pull(
     String workspaceId,
-    SyncTable table,
-    PullPosition position,
+    Map<SyncTable, PullPosition> wanted,
   ) async {
-    final afterId = position.afterId;
-    final page = await call(
-      'public.pull_changes(${quote(workspaceId)}, ${quote(table.onServer)}, '
-      '${position.since}, ${position.until}, ${position.afterSync}, '
-      '${afterId == null ? null : quote(afterId)})',
+    final json = jsonEncode([
+      for (final MapEntry(:key, :value) in wanted.entries) value.toJson(key),
+    ]);
+    final pages = await call(
+      'public.pull_all(${quote(workspaceId)}, ${quote(json)}::jsonb)',
     );
-    return PullPage.fromJson(page! as Map<String, Object?>);
+    return [
+      for (final page in pages! as List<Object?>)
+        PullPage.fromJson(page! as Map<String, Object?>),
+    ];
   }
 }
 

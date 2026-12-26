@@ -19,6 +19,11 @@ extension StartWords on StartKind {
     StartKind.replied => s.startReplied,
     StartKind.booked => s.startBooked,
     StartKind.taskOverdue => s.startTaskOverdue,
+    StartKind.proposalAccepted => s.startProposalAccepted,
+    StartKind.contractSigned => s.startContractSigned,
+    StartKind.invoiceSent => s.startInvoiceSent,
+    StartKind.invoicePaid => s.startInvoicePaid,
+    StartKind.invoiceOverdue => s.startInvoiceOverdue,
   };
 }
 

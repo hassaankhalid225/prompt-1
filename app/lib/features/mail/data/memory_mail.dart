@@ -35,6 +35,9 @@ class MemoryMail implements MailServer {
   final Set<String> _known = {};
   final Set<String> _wrote = {};
 
+  /// Somebody at this address answered a document.
+  void heardFrom(String email) => _wrote.add(email);
+
   Iterable<_Row> _all(SyncTable table) =>
       _backend.tables[table]!.values.where((r) => r['deleted_at'] == null);
   _Row? _get(SyncTable table, Object? id) => _backend.tables[table]![id];

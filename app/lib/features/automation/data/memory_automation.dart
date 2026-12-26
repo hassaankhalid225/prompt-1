@@ -14,6 +14,7 @@ import 'package:uuid/uuid.dart';
 class MemoryAutomation implements AutomationServer {
   MemoryAutomation(this._backend, this._rows, this._mail) {
     _backend.watchers.add(_changed);
+    _backend.serverWatchers.add(_paperMoved);
     _mail
       ..onStart = started
       ..onReply = (message) {
@@ -63,6 +64,24 @@ class MemoryAutomation implements AutomationServer {
         after['direction'] == 'loggedIn') {
       _fire(StartKind.replied, after, '${after['id']}', const {});
     }
+  }
+
+  void _paperMoved(SyncTable table, Json? before, Json after) {
+    if (table != SyncTable.papers ||
+        before == null ||
+        before['status'] == after['status']) {
+      return;
+    }
+    final kind = switch ((after['kind'], after['status'])) {
+      ('proposal', 'accepted') => StartKind.proposalAccepted,
+      ('contract', 'complete') => StartKind.contractSigned,
+      ('invoice', 'sent') when before['status'] == 'draft' =>
+        StartKind.invoiceSent,
+      ('invoice', 'paid') => StartKind.invoicePaid,
+      ('invoice', 'overdue') => StartKind.invoiceOverdue,
+      _ => null,
+    };
+    if (kind != null) _fire(kind, after, '${after['id']}', const {});
   }
 
   void _answer(bool Function(Json approval) test, String state) {

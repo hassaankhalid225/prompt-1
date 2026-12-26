@@ -30,26 +30,25 @@ class SupabaseSync implements SyncServer {
       });
 
   @override
-  Future<PullPage> pull(
+  Future<List<PullPage>> pull(
     String workspaceId,
-    SyncTable table,
-    PullPosition position,
-  ) => callSupabase(
-    patience: _patience,
-    () async => PullPage.fromJson(
-      await _client.rpc<Map<String, Object?>>(
-        'pull_changes',
-        params: {
-          'workspace': workspaceId,
-          'table_name': table.onServer,
-          'since': position.since,
-          'until': position.until,
-          'after_sync': position.afterSync,
-          'after_id': position.afterId,
-        },
-      ),
-    ),
-  );
+    Map<SyncTable, PullPosition> wanted,
+  ) => callSupabase(patience: _patience, () async {
+    final pages = await _client.rpc<List<Object?>>(
+      'pull_all',
+      params: {
+        'workspace': workspaceId,
+        'wanted': [
+          for (final MapEntry(:key, :value) in wanted.entries)
+            value.toJson(key),
+        ],
+      },
+    );
+    return [
+      for (final page in pages)
+        PullPage.fromJson(page! as Map<String, Object?>),
+    ];
+  });
 
   @override
   Stream<void> changes(String workspaceId) {

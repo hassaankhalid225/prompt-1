@@ -130,7 +130,7 @@ void main() {
     final other = backend.signIn('mia')..pageSize = 2;
     final mia = Device(other, 'w');
     final position = await mia.store.position('w', SyncTable.leads);
-    final page = await other.pull('w', SyncTable.leads, position);
+    final page = (await other.pull('w', {SyncTable.leads: position})).single;
     await mia.store.takePage('w', SyncTable.leads, position, page);
     expect(await mia.records(), hasLength(2));
     final next = await mia.store.position('w', SyncTable.leads);
@@ -197,7 +197,10 @@ class _FailingServer implements SyncServer {
   Future<List<ChangeAnswer>> push(List<OutgoingChange> changes) async => [];
 
   @override
-  Future<PullPage> pull(String w, SyncTable t, PullPosition p) async {
+  Future<List<PullPage>> pull(
+    String w,
+    Map<SyncTable, PullPosition> wanted,
+  ) async {
     onCall();
     throw const ServerTrouble();
   }
@@ -216,8 +219,10 @@ class _NoStore implements LocalStore {
   }) async => [];
 
   @override
-  Future<PullPosition> position(String workspaceId, SyncTable table) async =>
-      const PullPosition();
+  Future<Map<SyncTable, PullPosition>> positionsOf(
+    String workspaceId,
+    List<SyncTable> tables,
+  ) async => {for (final table in tables) table: const PullPosition()};
 
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);

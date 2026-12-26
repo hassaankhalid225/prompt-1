@@ -4192,7 +4192,7 @@
   "@takeOffDeposit": {"description": "Button", "placeholders": {"number": {"type": "String"}}},
   "keepDeposit": "Don't take off {number}",
   "@keepDeposit": {"description": "Button", "placeholders": {"number": {"type": "String"}}},
-  "changePaperOf": "Change {name}",
+  "changePaperOf": "Change the {name}",
   "@changePaperOf": {"description": "Title; name is a number or a draft", "placeholders": {"name": {"type": "String"}}},
   "addTimeTitle": "Put time on the invoice",
   "@addTimeTitle": {"description": "Title of a dialog"},
@@ -4565,5 +4565,15 @@
   "invoiceTitle": "Invoice",
   "@invoiceTitle": {"description": "Kind of document where a line begins"},
   "dueDay": "Due {day}",
-  "@dueDay": {"description": "Date on an invoice", "placeholders": {"day": {"type": "String"}}}
+  "@dueDay": {"description": "Date on an invoice", "placeholders": {"day": {"type": "String"}}},
+  "startProposalAccepted": "A proposal is accepted",
+  "@startProposalAccepted": {"description": "What starts an automation"},
+  "startContractSigned": "A contract is signed by both",
+  "@startContractSigned": {"description": "What starts an automation"},
+  "startInvoiceSent": "An invoice is sent",
+  "@startInvoiceSent": {"description": "What starts an automation"},
+  "startInvoicePaid": "An invoice is paid in full",
+  "@startInvoicePaid": {"description": "What starts an automation"},
+  "startInvoiceOverdue": "An invoice is overdue",
+  "@startInvoiceOverdue": {"description": "What starts an automation"}
 }

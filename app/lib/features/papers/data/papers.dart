@@ -90,6 +90,15 @@ class PaperChanges {
   Future<T> _do<T>(Future<T> Function(LocalStore store) work) =>
       _device.change(work);
 
+  /// The paper as it is on the device now. A list on the screen can be a
+  /// moment behind a change that was just stored.
+  Future<Paper?> read(String id) async {
+    final all = await _device.store
+        .watch(_device.workspaceId, SyncTable.papers)
+        .first;
+    return all.where((r) => r.id == id).map(Paper.of).firstOrNull;
+  }
+
   /// [time] is what the new invoice bills.
   Future<String> add(Json fields, {List<String> time = const []}) =>
       _do((store) async {

@@ -527,14 +527,53 @@ class LocalStore extends _$LocalStore {
                   p.workspaceId.equals(workspaceId) & p.kind.equalsValue(table),
             ))
             .getSingleOrNull();
-    if (row == null) return const PullPosition();
-    return PullPosition(
-      since: row.since,
-      until: row.until,
-      afterSync: row.afterSync,
-      afterId: row.afterId,
-    );
+    return row == null ? const PullPosition() : _placeOf(row);
   }
+
+  /// Where this device is in each of [tables], read in one go.
+  Future<Map<SyncTable, PullPosition>> positionsOf(
+    String workspaceId,
+    List<SyncTable> tables,
+  ) async {
+    final rows = await (select(
+      positions,
+    )..where((p) => p.workspaceId.equals(workspaceId))).get();
+    final held = {for (final row in rows) row.kind: _placeOf(row)};
+    return {
+      for (final table in tables) table: held[table] ?? const PullPosition(),
+    };
+  }
+
+  static PullPosition _placeOf(Position row) => PullPosition(
+    since: row.since,
+    until: row.until,
+    afterSync: row.afterSync,
+    afterId: row.afterId,
+  );
+
+  /// Stores one page of each table and returns the tables that have more.
+  Future<List<SyncTable>> takePages(
+    String workspaceId,
+    Map<SyncTable, PullPosition> wanted,
+    List<PullPage> pages,
+  ) => transaction(() async {
+    final more = <SyncTable>[];
+    for (final (i, MapEntry(key: table, value: from))
+        in wanted.entries.indexed) {
+      final page = pages[i];
+      if (page.until < from.since) {
+        // The server moved to another database and its numbers started again.
+        await forgetPosition(workspaceId, table);
+        more.add(table);
+        continue;
+      }
+      // Nothing new: the old position still says what is on the device.
+      if (page.rows.isEmpty && from.since > 0 && from.until == null) continue;
+      await takePage(workspaceId, table, from, page);
+      if (page.more) more.add(table);
+    }
+    return more;
+  });
 
   /// Stores a page and the new position in one step, so an interrupted fetch
   /// goes on where it stopped.

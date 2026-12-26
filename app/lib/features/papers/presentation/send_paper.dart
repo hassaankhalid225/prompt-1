@@ -14,11 +14,14 @@ import 'package:tapish/core/sync/domain/sync_server.dart';
 import 'package:tapish/features/calendar/data/calendar.dart';
 import 'package:tapish/features/crm/data/crm.dart';
 import 'package:tapish/features/crm/domain/client.dart';
+import 'package:tapish/features/crm/presentation/crm_words.dart';
 import 'package:tapish/features/demo/data/demo_providers.dart';
 import 'package:tapish/features/mail/data/mail.dart';
 import 'package:tapish/features/mail/domain/mail.dart';
 import 'package:tapish/features/mail/presentation/compose.dart';
 import 'package:tapish/features/mail/presentation/mail_words.dart';
+import 'package:tapish/features/my_leads/data/my_leads.dart';
+import 'package:tapish/features/my_leads/domain/my_lead.dart';
 import 'package:tapish/features/papers/data/papers.dart';
 import 'package:tapish/features/papers/domain/paper.dart';
 import 'package:tapish/features/papers/presentation/paper_words.dart';
@@ -217,6 +220,9 @@ class _SendPaperState extends ConsumerState<SendPaper> {
     final client = (ref.watch(clientsProvider).value ?? const <Client>[])
         .where((c) => c.id == _paper.clientId)
         .firstOrNull;
+    final lead = (ref.watch(myLeadsProvider).value ?? const <MyLead>[])
+        .where((l) => l.id == _paper.leadId)
+        .firstOrNull;
     if (!_ready && ref.watch(contactsProvider).hasValue) {
       _ready = true;
       _start(people, settings ?? const PaperSettings({}));
@@ -261,7 +267,7 @@ class _SendPaperState extends ConsumerState<SendPaper> {
     return TapishDialog(
       title: s.sendPaperTitle(kind.word(s)),
       text: s.sendPaperText(
-        client?.name ?? _paper.toName,
+        client?.name ?? (lead == null ? _paper.toName : clientOf(lead)),
         f.money(_paper.amount),
       ),
       actions: [

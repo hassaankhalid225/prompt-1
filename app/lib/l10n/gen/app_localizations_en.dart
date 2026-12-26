@@ -7750,7 +7750,7 @@ class StringsEn extends Strings {
 
   @override
   String changePaperOf(String name) {
-    return 'Change $name';
+    return 'Change the $name';
   }
 
   @override
@@ -8402,4 +8402,19 @@ class StringsEn extends Strings {
   String dueDay(String day) {
     return 'Due $day';
   }
+
+  @override
+  String get startProposalAccepted => 'A proposal is accepted';
+
+  @override
+  String get startContractSigned => 'A contract is signed by both';
+
+  @override
+  String get startInvoiceSent => 'An invoice is sent';
+
+  @override
+  String get startInvoicePaid => 'An invoice is paid in full';
+
+  @override
+  String get startInvoiceOverdue => 'An invoice is overdue';
 }

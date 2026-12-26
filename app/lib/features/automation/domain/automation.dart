@@ -12,7 +12,12 @@ enum StartKind {
   noReply,
   replied,
   booked,
-  taskOverdue;
+  taskOverdue,
+  proposalAccepted,
+  contractSigned,
+  invoiceSent,
+  invoicePaid,
+  invoiceOverdue;
 
   bool get hasDays => this == noReply || this == taskOverdue;
 

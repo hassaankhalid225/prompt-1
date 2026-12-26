@@ -164,6 +164,15 @@ class PullPosition {
   final int? until;
   final int? afterSync;
   final String? afterId;
+
+  /// How the function "pull_all" takes it.
+  Map<String, Object?> toJson(SyncTable table) => {
+    'table': table.onServer,
+    'since': since,
+    'until': until,
+    'after_sync': afterSync,
+    'after_id': afterId,
+  };
 }
 
 class PullPage {
@@ -185,10 +194,10 @@ abstract interface class SyncServer {
   /// Answers in the order of [changes]. At most 50.
   Future<List<ChangeAnswer>> push(List<OutgoingChange> changes);
 
-  Future<PullPage> pull(
+  /// What changed in each table since its position, in the same order.
+  Future<List<PullPage>> pull(
     String workspaceId,
-    SyncTable table,
-    PullPosition position,
+    Map<SyncTable, PullPosition> wanted,
   );
 
   /// Says when something in the workspace may have changed, for as long as it

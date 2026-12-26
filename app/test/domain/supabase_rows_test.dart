@@ -77,16 +77,26 @@ void main() {
 
   test('sync calls the two functions and reads their answers', () async {
     SupabaseSync sync(Object body) => SupabaseSync(client(body));
-    final page = await sync({
-      'until': 7,
-      'rows': [
-        {'id': 'a'},
-      ],
-      'more': false,
-    }).pull('w', SyncTable.notes, const PullPosition(since: 3));
+    final page = (await sync([
+      {
+        'until': 7,
+        'rows': [
+          {'id': 'a'},
+        ],
+        'more': false,
+      },
+    ]).pull('w', {SyncTable.notes: const PullPosition(since: 3)})).single;
     expect((page.until, page.rows.single['id'], page.more), (7, 'a', false));
-    expect(sent.url.path, '/rest/v1/rpc/pull_changes');
-    expect(jsonDecode(sent.body), containsPair('table_name', 'notes'));
+    expect(sent.url.path, '/rest/v1/rpc/pull_all');
+    expect((jsonDecode(sent.body) as Map)['wanted'], [
+      {
+        'table': 'notes',
+        'since': 3,
+        'until': null,
+        'after_sync': null,
+        'after_id': null,
+      },
+    ]);
 
     final answers = await sync([
       {'key': 'k', 'status': 'refused', 'reason': 'record_deleted'},

@@ -12669,7 +12669,7 @@ abstract class Strings {
   /// Title; name is a number or a draft
   ///
   /// In en, this message translates to:
-  /// **'Change {name}'**
+  /// **'Change the {name}'**
   String changePaperOf(String name);
 
   /// Title of a dialog
@@ -13787,6 +13787,36 @@ abstract class Strings {
   /// In en, this message translates to:
   /// **'Due {day}'**
   String dueDay(String day);
+
+  /// What starts an automation
+  ///
+  /// In en, this message translates to:
+  /// **'A proposal is accepted'**
+  String get startProposalAccepted;
+
+  /// What starts an automation
+  ///
+  /// In en, this message translates to:
+  /// **'A contract is signed by both'**
+  String get startContractSigned;
+
+  /// What starts an automation
+  ///
+  /// In en, this message translates to:
+  /// **'An invoice is sent'**
+  String get startInvoiceSent;
+
+  /// What starts an automation
+  ///
+  /// In en, this message translates to:
+  /// **'An invoice is paid in full'**
+  String get startInvoicePaid;
+
+  /// What starts an automation
+  ///
+  /// In en, this message translates to:
+  /// **'An invoice is overdue'**
+  String get startInvoiceOverdue;
 }
 
 class _StringsDelegate extends LocalizationsDelegate<Strings> {

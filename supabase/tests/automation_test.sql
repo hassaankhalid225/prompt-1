@@ -67,6 +67,11 @@ select test.push('update', 'leads', :lead, '{"stage":"proposalSent"}') \g /dev/n
 select test.run() \g /dev/null
 select test.is(test.asked('startSequence', 'waiting'), 1::bigint, 'at Assisted it asks each time');
 select test.push('update', 'approvals', (select id from public.approvals where kind = 'startSequence' and state = 'waiting'), '{"state":"skipped"}') \g /dev/null
+select test.push('update', 'leads', :lead, '{"stage":"contacted"}') \g /dev/null
+select test.push('update', 'leads', :lead, '{"stage":"proposalSent"}') \g /dev/null
+select test.push('update', 'leads', :lead, '{"stage":"negotiating"}') \g /dev/null
+select test.run() \g /dev/null
+select test.is(test.asked('startSequence', 'waiting'), 0::bigint, 'a lead that has moved on by then is not asked about');
 select test.is(test.push('update', 'approvals', (select id from public.approvals where state = 'skipped' limit 1), '{"state":"waiting"}'), 'value_not_allowed', 'a decision stays');
 update public.autopilot set level = 'autopilot' where workspace_id = :a;
 select test.push('update', 'leads', :lead, '{"stage":"contacted"}') \g /dev/null

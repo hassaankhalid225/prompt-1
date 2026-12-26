@@ -30,6 +30,16 @@ class MemoryBackend {
   >
   watchers = [];
 
+  /// The same for what the server itself writes.
+  final List<
+    void Function(
+      SyncTable table,
+      Map<String, Object?>? before,
+      Map<String, Object?> after,
+    )
+  >
+  serverWatchers = [];
+
   void _start(String workspaceId) {
     if (!_started.add(workspaceId)) return;
     restoreStarters(workspaceId);
@@ -130,6 +140,9 @@ class MemoryBackend {
       },
       'sync_id': clock++,
     };
+    for (final watch in serverWatchers) {
+      watch(table, held, tables[table]![id]!);
+    }
     _signs.add(workspaceId);
   }
 
@@ -316,7 +329,8 @@ class MemoryServer implements SyncServer {
       SyncTable.draftVersions, SyncTable.templates, SyncTable.messages, //
       SyncTable.suppressions, SyncTable.sequences, SyncTable.automations, //
       SyncTable.approvals, SyncTable.notices, SyncTable.busyTimes, //
-      SyncTable.payments, SyncTable.timeEntries, //
+      SyncTable.payments, SyncTable.timeEntries, SyncTable.papers, //
+      SyncTable.projects, SyncTable.schedules, //
     }.contains(change.table)) {
       _noteConflicts(change, present, record, conflicts);
     }
@@ -498,13 +512,19 @@ class MemoryServer implements SyncServer {
   );
 
   @override
-  Future<PullPage> pull(
+  Future<List<PullPage>> pull(
     String workspaceId,
-    SyncTable table,
-    PullPosition position,
+    Map<SyncTable, PullPosition> wanted,
   ) async {
     _call();
     backend._start(workspaceId);
+    return [
+      for (final MapEntry(:key, :value) in wanted.entries)
+        _page(workspaceId, key, value),
+    ];
+  }
+
+  PullPage _page(String workspaceId, SyncTable table, PullPosition position) {
     final until = position.until ?? backend.clock;
     final rows =
         backend.tables[table]!.values.where((row) {

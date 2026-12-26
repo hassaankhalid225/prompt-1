@@ -4681,4 +4681,14 @@ class LongStrings extends StringsEn {
   String get invoiceTitle => lengthen(super.invoiceTitle);
   @override
   String dueDay(String day) => lengthen(super.dueDay(day));
+  @override
+  String get startProposalAccepted => lengthen(super.startProposalAccepted);
+  @override
+  String get startContractSigned => lengthen(super.startContractSigned);
+  @override
+  String get startInvoiceSent => lengthen(super.startInvoiceSent);
+  @override
+  String get startInvoicePaid => lengthen(super.startInvoicePaid);
+  @override
+  String get startInvoiceOverdue => lengthen(super.startInvoiceOverdue);
 }

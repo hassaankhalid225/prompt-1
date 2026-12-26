@@ -75,6 +75,7 @@ select test.is(test.push('insert', 'leads', gen_random_uuid(), '{"title":"Spam"}
 select test.is(test.push('insert', 'leads', :lead, '{"title":"Taken"}', '{}', :b) ->> 'reason', 'value_not_allowed', 'an id in use cannot be taken over');
 select test.is(test.push('insert', 'notes', gen_random_uuid(), '{"lead_id":"11111111-0000-0000-0000-000000000001","body":"x"}', '{}', :b) ->> 'reason', 'value_not_allowed', 'a note cannot point into another workspace');
 select test.refused($$select public.pull_changes('aaaaaaaa-0000-0000-0000-000000000000', 'leads', 0)$$, '{42501}', 'a stranger cannot pull');
+select test.refused($$select public.pull_all('aaaaaaaa-0000-0000-0000-000000000000', '[{"table":"leads","since":0}]')$$, '{42501}', 'nor pull many tables at once');
 select test.is((select count(*) from public.leads) + (select count(*) from public.notes) + (select count(*) from public.conflicts), 0::bigint, 'a stranger reads no lead, note or notice');
 select test.sign_in(:ana);
 select test.is(test.push('update', 'leads', :lead, '{"title":""}') ->> 'reason', 'value_not_allowed', 'an empty title is refused');
@@ -107,6 +108,7 @@ select test.is(jsonb_array_length(:'page'::jsonb -> 'rows'), 4, 'the first page 
 select test.is(jsonb_array_length(public.pull_changes(:a, 'leads', 0, (:'page'::jsonb ->> 'until')::bigint,
   (:'page'::jsonb #>> '{rows,3,sync_id}')::bigint, (:'page'::jsonb #>> '{rows,3,id}')::uuid, 4) -> 'rows'), 2, 'the second page has the rest');
 select test.is(jsonb_array_length(public.pull_changes(:a, 'leads', (:'page'::jsonb ->> 'until')::bigint) -> 'rows'), 0, 'nothing is new after a complete sync');
+select test.is((select array_agg(jsonb_array_length(p -> 'rows') > 0) from jsonb_array_elements(public.pull_all(:a, '[{"table":"tasks","since":0},{"table":"leads","since":0}]')) p), array[false, true], 'one request brings a page of each table, in order');
 select test.push('update', 'leads', :lead, '{"title":"Newest"}') \g /dev/null
 select test.is(public.pull_changes(:a, 'leads', (:'page'::jsonb ->> 'until')::bigint) #>> '{rows,0,title}', 'Newest', 'a later change comes with the next sync');
 

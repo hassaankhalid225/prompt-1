@@ -523,11 +523,12 @@ class _EditorState extends ConsumerState<_Editor> {
         child: PaperPage(
           title: _paper == null
               ? s.newPaperOf(_kind.word(s))
-              : s.changePaperOf(paperName(s, _paper)),
+              : s.changePaperOf(_kind.word(s)),
           back: _paper == null
               ? Routes.papers(_kind)
               : Routes.paperOf(_kind, _paper.id),
-          main: [if (_preview && !wide) view else form, buttons],
+          main: [if (_preview && !wide) view else form],
+          bottom: buttons,
           side: wide ? view : null,
         ),
       ),
@@ -605,6 +606,7 @@ class PaperPage extends StatelessWidget {
     super.key,
     this.side,
     this.actions = const [],
+    this.bottom,
   });
 
   final String title;
@@ -612,6 +614,10 @@ class PaperPage extends StatelessWidget {
   final List<Widget> main;
   final Widget? side;
   final List<Widget> actions;
+
+  /// The buttons of a form. They stay in sight below it, except where the
+  /// window is too low for that.
+  final Widget? bottom;
 
   @override
   Widget build(BuildContext context) {
@@ -623,7 +629,12 @@ class PaperPage extends StatelessWidget {
       TapishSpace.s4,
       MediaQuery.paddingOf(context).bottom + TapishSpace.s8,
     );
-    Widget column(List<Widget> children) => SingleChildScrollView(
+    final media = MediaQuery.of(context);
+    final pinned =
+        bottom != null &&
+        media.size.height - media.viewInsets.bottom >= 560 &&
+        media.textScaler.scale(1) <= 1.4;
+    Widget column() => SingleChildScrollView(
       primary: side == null,
       padding: edge,
       child: Align(
@@ -635,11 +646,32 @@ class PaperPage extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: TapishSpace.s4,
-            children: children,
+            children: [...main, if (!pinned) ?bottom],
           ),
         ),
       ),
     );
+    final form = pinned
+        ? Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(child: column()),
+              Container(
+                padding: EdgeInsets.fromLTRB(
+                  TapishSpace.s4,
+                  TapishSpace.s3,
+                  TapishSpace.s4,
+                  MediaQuery.paddingOf(context).bottom + TapishSpace.s3,
+                ),
+                decoration: BoxDecoration(
+                  color: c.bg,
+                  border: Border(top: BorderSide(color: c.rule)),
+                ),
+                child: bottom,
+              ),
+            ],
+          )
+        : column();
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, _) {
@@ -682,11 +714,11 @@ class PaperPage extends StatelessWidget {
           ),
           Expanded(
             child: side == null
-                ? column(main)
+                ? form
                 : Row(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Expanded(child: column(main)),
+                      Expanded(child: form),
                       Expanded(
                         child: DecoratedBox(
                           decoration: BoxDecoration(

@@ -141,20 +141,12 @@ class SyncEngine {
   }
 
   Future<void> _fetch() async {
-    for (final table in SyncTable.values) {
-      var more = true;
-      while (more && !_closed) {
-        final position = await _store.position(workspaceId, table);
-        final page = await _server.pull(workspaceId, table, position);
-        if (page.until < position.since) {
-          // The server moved to another database and its numbers started
-          // again.
-          await _store.forgetPosition(workspaceId, table);
-          continue;
-        }
-        await _store.takePage(workspaceId, table, position, page);
-        more = page.more;
-      }
+    var open = SyncTable.values;
+    while (open.isNotEmpty && !_closed) {
+      final wanted = await _store.positionsOf(workspaceId, open);
+      final pages = await _server.pull(workspaceId, wanted);
+      if (pages.length != wanted.length) throw const ServerTrouble();
+      open = await _store.takePages(workspaceId, wanted, pages);
     }
   }
 

@@ -79,6 +79,7 @@ select test.is(public.answer_paper(test.key(:p), 'ask', '{"name":"Sara","text":"
 select test.is(public.answer_paper(test.key(:p), 'accept', '{"version":1,"name":"Sara Holt","agree":true,"picks":["b"],"total":120000}') ->> 'result', 'changed', 'the sum that is accepted is the one that was shown');
 select test.is(public.answer_paper(test.key(:p), 'accept', '{"version":1,"name":"Sara Holt","agree":false,"picks":["b"],"total":144000}') ->> 'result', 'form', 'and has to be agreed to');
 select test.is(public.answer_paper(test.key(:p), 'accept', '{"version":1,"name":"Sara Holt","agree":true,"picks":["b"],"total":144000}') ->> 'status', 'accepted', 'accepted');
+reset role; select test.is((select wrote_at is not null from private.addresses where email = 'sara@clinic.example'), true, 'who answered is no stranger any more'); set role anon;
 select test.is(public.answer_paper(test.key(:p), 'accept', '{"version":1,"name":"X Y","agree":true,"picks":[],"total":120000}') ->> 'result', 'state', 'once');
 reset role; set role authenticated; select test.sign_in(:ana);
 select test.is((select stage || won_minor from public.leads where id = :lead), 'won144000', 'the lead is won');
@@ -137,7 +138,7 @@ reset role;
 insert into private.server_settings values ('mail_domain', 'send.example.com') on conflict do nothing;
 select test.is((select private.run_papers(now() + interval '5 days')), 0, 'five days before it nothing happens');
 -- The mail service took the first email.
-insert into private.addresses (workspace_id, email, reviewed_at) values (:a, 'sara@clinic.example', now());
+insert into private.addresses (workspace_id, email, reviewed_at) values (:a, 'sara@clinic.example', now()) on conflict (workspace_id, email) do update set reviewed_at = now();
 select private.run_papers(now() + interval '11 days') \g /dev/null
 select test.is((select count(*) from public.messages where paper_id = :'i' and how = 'sequence'), 1::bigint, 'three days before it is due a reminder is written');
 select private.run_papers(now() + interval '11 days') \g /dev/null

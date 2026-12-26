@@ -324,4 +324,31 @@ void main() {
     );
     expect(await papers.change('paper-3', PaperAction.cancel), isNotNull);
   });
+
+  testWidgets('a paid invoice starts an automation', (tester) async {
+    final (app, demo) = await _open(tester, '/money/invoice/paper-4');
+    demo.backend.serverWrites(
+      SyncTable.automations,
+      'mine',
+      DemoServer.workspace,
+      {
+        'name': 'Thank you',
+        'is_on': true,
+        'trigger': {'kind': 'invoicePaid'},
+        'conditions': <Object?>[],
+        'steps': [
+          {'kind': 'task', 'title': 'Ask for a few words', 'days': 1},
+        ],
+      },
+    );
+    await _tap(tester, _button(_s.recordPayment));
+    await _tap(tester, _button(_s.saveChanges));
+    expect(_paper(app, 'paper-4').status, PaperStatus.paid);
+    expect(
+      demo.backend.tables[SyncTable.tasks]!.values.where(
+        (t) => t['title'] == 'Ask for a few words',
+      ),
+      hasLength(1),
+    );
+  });
 }

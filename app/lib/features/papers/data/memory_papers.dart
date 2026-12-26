@@ -5,6 +5,7 @@ import 'package:tapish/core/server/memory_rows.dart';
 import 'package:tapish/core/sync/data/memory_sync.dart';
 import 'package:tapish/core/sync/domain/sync_server.dart';
 import 'package:tapish/features/crm/domain/task.dart';
+import 'package:tapish/features/mail/data/memory_mail.dart';
 import 'package:tapish/features/mail/domain/mail.dart';
 import 'package:tapish/features/papers/domain/new_paper.dart';
 import 'package:tapish/features/papers/domain/paper.dart';
@@ -182,19 +183,29 @@ class MemoryPapers implements PapersServer {
     String what, {
     String who = '',
     Json facts = const {},
-  }) => _add(SyncTable.paperEvents, paper['workspace_id'], {
-    'paper_id': paper['id'],
-    'what': what,
-    'who': who,
-    'facts': facts,
-    'sent_version': paper['sent_version'] ?? 1,
-    // Two lines of one moment keep their order.
-    'at': _now()
-        .add(Duration(milliseconds: _backend.clock % 1000))
-        .toUtc()
-        .toIso8601String(),
-    'seal': '',
-  });
+  }) {
+    final email = paper['to_email'];
+    if (_mail case final MemoryMail mail
+        when email is String &&
+            const {
+              'accepted', 'declined', 'asked', 'signed', 'saysPaid', //
+            }.contains(what)) {
+      mail.heardFrom(email);
+    }
+    _add(SyncTable.paperEvents, paper['workspace_id'], {
+      'paper_id': paper['id'],
+      'what': what,
+      'who': who,
+      'facts': facts,
+      'sent_version': paper['sent_version'] ?? 1,
+      // Two lines of one moment keep their order.
+      'at': _now()
+          .add(Duration(milliseconds: _backend.clock % 1000))
+          .toUtc()
+          .toIso8601String(),
+      'seal': '',
+    });
+  }
 
   void _tell(Json paper, String words) {
     final off = _rows.tables['accounts']?.firstOrNull?['notices_off'] as List?;

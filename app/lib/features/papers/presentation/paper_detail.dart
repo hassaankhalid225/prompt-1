@@ -77,7 +77,9 @@ class _PaperDetailState extends ConsumerState<PaperDetail> {
     return error == null;
   }
 
-  Future<void> _send(Paper p) async {
+  Future<void> _send(String id) async {
+    final p = await ref.read(paperChangesProvider)?.read(id);
+    if (p == null || !p.isDraft || !mounted) return;
     // A prepared contract gets its usual parts in the editor, where they are
     // read before anything is sent.
     if (p.kind == PaperKind.contract &&
@@ -309,7 +311,7 @@ class _PaperDetailState extends ConsumerState<PaperDetail> {
     if (widget.send && !_asked && p.isDraft && changes != null) {
       _asked = true;
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) unawaited(_send(p));
+        if (mounted) unawaited(_send(p.id));
       });
     }
     final client = (ref.watch(clientsProvider).value ?? const <Client>[])
@@ -403,7 +405,7 @@ class _PaperDetailState extends ConsumerState<PaperDetail> {
               button(
                 s.checkAndSend,
                 TapishIcons.send,
-                () => _send(p),
+                () => _send(p.id),
                 main: true,
               ),
               button(
@@ -541,19 +543,15 @@ class _PaperDetailState extends ConsumerState<PaperDetail> {
               for (final event in events)
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: TapishSpace.s1),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                  // The time goes below where both don't fit.
+                  child: Wrap(
+                    alignment: WrapAlignment.spaceBetween,
                     spacing: TapishSpace.s3,
                     children: [
-                      Expanded(
-                        child: Text(eventWords(s, f, event, p), style: body),
-                      ),
-                      Flexible(
-                        child: Text(
-                          momentWords(s, f, event.at.toLocal(), DateTime.now()),
-                          style: small,
-                          textAlign: TextAlign.end,
-                        ),
+                      Text(eventWords(s, f, event, p), style: body),
+                      Text(
+                        momentWords(s, f, event.at.toLocal(), DateTime.now()),
+                        style: small,
                       ),
                     ],
                   ),
