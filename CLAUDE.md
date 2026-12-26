@@ -84,7 +84,7 @@ Run from `/app` (setup of a fresh machine: `tool/cloud_setup.sh`). Details: `app
 
 - `flutter analyze --fatal-infos`, `dart format lib test test_server tool integration_test`, `flutter test`
 - `flutter test --update-goldens` after a wanted change of look; then view the pictures.
-- `flutter build web --release --no-web-resources-cdn [--dart-define=GALLERY=true]`
+- `flutter build web --release --wasm --no-web-resources-cdn [--dart-define=GALLERY=true]`
 - `flutter build apk --debug`
 - `tool/deploy_web.sh` builds the web app and puts it on Vercel (project `tapish`). In a cloud
   session the proxy adds the token, so `VERCEL_TOKEN` can be any placeholder.
@@ -133,6 +133,10 @@ Run from `/app` (setup of a fresh machine: `tool/cloud_setup.sh`). Details: `app
 - The client's pages for documents and the portal: `app/web/paper.html`, `app/web/public/paper.js`.
 - `node supabase/e2e/journey.js` walks from a new account to a paid invoice in a browser on the
   local Supabase (how to start it is at the top of the file).
+- `node supabase/e2e/guest.js` walks the pages for people without an account: booking, portal, stop.
+- With `AXE=<file axe.min.js of axe-core>` the walks also check each page without Flutter for
+  accessibility. The walks serve the app with the headers and addresses of `app/web/vercel.json`,
+  and fail on a breach of its content security policy.
 - `node supabase/e2e/plan.js` buys, changes and cancels a plan the same way, with test payments
   (`BILLING_SIMULATED=true` in `supabase/functions/.env`). `node supabase/e2e/team.js` lets two
   people work in one workspace. `node supabase/e2e/staff.js` opens the staff panel (it empties the
@@ -141,6 +145,11 @@ Run from `/app` (setup of a fresh machine: `tool/cloud_setup.sh`). Details: `app
   in the SQL editor: `select private.first_staff('address', 'Name');`, then they sign in at `/admin`
   within 48 hours. The address must have no workspace.
 - `supabase/functions/_shared/problem.ts` reports unexpected errors of the functions to the panel.
+- Server settings live in `private.server_settings`. `site_url` (the address of the app) must be set on
+  a server, or no document can be sent: `insert into private.server_settings values ('site_url', 'https://…');`
+- `python3 tool/known_problems.py` looks up all packages at osv.dev (also in CI). `docs/SECURITY.md` holds
+  the security check: update it when a new way in or out is built.
+- `public.check_request` runs before each request (`pgrst.db_pre_request`) and refuses ended sessions.
 - The billing function is `supabase/functions/billing` (same Deno commands). Its messages go to
   `public.apply_billing` in one shape. The payment page is `app/web/pay.html`.
 - The function for arriving leads is `supabase/functions/leads` (same Deno commands): forms

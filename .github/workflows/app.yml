@@ -75,7 +75,18 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: ./.github/actions/flutter
-      - run: flutter build web --release --no-web-resources-cdn
+      - run: flutter build web --release --wasm --no-web-resources-cdn
+      - name: The first visit stays under 5 MB
+        run: |
+          cd build/web
+          # What a browser asks for before the first screen: the app, its engine, fonts and sample data.
+          total=0
+          for f in index.html flutter_bootstrap.js main.dart.wasm main.dart.mjs canvaskit/skwasm.wasm canvaskit/skwasm.js assets/AssetManifest.bin.json assets/FontManifest.json $(find assets -name '*.ttf') assets/assets/demo/workspace.json; do
+            size=$(gzip -9c "$f" | wc -c); echo "$size $f"; total=$((total + size))
+          done
+          echo "$total bytes, compressed"
+          # The host packs tighter (about 4.1 MB), which is what the budget of 5 MB in docs/DECISIONS.md means.
+          test "$total" -lt 5200000
       - name: The build names no outside font or script host
         run: "! grep -rlE 'fonts.googleapis.com' build/web/index.html build/web/flutter_bootstrap.js"
 
@@ -116,6 +127,15 @@ jobs:
           "$adb" shell am start -W -n app.tapish/.MainActivity
           sleep 15
           "$adb" exec-out screencap -p > android.png
+          # Cold starts, until the first picture of the app is on the screen. An emulator without a
+          # graphics card is slower than a phone, so this shows changes and is no promise.
+          for n in 1 2 3 4 5; do
+            "$adb" shell am force-stop app.tapish
+            sleep 3
+            "$adb" shell am start -W -n app.tapish/.MainActivity | grep TotalTime
+            sleep 6
+          done
+          "$adb" logcat -d | grep -E "Fully drawn app.tapish|Displayed app.tapish" || true
           "$adb" shell pidof app.tapish
           # Another app shares a text. It has to reach the running app, not a second one.
           "$adb" shell am start -W -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT "Shop\\ app\\ for\\ a\\ bakery" -n app.tapish/.ShareActivity

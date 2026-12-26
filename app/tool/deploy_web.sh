@@ -19,7 +19,7 @@ args=("$@")
 printf 'window.tapishServer = { url: "%s", key: "%s" };\n' "$(value SUPABASE_URL)" "$(value SUPABASE_PUBLISHABLE_KEY)" > "$site/public/server.js"
 # The pages may talk to our own server and to nobody else.
 server=$(value SUPABASE_URL)
-sed -i "s#connect-src 'self' https: wss:#connect-src 'self'${server:+ $server ${server/https:/wss:}}#" "$site/vercel.json"
+sed -i "s#connect-src 'self' blob: https: wss:#connect-src 'self' blob:${server:+ $server ${server/https:/wss:}}#" "$site/vercel.json"
 cd "$site"
 npx --yes vercel@latest link --yes --project tapish
 npx --yes vercel@latest deploy --prod --yes

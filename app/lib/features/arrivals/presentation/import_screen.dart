@@ -96,13 +96,21 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
   Future<void> _pick() async {
     final s = Strings.of(context);
     final f = Formats.of(context);
-    final picked = await ref.read(pickSheetProvider)();
-    if (picked == null || !mounted) return;
+    final PickedFile? picked;
     try {
-      final sheet = Spreadsheet.read(picked.bytes);
+      picked = await ref.read(pickSheetProvider)();
+    } on Object {
+      // A file that was moved, or that the browser may not read.
+      if (mounted) setState(() => _problem = s.sheetUnread);
+      return;
+    }
+    if (picked == null || !mounted) return;
+    final (:name, :bytes) = picked;
+    try {
+      final sheet = Spreadsheet.read(bytes);
       setState(() {
         _problem = null;
-        _file = picked.name;
+        _file = name;
         _sheet = sheet;
         _columns = sheet.guess();
         _currency = ref.read(myWorkspaceProvider).requireValue.currency;

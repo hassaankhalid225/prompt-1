@@ -15,8 +15,8 @@ Read this file and `CLAUDE.md` at the start of every session, then continue from
 | 4 | CRM, follow-ups, automation, calendar, email | Done; gate passed 2026-12-26 |
 | 5 | Contracts, projects, invoices, client portal | Done; gate passed 2026-12-26 |
 | 6 | Subscriptions, teams, analytics, assistant, admin | Done; gate passed 2026-12-26 |
-| 7 | Remaining integrations, accessibility, performance, security | In progress |
-| 8 | Landing page, store assets, deployment, handover | Not started |
+| 7 | Remaining integrations, accessibility, performance, security | Done; gate passed 2026-12-26 |
+| 8 | Landing page, store assets, deployment, handover | In progress |
 
 ## Owner's change of direction (2026-12-24)
 
@@ -223,9 +223,21 @@ Open: choose a daily exchange-rate feed in Phase 3 (a fixed table is used until 
 - Found on the way and repaired: the function `alerts` threw away the answers of the database when it
   ran with its real caller, so nothing would have been sent (its own tests used another caller). The
   walk `alerts.js` now runs the function for real.
-- Next: 7f
-  search everywhere, commands and shortcuts, two-step sign-in, change of email, devices; 7g help
-  articles, accessibility, performance, security. Then the gate.
+- 7f, search, shortcuts, sign-in: done 2026-12-26 (decisions 255 to 264). Search over everything,
+  commands and shortcuts, two-step verification with recovery codes, devices, change of email,
+  Google and Apple sign-in when the owner adds keys. `supabase/e2e/security.js`. Not tried: a real
+  authenticator app, Google, Apple.
+- 7g, help, accessibility, speed, security: done 2026-12-26 (decisions 265 to 279). Articles, one test
+  that checks every screen, axe on every page without Flutter (0 problems), content security policy,
+  first visit 4.1 MB, `docs/SECURITY.md`, migration 27.
+
+Phase 7 gate, 2026-12-26: 749 app tests, all SQL tests, 18 sync tests, 122 tests of the functions, and
+twelve walks on the local Supabase with the release build for the web: journey, team, staff, security,
+arrive, program, alerts, calendars, boards, guest, plan, and `sequence.ts`. The walks found two things
+that no test had shown: the new security policy kept a chosen spreadsheet from being read, and the page
+said nothing about it. Both are repaired. Android debug build made here; release build and emulator in
+CI. Not tested: iOS, a real phone (so the start under 2 seconds and smooth scrolling are not
+proven), a hosted server, any real outside service.
 
 ## Known issues
 
@@ -242,6 +254,4 @@ Open: choose a daily exchange-rate feed in Phase 3 (a fixed table is used until 
 - Maven Central is unreliable from cloud sessions; `tool/cloud_setup.sh` routes Gradle
   through Google's mirror.
 - The app has not been run on a real phone yet.
-- On the web, text in scripts other than Latin shows boxes until fallback fonts are hosted
-  at our own address (decision 59).
 - The repository is public. The owner was told on 2026-12-25.

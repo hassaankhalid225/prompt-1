@@ -14652,4 +14652,7 @@ class StringsEn extends Strings {
 
   @override
   String get unprovenSender => 'Sender not confirmed';
+
+  @override
+  String get sheetUnread => 'The file could not be opened. Choose it again.';
 }

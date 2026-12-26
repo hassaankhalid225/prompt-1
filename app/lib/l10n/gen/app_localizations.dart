@@ -23885,6 +23885,12 @@ abstract class Strings {
   /// In en, this message translates to:
   /// **'Sender not confirmed'**
   String get unprovenSender;
+
+  /// Problem while choosing a spreadsheet to import.
+  ///
+  /// In en, this message translates to:
+  /// **'The file could not be opened. Choose it again.'**
+  String get sheetUnread;
 }
 
 class _StringsDelegate extends LocalizationsDelegate<Strings> {

@@ -7931,5 +7931,7 @@
   "errPlanSequences": "The Free plan runs one follow-up sequence at a time, and another one is running now. Wait until it ends, or choose a plan without this limit.",
   "@errPlanSequences": {"description": "Why a sequence did not start."},
   "unprovenSender": "Sender not confirmed",
-  "@unprovenSender": {"description": "Tag on a received email whose sender address could not be checked"}
+  "@unprovenSender": {"description": "Tag on a received email whose sender address could not be checked"},
+  "sheetUnread": "The file could not be opened. Choose it again.",
+  "@sheetUnread": {"description": "Problem while choosing a spreadsheet to import."}
 }

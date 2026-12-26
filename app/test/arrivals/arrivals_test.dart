@@ -161,6 +161,16 @@ void main() {
     expect(find.text('Enquiry from Best Offers'), findsOneWidget);
   });
 
+  testWidgets('a spreadsheet that cannot be opened is said', (tester) async {
+    await open(
+      tester,
+      Routes.importLeads,
+      pickSheet: () async => throw Exception('gone'),
+    );
+    await press(tester, 'Choose a CSV file');
+    expect(find.text(StringsEn().sheetUnread), findsOneWidget);
+  });
+
   testWidgets('a spreadsheet is imported and taken back', (tester) async {
     final files = <String, String>{};
     records.serverWrites(SyncTable.leads, 'old', 'w', {

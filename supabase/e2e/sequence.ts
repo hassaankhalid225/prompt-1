@@ -127,9 +127,12 @@ const outbox: {
   reply_to: string;
   headers: Record<string, string>;
 }[] = [];
+let sent = 0;
 const sender = new ResendSender("re_test", (_, request) => {
-  outbox.push(JSON.parse(String(request!.body)));
-  return Promise.resolve(Response.json({ id: `re_${stamp}_${outbox.length}` }));
+  // Other letters may wait in this database; only the client's are looked at.
+  const letter = JSON.parse(String(request!.body));
+  if (String(letter.to).includes(client)) outbox.push(letter);
+  return Promise.resolve(Response.json({ id: `re_${stamp}_${++sent}` }));
 });
 const call: Call = (name, args) => ask(`/rest/v1/rpc/${name}`, env.SECRET_KEY, env.SERVICE_ROLE_KEY, args);
 const settings = {
@@ -176,7 +179,8 @@ const start = await me("rpc/start_sequence", {
   person: "Rosa Diaz",
 });
 is(start.refused ?? null, null, "the person starts the sequence");
-is((await work()).body.sent, 0, "nothing goes before its time");
+await work();
+is(outbox.length, 0, "nothing goes before its time");
 await pass();
 // The first email to a new address is looked at by the person (Rule M5).
 const [first] = await me(`messages?workspace_id=eq.${workspace}&select=id,status,asks`);

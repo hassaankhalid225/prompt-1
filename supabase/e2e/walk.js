@@ -40,7 +40,9 @@ const sql = (query) => execSync('docker exec -i supabase_db_tapish psql -U postg
 async function code(to) {
   for (let i = 0; i < 40; i++) {
     const found = await (await fetch(`${mailbox}/api/v1/search?query=to:${to}`)).json();
-    if (found.messages.length) return found.messages[0].Subject.match(/\d{6}/)[0];
+    // The mailbox also finds longer addresses that end with this one.
+    const own = found.messages.find((m) => m.To.some((x) => x.Address === to));
+    if (own) return own.Subject.match(/\d{6}/)[0];
     await new Promise((done) => setTimeout(done, 300));
   }
   throw new Error('no email with a code');
@@ -74,7 +76,7 @@ module.exports = async (steps, options = {}) => {
     for (const v of violations) console.log(`  AXE ${name} ${v.impact} ${v.id}: ${v.nodes.map((x) => x.target.join(' ')).slice(0, 4).join(' | ')}`);
   };
   const hands = (page) => {
-    const shot = async (name) => { await look(page, name); if (pictures) await page.screenshot({ path: path.join(pictures, `${++n}-${name}.png`) }); };
+    const shot = async (name, of = page) => { if (of === page) await look(page, name); if (pictures) await of.screenshot({ path: path.join(pictures, `${++n}-${name}.png`) }); };
     const button = (name) => page.getByRole('button', { name, exact: typeof name === 'string' }).last();
     const click = async (name, wait = 900) => {
       step = `press ${name}`;
