@@ -110,6 +110,7 @@ class _TapishShellState extends ConsumerState<TapishShell> {
         ),
         (s.calendar, TapishIcons.calendar, Routes.calendar, _Where.sidebar),
         (s.analytics, TapishIcons.analytics, Routes.analytics, _Where.sidebar),
+        (s.assistant, TapishIcons.assistant, Routes.assistant, _Where.sidebar),
         (
           s.automations,
           TapishIcons.automations,
@@ -150,6 +151,7 @@ class _TapishShellState extends ConsumerState<TapishShell> {
         (location.startsWith('${Routes.myLeads}/') ||
             location.startsWith('${Routes.clients}/') ||
             location.startsWith('${Routes.calendar}/') ||
+            location.startsWith(Routes.assistant) ||
             location.startsWith('${Routes.documents}/') &&
                 location != Routes.contracts ||
             location.startsWith('${Routes.projects}/') &&

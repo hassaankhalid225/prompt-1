@@ -184,7 +184,8 @@ void main() {
     '/settings/pipeline', '/nope', '/analytics',
     '/analytics/leads', '/analytics/proposals', '/analytics/money',
     '/analytics/forecast', '/analytics/time', '/analytics/done',
-    '/analytics/week', '/analytics/costs',
+    '/analytics/week', '/analytics/costs', '/assistant',
+    '/assistant?about=lead&id=lead-1', '/assistant/history',
   ]) {
     testWidgets('$path fits every width and text size', (tester) async {
       for (final width in [320.0, 600.0, 840.0, 1200.0, 1600.0]) {
@@ -253,6 +254,7 @@ void main() {
       'lib/core/sync/data/supabase_sync.dart',
       'lib/features/studio/data/supabase_ai.dart',
       'lib/features/automation/data/supabase_automation.dart',
+      'lib/features/assistant/data/supabase_assistant.dart',
       'lib/features/billing/data/supabase_billing.dart',
       'lib/features/team/data/supabase_team.dart',
       // Asks nothing in the demo: it has no shop.

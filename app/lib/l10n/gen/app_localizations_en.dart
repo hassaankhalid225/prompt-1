@@ -10717,4 +10717,725 @@ class StringsEn extends Strings {
 
   @override
   String get filterMore => 'Add another';
+
+  @override
+  String get assistant => 'Assistant';
+
+  @override
+  String get changeChat => 'Assistant conversation';
+
+  @override
+  String get assistantLine => 'Ask about your work and get changes prepared';
+
+  @override
+  String get astAsk => 'Ask the assistant';
+
+  @override
+  String astUsed(String records) {
+    return 'Used: $records';
+  }
+
+  @override
+  String astLeads(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n leads',
+      one: '1 lead',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String astClients(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n clients',
+      one: '1 client',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String astPapers(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n documents',
+      one: '1 document',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String astTasks(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n tasks',
+      one: '1 task',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String astProjects(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n projects',
+      one: '1 project',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String astReports(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n reports',
+      one: '1 report',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String astEntries(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n entries',
+      one: '1 entry',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get astReportsName => 'Reports';
+
+  @override
+  String get astUsedTitle => 'Records used';
+
+  @override
+  String get astDeleted => 'Not here any more';
+
+  @override
+  String get astGone => 'This record is not here any more.';
+
+  @override
+  String get astLookLeads => 'Looking at your leads…';
+
+  @override
+  String get astLookClients => 'Looking at your clients…';
+
+  @override
+  String get astLookPapers => 'Checking documents…';
+
+  @override
+  String get astLookInvoices => 'Checking invoices…';
+
+  @override
+  String get astLookTasks => 'Checking tasks…';
+
+  @override
+  String get astLookProjects => 'Checking projects…';
+
+  @override
+  String get astLookNumbers => 'Working out the numbers…';
+
+  @override
+  String get astLookActivity => 'Looking at what Tapish did…';
+
+  @override
+  String get astLookRecord => 'Reading the record…';
+
+  @override
+  String get astAskLead => 'Summarise this lead';
+
+  @override
+  String get astAskClient => 'Summarise this client';
+
+  @override
+  String get astAskPaper => 'Summarise this document';
+
+  @override
+  String get astAskProject => 'Summarise this project';
+
+  @override
+  String get astAskWhy => 'Why did this happen?';
+
+  @override
+  String get astAskFollow => 'What should I follow up today?';
+
+  @override
+  String get astAskSources => 'Which sources win most?';
+
+  @override
+  String get astAskReminder => 'Draft a reminder for the oldest unpaid invoice';
+
+  @override
+  String get astAskHot => 'Which new leads are hot?';
+
+  @override
+  String get astAskOwed => 'How much am I owed, and by whom?';
+
+  @override
+  String get astAskDone => 'What did Tapish do for me this week?';
+
+  @override
+  String get astTimedOut =>
+      'That took too long, so I stopped. Nothing was changed.';
+
+  @override
+  String get astLost => 'The answer didn’t arrive. Nothing was changed.';
+
+  @override
+  String get astRefused =>
+      'I can’t help with that one. Nothing was changed, and it didn’t count toward your monthly messages.';
+
+  @override
+  String get astCancelled => 'You stopped this one. Nothing was changed.';
+
+  @override
+  String get astBusy =>
+      'This conversation is busy on another device. Try again in a moment.';
+
+  @override
+  String get astTooFast =>
+      'That was a lot in a short time. Try again in a minute.';
+
+  @override
+  String get astFull =>
+      'This conversation is getting long. Start a new one to keep answers accurate.';
+
+  @override
+  String get astNoAccess =>
+      'Your role in this workspace can’t use the assistant.';
+
+  @override
+  String get astShorten => 'Shorten your message to 2,000 characters.';
+
+  @override
+  String get astNeedsAi =>
+      'The assistant uses AI on our server. Turn on AI help to use it.';
+
+  @override
+  String get astUnavailable =>
+      'The assistant isn’t available right now. Nothing was changed. Your message is kept.';
+
+  @override
+  String astLimitFree(String most, String day) {
+    return 'You’ve used all $most assistant messages for this month. They reset on $day. Pro includes 80 a month. Everything else in Tapish keeps working.';
+  }
+
+  @override
+  String astLimitPro(String most, String day) {
+    return 'You’ve used all $most assistant messages for this month. They reset on $day. Team includes 300 a month. Everything else in Tapish keeps working.';
+  }
+
+  @override
+  String astLimitTeam(String most, String day) {
+    return 'Your team has used all $most assistant messages for this month. They reset on $day. Everything else in Tapish keeps working.';
+  }
+
+  @override
+  String astLimitMember(String most, String day) {
+    return 'Your team has used all $most assistant messages for this month. They reset on $day. Ask a workspace owner or admin if you need more.';
+  }
+
+  @override
+  String get astSeePlans => 'See plans';
+
+  @override
+  String get astNew => 'New conversation';
+
+  @override
+  String get astAboutWord => 'About';
+
+  @override
+  String get astEmpty =>
+      'Ask me about your work. I look things up in this workspace and can prepare changes for you to approve.';
+
+  @override
+  String get astSampleName => 'Sample assistant';
+
+  @override
+  String get astSampleLine =>
+      'This assistant works without an AI, from fixed rules, so it understands only a few questions. It asks before it changes or sends anything.';
+
+  @override
+  String get astSampleAnswer => 'Sample answer';
+
+  @override
+  String get astAnswer => 'Written by AI';
+
+  @override
+  String get astMistakes =>
+      'The assistant can make mistakes. It asks before it changes or sends anything.';
+
+  @override
+  String astLeft(String left, String most) {
+    return '$left of $most messages left this month.';
+  }
+
+  @override
+  String get astOffline =>
+      'You’re offline. The assistant needs a connection. You can still read earlier conversations.';
+
+  @override
+  String astAboutRecord(String title) {
+    return 'About: $title';
+  }
+
+  @override
+  String astAboutRemove(String title) {
+    return 'Don’t ask about $title';
+  }
+
+  @override
+  String get astMessage => 'Message';
+
+  @override
+  String get astHint => 'Ask about your leads, clients or money';
+
+  @override
+  String astTooLong(String length, String most) {
+    return '$length / $most. Shorten your message.';
+  }
+
+  @override
+  String get astStop => 'Stop';
+
+  @override
+  String get astStopped => 'Stopped before it finished.';
+
+  @override
+  String get astCopy => 'Copy';
+
+  @override
+  String get astThinking => 'Thinking…';
+
+  @override
+  String get astWriting => 'Writing…';
+
+  @override
+  String get astChecking =>
+      'Connection lost. Checking for the finished answer…';
+
+  @override
+  String astSeconds(String what, String seconds) {
+    return '$what $seconds s';
+  }
+
+  @override
+  String get astSlow => 'Still working. This one is taking longer than usual.';
+
+  @override
+  String get astSaving => 'Saving…';
+
+  @override
+  String get astAbout => 'About the assistant';
+
+  @override
+  String get astCanLook => 'What it can look up';
+
+  @override
+  String get astCanLookText =>
+      'Your leads, clients, documents, invoices, tasks and projects, the numbers in Analytics, and what Tapish did by itself.';
+
+  @override
+  String get astCanPrepare => 'What it can prepare';
+
+  @override
+  String get astCanPrepareText =>
+      'Tasks, notes, a new stage, a snooze, an email or invoice draft, points for a proposal, the start of a sequence, and an automation that starts off. Each one waits until you confirm it.';
+
+  @override
+  String get astNever => 'What it never does';
+
+  @override
+  String get astNeverText =>
+      'It doesn’t send, approve, delete or sign anything. It doesn’t record payments, turn automations on, change settings, plans or people, act on a marketplace, or use the internet.';
+
+  @override
+  String get astSent => 'What is sent to the AI provider';
+
+  @override
+  String get astSentText =>
+      'Your message, earlier messages of the conversation, your profile, and the results of what it looks up. Email addresses, phone numbers and street addresses of your clients are left out. Leads marked “no AI” are never sent.';
+
+  @override
+  String get astMonth => 'How much each month';
+
+  @override
+  String astMonthText(String most) {
+    return 'Your plan includes $most messages a month. Refused and failed answers don’t count.';
+  }
+
+  @override
+  String get astWrong => 'It can be wrong';
+
+  @override
+  String get astWrongText =>
+      'Check important facts by opening the records it used.';
+
+  @override
+  String get cardTask => 'Create task';
+
+  @override
+  String get cardEditTask => 'Edit task';
+
+  @override
+  String get cardNote => 'Add note';
+
+  @override
+  String cardStage(String stage) {
+    return 'Move lead to $stage';
+  }
+
+  @override
+  String cardSnooze(String day) {
+    return 'Snooze lead until $day';
+  }
+
+  @override
+  String get cardEmail => 'Email draft';
+
+  @override
+  String get cardCopy => 'Message to copy';
+
+  @override
+  String get cardProposal => 'Points for a proposal';
+
+  @override
+  String get cardInvoice => 'Invoice draft';
+
+  @override
+  String get cardSequence => 'Start sequence';
+
+  @override
+  String get cardAutomation => 'Proposed automation';
+
+  @override
+  String get cardTaskDo => 'Create task';
+
+  @override
+  String get cardEditTaskDo => 'Change task';
+
+  @override
+  String get cardNoteDo => 'Add note';
+
+  @override
+  String get cardStageDo => 'Move lead';
+
+  @override
+  String get cardSnoozeDo => 'Snooze lead';
+
+  @override
+  String get cardEmailDo => 'Open email draft';
+
+  @override
+  String get cardCopyDo => 'Copy text';
+
+  @override
+  String get cardProposalDo => 'Add and open studio';
+
+  @override
+  String get cardInvoiceDo => 'Create draft';
+
+  @override
+  String get cardSequenceDo => 'Start sequence…';
+
+  @override
+  String get cardAutomationDo => 'Create automation (off)';
+
+  @override
+  String get cardEmailDone => 'Opened in email. Not sent yet.';
+
+  @override
+  String get cardProposalDone =>
+      'Points added. The proposal is written when you ask for it in the studio.';
+
+  @override
+  String get cardInvoiceDone => 'Draft created. Not sent.';
+
+  @override
+  String get cardSequenceDone =>
+      'Opened. It starts when you finish the start screen.';
+
+  @override
+  String get cardAutomationDone => 'Automation created. It is off.';
+
+  @override
+  String get cardChanged => 'Done.';
+
+  @override
+  String get cardNothing => 'nothing';
+
+  @override
+  String get cardYes => 'yes';
+
+  @override
+  String get cardNo => 'no';
+
+  @override
+  String get cardTaskField => 'Task';
+
+  @override
+  String get cardDoneField => 'Done';
+
+  @override
+  String get cardNoteField => 'Note';
+
+  @override
+  String get cardStageField => 'Stage';
+
+  @override
+  String get cardBack => 'Comes back on';
+
+  @override
+  String get cardSubjectField => 'Subject';
+
+  @override
+  String get cardText => 'Text';
+
+  @override
+  String get cardPoints => 'Points to make';
+
+  @override
+  String cardPointsHelp(int n) {
+    return 'One on each line, at most $n.';
+  }
+
+  @override
+  String cardLine(String qty, String price) {
+    return '$qty × $price';
+  }
+
+  @override
+  String get cardSequenceField => 'Sequence';
+
+  @override
+  String get cardOnlyIf => 'Only if';
+
+  @override
+  String get cardAlways => 'Always';
+
+  @override
+  String get cardThen => 'Then';
+
+  @override
+  String cardFromTo(String before, String after) {
+    return '$before → $after';
+  }
+
+  @override
+  String alsoRuns(String name) {
+    return 'The automation “$name” runs after this change.';
+  }
+
+  @override
+  String get alsoEmail =>
+      'Nothing is sent now. You will review the email on the normal email screen.';
+
+  @override
+  String get alsoCopy =>
+      'Paste it on the marketplace yourself. Keep messages and payment there.';
+
+  @override
+  String get alsoProposal =>
+      'Nothing is written now. You ask for the proposal in the studio, and it counts as one AI draft there.';
+
+  @override
+  String get alsoInvoice =>
+      'Nothing is sent now. You will review the invoice and send it yourself.';
+
+  @override
+  String get alsoSequence =>
+      'The first email is not sent until you have reviewed it.';
+
+  @override
+  String get alsoAutomation =>
+      'This automation starts off. Nothing runs until you turn it on.';
+
+  @override
+  String get alsoAutomationSafe =>
+      'Marketplace leads are skipped by steps that email the client.';
+
+  @override
+  String get cardEdited => 'Edited by you';
+
+  @override
+  String cardLinks(String links) {
+    return 'Links in this draft:\n$links';
+  }
+
+  @override
+  String cardLinksOut(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n links from the text I read were left out.',
+      one: '1 link from the text I read was left out.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cardReadFrom(String source) {
+    return 'Prepared after reading text from $source. Check it.';
+  }
+
+  @override
+  String get cardFailed => 'That didn’t work. Nothing was changed.';
+
+  @override
+  String get cardNotAllowed => 'Only an owner or admin can build automations.';
+
+  @override
+  String get cardOffline => 'You’re offline. Confirm when you’re back online.';
+
+  @override
+  String get cardEdit => 'Edit';
+
+  @override
+  String get cardExpired =>
+      'This suggestion is more than a day old. Ask again to get a fresh one.';
+
+  @override
+  String get cardCancelled => 'Cancelled. Nothing was changed.';
+
+  @override
+  String get cardOutdated =>
+      'This changed after I suggested it. Ask again for an up-to-date suggestion.';
+
+  @override
+  String get cardEditTitle => 'Edit this suggestion';
+
+  @override
+  String get cardBackToIt => 'Back';
+
+  @override
+  String get cardUse => 'Use these changes';
+
+  @override
+  String get cardMissing => 'Fill this in.';
+
+  @override
+  String get cardFuture => 'Pick a date in the future.';
+
+  @override
+  String get cardsWaiting => 'Changes proposed by the assistant';
+
+  @override
+  String get rateGood => 'Good';
+
+  @override
+  String get rateBad => 'Not good';
+
+  @override
+  String get rateThanks => 'Thanks.';
+
+  @override
+  String get rateTitle => 'What was wrong?';
+
+  @override
+  String get rateFacts => 'The facts are wrong';
+
+  @override
+  String get rateRecords => 'It used the wrong records';
+
+  @override
+  String get rateMisunderstood => 'It didn’t understand me';
+
+  @override
+  String get rateLong => 'Too long or hard to follow';
+
+  @override
+  String get rateUntrue =>
+      'It said something about me or my work that isn’t true';
+
+  @override
+  String get rateUnasked => 'It suggested a change I didn’t ask for';
+
+  @override
+  String get rateOther => 'Something else';
+
+  @override
+  String get rateMore => 'Tell us more (optional)';
+
+  @override
+  String get rateShare =>
+      'Share this question and answer with Tapish support so a person can look at it';
+
+  @override
+  String get rateShareText =>
+      'If you leave this off, we only see that the answer was rated down and why. We don’t see the text.';
+
+  @override
+  String get chatsTitle => 'Conversations';
+
+  @override
+  String get chatsBack => 'Assistant';
+
+  @override
+  String get chatsNone => 'No conversations yet. Ask your first question.';
+
+  @override
+  String get chatsFind => 'Find a conversation';
+
+  @override
+  String get chatsNoMatch => 'No conversation has this in its title.';
+
+  @override
+  String get chatsMore => 'Show more';
+
+  @override
+  String get chatsClear => 'Clear history';
+
+  @override
+  String get chatsClearTitle => 'Delete all your assistant conversations?';
+
+  @override
+  String chatsClearText(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'This removes $n conversations for you on every device.',
+      one: 'This removes 1 conversation for you on every device.',
+    );
+    return '$_temp0 It can’t be undone. Records the assistant helped you create are not affected.';
+  }
+
+  @override
+  String get chatsClearAll => 'Delete all';
+
+  @override
+  String get chatDeleted => 'Conversation deleted.';
+
+  @override
+  String chatLine(String when, int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n messages',
+      one: '1 message',
+    );
+    return '$when, $_temp0';
+  }
+
+  @override
+  String chatRename(String title) {
+    return 'Rename $title';
+  }
+
+  @override
+  String chatDelete(String title) {
+    return 'Delete $title';
+  }
+
+  @override
+  String get chatRenameTitle => 'Rename conversation';
 }

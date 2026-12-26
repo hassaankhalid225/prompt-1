@@ -19,6 +19,8 @@ import 'package:tapish/core/server/memory_rows.dart';
 import 'package:tapish/core/server/row_server.dart';
 import 'package:tapish/core/sync/data/memory_sync.dart';
 import 'package:tapish/core/sync/domain/sync_server.dart';
+import 'package:tapish/features/assistant/data/chats.dart';
+import 'package:tapish/features/assistant/domain/assistant_server.dart';
 import 'package:tapish/features/auth/domain/auth_service.dart';
 import 'package:tapish/features/auth/presentation/auth_controller.dart';
 import 'package:tapish/features/billing/data/memory_billing.dart';
@@ -71,6 +73,7 @@ Future<ProviderContainer> openApp(
   MemoryBackend? records,
   MemoryTeam? team,
   AiServer? ai,
+  AssistantServer? assistant,
   MailServer? mail,
   bool onWeb = true,
   QueryExecutor? database,
@@ -98,10 +101,11 @@ Future<ProviderContainer> openApp(
       demoSwitchProvider.overrideWithValue(TestDemoSwitch()),
       onWebProvider.overrideWithValue(onWeb),
       if (demo == null) preferencesProvider.overrideWithValue(preferences),
-      ...?demo?.overrides(preferences),
+      ...?demo?.overrides(preferences, assistant: assistant, ai: ai),
       if (demo == null) ...[
         authServiceProvider.overrideWithValue(auth),
         rowServerProvider.overrideWithValue(memory),
+        assistantServerProvider.overrideWithValue(assistant),
         aiServerProvider.overrideWithValue(
           ai ??
               (memory is MemoryRows && sync == null

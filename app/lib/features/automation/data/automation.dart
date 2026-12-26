@@ -5,6 +5,7 @@ import 'package:tapish/core/design/theme.dart';
 import 'package:tapish/core/network/online.dart';
 import 'package:tapish/core/sync/data/local_store.dart';
 import 'package:tapish/core/sync/domain/sync_server.dart';
+import 'package:tapish/features/assistant/data/chats.dart';
 import 'package:tapish/features/automation/domain/automation.dart';
 import 'package:tapish/features/crm/data/crm.dart';
 import 'package:tapish/features/crm/domain/pipeline.dart';
@@ -61,6 +62,7 @@ final Provider<int> waitingForYesProvider = Provider.autoDispose<int>(
   (ref) =>
       ref.watch(approvalsProvider).length +
       ref.watch(questionsProvider).length +
+      ref.watch(waitingCardsProvider).length +
       (ref.watch(papersProvider).value ?? const <Paper>[])
           .where((p) => p.status == PaperStatus.signed)
           .length,

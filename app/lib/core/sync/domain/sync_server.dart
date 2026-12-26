@@ -54,7 +54,14 @@ enum SyncTable {
   timeEntries('time_entries'),
 
   /// What was spent to find work.
-  costs('costs');
+  costs('costs'),
+
+  /// Conversations with the assistant. Only their own person has them.
+  chats('chats'),
+  chatMessages('chat_messages'),
+
+  /// Changes the assistant prepared.
+  chatCards('chat_cards');
 
   const SyncTable(this.onServer);
 

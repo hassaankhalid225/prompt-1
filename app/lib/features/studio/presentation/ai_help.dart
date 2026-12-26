@@ -160,6 +160,7 @@ class AiSettings extends ConsumerWidget {
               for (final (name, kind) in [
                 (s.meterDrafts, 'drafts'),
                 (s.meterReadings, 'readings'),
+                (s.meterMessages, 'messages'),
               ])
                 TapishMeter(
                   name,

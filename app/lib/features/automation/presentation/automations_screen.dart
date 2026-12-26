@@ -327,6 +327,12 @@ class ActivityScreen extends ConsumerWidget {
                       ],
                     ),
                   ),
+                  TapishIconButton(
+                    icon: TapishIcons.assistant,
+                    label: s.astAskWhy,
+                    onPressed: () =>
+                        context.go(Routes.askAbout('activity', item.id)),
+                  ),
                   if (item.canUndo)
                     TapishButton(
                       label: s.undo,

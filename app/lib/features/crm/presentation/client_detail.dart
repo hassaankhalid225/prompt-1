@@ -228,6 +228,12 @@ class ClientDetail extends ConsumerWidget {
                   ),
                 const Spacer(),
                 TapishIconButton(
+                  icon: TapishIcons.assistant,
+                  label: s.astAsk,
+                  onPressed: () =>
+                      context.go(Routes.askAbout('client', client.id)),
+                ),
+                TapishIconButton(
                   icon: TapishIcons.edit,
                   label: s.changeClientTitle,
                   onPressed: () => context.go(Routes.editClient(client.id)),

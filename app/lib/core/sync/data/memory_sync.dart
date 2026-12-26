@@ -385,6 +385,7 @@ class MemoryServer implements SyncServer {
       SyncTable.approvals, SyncTable.notices, SyncTable.busyTimes, //
       SyncTable.payments, SyncTable.timeEntries, SyncTable.papers, //
       SyncTable.projects, SyncTable.schedules, SyncTable.costs, //
+      SyncTable.chats, SyncTable.chatMessages, SyncTable.chatCards, //
     }.contains(change.table)) {
       _noteConflicts(change, present, record, conflicts);
     }

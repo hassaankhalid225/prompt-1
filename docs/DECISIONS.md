@@ -193,3 +193,11 @@ One line per decision, newest at the bottom. Format: date, decision, reason.
 | 187 | 2026-12-26 | A filter shows only on reports where it changes something, and every bar has its number beside it instead of a switch to a table | No control without an effect, and nothing that only a picture says |
 | 188 | 2026-12-26 | The report on automatic work counts what the records hold; it leaves out edits before a yes, held sends and the history of pauses | The app does not record these, and a guess would be a made-up number |
 | 189 | 2026-12-26 | The weekly summary is a page for each of the last 12 weeks; its email comes with the notifications in Phase 7 | The page is useful now and the email needs the settings of notifications |
+| 190 | 2026-12-26 | The assistant's lookups run in the app, and the model runs on the server, in several short requests | Scores, reports and access already exist on the device; the server never has to repeat them, and it checks again what may be read |
+| 191 | 2026-12-26 | A waiting change is confirmed in the app through the same code as doing it by hand, and is out of date when the value is no longer the one it was made from | One path for every change, with the same checks and the same undo |
+| 192 | 2026-12-26 | Without an AI key, and in the demo, a sample assistant answers a few fixed questions from the records; every answer is marked "Sample answer" | The app works without keys and never pretends to be an AI |
+| 193 | 2026-12-26 | Text for a marketplace lead is prepared only to copy | Messages and payment stay on the marketplace |
+| 194 | 2026-12-26 | The proposal suggestion adds points to the brief and opens the studio, where the person asks for the draft | A draft costs one of the month's drafts, so the person starts it |
+| 195 | 2026-12-26 | A proposed automation has no "Edit" on its card: it is created switched off and changed in the builder | The builder already has every check |
+| 196 | 2026-12-26 | A waiting change is listed in Today for the person who asked, and opens its conversation | The conversation shows the whole card with its reason |
+| 197 | 2026-12-26 | Deleted conversations are blanked on the server after an hour | Time for "Undo", and well inside the 24 hours of the PRD |

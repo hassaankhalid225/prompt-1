@@ -152,6 +152,7 @@ create table private.shared_answers (
   words text not null,
   at timestamptz not null default now()
 );
+alter table private.shared_answers enable row level security;
 
 create function private.share_answer() returns trigger
 language plpgsql security definer set search_path = ''

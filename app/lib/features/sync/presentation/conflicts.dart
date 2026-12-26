@@ -385,7 +385,7 @@ class ConflictDialog extends StatelessWidget {
       kept: mark(
         kept,
         TextStyle(
-          fontWeight: FontWeight.w600,
+          fontVariations: const [FontVariation('wght', 600)],
           decoration: TextDecoration.underline,
           decorationColor: c.ink,
         ),

@@ -114,7 +114,12 @@ by hand, not by CI.
      reports, period and filters in the address, "what this number means" with its records, costs
      of finding work, CSV files. The sample data has 12 more closed leads and more hours, so that
      rates show. Not looked at in a browser with a server and real records of many months.
-   - Next: 6d assistant, 6e admin.
+   - 6d, assistant: done (migration 17, `supabase/functions/ai/assistant.ts`,
+     `lib/features/assistant`, decisions 190 to 197). Questions, records used, prepared changes
+     that wait for a yes, history, ratings. Checked: SQL, Deno, app and `test_server` tests, and
+     `journey.js` on the local Supabase with the sample assistant. **Not tested: an answer from
+     the real AI**, because there is no key.
+   - Next: 6e admin.
 
 2. Phase 2, for reference:
    - Migration 1: accounts, workspaces, roles, trial, onboarding, goals, profile, history.

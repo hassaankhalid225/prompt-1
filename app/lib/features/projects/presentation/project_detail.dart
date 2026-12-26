@@ -92,6 +92,11 @@ class ProjectDetail extends ConsumerWidget {
       back: Routes.projects,
       actions: [
         TapishIconButton(
+          icon: TapishIcons.assistant,
+          label: s.astAsk,
+          onPressed: () => context.go(Routes.askAbout('project', p.id)),
+        ),
+        TapishIconButton(
           icon: TapishIcons.edit,
           label: s.changeProjectTitle,
           onPressed: () => context.go(Routes.editProject(p.id)),

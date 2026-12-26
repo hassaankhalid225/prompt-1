@@ -48,7 +48,7 @@ class LeadChanges {
 
   Future<void> bringBack(String id) => edit(id, {'deleted_at': null});
 
-  Future<void> addNote(String body, {String? lead, String? client}) =>
+  Future<String> addNote(String body, {String? lead, String? client}) =>
       _device.change(
         (store) => store.insertRecord(_device.workspaceId, SyncTable.notes, {
           'lead_id': ?lead,

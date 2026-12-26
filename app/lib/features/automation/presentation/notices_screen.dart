@@ -228,6 +228,12 @@ class MoreScreen extends StatelessWidget {
             Routes.analytics,
           ),
           (
+            s.assistant,
+            s.assistantLine,
+            TapishIcons.assistant,
+            Routes.assistant,
+          ),
+          (
             s.automations,
             s.automationsLine,
             TapishIcons.automations,

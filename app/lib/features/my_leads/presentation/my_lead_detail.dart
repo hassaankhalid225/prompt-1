@@ -203,6 +203,11 @@ class MyLeadDetail extends ConsumerWidget {
                   ),
                 const Spacer(),
                 TapishIconButton(
+                  icon: TapishIcons.assistant,
+                  label: s.astAsk,
+                  onPressed: () => context.go(Routes.askAbout('lead', lead.id)),
+                ),
+                TapishIconButton(
                   icon: TapishIcons.edit,
                   label: s.editLead,
                   onPressed: () => context.go(Routes.editLead(lead.id)),

@@ -5922,4 +5922,397 @@ class LongStrings extends StringsEn {
   String get reportsFailedText => lengthen(super.reportsFailedText);
   @override
   String get costDelete => lengthen(super.costDelete);
+  @override
+  String get colWhat => lengthen(super.colWhat);
+  @override
+  String get colTimes => lengthen(super.colTimes);
+  @override
+  String get filterMore => lengthen(super.filterMore);
+  @override
+  String get assistant => lengthen(super.assistant);
+  @override
+  String get changeChat => lengthen(super.changeChat);
+  @override
+  String get assistantLine => lengthen(super.assistantLine);
+  @override
+  String get astAsk => lengthen(super.astAsk);
+  @override
+  String astUsed(String records) => lengthen(super.astUsed(records));
+  @override
+  String astLeads(int n) => lengthen(super.astLeads(n));
+  @override
+  String astClients(int n) => lengthen(super.astClients(n));
+  @override
+  String astPapers(int n) => lengthen(super.astPapers(n));
+  @override
+  String astTasks(int n) => lengthen(super.astTasks(n));
+  @override
+  String astProjects(int n) => lengthen(super.astProjects(n));
+  @override
+  String astReports(int n) => lengthen(super.astReports(n));
+  @override
+  String astEntries(int n) => lengthen(super.astEntries(n));
+  @override
+  String get astReportsName => lengthen(super.astReportsName);
+  @override
+  String get astUsedTitle => lengthen(super.astUsedTitle);
+  @override
+  String get astDeleted => lengthen(super.astDeleted);
+  @override
+  String get astGone => lengthen(super.astGone);
+  @override
+  String get astLookLeads => lengthen(super.astLookLeads);
+  @override
+  String get astLookClients => lengthen(super.astLookClients);
+  @override
+  String get astLookPapers => lengthen(super.astLookPapers);
+  @override
+  String get astLookInvoices => lengthen(super.astLookInvoices);
+  @override
+  String get astLookTasks => lengthen(super.astLookTasks);
+  @override
+  String get astLookProjects => lengthen(super.astLookProjects);
+  @override
+  String get astLookNumbers => lengthen(super.astLookNumbers);
+  @override
+  String get astLookActivity => lengthen(super.astLookActivity);
+  @override
+  String get astLookRecord => lengthen(super.astLookRecord);
+  @override
+  String get astAskLead => lengthen(super.astAskLead);
+  @override
+  String get astAskClient => lengthen(super.astAskClient);
+  @override
+  String get astAskPaper => lengthen(super.astAskPaper);
+  @override
+  String get astAskProject => lengthen(super.astAskProject);
+  @override
+  String get astAskWhy => lengthen(super.astAskWhy);
+  @override
+  String get astAskFollow => lengthen(super.astAskFollow);
+  @override
+  String get astAskSources => lengthen(super.astAskSources);
+  @override
+  String get astAskReminder => lengthen(super.astAskReminder);
+  @override
+  String get astAskHot => lengthen(super.astAskHot);
+  @override
+  String get astAskOwed => lengthen(super.astAskOwed);
+  @override
+  String get astAskDone => lengthen(super.astAskDone);
+  @override
+  String get astTimedOut => lengthen(super.astTimedOut);
+  @override
+  String get astLost => lengthen(super.astLost);
+  @override
+  String get astRefused => lengthen(super.astRefused);
+  @override
+  String get astCancelled => lengthen(super.astCancelled);
+  @override
+  String get astBusy => lengthen(super.astBusy);
+  @override
+  String get astTooFast => lengthen(super.astTooFast);
+  @override
+  String get astFull => lengthen(super.astFull);
+  @override
+  String get astNoAccess => lengthen(super.astNoAccess);
+  @override
+  String get astShorten => lengthen(super.astShorten);
+  @override
+  String get astNeedsAi => lengthen(super.astNeedsAi);
+  @override
+  String get astUnavailable => lengthen(super.astUnavailable);
+  @override
+  String astLimitFree(String most, String day) =>
+      lengthen(super.astLimitFree(most, day));
+  @override
+  String astLimitPro(String most, String day) =>
+      lengthen(super.astLimitPro(most, day));
+  @override
+  String astLimitTeam(String most, String day) =>
+      lengthen(super.astLimitTeam(most, day));
+  @override
+  String astLimitMember(String most, String day) =>
+      lengthen(super.astLimitMember(most, day));
+  @override
+  String get astSeePlans => lengthen(super.astSeePlans);
+  @override
+  String get astNew => lengthen(super.astNew);
+  @override
+  String get astAboutWord => lengthen(super.astAboutWord);
+  @override
+  String get astEmpty => lengthen(super.astEmpty);
+  @override
+  String get astSampleName => lengthen(super.astSampleName);
+  @override
+  String get astSampleLine => lengthen(super.astSampleLine);
+  @override
+  String get astSampleAnswer => lengthen(super.astSampleAnswer);
+  @override
+  String get astAnswer => lengthen(super.astAnswer);
+  @override
+  String get astMistakes => lengthen(super.astMistakes);
+  @override
+  String astLeft(String left, String most) =>
+      lengthen(super.astLeft(left, most));
+  @override
+  String get astOffline => lengthen(super.astOffline);
+  @override
+  String astAboutRecord(String title) => lengthen(super.astAboutRecord(title));
+  @override
+  String astAboutRemove(String title) => lengthen(super.astAboutRemove(title));
+  @override
+  String get astMessage => lengthen(super.astMessage);
+  @override
+  String get astHint => lengthen(super.astHint);
+  @override
+  String astTooLong(String length, String most) =>
+      lengthen(super.astTooLong(length, most));
+  @override
+  String get astStop => lengthen(super.astStop);
+  @override
+  String get astStopped => lengthen(super.astStopped);
+  @override
+  String get astCopy => lengthen(super.astCopy);
+  @override
+  String get astThinking => lengthen(super.astThinking);
+  @override
+  String get astWriting => lengthen(super.astWriting);
+  @override
+  String get astChecking => lengthen(super.astChecking);
+  @override
+  String astSeconds(String what, String seconds) =>
+      lengthen(super.astSeconds(what, seconds));
+  @override
+  String get astSlow => lengthen(super.astSlow);
+  @override
+  String get astSaving => lengthen(super.astSaving);
+  @override
+  String get astAbout => lengthen(super.astAbout);
+  @override
+  String get astCanLook => lengthen(super.astCanLook);
+  @override
+  String get astCanLookText => lengthen(super.astCanLookText);
+  @override
+  String get astCanPrepare => lengthen(super.astCanPrepare);
+  @override
+  String get astCanPrepareText => lengthen(super.astCanPrepareText);
+  @override
+  String get astNever => lengthen(super.astNever);
+  @override
+  String get astNeverText => lengthen(super.astNeverText);
+  @override
+  String get astSent => lengthen(super.astSent);
+  @override
+  String get astSentText => lengthen(super.astSentText);
+  @override
+  String get astMonth => lengthen(super.astMonth);
+  @override
+  String astMonthText(String most) => lengthen(super.astMonthText(most));
+  @override
+  String get astWrong => lengthen(super.astWrong);
+  @override
+  String get astWrongText => lengthen(super.astWrongText);
+  @override
+  String get cardTask => lengthen(super.cardTask);
+  @override
+  String get cardEditTask => lengthen(super.cardEditTask);
+  @override
+  String get cardNote => lengthen(super.cardNote);
+  @override
+  String cardStage(String stage) => lengthen(super.cardStage(stage));
+  @override
+  String cardSnooze(String day) => lengthen(super.cardSnooze(day));
+  @override
+  String get cardEmail => lengthen(super.cardEmail);
+  @override
+  String get cardCopy => lengthen(super.cardCopy);
+  @override
+  String get cardProposal => lengthen(super.cardProposal);
+  @override
+  String get cardInvoice => lengthen(super.cardInvoice);
+  @override
+  String get cardSequence => lengthen(super.cardSequence);
+  @override
+  String get cardAutomation => lengthen(super.cardAutomation);
+  @override
+  String get cardTaskDo => lengthen(super.cardTaskDo);
+  @override
+  String get cardEditTaskDo => lengthen(super.cardEditTaskDo);
+  @override
+  String get cardNoteDo => lengthen(super.cardNoteDo);
+  @override
+  String get cardStageDo => lengthen(super.cardStageDo);
+  @override
+  String get cardSnoozeDo => lengthen(super.cardSnoozeDo);
+  @override
+  String get cardEmailDo => lengthen(super.cardEmailDo);
+  @override
+  String get cardCopyDo => lengthen(super.cardCopyDo);
+  @override
+  String get cardProposalDo => lengthen(super.cardProposalDo);
+  @override
+  String get cardInvoiceDo => lengthen(super.cardInvoiceDo);
+  @override
+  String get cardSequenceDo => lengthen(super.cardSequenceDo);
+  @override
+  String get cardAutomationDo => lengthen(super.cardAutomationDo);
+  @override
+  String get cardEmailDone => lengthen(super.cardEmailDone);
+  @override
+  String get cardProposalDone => lengthen(super.cardProposalDone);
+  @override
+  String get cardInvoiceDone => lengthen(super.cardInvoiceDone);
+  @override
+  String get cardSequenceDone => lengthen(super.cardSequenceDone);
+  @override
+  String get cardAutomationDone => lengthen(super.cardAutomationDone);
+  @override
+  String get cardChanged => lengthen(super.cardChanged);
+  @override
+  String get cardNothing => lengthen(super.cardNothing);
+  @override
+  String get cardYes => lengthen(super.cardYes);
+  @override
+  String get cardNo => lengthen(super.cardNo);
+  @override
+  String get cardTaskField => lengthen(super.cardTaskField);
+  @override
+  String get cardDoneField => lengthen(super.cardDoneField);
+  @override
+  String get cardNoteField => lengthen(super.cardNoteField);
+  @override
+  String get cardStageField => lengthen(super.cardStageField);
+  @override
+  String get cardBack => lengthen(super.cardBack);
+  @override
+  String get cardSubjectField => lengthen(super.cardSubjectField);
+  @override
+  String get cardText => lengthen(super.cardText);
+  @override
+  String get cardPoints => lengthen(super.cardPoints);
+  @override
+  String cardPointsHelp(int n) => lengthen(super.cardPointsHelp(n));
+  @override
+  String cardLine(String qty, String price) =>
+      lengthen(super.cardLine(qty, price));
+  @override
+  String get cardSequenceField => lengthen(super.cardSequenceField);
+  @override
+  String get cardOnlyIf => lengthen(super.cardOnlyIf);
+  @override
+  String get cardAlways => lengthen(super.cardAlways);
+  @override
+  String get cardThen => lengthen(super.cardThen);
+  @override
+  String cardFromTo(String before, String after) =>
+      lengthen(super.cardFromTo(before, after));
+  @override
+  String alsoRuns(String name) => lengthen(super.alsoRuns(name));
+  @override
+  String get alsoEmail => lengthen(super.alsoEmail);
+  @override
+  String get alsoCopy => lengthen(super.alsoCopy);
+  @override
+  String get alsoProposal => lengthen(super.alsoProposal);
+  @override
+  String get alsoInvoice => lengthen(super.alsoInvoice);
+  @override
+  String get alsoSequence => lengthen(super.alsoSequence);
+  @override
+  String get alsoAutomation => lengthen(super.alsoAutomation);
+  @override
+  String get alsoAutomationSafe => lengthen(super.alsoAutomationSafe);
+  @override
+  String get cardEdited => lengthen(super.cardEdited);
+  @override
+  String cardLinks(String links) => lengthen(super.cardLinks(links));
+  @override
+  String cardLinksOut(int n) => lengthen(super.cardLinksOut(n));
+  @override
+  String cardReadFrom(String source) => lengthen(super.cardReadFrom(source));
+  @override
+  String get cardFailed => lengthen(super.cardFailed);
+  @override
+  String get cardNotAllowed => lengthen(super.cardNotAllowed);
+  @override
+  String get cardOffline => lengthen(super.cardOffline);
+  @override
+  String get cardEdit => lengthen(super.cardEdit);
+  @override
+  String get cardExpired => lengthen(super.cardExpired);
+  @override
+  String get cardCancelled => lengthen(super.cardCancelled);
+  @override
+  String get cardOutdated => lengthen(super.cardOutdated);
+  @override
+  String get cardEditTitle => lengthen(super.cardEditTitle);
+  @override
+  String get cardBackToIt => lengthen(super.cardBackToIt);
+  @override
+  String get cardUse => lengthen(super.cardUse);
+  @override
+  String get cardMissing => lengthen(super.cardMissing);
+  @override
+  String get cardFuture => lengthen(super.cardFuture);
+  @override
+  String get cardsWaiting => lengthen(super.cardsWaiting);
+  @override
+  String get rateGood => lengthen(super.rateGood);
+  @override
+  String get rateBad => lengthen(super.rateBad);
+  @override
+  String get rateThanks => lengthen(super.rateThanks);
+  @override
+  String get rateTitle => lengthen(super.rateTitle);
+  @override
+  String get rateFacts => lengthen(super.rateFacts);
+  @override
+  String get rateRecords => lengthen(super.rateRecords);
+  @override
+  String get rateMisunderstood => lengthen(super.rateMisunderstood);
+  @override
+  String get rateLong => lengthen(super.rateLong);
+  @override
+  String get rateUntrue => lengthen(super.rateUntrue);
+  @override
+  String get rateUnasked => lengthen(super.rateUnasked);
+  @override
+  String get rateOther => lengthen(super.rateOther);
+  @override
+  String get rateMore => lengthen(super.rateMore);
+  @override
+  String get rateShare => lengthen(super.rateShare);
+  @override
+  String get rateShareText => lengthen(super.rateShareText);
+  @override
+  String get chatsTitle => lengthen(super.chatsTitle);
+  @override
+  String get chatsBack => lengthen(super.chatsBack);
+  @override
+  String get chatsNone => lengthen(super.chatsNone);
+  @override
+  String get chatsFind => lengthen(super.chatsFind);
+  @override
+  String get chatsNoMatch => lengthen(super.chatsNoMatch);
+  @override
+  String get chatsMore => lengthen(super.chatsMore);
+  @override
+  String get chatsClear => lengthen(super.chatsClear);
+  @override
+  String get chatsClearTitle => lengthen(super.chatsClearTitle);
+  @override
+  String chatsClearText(int n) => lengthen(super.chatsClearText(n));
+  @override
+  String get chatsClearAll => lengthen(super.chatsClearAll);
+  @override
+  String get chatDeleted => lengthen(super.chatDeleted);
+  @override
+  String chatLine(String when, int n) => lengthen(super.chatLine(when, n));
+  @override
+  String chatRename(String title) => lengthen(super.chatRename(title));
+  @override
+  String chatDelete(String title) => lengthen(super.chatDelete(title));
+  @override
+  String get chatRenameTitle => lengthen(super.chatRenameTitle);
 }

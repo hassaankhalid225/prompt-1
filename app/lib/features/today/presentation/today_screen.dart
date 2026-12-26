@@ -7,7 +7,10 @@ import 'package:tapish/core/design/components/controls.dart';
 import 'package:tapish/core/design/components/status.dart';
 import 'package:tapish/core/design/components/surfaces.dart';
 import 'package:tapish/core/design/theme.dart';
+import 'package:tapish/core/format/formats.dart';
 import 'package:tapish/core/router/router.dart';
+import 'package:tapish/features/assistant/data/chats.dart';
+import 'package:tapish/features/assistant/presentation/assistant_words.dart';
 import 'package:tapish/features/automation/data/automation.dart';
 import 'package:tapish/features/automation/domain/automation.dart';
 import 'package:tapish/features/crm/data/crm.dart';
@@ -125,6 +128,7 @@ class TodayScreen extends ConsumerWidget {
       for (final c in ref.watch(clientsProvider).value ?? const <Client>[])
         c.id: c.name,
     };
+    final cards = ref.watch(waitingCardsProvider);
     final toSign = [
       for (final p in ref.watch(papersProvider).value ?? const <Paper>[])
         if (p.status == PaperStatus.signed) p,
@@ -136,7 +140,8 @@ class TodayScreen extends ConsumerWidget {
     final work = <Widget>[
       _Group(
         title: s.approvals,
-        count: approvals.length + questions.length + toSign.length,
+        count:
+            approvals.length + questions.length + toSign.length + cards.length,
         rows: [
           for (final p in toSign)
             MenuRow(
@@ -175,6 +180,13 @@ class TodayScreen extends ConsumerWidget {
               icon: TapishIcons.mail,
               detail: m.sequenceName,
               onPressed: () => showApproval(context, m),
+            ),
+          for (final card in cards)
+            MenuRow(
+              label: cardTitle(s, Formats.of(context), card),
+              icon: TapishIcons.assistant,
+              detail: s.cardsWaiting,
+              onPressed: () => context.go(Routes.chat(card.chatId)),
             ),
         ],
       ),
@@ -246,6 +258,7 @@ class TodayScreen extends ConsumerWidget {
         approvals.length +
         questions.length +
         toSign.length +
+        cards.length +
         late.length +
         overdue.length +
         today.length;

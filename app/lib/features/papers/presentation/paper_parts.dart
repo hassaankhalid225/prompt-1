@@ -172,7 +172,7 @@ class PaperView extends StatelessWidget {
       color: _ink,
       height: 1.4,
       fontSize: 14,
-      fontWeight: FontWeight.w700,
+      fontVariations: [FontVariation('wght', 600)],
     );
     String money(int minor) => f.money(Money(minor, currency));
     String day(Object? value) => f.day(DateTime.parse('$value'));

@@ -11,6 +11,9 @@ import 'package:tapish/core/server/supabase_rows.dart';
 import 'package:tapish/core/sync/data/memory_sync.dart';
 import 'package:tapish/core/sync/data/supabase_sync.dart';
 import 'package:tapish/core/sync/domain/sync_server.dart';
+import 'package:tapish/features/assistant/data/chats.dart';
+import 'package:tapish/features/assistant/data/supabase_assistant.dart';
+import 'package:tapish/features/assistant/domain/assistant_server.dart';
 import 'package:tapish/features/auth/data/sample_auth.dart';
 import 'package:tapish/features/auth/data/supabase_auth.dart';
 import 'package:tapish/features/auth/domain/auth_service.dart';
@@ -71,6 +74,7 @@ Future<
     PapersServer,
     BillingServer,
     TeamServer,
+    AssistantServer?,
   )?
 >
 _connect() async {
@@ -88,6 +92,7 @@ _connect() async {
       SupabasePapers(client, url: _url),
       SupabaseBilling(client),
       SupabaseTeam(client),
+      SupabaseAssistant(client),
     );
   }
   if (!_sample) return null;
@@ -106,6 +111,7 @@ _connect() async {
     MemoryPapers(backend, rows, mail),
     MemoryBilling(backend, rows),
     MemoryTeam(backend, rows, () => auth.account?.email),
+    null,
   );
 }
 
@@ -147,6 +153,7 @@ Future<void> main() async {
         papersServerProvider.overrideWithValue(server?.$8),
         billingServerProvider.overrideWithValue(server?.$9),
         teamServerProvider.overrideWithValue(server?.$10),
+        assistantServerProvider.overrideWithValue(server?.$11),
       ],
     ),
   );

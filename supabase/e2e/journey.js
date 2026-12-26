@@ -92,5 +92,17 @@ walk(async ({ page, client, workspace, site, sql, open, click, fill, same, shot,
   await click('Save', 2500);
   await shot('invoice-paid');
   same(paper('invoice', "status || ' ' || paid_minor"), 'paid 200000', 'the invoice is paid');
+
+  // The local server has no AI key, so the sample assistant answers; what it says is stored
+  // and synced as any answer is.
+  await open('/assistant');
+  await page.getByRole('textbox').last().click();
+  await page.waitForTimeout(500);
+  await page.keyboard.type('Remind me to thank Sara tomorrow');
+  await click('Send', 4000);
+  await shot('assistant');
+  await click('Create task', 2500);
+  same(sql(`select title from tasks where workspace_id = '${workspace}' and title like 'Thank%'`), 'Thank Sara', 'a task from the assistant is made after the yes');
+  same(sql(`select (select count(*) from chat_messages where workspace_id = '${workspace}') || ' ' || (select state from chat_cards where workspace_id = '${workspace}')`), '2 done', 'the conversation is stored');
   console.log('the whole way works');
 });

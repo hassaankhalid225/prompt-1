@@ -6,6 +6,8 @@ import 'package:tapish/core/design/components/unsaved.dart';
 import 'package:tapish/core/design/theme.dart';
 import 'package:tapish/features/analytics/domain/view.dart';
 import 'package:tapish/features/analytics/presentation/analytics_screen.dart';
+import 'package:tapish/features/assistant/presentation/assistant_screen.dart';
+import 'package:tapish/features/assistant/presentation/chats_screen.dart';
 import 'package:tapish/features/auth/domain/auth_rules.dart';
 import 'package:tapish/features/auth/presentation/auth_controller.dart';
 import 'package:tapish/features/auth/presentation/code_screen.dart';
@@ -176,6 +178,13 @@ abstract final class Routes {
   static String meetingType(String id) => '/settings/booking/types/$id';
   static const analytics = '/analytics';
   static const analyticsCosts = '/analytics/costs';
+  static const assistant = '/assistant';
+  static const chats = '/assistant/history';
+  static String chat(String id) => '$assistant/chat/$id';
+
+  /// Opens the assistant with a record to ask about.
+  static String askAbout(String kind, String id) =>
+      _with(assistant, {'about': kind, 'id': id});
   static const automations = '/automations';
   static const newAutomation = '/automations/new';
   static const activity = '/automations/activity';
@@ -230,6 +239,10 @@ abstract final class Routes {
       path == more ||
       path == calendar ||
       path.startsWith('$calendar/') ||
+      path == analytics ||
+      path.startsWith('$analytics/') ||
+      path == assistant ||
+      path.startsWith('$assistant/') ||
       path == automations ||
       path.startsWith('$automations/') ||
       path == settings ||
@@ -596,6 +609,26 @@ final routerProvider = Provider<GoRouter>((ref) {
                 '${Routes.analytics}/:report',
                 (state) => AnalyticsScreen(
                   ReportView.of(state.pathParameters['report'], state.uri),
+                ),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              _plain(
+                Routes.assistant,
+                (state) => AssistantScreen(
+                  key: ValueKey('${state.uri}'),
+                  aboutKind: state.uri.queryParameters['about'],
+                  aboutId: state.uri.queryParameters['id'],
+                ),
+              ),
+              _plain(Routes.chats, (_) => const ChatsScreen()),
+              _plain(
+                Routes.chat(':id'),
+                (state) => AssistantScreen(
+                  key: ValueKey(state.uri.path),
+                  chatId: state.pathParameters['id'],
                 ),
               ),
             ],

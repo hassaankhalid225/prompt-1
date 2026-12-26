@@ -8,6 +8,8 @@ import 'package:tapish/core/server/memory_rows.dart';
 import 'package:tapish/core/sync/data/memory_database.dart';
 import 'package:tapish/core/sync/data/memory_sync.dart';
 import 'package:tapish/core/sync/domain/sync_server.dart';
+import 'package:tapish/features/assistant/data/chats.dart';
+import 'package:tapish/features/assistant/domain/assistant_server.dart';
 import 'package:tapish/features/auth/data/sample_auth.dart';
 import 'package:tapish/features/auth/domain/auth_service.dart';
 import 'package:tapish/features/auth/presentation/auth_controller.dart';
@@ -24,6 +26,7 @@ import 'package:tapish/features/papers/data/memory_papers.dart';
 import 'package:tapish/features/papers/data/papers.dart';
 import 'package:tapish/features/studio/data/memory_ai.dart';
 import 'package:tapish/features/studio/data/my_studio.dart';
+import 'package:tapish/features/studio/domain/ai_server.dart';
 import 'package:tapish/features/sync/presentation/device.dart';
 import 'package:tapish/features/team/data/memory_team.dart';
 import 'package:tapish/features/team/data/my_team.dart';
@@ -223,7 +226,11 @@ class DemoServer {
   }
 
   /// What the demo puts in the place of the real services.
-  List<Override> overrides(SharedPreferences preferences) => [
+  List<Override> overrides(
+    SharedPreferences preferences, {
+    AssistantServer? assistant,
+    AiServer? ai,
+  }) => [
     demoProvider.overrideWithValue(true),
     preferencesProvider.overrideWithValue(DemoPreferences(preferences)),
     // Its server is in the app, so it is always within reach.
@@ -244,7 +251,10 @@ class DemoServer {
     teamServerProvider.overrideWithValue(
       MemoryTeam(backend, rows, () => auth.account?.email),
     ),
-    aiServerProvider.overrideWithValue(MemoryAi(backend, rows, checks: true)),
+    assistantServerProvider.overrideWithValue(assistant),
+    aiServerProvider.overrideWithValue(
+      ai ?? MemoryAi(backend, rows, checks: true),
+    ),
     openDatabaseProvider.overrideWithValue((_) => memoryDatabase()),
   ];
 }

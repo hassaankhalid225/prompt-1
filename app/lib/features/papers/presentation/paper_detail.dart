@@ -354,6 +354,11 @@ class _PaperDetailState extends ConsumerState<PaperDetail> {
       back: Routes.papers(p.kind),
       actions: [
         TapishIconButton(
+          icon: TapishIcons.assistant,
+          label: s.astAsk,
+          onPressed: () => context.go(Routes.askAbout('paper', p.id)),
+        ),
+        TapishIconButton(
           icon: TapishIcons.more,
           label: s.moreFor(paperName(s, p)),
           onPressed: ready ? () => _more(p) : null,

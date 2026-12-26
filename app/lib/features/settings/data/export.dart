@@ -48,6 +48,9 @@ class Export {
     'payments': 'workspace_id',
     'time_entries': 'workspace_id',
     'costs': 'workspace_id',
+    'chats': 'workspace_id',
+    'chat_messages': 'workspace_id',
+    'chat_cards': 'workspace_id',
     'change_history': 'workspace_id',
   };
 
@@ -60,6 +63,7 @@ class Export {
     'automations', 'approvals', 'activity', 'notices',
     'busy_times', 'bookings', 'projects', 'schedules', 'papers',
     'paper_events', 'payments', 'time_entries', 'costs',
+    'chats', 'chat_messages', 'chat_cards',
   };
   static const _asCsv = {
     'leads',

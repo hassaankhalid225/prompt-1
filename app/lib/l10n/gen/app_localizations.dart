@@ -14028,7 +14028,7 @@ abstract class Strings {
   /// **'AI proposal drafts'**
   String get planDrafts;
 
-  /// Meter
+  /// A meter in the AI settings.
   ///
   /// In en, this message translates to:
   /// **'Assistant messages'**
@@ -17369,6 +17369,1140 @@ abstract class Strings {
   /// In en, this message translates to:
   /// **'Add another'**
   String get filterMore;
+
+  /// Name of the assistant and its place.
+  ///
+  /// In en, this message translates to:
+  /// **'Assistant'**
+  String get assistant;
+
+  /// Sync details: what a waiting change is about.
+  ///
+  /// In en, this message translates to:
+  /// **'Assistant conversation'**
+  String get changeChat;
+
+  /// What the assistant is, in the list of places.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about your work and get changes prepared'**
+  String get assistantLine;
+
+  /// Opens the assistant about this record.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the assistant'**
+  String get astAsk;
+
+  /// Under an answer; the records are counted, for example 3 leads, 1 invoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Used: {records}'**
+  String astUsed(String records);
+
+  /// Counted records of an answer.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 lead} other{{n} leads}}'**
+  String astLeads(int n);
+
+  /// Counted records of an answer.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 client} other{{n} clients}}'**
+  String astClients(int n);
+
+  /// Counted records of an answer.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 document} other{{n} documents}}'**
+  String astPapers(int n);
+
+  /// Counted records of an answer.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 task} other{{n} tasks}}'**
+  String astTasks(int n);
+
+  /// Counted records of an answer.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 project} other{{n} projects}}'**
+  String astProjects(int n);
+
+  /// Counted records of an answer.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 report} other{{n} reports}}'**
+  String astReports(int n);
+
+  /// Counted records of other kinds of an answer.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 entry} other{{n} entries}}'**
+  String astEntries(int n);
+
+  /// Group of records an answer used.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports'**
+  String get astReportsName;
+
+  /// Title of the list of records an answer used.
+  ///
+  /// In en, this message translates to:
+  /// **'Records used'**
+  String get astUsedTitle;
+
+  /// A record an answer used that was deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Not here any more'**
+  String get astDeleted;
+
+  /// After pressing a record of an answer.
+  ///
+  /// In en, this message translates to:
+  /// **'This record is not here any more.'**
+  String get astGone;
+
+  /// What the assistant does now.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking at your leads…'**
+  String get astLookLeads;
+
+  /// What the assistant does now.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking at your clients…'**
+  String get astLookClients;
+
+  /// What the assistant does now.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking documents…'**
+  String get astLookPapers;
+
+  /// What the assistant does now.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking invoices…'**
+  String get astLookInvoices;
+
+  /// What the assistant does now.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking tasks…'**
+  String get astLookTasks;
+
+  /// What the assistant does now.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking projects…'**
+  String get astLookProjects;
+
+  /// What the assistant does now.
+  ///
+  /// In en, this message translates to:
+  /// **'Working out the numbers…'**
+  String get astLookNumbers;
+
+  /// What the assistant does now.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking at what Tapish did…'**
+  String get astLookActivity;
+
+  /// What the assistant does now.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the record…'**
+  String get astLookRecord;
+
+  /// A question the app suggests.
+  ///
+  /// In en, this message translates to:
+  /// **'Summarise this lead'**
+  String get astAskLead;
+
+  /// A question the app suggests.
+  ///
+  /// In en, this message translates to:
+  /// **'Summarise this client'**
+  String get astAskClient;
+
+  /// A question the app suggests.
+  ///
+  /// In en, this message translates to:
+  /// **'Summarise this document'**
+  String get astAskPaper;
+
+  /// A question the app suggests.
+  ///
+  /// In en, this message translates to:
+  /// **'Summarise this project'**
+  String get astAskProject;
+
+  /// A question the app suggests about something Tapish did.
+  ///
+  /// In en, this message translates to:
+  /// **'Why did this happen?'**
+  String get astAskWhy;
+
+  /// A question the app suggests.
+  ///
+  /// In en, this message translates to:
+  /// **'What should I follow up today?'**
+  String get astAskFollow;
+
+  /// A question the app suggests.
+  ///
+  /// In en, this message translates to:
+  /// **'Which sources win most?'**
+  String get astAskSources;
+
+  /// A question the app suggests.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft a reminder for the oldest unpaid invoice'**
+  String get astAskReminder;
+
+  /// A question the app suggests.
+  ///
+  /// In en, this message translates to:
+  /// **'Which new leads are hot?'**
+  String get astAskHot;
+
+  /// A question the app suggests.
+  ///
+  /// In en, this message translates to:
+  /// **'How much am I owed, and by whom?'**
+  String get astAskOwed;
+
+  /// A question the app suggests.
+  ///
+  /// In en, this message translates to:
+  /// **'What did Tapish do for me this week?'**
+  String get astAskDone;
+
+  /// Why there is no answer.
+  ///
+  /// In en, this message translates to:
+  /// **'That took too long, so I stopped. Nothing was changed.'**
+  String get astTimedOut;
+
+  /// Why there is no answer.
+  ///
+  /// In en, this message translates to:
+  /// **'The answer didn’t arrive. Nothing was changed.'**
+  String get astLost;
+
+  /// Why there is no answer.
+  ///
+  /// In en, this message translates to:
+  /// **'I can’t help with that one. Nothing was changed, and it didn’t count toward your monthly messages.'**
+  String get astRefused;
+
+  /// Why there is no answer.
+  ///
+  /// In en, this message translates to:
+  /// **'You stopped this one. Nothing was changed.'**
+  String get astCancelled;
+
+  /// Why there is no answer.
+  ///
+  /// In en, this message translates to:
+  /// **'This conversation is busy on another device. Try again in a moment.'**
+  String get astBusy;
+
+  /// Why there is no answer.
+  ///
+  /// In en, this message translates to:
+  /// **'That was a lot in a short time. Try again in a minute.'**
+  String get astTooFast;
+
+  /// A conversation with 40 messages.
+  ///
+  /// In en, this message translates to:
+  /// **'This conversation is getting long. Start a new one to keep answers accurate.'**
+  String get astFull;
+
+  /// Why there is no answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Your role in this workspace can’t use the assistant.'**
+  String get astNoAccess;
+
+  /// Why there is no answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Shorten your message to 2,000 characters.'**
+  String get astShorten;
+
+  /// When AI help is off.
+  ///
+  /// In en, this message translates to:
+  /// **'The assistant uses AI on our server. Turn on AI help to use it.'**
+  String get astNeedsAi;
+
+  /// Why there is no answer.
+  ///
+  /// In en, this message translates to:
+  /// **'The assistant isn’t available right now. Nothing was changed. Your message is kept.'**
+  String get astUnavailable;
+
+  /// Monthly limit on the Free plan.
+  ///
+  /// In en, this message translates to:
+  /// **'You’ve used all {most} assistant messages for this month. They reset on {day}. Pro includes 80 a month. Everything else in Tapish keeps working.'**
+  String astLimitFree(String most, String day);
+
+  /// Monthly limit on the Pro plan.
+  ///
+  /// In en, this message translates to:
+  /// **'You’ve used all {most} assistant messages for this month. They reset on {day}. Team includes 300 a month. Everything else in Tapish keeps working.'**
+  String astLimitPro(String most, String day);
+
+  /// Monthly limit on the Team plan, for the owner and admins.
+  ///
+  /// In en, this message translates to:
+  /// **'Your team has used all {most} assistant messages for this month. They reset on {day}. Everything else in Tapish keeps working.'**
+  String astLimitTeam(String most, String day);
+
+  /// Monthly limit on the Team plan, for members.
+  ///
+  /// In en, this message translates to:
+  /// **'Your team has used all {most} assistant messages for this month. They reset on {day}. Ask a workspace owner or admin if you need more.'**
+  String astLimitMember(String most, String day);
+
+  /// Opens the plans.
+  ///
+  /// In en, this message translates to:
+  /// **'See plans'**
+  String get astSeePlans;
+
+  /// Starts a new conversation.
+  ///
+  /// In en, this message translates to:
+  /// **'New conversation'**
+  String get astNew;
+
+  /// Opens what the assistant can do.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get astAboutWord;
+
+  /// An empty conversation.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask me about your work. I look things up in this workspace and can prepare changes for you to approve.'**
+  String get astEmpty;
+
+  /// Name of the assistant when it works without an AI.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample assistant'**
+  String get astSampleName;
+
+  /// Under the input of the sample assistant.
+  ///
+  /// In en, this message translates to:
+  /// **'This assistant works without an AI, from fixed rules, so it understands only a few questions. It asks before it changes or sends anything.'**
+  String get astSampleLine;
+
+  /// Mark on an answer that was made without an AI.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample answer'**
+  String get astSampleAnswer;
+
+  /// Mark on an answer of the assistant.
+  ///
+  /// In en, this message translates to:
+  /// **'Written by AI'**
+  String get astAnswer;
+
+  /// Under the input.
+  ///
+  /// In en, this message translates to:
+  /// **'The assistant can make mistakes. It asks before it changes or sends anything.'**
+  String get astMistakes;
+
+  /// Under the input when few are left.
+  ///
+  /// In en, this message translates to:
+  /// **'{left} of {most} messages left this month.'**
+  String astLeft(String left, String most);
+
+  /// Under the input.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re offline. The assistant needs a connection. You can still read earlier conversations.'**
+  String get astOffline;
+
+  /// The record a question is about.
+  ///
+  /// In en, this message translates to:
+  /// **'About: {title}'**
+  String astAboutRecord(String title);
+
+  /// Read aloud: takes the record away from the question.
+  ///
+  /// In en, this message translates to:
+  /// **'Don’t ask about {title}'**
+  String astAboutRemove(String title);
+
+  /// Name of the input.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get astMessage;
+
+  /// Hint in the input.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about your leads, clients or money'**
+  String get astHint;
+
+  /// Under the input when the text is too long.
+  ///
+  /// In en, this message translates to:
+  /// **'{length} / {most}. Shorten your message.'**
+  String astTooLong(String length, String most);
+
+  /// Stops an answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get astStop;
+
+  /// Under an answer the person stopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped before it finished.'**
+  String get astStopped;
+
+  /// Copies an answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get astCopy;
+
+  /// What the assistant does now.
+  ///
+  /// In en, this message translates to:
+  /// **'Thinking…'**
+  String get astThinking;
+
+  /// What the assistant does now.
+  ///
+  /// In en, this message translates to:
+  /// **'Writing…'**
+  String get astWriting;
+
+  /// What the app does now.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection lost. Checking for the finished answer…'**
+  String get astChecking;
+
+  /// What the assistant does now and for how many seconds, for example Thinking… 12 s.
+  ///
+  /// In en, this message translates to:
+  /// **'{what} {seconds} s'**
+  String astSeconds(String what, String seconds);
+
+  /// After 30 seconds without news.
+  ///
+  /// In en, this message translates to:
+  /// **'Still working. This one is taking longer than usual.'**
+  String get astSlow;
+
+  /// A prepared change is being made.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving…'**
+  String get astSaving;
+
+  /// Title.
+  ///
+  /// In en, this message translates to:
+  /// **'About the assistant'**
+  String get astAbout;
+
+  /// Heading in About the assistant.
+  ///
+  /// In en, this message translates to:
+  /// **'What it can look up'**
+  String get astCanLook;
+
+  /// About the assistant.
+  ///
+  /// In en, this message translates to:
+  /// **'Your leads, clients, documents, invoices, tasks and projects, the numbers in Analytics, and what Tapish did by itself.'**
+  String get astCanLookText;
+
+  /// Heading in About the assistant.
+  ///
+  /// In en, this message translates to:
+  /// **'What it can prepare'**
+  String get astCanPrepare;
+
+  /// About the assistant.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks, notes, a new stage, a snooze, an email or invoice draft, points for a proposal, the start of a sequence, and an automation that starts off. Each one waits until you confirm it.'**
+  String get astCanPrepareText;
+
+  /// Heading in About the assistant.
+  ///
+  /// In en, this message translates to:
+  /// **'What it never does'**
+  String get astNever;
+
+  /// About the assistant.
+  ///
+  /// In en, this message translates to:
+  /// **'It doesn’t send, approve, delete or sign anything. It doesn’t record payments, turn automations on, change settings, plans or people, act on a marketplace, or use the internet.'**
+  String get astNeverText;
+
+  /// Heading in About the assistant.
+  ///
+  /// In en, this message translates to:
+  /// **'What is sent to the AI provider'**
+  String get astSent;
+
+  /// About the assistant.
+  ///
+  /// In en, this message translates to:
+  /// **'Your message, earlier messages of the conversation, your profile, and the results of what it looks up. Email addresses, phone numbers and street addresses of your clients are left out. Leads marked “no AI” are never sent.'**
+  String get astSentText;
+
+  /// Heading in About the assistant.
+  ///
+  /// In en, this message translates to:
+  /// **'How much each month'**
+  String get astMonth;
+
+  /// About the assistant.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan includes {most} messages a month. Refused and failed answers don’t count.'**
+  String astMonthText(String most);
+
+  /// Heading in About the assistant.
+  ///
+  /// In en, this message translates to:
+  /// **'It can be wrong'**
+  String get astWrong;
+
+  /// About the assistant.
+  ///
+  /// In en, this message translates to:
+  /// **'Check important facts by opening the records it used.'**
+  String get astWrongText;
+
+  /// Title of a prepared change.
+  ///
+  /// In en, this message translates to:
+  /// **'Create task'**
+  String get cardTask;
+
+  /// Title of a prepared change.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit task'**
+  String get cardEditTask;
+
+  /// Title of a prepared change.
+  ///
+  /// In en, this message translates to:
+  /// **'Add note'**
+  String get cardNote;
+
+  /// Title of a prepared change.
+  ///
+  /// In en, this message translates to:
+  /// **'Move lead to {stage}'**
+  String cardStage(String stage);
+
+  /// Title of a prepared change.
+  ///
+  /// In en, this message translates to:
+  /// **'Snooze lead until {day}'**
+  String cardSnooze(String day);
+
+  /// Title of a prepared change.
+  ///
+  /// In en, this message translates to:
+  /// **'Email draft'**
+  String get cardEmail;
+
+  /// Title of a prepared text for a marketplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Message to copy'**
+  String get cardCopy;
+
+  /// Title of a prepared change.
+  ///
+  /// In en, this message translates to:
+  /// **'Points for a proposal'**
+  String get cardProposal;
+
+  /// Title of a prepared change.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice draft'**
+  String get cardInvoice;
+
+  /// Title of a prepared change.
+  ///
+  /// In en, this message translates to:
+  /// **'Start sequence'**
+  String get cardSequence;
+
+  /// Title of a prepared change.
+  ///
+  /// In en, this message translates to:
+  /// **'Proposed automation'**
+  String get cardAutomation;
+
+  /// Button of a prepared change.
+  ///
+  /// In en, this message translates to:
+  /// **'Create task'**
+  String get cardTaskDo;
+
+  /// Button of a prepared change.
+  ///
+  /// In en, this message translates to:
+  /// **'Change task'**
+  String get cardEditTaskDo;
+
+  /// Button of a prepared change.
+  ///
+  /// In en, this message translates to:
+  /// **'Add note'**
+  String get cardNoteDo;
+
+  /// Button of a prepared change.
+  ///
+  /// In en, this message translates to:
+  /// **'Move lead'**
+  String get cardStageDo;
+
+  /// Button of a prepared change.
+  ///
+  /// In en, this message translates to:
+  /// **'Snooze lead'**
+  String get cardSnoozeDo;
+
+  /// Button of a prepared change.
+  ///
+  /// In en, this message translates to:
+  /// **'Open email draft'**
+  String get cardEmailDo;
+
+  /// Button of a prepared text.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy text'**
+  String get cardCopyDo;
+
+  /// Button of a prepared change.
+  ///
+  /// In en, this message translates to:
+  /// **'Add and open studio'**
+  String get cardProposalDo;
+
+  /// Button of a prepared change.
+  ///
+  /// In en, this message translates to:
+  /// **'Create draft'**
+  String get cardInvoiceDo;
+
+  /// Button of a prepared change; it opens the start screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Start sequence…'**
+  String get cardSequenceDo;
+
+  /// Button of a prepared change.
+  ///
+  /// In en, this message translates to:
+  /// **'Create automation (off)'**
+  String get cardAutomationDo;
+
+  /// What came of a prepared change.
+  ///
+  /// In en, this message translates to:
+  /// **'Opened in email. Not sent yet.'**
+  String get cardEmailDone;
+
+  /// What came of a prepared change.
+  ///
+  /// In en, this message translates to:
+  /// **'Points added. The proposal is written when you ask for it in the studio.'**
+  String get cardProposalDone;
+
+  /// What came of a prepared change.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft created. Not sent.'**
+  String get cardInvoiceDone;
+
+  /// What came of a prepared change.
+  ///
+  /// In en, this message translates to:
+  /// **'Opened. It starts when you finish the start screen.'**
+  String get cardSequenceDone;
+
+  /// What came of a prepared change.
+  ///
+  /// In en, this message translates to:
+  /// **'Automation created. It is off.'**
+  String get cardAutomationDone;
+
+  /// What came of a prepared change.
+  ///
+  /// In en, this message translates to:
+  /// **'Done.'**
+  String get cardChanged;
+
+  /// An empty value before or after a change.
+  ///
+  /// In en, this message translates to:
+  /// **'nothing'**
+  String get cardNothing;
+
+  /// Value of a field.
+  ///
+  /// In en, this message translates to:
+  /// **'yes'**
+  String get cardYes;
+
+  /// Value of a field.
+  ///
+  /// In en, this message translates to:
+  /// **'no'**
+  String get cardNo;
+
+  /// Field of a prepared change.
+  ///
+  /// In en, this message translates to:
+  /// **'Task'**
+  String get cardTaskField;
+
+  /// Field of a prepared change.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get cardDoneField;
+
+  /// Field of a prepared change.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get cardNoteField;
+
+  /// Field of a prepared change.
+  ///
+  /// In en, this message translates to:
+  /// **'Stage'**
+  String get cardStageField;
+
+  /// Field of a prepared change: the day a snoozed lead returns.
+  ///
+  /// In en, this message translates to:
+  /// **'Comes back on'**
+  String get cardBack;
+
+  /// Field of a prepared change.
+  ///
+  /// In en, this message translates to:
+  /// **'Subject'**
+  String get cardSubjectField;
+
+  /// Field of a prepared change.
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get cardText;
+
+  /// Field of a prepared change.
+  ///
+  /// In en, this message translates to:
+  /// **'Points to make'**
+  String get cardPoints;
+
+  /// Help under the points.
+  ///
+  /// In en, this message translates to:
+  /// **'One on each line, at most {n}.'**
+  String cardPointsHelp(int n);
+
+  /// One line of an invoice: how many and the price of one.
+  ///
+  /// In en, this message translates to:
+  /// **'{qty} × {price}'**
+  String cardLine(String qty, String price);
+
+  /// Field of a prepared change.
+  ///
+  /// In en, this message translates to:
+  /// **'Sequence'**
+  String get cardSequenceField;
+
+  /// Conditions of a proposed automation.
+  ///
+  /// In en, this message translates to:
+  /// **'Only if'**
+  String get cardOnlyIf;
+
+  /// A proposed automation without conditions.
+  ///
+  /// In en, this message translates to:
+  /// **'Always'**
+  String get cardAlways;
+
+  /// Steps of a proposed automation.
+  ///
+  /// In en, this message translates to:
+  /// **'Then'**
+  String get cardThen;
+
+  /// A value before and after a change.
+  ///
+  /// In en, this message translates to:
+  /// **'{before} → {after}'**
+  String cardFromTo(String before, String after);
+
+  /// An effect that is known before.
+  ///
+  /// In en, this message translates to:
+  /// **'The automation “{name}” runs after this change.'**
+  String alsoRuns(String name);
+
+  /// An effect that is known before.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is sent now. You will review the email on the normal email screen.'**
+  String get alsoEmail;
+
+  /// A reminder for marketplace leads.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste it on the marketplace yourself. Keep messages and payment there.'**
+  String get alsoCopy;
+
+  /// An effect that is known before.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is written now. You ask for the proposal in the studio, and it counts as one AI draft there.'**
+  String get alsoProposal;
+
+  /// An effect that is known before.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is sent now. You will review the invoice and send it yourself.'**
+  String get alsoInvoice;
+
+  /// An effect that is known before.
+  ///
+  /// In en, this message translates to:
+  /// **'The first email is not sent until you have reviewed it.'**
+  String get alsoSequence;
+
+  /// An effect that is known before.
+  ///
+  /// In en, this message translates to:
+  /// **'This automation starts off. Nothing runs until you turn it on.'**
+  String get alsoAutomation;
+
+  /// An effect that is known before.
+  ///
+  /// In en, this message translates to:
+  /// **'Marketplace leads are skipped by steps that email the client.'**
+  String get alsoAutomationSafe;
+
+  /// Mark on a prepared change.
+  ///
+  /// In en, this message translates to:
+  /// **'Edited by you'**
+  String get cardEdited;
+
+  /// Every web address in a drafted text.
+  ///
+  /// In en, this message translates to:
+  /// **'Links in this draft:\n{links}'**
+  String cardLinks(String links);
+
+  /// Links that were removed.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 link from the text I read was left out.} other{{n} links from the text I read were left out.}}'**
+  String cardLinksOut(int n);
+
+  /// A prepared change after reading outside text.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepared after reading text from {source}. Check it.'**
+  String cardReadFrom(String source);
+
+  /// A prepared change could not be made.
+  ///
+  /// In en, this message translates to:
+  /// **'That didn’t work. Nothing was changed.'**
+  String get cardFailed;
+
+  /// A prepared change this role can’t make.
+  ///
+  /// In en, this message translates to:
+  /// **'Only an owner or admin can build automations.'**
+  String get cardNotAllowed;
+
+  /// A prepared change without a connection.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re offline. Confirm when you’re back online.'**
+  String get cardOffline;
+
+  /// Opens a prepared change to edit it.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get cardEdit;
+
+  /// A prepared change that is too old.
+  ///
+  /// In en, this message translates to:
+  /// **'This suggestion is more than a day old. Ask again to get a fresh one.'**
+  String get cardExpired;
+
+  /// A prepared change that was cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled. Nothing was changed.'**
+  String get cardCancelled;
+
+  /// A prepared change that no longer fits.
+  ///
+  /// In en, this message translates to:
+  /// **'This changed after I suggested it. Ask again for an up-to-date suggestion.'**
+  String get cardOutdated;
+
+  /// Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit this suggestion'**
+  String get cardEditTitle;
+
+  /// Leaves without a change.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get cardBackToIt;
+
+  /// Takes over the edited values; the change still needs a yes.
+  ///
+  /// In en, this message translates to:
+  /// **'Use these changes'**
+  String get cardUse;
+
+  /// An empty field.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill this in.'**
+  String get cardMissing;
+
+  /// A date that is over.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a date in the future.'**
+  String get cardFuture;
+
+  /// Group in Today.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes proposed by the assistant'**
+  String get cardsWaiting;
+
+  /// Rates an answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get rateGood;
+
+  /// Rates an answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Not good'**
+  String get rateBad;
+
+  /// After rating an answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks.'**
+  String get rateThanks;
+
+  /// Title.
+  ///
+  /// In en, this message translates to:
+  /// **'What was wrong?'**
+  String get rateTitle;
+
+  /// Reason for a bad rating.
+  ///
+  /// In en, this message translates to:
+  /// **'The facts are wrong'**
+  String get rateFacts;
+
+  /// Reason for a bad rating.
+  ///
+  /// In en, this message translates to:
+  /// **'It used the wrong records'**
+  String get rateRecords;
+
+  /// Reason for a bad rating.
+  ///
+  /// In en, this message translates to:
+  /// **'It didn’t understand me'**
+  String get rateMisunderstood;
+
+  /// Reason for a bad rating.
+  ///
+  /// In en, this message translates to:
+  /// **'Too long or hard to follow'**
+  String get rateLong;
+
+  /// Reason for a bad rating.
+  ///
+  /// In en, this message translates to:
+  /// **'It said something about me or my work that isn’t true'**
+  String get rateUntrue;
+
+  /// Reason for a bad rating.
+  ///
+  /// In en, this message translates to:
+  /// **'It suggested a change I didn’t ask for'**
+  String get rateUnasked;
+
+  /// Reason for a bad rating.
+  ///
+  /// In en, this message translates to:
+  /// **'Something else'**
+  String get rateOther;
+
+  /// Field.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us more (optional)'**
+  String get rateMore;
+
+  /// Checkbox, off at first.
+  ///
+  /// In en, this message translates to:
+  /// **'Share this question and answer with Tapish support so a person can look at it'**
+  String get rateShare;
+
+  /// Under the checkbox.
+  ///
+  /// In en, this message translates to:
+  /// **'If you leave this off, we only see that the answer was rated down and why. We don’t see the text.'**
+  String get rateShareText;
+
+  /// Title of the history of the assistant.
+  ///
+  /// In en, this message translates to:
+  /// **'Conversations'**
+  String get chatsTitle;
+
+  /// The way back.
+  ///
+  /// In en, this message translates to:
+  /// **'Assistant'**
+  String get chatsBack;
+
+  /// Empty history.
+  ///
+  /// In en, this message translates to:
+  /// **'No conversations yet. Ask your first question.'**
+  String get chatsNone;
+
+  /// Search field.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a conversation'**
+  String get chatsFind;
+
+  /// Nothing found.
+  ///
+  /// In en, this message translates to:
+  /// **'No conversation has this in its title.'**
+  String get chatsNoMatch;
+
+  /// Shows more conversations.
+  ///
+  /// In en, this message translates to:
+  /// **'Show more'**
+  String get chatsMore;
+
+  /// Deletes all conversations.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear history'**
+  String get chatsClear;
+
+  /// Question.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all your assistant conversations?'**
+  String get chatsClearTitle;
+
+  /// What clearing does.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{This removes 1 conversation for you on every device.} other{This removes {n} conversations for you on every device.}} It can’t be undone. Records the assistant helped you create are not affected.'**
+  String chatsClearText(int n);
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all'**
+  String get chatsClearAll;
+
+  /// After deleting.
+  ///
+  /// In en, this message translates to:
+  /// **'Conversation deleted.'**
+  String get chatDeleted;
+
+  /// When a conversation was used last and how long it is.
+  ///
+  /// In en, this message translates to:
+  /// **'{when}, {n, plural, =1{1 message} other{{n} messages}}'**
+  String chatLine(String when, int n);
+
+  /// Read aloud.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename {title}'**
+  String chatRename(String title);
+
+  /// Read aloud.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {title}'**
+  String chatDelete(String title);
+
+  /// Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename conversation'**
+  String get chatRenameTitle;
 }
 
 class _StringsDelegate extends LocalizationsDelegate<Strings> {
