@@ -13,8 +13,8 @@ Read this file and `CLAUDE.md` at the start of every session, then continue from
 | 2 | Auth, workspaces, onboarding, database, offline sync | Done; gate passed 2026-12-26 |
 | 3 | Lead capture, inbox, scoring, proposal studio | Done; gate passed 2026-12-26 |
 | 4 | CRM, follow-ups, automation, calendar, email | Done; gate passed 2026-12-26 |
-| 5 | Contracts, projects, invoices, client portal | In progress |
-| 6 | Subscriptions, teams, analytics, assistant, admin | Not started |
+| 5 | Contracts, projects, invoices, client portal | Done; gate passed 2026-12-26 |
+| 6 | Subscriptions, teams, analytics, assistant, admin | In progress |
 | 7 | Remaining integrations, accessibility, performance, security | Not started |
 | 8 | Landing page, store assets, deployment, handover | Not started |
 
@@ -86,13 +86,19 @@ Not tested: a real email (no Resend key or domain), the Cloudflare worker that t
 these screens in a browser against a Supabase project (the public pages were), a hosted
 Supabase project, iOS, a real phone, a screen reader on the public pages.
 
-1. Phase 5. Gate: "Full journey from lead to paid invoice works". Modules:
-   `docs/prd/03_proposals_contracts.md` and `docs/prd/05_projects_time_invoices_portal.md`.
-   - 5a Business details, items with prices, proposals as documents, contracts, the client's
-     page, signing with a record.
-   - 5b Projects, tasks, time.
-   - 5c Invoices, payments, reminders, PDF.
-   - 5d Client portal.
+Phase 5 gate: `supabase/e2e/journey.js` walked in a browser on a local Supabase, with the app for
+the freelancer and the public pages for the client: new account, lead, proposal, the client
+accepts, contract, the client signs, project, invoice, payment recorded, lead won. The same way
+runs without a browser in `app/test_server/journey_test.dart`. 306 app tests, 17 tests against the
+real database functions, 634 checks in SQL (`supabase/tests/run.sh`), the
+tests of the three server functions and of `packages/paper` pass; `sequence.ts` passes; web and
+Android (debug) build. Not tested: a real email, card payments (we take none ourselves; the user
+adds a payment link), invoices in the law of any country, the contract texts by a lawyer, a hosted
+Supabase project, iOS, a real phone, a screen reader on the public pages. The journey script is run
+by hand, not by CI.
+
+1. Phase 6. Gate: "Paid access works on web and mobile in test mode". Modules: `docs/prd/`
+   01 (plans, teams) and 06 (analytics, assistant, admin).
 
 2. Phase 2, for reference:
    - Migration 1: accounts, workspaces, roles, trial, onboarding, goals, profile, history.

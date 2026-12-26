@@ -158,3 +158,18 @@ One line per decision, newest at the bottom. Format: date, decision, reason.
 | 152 | 2026-12-26 | The small time zone data is used with a generated list of links for the names it leaves out (`tool/generate_zone_links.dart`) | The complete data is 1.9 MB; the small one lacks names such as Europe/Amsterdam |
 | 153 | 2026-12-26 | The week view has 24 hours on every day, also when clocks change; the calendar shows only the next step of a follow-up; the task of a booking is shown as the booking | Simple to read; the later steps may never happen |
 | 154 | 2026-12-26 | "Mine" and "Everyone" in the calendar wait for teams (Phase 6) | Nobody can invite a teammate yet |
+| 155 | 2026-12-26 | Proposals, contracts and invoices are one table, "papers", with their contents as checked JSON | They share numbers, sending, the client's page, history and PDF |
+| 156 | 2026-12-26 | A document gets its number when it is first sent, and what was sent does not change; it is taken back or replaced | Invoice numbers must have no gaps, and a client must find what they agreed to |
+| 157 | 2026-12-26 | Amounts are worked out by the package `paper` in the app and by SQL on the server, with one list of cases for both. The PDF is made by the same package, compiled to JavaScript for the server function | One sum everywhere; two ways to add drift apart without a shared test |
+| 158 | 2026-12-26 | The client's pages are light pages without Flutter and without an account; the private link is the key | A stranger opens them on any phone in a second |
+| 159 | 2026-12-26 | Files of signed contracts are stored in the database with their hash | Small, few, and under the same access rules |
+| 160 | 2026-12-26 | An accepted proposal prepares a contract, a signed contract makes the project and prepares the first invoice. Nothing prepared is sent without the person | The routine work by itself, inside the limits of decision 40 |
+| 161 | 2026-12-26 | A deposit is one line of its own invoice with taxes included | Simple to read. Tax rules for deposits differ by country; the user checks theirs |
+| 162 | 2026-12-26 | In the app we sign by typing the name; the client may type or draw | A drawn signature on a desktop adds nothing to the record |
+| 163 | 2026-12-26 | The usual contract texts are a start, not legal advice, and the app says so. A prepared contract opens its text before it can be sent | Nobody sends a contract unread |
+| 164 | 2026-12-26 | Money joins the bar of the phone; Documents and Projects are under More there and in the side bar on wide windows | Money is looked at daily; five places fit a phone |
+| 165 | 2026-12-26 | In the demo the person can play the client | Nobody else is there to accept, sign or pay |
+| 166 | 2026-12-26 | A client who answers a document counts as someone who has written to us | They have; the next email to them is no first email to a stranger |
+| 167 | 2026-12-26 | A sync is one request (`pull_all`), and a device writes only what is new | Asking for 25 tables one by one took five seconds |
+| 168 | 2026-12-26 | Left out of Phase 5 and not visible: credit notes, payment plans with more than a deposit, attachments and project files, own clause library, codes for the portal, testimonial requests, card payments on our page | Each needs more than it gives a person who works alone; a payment link of the user's own provider covers cards |
+| 169 | 2026-12-26 | Two people who change one draft document or project at the same time get no notice; the later change to a field stays | Teams come in Phase 6; the notice for leads stays as it is |

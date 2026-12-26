@@ -121,6 +121,13 @@ Run from `/app` (setup of a fresh machine: `tool/cloud_setup.sh`). Details: `app
 - The mail function is `supabase/functions/mail` (same Deno commands). `deno run -A
   supabase/e2e/sequence.ts` proves a sequence from start to reply on the running local Supabase.
 - Public pages without Flutter: `app/web/book.html`, `stop.html` and `app/web/public/`.
+- `packages/paper` works out amounts, draws documents and makes PDFs, for the app and the server.
+  After a change: `dart test` there, then `packages/paper/tool/build_server.sh` (it writes
+  `supabase/functions/papers/built`; CI fails when that is out of date). SQL has the same sums and
+  is tested with the same cases (`packages/paper/test/amount_cases.json`).
+- The client's pages for documents and the portal: `app/web/paper.html`, `app/web/public/paper.js`.
+- `node supabase/e2e/journey.js` walks from a new account to a paid invoice in a browser on the
+  local Supabase (how to start it is at the top of the file).
 - `ai_evals/`: the evaluation set of drafting and reading. Its README says how to run it with a key.
 
 Rules in the code, checked by tests:

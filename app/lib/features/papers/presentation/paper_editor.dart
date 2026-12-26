@@ -507,13 +507,6 @@ class _EditorState extends ConsumerState<_Editor> {
           kind: ButtonKind.secondary,
           onPressed: _saving ? null : _save,
         ),
-        if (!wide)
-          TapishButton(
-            label: _preview ? s.backToWriting : s.previewWord,
-            icon: _preview ? TapishIcons.edit : TapishIcons.eye,
-            kind: ButtonKind.ghost,
-            onPressed: () => setState(() => _preview = !_preview),
-          ),
       ],
     );
     return UnsavedForm(
@@ -529,6 +522,14 @@ class _EditorState extends ConsumerState<_Editor> {
               : Routes.paperOf(_kind, _paper.id),
           main: [if (_preview && !wide) view else form],
           bottom: buttons,
+          actions: [
+            if (!wide)
+              TapishIconButton(
+                icon: _preview ? TapishIcons.edit : TapishIcons.eye,
+                label: _preview ? s.backToWriting : s.previewWord,
+                onPressed: () => setState(() => _preview = !_preview),
+              ),
+          ],
           side: wide ? view : null,
         ),
       ),
