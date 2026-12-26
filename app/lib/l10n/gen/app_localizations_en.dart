@@ -6975,4 +6975,1431 @@ class StringsEn extends Strings {
 
   @override
   String get moreBooking => 'Let people book a call with you';
+
+  @override
+  String clockRuns(String name) {
+    return 'The clock runs: $name';
+  }
+
+  @override
+  String get stopClock => 'Stop the clock';
+
+  @override
+  String get startClock => 'Start the clock';
+
+  @override
+  String get workWord => 'Work';
+
+  @override
+  String sinceTime(String time) {
+    return 'since $time';
+  }
+
+  @override
+  String get notBillable => 'not for an invoice';
+
+  @override
+  String onInvoice(String number) {
+    return 'on $number';
+  }
+
+  @override
+  String get hoursWrong => 'Write hours and minutes like 1:30, or 1.5.';
+
+  @override
+  String get timeLocked => 'This time is on an invoice';
+
+  @override
+  String get timeLockedText =>
+      'Time that is on an invoice can\'t be changed. Delete the draft invoice, or cancel the sent one, and the time is free again.';
+
+  @override
+  String get addTimeEntry => 'Add time';
+
+  @override
+  String get changeTimeEntry => 'Change time';
+
+  @override
+  String get takeOff => 'Remove';
+
+  @override
+  String get timeRemoved => 'Time removed.';
+
+  @override
+  String get projectWord => 'Project';
+
+  @override
+  String get noProject => 'No project';
+
+  @override
+  String get workDone => 'What you did';
+
+  @override
+  String get dayWord => 'Day';
+
+  @override
+  String get startedAtLabel => 'Started at';
+
+  @override
+  String get hoursLabel => 'Hours';
+
+  @override
+  String get hoursHelp => 'For example 1:30 or 1.5';
+
+  @override
+  String get billableLabel => 'Put it on an invoice';
+
+  @override
+  String get projectGone => 'This project is not here any more.';
+
+  @override
+  String get projectNoName => 'Give the project a name.';
+
+  @override
+  String get priceWrong => 'Write an amount like 1200 or 1200.50.';
+
+  @override
+  String get endsTooEarly => 'The end is before the start.';
+
+  @override
+  String get newProject => 'New project';
+
+  @override
+  String get projectNameLabel => 'Name of the project';
+
+  @override
+  String get noClientChoice => 'No client';
+
+  @override
+  String get projectStatus => 'State';
+
+  @override
+  String get projectStarts => 'Starts on';
+
+  @override
+  String get projectEnds => 'Should be done by';
+
+  @override
+  String projectBudget(String currency) {
+    return 'Budget in $currency';
+  }
+
+  @override
+  String pricePerHour(String currency) {
+    return 'Price per hour in $currency';
+  }
+
+  @override
+  String get projectHourlyHelp => 'Used when you put time on an invoice.';
+
+  @override
+  String get projectShared => 'Show the milestones to the client';
+
+  @override
+  String get milestoneNoName => 'Give the milestone a name.';
+
+  @override
+  String get addMilestone => 'Add a milestone';
+
+  @override
+  String get changeMilestone => 'Change milestone';
+
+  @override
+  String get itemName => 'What it is';
+
+  @override
+  String priceIn(String currency) {
+    return 'Price in $currency';
+  }
+
+  @override
+  String get paperDraft => 'Draft';
+
+  @override
+  String get projectsPlace => 'Projects';
+
+  @override
+  String get workingOn => 'What are you working on?';
+
+  @override
+  String get notOnInvoice => 'Not on an invoice yet';
+
+  @override
+  String hoursOf(String time) {
+    return '$time h';
+  }
+
+  @override
+  String get timeNone => 'No time yet.';
+
+  @override
+  String get yesterday => 'Yesterday';
+
+  @override
+  String get timePlace => 'Time';
+
+  @override
+  String get projectActive => 'Active';
+
+  @override
+  String get projectOnHold => 'On hold';
+
+  @override
+  String get projectDone => 'Done';
+
+  @override
+  String get projectCancelled => 'Cancelled';
+
+  @override
+  String get projectsNone => 'No projects yet';
+
+  @override
+  String get projectsNoneText =>
+      'A project is made by itself when a contract is signed. You can also start one here.';
+
+  @override
+  String showOver(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Show $n that are over',
+      one: 'Show 1 that is over',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String endsOnDay(String day) {
+    return 'due $day';
+  }
+
+  @override
+  String projectLate(String day) {
+    return 'Was due $day';
+  }
+
+  @override
+  String get projectClosed => 'Project closed.';
+
+  @override
+  String get changeProjectTitle => 'Change project';
+
+  @override
+  String startedOnDay(String day) {
+    return 'started $day';
+  }
+
+  @override
+  String get budgetWord => 'Budget';
+
+  @override
+  String get invoicedWord => 'Invoiced';
+
+  @override
+  String get paperPaid => 'Paid';
+
+  @override
+  String newPaperOf(String kind) {
+    return 'New $kind';
+  }
+
+  @override
+  String get closeProject => 'Close project';
+
+  @override
+  String get milestonesTitle => 'Milestones';
+
+  @override
+  String get milestonesNone =>
+      'No milestones yet. They are parts of the work with their own price or date.';
+
+  @override
+  String hoursWorked(String time) {
+    return '$time h worked';
+  }
+
+  @override
+  String hoursOpen(String time) {
+    return '$time h not on an invoice yet';
+  }
+
+  @override
+  String get documentsPlace => 'Documents';
+
+  @override
+  String doneOnDay(String day) {
+    return 'done $day';
+  }
+
+  @override
+  String dueOn(String day) {
+    return 'due $day';
+  }
+
+  @override
+  String get invoiceThis => 'Make an invoice';
+
+  @override
+  String doneDocumentMade(String title) {
+    return 'Prepared a draft: $title';
+  }
+
+  @override
+  String doneDocumentSent(String title, String name) {
+    return 'Sent $title to $name';
+  }
+
+  @override
+  String get kindDocument => 'A client opens, answers or signs a document';
+
+  @override
+  String get kindPaid => 'An invoice is paid';
+
+  @override
+  String get moreDocuments => 'Proposals and contracts, with signing';
+
+  @override
+  String get moreProjects => 'Work in progress, milestones and time';
+
+  @override
+  String get moneyPlace => 'Money';
+
+  @override
+  String get paperSettings => 'Documents and invoices';
+
+  @override
+  String get paperSettingsLine =>
+      'Payment details, numbers, taxes and reminders';
+
+  @override
+  String changePaper(String title) {
+    return 'Document: $title';
+  }
+
+  @override
+  String changeProject(String title) {
+    return 'Project: $title';
+  }
+
+  @override
+  String changeSchedule(String title) {
+    return 'Recurring invoice: $title';
+  }
+
+  @override
+  String get changePayment => 'A payment';
+
+  @override
+  String get changeTime => 'Worked time';
+
+  @override
+  String questionPaper(String kind, String name) {
+    return 'Check and send the $kind: $name';
+  }
+
+  @override
+  String get latePapers => 'Unpaid and overdue';
+
+  @override
+  String mailProposalSubject(String title) {
+    return 'Proposal: $title';
+  }
+
+  @override
+  String mailProposalBody(String first, String link, String me) {
+    return 'Hi $first,\n\nThank you for telling me about your project. The proposal is here:\n$link\n\nYou can accept it on that page or ask me a question there.\n\nBest regards,\n$me';
+  }
+
+  @override
+  String mailContractSubject(String title) {
+    return 'Contract: $title';
+  }
+
+  @override
+  String mailContractBody(String first, String link, String me) {
+    return 'Hi $first,\n\nHere is the contract for our work:\n$link\n\nPlease read it and sign it on that page. You get a signed copy when both of us have signed.\n\nBest regards,\n$me';
+  }
+
+  @override
+  String get sendOffline =>
+      'This needs a connection. Try again when you are online.';
+
+  @override
+  String paperGoing(String number, String email) {
+    return '$number is on its way to $email.';
+  }
+
+  @override
+  String paperLinkReady(String number) {
+    return '$number is ready. Copy its link and share it.';
+  }
+
+  @override
+  String get invoiceMailStopped =>
+      'The email was stopped. The invoice keeps its number, so send it again or cancel it.';
+
+  @override
+  String get notReadyTitle => 'Not ready to send';
+
+  @override
+  String sendPaperTitle(String kind) {
+    return 'Send the $kind';
+  }
+
+  @override
+  String sendPaperText(String name, String amount) {
+    return 'To $name, for $amount.';
+  }
+
+  @override
+  String get makeLink => 'Make the link';
+
+  @override
+  String get byEmail => 'By email';
+
+  @override
+  String get byLink => 'Only a link';
+
+  @override
+  String get byLinkText =>
+      'Nothing is emailed. You get a link to share where you talk with the client.';
+
+  @override
+  String get signCodeNote =>
+      'The client signs with a code that is sent to this address.';
+
+  @override
+  String get paperWordsHelp =>
+      'The words in double braces are filled in when it is sent. Keep the link.';
+
+  @override
+  String get signNow => 'Sign it now with my name';
+
+  @override
+  String get signatureLabel => 'Your full name, as your signature';
+
+  @override
+  String get remindLabel => 'Remind the client by itself until it is paid';
+
+  @override
+  String signTitle(String number) {
+    return 'Sign $number';
+  }
+
+  @override
+  String get signText =>
+      'The client has signed. Your signature completes the contract, and both of you get a copy.';
+
+  @override
+  String get signIt => 'Sign';
+
+  @override
+  String get schedulesNone => 'No recurring invoices yet';
+
+  @override
+  String get schedulesNoneText =>
+      'For work that is billed again and again, such as a monthly retainer. The invoice is made on its day.';
+
+  @override
+  String get newSchedule => 'New recurring invoice';
+
+  @override
+  String get scheduleStopped => 'Stopped';
+
+  @override
+  String nextOn(String day) {
+    return 'next $day';
+  }
+
+  @override
+  String get scheduleOff => 'off';
+
+  @override
+  String get sentByItself => 'sent by itself';
+
+  @override
+  String get madeAsDraft => 'made as a draft';
+
+  @override
+  String get paperGone => 'This is not here any more.';
+
+  @override
+  String get sendNoClient => 'Choose a client first.';
+
+  @override
+  String get scheduleNoName => 'Give it a name.';
+
+  @override
+  String get sendNoItems => 'Add at least one line.';
+
+  @override
+  String get scheduleNoEmail => 'Choose who gets it by email.';
+
+  @override
+  String get sendNoPay =>
+      'Say how the client can pay: add payment details in the settings, or choose that none are shown.';
+
+  @override
+  String get deleteScheduleTitle => 'Delete this recurring invoice?';
+
+  @override
+  String get deleteScheduleText => 'Invoices it already made stay.';
+
+  @override
+  String get deleteSchedule => 'Delete';
+
+  @override
+  String get scheduleStoppedText =>
+      'It reached its last day. Set a later one to go on.';
+
+  @override
+  String get scheduleDemo =>
+      'In the demo nothing is made on its day. With an account it is.';
+
+  @override
+  String get checkThese => 'Please check';
+
+  @override
+  String get scheduleName => 'Title on the invoice';
+
+  @override
+  String get howOften => 'How often';
+
+  @override
+  String get nextInvoiceOn => 'Next invoice on';
+
+  @override
+  String thenOn(String day) {
+    return 'The one after that: $day';
+  }
+
+  @override
+  String get lastDay => 'Last day (optional)';
+
+  @override
+  String get payWithin => 'Payment';
+
+  @override
+  String get payAtOnce => 'Due at once';
+
+  @override
+  String get whatHappens => 'On the day';
+
+  @override
+  String get autoDraft => 'Make a draft that I check and send';
+
+  @override
+  String get autoSend => 'Send it by itself';
+
+  @override
+  String get autoSendText =>
+      'The same lines, texts and payment details go out each time, without asking you again.';
+
+  @override
+  String get scheduleIsOn => 'Turned on';
+
+  @override
+  String get makeCopy => 'Make a copy';
+
+  @override
+  String get takeBack => 'Take back to change';
+
+  @override
+  String get makeVoid => 'Cancel it';
+
+  @override
+  String get linkTurnOff => 'Turn the link off';
+
+  @override
+  String get linkTurnOn => 'Turn the link on';
+
+  @override
+  String get linkMakeNew => 'New link';
+
+  @override
+  String get deleteDraft => 'Delete draft';
+
+  @override
+  String get copyMade => 'A copy was made.';
+
+  @override
+  String get takeBackTitle => 'Take it back?';
+
+  @override
+  String get takeBackText =>
+      'The client can\'t open it until you send it again.';
+
+  @override
+  String makeVoidTitle(String number) {
+    return 'Cancel $number?';
+  }
+
+  @override
+  String get makeVoidText =>
+      'It keeps its number and the client sees that it is cancelled. This can\'t be undone.';
+
+  @override
+  String get linkNewTitle => 'Make a new link?';
+
+  @override
+  String get linkNewText => 'The old link stops working at once.';
+
+  @override
+  String get draftDeleted => 'Draft deleted.';
+
+  @override
+  String stillOpen(String amount) {
+    return '$amount still open';
+  }
+
+  @override
+  String yourTurnTitle(String name) {
+    return '$name has signed. Now it is your turn.';
+  }
+
+  @override
+  String get yourTurnText => 'The contract is complete when you sign too.';
+
+  @override
+  String get linkIsOff => 'The link is off. The client can\'t open this now.';
+
+  @override
+  String get contractDone =>
+      'Both have signed. The signed copy has the record of who signed and when.';
+
+  @override
+  String get recordPayment => 'Record a payment';
+
+  @override
+  String get downloadPdf => 'Save as PDF';
+
+  @override
+  String get playedAccept =>
+      'Accepted. A contract draft and an invoice were prepared for you.';
+
+  @override
+  String get belongsTogether => 'Belongs together';
+
+  @override
+  String get paymentsTitle => 'Payments';
+
+  @override
+  String get payKindPayment => 'Payment';
+
+  @override
+  String get payKindRefund => 'Refund';
+
+  @override
+  String get payKindWriteOff => 'Written off';
+
+  @override
+  String removePayment(String amount) {
+    return 'Remove $amount';
+  }
+
+  @override
+  String get paymentRemoved => 'Payment removed.';
+
+  @override
+  String get previewWord => 'What the client sees';
+
+  @override
+  String get playTitle => 'Try it: be the client';
+
+  @override
+  String get playText =>
+      'In the demo nobody else answers, so you can do what your client would do on their page.';
+
+  @override
+  String get playOpen => 'Open it';
+
+  @override
+  String get playAccept => 'Accept';
+
+  @override
+  String get playSign => 'Sign';
+
+  @override
+  String get playPaid => 'Say it is paid';
+
+  @override
+  String get playAsk => 'Ask a question';
+
+  @override
+  String get playDecline => 'Decline';
+
+  @override
+  String get paperFrom => 'From';
+
+  @override
+  String get paperBillTo => 'Bill to';
+
+  @override
+  String get paperFor => 'For';
+
+  @override
+  String paperIssued(String day) {
+    return 'Issued $day';
+  }
+
+  @override
+  String validUntil(String day) {
+    return 'Valid until $day';
+  }
+
+  @override
+  String signBy(String day) {
+    return 'Sign by $day';
+  }
+
+  @override
+  String paperReference(String text) {
+    return 'Reference: $text';
+  }
+
+  @override
+  String get scopeTitle => 'Scope';
+
+  @override
+  String get priceTitle => 'Price';
+
+  @override
+  String lessCut(String amount) {
+    return 'less $amount';
+  }
+
+  @override
+  String get optionalWord => 'optional';
+
+  @override
+  String get subtotalWord => 'Subtotal';
+
+  @override
+  String get discountWord => 'Discount';
+
+  @override
+  String get totalWord => 'Total';
+
+  @override
+  String depositPaid(String number) {
+    return 'Paid with $number';
+  }
+
+  @override
+  String get amountDue => 'To pay';
+
+  @override
+  String get depositAtStart => 'To pay at the start';
+
+  @override
+  String get howToPay => 'How to pay';
+
+  @override
+  String get termsTitle => 'Terms';
+
+  @override
+  String get sendAlready => 'It was sent already.';
+
+  @override
+  String get clientsNone => 'No clients yet. Add one first.';
+
+  @override
+  String leadAsClient(String name, String title) {
+    return '$name ($title)';
+  }
+
+  @override
+  String get invoiceTitleLabel => 'Title (optional)';
+
+  @override
+  String get docTitleLabel => 'Title';
+
+  @override
+  String get validLabel => 'Valid until';
+
+  @override
+  String get signByLabel => 'Sign by';
+
+  @override
+  String get clausesNote => 'These texts are a start, not legal advice';
+
+  @override
+  String get clausesNoteText =>
+      'Tapish did not have them checked for your country. Ask a lawyer before you rely on them.';
+
+  @override
+  String addTime(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Add $n pieces of work',
+      one: 'Add 1 piece of work',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String takeOffDeposit(String number) {
+    return 'Take off what was paid with $number';
+  }
+
+  @override
+  String keepDeposit(String number) {
+    return 'Don\'t take off $number';
+  }
+
+  @override
+  String changePaperOf(String name) {
+    return 'Change $name';
+  }
+
+  @override
+  String get addTimeTitle => 'Put time on the invoice';
+
+  @override
+  String get addTimeText =>
+      'One line is made for each kind of work. Time is locked once the invoice is sent.';
+
+  @override
+  String get addItems => 'Add';
+
+  @override
+  String get percentWrong => 'Write a percentage up to 100.';
+
+  @override
+  String get cutNone => 'None';
+
+  @override
+  String get cutPercent => 'Percent';
+
+  @override
+  String get cutAmount => 'Amount';
+
+  @override
+  String get percentLabel => 'Percent';
+
+  @override
+  String amountIn(String currency) {
+    return 'Amount in $currency';
+  }
+
+  @override
+  String get clausesTitle => 'Contract parts';
+
+  @override
+  String get partsTitle => 'Text';
+
+  @override
+  String get itemsTitle => 'Lines';
+
+  @override
+  String get itemsEmpty => 'No lines yet.';
+
+  @override
+  String get itemsEmptyDoc =>
+      'No price yet. Without lines the document shows none.';
+
+  @override
+  String get taxesTitle => 'Taxes';
+
+  @override
+  String get taxWithheld => 'withheld by the client';
+
+  @override
+  String get addTax => 'Add a tax';
+
+  @override
+  String get reverseCharge => 'Reverse charge: the client pays the tax';
+
+  @override
+  String get nextTitle => 'After the client accepts';
+
+  @override
+  String get nextContract => 'Prepare a contract';
+
+  @override
+  String get nextInvoice => 'Prepare an invoice';
+
+  @override
+  String get nextNothing => 'Do nothing';
+
+  @override
+  String get payMissing =>
+      'No payment details for this currency yet. Add them in the settings under Documents and invoices.';
+
+  @override
+  String get payNone => 'Show no payment details';
+
+  @override
+  String get referenceLabel => 'Client\'s reference (optional)';
+
+  @override
+  String get referenceHelp => 'For example a purchase order number';
+
+  @override
+  String againWords(String month, String year, String last, String next) {
+    return 'You can write $month, $year, $last and $next in titles, lines and notes. They are filled in each time.';
+  }
+
+  @override
+  String get depositsTaken => 'Taken off';
+
+  @override
+  String get sendBelowZero => 'More is taken off than there is to pay.';
+
+  @override
+  String partTitle(int n) {
+    return 'Heading of part $n';
+  }
+
+  @override
+  String movePartUp(int n) {
+    return 'Move part $n up';
+  }
+
+  @override
+  String removePart(int n) {
+    return 'Remove part $n';
+  }
+
+  @override
+  String get partText => 'Text';
+
+  @override
+  String get addPart => 'Add a part';
+
+  @override
+  String get sendNoItemName => 'A line has no name.';
+
+  @override
+  String get quantityWrong => 'Write a number like 2 or 1.5.';
+
+  @override
+  String get changeItem => 'Change line';
+
+  @override
+  String get itemDetails => 'Details (optional)';
+
+  @override
+  String get byQuantity => 'Number of units';
+
+  @override
+  String get byHours => 'Hours';
+
+  @override
+  String get quantityLabel => 'How many';
+
+  @override
+  String get unitLabel => 'Unit (optional)';
+
+  @override
+  String get unitHelp => 'For example page or day';
+
+  @override
+  String get itemTaxable => 'Taxes apply';
+
+  @override
+  String get itemOptional => 'The client can choose it';
+
+  @override
+  String get taxNameEmpty => 'Give the tax a name.';
+
+  @override
+  String get changeTax => 'Change tax';
+
+  @override
+  String get taxName => 'Name of the tax';
+
+  @override
+  String get taxNameHelp => 'For example VAT or GST';
+
+  @override
+  String get taxWithheldLabel =>
+      'The client keeps it back and pays it to their tax office';
+
+  @override
+  String get taxNote =>
+      'Tapish adds the taxes you enter. It does not decide which ones apply to you.';
+
+  @override
+  String get backToPaperSettings => 'Documents and invoices';
+
+  @override
+  String get paperSettingsOffline =>
+      'You are offline. These settings can be changed when you are back online.';
+
+  @override
+  String numberBetween(String least, String most) {
+    return 'Write a number from $least to $most.';
+  }
+
+  @override
+  String get payDetails => 'Where clients pay';
+
+  @override
+  String get payDetailsText =>
+      'Your bank account or a payment page. An invoice shows the first one in its currency.';
+
+  @override
+  String get addPay => 'Add payment details';
+
+  @override
+  String get yourDetails => 'You on documents';
+
+  @override
+  String get yourDetailsText =>
+      'Stands at the top of proposals, contracts and invoices.';
+
+  @override
+  String get legalName => 'Legal name';
+
+  @override
+  String get taxIdName => 'Name of your tax number';
+
+  @override
+  String get taxIdNameHelp => 'For example VAT ID, NTN or EIN';
+
+  @override
+  String get invoicesTab => 'Invoices';
+
+  @override
+  String get prefixLabel => 'Before the number';
+
+  @override
+  String prefixHelp(String number) {
+    return 'For example $number';
+  }
+
+  @override
+  String get prefixWrong => 'Use letters, digits, / _ and - only.';
+
+  @override
+  String get firstNumber => 'First number';
+
+  @override
+  String get firstNumberHelp =>
+      'Counts until your first invoice is sent. After that each gets the next number.';
+
+  @override
+  String get daysToPay => 'Days to pay';
+
+  @override
+  String get reverseNoteLabel => 'Sentence for a reverse charge';
+
+  @override
+  String get remindTitle => 'Emails about invoices';
+
+  @override
+  String get remindText =>
+      'Reminders go out by themselves on these days, counted from the day an invoice is due, until it is paid.';
+
+  @override
+  String daysBefore(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days before',
+      one: '1 day before',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get onTheDay => 'On the day';
+
+  @override
+  String daysAfter(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days after',
+      one: '1 day after',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get invoiceMailSubject => 'Subject with an invoice';
+
+  @override
+  String get invoiceMailBody => 'Email with an invoice';
+
+  @override
+  String get remindMailSubject => 'Subject of a reminder';
+
+  @override
+  String get remindMailBody => 'Email of a reminder';
+
+  @override
+  String get needsLink => 'Keep the link to the invoice in the text.';
+
+  @override
+  String get validDaysLabel => 'Days a proposal is valid';
+
+  @override
+  String get clausesRow => 'What a new contract starts with';
+
+  @override
+  String get roundLabel => 'Round time on invoices';
+
+  @override
+  String get roundNone => 'To the minute';
+
+  @override
+  String roundUp(int n) {
+    return 'Up to $n minutes';
+  }
+
+  @override
+  String get clausesReset => 'Use the texts of Tapish again';
+
+  @override
+  String get payNameEmpty => 'Give it a name.';
+
+  @override
+  String get payLinesWrong =>
+      'Write each line as name: value, at most 12 lines.';
+
+  @override
+  String get payLinesEmpty => 'Write at least one line, or a link.';
+
+  @override
+  String get payLinkWrong => 'The link must begin with https://';
+
+  @override
+  String get changePay => 'Change payment details';
+
+  @override
+  String get payName => 'Name';
+
+  @override
+  String get payNameHelp => 'For example Bank transfer';
+
+  @override
+  String get payLines => 'Details';
+
+  @override
+  String get payLinesHelp => 'One on each line, like IBAN: DE00 1234';
+
+  @override
+  String get payLinkHelp =>
+      'A page where the client can pay, for example from Wise or PayPal';
+
+  @override
+  String get refundTooMuch => 'You can\'t give back more than was paid.';
+
+  @override
+  String get writeOffTooMuch => 'That is more than is still open.';
+
+  @override
+  String get paymentSaved => 'Payment saved.';
+
+  @override
+  String get recordPaymentText =>
+      'Tapish does not see your account. Record what you received.';
+
+  @override
+  String get paymentKind => 'Kind';
+
+  @override
+  String get paymentDay => 'Day';
+
+  @override
+  String get schedulesTab => 'Recurring';
+
+  @override
+  String get proposalsTab => 'Proposals';
+
+  @override
+  String get contractsTab => 'Contracts';
+
+  @override
+  String papersNone(String kind) {
+    return 'No $kind yet';
+  }
+
+  @override
+  String get proposalsNoneText =>
+      'A proposal has your text and your price. The client reads and accepts it on a page.';
+
+  @override
+  String get contractsNoneText =>
+      'A contract is prepared by itself when a proposal is accepted. Both sides sign it online.';
+
+  @override
+  String get invoicesNoneText =>
+      'Send an invoice, see when it is opened, and let reminders run until it is paid.';
+
+  @override
+  String get figureOpen => 'Open';
+
+  @override
+  String figurePaid(String year) {
+    return 'Paid in $year';
+  }
+
+  @override
+  String get searchPapers => 'Search';
+
+  @override
+  String get showDrafts => 'Drafts';
+
+  @override
+  String get showOpen => 'Open';
+
+  @override
+  String get showPaid => 'Paid';
+
+  @override
+  String get papersNoMatch => 'Nothing matches.';
+
+  @override
+  String get papersNoneHere => 'None yet.';
+
+  @override
+  String get proposalWord => 'proposal';
+
+  @override
+  String get contractWord => 'contract';
+
+  @override
+  String get invoiceWord => 'invoice';
+
+  @override
+  String get paperSent => 'Sent';
+
+  @override
+  String get paperViewed => 'Opened';
+
+  @override
+  String get paperAccepted => 'Accepted';
+
+  @override
+  String get paperDeclined => 'Declined';
+
+  @override
+  String get paperExpired => 'Expired';
+
+  @override
+  String get paperYourTurn => 'Your signature';
+
+  @override
+  String get paperSigned => 'Signed';
+
+  @override
+  String get paperPartial => 'Paid in part';
+
+  @override
+  String get paperVoid => 'Cancelled';
+
+  @override
+  String get everyWeek => 'Every week';
+
+  @override
+  String get everyTwoWeeks => 'Every two weeks';
+
+  @override
+  String get everyMonth => 'Every month';
+
+  @override
+  String get everyQuarter => 'Every three months';
+
+  @override
+  String get everyYear => 'Every year';
+
+  @override
+  String paperDraftOf(String kind) {
+    return 'Draft $kind';
+  }
+
+  @override
+  String dueAfter(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'due $n days after sending',
+      one: 'due 1 day after sending',
+      zero: 'due at once',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String paidOnDay(String day) {
+    return 'paid $day';
+  }
+
+  @override
+  String get sendGone => 'It is not here any more.';
+
+  @override
+  String get sendMarketplace =>
+      'This client came from a marketplace. Its rules want offers, contracts and payments to stay there.';
+
+  @override
+  String get sendNoTitle => 'Give it a title.';
+
+  @override
+  String get sendNoText => 'Write at least one part of the text.';
+
+  @override
+  String get sendFillIn =>
+      'There is still text in [square brackets] to fill in.';
+
+  @override
+  String get sendDateOver => 'The date is over. Choose a later one.';
+
+  @override
+  String get sendPlan =>
+      'Your trial is over. You can still read and export everything.';
+
+  @override
+  String get sendSignature => 'Type your full name to sign.';
+
+  @override
+  String get sendNoSite =>
+      'This app was built without the address of the client pages.';
+
+  @override
+  String get sendTotal =>
+      'The amount changed in the meantime. Check it once more.';
+
+  @override
+  String get sendState =>
+      'That is not possible any more. It changed in the meantime.';
+
+  @override
+  String get eventLinkMade => 'Link made';
+
+  @override
+  String eventSent(String email) {
+    return 'Sent to $email';
+  }
+
+  @override
+  String get eventOpened => 'Opened by the client';
+
+  @override
+  String eventAccepted(String name) {
+    return 'Accepted by $name';
+  }
+
+  @override
+  String eventDeclined(String name) {
+    return 'Declined by $name';
+  }
+
+  @override
+  String eventAsked(String name, String text) {
+    return '$name asks: $text';
+  }
+
+  @override
+  String get eventCodeSent => 'A code to sign was sent';
+
+  @override
+  String get eventCodeRight => 'The code was entered';
+
+  @override
+  String eventSigned(String name) {
+    return 'Signed by $name';
+  }
+
+  @override
+  String eventSignedByUs(String name) {
+    return 'Signed by $name (you)';
+  }
+
+  @override
+  String get eventComplete => 'Contract complete';
+
+  @override
+  String get eventWithdrawn => 'Taken back';
+
+  @override
+  String get eventVoided => 'Cancelled';
+
+  @override
+  String get eventExpired => 'Expired';
+
+  @override
+  String get eventOverdue => 'Overdue';
+
+  @override
+  String get eventReminded => 'Reminder sent';
+
+  @override
+  String eventSaysPaid(String name) {
+    return '$name says it is paid';
+  }
+
+  @override
+  String eventPaid(String amount) {
+    return '$amount received';
+  }
+
+  @override
+  String get eventPaidAll => 'Paid';
+
+  @override
+  String get eventLinkOff => 'Link turned off';
+
+  @override
+  String get eventLinkOn => 'Link turned on';
+
+  @override
+  String get eventLinkReset => 'New link made';
+
+  @override
+  String get portalTitle => 'Client page';
+
+  @override
+  String get portalText =>
+      'One link where the client finds everything you sent, with projects and what is still open.';
+
+  @override
+  String get portalIsOff => 'The page is off.';
+
+  @override
+  String get portalNotOpened => 'The page is on. It was not opened yet.';
+
+  @override
+  String portalOpened(String day) {
+    return 'The page is on. Last opened $day.';
+  }
+
+  @override
+  String get portalLook => 'Show the link';
+
+  @override
+  String get portalOn => 'Turn the page on';
+
+  @override
+  String get portalOff => 'Turn off';
+
+  @override
+  String get typedHelp => 'Typing your name here signs the contract.';
+
+  @override
+  String get addLine => 'Add a line';
+
+  @override
+  String get moveLineUp => 'Move up';
+
+  @override
+  String get payLinkLabel => 'Payment link (optional)';
+
+  @override
+  String get checkAndSend => 'Check and send';
+
+  @override
+  String get contractTitle => 'Contract';
+
+  @override
+  String get invoiceTitle => 'Invoice';
+
+  @override
+  String dueDay(String day) {
+    return 'Due $day';
+  }
 }

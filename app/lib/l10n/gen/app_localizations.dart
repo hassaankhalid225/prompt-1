@@ -5718,7 +5718,7 @@ abstract class Strings {
   /// **'No reply templates here. Restore the starter set or make your own.'**
   String get noTemplates;
 
-  /// Title of the studio
+  /// Kind of document where a line begins
   ///
   /// In en, this message translates to:
   /// **'Proposal'**
@@ -11375,6 +11375,2418 @@ abstract class Strings {
   /// In en, this message translates to:
   /// **'Let people book a call with you'**
   String get moreBooking;
+
+  /// Spoken name of the running clock; name is a project or what is being done
+  ///
+  /// In en, this message translates to:
+  /// **'The clock runs: {name}'**
+  String clockRuns(String name);
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Stop the clock'**
+  String get stopClock;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Start the clock'**
+  String get startClock;
+
+  /// Name of worked time that has no note, and of an invoice line for it
+  ///
+  /// In en, this message translates to:
+  /// **'Work'**
+  String get workWord;
+
+  /// When the running clock was started
+  ///
+  /// In en, this message translates to:
+  /// **'since {time}'**
+  String sinceTime(String time);
+
+  /// On worked time that is not charged
+  ///
+  /// In en, this message translates to:
+  /// **'not for an invoice'**
+  String get notBillable;
+
+  /// The invoice a piece of work is on
+  ///
+  /// In en, this message translates to:
+  /// **'on {number}'**
+  String onInvoice(String number);
+
+  /// Error under a length of time
+  ///
+  /// In en, this message translates to:
+  /// **'Write hours and minutes like 1:30, or 1.5.'**
+  String get hoursWrong;
+
+  /// Title of a dialog
+  ///
+  /// In en, this message translates to:
+  /// **'This time is on an invoice'**
+  String get timeLocked;
+
+  /// Text of a dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Time that is on an invoice can\'t be changed. Delete the draft invoice, or cancel the sent one, and the time is free again.'**
+  String get timeLockedText;
+
+  /// Button and title: time that is typed in
+  ///
+  /// In en, this message translates to:
+  /// **'Add time'**
+  String get addTimeEntry;
+
+  /// Title of a dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Change time'**
+  String get changeTimeEntry;
+
+  /// Button in a dialog that takes a line, part or entry away
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get takeOff;
+
+  /// Message
+  ///
+  /// In en, this message translates to:
+  /// **'Time removed.'**
+  String get timeRemoved;
+
+  /// Label
+  ///
+  /// In en, this message translates to:
+  /// **'Project'**
+  String get projectWord;
+
+  /// Choice in a list of projects
+  ///
+  /// In en, this message translates to:
+  /// **'No project'**
+  String get noProject;
+
+  /// Label of a note on worked time
+  ///
+  /// In en, this message translates to:
+  /// **'What you did'**
+  String get workDone;
+
+  /// Label of a date
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get dayWord;
+
+  /// Label of a time of day
+  ///
+  /// In en, this message translates to:
+  /// **'Started at'**
+  String get startedAtLabel;
+
+  /// Label of a length of time
+  ///
+  /// In en, this message translates to:
+  /// **'Hours'**
+  String get hoursLabel;
+
+  /// Help under hours
+  ///
+  /// In en, this message translates to:
+  /// **'For example 1:30 or 1.5'**
+  String get hoursHelp;
+
+  /// Check box on worked time
+  ///
+  /// In en, this message translates to:
+  /// **'Put it on an invoice'**
+  String get billableLabel;
+
+  /// When the page of a deleted project is opened
+  ///
+  /// In en, this message translates to:
+  /// **'This project is not here any more.'**
+  String get projectGone;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'Give the project a name.'**
+  String get projectNoName;
+
+  /// Error under a price
+  ///
+  /// In en, this message translates to:
+  /// **'Write an amount like 1200 or 1200.50.'**
+  String get priceWrong;
+
+  /// Error on dates
+  ///
+  /// In en, this message translates to:
+  /// **'The end is before the start.'**
+  String get endsTooEarly;
+
+  /// Button and title
+  ///
+  /// In en, this message translates to:
+  /// **'New project'**
+  String get newProject;
+
+  /// Label
+  ///
+  /// In en, this message translates to:
+  /// **'Name of the project'**
+  String get projectNameLabel;
+
+  /// Choice in a list of clients
+  ///
+  /// In en, this message translates to:
+  /// **'No client'**
+  String get noClientChoice;
+
+  /// Label of the state of a project
+  ///
+  /// In en, this message translates to:
+  /// **'State'**
+  String get projectStatus;
+
+  /// Label of a date
+  ///
+  /// In en, this message translates to:
+  /// **'Starts on'**
+  String get projectStarts;
+
+  /// Label of a date
+  ///
+  /// In en, this message translates to:
+  /// **'Should be done by'**
+  String get projectEnds;
+
+  /// Label
+  ///
+  /// In en, this message translates to:
+  /// **'Budget in {currency}'**
+  String projectBudget(String currency);
+
+  /// Label
+  ///
+  /// In en, this message translates to:
+  /// **'Price per hour in {currency}'**
+  String pricePerHour(String currency);
+
+  /// Help under the hourly price of a project
+  ///
+  /// In en, this message translates to:
+  /// **'Used when you put time on an invoice.'**
+  String get projectHourlyHelp;
+
+  /// Check box: the client sees the project on their page
+  ///
+  /// In en, this message translates to:
+  /// **'Show the milestones to the client'**
+  String get projectShared;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'Give the milestone a name.'**
+  String get milestoneNoName;
+
+  /// Button and title
+  ///
+  /// In en, this message translates to:
+  /// **'Add a milestone'**
+  String get addMilestone;
+
+  /// Title and name of a button
+  ///
+  /// In en, this message translates to:
+  /// **'Change milestone'**
+  String get changeMilestone;
+
+  /// Label of the name of a line or a milestone
+  ///
+  /// In en, this message translates to:
+  /// **'What it is'**
+  String get itemName;
+
+  /// Label
+  ///
+  /// In en, this message translates to:
+  /// **'Price in {currency}'**
+  String priceIn(String currency);
+
+  /// State of a document
+  ///
+  /// In en, this message translates to:
+  /// **'Draft'**
+  String get paperDraft;
+
+  /// Name of a place
+  ///
+  /// In en, this message translates to:
+  /// **'Projects'**
+  String get projectsPlace;
+
+  /// Label of a note for the clock
+  ///
+  /// In en, this message translates to:
+  /// **'What are you working on?'**
+  String get workingOn;
+
+  /// Heading above a number of hours
+  ///
+  /// In en, this message translates to:
+  /// **'Not on an invoice yet'**
+  String get notOnInvoice;
+
+  /// A length of time in hours, like 12:30 h
+  ///
+  /// In en, this message translates to:
+  /// **'{time} h'**
+  String hoursOf(String time);
+
+  /// When nothing was worked
+  ///
+  /// In en, this message translates to:
+  /// **'No time yet.'**
+  String get timeNone;
+
+  /// Heading of a day
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get yesterday;
+
+  /// Name of the list of worked time
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get timePlace;
+
+  /// State of a project
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get projectActive;
+
+  /// State of a project
+  ///
+  /// In en, this message translates to:
+  /// **'On hold'**
+  String get projectOnHold;
+
+  /// State of a project
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get projectDone;
+
+  /// State of a project
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get projectCancelled;
+
+  /// Title of an empty list
+  ///
+  /// In en, this message translates to:
+  /// **'No projects yet'**
+  String get projectsNone;
+
+  /// Text of an empty list
+  ///
+  /// In en, this message translates to:
+  /// **'A project is made by itself when a contract is signed. You can also start one here.'**
+  String get projectsNoneText;
+
+  /// Button that also shows ended projects
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Show 1 that is over} other{Show {n} that are over}}'**
+  String showOver(int n);
+
+  /// When a project should be done
+  ///
+  /// In en, this message translates to:
+  /// **'due {day}'**
+  String endsOnDay(String day);
+
+  /// On a late project
+  ///
+  /// In en, this message translates to:
+  /// **'Was due {day}'**
+  String projectLate(String day);
+
+  /// Message
+  ///
+  /// In en, this message translates to:
+  /// **'Project closed.'**
+  String get projectClosed;
+
+  /// Name of a button
+  ///
+  /// In en, this message translates to:
+  /// **'Change project'**
+  String get changeProjectTitle;
+
+  /// When a project began
+  ///
+  /// In en, this message translates to:
+  /// **'started {day}'**
+  String startedOnDay(String day);
+
+  /// Heading above an amount
+  ///
+  /// In en, this message translates to:
+  /// **'Budget'**
+  String get budgetWord;
+
+  /// Heading above an amount
+  ///
+  /// In en, this message translates to:
+  /// **'Invoiced'**
+  String get invoicedWord;
+
+  /// State of an invoice, and heading above an amount
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get paperPaid;
+
+  /// Button and title; kind is proposal, contract or invoice in lower case
+  ///
+  /// In en, this message translates to:
+  /// **'New {kind}'**
+  String newPaperOf(String kind);
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Close project'**
+  String get closeProject;
+
+  /// Heading
+  ///
+  /// In en, this message translates to:
+  /// **'Milestones'**
+  String get milestonesTitle;
+
+  /// When a project has none
+  ///
+  /// In en, this message translates to:
+  /// **'No milestones yet. They are parts of the work with their own price or date.'**
+  String get milestonesNone;
+
+  /// Sum of the time of a project
+  ///
+  /// In en, this message translates to:
+  /// **'{time} h worked'**
+  String hoursWorked(String time);
+
+  /// Sum of the time of a project
+  ///
+  /// In en, this message translates to:
+  /// **'{time} h not on an invoice yet'**
+  String hoursOpen(String time);
+
+  /// Name of a place
+  ///
+  /// In en, this message translates to:
+  /// **'Documents'**
+  String get documentsPlace;
+
+  /// When a milestone was finished
+  ///
+  /// In en, this message translates to:
+  /// **'done {day}'**
+  String doneOnDay(String day);
+
+  /// When something has to be paid or done
+  ///
+  /// In en, this message translates to:
+  /// **'due {day}'**
+  String dueOn(String day);
+
+  /// Button on a milestone
+  ///
+  /// In en, this message translates to:
+  /// **'Make an invoice'**
+  String get invoiceThis;
+
+  /// What the app did by itself
+  ///
+  /// In en, this message translates to:
+  /// **'Prepared a draft: {title}'**
+  String doneDocumentMade(String title);
+
+  /// What the app did by itself
+  ///
+  /// In en, this message translates to:
+  /// **'Sent {title} to {name}'**
+  String doneDocumentSent(String title, String name);
+
+  /// Notification that can be turned off
+  ///
+  /// In en, this message translates to:
+  /// **'A client opens, answers or signs a document'**
+  String get kindDocument;
+
+  /// Notification that can be turned off
+  ///
+  /// In en, this message translates to:
+  /// **'An invoice is paid'**
+  String get kindPaid;
+
+  /// Line under Documents
+  ///
+  /// In en, this message translates to:
+  /// **'Proposals and contracts, with signing'**
+  String get moreDocuments;
+
+  /// Line under Projects
+  ///
+  /// In en, this message translates to:
+  /// **'Work in progress, milestones and time'**
+  String get moreProjects;
+
+  /// Name of a place
+  ///
+  /// In en, this message translates to:
+  /// **'Money'**
+  String get moneyPlace;
+
+  /// Name of settings
+  ///
+  /// In en, this message translates to:
+  /// **'Documents and invoices'**
+  String get paperSettings;
+
+  /// Line under those settings
+  ///
+  /// In en, this message translates to:
+  /// **'Payment details, numbers, taxes and reminders'**
+  String get paperSettingsLine;
+
+  /// A change that waits to be sent
+  ///
+  /// In en, this message translates to:
+  /// **'Document: {title}'**
+  String changePaper(String title);
+
+  /// A change that waits to be sent
+  ///
+  /// In en, this message translates to:
+  /// **'Project: {title}'**
+  String changeProject(String title);
+
+  /// A change that waits to be sent
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring invoice: {title}'**
+  String changeSchedule(String title);
+
+  /// A change that waits to be sent
+  ///
+  /// In en, this message translates to:
+  /// **'A payment'**
+  String get changePayment;
+
+  /// A change that waits to be sent
+  ///
+  /// In en, this message translates to:
+  /// **'Worked time'**
+  String get changeTime;
+
+  /// A prepared document waits; kind is proposal, contract or invoice in lower case, name is the client
+  ///
+  /// In en, this message translates to:
+  /// **'Check and send the {kind}: {name}'**
+  String questionPaper(String kind, String name);
+
+  /// Heading of late invoices on Today
+  ///
+  /// In en, this message translates to:
+  /// **'Unpaid and overdue'**
+  String get latePapers;
+
+  /// Subject of the email with a proposal
+  ///
+  /// In en, this message translates to:
+  /// **'Proposal: {title}'**
+  String mailProposalSubject(String title);
+
+  /// Email with a proposal
+  ///
+  /// In en, this message translates to:
+  /// **'Hi {first},\n\nThank you for telling me about your project. The proposal is here:\n{link}\n\nYou can accept it on that page or ask me a question there.\n\nBest regards,\n{me}'**
+  String mailProposalBody(String first, String link, String me);
+
+  /// Subject of the email with a contract
+  ///
+  /// In en, this message translates to:
+  /// **'Contract: {title}'**
+  String mailContractSubject(String title);
+
+  /// Email with a contract
+  ///
+  /// In en, this message translates to:
+  /// **'Hi {first},\n\nHere is the contract for our work:\n{link}\n\nPlease read it and sign it on that page. You get a signed copy when both of us have signed.\n\nBest regards,\n{me}'**
+  String mailContractBody(String first, String link, String me);
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'This needs a connection. Try again when you are online.'**
+  String get sendOffline;
+
+  /// Message
+  ///
+  /// In en, this message translates to:
+  /// **'{number} is on its way to {email}.'**
+  String paperGoing(String number, String email);
+
+  /// Message
+  ///
+  /// In en, this message translates to:
+  /// **'{number} is ready. Copy its link and share it.'**
+  String paperLinkReady(String number);
+
+  /// Message after undo
+  ///
+  /// In en, this message translates to:
+  /// **'The email was stopped. The invoice keeps its number, so send it again or cancel it.'**
+  String get invoiceMailStopped;
+
+  /// Title of a list of what is missing
+  ///
+  /// In en, this message translates to:
+  /// **'Not ready to send'**
+  String get notReadyTitle;
+
+  /// Title of a dialog; kind is proposal, contract or invoice in lower case
+  ///
+  /// In en, this message translates to:
+  /// **'Send the {kind}'**
+  String sendPaperTitle(String kind);
+
+  /// Line in a dialog
+  ///
+  /// In en, this message translates to:
+  /// **'To {name}, for {amount}.'**
+  String sendPaperText(String name, String amount);
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Make the link'**
+  String get makeLink;
+
+  /// Choice
+  ///
+  /// In en, this message translates to:
+  /// **'By email'**
+  String get byEmail;
+
+  /// Choice
+  ///
+  /// In en, this message translates to:
+  /// **'Only a link'**
+  String get byLink;
+
+  /// Under a choice
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is emailed. You get a link to share where you talk with the client.'**
+  String get byLinkText;
+
+  /// Under the address in a dialog
+  ///
+  /// In en, this message translates to:
+  /// **'The client signs with a code that is sent to this address.'**
+  String get signCodeNote;
+
+  /// Help under an email text
+  ///
+  /// In en, this message translates to:
+  /// **'The words in double braces are filled in when it is sent. Keep the link.'**
+  String get paperWordsHelp;
+
+  /// Check box
+  ///
+  /// In en, this message translates to:
+  /// **'Sign it now with my name'**
+  String get signNow;
+
+  /// Label
+  ///
+  /// In en, this message translates to:
+  /// **'Your full name, as your signature'**
+  String get signatureLabel;
+
+  /// Check box
+  ///
+  /// In en, this message translates to:
+  /// **'Remind the client by itself until it is paid'**
+  String get remindLabel;
+
+  /// Title of a dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Sign {number}'**
+  String signTitle(String number);
+
+  /// Text of a dialog
+  ///
+  /// In en, this message translates to:
+  /// **'The client has signed. Your signature completes the contract, and both of you get a copy.'**
+  String get signText;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Sign'**
+  String get signIt;
+
+  /// Title of an empty list
+  ///
+  /// In en, this message translates to:
+  /// **'No recurring invoices yet'**
+  String get schedulesNone;
+
+  /// Text of an empty list
+  ///
+  /// In en, this message translates to:
+  /// **'For work that is billed again and again, such as a monthly retainer. The invoice is made on its day.'**
+  String get schedulesNoneText;
+
+  /// Button and title
+  ///
+  /// In en, this message translates to:
+  /// **'New recurring invoice'**
+  String get newSchedule;
+
+  /// State of a recurring invoice
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped'**
+  String get scheduleStopped;
+
+  /// When the next invoice is made
+  ///
+  /// In en, this message translates to:
+  /// **'next {day}'**
+  String nextOn(String day);
+
+  /// State of a recurring invoice
+  ///
+  /// In en, this message translates to:
+  /// **'off'**
+  String get scheduleOff;
+
+  /// State of a recurring invoice
+  ///
+  /// In en, this message translates to:
+  /// **'sent by itself'**
+  String get sentByItself;
+
+  /// State of a recurring invoice
+  ///
+  /// In en, this message translates to:
+  /// **'made as a draft'**
+  String get madeAsDraft;
+
+  /// When a deleted document is opened
+  ///
+  /// In en, this message translates to:
+  /// **'This is not here any more.'**
+  String get paperGone;
+
+  /// What is missing
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a client first.'**
+  String get sendNoClient;
+
+  /// What is missing
+  ///
+  /// In en, this message translates to:
+  /// **'Give it a name.'**
+  String get scheduleNoName;
+
+  /// What is missing
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one line.'**
+  String get sendNoItems;
+
+  /// What is missing
+  ///
+  /// In en, this message translates to:
+  /// **'Choose who gets it by email.'**
+  String get scheduleNoEmail;
+
+  /// What is missing
+  ///
+  /// In en, this message translates to:
+  /// **'Say how the client can pay: add payment details in the settings, or choose that none are shown.'**
+  String get sendNoPay;
+
+  /// Title of a question
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this recurring invoice?'**
+  String get deleteScheduleTitle;
+
+  /// Text of a question
+  ///
+  /// In en, this message translates to:
+  /// **'Invoices it already made stay.'**
+  String get deleteScheduleText;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get deleteSchedule;
+
+  /// Why a recurring invoice stopped
+  ///
+  /// In en, this message translates to:
+  /// **'It reached its last day. Set a later one to go on.'**
+  String get scheduleStoppedText;
+
+  /// Note in the demo
+  ///
+  /// In en, this message translates to:
+  /// **'In the demo nothing is made on its day. With an account it is.'**
+  String get scheduleDemo;
+
+  /// Title of a list of errors
+  ///
+  /// In en, this message translates to:
+  /// **'Please check'**
+  String get checkThese;
+
+  /// Label
+  ///
+  /// In en, this message translates to:
+  /// **'Title on the invoice'**
+  String get scheduleName;
+
+  /// Label
+  ///
+  /// In en, this message translates to:
+  /// **'How often'**
+  String get howOften;
+
+  /// Label of a date
+  ///
+  /// In en, this message translates to:
+  /// **'Next invoice on'**
+  String get nextInvoiceOn;
+
+  /// Under a date
+  ///
+  /// In en, this message translates to:
+  /// **'The one after that: {day}'**
+  String thenOn(String day);
+
+  /// Label of a date
+  ///
+  /// In en, this message translates to:
+  /// **'Last day (optional)'**
+  String get lastDay;
+
+  /// Label of when an invoice has to be paid
+  ///
+  /// In en, this message translates to:
+  /// **'Payment'**
+  String get payWithin;
+
+  /// Choice of when to pay
+  ///
+  /// In en, this message translates to:
+  /// **'Due at once'**
+  String get payAtOnce;
+
+  /// Heading of what happens then
+  ///
+  /// In en, this message translates to:
+  /// **'On the day'**
+  String get whatHappens;
+
+  /// Choice
+  ///
+  /// In en, this message translates to:
+  /// **'Make a draft that I check and send'**
+  String get autoDraft;
+
+  /// Choice
+  ///
+  /// In en, this message translates to:
+  /// **'Send it by itself'**
+  String get autoSend;
+
+  /// Under a choice
+  ///
+  /// In en, this message translates to:
+  /// **'The same lines, texts and payment details go out each time, without asking you again.'**
+  String get autoSendText;
+
+  /// Switch
+  ///
+  /// In en, this message translates to:
+  /// **'Turned on'**
+  String get scheduleIsOn;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Make a copy'**
+  String get makeCopy;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Take back to change'**
+  String get takeBack;
+
+  /// Button that makes a document invalid
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel it'**
+  String get makeVoid;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Turn the link off'**
+  String get linkTurnOff;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Turn the link on'**
+  String get linkTurnOn;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'New link'**
+  String get linkMakeNew;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Delete draft'**
+  String get deleteDraft;
+
+  /// Message
+  ///
+  /// In en, this message translates to:
+  /// **'A copy was made.'**
+  String get copyMade;
+
+  /// Title of a question
+  ///
+  /// In en, this message translates to:
+  /// **'Take it back?'**
+  String get takeBackTitle;
+
+  /// Text of a question
+  ///
+  /// In en, this message translates to:
+  /// **'The client can\'t open it until you send it again.'**
+  String get takeBackText;
+
+  /// Title of a question
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel {number}?'**
+  String makeVoidTitle(String number);
+
+  /// Text of a question
+  ///
+  /// In en, this message translates to:
+  /// **'It keeps its number and the client sees that it is cancelled. This can\'t be undone.'**
+  String get makeVoidText;
+
+  /// Title of a question
+  ///
+  /// In en, this message translates to:
+  /// **'Make a new link?'**
+  String get linkNewTitle;
+
+  /// Text of a question
+  ///
+  /// In en, this message translates to:
+  /// **'The old link stops working at once.'**
+  String get linkNewText;
+
+  /// Message
+  ///
+  /// In en, this message translates to:
+  /// **'Draft deleted.'**
+  String get draftDeleted;
+
+  /// On an invoice that is paid in part
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} still open'**
+  String stillOpen(String amount);
+
+  /// Title of a notice
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has signed. Now it is your turn.'**
+  String yourTurnTitle(String name);
+
+  /// Text of a notice
+  ///
+  /// In en, this message translates to:
+  /// **'The contract is complete when you sign too.'**
+  String get yourTurnText;
+
+  /// Notice
+  ///
+  /// In en, this message translates to:
+  /// **'The link is off. The client can\'t open this now.'**
+  String get linkIsOff;
+
+  /// Notice
+  ///
+  /// In en, this message translates to:
+  /// **'Both have signed. The signed copy has the record of who signed and when.'**
+  String get contractDone;
+
+  /// Button and title
+  ///
+  /// In en, this message translates to:
+  /// **'Record a payment'**
+  String get recordPayment;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Save as PDF'**
+  String get downloadPdf;
+
+  /// Message in the demo
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted. A contract draft and an invoice were prepared for you.'**
+  String get playedAccept;
+
+  /// Heading of linked documents
+  ///
+  /// In en, this message translates to:
+  /// **'Belongs together'**
+  String get belongsTogether;
+
+  /// Heading
+  ///
+  /// In en, this message translates to:
+  /// **'Payments'**
+  String get paymentsTitle;
+
+  /// Kind of money movement
+  ///
+  /// In en, this message translates to:
+  /// **'Payment'**
+  String get payKindPayment;
+
+  /// Kind of money movement
+  ///
+  /// In en, this message translates to:
+  /// **'Refund'**
+  String get payKindRefund;
+
+  /// Kind of money movement
+  ///
+  /// In en, this message translates to:
+  /// **'Written off'**
+  String get payKindWriteOff;
+
+  /// Name of a button
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {amount}'**
+  String removePayment(String amount);
+
+  /// Message
+  ///
+  /// In en, this message translates to:
+  /// **'Payment removed.'**
+  String get paymentRemoved;
+
+  /// Heading above a document
+  ///
+  /// In en, this message translates to:
+  /// **'What the client sees'**
+  String get previewWord;
+
+  /// Heading in the demo
+  ///
+  /// In en, this message translates to:
+  /// **'Try it: be the client'**
+  String get playTitle;
+
+  /// Text in the demo
+  ///
+  /// In en, this message translates to:
+  /// **'In the demo nobody else answers, so you can do what your client would do on their page.'**
+  String get playText;
+
+  /// Button in the demo
+  ///
+  /// In en, this message translates to:
+  /// **'Open it'**
+  String get playOpen;
+
+  /// Button in the demo
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get playAccept;
+
+  /// Button in the demo
+  ///
+  /// In en, this message translates to:
+  /// **'Sign'**
+  String get playSign;
+
+  /// Button in the demo
+  ///
+  /// In en, this message translates to:
+  /// **'Say it is paid'**
+  String get playPaid;
+
+  /// Button in the demo
+  ///
+  /// In en, this message translates to:
+  /// **'Ask a question'**
+  String get playAsk;
+
+  /// Button in the demo
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get playDecline;
+
+  /// Heading on a document
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get paperFrom;
+
+  /// Heading on an invoice
+  ///
+  /// In en, this message translates to:
+  /// **'Bill to'**
+  String get paperBillTo;
+
+  /// Heading on a document
+  ///
+  /// In en, this message translates to:
+  /// **'For'**
+  String get paperFor;
+
+  /// Date of a document
+  ///
+  /// In en, this message translates to:
+  /// **'Issued {day}'**
+  String paperIssued(String day);
+
+  /// Date of a proposal
+  ///
+  /// In en, this message translates to:
+  /// **'Valid until {day}'**
+  String validUntil(String day);
+
+  /// Date of a contract
+  ///
+  /// In en, this message translates to:
+  /// **'Sign by {day}'**
+  String signBy(String day);
+
+  /// Number the client asked for
+  ///
+  /// In en, this message translates to:
+  /// **'Reference: {text}'**
+  String paperReference(String text);
+
+  /// Heading in a proposal
+  ///
+  /// In en, this message translates to:
+  /// **'Scope'**
+  String get scopeTitle;
+
+  /// Heading in a document
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get priceTitle;
+
+  /// A discount on a line
+  ///
+  /// In en, this message translates to:
+  /// **'less {amount}'**
+  String lessCut(String amount);
+
+  /// On a line the client can choose
+  ///
+  /// In en, this message translates to:
+  /// **'optional'**
+  String get optionalWord;
+
+  /// Row under the lines
+  ///
+  /// In en, this message translates to:
+  /// **'Subtotal'**
+  String get subtotalWord;
+
+  /// Row under the lines and label
+  ///
+  /// In en, this message translates to:
+  /// **'Discount'**
+  String get discountWord;
+
+  /// Row under the lines
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get totalWord;
+
+  /// Row: a deposit is taken off
+  ///
+  /// In en, this message translates to:
+  /// **'Paid with {number}'**
+  String depositPaid(String number);
+
+  /// Row with the amount to pay
+  ///
+  /// In en, this message translates to:
+  /// **'To pay'**
+  String get amountDue;
+
+  /// Row with a deposit
+  ///
+  /// In en, this message translates to:
+  /// **'To pay at the start'**
+  String get depositAtStart;
+
+  /// Heading
+  ///
+  /// In en, this message translates to:
+  /// **'How to pay'**
+  String get howToPay;
+
+  /// Heading and label
+  ///
+  /// In en, this message translates to:
+  /// **'Terms'**
+  String get termsTitle;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'It was sent already.'**
+  String get sendAlready;
+
+  /// In an empty list
+  ///
+  /// In en, this message translates to:
+  /// **'No clients yet. Add one first.'**
+  String get clientsNone;
+
+  /// A lead in a list of who a document is for
+  ///
+  /// In en, this message translates to:
+  /// **'{name} ({title})'**
+  String leadAsClient(String name, String title);
+
+  /// Label
+  ///
+  /// In en, this message translates to:
+  /// **'Title (optional)'**
+  String get invoiceTitleLabel;
+
+  /// Label
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get docTitleLabel;
+
+  /// Label of a date
+  ///
+  /// In en, this message translates to:
+  /// **'Valid until'**
+  String get validLabel;
+
+  /// Label of a date
+  ///
+  /// In en, this message translates to:
+  /// **'Sign by'**
+  String get signByLabel;
+
+  /// Title of a notice
+  ///
+  /// In en, this message translates to:
+  /// **'These texts are a start, not legal advice'**
+  String get clausesNote;
+
+  /// Text of a notice
+  ///
+  /// In en, this message translates to:
+  /// **'Tapish did not have them checked for your country. Ask a lawyer before you rely on them.'**
+  String get clausesNoteText;
+
+  /// Button that puts worked time on an invoice
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Add 1 piece of work} other{Add {n} pieces of work}}'**
+  String addTime(int n);
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Take off what was paid with {number}'**
+  String takeOffDeposit(String number);
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t take off {number}'**
+  String keepDeposit(String number);
+
+  /// Title; name is a number or a draft
+  ///
+  /// In en, this message translates to:
+  /// **'Change {name}'**
+  String changePaperOf(String name);
+
+  /// Title of a dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Put time on the invoice'**
+  String get addTimeTitle;
+
+  /// Text of a dialog
+  ///
+  /// In en, this message translates to:
+  /// **'One line is made for each kind of work. Time is locked once the invoice is sent.'**
+  String get addTimeText;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get addItems;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'Write a percentage up to 100.'**
+  String get percentWrong;
+
+  /// Choice: no discount or deposit
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get cutNone;
+
+  /// Choice
+  ///
+  /// In en, this message translates to:
+  /// **'Percent'**
+  String get cutPercent;
+
+  /// Choice
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get cutAmount;
+
+  /// Label
+  ///
+  /// In en, this message translates to:
+  /// **'Percent'**
+  String get percentLabel;
+
+  /// Label
+  ///
+  /// In en, this message translates to:
+  /// **'Amount in {currency}'**
+  String amountIn(String currency);
+
+  /// Heading
+  ///
+  /// In en, this message translates to:
+  /// **'Contract parts'**
+  String get clausesTitle;
+
+  /// Heading of the parts of a document
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get partsTitle;
+
+  /// Heading of what is charged
+  ///
+  /// In en, this message translates to:
+  /// **'Lines'**
+  String get itemsTitle;
+
+  /// When an invoice has none
+  ///
+  /// In en, this message translates to:
+  /// **'No lines yet.'**
+  String get itemsEmpty;
+
+  /// When a proposal has none
+  ///
+  /// In en, this message translates to:
+  /// **'No price yet. Without lines the document shows none.'**
+  String get itemsEmptyDoc;
+
+  /// Heading
+  ///
+  /// In en, this message translates to:
+  /// **'Taxes'**
+  String get taxesTitle;
+
+  /// On a tax
+  ///
+  /// In en, this message translates to:
+  /// **'withheld by the client'**
+  String get taxWithheld;
+
+  /// Button and title
+  ///
+  /// In en, this message translates to:
+  /// **'Add a tax'**
+  String get addTax;
+
+  /// Check box
+  ///
+  /// In en, this message translates to:
+  /// **'Reverse charge: the client pays the tax'**
+  String get reverseCharge;
+
+  /// Heading
+  ///
+  /// In en, this message translates to:
+  /// **'After the client accepts'**
+  String get nextTitle;
+
+  /// Choice
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare a contract'**
+  String get nextContract;
+
+  /// Choice
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare an invoice'**
+  String get nextInvoice;
+
+  /// Choice
+  ///
+  /// In en, this message translates to:
+  /// **'Do nothing'**
+  String get nextNothing;
+
+  /// Notice
+  ///
+  /// In en, this message translates to:
+  /// **'No payment details for this currency yet. Add them in the settings under Documents and invoices.'**
+  String get payMissing;
+
+  /// Choice
+  ///
+  /// In en, this message translates to:
+  /// **'Show no payment details'**
+  String get payNone;
+
+  /// Label
+  ///
+  /// In en, this message translates to:
+  /// **'Client\'s reference (optional)'**
+  String get referenceLabel;
+
+  /// Help
+  ///
+  /// In en, this message translates to:
+  /// **'For example a purchase order number'**
+  String get referenceHelp;
+
+  /// Help for recurring invoices; the four words stand in braces
+  ///
+  /// In en, this message translates to:
+  /// **'You can write {month}, {year}, {last} and {next} in titles, lines and notes. They are filled in each time.'**
+  String againWords(String month, String year, String last, String next);
+
+  /// Heading of deposits on an invoice
+  ///
+  /// In en, this message translates to:
+  /// **'Taken off'**
+  String get depositsTaken;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'More is taken off than there is to pay.'**
+  String get sendBelowZero;
+
+  /// Label
+  ///
+  /// In en, this message translates to:
+  /// **'Heading of part {n}'**
+  String partTitle(int n);
+
+  /// Name of a button
+  ///
+  /// In en, this message translates to:
+  /// **'Move part {n} up'**
+  String movePartUp(int n);
+
+  /// Name of a button
+  ///
+  /// In en, this message translates to:
+  /// **'Remove part {n}'**
+  String removePart(int n);
+
+  /// Label
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get partText;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Add a part'**
+  String get addPart;
+
+  /// What is missing
+  ///
+  /// In en, this message translates to:
+  /// **'A line has no name.'**
+  String get sendNoItemName;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'Write a number like 2 or 1.5.'**
+  String get quantityWrong;
+
+  /// Title of a dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Change line'**
+  String get changeItem;
+
+  /// Label
+  ///
+  /// In en, this message translates to:
+  /// **'Details (optional)'**
+  String get itemDetails;
+
+  /// Choice
+  ///
+  /// In en, this message translates to:
+  /// **'Number of units'**
+  String get byQuantity;
+
+  /// Choice
+  ///
+  /// In en, this message translates to:
+  /// **'Hours'**
+  String get byHours;
+
+  /// Label
+  ///
+  /// In en, this message translates to:
+  /// **'How many'**
+  String get quantityLabel;
+
+  /// Label
+  ///
+  /// In en, this message translates to:
+  /// **'Unit (optional)'**
+  String get unitLabel;
+
+  /// Help
+  ///
+  /// In en, this message translates to:
+  /// **'For example page or day'**
+  String get unitHelp;
+
+  /// Check box
+  ///
+  /// In en, this message translates to:
+  /// **'Taxes apply'**
+  String get itemTaxable;
+
+  /// Check box
+  ///
+  /// In en, this message translates to:
+  /// **'The client can choose it'**
+  String get itemOptional;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'Give the tax a name.'**
+  String get taxNameEmpty;
+
+  /// Title of a dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Change tax'**
+  String get changeTax;
+
+  /// Label
+  ///
+  /// In en, this message translates to:
+  /// **'Name of the tax'**
+  String get taxName;
+
+  /// Help
+  ///
+  /// In en, this message translates to:
+  /// **'For example VAT or GST'**
+  String get taxNameHelp;
+
+  /// Check box
+  ///
+  /// In en, this message translates to:
+  /// **'The client keeps it back and pays it to their tax office'**
+  String get taxWithheldLabel;
+
+  /// Help about taxes
+  ///
+  /// In en, this message translates to:
+  /// **'Tapish adds the taxes you enter. It does not decide which ones apply to you.'**
+  String get taxNote;
+
+  /// Name of a back button
+  ///
+  /// In en, this message translates to:
+  /// **'Documents and invoices'**
+  String get backToPaperSettings;
+
+  /// Notice
+  ///
+  /// In en, this message translates to:
+  /// **'You are offline. These settings can be changed when you are back online.'**
+  String get paperSettingsOffline;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'Write a number from {least} to {most}.'**
+  String numberBetween(String least, String most);
+
+  /// Heading
+  ///
+  /// In en, this message translates to:
+  /// **'Where clients pay'**
+  String get payDetails;
+
+  /// Text under a heading
+  ///
+  /// In en, this message translates to:
+  /// **'Your bank account or a payment page. An invoice shows the first one in its currency.'**
+  String get payDetailsText;
+
+  /// Button and title
+  ///
+  /// In en, this message translates to:
+  /// **'Add payment details'**
+  String get addPay;
+
+  /// Heading
+  ///
+  /// In en, this message translates to:
+  /// **'You on documents'**
+  String get yourDetails;
+
+  /// Text under a heading
+  ///
+  /// In en, this message translates to:
+  /// **'Stands at the top of proposals, contracts and invoices.'**
+  String get yourDetailsText;
+
+  /// Label
+  ///
+  /// In en, this message translates to:
+  /// **'Legal name'**
+  String get legalName;
+
+  /// Label
+  ///
+  /// In en, this message translates to:
+  /// **'Name of your tax number'**
+  String get taxIdName;
+
+  /// Help
+  ///
+  /// In en, this message translates to:
+  /// **'For example VAT ID, NTN or EIN'**
+  String get taxIdNameHelp;
+
+  /// Name of a list
+  ///
+  /// In en, this message translates to:
+  /// **'Invoices'**
+  String get invoicesTab;
+
+  /// Label
+  ///
+  /// In en, this message translates to:
+  /// **'Before the number'**
+  String get prefixLabel;
+
+  /// Help
+  ///
+  /// In en, this message translates to:
+  /// **'For example {number}'**
+  String prefixHelp(String number);
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'Use letters, digits, / _ and - only.'**
+  String get prefixWrong;
+
+  /// Label
+  ///
+  /// In en, this message translates to:
+  /// **'First number'**
+  String get firstNumber;
+
+  /// Help
+  ///
+  /// In en, this message translates to:
+  /// **'Counts until your first invoice is sent. After that each gets the next number.'**
+  String get firstNumberHelp;
+
+  /// Label
+  ///
+  /// In en, this message translates to:
+  /// **'Days to pay'**
+  String get daysToPay;
+
+  /// Label
+  ///
+  /// In en, this message translates to:
+  /// **'Sentence for a reverse charge'**
+  String get reverseNoteLabel;
+
+  /// Heading
+  ///
+  /// In en, this message translates to:
+  /// **'Emails about invoices'**
+  String get remindTitle;
+
+  /// Text under a heading
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders go out by themselves on these days, counted from the day an invoice is due, until it is paid.'**
+  String get remindText;
+
+  /// Day of a reminder
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 day before} other{{n} days before}}'**
+  String daysBefore(int n);
+
+  /// Day of a reminder
+  ///
+  /// In en, this message translates to:
+  /// **'On the day'**
+  String get onTheDay;
+
+  /// Day of a reminder
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 day after} other{{n} days after}}'**
+  String daysAfter(int n);
+
+  /// Label
+  ///
+  /// In en, this message translates to:
+  /// **'Subject with an invoice'**
+  String get invoiceMailSubject;
+
+  /// Label
+  ///
+  /// In en, this message translates to:
+  /// **'Email with an invoice'**
+  String get invoiceMailBody;
+
+  /// Label
+  ///
+  /// In en, this message translates to:
+  /// **'Subject of a reminder'**
+  String get remindMailSubject;
+
+  /// Label
+  ///
+  /// In en, this message translates to:
+  /// **'Email of a reminder'**
+  String get remindMailBody;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the link to the invoice in the text.'**
+  String get needsLink;
+
+  /// Label
+  ///
+  /// In en, this message translates to:
+  /// **'Days a proposal is valid'**
+  String get validDaysLabel;
+
+  /// Line under Contract parts
+  ///
+  /// In en, this message translates to:
+  /// **'What a new contract starts with'**
+  String get clausesRow;
+
+  /// Label
+  ///
+  /// In en, this message translates to:
+  /// **'Round time on invoices'**
+  String get roundLabel;
+
+  /// Choice
+  ///
+  /// In en, this message translates to:
+  /// **'To the minute'**
+  String get roundNone;
+
+  /// Choice
+  ///
+  /// In en, this message translates to:
+  /// **'Up to {n} minutes'**
+  String roundUp(int n);
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Use the texts of Tapish again'**
+  String get clausesReset;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'Give it a name.'**
+  String get payNameEmpty;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'Write each line as name: value, at most 12 lines.'**
+  String get payLinesWrong;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'Write at least one line, or a link.'**
+  String get payLinesEmpty;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'The link must begin with https://'**
+  String get payLinkWrong;
+
+  /// Title of a dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Change payment details'**
+  String get changePay;
+
+  /// Label
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get payName;
+
+  /// Help
+  ///
+  /// In en, this message translates to:
+  /// **'For example Bank transfer'**
+  String get payNameHelp;
+
+  /// Label
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get payLines;
+
+  /// Help
+  ///
+  /// In en, this message translates to:
+  /// **'One on each line, like IBAN: DE00 1234'**
+  String get payLinesHelp;
+
+  /// Help
+  ///
+  /// In en, this message translates to:
+  /// **'A page where the client can pay, for example from Wise or PayPal'**
+  String get payLinkHelp;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'You can\'t give back more than was paid.'**
+  String get refundTooMuch;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'That is more than is still open.'**
+  String get writeOffTooMuch;
+
+  /// Message
+  ///
+  /// In en, this message translates to:
+  /// **'Payment saved.'**
+  String get paymentSaved;
+
+  /// Text of a dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Tapish does not see your account. Record what you received.'**
+  String get recordPaymentText;
+
+  /// Label
+  ///
+  /// In en, this message translates to:
+  /// **'Kind'**
+  String get paymentKind;
+
+  /// Label of a date
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get paymentDay;
+
+  /// Name of a list
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring'**
+  String get schedulesTab;
+
+  /// Name of a list
+  ///
+  /// In en, this message translates to:
+  /// **'Proposals'**
+  String get proposalsTab;
+
+  /// Name of a list
+  ///
+  /// In en, this message translates to:
+  /// **'Contracts'**
+  String get contractsTab;
+
+  /// Title of an empty list; kind is proposal, contract or invoice in lower case
+  ///
+  /// In en, this message translates to:
+  /// **'No {kind} yet'**
+  String papersNone(String kind);
+
+  /// Text of an empty list
+  ///
+  /// In en, this message translates to:
+  /// **'A proposal has your text and your price. The client reads and accepts it on a page.'**
+  String get proposalsNoneText;
+
+  /// Text of an empty list
+  ///
+  /// In en, this message translates to:
+  /// **'A contract is prepared by itself when a proposal is accepted. Both sides sign it online.'**
+  String get contractsNoneText;
+
+  /// Text of an empty list
+  ///
+  /// In en, this message translates to:
+  /// **'Send an invoice, see when it is opened, and let reminders run until it is paid.'**
+  String get invoicesNoneText;
+
+  /// Heading above amounts
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get figureOpen;
+
+  /// Heading above amounts
+  ///
+  /// In en, this message translates to:
+  /// **'Paid in {year}'**
+  String figurePaid(String year);
+
+  /// Label of a search field
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get searchPapers;
+
+  /// Filter
+  ///
+  /// In en, this message translates to:
+  /// **'Drafts'**
+  String get showDrafts;
+
+  /// Filter
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get showOpen;
+
+  /// Filter
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get showPaid;
+
+  /// When a search finds nothing
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing matches.'**
+  String get papersNoMatch;
+
+  /// When there are no documents
+  ///
+  /// In en, this message translates to:
+  /// **'None yet.'**
+  String get papersNoneHere;
+
+  /// Kind of document inside a sentence
+  ///
+  /// In en, this message translates to:
+  /// **'proposal'**
+  String get proposalWord;
+
+  /// Kind of document inside a sentence
+  ///
+  /// In en, this message translates to:
+  /// **'contract'**
+  String get contractWord;
+
+  /// Kind of document inside a sentence
+  ///
+  /// In en, this message translates to:
+  /// **'invoice'**
+  String get invoiceWord;
+
+  /// State of a document
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get paperSent;
+
+  /// State of a document
+  ///
+  /// In en, this message translates to:
+  /// **'Opened'**
+  String get paperViewed;
+
+  /// State of a document
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted'**
+  String get paperAccepted;
+
+  /// State of a document
+  ///
+  /// In en, this message translates to:
+  /// **'Declined'**
+  String get paperDeclined;
+
+  /// State of a document
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get paperExpired;
+
+  /// State: the client signed and the user has not
+  ///
+  /// In en, this message translates to:
+  /// **'Your signature'**
+  String get paperYourTurn;
+
+  /// State of a document
+  ///
+  /// In en, this message translates to:
+  /// **'Signed'**
+  String get paperSigned;
+
+  /// State of an invoice
+  ///
+  /// In en, this message translates to:
+  /// **'Paid in part'**
+  String get paperPartial;
+
+  /// State of a document
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get paperVoid;
+
+  /// How often
+  ///
+  /// In en, this message translates to:
+  /// **'Every week'**
+  String get everyWeek;
+
+  /// How often
+  ///
+  /// In en, this message translates to:
+  /// **'Every two weeks'**
+  String get everyTwoWeeks;
+
+  /// How often
+  ///
+  /// In en, this message translates to:
+  /// **'Every month'**
+  String get everyMonth;
+
+  /// How often
+  ///
+  /// In en, this message translates to:
+  /// **'Every three months'**
+  String get everyQuarter;
+
+  /// How often
+  ///
+  /// In en, this message translates to:
+  /// **'Every year'**
+  String get everyYear;
+
+  /// Name of a document without a number; kind is proposal, contract or invoice in lower case
+  ///
+  /// In en, this message translates to:
+  /// **'Draft {kind}'**
+  String paperDraftOf(String kind);
+
+  /// When a draft invoice will be due
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{due at once} =1{due 1 day after sending} other{due {n} days after sending}}'**
+  String dueAfter(int n);
+
+  /// When an invoice was paid
+  ///
+  /// In en, this message translates to:
+  /// **'paid {day}'**
+  String paidOnDay(String day);
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'It is not here any more.'**
+  String get sendGone;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'This client came from a marketplace. Its rules want offers, contracts and payments to stay there.'**
+  String get sendMarketplace;
+
+  /// What is missing
+  ///
+  /// In en, this message translates to:
+  /// **'Give it a title.'**
+  String get sendNoTitle;
+
+  /// What is missing
+  ///
+  /// In en, this message translates to:
+  /// **'Write at least one part of the text.'**
+  String get sendNoText;
+
+  /// What is missing
+  ///
+  /// In en, this message translates to:
+  /// **'There is still text in [square brackets] to fill in.'**
+  String get sendFillIn;
+
+  /// What is missing
+  ///
+  /// In en, this message translates to:
+  /// **'The date is over. Choose a later one.'**
+  String get sendDateOver;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'Your trial is over. You can still read and export everything.'**
+  String get sendPlan;
+
+  /// What is missing
+  ///
+  /// In en, this message translates to:
+  /// **'Type your full name to sign.'**
+  String get sendSignature;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'This app was built without the address of the client pages.'**
+  String get sendNoSite;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'The amount changed in the meantime. Check it once more.'**
+  String get sendTotal;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'That is not possible any more. It changed in the meantime.'**
+  String get sendState;
+
+  /// History of a document
+  ///
+  /// In en, this message translates to:
+  /// **'Link made'**
+  String get eventLinkMade;
+
+  /// History of a document
+  ///
+  /// In en, this message translates to:
+  /// **'Sent to {email}'**
+  String eventSent(String email);
+
+  /// History of a document
+  ///
+  /// In en, this message translates to:
+  /// **'Opened by the client'**
+  String get eventOpened;
+
+  /// History of a document
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted by {name}'**
+  String eventAccepted(String name);
+
+  /// History of a document
+  ///
+  /// In en, this message translates to:
+  /// **'Declined by {name}'**
+  String eventDeclined(String name);
+
+  /// History of a document
+  ///
+  /// In en, this message translates to:
+  /// **'{name} asks: {text}'**
+  String eventAsked(String name, String text);
+
+  /// History of a document
+  ///
+  /// In en, this message translates to:
+  /// **'A code to sign was sent'**
+  String get eventCodeSent;
+
+  /// History of a document
+  ///
+  /// In en, this message translates to:
+  /// **'The code was entered'**
+  String get eventCodeRight;
+
+  /// History of a document
+  ///
+  /// In en, this message translates to:
+  /// **'Signed by {name}'**
+  String eventSigned(String name);
+
+  /// History of a document
+  ///
+  /// In en, this message translates to:
+  /// **'Signed by {name} (you)'**
+  String eventSignedByUs(String name);
+
+  /// History of a document
+  ///
+  /// In en, this message translates to:
+  /// **'Contract complete'**
+  String get eventComplete;
+
+  /// History of a document
+  ///
+  /// In en, this message translates to:
+  /// **'Taken back'**
+  String get eventWithdrawn;
+
+  /// History of a document
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get eventVoided;
+
+  /// History of a document
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get eventExpired;
+
+  /// History of a document
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get eventOverdue;
+
+  /// History of a document
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder sent'**
+  String get eventReminded;
+
+  /// History of a document
+  ///
+  /// In en, this message translates to:
+  /// **'{name} says it is paid'**
+  String eventSaysPaid(String name);
+
+  /// History of a document
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} received'**
+  String eventPaid(String amount);
+
+  /// History of a document
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get eventPaidAll;
+
+  /// History of a document
+  ///
+  /// In en, this message translates to:
+  /// **'Link turned off'**
+  String get eventLinkOff;
+
+  /// History of a document
+  ///
+  /// In en, this message translates to:
+  /// **'Link turned on'**
+  String get eventLinkOn;
+
+  /// History of a document
+  ///
+  /// In en, this message translates to:
+  /// **'New link made'**
+  String get eventLinkReset;
+
+  /// Heading
+  ///
+  /// In en, this message translates to:
+  /// **'Client page'**
+  String get portalTitle;
+
+  /// Text under a heading
+  ///
+  /// In en, this message translates to:
+  /// **'One link where the client finds everything you sent, with projects and what is still open.'**
+  String get portalText;
+
+  /// State
+  ///
+  /// In en, this message translates to:
+  /// **'The page is off.'**
+  String get portalIsOff;
+
+  /// State
+  ///
+  /// In en, this message translates to:
+  /// **'The page is on. It was not opened yet.'**
+  String get portalNotOpened;
+
+  /// State
+  ///
+  /// In en, this message translates to:
+  /// **'The page is on. Last opened {day}.'**
+  String portalOpened(String day);
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Show the link'**
+  String get portalLook;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Turn the page on'**
+  String get portalOn;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off'**
+  String get portalOff;
+
+  /// Help
+  ///
+  /// In en, this message translates to:
+  /// **'Typing your name here signs the contract.'**
+  String get typedHelp;
+
+  /// Button and title
+  ///
+  /// In en, this message translates to:
+  /// **'Add a line'**
+  String get addLine;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get moveLineUp;
+
+  /// Label
+  ///
+  /// In en, this message translates to:
+  /// **'Payment link (optional)'**
+  String get payLinkLabel;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Check and send'**
+  String get checkAndSend;
+
+  /// Kind of document where a line begins
+  ///
+  /// In en, this message translates to:
+  /// **'Contract'**
+  String get contractTitle;
+
+  /// Kind of document where a line begins
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice'**
+  String get invoiceTitle;
+
+  /// Date on an invoice
+  ///
+  /// In en, this message translates to:
+  /// **'Due {day}'**
+  String dueDay(String day);
 }
 
 class _StringsDelegate extends LocalizationsDelegate<Strings> {

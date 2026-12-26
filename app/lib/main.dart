@@ -30,6 +30,10 @@ import 'package:tapish/features/mail/data/mail.dart';
 import 'package:tapish/features/mail/data/memory_mail.dart';
 import 'package:tapish/features/mail/data/supabase_mail.dart';
 import 'package:tapish/features/mail/domain/mail.dart';
+import 'package:tapish/features/papers/data/memory_papers.dart';
+import 'package:tapish/features/papers/data/papers.dart';
+import 'package:tapish/features/papers/data/supabase_papers.dart';
+import 'package:tapish/features/papers/domain/paper.dart';
 import 'package:tapish/features/studio/data/memory_ai.dart';
 import 'package:tapish/features/studio/data/my_studio.dart';
 import 'package:tapish/features/studio/data/supabase_ai.dart';
@@ -56,6 +60,7 @@ Future<
     MailServer,
     AutomationServer,
     BookingServer,
+    PapersServer,
   )?
 >
 _connect() async {
@@ -70,6 +75,7 @@ _connect() async {
       SupabaseMail(client),
       SupabaseAutomation(client),
       SupabaseBooking(client),
+      SupabasePapers(client, url: _url),
     );
   }
   if (!_sample) return null;
@@ -85,6 +91,7 @@ _connect() async {
     mail,
     MemoryAutomation(backend, rows, mail),
     MemoryBooking(backend, rows),
+    MemoryPapers(backend, rows, mail),
   );
 }
 
@@ -102,7 +109,7 @@ Future<void> main() async {
     return true;
   };
   LicenseRegistry.addLicense(() async* {
-    for (final font in ['Fraunces', 'SchibstedGrotesk']) {
+    for (final font in ['Fraunces', 'SchibstedGrotesk', 'NotoSans']) {
       yield LicenseEntryWithLineBreaks([
         font,
       ], await rootBundle.loadString('assets/fonts/$font-OFL.txt'));
@@ -123,6 +130,7 @@ Future<void> main() async {
         mailServerProvider.overrideWithValue(server?.$5),
         automationServerProvider.overrideWithValue(server?.$6),
         bookingServerProvider.overrideWithValue(server?.$7),
+        papersServerProvider.overrideWithValue(server?.$8),
       ],
     ),
   );

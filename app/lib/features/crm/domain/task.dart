@@ -42,6 +42,7 @@ class Task {
   String get notes => _text('notes') ?? '';
   String? get leadId => _text('lead_id');
   String? get clientId => _text('client_id');
+  String? get projectId => _text('project_id');
   DateTime? get day => switch (_text('due_on')) {
     final day? => DateTime.parse(day),
     null => null,

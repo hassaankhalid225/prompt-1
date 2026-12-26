@@ -84,6 +84,8 @@ String doneWords(Strings s, Done done) {
     'tagged' => s.doneTagged(title, done.fact('tag')),
     'moved' => s.doneMoved(title, stageWord(s, done.fact('stage'))),
     'dismissed' => s.doneDismissed(title),
+    'documentMade' => s.doneDocumentMade(title),
+    'documentSent' => s.doneDocumentSent(title, name),
     'asked' => s.doneAsked(title, name),
     'sequenceStarted' => s.doneStarted(title, name),
     'followUpsStopped' => s.doneStopped(title, name),

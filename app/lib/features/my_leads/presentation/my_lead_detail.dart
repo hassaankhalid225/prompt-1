@@ -26,6 +26,7 @@ import 'package:tapish/features/my_leads/data/my_leads.dart';
 import 'package:tapish/features/my_leads/domain/my_lead.dart';
 import 'package:tapish/features/my_leads/presentation/lead_notes.dart';
 import 'package:tapish/features/my_leads/presentation/lead_words.dart';
+import 'package:tapish/features/papers/presentation/papers_screen.dart';
 import 'package:tapish/features/scoring/data/scores.dart';
 import 'package:tapish/features/scoring/presentation/score_words.dart';
 import 'package:tapish/features/studio/presentation/read_with_ai.dart';
@@ -332,6 +333,10 @@ class MyLeadDetail extends ConsumerWidget {
                         ],
                       ),
                       const SizedBox(height: TapishSpace.s6),
+                      if (lead.marketplace == null) ...[
+                        PapersPanel(leadId: lead.id),
+                        const SizedBox(height: TapishSpace.s6),
+                      ],
                       TasksPanel(lead: lead),
                       const SizedBox(height: TapishSpace.s6),
                       MessagesPanel(

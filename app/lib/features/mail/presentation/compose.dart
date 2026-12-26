@@ -261,7 +261,7 @@ class _ComposeDialogState extends ConsumerState<ComposeDialog> {
           : people.where((p) => p.email == wanted).firstOrNull;
     }
     if (_review case final review?) {
-      return _FirstReview(
+      return FirstReview(
         email: '${_fields['other_email']}',
         subject: _subject.text.trim(),
         body: _body.text.trimRight(),
@@ -472,8 +472,8 @@ class MailPreview extends StatelessWidget {
 }
 
 /// MAIL-03: the whole email once more before somebody gets the first one.
-class _FirstReview extends StatelessWidget {
-  const _FirstReview({
+class FirstReview extends StatelessWidget {
+  const FirstReview({
     required this.email,
     required this.subject,
     required this.body,
@@ -483,6 +483,7 @@ class _FirstReview extends StatelessWidget {
     required this.onWhy,
     required this.onBack,
     required this.onSend,
+    super.key,
   });
 
   final String email;

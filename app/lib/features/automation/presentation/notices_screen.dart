@@ -14,6 +14,8 @@ import 'package:tapish/features/automation/domain/automation.dart';
 import 'package:tapish/features/automation/presentation/automation_words.dart';
 import 'package:tapish/features/crm/presentation/crm_words.dart';
 import 'package:tapish/features/onboarding/presentation/about_you_screen.dart';
+import 'package:tapish/features/papers/data/papers.dart';
+import 'package:tapish/features/papers/domain/paper.dart';
 import 'package:tapish/features/settings/presentation/settings_page.dart';
 import 'package:tapish/features/shell/presentation/screen_header.dart';
 import 'package:tapish/features/workspace/presentation/workspace_controller.dart';
@@ -59,12 +61,23 @@ class NoticesScreen extends ConsumerWidget {
     final all = [...?found.value]..sort((a, b) => b.at.compareTo(a.at));
     final changes = ref.watch(automationChangesProvider);
     final person = ref.watch(myWorkspaceProvider).value?.person;
+    ref.watch(papersProvider);
     final off = {...?(person?['notices_off'] as List?)?.cast<String>()};
 
     void open(Notice notice) {
       if (changes != null) unawaited(changes.markRead([notice]));
+      // Notices about a paper name its number.
+      final paper = (ref.read(papersProvider).value ?? const <Paper>[])
+          .where(
+            (p) =>
+                p.number != null &&
+                notice.words.split(RegExp('[ :]')).contains(p.number),
+          )
+          .firstOrNull;
       context.go(
-        notice.kind == 'approval'
+        paper != null && const {'document', 'paid'}.contains(notice.kind)
+            ? Routes.paper(paper)
+            : notice.kind == 'approval'
             ? Routes.today
             : notice.leadId != null
             ? Routes.myLead(notice.leadId!)
@@ -119,6 +132,8 @@ class NoticesScreen extends ConsumerWidget {
                             'replied' || 'bounced' => TapishIcons.mail,
                             'booked' => TapishIcons.calendar,
                             'approval' => TapishIcons.check,
+                            'document' => TapishIcons.contracts,
+                            'paid' => TapishIcons.money,
                             'automation' => TapishIcons.automations,
                             _ => TapishIcons.bell,
                           },
@@ -139,6 +154,8 @@ class NoticesScreen extends ConsumerWidget {
                           ('replied', s.kindReplied),
                           ('booked', s.kindBooked),
                           ('approval', s.kindApproval),
+                          ('document', s.kindDocument),
+                          ('paid', s.kindPaid),
                           ('words', s.kindWords),
                           ('bounced', s.kindBounced),
                           ('automation', s.kindAutomation),
@@ -183,6 +200,18 @@ class MoreScreen extends StatelessWidget {
         ScreenHeader(title: s.more),
         for (final (name, line, icon, path) in [
           (s.clients, s.moreClients, TapishIcons.clients, Routes.clients),
+          (
+            s.documentsPlace,
+            s.moreDocuments,
+            TapishIcons.contracts,
+            Routes.documents,
+          ),
+          (
+            s.projectsPlace,
+            s.moreProjects,
+            TapishIcons.projects,
+            Routes.projects,
+          ),
           (s.calendar, s.moreCalendar, TapishIcons.calendar, Routes.calendar),
           (
             s.automations,

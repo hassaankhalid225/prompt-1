@@ -9,6 +9,9 @@ import 'package:tapish/features/automation/domain/automation.dart';
 import 'package:tapish/features/crm/data/crm.dart';
 import 'package:tapish/features/crm/domain/pipeline.dart';
 import 'package:tapish/features/mail/data/mail.dart';
+import 'package:tapish/features/papers/data/papers.dart';
+import 'package:tapish/features/papers/domain/paper.dart'
+    show Paper, PaperStatus;
 import 'package:tapish/features/sync/presentation/device.dart';
 
 /// Null in a build without a server. Set in main().
@@ -53,10 +56,14 @@ final Provider<List<Approval>> questionsProvider =
       ],
     );
 
-/// Emails and questions that wait for a yes.
+/// Emails, questions and contracts that wait for a yes.
 final Provider<int> waitingForYesProvider = Provider.autoDispose<int>(
   (ref) =>
-      ref.watch(approvalsProvider).length + ref.watch(questionsProvider).length,
+      ref.watch(approvalsProvider).length +
+      ref.watch(questionsProvider).length +
+      (ref.watch(papersProvider).value ?? const <Paper>[])
+          .where((p) => p.status == PaperStatus.signed)
+          .length,
 );
 
 final Provider<int> unreadNoticesProvider = Provider.autoDispose<int>(

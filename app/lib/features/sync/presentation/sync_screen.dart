@@ -161,7 +161,15 @@ String changeWords(Strings s, WaitingChange change) {
     SyncTable.notices => s.changeNotice,
     SyncTable.busyTimes => s.changeBusy,
     // Written by the server only.
-    SyncTable.enrolments || SyncTable.activity || SyncTable.bookings => '',
+    SyncTable.enrolments ||
+    SyncTable.activity ||
+    SyncTable.bookings ||
+    SyncTable.paperEvents => '',
+    SyncTable.papers => s.changePaper(title),
+    SyncTable.projects => s.changeProject(title),
+    SyncTable.schedules => s.changeSchedule(title),
+    SyncTable.payments => s.changePayment,
+    SyncTable.timeEntries => s.changeTime,
     SyncTable.drafts || SyncTable.draftVersions => s.changeDraft(title),
     SyncTable.templates when isNew => s.changeNewText(title),
     SyncTable.templates when deletes => s.changeTextDeleted(title),

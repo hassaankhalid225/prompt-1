@@ -361,10 +361,13 @@ class _Mark extends StatelessWidget {
 
 /// TASK-04: the tasks of one lead or client.
 class TasksPanel extends ConsumerStatefulWidget {
-  const TasksPanel({super.key, this.lead, this.clientId});
+  const TasksPanel({super.key, this.lead, this.clientId, this.projectId});
 
   final MyLead? lead;
   final String? clientId;
+
+  /// Only the tasks of this project.
+  final String? projectId;
 
   @override
   ConsumerState<TasksPanel> createState() => _TasksPanelState();
@@ -380,7 +383,9 @@ class _TasksPanelState extends ConsumerState<TasksPanel> {
     final lead = widget.lead;
     final all = [
       for (final task in ref.watch(tasksProvider).value ?? const <Task>[])
-        if (lead == null
+        if (widget.projectId != null
+            ? task.projectId == widget.projectId
+            : lead == null
             ? task.clientId == widget.clientId
             : task.leadId == lead.id)
           task,
@@ -421,6 +426,7 @@ class _TasksPanelState extends ConsumerState<TasksPanel> {
                       context,
                       leadId: lead?.id,
                       clientId: widget.clientId,
+                      projectId: widget.projectId,
                       nextStep: asks,
                     ),
             ),

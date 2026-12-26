@@ -217,7 +217,8 @@ class MemoryServer implements SyncServer {
         ChangeAnswer(key: change.key, refusal: reason, record: record);
     final table = backend.tables[change.table]!;
     final present = table[change.recordId];
-    if (change.fields['title'] == '' || change.fields['name'] == '') {
+    if ((change.fields['title'] == '' && change.table != SyncTable.papers) ||
+        change.fields['name'] == '') {
       return refuse(RefusalReason.valueNotAllowed);
     }
     if (change.kind == ChangeKind.update) {
@@ -237,6 +238,11 @@ class MemoryServer implements SyncServer {
           null, 'draft', 'review', 'notSent', 'logged', //
         }.contains(present?['status'])) {
       return refuse(RefusalReason.noPermission);
+    }
+    if (change.table == SyncTable.papers &&
+        !const {null, 'draft'}.contains(present?['status']) &&
+        fields.keys.any((f) => f != 'project_id' && f != 'reminders')) {
+      return refuse(RefusalReason.valueNotAllowed);
     }
     if (fields['other_email'] case final String email) {
       fields['other_email'] = email.trim().toLowerCase();
@@ -310,6 +316,7 @@ class MemoryServer implements SyncServer {
       SyncTable.draftVersions, SyncTable.templates, SyncTable.messages, //
       SyncTable.suppressions, SyncTable.sequences, SyncTable.automations, //
       SyncTable.approvals, SyncTable.notices, SyncTable.busyTimes, //
+      SyncTable.payments, SyncTable.timeEntries, //
     }.contains(change.table)) {
       _noteConflicts(change, present, record, conflicts);
     }
@@ -354,7 +361,17 @@ class MemoryServer implements SyncServer {
             !const {
               'draft', 'review', 'notSent', 'logged', //
             }.contains(record['status']),
-      SyncTable.enrolments || SyncTable.activity || SyncTable.bookings => true,
+      SyncTable.enrolments ||
+      SyncTable.activity ||
+      SyncTable.bookings ||
+      SyncTable.paperEvents => true,
+      SyncTable.papers =>
+        has('deleted_at') && record['kind'] == 'invoice' && has('number'),
+      SyncTable.payments => _badPayment(record),
+      SyncTable.timeEntries =>
+        has('ended_at') &&
+            DateTime.parse('${record['ended_at']}')
+                .isBefore(DateTime.parse('${record['started_at']}')),
       SyncTable.busyTimes =>
         !has('deleted_at') &&
             !DateTime.parse('${record['ends_at']}')
@@ -381,6 +398,41 @@ class MemoryServer implements SyncServer {
       ),
       _ => false,
     };
+  }
+
+  /// No money comes in for a draft, and no more goes back than came in.
+  bool _badPayment(Map<String, Object?> payment) {
+    final paper = backend.tables[SyncTable.papers]![payment['paper_id']];
+    if (paper == null ||
+        paper['kind'] != 'invoice' ||
+        const {'draft', 'void'}.contains(paper['status'])) {
+      return true;
+    }
+    var got = 0;
+    var off = 0;
+    for (final other in backend.tables[SyncTable.payments]!.values) {
+      if (other['paper_id'] != payment['paper_id'] ||
+          other['id'] == payment['id'] ||
+          other['deleted_at'] != null) {
+        continue;
+      }
+      final minor = (other['minor']! as num).toInt();
+      switch (other['kind']) {
+        case 'refund':
+          got -= minor;
+        case 'writeOff':
+          off += minor;
+        case _:
+          got += minor;
+      }
+    }
+    final minor = (payment['minor']! as num).toInt();
+    final due = (paper['due_minor'] as num? ?? 0).toInt();
+    return payment['deleted_at'] == null &&
+        (minor < 1 ||
+            payment['kind'] == 'refund' && minor > got ||
+            payment['kind'] == 'writeOff' &&
+                (got <= 0 || minor > due - got - off));
   }
 
   static bool _same(Object? a, Object? b) =>

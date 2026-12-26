@@ -32,6 +32,16 @@ import 'package:tapish/features/my_leads/presentation/my_leads_screen.dart';
 import 'package:tapish/features/onboarding/presentation/about_you_screen.dart';
 import 'package:tapish/features/onboarding/presentation/origins_screen.dart';
 import 'package:tapish/features/onboarding/presentation/rates_screen.dart';
+import 'package:tapish/features/papers/domain/paper.dart';
+import 'package:tapish/features/papers/presentation/paper_detail.dart';
+import 'package:tapish/features/papers/presentation/paper_editor.dart';
+import 'package:tapish/features/papers/presentation/paper_settings.dart';
+import 'package:tapish/features/papers/presentation/papers_screen.dart';
+import 'package:tapish/features/papers/presentation/schedules_screen.dart';
+import 'package:tapish/features/projects/presentation/project_detail.dart';
+import 'package:tapish/features/projects/presentation/project_form.dart';
+import 'package:tapish/features/projects/presentation/projects_screen.dart';
+import 'package:tapish/features/projects/presentation/time_screen.dart';
 import 'package:tapish/features/scoring/presentation/rules_screen.dart';
 import 'package:tapish/features/settings/presentation/account_settings.dart';
 import 'package:tapish/features/settings/presentation/appearance_screen.dart';
@@ -94,6 +104,53 @@ abstract final class Routes {
   static const emailTemplates = '/settings/templates/emails';
   static const newEmailTemplate = '/settings/templates/emails/new';
   static const mail = '/settings/email';
+  static const money = '/money';
+  static const schedules = '/money/recurring';
+  static const newSchedule = '/money/recurring/new';
+  static String schedule(String id) => '$schedules/$id';
+  static const documents = '/documents';
+  static const contracts = '/documents/contracts';
+  static const projects = '/projects';
+  static const time = '/projects/time';
+  static String project(String id) => '$projects/work/$id';
+  static String editProject(String id) => '${project(id)}/edit';
+  static String newProject({String? client}) =>
+      _with('$projects/new', {'client': client});
+  static const paperSettings = '/settings/documents';
+  static const clauses = '/settings/documents/clauses';
+
+  /// The list of a kind of paper.
+  static String papers(PaperKind kind) => switch (kind) {
+    PaperKind.proposal => documents,
+    PaperKind.contract => contracts,
+    PaperKind.invoice => money,
+  };
+  static String _papers(PaperKind kind) =>
+      kind == PaperKind.invoice ? money : documents;
+  static String paperOf(PaperKind kind, String id, {bool send = false}) =>
+      '${_papers(kind)}/${kind.name}/$id${send ? '?send=1' : ''}';
+  static String paper(Paper paper) => paperOf(paper.kind, paper.id);
+  static String editPaper(Paper p) => '${paper(p)}/edit';
+  static String newPaper(
+    PaperKind kind, {
+    String? client,
+    String? lead,
+    String? project,
+    String? milestone,
+  }) => _with('${_papers(kind)}/new/${kind.name}', {
+    'client': client,
+    'lead': lead,
+    'project': project,
+    'milestone': milestone,
+  });
+
+  static String _with(String path, Map<String, String?> about) {
+    final said = {
+      for (final MapEntry(:key, :value) in about.entries) key: ?value,
+    };
+    return said.isEmpty ? path : '$path?${Uri(queryParameters: said).query}';
+  }
+
   static const calendar = '/calendar';
   static String booking(String id) => '/calendar/booking/$id';
   static const bookingPage = '/settings/booking';
@@ -145,6 +202,12 @@ abstract final class Routes {
       path.startsWith('$clients/') ||
       path.startsWith('$myLeads/') ||
       path == notices ||
+      path == money ||
+      path.startsWith('$money/') ||
+      path == documents ||
+      path.startsWith('$documents/') ||
+      path == projects ||
+      path.startsWith('$projects/') ||
       path == more ||
       path == calendar ||
       path.startsWith('$calendar/') ||
@@ -398,6 +461,29 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           StatefulShellBranch(
             routes: [
+              _plain(
+                Routes.money,
+                (_) => const PapersScreen(PaperKind.invoice),
+              ),
+              _plain(Routes.schedules, (_) => const SchedulesScreen()),
+              _plain(
+                Routes.newSchedule,
+                (_) => const ScheduleEditor(),
+                onExit: mayLeave,
+              ),
+              _plain(
+                Routes.schedule(':id'),
+                (state) => ScheduleEditor(
+                  key: ValueKey(state.uri.path),
+                  id: state.pathParameters['id'],
+                ),
+                onExit: mayLeave,
+              ),
+              ..._papers(PaperKind.invoice, mayLeave),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
               _clients(Routes.clients, (_) => const ClientsScreen()),
               _clients(
                 Routes.newClient,
@@ -408,6 +494,35 @@ final routerProvider = Provider<GoRouter>((ref) {
               _clients(
                 Routes.editClient(':id'),
                 (id) => ClientsScreen(openId: id, task: ClientTask.edit),
+                onExit: mayLeave,
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              for (final kind in [PaperKind.proposal, PaperKind.contract]) ...[
+                _plain(Routes.papers(kind), (_) => PapersScreen(kind)),
+                ..._papers(kind, mayLeave),
+              ],
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              _plain(Routes.projects, (_) => const ProjectsScreen()),
+              _plain(Routes.time, (_) => const TimeScreen()),
+              _plain(
+                '${Routes.projects}/new',
+                (state) =>
+                    ProjectForm(clientId: state.uri.queryParameters['client']),
+                onExit: mayLeave,
+              ),
+              _plain(
+                Routes.project(':id'),
+                (state) => ProjectDetail(state.pathParameters['id']!),
+              ),
+              _plain(
+                Routes.editProject(':id'),
+                (state) => ProjectForm(id: state.pathParameters['id']),
                 onExit: mayLeave,
               ),
             ],
@@ -512,6 +627,8 @@ final routerProvider = Provider<GoRouter>((ref) {
                 onExit: mayLeave,
               ),
               _settings(Routes.mail, const MailSettings()),
+              _settings(Routes.paperSettings, const PaperSettingsScreen()),
+              _settings(Routes.clauses, const ClausesScreen()),
               _settings(Routes.bookingPage, const BookingSettings()),
               _settings(Routes.bookingHours, const BookingHours()),
               _settings(
@@ -573,6 +690,39 @@ GoRoute _plain(
   onExit: onExit,
   pageBuilder: (_, state) => _page(state.pageKey, screen(state)),
 );
+
+/// A new paper, an open one and its editor.
+List<GoRoute> _papers(PaperKind kind, ExitCallback mayLeave) => [
+  _plain(Routes.newPaper(kind), (state) {
+    final about = state.uri.queryParameters;
+    return PaperEditor(
+      key: ValueKey('$kind ${state.uri}'),
+      kind: kind,
+      leadId: about['lead'],
+      clientId: about['client'],
+      projectId: about['project'],
+      milestoneId: about['milestone'],
+    );
+  }, onExit: mayLeave),
+  _plain(
+    Routes.paperOf(kind, ':id'),
+    (state) => PaperDetail(
+      key: ValueKey(state.uri.path),
+      state.pathParameters['id']!,
+      kind: kind,
+      send: state.uri.queryParameters.containsKey('send'),
+    ),
+  ),
+  _plain(
+    '${Routes.paperOf(kind, ':id')}/edit',
+    (state) => PaperEditor(
+      key: ValueKey(state.uri.path),
+      id: state.pathParameters['id'],
+      kind: kind,
+    ),
+    onExit: mayLeave,
+  ),
+];
 
 GoRoute _clients(
   String path,

@@ -209,39 +209,39 @@ class Enrolment {
 /// What is known of an address before somebody writes to it.
 @immutable
 class AddressLook {
-  const AddressLook(this._json);
+  const AddressLook(this.json);
 
-  final Map<String, Object?> _json;
+  final Map<String, Object?> json;
 
-  bool get known => _json['known'] == true;
-  bool get wrote => _json['wrote'] == true || _json['enquiry'] == true;
+  bool get known => json['known'] == true;
+  bool get wrote => json['wrote'] == true || json['enquiry'] == true;
 
   /// The first email to somebody who never wrote.
   bool get isFirst => !known && !wrote;
-  String? get blocked => _json['blocked'] as String?;
-  String? get marketplace => _json['marketplace'] as String?;
-  bool get hasPostal => _json['postal'] == true;
-  int get today => _json['today'] as int? ?? 0;
-  int get limit => _json['limit'] as int? ?? 0;
-  int get firstLimit => _json['first_limit'] as int? ?? 0;
-  DateTime? get pausedUntil => _time(_json['paused_until']);
+  String? get blocked => json['blocked'] as String?;
+  String? get marketplace => json['marketplace'] as String?;
+  bool get hasPostal => json['postal'] == true;
+  int get today => json['today'] as int? ?? 0;
+  int get limit => json['limit'] as int? ?? 0;
+  int get firstLimit => json['first_limit'] as int? ?? 0;
+  DateTime? get pausedUntil => _time(json['paused_until']);
 }
 
 /// The server's answer to "Send" or "Start".
 @immutable
 class MailAnswer {
-  const MailAnswer(this._json);
+  const MailAnswer(this.json);
 
   MailAnswer.refused(String reason, [Map<String, Object?>? look])
     : this({'refused': reason, 'look': ?look});
 
-  final Map<String, Object?> _json;
+  final Map<String, Object?> json;
 
   /// Null when it was taken.
-  String? get refused => _json['refused'] as String?;
+  String? get refused => json['refused'] as String?;
   AddressLook get look =>
-      AddressLook(_json['look'] as Map<String, Object?>? ?? const {});
-  DateTime? get sendAt => _time(_json['send_at']);
+      AddressLook(json['look'] as Map<String, Object?>? ?? const {});
+  DateTime? get sendAt => _time(json['send_at']);
 }
 
 /// One step of a sequence with its real words and its day.
@@ -257,37 +257,37 @@ class PlannedStep extends SequenceStep {
 
 @immutable
 class SequencePlan extends MailAnswer {
-  const SequencePlan(super._json);
+  const SequencePlan(super.json);
 
   List<PlannedStep> get steps => [
     for (final step
-        in (_json['plan'] as List<Object?>? ?? const [])
+        in (json['plan'] as List<Object?>? ?? const [])
             .cast<Map<String, Object?>>())
       PlannedStep(step),
   ];
 
   /// Of another sequence that this one would take the place of.
-  String? get running => _json['running'] as String?;
+  String? get running => json['running'] as String?;
 }
 
 /// What the email settings show.
 @immutable
 class MailState {
-  const MailState(this._json, {required this.simulated});
+  const MailState(this.json, {required this.simulated});
 
-  final Map<String, Object?> _json;
+  final Map<String, Object?> json;
 
   /// The server has no mail service, so nothing leaves it.
   final bool simulated;
 
-  String get address => _json['address'] as String? ?? '';
+  String get address => json['address'] as String? ?? '';
 
   /// Null while no sending domain is set up.
-  String? get domain => _json['domain'] as String?;
-  DateTime? get pausedUntil => _time(_json['paused_until']);
-  String? get pausedFor => _json['paused_for'] as String?;
-  int get today => _json['today'] as int? ?? 0;
-  int get limit => _json['limit'] as int? ?? 0;
+  String? get domain => json['domain'] as String?;
+  DateTime? get pausedUntil => _time(json['paused_until']);
+  String? get pausedFor => json['paused_for'] as String?;
+  int get today => json['today'] as int? ?? 0;
+  int get limit => json['limit'] as int? ?? 0;
 }
 
 /// Sending and sequences. All of it needs a connection. Each call throws a

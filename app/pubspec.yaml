@@ -57,6 +57,10 @@ flutter:
     - assets/demo/
     - assets/fonts/Fraunces-OFL.txt
     - assets/fonts/SchibstedGrotesk-OFL.txt
+    # Only for the PDFs of documents.
+    - assets/fonts/NotoSans-Regular.ttf
+    - assets/fonts/NotoSans-Bold.ttf
+    - assets/fonts/NotoSans-OFL.txt
   fonts:
     - family: Fraunces
       fonts:

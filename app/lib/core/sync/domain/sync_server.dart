@@ -39,7 +39,19 @@ enum SyncTable {
   busyTimes('busy_times'),
 
   /// Meetings that visitors booked. Only the server writes them.
-  bookings('bookings');
+  bookings('bookings'),
+  projects('projects'),
+
+  /// Invoices that are made again and again.
+  schedules('schedules'),
+
+  /// Proposals, contracts and invoices.
+  papers('papers'),
+
+  /// The history of the papers. Only the server writes it.
+  paperEvents('paper_events'),
+  payments('payments'),
+  timeEntries('time_entries');
 
   const SyncTable(this.onServer);
 

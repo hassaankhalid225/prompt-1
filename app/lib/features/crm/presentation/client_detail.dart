@@ -23,6 +23,9 @@ import 'package:tapish/features/my_leads/data/my_leads.dart';
 import 'package:tapish/features/my_leads/domain/my_lead.dart';
 import 'package:tapish/features/my_leads/presentation/lead_notes.dart';
 import 'package:tapish/features/my_leads/presentation/my_lead_detail.dart';
+import 'package:tapish/features/papers/presentation/papers_screen.dart';
+import 'package:tapish/features/papers/presentation/portal_panel.dart';
+import 'package:tapish/features/projects/presentation/projects_screen.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
 
 List<Widget> clientMarks(Strings s, Client client) => [
@@ -323,6 +326,12 @@ class ClientDetail extends ConsumerWidget {
                           ].join(' · '),
                         ),
                       const SizedBox(height: TapishSpace.s6),
+                      if (client.marketplace == null) ...[
+                        PapersPanel(clientId: client.id),
+                        const SizedBox(height: TapishSpace.s6),
+                      ],
+                      ProjectsPanel(clientId: client.id),
+                      const SizedBox(height: TapishSpace.s6),
                       TasksPanel(clientId: client.id),
                       const SizedBox(height: TapishSpace.s6),
                       MessagesPanel(
@@ -408,6 +417,10 @@ class ClientDetail extends ConsumerWidget {
                           ),
                       ],
                       const SizedBox(height: TapishSpace.s6),
+                      if (client.marketplace == null) ...[
+                        PortalPanel(client.id),
+                        const SizedBox(height: TapishSpace.s6),
+                      ],
                       LeadNotes(clientId: client.id),
                       heading(s.history),
                       if (events.length == 1) Text(s.noHistory, style: small),

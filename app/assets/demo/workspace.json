@@ -21,7 +21,7 @@
       "proposalSent": 40,
       "negotiating": 70
     },
-    "address": "Northlight Studio\n1200 Example Avenue, Suite 4\nAustin, TX 78701"
+    "address": "1200 Example Avenue, Suite 4\nAustin, TX 78701"
   },
   "profile": [
     {
@@ -593,7 +593,8 @@
       "client_id": "client-3",
       "due_on": "@d-2",
       "done_at": "@-2d",
-      "created_at": "@-5d"
+      "created_at": "@-5d",
+      "project_id": "project-1"
     }
   ],
   "notes": [
@@ -898,6 +899,15 @@
       "client_id": null,
       "read_at": "@-20h",
       "created_at": "@-1d"
+    },
+    {
+      "id": "notice-paper",
+      "kind": "document",
+      "words": "Signed: C-0002 Marcus Bell",
+      "lead_id": null,
+      "client_id": "client-2",
+      "read_at": null,
+      "created_at": "@-20h"
     }
   ],
   "approvals": [],
@@ -1119,6 +1129,1215 @@
       "all_day": true,
       "label": "Conference",
       "created_at": "@-9d"
+    }
+  ],
+  "paper_settings": {
+    "invoice_prefix": "INV-",
+    "first_invoice": 1,
+    "days": 14,
+    "valid_days": 14,
+    "taxes": [],
+    "reverse_note": "Reverse charge: the customer accounts for the tax.",
+    "pay": [
+      {
+        "id": "pay-usd",
+        "name": "Bank transfer, USD",
+        "currency": "USD",
+        "lines": [
+          {
+            "label": "Account name",
+            "value": "Northlight Studio"
+          },
+          {
+            "label": "Bank",
+            "value": "Example Community Bank"
+          },
+          {
+            "label": "Routing number",
+            "value": "000000000"
+          },
+          {
+            "label": "Account number",
+            "value": "0000 1234 5678"
+          }
+        ],
+        "note": "Please use the invoice number as the reference."
+      },
+      {
+        "id": "pay-eur",
+        "name": "Bank transfer, EUR",
+        "currency": "EUR",
+        "lines": [
+          {
+            "label": "Account name",
+            "value": "Northlight Studio"
+          },
+          {
+            "label": "IBAN",
+            "value": "XX00 0000 0000 0000 0000 00"
+          },
+          {
+            "label": "BIC",
+            "value": "EXAMPLEX"
+          }
+        ],
+        "note": "Please use the invoice number as the reference."
+      },
+      {
+        "id": "pay-gbp",
+        "name": "Bank transfer, GBP",
+        "currency": "GBP",
+        "lines": [
+          {
+            "label": "Account name",
+            "value": "Northlight Studio"
+          },
+          {
+            "label": "Sort code",
+            "value": "00-00-00"
+          },
+          {
+            "label": "Account number",
+            "value": "00001234"
+          }
+        ],
+        "note": "Please use the invoice number as the reference."
+      }
+    ],
+    "notes": "Thank you for working with Northlight Studio.",
+    "terms": "",
+    "clauses": null,
+    "remind_days": [
+      -3,
+      1,
+      7,
+      14
+    ],
+    "remind_subject": "Invoice {{paper.number}}: {{paper.balance}} due {{paper.due}}",
+    "remind_body": "Hi {{client.first_name}},\n\nA short reminder about invoice {{paper.number}}. {{paper.balance}} is due on {{paper.due}}.\n\nThe invoice and the payment details are here:\n{{paper.link}}\n\nIf you have paid already, thank you, and please ignore this.\n\n{{my.name}}",
+    "invoice_subject": "Invoice {{paper.number}} from {{my.business_name}}",
+    "invoice_body": "Hi {{client.first_name}},\n\nHere is invoice {{paper.number}} for {{paper.balance}}, due on {{paper.due}}.\n\nThe invoice and the payment details are here:\n{{paper.link}}\n\nThank you,\n{{my.name}}",
+    "round_minutes": 0
+  },
+  "papers": [
+    {
+      "id": "paper-1",
+      "kind": "proposal",
+      "title": "Driver portal",
+      "currency": "EUR",
+      "content": {
+        "sections": [
+          {
+            "id": "s1",
+            "title": "Your project",
+            "body": "Drivers call the office to hear about their next tour. The portal shows each driver their tours, takes the proof of delivery as a photo, and tells the office at once."
+          },
+          {
+            "id": "s2",
+            "title": "What you get",
+            "body": "A web app for drivers that works on any phone.\nA page for the office with every tour of the day.\nSign-in with a code, no passwords.\nTwo weeks of corrections after the start."
+          },
+          {
+            "id": "s3",
+            "title": "Timeline",
+            "body": "Eight weeks in three steps, with something to try at the end of each."
+          }
+        ],
+        "items": [
+          {
+            "id": "i1",
+            "name": "Driver view",
+            "qty": 1000,
+            "price": 480000,
+            "details": "Tours, map link and proof of delivery"
+          },
+          {
+            "id": "i2",
+            "name": "Office view",
+            "qty": 1000,
+            "price": 360000,
+            "details": "Every tour of the day on one page"
+          },
+          {
+            "id": "i3",
+            "name": "Start and training",
+            "qty": 1000,
+            "price": 120000
+          }
+        ],
+        "taxes": [],
+        "deposit": {
+          "percent": 3000
+        },
+        "next": "contract"
+      },
+      "lead_id": "lead-9",
+      "client_id": "client-3",
+      "number": "P-0001",
+      "status": "accepted",
+      "ends_on": "@d-30",
+      "issued_on": "@d-46",
+      "to_email": "mara@schmidtfracht.example",
+      "to_name": "Mara Schmidt",
+      "first_sent_at": "@-46d",
+      "sent_at": "@-46d",
+      "viewed_at": "@-45d",
+      "views": 4,
+      "answered_at": "@-42d",
+      "created_at": "@-47d"
+    },
+    {
+      "id": "paper-2",
+      "kind": "contract",
+      "title": "Driver portal",
+      "currency": "EUR",
+      "content": {
+        "sections": [
+          {
+            "id": "c1",
+            "title": "The work",
+            "body": "The Contractor does the work described in the scope of this contract for the Client, with reasonable care and skill."
+          },
+          {
+            "id": "c2",
+            "title": "Price and payment",
+            "body": "The Client pays the price in this contract. Invoices are due within the number of days that is written on them."
+          },
+          {
+            "id": "c3",
+            "title": "Who owns the work",
+            "body": "The Client owns the final work once it is paid in full."
+          },
+          {
+            "id": "c4",
+            "title": "Law",
+            "body": "This contract follows the law of the State of Texas, United States."
+          }
+        ],
+        "scope": [
+          {
+            "id": "s1",
+            "title": "Your project",
+            "body": "Drivers call the office to hear about their next tour. The portal shows each driver their tours, takes the proof of delivery as a photo, and tells the office at once."
+          },
+          {
+            "id": "s2",
+            "title": "What you get",
+            "body": "A web app for drivers that works on any phone.\nA page for the office with every tour of the day.\nSign-in with a code, no passwords.\nTwo weeks of corrections after the start."
+          },
+          {
+            "id": "s3",
+            "title": "Timeline",
+            "body": "Eight weeks in three steps, with something to try at the end of each."
+          }
+        ],
+        "items": [
+          {
+            "id": "i1",
+            "name": "Driver view",
+            "qty": 1000,
+            "price": 480000,
+            "details": "Tours, map link and proof of delivery"
+          },
+          {
+            "id": "i2",
+            "name": "Office view",
+            "qty": 1000,
+            "price": 360000,
+            "details": "Every tour of the day on one page"
+          },
+          {
+            "id": "i3",
+            "name": "Start and training",
+            "qty": 1000,
+            "price": 120000
+          }
+        ],
+        "taxes": [],
+        "deposit": {
+          "percent": 3000
+        }
+      },
+      "lead_id": "lead-9",
+      "client_id": "client-3",
+      "project_id": "project-1",
+      "from_id": "paper-1",
+      "number": "C-0001",
+      "status": "complete",
+      "ends_on": "@d-12",
+      "issued_on": "@d-42",
+      "to_email": "mara@schmidtfracht.example",
+      "to_name": "Mara Schmidt",
+      "first_sent_at": "@-42d",
+      "sent_at": "@-42d",
+      "viewed_at": "@-42d",
+      "views": 2,
+      "answered_at": "@-41d",
+      "created_at": "@-42d"
+    },
+    {
+      "id": "paper-3",
+      "kind": "invoice",
+      "title": "Driver portal",
+      "currency": "EUR",
+      "content": {
+        "items": [
+          {
+            "id": "deposit",
+            "name": "Deposit for Driver portal",
+            "qty": 1000,
+            "price": 288000
+          }
+        ],
+        "taxes": [],
+        "is_deposit": true,
+        "pay": {
+          "id": "pay-eur",
+          "name": "Bank transfer, EUR",
+          "currency": "EUR",
+          "lines": [
+            {
+              "label": "Account name",
+              "value": "Northlight Studio"
+            },
+            {
+              "label": "IBAN",
+              "value": "XX00 0000 0000 0000 0000 00"
+            },
+            {
+              "label": "BIC",
+              "value": "EXAMPLEX"
+            }
+          ],
+          "note": "Please use the invoice number as the reference."
+        },
+        "notes": "Thank you for working with Northlight Studio."
+      },
+      "client_id": "client-3",
+      "project_id": "project-1",
+      "from_id": "paper-2",
+      "number": "INV-0002",
+      "status": "paid",
+      "days": 14,
+      "ends_on": "@d-27",
+      "issued_on": "@d-41",
+      "paid_on": "@d-35",
+      "to_email": "mara@schmidtfracht.example",
+      "to_name": "Mara Schmidt",
+      "first_sent_at": "@-41d",
+      "sent_at": "@-41d",
+      "viewed_at": "@-41d",
+      "views": 2,
+      "created_at": "@-41d"
+    },
+    {
+      "id": "paper-4",
+      "kind": "invoice",
+      "title": "Driver portal",
+      "currency": "EUR",
+      "content": {
+        "items": [
+          {
+            "id": "m1",
+            "name": "Driver view",
+            "qty": 1000,
+            "price": 336000,
+            "details": "Driver portal"
+          }
+        ],
+        "taxes": [],
+        "pay": {
+          "id": "pay-eur",
+          "name": "Bank transfer, EUR",
+          "currency": "EUR",
+          "lines": [
+            {
+              "label": "Account name",
+              "value": "Northlight Studio"
+            },
+            {
+              "label": "IBAN",
+              "value": "XX00 0000 0000 0000 0000 00"
+            },
+            {
+              "label": "BIC",
+              "value": "EXAMPLEX"
+            }
+          ],
+          "note": "Please use the invoice number as the reference."
+        },
+        "notes": "Thank you for working with Northlight Studio."
+      },
+      "client_id": "client-3",
+      "project_id": "project-1",
+      "number": "INV-0004",
+      "status": "viewed",
+      "days": 14,
+      "ends_on": "@d+6",
+      "issued_on": "@d-8",
+      "to_email": "mara@schmidtfracht.example",
+      "to_name": "Mara Schmidt",
+      "first_sent_at": "@-8d",
+      "sent_at": "@-8d",
+      "viewed_at": "@-7d",
+      "views": 3,
+      "reminders": true,
+      "created_at": "@-8d"
+    },
+    {
+      "id": "paper-5",
+      "kind": "invoice",
+      "title": "App maintenance",
+      "currency": "GBP",
+      "content": {
+        "items": [
+          {
+            "id": "i1",
+            "name": "App maintenance, two months ago",
+            "qty": 1000,
+            "price": 90000,
+            "details": "Updates, checks of both app stores and small fixes"
+          }
+        ],
+        "taxes": [],
+        "pay": {
+          "id": "pay-gbp",
+          "name": "Bank transfer, GBP",
+          "currency": "GBP",
+          "lines": [
+            {
+              "label": "Account name",
+              "value": "Northlight Studio"
+            },
+            {
+              "label": "Sort code",
+              "value": "00-00-00"
+            },
+            {
+              "label": "Account number",
+              "value": "00001234"
+            }
+          ],
+          "note": "Please use the invoice number as the reference."
+        },
+        "reference": "PO 2291"
+      },
+      "client_id": "client-1",
+      "project_id": "project-2",
+      "schedule_id": "schedule-1",
+      "number": "INV-0001",
+      "status": "paid",
+      "days": 14,
+      "ends_on": "@d-46",
+      "issued_on": "@d-60",
+      "paid_on": "@d-48",
+      "to_email": "accounts@harbourfinch.example",
+      "to_name": "Ruth Agar",
+      "first_sent_at": "@-60d",
+      "sent_at": "@-60d",
+      "viewed_at": "@-59d",
+      "views": 1,
+      "created_at": "@-60d"
+    },
+    {
+      "id": "paper-6",
+      "kind": "invoice",
+      "title": "App maintenance",
+      "currency": "GBP",
+      "content": {
+        "items": [
+          {
+            "id": "i1",
+            "name": "App maintenance, last month",
+            "qty": 1000,
+            "price": 90000,
+            "details": "Updates, checks of both app stores and small fixes"
+          }
+        ],
+        "taxes": [],
+        "pay": {
+          "id": "pay-gbp",
+          "name": "Bank transfer, GBP",
+          "currency": "GBP",
+          "lines": [
+            {
+              "label": "Account name",
+              "value": "Northlight Studio"
+            },
+            {
+              "label": "Sort code",
+              "value": "00-00-00"
+            },
+            {
+              "label": "Account number",
+              "value": "00001234"
+            }
+          ],
+          "note": "Please use the invoice number as the reference."
+        },
+        "reference": "PO 2318"
+      },
+      "client_id": "client-1",
+      "project_id": "project-2",
+      "schedule_id": "schedule-1",
+      "number": "INV-0003",
+      "status": "overdue",
+      "days": 14,
+      "ends_on": "@d-5",
+      "issued_on": "@d-19",
+      "to_email": "accounts@harbourfinch.example",
+      "to_name": "Ruth Agar",
+      "first_sent_at": "@-19d",
+      "sent_at": "@-19d",
+      "viewed_at": "@-18d",
+      "views": 2,
+      "reminders": true,
+      "created_at": "@-19d"
+    },
+    {
+      "id": "paper-7",
+      "kind": "proposal",
+      "title": "Inventory app",
+      "currency": "USD",
+      "content": {
+        "sections": [
+          {
+            "id": "s1",
+            "title": "Your project",
+            "body": "Your team counts stock on paper and types it in at night. The app counts with the camera of a phone and the numbers are right the moment they are taken."
+          },
+          {
+            "id": "s2",
+            "title": "What you get",
+            "body": "An app for iPhone and Android.\nCounting by barcode, also without a connection.\nA daily list of what runs low.\nA copy of every number to your spreadsheet."
+          },
+          {
+            "id": "s3",
+            "title": "Timeline",
+            "body": "Ten weeks. The first version is on your phones after four."
+          }
+        ],
+        "items": [
+          {
+            "id": "i1",
+            "name": "Inventory app",
+            "qty": 1000,
+            "price": 1180000,
+            "details": "Both phones, camera counting, offline"
+          },
+          {
+            "id": "i2",
+            "name": "Spreadsheet copy",
+            "qty": 1000,
+            "price": 90000
+          },
+          {
+            "id": "i3",
+            "name": "Label printing",
+            "qty": 1000,
+            "price": 140000,
+            "details": "Print barcodes for goods without one",
+            "optional": true,
+            "picked": false
+          }
+        ],
+        "taxes": [],
+        "deposit": {
+          "percent": 3000
+        },
+        "next": "contract"
+      },
+      "lead_id": "lead-5",
+      "number": "P-0003",
+      "status": "viewed",
+      "ends_on": "@d+8",
+      "issued_on": "@d-6",
+      "to_email": "priya@ramansupply.example",
+      "to_name": "Priya Raman",
+      "first_sent_at": "@-6d",
+      "sent_at": "@-6d",
+      "viewed_at": "@-5d",
+      "views": 3,
+      "created_at": "@-7d"
+    },
+    {
+      "id": "paper-8",
+      "kind": "proposal",
+      "title": "Gatherly, first version",
+      "currency": "USD",
+      "content": {
+        "sections": [
+          {
+            "id": "s1",
+            "title": "Your project",
+            "body": "Gatherly helps neighbours lend and borrow tools. The first version needs to prove that people list a tool and that somebody asks for it."
+          },
+          {
+            "id": "s2",
+            "title": "What you get",
+            "body": "Sign-up, listing a tool, asking for one and a chat.\nPayments of a deposit through your own Stripe account.\nAn admin page."
+          },
+          {
+            "id": "s3",
+            "title": "Timeline",
+            "body": "Twelve weeks, with a test in one neighbourhood after eight."
+          }
+        ],
+        "items": [
+          {
+            "id": "i1",
+            "name": "Marketplace, first version",
+            "qty": 1000,
+            "price": 1450000
+          },
+          {
+            "id": "i2",
+            "name": "Admin page",
+            "qty": 1000,
+            "price": 250000
+          }
+        ],
+        "taxes": [],
+        "deposit": {
+          "percent": 2500
+        },
+        "next": "contract"
+      },
+      "lead_id": "lead-12",
+      "client_id": "client-2",
+      "number": "P-0002",
+      "status": "accepted",
+      "ends_on": "@d+1",
+      "issued_on": "@d-15",
+      "to_email": "marcus@gatherly.example",
+      "to_name": "Marcus Bell",
+      "first_sent_at": "@-15d",
+      "sent_at": "@-15d",
+      "viewed_at": "@-14d",
+      "views": 5,
+      "answered_at": "@-12d",
+      "created_at": "@-16d"
+    },
+    {
+      "id": "paper-9",
+      "kind": "contract",
+      "title": "Gatherly, first version",
+      "currency": "USD",
+      "content": {
+        "sections": [
+          {
+            "id": "c1",
+            "title": "The work",
+            "body": "The Contractor does the work described in the scope of this contract for the Client, with reasonable care and skill."
+          },
+          {
+            "id": "c2",
+            "title": "Price and payment",
+            "body": "The Client pays the price in this contract. Invoices are due within the number of days that is written on them."
+          },
+          {
+            "id": "c3",
+            "title": "Who owns the work",
+            "body": "The Client owns the final work once it is paid in full."
+          },
+          {
+            "id": "c4",
+            "title": "Law",
+            "body": "This contract follows the law of the State of Texas, United States."
+          }
+        ],
+        "scope": [
+          {
+            "id": "s1",
+            "title": "Your project",
+            "body": "Gatherly helps neighbours lend and borrow tools. The first version needs to prove that people list a tool and that somebody asks for it."
+          },
+          {
+            "id": "s2",
+            "title": "What you get",
+            "body": "Sign-up, listing a tool, asking for one and a chat.\nPayments of a deposit through your own Stripe account.\nAn admin page."
+          },
+          {
+            "id": "s3",
+            "title": "Timeline",
+            "body": "Twelve weeks, with a test in one neighbourhood after eight."
+          }
+        ],
+        "items": [
+          {
+            "id": "i1",
+            "name": "Marketplace, first version",
+            "qty": 1000,
+            "price": 1450000
+          },
+          {
+            "id": "i2",
+            "name": "Admin page",
+            "qty": 1000,
+            "price": 250000
+          }
+        ],
+        "taxes": [],
+        "deposit": {
+          "percent": 2500
+        }
+      },
+      "lead_id": "lead-12",
+      "client_id": "client-2",
+      "from_id": "paper-8",
+      "number": "C-0002",
+      "status": "signed",
+      "ends_on": "@d+20",
+      "issued_on": "@d-9",
+      "to_email": "marcus@gatherly.example",
+      "to_name": "Marcus Bell",
+      "first_sent_at": "@-9d",
+      "sent_at": "@-9d",
+      "viewed_at": "@-8d",
+      "views": 2,
+      "answered_at": "@-20h",
+      "created_at": "@-10d"
+    }
+  ],
+  "paper_events": [
+    {
+      "id": "event-1",
+      "paper_id": "paper-1",
+      "what": "sent",
+      "who": "Lena Fischer",
+      "facts": {
+        "how": "email",
+        "email": "mara@schmidtfracht.example"
+      },
+      "sent_version": 1,
+      "at": "@-46d",
+      "seal": "",
+      "created_at": "@-46d"
+    },
+    {
+      "id": "event-2",
+      "paper_id": "paper-1",
+      "what": "opened",
+      "who": "",
+      "facts": {},
+      "sent_version": 1,
+      "at": "@-45d",
+      "seal": "",
+      "created_at": "@-45d"
+    },
+    {
+      "id": "event-3",
+      "paper_id": "paper-2",
+      "what": "sent",
+      "who": "Lena Fischer",
+      "facts": {
+        "how": "email",
+        "email": "mara@schmidtfracht.example"
+      },
+      "sent_version": 1,
+      "at": "@-42d",
+      "seal": "",
+      "created_at": "@-42d"
+    },
+    {
+      "id": "event-4",
+      "paper_id": "paper-2",
+      "what": "opened",
+      "who": "",
+      "facts": {},
+      "sent_version": 1,
+      "at": "@-42d",
+      "seal": "",
+      "created_at": "@-42d"
+    },
+    {
+      "id": "event-5",
+      "paper_id": "paper-3",
+      "what": "sent",
+      "who": "Lena Fischer",
+      "facts": {
+        "how": "email",
+        "email": "mara@schmidtfracht.example"
+      },
+      "sent_version": 1,
+      "at": "@-41d",
+      "seal": "",
+      "created_at": "@-41d"
+    },
+    {
+      "id": "event-6",
+      "paper_id": "paper-3",
+      "what": "opened",
+      "who": "",
+      "facts": {},
+      "sent_version": 1,
+      "at": "@-41d",
+      "seal": "",
+      "created_at": "@-41d"
+    },
+    {
+      "id": "event-7",
+      "paper_id": "paper-4",
+      "what": "sent",
+      "who": "Lena Fischer",
+      "facts": {
+        "how": "email",
+        "email": "mara@schmidtfracht.example"
+      },
+      "sent_version": 1,
+      "at": "@-8d",
+      "seal": "",
+      "created_at": "@-8d"
+    },
+    {
+      "id": "event-8",
+      "paper_id": "paper-4",
+      "what": "opened",
+      "who": "",
+      "facts": {},
+      "sent_version": 1,
+      "at": "@-7d",
+      "seal": "",
+      "created_at": "@-7d"
+    },
+    {
+      "id": "event-9",
+      "paper_id": "paper-5",
+      "what": "sent",
+      "who": "Lena Fischer",
+      "facts": {
+        "how": "email",
+        "email": "accounts@harbourfinch.example"
+      },
+      "sent_version": 1,
+      "at": "@-60d",
+      "seal": "",
+      "created_at": "@-60d"
+    },
+    {
+      "id": "event-10",
+      "paper_id": "paper-5",
+      "what": "opened",
+      "who": "",
+      "facts": {},
+      "sent_version": 1,
+      "at": "@-59d",
+      "seal": "",
+      "created_at": "@-59d"
+    },
+    {
+      "id": "event-11",
+      "paper_id": "paper-6",
+      "what": "sent",
+      "who": "Lena Fischer",
+      "facts": {
+        "how": "email",
+        "email": "accounts@harbourfinch.example"
+      },
+      "sent_version": 1,
+      "at": "@-19d",
+      "seal": "",
+      "created_at": "@-19d"
+    },
+    {
+      "id": "event-12",
+      "paper_id": "paper-6",
+      "what": "opened",
+      "who": "",
+      "facts": {},
+      "sent_version": 1,
+      "at": "@-18d",
+      "seal": "",
+      "created_at": "@-18d"
+    },
+    {
+      "id": "event-13",
+      "paper_id": "paper-7",
+      "what": "sent",
+      "who": "Lena Fischer",
+      "facts": {
+        "how": "email",
+        "email": "priya@ramansupply.example"
+      },
+      "sent_version": 1,
+      "at": "@-6d",
+      "seal": "",
+      "created_at": "@-6d"
+    },
+    {
+      "id": "event-14",
+      "paper_id": "paper-7",
+      "what": "opened",
+      "who": "",
+      "facts": {},
+      "sent_version": 1,
+      "at": "@-5d",
+      "seal": "",
+      "created_at": "@-5d"
+    },
+    {
+      "id": "event-15",
+      "paper_id": "paper-8",
+      "what": "sent",
+      "who": "Lena Fischer",
+      "facts": {
+        "how": "email",
+        "email": "marcus@gatherly.example"
+      },
+      "sent_version": 1,
+      "at": "@-15d",
+      "seal": "",
+      "created_at": "@-15d"
+    },
+    {
+      "id": "event-16",
+      "paper_id": "paper-8",
+      "what": "opened",
+      "who": "",
+      "facts": {},
+      "sent_version": 1,
+      "at": "@-14d",
+      "seal": "",
+      "created_at": "@-14d"
+    },
+    {
+      "id": "event-17",
+      "paper_id": "paper-9",
+      "what": "sent",
+      "who": "Lena Fischer",
+      "facts": {
+        "how": "email",
+        "email": "marcus@gatherly.example"
+      },
+      "sent_version": 1,
+      "at": "@-9d",
+      "seal": "",
+      "created_at": "@-9d"
+    },
+    {
+      "id": "event-18",
+      "paper_id": "paper-9",
+      "what": "opened",
+      "who": "",
+      "facts": {},
+      "sent_version": 1,
+      "at": "@-8d",
+      "seal": "",
+      "created_at": "@-8d"
+    },
+    {
+      "id": "event-19",
+      "paper_id": "paper-1",
+      "what": "accepted",
+      "who": "Mara Schmidt",
+      "facts": {},
+      "sent_version": 1,
+      "at": "@-42d",
+      "seal": "",
+      "created_at": "@-42d"
+    },
+    {
+      "id": "event-20",
+      "paper_id": "paper-2",
+      "what": "signedByUs",
+      "who": "Lena Fischer",
+      "facts": {},
+      "sent_version": 1,
+      "at": "@-42d",
+      "seal": "",
+      "created_at": "@-42d"
+    },
+    {
+      "id": "event-21",
+      "paper_id": "paper-2",
+      "what": "signed",
+      "who": "Mara Schmidt",
+      "facts": {
+        "email": "mara@schmidtfracht.example"
+      },
+      "sent_version": 1,
+      "at": "@-41d",
+      "seal": "",
+      "created_at": "@-41d"
+    },
+    {
+      "id": "event-22",
+      "paper_id": "paper-2",
+      "what": "complete",
+      "who": "",
+      "facts": {},
+      "sent_version": 1,
+      "at": "@-41d",
+      "seal": "",
+      "created_at": "@-41d"
+    },
+    {
+      "id": "event-23",
+      "paper_id": "paper-3",
+      "what": "paid",
+      "who": "",
+      "facts": {
+        "minor": 288000
+      },
+      "sent_version": 1,
+      "at": "@-35d",
+      "seal": "",
+      "created_at": "@-35d"
+    },
+    {
+      "id": "event-24",
+      "paper_id": "paper-5",
+      "what": "paid",
+      "who": "",
+      "facts": {
+        "minor": 90000
+      },
+      "sent_version": 1,
+      "at": "@-48d",
+      "seal": "",
+      "created_at": "@-48d"
+    },
+    {
+      "id": "event-25",
+      "paper_id": "paper-6",
+      "what": "overdue",
+      "who": "",
+      "facts": {},
+      "sent_version": 1,
+      "at": "@-4d",
+      "seal": "",
+      "created_at": "@-4d"
+    },
+    {
+      "id": "event-26",
+      "paper_id": "paper-6",
+      "what": "reminded",
+      "who": "",
+      "facts": {
+        "day": 1
+      },
+      "sent_version": 1,
+      "at": "@-4d",
+      "seal": "",
+      "created_at": "@-4d"
+    },
+    {
+      "id": "event-27",
+      "paper_id": "paper-8",
+      "what": "accepted",
+      "who": "Marcus Bell",
+      "facts": {},
+      "sent_version": 1,
+      "at": "@-12d",
+      "seal": "",
+      "created_at": "@-12d"
+    },
+    {
+      "id": "event-28",
+      "paper_id": "paper-9",
+      "what": "signed",
+      "who": "Marcus Bell",
+      "facts": {
+        "email": "marcus@gatherly.example"
+      },
+      "sent_version": 1,
+      "at": "@-20h",
+      "seal": "",
+      "created_at": "@-20h"
+    }
+  ],
+  "payments": [
+    {
+      "id": "payment-1",
+      "paper_id": "paper-3",
+      "kind": "payment",
+      "minor": 288000,
+      "paid_on": "@d-35",
+      "method": "bank",
+      "note": "",
+      "created_at": "@-35d"
+    },
+    {
+      "id": "payment-2",
+      "paper_id": "paper-5",
+      "kind": "payment",
+      "minor": 90000,
+      "paid_on": "@d-48",
+      "method": "bank",
+      "note": "",
+      "created_at": "@-48d"
+    }
+  ],
+  "projects": [
+    {
+      "id": "project-1",
+      "name": "Driver portal",
+      "client_id": "client-3",
+      "lead_id": "lead-9",
+      "paper_id": "paper-2",
+      "status": "active",
+      "notes": "Mara tests on the phone of a driver each Friday.",
+      "starts_on": "@d-41",
+      "ends_on": "@d+17",
+      "currency": "EUR",
+      "budget_minor": 960000,
+      "milestones": [
+        {
+          "id": "m1",
+          "name": "Driver view",
+          "minor": 336000,
+          "due_on": "@d-8",
+          "done_at": "@-8d",
+          "paper_id": "paper-4"
+        },
+        {
+          "id": "m2",
+          "name": "Office view",
+          "minor": 252000,
+          "due_on": "@d+5",
+          "done_at": null
+        },
+        {
+          "id": "m3",
+          "name": "Start and training",
+          "minor": 84000,
+          "due_on": "@d+17",
+          "done_at": null
+        }
+      ],
+      "shared": true,
+      "created_at": "@-41d"
+    },
+    {
+      "id": "project-2",
+      "name": "App maintenance",
+      "client_id": "client-1",
+      "lead_id": "lead-10",
+      "status": "active",
+      "notes": "",
+      "starts_on": "@d-70",
+      "currency": "GBP",
+      "hourly_minor": 7500,
+      "milestones": [],
+      "shared": true,
+      "created_at": "@-70d"
+    }
+  ],
+  "schedules": [
+    {
+      "id": "schedule-1",
+      "client_id": "client-1",
+      "name": "App maintenance",
+      "currency": "GBP",
+      "content": {
+        "items": [
+          {
+            "id": "i1",
+            "name": "App maintenance, {month}",
+            "qty": 1000,
+            "price": 90000,
+            "details": "Updates, checks of both app stores and small fixes"
+          }
+        ],
+        "taxes": [],
+        "pay": {
+          "id": "pay-gbp",
+          "name": "Bank transfer, GBP",
+          "currency": "GBP",
+          "lines": [
+            {
+              "label": "Account name",
+              "value": "Northlight Studio"
+            },
+            {
+              "label": "Sort code",
+              "value": "00-00-00"
+            },
+            {
+              "label": "Account number",
+              "value": "00001234"
+            }
+          ],
+          "note": "Please use the invoice number as the reference."
+        }
+      },
+      "days": 14,
+      "every": "month",
+      "first_on": "@d-49",
+      "next_on": "@d+11",
+      "is_on": true,
+      "automatic": false,
+      "to_email": "accounts@harbourfinch.example",
+      "to_name": "Ruth Agar",
+      "created_at": "@-60d"
+    }
+  ],
+  "time_entries": [
+    {
+      "id": "time-1",
+      "project_id": "project-1",
+      "note": "Office view: list of tours",
+      "started_at": "@d-1 09:10",
+      "ended_at": "@d-1 12:05",
+      "day": "@d-1",
+      "billable": true,
+      "paper_id": null,
+      "created_at": "@-1d"
+    },
+    {
+      "id": "time-2",
+      "project_id": "project-2",
+      "note": "Extra: sign-in problem on older phones",
+      "started_at": "@d-1 13:30",
+      "ended_at": "@d-1 15:00",
+      "day": "@d-1",
+      "billable": true,
+      "paper_id": null,
+      "created_at": "@-1d"
+    },
+    {
+      "id": "time-3",
+      "project_id": "project-1",
+      "note": "Office view: list of tours",
+      "started_at": "@d-2 09:00",
+      "ended_at": "@d-2 12:30",
+      "day": "@d-2",
+      "billable": true,
+      "paper_id": null,
+      "created_at": "@-1d"
+    },
+    {
+      "id": "time-4",
+      "project_id": "project-1",
+      "note": "Call with Mara",
+      "started_at": "@d-2 14:00",
+      "ended_at": "@d-2 14:45",
+      "day": "@d-2",
+      "billable": false,
+      "paper_id": null,
+      "created_at": "@-1d"
+    },
+    {
+      "id": "time-5",
+      "project_id": "project-2",
+      "note": "Extra: sign-in problem on older phones",
+      "started_at": "@d-3 10:15",
+      "ended_at": "@d-3 12:45",
+      "day": "@d-3",
+      "billable": true,
+      "paper_id": null,
+      "created_at": "@-1d"
+    },
+    {
+      "id": "time-6",
+      "project_id": "project-1",
+      "note": "Office view: search",
+      "started_at": "@d-4 09:05",
+      "ended_at": "@d-4 11:50",
+      "day": "@d-4",
+      "billable": true,
+      "paper_id": null,
+      "created_at": "@-1d"
     }
   ]
 }

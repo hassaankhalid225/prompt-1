@@ -12,6 +12,7 @@ import 'package:tapish/core/sync/domain/sync_server.dart';
 import 'package:tapish/features/automation/data/automation.dart';
 import 'package:tapish/features/automation/presentation/notices_screen.dart';
 import 'package:tapish/features/demo/data/demo_providers.dart';
+import 'package:tapish/features/projects/presentation/time_parts.dart';
 import 'package:tapish/features/settings/presentation/keep_account.dart';
 import 'package:tapish/features/sync/presentation/device.dart';
 import 'package:tapish/features/sync/presentation/sync_mark.dart';
@@ -89,7 +90,20 @@ class _TapishShellState extends ConsumerState<TapishShell> {
         (s.today, TapishIcons.today, Routes.today, _Where.all),
         (s.leads, TapishIcons.leads, Routes.myLeads, _Where.all),
         (s.pipeline, TapishIcons.pipeline, Routes.pipeline, _Where.all),
+        (s.moneyPlace, TapishIcons.money, Routes.money, _Where.all),
         (s.clients, TapishIcons.clients, Routes.clients, _Where.sidebar),
+        (
+          s.documentsPlace,
+          TapishIcons.contracts,
+          Routes.documents,
+          _Where.sidebar,
+        ),
+        (
+          s.projectsPlace,
+          TapishIcons.projects,
+          Routes.projects,
+          _Where.sidebar,
+        ),
         (s.calendar, TapishIcons.calendar, Routes.calendar, _Where.sidebar),
         (
           s.automations,
@@ -118,6 +132,12 @@ class _TapishShellState extends ConsumerState<TapishShell> {
         (location.startsWith('${Routes.myLeads}/') ||
             location.startsWith('${Routes.clients}/') ||
             location.startsWith('${Routes.calendar}/') ||
+            location.startsWith('${Routes.documents}/') &&
+                location != Routes.contracts ||
+            location.startsWith('${Routes.projects}/') &&
+                location != Routes.time ||
+            location.startsWith('${Routes.money}/') &&
+                location != Routes.schedules ||
             location.startsWith('${Routes.automations}/rule') ||
             location == Routes.newAutomation);
     final content = Semantics(
@@ -142,11 +162,18 @@ class _TapishShellState extends ConsumerState<TapishShell> {
       size: size,
       workspace: ref.watch(myWorkspaceProvider).value?.name ?? '',
       approvals: ref.watch(waitingForYesProvider),
-      mark: const Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      mark: const Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
         children: [
-          Flexible(child: SyncMark(word: true)),
-          NoticeBell(),
+          RunningClock(),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Flexible(child: SyncMark(word: true)),
+              NoticeBell(),
+            ],
+          ),
         ],
       ),
     );

@@ -74,6 +74,7 @@ class MemoryRows implements RowServer {
       'finished_at': null,
     });
     _table('autopilot').add({'workspace_id': id});
+    _table('paper_settings').add({'workspace_id': id});
     _table('goals').add({
       'workspace_id': id,
       'income_minor': null,

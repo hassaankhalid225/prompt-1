@@ -139,7 +139,10 @@ void main() {
     );
     await tester.enterText(_field(_s.mailBody), 'Hi Priya, any news?');
     await _tap(tester, _button(_s.approveYes));
-    expect(find.text(_s.approvals), findsNothing);
+    expect(
+      find.text(_s.approvalLine('Priya Raman', 'Following up on the proposal')),
+      findsNothing,
+    );
     final going = _of(app, 'lead-5').first;
     expect(going.body, 'Hi Priya, any news?');
     expect(going.status, MailStatus.queued);

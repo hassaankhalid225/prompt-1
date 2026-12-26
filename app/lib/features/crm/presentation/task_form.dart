@@ -23,8 +23,11 @@ class DateField extends StatelessWidget {
     required this.value,
     required this.onChanged,
     super.key,
+    this.needed = false,
   });
 
+  /// A date that can't be left out.
+  final bool needed;
   final String label;
   final DateTime? value;
   final ValueChanged<DateTime?> onChanged;
@@ -53,7 +56,7 @@ class DateField extends StatelessWidget {
                 if (picked != null) onChanged(picked);
               },
             ),
-            if (day != null)
+            if (day != null && !needed)
               TapishIconButton(
                 icon: TapishIcons.close,
                 label: s.clearDate,
@@ -95,6 +98,7 @@ Future<bool> showTaskForm(
   Task? task,
   String? leadId,
   String? clientId,
+  String? projectId,
   bool nextStep = false,
   DateTime? day,
   int? minutes,
@@ -105,6 +109,7 @@ Future<bool> showTaskForm(
         task: task,
         leadId: leadId,
         clientId: clientId,
+        projectId: projectId,
         nextStep: nextStep,
         day: day,
         minutes: minutes,
@@ -118,6 +123,7 @@ class TaskForm extends ConsumerStatefulWidget {
     this.task,
     this.leadId,
     this.clientId,
+    this.projectId,
     this.nextStep = false,
     this.day,
     this.minutes,
@@ -128,6 +134,7 @@ class TaskForm extends ConsumerStatefulWidget {
   /// What a new task belongs to.
   final String? leadId;
   final String? clientId;
+  final String? projectId;
   final bool nextStep;
 
   /// When a new task is due.
@@ -166,6 +173,7 @@ class _TaskFormState extends ConsumerState<TaskForm> {
       'notes': _notes.text.trim(),
       'lead_id': _lead,
       'client_id': _client,
+      if (_task == null) 'project_id': ?widget.projectId,
       'due_on': day == null ? null : dayText(day),
       'due_at': day == null || _minutes == null ? null : clockText(_minutes!),
       if (day == null || _minutes == null) 'time_zone': null,

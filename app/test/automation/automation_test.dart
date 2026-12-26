@@ -221,7 +221,7 @@ void main() {
     tester,
   ) async {
     final (app, demo) = await _open(tester, '/notifications');
-    expect(app.read(unreadNoticesProvider), 2);
+    expect(app.read(unreadNoticesProvider), 3);
     await _tap(tester, _button(_s.noticesRead));
     expect(app.read(unreadNoticesProvider), 0);
     await _tap(tester, find.text(_s.kindReplied));

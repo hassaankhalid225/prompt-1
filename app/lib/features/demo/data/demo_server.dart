@@ -18,6 +18,8 @@ import 'package:tapish/features/calendar/data/memory_booking.dart';
 import 'package:tapish/features/demo/data/demo_providers.dart';
 import 'package:tapish/features/mail/data/mail.dart';
 import 'package:tapish/features/mail/data/memory_mail.dart';
+import 'package:tapish/features/papers/data/memory_papers.dart';
+import 'package:tapish/features/papers/data/papers.dart';
 import 'package:tapish/features/studio/data/memory_ai.dart';
 import 'package:tapish/features/studio/data/my_studio.dart';
 import 'package:tapish/features/sync/presentation/device.dart';
@@ -48,6 +50,12 @@ class DemoServer {
       (SyncTable.approvals, 'approvals'),
       (SyncTable.busyTimes, 'busy_times'),
       (SyncTable.bookings, 'bookings'),
+      (SyncTable.projects, 'projects'),
+      (SyncTable.schedules, 'schedules'),
+      (SyncTable.papers, 'papers'),
+      (SyncTable.paperEvents, 'paper_events'),
+      (SyncTable.payments, 'payments'),
+      (SyncTable.timeEntries, 'time_entries'),
     ]) {
       for (final row in (file[name]! as List).cast<Map<String, Object?>>()) {
         backend.serverWrites(
@@ -61,6 +69,7 @@ class DemoServer {
   }
 
   late final mail = MemoryMail(backend, rows)..learn();
+  late final papers = MemoryPapers(backend, rows, mail)..learn();
   late final booking = MemoryBooking(backend, rows);
   late final automation = MemoryAutomation(backend, rows, mail)..learn();
 
@@ -114,7 +123,7 @@ class DemoServer {
 
   Map<String, Object?> _dated(Map<String, Object?> row) => {
     for (final MapEntry(:key, :value) in row.entries)
-      key: value is List && key == 'history'
+      key: value is List && (key == 'history' || key == 'milestones')
           ? [for (final item in value) _dated(item as Map<String, Object?>)]
           : at(value, _now),
   };
@@ -178,6 +187,12 @@ class DemoServer {
       'autopilot': [
         {'workspace_id': workspace},
       ],
+      'paper_settings': [
+        {
+          'workspace_id': workspace,
+          ...file['paper_settings']! as Map<String, Object?>,
+        },
+      ],
       'goals': [
         {
           'workspace_id': workspace,
@@ -217,6 +232,7 @@ class DemoServer {
     mailServerProvider.overrideWithValue(mail),
     automationServerProvider.overrideWithValue(automation),
     bookingServerProvider.overrideWithValue(booking),
+    papersServerProvider.overrideWithValue(papers),
     aiServerProvider.overrideWithValue(MemoryAi(backend, rows, checks: true)),
     openDatabaseProvider.overrideWithValue((_) => memoryDatabase()),
   ];

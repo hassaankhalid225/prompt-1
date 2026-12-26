@@ -3860,4 +3860,825 @@ class LongStrings extends StringsEn {
   String get taskMeetingOff => lengthen(super.taskMeetingOff);
   @override
   String get moreBooking => lengthen(super.moreBooking);
+  @override
+  String clockRuns(String name) => lengthen(super.clockRuns(name));
+  @override
+  String get stopClock => lengthen(super.stopClock);
+  @override
+  String get startClock => lengthen(super.startClock);
+  @override
+  String get workWord => lengthen(super.workWord);
+  @override
+  String sinceTime(String time) => lengthen(super.sinceTime(time));
+  @override
+  String get notBillable => lengthen(super.notBillable);
+  @override
+  String onInvoice(String number) => lengthen(super.onInvoice(number));
+  @override
+  String get hoursWrong => lengthen(super.hoursWrong);
+  @override
+  String get timeLocked => lengthen(super.timeLocked);
+  @override
+  String get timeLockedText => lengthen(super.timeLockedText);
+  @override
+  String get addTimeEntry => lengthen(super.addTimeEntry);
+  @override
+  String get changeTimeEntry => lengthen(super.changeTimeEntry);
+  @override
+  String get takeOff => lengthen(super.takeOff);
+  @override
+  String get timeRemoved => lengthen(super.timeRemoved);
+  @override
+  String get projectWord => lengthen(super.projectWord);
+  @override
+  String get noProject => lengthen(super.noProject);
+  @override
+  String get workDone => lengthen(super.workDone);
+  @override
+  String get dayWord => lengthen(super.dayWord);
+  @override
+  String get startedAtLabel => lengthen(super.startedAtLabel);
+  @override
+  String get hoursLabel => lengthen(super.hoursLabel);
+  @override
+  String get hoursHelp => lengthen(super.hoursHelp);
+  @override
+  String get billableLabel => lengthen(super.billableLabel);
+  @override
+  String get projectGone => lengthen(super.projectGone);
+  @override
+  String get projectNoName => lengthen(super.projectNoName);
+  @override
+  String get priceWrong => lengthen(super.priceWrong);
+  @override
+  String get endsTooEarly => lengthen(super.endsTooEarly);
+  @override
+  String get newProject => lengthen(super.newProject);
+  @override
+  String get projectNameLabel => lengthen(super.projectNameLabel);
+  @override
+  String get noClientChoice => lengthen(super.noClientChoice);
+  @override
+  String get projectStatus => lengthen(super.projectStatus);
+  @override
+  String get projectStarts => lengthen(super.projectStarts);
+  @override
+  String get projectEnds => lengthen(super.projectEnds);
+  @override
+  String projectBudget(String currency) =>
+      lengthen(super.projectBudget(currency));
+  @override
+  String pricePerHour(String currency) =>
+      lengthen(super.pricePerHour(currency));
+  @override
+  String get projectHourlyHelp => lengthen(super.projectHourlyHelp);
+  @override
+  String get projectShared => lengthen(super.projectShared);
+  @override
+  String get milestoneNoName => lengthen(super.milestoneNoName);
+  @override
+  String get addMilestone => lengthen(super.addMilestone);
+  @override
+  String get changeMilestone => lengthen(super.changeMilestone);
+  @override
+  String get itemName => lengthen(super.itemName);
+  @override
+  String priceIn(String currency) => lengthen(super.priceIn(currency));
+  @override
+  String get paperDraft => lengthen(super.paperDraft);
+  @override
+  String get projectsPlace => lengthen(super.projectsPlace);
+  @override
+  String get workingOn => lengthen(super.workingOn);
+  @override
+  String get notOnInvoice => lengthen(super.notOnInvoice);
+  @override
+  String hoursOf(String time) => lengthen(super.hoursOf(time));
+  @override
+  String get timeNone => lengthen(super.timeNone);
+  @override
+  String get yesterday => lengthen(super.yesterday);
+  @override
+  String get timePlace => lengthen(super.timePlace);
+  @override
+  String get projectActive => lengthen(super.projectActive);
+  @override
+  String get projectOnHold => lengthen(super.projectOnHold);
+  @override
+  String get projectDone => lengthen(super.projectDone);
+  @override
+  String get projectCancelled => lengthen(super.projectCancelled);
+  @override
+  String get projectsNone => lengthen(super.projectsNone);
+  @override
+  String get projectsNoneText => lengthen(super.projectsNoneText);
+  @override
+  String showOver(int n) => lengthen(super.showOver(n));
+  @override
+  String endsOnDay(String day) => lengthen(super.endsOnDay(day));
+  @override
+  String projectLate(String day) => lengthen(super.projectLate(day));
+  @override
+  String get projectClosed => lengthen(super.projectClosed);
+  @override
+  String get changeProjectTitle => lengthen(super.changeProjectTitle);
+  @override
+  String startedOnDay(String day) => lengthen(super.startedOnDay(day));
+  @override
+  String get budgetWord => lengthen(super.budgetWord);
+  @override
+  String get invoicedWord => lengthen(super.invoicedWord);
+  @override
+  String get paperPaid => lengthen(super.paperPaid);
+  @override
+  String newPaperOf(String kind) => lengthen(super.newPaperOf(kind));
+  @override
+  String get closeProject => lengthen(super.closeProject);
+  @override
+  String get milestonesTitle => lengthen(super.milestonesTitle);
+  @override
+  String get milestonesNone => lengthen(super.milestonesNone);
+  @override
+  String hoursWorked(String time) => lengthen(super.hoursWorked(time));
+  @override
+  String hoursOpen(String time) => lengthen(super.hoursOpen(time));
+  @override
+  String get documentsPlace => lengthen(super.documentsPlace);
+  @override
+  String doneOnDay(String day) => lengthen(super.doneOnDay(day));
+  @override
+  String dueOn(String day) => lengthen(super.dueOn(day));
+  @override
+  String get invoiceThis => lengthen(super.invoiceThis);
+  @override
+  String doneDocumentMade(String title) =>
+      lengthen(super.doneDocumentMade(title));
+  @override
+  String doneDocumentSent(String title, String name) =>
+      lengthen(super.doneDocumentSent(title, name));
+  @override
+  String get kindDocument => lengthen(super.kindDocument);
+  @override
+  String get kindPaid => lengthen(super.kindPaid);
+  @override
+  String get moreDocuments => lengthen(super.moreDocuments);
+  @override
+  String get moreProjects => lengthen(super.moreProjects);
+  @override
+  String get moneyPlace => lengthen(super.moneyPlace);
+  @override
+  String get paperSettings => lengthen(super.paperSettings);
+  @override
+  String get paperSettingsLine => lengthen(super.paperSettingsLine);
+  @override
+  String changePaper(String title) => lengthen(super.changePaper(title));
+  @override
+  String changeProject(String title) => lengthen(super.changeProject(title));
+  @override
+  String changeSchedule(String title) => lengthen(super.changeSchedule(title));
+  @override
+  String get changePayment => lengthen(super.changePayment);
+  @override
+  String get changeTime => lengthen(super.changeTime);
+  @override
+  String questionPaper(String kind, String name) =>
+      lengthen(super.questionPaper(kind, name));
+  @override
+  String get latePapers => lengthen(super.latePapers);
+  @override
+  String mailProposalSubject(String title) =>
+      lengthen(super.mailProposalSubject(title));
+  @override
+  String mailProposalBody(String first, String link, String me) =>
+      lengthen(super.mailProposalBody(first, link, me));
+  @override
+  String mailContractSubject(String title) =>
+      lengthen(super.mailContractSubject(title));
+  @override
+  String mailContractBody(String first, String link, String me) =>
+      lengthen(super.mailContractBody(first, link, me));
+  @override
+  String get sendOffline => lengthen(super.sendOffline);
+  @override
+  String paperGoing(String number, String email) =>
+      lengthen(super.paperGoing(number, email));
+  @override
+  String paperLinkReady(String number) =>
+      lengthen(super.paperLinkReady(number));
+  @override
+  String get invoiceMailStopped => lengthen(super.invoiceMailStopped);
+  @override
+  String get notReadyTitle => lengthen(super.notReadyTitle);
+  @override
+  String sendPaperTitle(String kind) => lengthen(super.sendPaperTitle(kind));
+  @override
+  String sendPaperText(String name, String amount) =>
+      lengthen(super.sendPaperText(name, amount));
+  @override
+  String get makeLink => lengthen(super.makeLink);
+  @override
+  String get byEmail => lengthen(super.byEmail);
+  @override
+  String get byLink => lengthen(super.byLink);
+  @override
+  String get byLinkText => lengthen(super.byLinkText);
+  @override
+  String get signCodeNote => lengthen(super.signCodeNote);
+  @override
+  String get paperWordsHelp => lengthen(super.paperWordsHelp);
+  @override
+  String get signNow => lengthen(super.signNow);
+  @override
+  String get signatureLabel => lengthen(super.signatureLabel);
+  @override
+  String get remindLabel => lengthen(super.remindLabel);
+  @override
+  String signTitle(String number) => lengthen(super.signTitle(number));
+  @override
+  String get signText => lengthen(super.signText);
+  @override
+  String get signIt => lengthen(super.signIt);
+  @override
+  String get schedulesNone => lengthen(super.schedulesNone);
+  @override
+  String get schedulesNoneText => lengthen(super.schedulesNoneText);
+  @override
+  String get newSchedule => lengthen(super.newSchedule);
+  @override
+  String get scheduleStopped => lengthen(super.scheduleStopped);
+  @override
+  String nextOn(String day) => lengthen(super.nextOn(day));
+  @override
+  String get scheduleOff => lengthen(super.scheduleOff);
+  @override
+  String get sentByItself => lengthen(super.sentByItself);
+  @override
+  String get madeAsDraft => lengthen(super.madeAsDraft);
+  @override
+  String get paperGone => lengthen(super.paperGone);
+  @override
+  String get sendNoClient => lengthen(super.sendNoClient);
+  @override
+  String get scheduleNoName => lengthen(super.scheduleNoName);
+  @override
+  String get sendNoItems => lengthen(super.sendNoItems);
+  @override
+  String get scheduleNoEmail => lengthen(super.scheduleNoEmail);
+  @override
+  String get sendNoPay => lengthen(super.sendNoPay);
+  @override
+  String get deleteScheduleTitle => lengthen(super.deleteScheduleTitle);
+  @override
+  String get deleteScheduleText => lengthen(super.deleteScheduleText);
+  @override
+  String get deleteSchedule => lengthen(super.deleteSchedule);
+  @override
+  String get scheduleStoppedText => lengthen(super.scheduleStoppedText);
+  @override
+  String get scheduleDemo => lengthen(super.scheduleDemo);
+  @override
+  String get checkThese => lengthen(super.checkThese);
+  @override
+  String get scheduleName => lengthen(super.scheduleName);
+  @override
+  String get howOften => lengthen(super.howOften);
+  @override
+  String get nextInvoiceOn => lengthen(super.nextInvoiceOn);
+  @override
+  String thenOn(String day) => lengthen(super.thenOn(day));
+  @override
+  String get lastDay => lengthen(super.lastDay);
+  @override
+  String get payWithin => lengthen(super.payWithin);
+  @override
+  String get payAtOnce => lengthen(super.payAtOnce);
+  @override
+  String get whatHappens => lengthen(super.whatHappens);
+  @override
+  String get autoDraft => lengthen(super.autoDraft);
+  @override
+  String get autoSend => lengthen(super.autoSend);
+  @override
+  String get autoSendText => lengthen(super.autoSendText);
+  @override
+  String get scheduleIsOn => lengthen(super.scheduleIsOn);
+  @override
+  String get makeCopy => lengthen(super.makeCopy);
+  @override
+  String get takeBack => lengthen(super.takeBack);
+  @override
+  String get makeVoid => lengthen(super.makeVoid);
+  @override
+  String get linkTurnOff => lengthen(super.linkTurnOff);
+  @override
+  String get linkTurnOn => lengthen(super.linkTurnOn);
+  @override
+  String get linkMakeNew => lengthen(super.linkMakeNew);
+  @override
+  String get deleteDraft => lengthen(super.deleteDraft);
+  @override
+  String get copyMade => lengthen(super.copyMade);
+  @override
+  String get takeBackTitle => lengthen(super.takeBackTitle);
+  @override
+  String get takeBackText => lengthen(super.takeBackText);
+  @override
+  String makeVoidTitle(String number) => lengthen(super.makeVoidTitle(number));
+  @override
+  String get makeVoidText => lengthen(super.makeVoidText);
+  @override
+  String get linkNewTitle => lengthen(super.linkNewTitle);
+  @override
+  String get linkNewText => lengthen(super.linkNewText);
+  @override
+  String get draftDeleted => lengthen(super.draftDeleted);
+  @override
+  String stillOpen(String amount) => lengthen(super.stillOpen(amount));
+  @override
+  String yourTurnTitle(String name) => lengthen(super.yourTurnTitle(name));
+  @override
+  String get yourTurnText => lengthen(super.yourTurnText);
+  @override
+  String get linkIsOff => lengthen(super.linkIsOff);
+  @override
+  String get contractDone => lengthen(super.contractDone);
+  @override
+  String get recordPayment => lengthen(super.recordPayment);
+  @override
+  String get downloadPdf => lengthen(super.downloadPdf);
+  @override
+  String get playedAccept => lengthen(super.playedAccept);
+  @override
+  String get belongsTogether => lengthen(super.belongsTogether);
+  @override
+  String get paymentsTitle => lengthen(super.paymentsTitle);
+  @override
+  String get payKindPayment => lengthen(super.payKindPayment);
+  @override
+  String get payKindRefund => lengthen(super.payKindRefund);
+  @override
+  String get payKindWriteOff => lengthen(super.payKindWriteOff);
+  @override
+  String removePayment(String amount) => lengthen(super.removePayment(amount));
+  @override
+  String get paymentRemoved => lengthen(super.paymentRemoved);
+  @override
+  String get previewWord => lengthen(super.previewWord);
+  @override
+  String get playTitle => lengthen(super.playTitle);
+  @override
+  String get playText => lengthen(super.playText);
+  @override
+  String get playOpen => lengthen(super.playOpen);
+  @override
+  String get playAccept => lengthen(super.playAccept);
+  @override
+  String get playSign => lengthen(super.playSign);
+  @override
+  String get playPaid => lengthen(super.playPaid);
+  @override
+  String get playAsk => lengthen(super.playAsk);
+  @override
+  String get playDecline => lengthen(super.playDecline);
+  @override
+  String get paperFrom => lengthen(super.paperFrom);
+  @override
+  String get paperBillTo => lengthen(super.paperBillTo);
+  @override
+  String get paperFor => lengthen(super.paperFor);
+  @override
+  String paperIssued(String day) => lengthen(super.paperIssued(day));
+  @override
+  String validUntil(String day) => lengthen(super.validUntil(day));
+  @override
+  String signBy(String day) => lengthen(super.signBy(day));
+  @override
+  String paperReference(String text) => lengthen(super.paperReference(text));
+  @override
+  String get scopeTitle => lengthen(super.scopeTitle);
+  @override
+  String get priceTitle => lengthen(super.priceTitle);
+  @override
+  String lessCut(String amount) => lengthen(super.lessCut(amount));
+  @override
+  String get optionalWord => lengthen(super.optionalWord);
+  @override
+  String get subtotalWord => lengthen(super.subtotalWord);
+  @override
+  String get discountWord => lengthen(super.discountWord);
+  @override
+  String get totalWord => lengthen(super.totalWord);
+  @override
+  String depositPaid(String number) => lengthen(super.depositPaid(number));
+  @override
+  String get amountDue => lengthen(super.amountDue);
+  @override
+  String get depositAtStart => lengthen(super.depositAtStart);
+  @override
+  String get howToPay => lengthen(super.howToPay);
+  @override
+  String get termsTitle => lengthen(super.termsTitle);
+  @override
+  String get sendAlready => lengthen(super.sendAlready);
+  @override
+  String get clientsNone => lengthen(super.clientsNone);
+  @override
+  String leadAsClient(String name, String title) =>
+      lengthen(super.leadAsClient(name, title));
+  @override
+  String get invoiceTitleLabel => lengthen(super.invoiceTitleLabel);
+  @override
+  String get docTitleLabel => lengthen(super.docTitleLabel);
+  @override
+  String get validLabel => lengthen(super.validLabel);
+  @override
+  String get signByLabel => lengthen(super.signByLabel);
+  @override
+  String get clausesNote => lengthen(super.clausesNote);
+  @override
+  String get clausesNoteText => lengthen(super.clausesNoteText);
+  @override
+  String addTime(int n) => lengthen(super.addTime(n));
+  @override
+  String takeOffDeposit(String number) =>
+      lengthen(super.takeOffDeposit(number));
+  @override
+  String keepDeposit(String number) => lengthen(super.keepDeposit(number));
+  @override
+  String changePaperOf(String name) => lengthen(super.changePaperOf(name));
+  @override
+  String get addTimeTitle => lengthen(super.addTimeTitle);
+  @override
+  String get addTimeText => lengthen(super.addTimeText);
+  @override
+  String get addItems => lengthen(super.addItems);
+  @override
+  String get percentWrong => lengthen(super.percentWrong);
+  @override
+  String get cutNone => lengthen(super.cutNone);
+  @override
+  String get cutPercent => lengthen(super.cutPercent);
+  @override
+  String get cutAmount => lengthen(super.cutAmount);
+  @override
+  String get percentLabel => lengthen(super.percentLabel);
+  @override
+  String amountIn(String currency) => lengthen(super.amountIn(currency));
+  @override
+  String get clausesTitle => lengthen(super.clausesTitle);
+  @override
+  String get partsTitle => lengthen(super.partsTitle);
+  @override
+  String get itemsTitle => lengthen(super.itemsTitle);
+  @override
+  String get itemsEmpty => lengthen(super.itemsEmpty);
+  @override
+  String get itemsEmptyDoc => lengthen(super.itemsEmptyDoc);
+  @override
+  String get taxesTitle => lengthen(super.taxesTitle);
+  @override
+  String get taxWithheld => lengthen(super.taxWithheld);
+  @override
+  String get addTax => lengthen(super.addTax);
+  @override
+  String get reverseCharge => lengthen(super.reverseCharge);
+  @override
+  String get nextTitle => lengthen(super.nextTitle);
+  @override
+  String get nextContract => lengthen(super.nextContract);
+  @override
+  String get nextInvoice => lengthen(super.nextInvoice);
+  @override
+  String get nextNothing => lengthen(super.nextNothing);
+  @override
+  String get payMissing => lengthen(super.payMissing);
+  @override
+  String get payNone => lengthen(super.payNone);
+  @override
+  String get referenceLabel => lengthen(super.referenceLabel);
+  @override
+  String get referenceHelp => lengthen(super.referenceHelp);
+  @override
+  String againWords(String month, String year, String last, String next) =>
+      lengthen(super.againWords(month, year, last, next));
+  @override
+  String get depositsTaken => lengthen(super.depositsTaken);
+  @override
+  String get sendBelowZero => lengthen(super.sendBelowZero);
+  @override
+  String partTitle(int n) => lengthen(super.partTitle(n));
+  @override
+  String movePartUp(int n) => lengthen(super.movePartUp(n));
+  @override
+  String removePart(int n) => lengthen(super.removePart(n));
+  @override
+  String get partText => lengthen(super.partText);
+  @override
+  String get addPart => lengthen(super.addPart);
+  @override
+  String get sendNoItemName => lengthen(super.sendNoItemName);
+  @override
+  String get quantityWrong => lengthen(super.quantityWrong);
+  @override
+  String get changeItem => lengthen(super.changeItem);
+  @override
+  String get itemDetails => lengthen(super.itemDetails);
+  @override
+  String get byQuantity => lengthen(super.byQuantity);
+  @override
+  String get byHours => lengthen(super.byHours);
+  @override
+  String get quantityLabel => lengthen(super.quantityLabel);
+  @override
+  String get unitLabel => lengthen(super.unitLabel);
+  @override
+  String get unitHelp => lengthen(super.unitHelp);
+  @override
+  String get itemTaxable => lengthen(super.itemTaxable);
+  @override
+  String get itemOptional => lengthen(super.itemOptional);
+  @override
+  String get taxNameEmpty => lengthen(super.taxNameEmpty);
+  @override
+  String get changeTax => lengthen(super.changeTax);
+  @override
+  String get taxName => lengthen(super.taxName);
+  @override
+  String get taxNameHelp => lengthen(super.taxNameHelp);
+  @override
+  String get taxWithheldLabel => lengthen(super.taxWithheldLabel);
+  @override
+  String get taxNote => lengthen(super.taxNote);
+  @override
+  String get backToPaperSettings => lengthen(super.backToPaperSettings);
+  @override
+  String get paperSettingsOffline => lengthen(super.paperSettingsOffline);
+  @override
+  String numberBetween(String least, String most) =>
+      lengthen(super.numberBetween(least, most));
+  @override
+  String get payDetails => lengthen(super.payDetails);
+  @override
+  String get payDetailsText => lengthen(super.payDetailsText);
+  @override
+  String get addPay => lengthen(super.addPay);
+  @override
+  String get yourDetails => lengthen(super.yourDetails);
+  @override
+  String get yourDetailsText => lengthen(super.yourDetailsText);
+  @override
+  String get legalName => lengthen(super.legalName);
+  @override
+  String get taxIdName => lengthen(super.taxIdName);
+  @override
+  String get taxIdNameHelp => lengthen(super.taxIdNameHelp);
+  @override
+  String get invoicesTab => lengthen(super.invoicesTab);
+  @override
+  String get prefixLabel => lengthen(super.prefixLabel);
+  @override
+  String prefixHelp(String number) => lengthen(super.prefixHelp(number));
+  @override
+  String get prefixWrong => lengthen(super.prefixWrong);
+  @override
+  String get firstNumber => lengthen(super.firstNumber);
+  @override
+  String get firstNumberHelp => lengthen(super.firstNumberHelp);
+  @override
+  String get daysToPay => lengthen(super.daysToPay);
+  @override
+  String get reverseNoteLabel => lengthen(super.reverseNoteLabel);
+  @override
+  String get remindTitle => lengthen(super.remindTitle);
+  @override
+  String get remindText => lengthen(super.remindText);
+  @override
+  String daysBefore(int n) => lengthen(super.daysBefore(n));
+  @override
+  String get onTheDay => lengthen(super.onTheDay);
+  @override
+  String daysAfter(int n) => lengthen(super.daysAfter(n));
+  @override
+  String get invoiceMailSubject => lengthen(super.invoiceMailSubject);
+  @override
+  String get invoiceMailBody => lengthen(super.invoiceMailBody);
+  @override
+  String get remindMailSubject => lengthen(super.remindMailSubject);
+  @override
+  String get remindMailBody => lengthen(super.remindMailBody);
+  @override
+  String get needsLink => lengthen(super.needsLink);
+  @override
+  String get validDaysLabel => lengthen(super.validDaysLabel);
+  @override
+  String get clausesRow => lengthen(super.clausesRow);
+  @override
+  String get roundLabel => lengthen(super.roundLabel);
+  @override
+  String get roundNone => lengthen(super.roundNone);
+  @override
+  String roundUp(int n) => lengthen(super.roundUp(n));
+  @override
+  String get clausesReset => lengthen(super.clausesReset);
+  @override
+  String get payNameEmpty => lengthen(super.payNameEmpty);
+  @override
+  String get payLinesWrong => lengthen(super.payLinesWrong);
+  @override
+  String get payLinesEmpty => lengthen(super.payLinesEmpty);
+  @override
+  String get payLinkWrong => lengthen(super.payLinkWrong);
+  @override
+  String get changePay => lengthen(super.changePay);
+  @override
+  String get payName => lengthen(super.payName);
+  @override
+  String get payNameHelp => lengthen(super.payNameHelp);
+  @override
+  String get payLines => lengthen(super.payLines);
+  @override
+  String get payLinesHelp => lengthen(super.payLinesHelp);
+  @override
+  String get payLinkHelp => lengthen(super.payLinkHelp);
+  @override
+  String get refundTooMuch => lengthen(super.refundTooMuch);
+  @override
+  String get writeOffTooMuch => lengthen(super.writeOffTooMuch);
+  @override
+  String get paymentSaved => lengthen(super.paymentSaved);
+  @override
+  String get recordPaymentText => lengthen(super.recordPaymentText);
+  @override
+  String get paymentKind => lengthen(super.paymentKind);
+  @override
+  String get paymentDay => lengthen(super.paymentDay);
+  @override
+  String get schedulesTab => lengthen(super.schedulesTab);
+  @override
+  String get proposalsTab => lengthen(super.proposalsTab);
+  @override
+  String get contractsTab => lengthen(super.contractsTab);
+  @override
+  String papersNone(String kind) => lengthen(super.papersNone(kind));
+  @override
+  String get proposalsNoneText => lengthen(super.proposalsNoneText);
+  @override
+  String get contractsNoneText => lengthen(super.contractsNoneText);
+  @override
+  String get invoicesNoneText => lengthen(super.invoicesNoneText);
+  @override
+  String get figureOpen => lengthen(super.figureOpen);
+  @override
+  String figurePaid(String year) => lengthen(super.figurePaid(year));
+  @override
+  String get searchPapers => lengthen(super.searchPapers);
+  @override
+  String get showDrafts => lengthen(super.showDrafts);
+  @override
+  String get showOpen => lengthen(super.showOpen);
+  @override
+  String get showPaid => lengthen(super.showPaid);
+  @override
+  String get papersNoMatch => lengthen(super.papersNoMatch);
+  @override
+  String get papersNoneHere => lengthen(super.papersNoneHere);
+  @override
+  String get proposalWord => lengthen(super.proposalWord);
+  @override
+  String get contractWord => lengthen(super.contractWord);
+  @override
+  String get invoiceWord => lengthen(super.invoiceWord);
+  @override
+  String get paperSent => lengthen(super.paperSent);
+  @override
+  String get paperViewed => lengthen(super.paperViewed);
+  @override
+  String get paperAccepted => lengthen(super.paperAccepted);
+  @override
+  String get paperDeclined => lengthen(super.paperDeclined);
+  @override
+  String get paperExpired => lengthen(super.paperExpired);
+  @override
+  String get paperYourTurn => lengthen(super.paperYourTurn);
+  @override
+  String get paperSigned => lengthen(super.paperSigned);
+  @override
+  String get paperPartial => lengthen(super.paperPartial);
+  @override
+  String get paperVoid => lengthen(super.paperVoid);
+  @override
+  String get everyWeek => lengthen(super.everyWeek);
+  @override
+  String get everyTwoWeeks => lengthen(super.everyTwoWeeks);
+  @override
+  String get everyMonth => lengthen(super.everyMonth);
+  @override
+  String get everyQuarter => lengthen(super.everyQuarter);
+  @override
+  String get everyYear => lengthen(super.everyYear);
+  @override
+  String paperDraftOf(String kind) => lengthen(super.paperDraftOf(kind));
+  @override
+  String dueAfter(int n) => lengthen(super.dueAfter(n));
+  @override
+  String paidOnDay(String day) => lengthen(super.paidOnDay(day));
+  @override
+  String get sendGone => lengthen(super.sendGone);
+  @override
+  String get sendMarketplace => lengthen(super.sendMarketplace);
+  @override
+  String get sendNoTitle => lengthen(super.sendNoTitle);
+  @override
+  String get sendNoText => lengthen(super.sendNoText);
+  @override
+  String get sendFillIn => lengthen(super.sendFillIn);
+  @override
+  String get sendDateOver => lengthen(super.sendDateOver);
+  @override
+  String get sendPlan => lengthen(super.sendPlan);
+  @override
+  String get sendSignature => lengthen(super.sendSignature);
+  @override
+  String get sendNoSite => lengthen(super.sendNoSite);
+  @override
+  String get sendTotal => lengthen(super.sendTotal);
+  @override
+  String get sendState => lengthen(super.sendState);
+  @override
+  String get eventLinkMade => lengthen(super.eventLinkMade);
+  @override
+  String eventSent(String email) => lengthen(super.eventSent(email));
+  @override
+  String get eventOpened => lengthen(super.eventOpened);
+  @override
+  String eventAccepted(String name) => lengthen(super.eventAccepted(name));
+  @override
+  String eventDeclined(String name) => lengthen(super.eventDeclined(name));
+  @override
+  String eventAsked(String name, String text) =>
+      lengthen(super.eventAsked(name, text));
+  @override
+  String get eventCodeSent => lengthen(super.eventCodeSent);
+  @override
+  String get eventCodeRight => lengthen(super.eventCodeRight);
+  @override
+  String eventSigned(String name) => lengthen(super.eventSigned(name));
+  @override
+  String eventSignedByUs(String name) => lengthen(super.eventSignedByUs(name));
+  @override
+  String get eventComplete => lengthen(super.eventComplete);
+  @override
+  String get eventWithdrawn => lengthen(super.eventWithdrawn);
+  @override
+  String get eventVoided => lengthen(super.eventVoided);
+  @override
+  String get eventExpired => lengthen(super.eventExpired);
+  @override
+  String get eventOverdue => lengthen(super.eventOverdue);
+  @override
+  String get eventReminded => lengthen(super.eventReminded);
+  @override
+  String eventSaysPaid(String name) => lengthen(super.eventSaysPaid(name));
+  @override
+  String eventPaid(String amount) => lengthen(super.eventPaid(amount));
+  @override
+  String get eventPaidAll => lengthen(super.eventPaidAll);
+  @override
+  String get eventLinkOff => lengthen(super.eventLinkOff);
+  @override
+  String get eventLinkOn => lengthen(super.eventLinkOn);
+  @override
+  String get eventLinkReset => lengthen(super.eventLinkReset);
+  @override
+  String get portalTitle => lengthen(super.portalTitle);
+  @override
+  String get portalText => lengthen(super.portalText);
+  @override
+  String get portalIsOff => lengthen(super.portalIsOff);
+  @override
+  String get portalNotOpened => lengthen(super.portalNotOpened);
+  @override
+  String portalOpened(String day) => lengthen(super.portalOpened(day));
+  @override
+  String get portalLook => lengthen(super.portalLook);
+  @override
+  String get portalOn => lengthen(super.portalOn);
+  @override
+  String get portalOff => lengthen(super.portalOff);
+  @override
+  String get typedHelp => lengthen(super.typedHelp);
+  @override
+  String get addLine => lengthen(super.addLine);
+  @override
+  String get moveLineUp => lengthen(super.moveLineUp);
+  @override
+  String get payLinkLabel => lengthen(super.payLinkLabel);
+  @override
+  String get checkAndSend => lengthen(super.checkAndSend);
+  @override
+  String get contractTitle => lengthen(super.contractTitle);
+  @override
+  String get invoiceTitle => lengthen(super.invoiceTitle);
+  @override
+  String dueDay(String day) => lengthen(super.dueDay(day));
 }

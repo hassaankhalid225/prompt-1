@@ -11,6 +11,7 @@ import 'package:tapish/core/router/router.dart';
 import 'package:tapish/features/automation/data/automation.dart';
 import 'package:tapish/features/automation/domain/automation.dart';
 import 'package:tapish/features/crm/data/crm.dart';
+import 'package:tapish/features/crm/domain/client.dart';
 import 'package:tapish/features/crm/domain/pipeline.dart';
 import 'package:tapish/features/crm/domain/task.dart';
 import 'package:tapish/features/crm/presentation/task_tile.dart';
@@ -20,6 +21,10 @@ import 'package:tapish/features/mail/presentation/compose.dart';
 import 'package:tapish/features/mail/presentation/start_sequence.dart';
 import 'package:tapish/features/my_leads/data/my_leads.dart';
 import 'package:tapish/features/my_leads/presentation/my_leads_screen.dart';
+import 'package:tapish/features/papers/data/papers.dart';
+import 'package:tapish/features/papers/domain/paper.dart';
+import 'package:tapish/features/papers/presentation/paper_parts.dart';
+import 'package:tapish/features/papers/presentation/paper_words.dart';
 import 'package:tapish/features/scoring/data/scores.dart';
 import 'package:tapish/features/shell/presentation/screen_header.dart';
 import 'package:tapish/features/sync/presentation/conflicts.dart';
@@ -106,31 +111,73 @@ class TodayScreen extends ConsumerWidget {
             .firstOrNull
             ?.name ??
         '';
+    final clientNames = {
+      for (final c in ref.watch(clientsProvider).value ?? const <Client>[])
+        c.id: c.name,
+    };
+    final toSign = [
+      for (final p in ref.watch(papersProvider).value ?? const <Paper>[])
+        if (p.status == PaperStatus.signed) p,
+    ];
+    final late = [
+      for (final p in ref.watch(papersProvider).value ?? const <Paper>[])
+        if (p.status == PaperStatus.overdue) p,
+    ]..sort((a, b) => (a.endsOn ?? now).compareTo(b.endsOn ?? now));
     final work = <Widget>[
       _Group(
         title: s.approvals,
-        count: approvals.length + questions.length,
+        count: approvals.length + questions.length + toSign.length,
         rows: [
-          for (final a in questions)
+          for (final p in toSign)
             MenuRow(
-              label: s.questionStart(a.title, about(a)),
-              icon: TapishIcons.automations,
-              detail: a.madeBy,
-              onPressed: () => showStartSequence(
-                context,
-                name: about(a),
-                leadId: a.leadId,
-                clientId: a.clientId,
-                sequenceId: a.subjectId,
-                onRefuse: () => unawaited(automation?.decide(a.id, 'skipped')),
-              ),
+              label: s.yourTurnTitle(clientNames[p.clientId] ?? p.toName),
+              icon: TapishIcons.signature,
+              detail: '${p.number} · ${p.title}',
+              onPressed: () => context.go(Routes.paper(p)),
             ),
+          for (final a in questions)
+            if (PaperKind.values.asNameMap()[a.kind] case final kind?)
+              MenuRow(
+                label: s.questionPaper(kind.word(s), about(a)),
+                icon: kind.icon,
+                detail: a.title,
+                onPressed: () =>
+                    context.go(Routes.paperOf(kind, a.subjectId ?? '')),
+              )
+            else
+              MenuRow(
+                label: s.questionStart(a.title, about(a)),
+                icon: TapishIcons.automations,
+                detail: a.madeBy,
+                onPressed: () => showStartSequence(
+                  context,
+                  name: about(a),
+                  leadId: a.leadId,
+                  clientId: a.clientId,
+                  sequenceId: a.subjectId,
+                  onRefuse: () =>
+                      unawaited(automation?.decide(a.id, 'skipped')),
+                ),
+              ),
           for (final m in approvals)
             MenuRow(
               label: s.approvalLine(m.who, m.subject),
               icon: TapishIcons.mail,
               detail: m.sequenceName,
               onPressed: () => showApproval(context, m),
+            ),
+        ],
+      ),
+      _Group(
+        title: s.latePapers,
+        count: late.length,
+        onAll: late.length > 5 ? () => context.go(Routes.money) : null,
+        rows: [
+          for (final p in late.take(5))
+            PaperRow(
+              p,
+              key: ValueKey(p.id),
+              who: clientNames[p.clientId] ?? p.toName,
             ),
         ],
       ),
@@ -186,7 +233,12 @@ class TodayScreen extends ConsumerWidget {
       ),
     ];
     final toDo =
-        approvals.length + questions.length + overdue.length + today.length;
+        approvals.length +
+        questions.length +
+        toSign.length +
+        late.length +
+        overdue.length +
+        today.length;
     final needs = toDo + hot.length + back.length;
     return LayoutBuilder(
       builder: (context, box) {
