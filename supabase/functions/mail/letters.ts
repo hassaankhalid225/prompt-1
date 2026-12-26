@@ -10,6 +10,8 @@ export interface LetterWork {
   path: string | null;
   /** Links under the text, each with its address on our site. */
   footer: { text: string; path: string }[] | null;
+  /** The key for the unsubscribe button of a mail app. Null: this email cannot be stopped. */
+  choice?: string | null;
 }
 
 export function composeLetter(work: LetterWork, places: Places): Email {
@@ -39,6 +41,14 @@ export function composeLetter(work: LetterWork, places: Places): Email {
       `<p>${escaped(signed)}</p>`,
       ...more.map((m) => `<p style="font-size:12px"><a href="${escaped(m.url)}">${escaped(m.text)}</a></p>`),
     ].join(""),
-    headers: { "Message-ID": `<letter-${work.id}@${places.sendDomain}>` },
+    headers: {
+      "Message-ID": `<letter-${work.id}@${places.sendDomain}>`,
+      ...(work.choice
+        ? {
+          "List-Unsubscribe": `<${places.functionUrl}/choices?key=${work.choice}>`,
+          "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+        }
+        : {}),
+    },
   };
 }

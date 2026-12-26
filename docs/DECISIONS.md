@@ -241,3 +241,12 @@ One line per decision, newest at the bottom. Format: date, decision, reason.
 | 235 | 2026-12-26 | The function connects to the address it has checked, not to the name, and follows no redirect | A name that changes between the check and the call must not reach anything inside |
 | 236 | 2026-12-26 | Browsers cannot call the API from a page (no CORS) | A key in a page would be public |
 | 237 | 2026-12-26 | A webhook step in an automation tells one of the endpoints, once a day for each record | One list of addresses to watch over, and no loops |
+| 238 | 2026-12-26 | How a person is told is one choice per person, for all their workspaces | One phone and one inbox belong to the person, not to a workspace |
+| 239 | 2026-12-26 | The list in the app has everything; a kind is switched per channel, and the old switch per kind is gone | Two places that switch the same thing off would hide why something is missing |
+| 240 | 2026-12-26 | Push in browsers is done by our own function (Web Push with our own keys); phones go through Firebase, in a build that has its public values | Browsers need no account with anyone; Android offers no other common way |
+| 241 | 2026-12-26 | Alerts outside the app carry no names or amounts until the person turns that on for that device or chat | Lock screens and shared channels are read by others |
+| 242 | 2026-12-26 | A new lead waits up to 90 seconds for its score, and a hot one is told once, as hot | Two alerts for one lead are noise |
+| 243 | 2026-12-26 | From the fourth alert of a kind within ten minutes they become one; quiet hours hold push and chat and end in one summary | An import must not ring a phone a hundred times |
+| 244 | 2026-12-26 | Slack gets only an incoming webhook for one channel, and is connected in the web app; Telegram is connected by pressing Start | Tapish can then read nothing in either |
+| 245 | 2026-12-26 | Optional emails carry a one-click way out and a page that needs no sign-in; security, plan and account emails do not | People must be able to stop mail, and must not miss what protects the account |
+| 246 | 2026-12-26 | Firebase starts only when the person turns push on; its automatic start and its analytics are off | Nothing is sent to anybody before a yes |

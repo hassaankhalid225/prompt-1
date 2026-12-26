@@ -313,8 +313,6 @@ class MemoryAutomation implements AutomationServer {
   }
 
   void _tell(Json record, String kind, String words) {
-    final off = _rows.tables['accounts']?.firstOrNull?['notices_off'] as List?;
-    if (off?.contains(kind) ?? false) return;
     _add(SyncTable.notices, record['workspace_id'], {
       'kind': kind,
       'words': words,

@@ -92,6 +92,7 @@ String leadNotice(Strings s, String words) {
       : (words.substring(0, at), words.substring(at + 1));
   return switch (what) {
     'new' => s.noticeNewLead(rest),
+    'hot' => s.noticeHotLead(rest),
     'board' => s.noticeBoard(rest),
     'held' => s.noticeHeld(rest),
     'mails' => s.noticeMails,

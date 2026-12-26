@@ -7,12 +7,17 @@ import 'package:supabase_flutter/supabase_flutter.dart' show Supabase;
 import 'package:tapish/core/errors/error_reporter.dart';
 import 'package:tapish/core/platform/app_version.dart';
 import 'package:tapish/core/platform/platform_name.dart';
+import 'package:tapish/core/platform/push.dart';
 import 'package:tapish/core/server/memory_rows.dart';
 import 'package:tapish/core/server/row_server.dart';
 import 'package:tapish/core/server/supabase_rows.dart';
 import 'package:tapish/core/sync/data/memory_sync.dart';
 import 'package:tapish/core/sync/data/supabase_sync.dart';
 import 'package:tapish/core/sync/domain/sync_server.dart';
+import 'package:tapish/features/alerts/data/memory_alerts.dart';
+import 'package:tapish/features/alerts/data/my_alerts.dart';
+import 'package:tapish/features/alerts/data/supabase_alerts.dart';
+import 'package:tapish/features/alerts/domain/alerts.dart';
 import 'package:tapish/features/api/data/memory_api.dart';
 import 'package:tapish/features/api/data/my_api.dart';
 import 'package:tapish/features/api/data/supabase_api.dart';
@@ -97,6 +102,7 @@ Future<
     WaysServer,
     BoardsServer,
     ApiServer,
+    AlertServer,
   )?
 >
 _connect() async {
@@ -119,6 +125,7 @@ _connect() async {
       SupabaseWays(client),
       SupabaseBoards(client),
       SupabaseApi(client),
+      SupabaseAlerts(client),
     );
   }
   if (!_sample) return null;
@@ -142,6 +149,7 @@ _connect() async {
     MemoryWays(backend, rows),
     MemoryBoards(backend, rows),
     MemoryApi(rows),
+    MemoryAlerts(),
   );
 }
 
@@ -201,6 +209,8 @@ Future<void> main() async {
         waysServerProvider.overrideWithValue(server?.$13),
         boardsServerProvider.overrideWithValue(server?.$14),
         apiServerProvider.overrideWithValue(server?.$15),
+        alertServerProvider.overrideWithValue(server?.$16),
+        devicePushProvider.overrideWithValue(devicePush()),
         apiAddressProvider.overrideWithValue(
           _url.isEmpty ? null : '$_url/functions/v1/api/v1',
         ),

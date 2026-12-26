@@ -148,6 +148,9 @@ Run from `/app` (setup of a fresh machine: `tool/cloud_setup.sh`). Details: `app
 - The public API and outgoing webhooks are `supabase/functions/api` (same Deno commands); the routes
   are in `public.api_call`. `SERVICE=<secret key> node supabase/e2e/program.js` walks them, started
   like journey.js; port 443 must be free. Never set `WEBHOOKS_TO_THIS_MACHINE` on a server.
+- The function that tells people outside the app is `supabase/functions/alerts` (same Deno commands):
+  browsers, phones, Slack and Telegram. `deno run make_keys.ts` there makes the keys for browsers.
+  `node supabase/e2e/alerts.js` walks the settings and a push, like journey.js.
 - `ai_evals/`: the evaluation set of drafting and reading. Its README says how to run it with a key.
 
 Rules in the code, checked by tests:

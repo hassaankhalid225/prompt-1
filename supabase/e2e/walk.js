@@ -19,7 +19,7 @@ const server = http.createServer((ask, answer) => {
   const at = decodeURIComponent(ask.url.split('?')[0]);
   let file = path.join(root, at);
   if (!file.startsWith(root) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
-    file = path.join(root, /^\/(p|c|i|portal)\//.test(at) ? 'paper.html' : /^\/admin(\/|$)/.test(at) ? 'admin.html' : at.startsWith('/f/') ? 'form.html' : 'index.html');
+    file = path.join(root, /^\/(p|c|i|portal)\//.test(at) ? 'paper.html' : /^\/admin(\/|$)/.test(at) ? 'admin.html' : at.startsWith('/f/') ? 'form.html' : at.startsWith('/emails/') ? 'emails.html' : 'index.html');
   }
   answer.writeHead(200, { 'content-type': types[path.extname(file)] || 'application/octet-stream' });
   fs.createReadStream(file).pipe(answer);
@@ -36,14 +36,15 @@ async function code(to) {
   throw new Error('no email with a code');
 }
 
-/** Makes an account for a new person and hands a browser with it to [steps]. */
-module.exports = async (steps) => {
+/** Makes an account for a new person and hands a browser with it to [steps]. [options] are for starting the browser. */
+module.exports = async (steps, options = {}) => {
   await new Promise((done) => server.listen(Number(process.env.PORT || 0), done));
   const site = `http://localhost:${server.address().port}`;
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(options);
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 2, locale: 'en-GB', timezoneId: 'Europe/London' });
   const page = await context.newPage();
   const client = await context.newPage();
+  await page.bringToFront();
   let step = '';
   let n = 0;
   const errors = [];

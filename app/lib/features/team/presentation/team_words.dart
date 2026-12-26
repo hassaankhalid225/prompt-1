@@ -65,6 +65,7 @@ String teamNotice(Strings s, String words) {
     'keyMade' => s.noticeKeyMade(about),
     'keyGone' => s.noticeKeyGone(about),
     'hookStopped' => s.noticeHookStopped(about),
+    'chatStopped' => s.noticeChatStopped(about),
     'setupLeft' => s.noticeSetupLeft(about),
     'owner_ask' => s.noticeOwnerAsk(about),
     'owner_yes' => s.noticeOwnerYes(about),

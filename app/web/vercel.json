@@ -3,6 +3,7 @@
   "outputDirectory": ".",
   "rewrites": [
     { "source": "/stop/:key", "destination": "/stop.html" },
+    { "source": "/emails/:key", "destination": "/emails.html" },
     { "source": "/admin", "destination": "/admin.html" },
     { "source": "/admin/:path*", "destination": "/admin.html" },
     { "source": "/f/:key", "destination": "/form.html" },

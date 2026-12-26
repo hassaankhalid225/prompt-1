@@ -6161,9 +6161,6 @@ class StringsEn extends Strings {
   String get noticeKinds => 'What to tell me';
 
   @override
-  String get noticeKindsText => 'Notifications show inside the app.';
-
-  @override
   String get kindWords => 'Notices from automations';
 
   @override
@@ -7234,9 +7231,6 @@ class StringsEn extends Strings {
   String doneDocumentSent(String title, String name) {
     return 'Sent $title to $name';
   }
-
-  @override
-  String get kindDocument => 'A client opens, answers or signs a document';
 
   @override
   String get kindPaid => 'An invoice is paid';
@@ -9647,7 +9641,7 @@ class StringsEn extends Strings {
   }
 
   @override
-  String get noticeKindTeam => 'Assigned to me and team changes';
+  String get noticeKindTeam => 'Changes in the team';
 
   @override
   String get close => 'Close';
@@ -13755,4 +13749,232 @@ class StringsEn extends Strings {
 
   @override
   String get auditEndpoint => 'Webhook address';
+
+  @override
+  String get alertHot => 'Hot leads';
+
+  @override
+  String get alertAssigned => 'Leads and tasks assigned to me';
+
+  @override
+  String get alertDocument => 'Answers to proposals, contracts and invoices';
+
+  @override
+  String get alertOpened => 'Documents that were opened';
+
+  @override
+  String get alertConnection => 'Connections that need attention';
+
+  @override
+  String get alertCodeOld => 'That code has expired. Start again.';
+
+  @override
+  String get alertSlackFailed => 'Slack was not connected. Try again.';
+
+  @override
+  String get alertsText =>
+      'What Tapish tells you, and where. These choices are yours alone and count in every workspace.';
+
+  @override
+  String get alertsDemo =>
+      'This is the demo. You can try every choice, but nothing is sent.';
+
+  @override
+  String get alertsNotLoaded =>
+      'Your devices and connections could not be loaded.';
+
+  @override
+  String get alertWays => 'Where to tell you';
+
+  @override
+  String get alertInApp => 'In the app';
+
+  @override
+  String get alertInAppOn =>
+      'Always on. Everything stands in the list behind the bell.';
+
+  @override
+  String get alertEmailYours => 'Your account email';
+
+  @override
+  String get alertPush => 'Push';
+
+  @override
+  String get alertPushOn => 'On for this device';
+
+  @override
+  String get alertPushOff => 'Off for this device';
+
+  @override
+  String get alertPushOther => 'On for another device';
+
+  @override
+  String get alertPushBlocked =>
+      'Blocked in your browser. Allow notifications in the browser’s settings for this site, then come back.';
+
+  @override
+  String get alertPushBlockedPhone =>
+      'Blocked in your device settings. Allow notifications for Tapish there, then come back.';
+
+  @override
+  String get alertPushTurnOn => 'Turn on for this device';
+
+  @override
+  String get alertPushWhy =>
+      'Get told when a hot lead arrives or a client replies. On your lock screen, notifications never show client names or amounts unless you turn that on.';
+
+  @override
+  String get alertPushYes => 'Turn on';
+
+  @override
+  String get alertPushDone => 'Notifications are on for this device.';
+
+  @override
+  String get alertPushFailed => 'Notifications could not be turned on.';
+
+  @override
+  String alertThis(String name) {
+    return '$name (this device)';
+  }
+
+  @override
+  String get alertDetails => 'Show client names and amounts';
+
+  @override
+  String get alertTurnOff => 'Turn off';
+
+  @override
+  String alertConnect(String name) {
+    return 'Connect $name';
+  }
+
+  @override
+  String alertConnected(String name) {
+    return 'Connected. Alerts will go to $name.';
+  }
+
+  @override
+  String alertGoesTo(String name) {
+    return 'Alerts go to $name';
+  }
+
+  @override
+  String get alertBroken =>
+      'Takes no more alerts. Disconnect it, then connect it again.';
+
+  @override
+  String get alertDisconnect => 'Disconnect';
+
+  @override
+  String get alertSlackText =>
+      'Alerts in one channel, or in your own direct messages.';
+
+  @override
+  String get alertSlackAsk =>
+      'Tapish will post your alerts to one Slack channel, or to your own direct messages. It cannot read anything in Slack.';
+
+  @override
+  String alertSlackWeb(String site) {
+    return 'Slack is connected in the web app. Open $site in a browser, then go to Settings, Notifications.';
+  }
+
+  @override
+  String get alertSlackGo => 'Continue to Slack';
+
+  @override
+  String get alertTelegramText => 'Alerts in a chat with the Tapish bot.';
+
+  @override
+  String get alertTelegramAsk =>
+      'Open Telegram and press Start in the chat with the Tapish bot. This window closes by itself when that worked.';
+
+  @override
+  String get alertTelegramGo => 'Open Telegram';
+
+  @override
+  String alertTelegramCode(String bot) {
+    return 'Or send @$bot this code, within 10 minutes';
+  }
+
+  @override
+  String get alertTest => 'Send a test notification';
+
+  @override
+  String get alertTestSent => 'A test is on its way to every place that is on.';
+
+  @override
+  String get alertKindsText =>
+      'Everything is in the app. Choose what else happens.';
+
+  @override
+  String alertBy(String kind, String way) {
+    return '$kind: $way';
+  }
+
+  @override
+  String get alertAlways =>
+      'Security alerts, and emails about your plan and your account, are always sent.';
+
+  @override
+  String get alertQuiet => 'Quiet hours';
+
+  @override
+  String get alertQuietText =>
+      'Push, Slack and Telegram wait. When quiet hours end you get one summary. Emails to clients have hours of their own.';
+
+  @override
+  String get alertQuietOn => 'Keep quiet hours';
+
+  @override
+  String get alertFrom => 'From';
+
+  @override
+  String get alertTo => 'To';
+
+  @override
+  String get alertDays => 'Nights that begin on';
+
+  @override
+  String get alertStill => 'Still tell me about';
+
+  @override
+  String get alertDigest => 'Emails that sum up';
+
+  @override
+  String get alertDigestText =>
+      'The daily digest lists what needs you today. The weekly summary comes on Monday. Nothing to report means no email.';
+
+  @override
+  String get alertDigestOn => 'Daily digest';
+
+  @override
+  String get alertDigestAt => 'Send at';
+
+  @override
+  String get alertWeekdays => 'Weekdays only';
+
+  @override
+  String get alertWeekly => 'Weekly summary';
+
+  @override
+  String get alertReset => 'Reset to the starting settings';
+
+  @override
+  String get alertResetDone => 'Settings reset.';
+
+  @override
+  String get alertsLine => 'Push, email, chat, quiet hours';
+
+  @override
+  String noticeChatStopped(String name) {
+    return '$name takes no more alerts from Tapish';
+  }
+
+  @override
+  String get noticeSettings => 'Notification settings';
+
+  @override
+  String noticeHotLead(String title) {
+    return 'A hot lead arrived: $title';
+  }
 }

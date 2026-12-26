@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tapish/core/design/components/controls.dart';
 import 'package:tapish/core/design/components/status.dart';
+import 'package:tapish/core/router/router.dart';
 import 'package:tapish/core/sync/domain/starter_mail.dart';
 import 'package:tapish/core/sync/domain/sync_server.dart';
 import 'package:tapish/features/automation/data/automation.dart';
@@ -217,14 +218,13 @@ void main() {
     expect(answer.single.refusal, RefusalReason.valueNotAllowed);
   });
 
-  testWidgets('notifications are read, and a kind can be switched off', (
+  testWidgets('notifications are read, and lead to their settings', (
     tester,
   ) async {
     final (app, demo) = await _open(tester, '/notifications');
     expect(app.read(unreadNoticesProvider), 3);
     await _tap(tester, _button(_s.noticesRead));
     expect(app.read(unreadNoticesProvider), 0);
-    await _tap(tester, find.text(_s.kindReplied));
     demo.mail.receive(
       workspaceId: DemoServer.workspace,
       email: 'amelia@hollinhome.example',
@@ -233,7 +233,11 @@ void main() {
       body: 'Yes.',
     );
     await tester.pumpAndSettle();
-    expect(app.read(unreadNoticesProvider), 0);
+    expect(app.read(unreadNoticesProvider), 1);
+    await _tap(tester, _button(_s.noticeSettings));
+    expect(find.text(_s.alertsDemo), findsOneWidget);
+    app.read(routerProvider).go('/notifications');
+    await tester.pumpAndSettle();
     await _tap(tester, find.text(_s.noticeReplied('Sanne de Wit')));
     expect(
       find.text('React dashboard rebuild for an energy company'),

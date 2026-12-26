@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:tapish/core/design/components/unsaved.dart';
 import 'package:tapish/core/design/theme.dart';
 import 'package:tapish/core/errors/error_reporter.dart';
+import 'package:tapish/features/alerts/presentation/alerts_screen.dart';
 import 'package:tapish/features/analytics/domain/view.dart';
 import 'package:tapish/features/analytics/presentation/analytics_screen.dart';
 import 'package:tapish/features/api/presentation/api_screen.dart';
@@ -217,6 +218,8 @@ abstract final class Routes {
   static const newMeetingType = '/settings/booking/types/new';
   static String meetingType(String id) => '/settings/booking/types/$id';
   static const analytics = '/analytics';
+  static const alerts = '/settings/notifications';
+  static const slackBack = '/settings/notifications/slack';
   static const analyticsCosts = '/analytics/costs';
   static const assistant = '/assistant';
   static const chats = '/assistant/history';
@@ -851,6 +854,14 @@ final routerProvider = Provider<GoRouter>((ref) {
               _settings(Routes.handout, const HandoutScreen()),
               _settings(Routes.boards, const BoardsScreen()),
               _settings(Routes.api, const ApiScreen()),
+              _settings(Routes.alerts, const AlertsScreen()),
+              _plain(
+                Routes.slackBack,
+                (state) => SlackReturn(
+                  code: state.uri.queryParameters['code'],
+                  secret: state.uri.queryParameters['state'],
+                ),
+              ),
               _plain(
                 Routes.endpoint(':id'),
                 (state) => EndpointScreen(

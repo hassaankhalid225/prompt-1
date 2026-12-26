@@ -187,7 +187,7 @@ void main() {
     '/settings/capture/assignment', '/leads/import',
     '/leads/suggestions', '/leads/suggestions/demo-1', //
     '/settings/capture/feeds', '/settings/capture/feeds/demo-search',
-    '/settings/capture/feeds/new', '/settings/api',
+    '/settings/capture/feeds/new', '/settings/api', '/settings/notifications',
     '/settings/api/webhooks/demo-endpoint', '/settings/api/webhooks/new',
     '/analytics/leads', '/analytics/proposals', '/analytics/money',
     '/analytics/forecast', '/analytics/time', '/analytics/done',
@@ -253,7 +253,7 @@ void main() {
   test('only the server files can reach the network', () {
     final network = RegExp(
       'HttpClient|package:http|dart:html|WebSocket|package:dio|package:supabase'
-      '|package:purchases_flutter',
+      '|package:purchases_flutter|package:firebase',
     );
     const allowed = {
       'lib/features/auth/data/supabase_auth.dart',
@@ -269,6 +269,9 @@ void main() {
       'lib/features/arrivals/data/supabase_ways.dart',
       'lib/features/boards/data/supabase_boards.dart',
       'lib/features/api/data/supabase_api.dart',
+      'lib/features/alerts/data/supabase_alerts.dart',
+      // Asks nothing in the demo: it has no push.
+      'lib/core/platform/push_phone.dart',
       // Asks nothing in the demo: it has no shop.
       'lib/features/billing/data/stores.dart',
       'lib/features/calendar/data/supabase_booking.dart',

@@ -3415,8 +3415,6 @@ class LongStrings extends StringsEn {
   @override
   String get noticeKinds => lengthen(super.noticeKinds);
   @override
-  String get noticeKindsText => lengthen(super.noticeKindsText);
-  @override
   String get kindWords => lengthen(super.kindWords);
   @override
   String get kindReplied => lengthen(super.kindReplied);
@@ -4012,8 +4010,6 @@ class LongStrings extends StringsEn {
   @override
   String doneDocumentSent(String title, String name) =>
       lengthen(super.doneDocumentSent(title, name));
-  @override
-  String get kindDocument => lengthen(super.kindDocument);
   @override
   String get kindPaid => lengthen(super.kindPaid);
   @override
@@ -7626,4 +7622,136 @@ class LongStrings extends StringsEn {
   String get auditKey => lengthen(super.auditKey);
   @override
   String get auditEndpoint => lengthen(super.auditEndpoint);
+  @override
+  String get alertHot => lengthen(super.alertHot);
+  @override
+  String get alertAssigned => lengthen(super.alertAssigned);
+  @override
+  String get alertDocument => lengthen(super.alertDocument);
+  @override
+  String get alertOpened => lengthen(super.alertOpened);
+  @override
+  String get alertConnection => lengthen(super.alertConnection);
+  @override
+  String get alertCodeOld => lengthen(super.alertCodeOld);
+  @override
+  String get alertSlackFailed => lengthen(super.alertSlackFailed);
+  @override
+  String get alertsText => lengthen(super.alertsText);
+  @override
+  String get alertsDemo => lengthen(super.alertsDemo);
+  @override
+  String get alertsNotLoaded => lengthen(super.alertsNotLoaded);
+  @override
+  String get alertWays => lengthen(super.alertWays);
+  @override
+  String get alertInApp => lengthen(super.alertInApp);
+  @override
+  String get alertInAppOn => lengthen(super.alertInAppOn);
+  @override
+  String get alertEmailYours => lengthen(super.alertEmailYours);
+  @override
+  String get alertPush => lengthen(super.alertPush);
+  @override
+  String get alertPushOn => lengthen(super.alertPushOn);
+  @override
+  String get alertPushOff => lengthen(super.alertPushOff);
+  @override
+  String get alertPushOther => lengthen(super.alertPushOther);
+  @override
+  String get alertPushBlocked => lengthen(super.alertPushBlocked);
+  @override
+  String get alertPushBlockedPhone => lengthen(super.alertPushBlockedPhone);
+  @override
+  String get alertPushTurnOn => lengthen(super.alertPushTurnOn);
+  @override
+  String get alertPushWhy => lengthen(super.alertPushWhy);
+  @override
+  String get alertPushYes => lengthen(super.alertPushYes);
+  @override
+  String get alertPushDone => lengthen(super.alertPushDone);
+  @override
+  String get alertPushFailed => lengthen(super.alertPushFailed);
+  @override
+  String alertThis(String name) => lengthen(super.alertThis(name));
+  @override
+  String get alertDetails => lengthen(super.alertDetails);
+  @override
+  String get alertTurnOff => lengthen(super.alertTurnOff);
+  @override
+  String alertConnect(String name) => lengthen(super.alertConnect(name));
+  @override
+  String alertConnected(String name) => lengthen(super.alertConnected(name));
+  @override
+  String alertGoesTo(String name) => lengthen(super.alertGoesTo(name));
+  @override
+  String get alertBroken => lengthen(super.alertBroken);
+  @override
+  String get alertDisconnect => lengthen(super.alertDisconnect);
+  @override
+  String get alertSlackText => lengthen(super.alertSlackText);
+  @override
+  String get alertSlackAsk => lengthen(super.alertSlackAsk);
+  @override
+  String alertSlackWeb(String site) => lengthen(super.alertSlackWeb(site));
+  @override
+  String get alertSlackGo => lengthen(super.alertSlackGo);
+  @override
+  String get alertTelegramText => lengthen(super.alertTelegramText);
+  @override
+  String get alertTelegramAsk => lengthen(super.alertTelegramAsk);
+  @override
+  String get alertTelegramGo => lengthen(super.alertTelegramGo);
+  @override
+  String alertTelegramCode(String bot) =>
+      lengthen(super.alertTelegramCode(bot));
+  @override
+  String get alertTest => lengthen(super.alertTest);
+  @override
+  String get alertTestSent => lengthen(super.alertTestSent);
+  @override
+  String get alertKindsText => lengthen(super.alertKindsText);
+  @override
+  String alertBy(String kind, String way) => lengthen(super.alertBy(kind, way));
+  @override
+  String get alertAlways => lengthen(super.alertAlways);
+  @override
+  String get alertQuiet => lengthen(super.alertQuiet);
+  @override
+  String get alertQuietText => lengthen(super.alertQuietText);
+  @override
+  String get alertQuietOn => lengthen(super.alertQuietOn);
+  @override
+  String get alertFrom => lengthen(super.alertFrom);
+  @override
+  String get alertTo => lengthen(super.alertTo);
+  @override
+  String get alertDays => lengthen(super.alertDays);
+  @override
+  String get alertStill => lengthen(super.alertStill);
+  @override
+  String get alertDigest => lengthen(super.alertDigest);
+  @override
+  String get alertDigestText => lengthen(super.alertDigestText);
+  @override
+  String get alertDigestOn => lengthen(super.alertDigestOn);
+  @override
+  String get alertDigestAt => lengthen(super.alertDigestAt);
+  @override
+  String get alertWeekdays => lengthen(super.alertWeekdays);
+  @override
+  String get alertWeekly => lengthen(super.alertWeekly);
+  @override
+  String get alertReset => lengthen(super.alertReset);
+  @override
+  String get alertResetDone => lengthen(super.alertResetDone);
+  @override
+  String get alertsLine => lengthen(super.alertsLine);
+  @override
+  String noticeChatStopped(String name) =>
+      lengthen(super.noticeChatStopped(name));
+  @override
+  String get noticeSettings => lengthen(super.noticeSettings);
+  @override
+  String noticeHotLead(String title) => lengthen(super.noticeHotLead(title));
 }

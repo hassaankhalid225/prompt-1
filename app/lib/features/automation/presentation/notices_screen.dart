@@ -13,14 +13,11 @@ import 'package:tapish/features/automation/data/automation.dart';
 import 'package:tapish/features/automation/domain/automation.dart';
 import 'package:tapish/features/automation/presentation/automation_words.dart';
 import 'package:tapish/features/crm/presentation/crm_words.dart';
-import 'package:tapish/features/onboarding/presentation/about_you_screen.dart';
 import 'package:tapish/features/papers/data/papers.dart';
 import 'package:tapish/features/papers/domain/paper.dart';
-import 'package:tapish/features/settings/presentation/settings_page.dart';
 import 'package:tapish/features/shell/presentation/screen_header.dart';
 import 'package:tapish/features/support/data/my_support.dart';
 import 'package:tapish/features/support/domain/support.dart';
-import 'package:tapish/features/workspace/presentation/workspace_controller.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
 
 /// The bell with the number of unread notifications.
@@ -62,9 +59,7 @@ class NoticesScreen extends ConsumerWidget {
     final found = ref.watch(noticesProvider);
     final all = [...?found.value]..sort((a, b) => b.at.compareTo(a.at));
     final changes = ref.watch(automationChangesProvider);
-    final person = ref.watch(myWorkspaceProvider).value?.person;
     ref.watch(papersProvider);
-    final off = {...?(person?['notices_off'] as List?)?.cast<String>()};
 
     void open(Notice notice) {
       if (changes != null) unawaited(changes.markRead([notice]));
@@ -106,6 +101,8 @@ class NoticesScreen extends ConsumerWidget {
                     'setupLeft',
                   }.contains(notice.words.split(':').first)
             ? Routes.api
+            : notice.kind == 'team' && notice.words.startsWith('chatStopped:')
+            ? Routes.alerts
             : notice.kind == 'team' && notice.leadId == null
             ? Routes.team
             : notice.leadId != null
@@ -176,38 +173,15 @@ class NoticesScreen extends ConsumerWidget {
                         ),
                     ],
                   ),
-                  if (person != null)
-                    SettingsSection(
-                      title: s.noticeKinds,
-                      text: s.noticeKindsText,
-                      children: [
-                        for (final (kind, words) in [
-                          ('lead', s.kindLead),
-                          ('replied', s.kindReplied),
-                          ('booked', s.kindBooked),
-                          ('approval', s.kindApproval),
-                          ('document', s.kindDocument),
-                          ('paid', s.kindPaid),
-                          ('words', s.kindWords),
-                          ('bounced', s.kindBounced),
-                          ('automation', s.kindAutomation),
-                          ('team', s.noticeKindTeam),
-                        ])
-                          TapishCheck(
-                            kind: CheckKind.toggle,
-                            label: words,
-                            value: !off.contains(kind),
-                            onChanged: (on) => saveTap(
-                              context,
-                              ref.read(myWorkspaceProvider.notifier).setPerson({
-                                'notices_off': on
-                                    ? ([...off]..remove(kind))
-                                    : [...off, kind],
-                              }),
-                            ),
-                          ),
-                      ],
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: TapishButton(
+                      label: s.noticeSettings,
+                      icon: TapishIcons.settings,
+                      kind: ButtonKind.ghost,
+                      onPressed: () => context.go(Routes.alerts),
                     ),
+                  ),
                 ],
               ),
             ),

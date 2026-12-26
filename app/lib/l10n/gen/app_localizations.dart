@@ -10068,12 +10068,6 @@ abstract class Strings {
   /// **'What to tell me'**
   String get noticeKinds;
 
-  /// Under the heading.
-  ///
-  /// In en, this message translates to:
-  /// **'Notifications show inside the app.'**
-  String get noticeKindsText;
-
   /// Kind of notification.
   ///
   /// In en, this message translates to:
@@ -11819,12 +11813,6 @@ abstract class Strings {
   /// In en, this message translates to:
   /// **'Sent {title} to {name}'**
   String doneDocumentSent(String title, String name);
-
-  /// Notification that can be turned off
-  ///
-  /// In en, this message translates to:
-  /// **'A client opens, answers or signs a document'**
-  String get kindDocument;
 
   /// Notification that can be turned off
   ///
@@ -15591,7 +15579,7 @@ abstract class Strings {
   /// Choice of notifications to get
   ///
   /// In en, this message translates to:
-  /// **'Assigned to me and team changes'**
+  /// **'Changes in the team'**
   String get noticeKindTeam;
 
   /// Closes a window
@@ -22349,6 +22337,396 @@ abstract class Strings {
   /// In en, this message translates to:
   /// **'Webhook address'**
   String get auditEndpoint;
+
+  /// Kind of notification.
+  ///
+  /// In en, this message translates to:
+  /// **'Hot leads'**
+  String get alertHot;
+
+  /// Kind of notification.
+  ///
+  /// In en, this message translates to:
+  /// **'Leads and tasks assigned to me'**
+  String get alertAssigned;
+
+  /// Kind of notification.
+  ///
+  /// In en, this message translates to:
+  /// **'Answers to proposals, contracts and invoices'**
+  String get alertDocument;
+
+  /// Kind of notification.
+  ///
+  /// In en, this message translates to:
+  /// **'Documents that were opened'**
+  String get alertOpened;
+
+  /// Kind of notification.
+  ///
+  /// In en, this message translates to:
+  /// **'Connections that need attention'**
+  String get alertConnection;
+
+  /// When a connection to Slack took too long.
+  ///
+  /// In en, this message translates to:
+  /// **'That code has expired. Start again.'**
+  String get alertCodeOld;
+
+  /// When Slack said no.
+  ///
+  /// In en, this message translates to:
+  /// **'Slack was not connected. Try again.'**
+  String get alertSlackFailed;
+
+  /// Under the heading of the settings for notifications.
+  ///
+  /// In en, this message translates to:
+  /// **'What Tapish tells you, and where. These choices are yours alone and count in every workspace.'**
+  String get alertsText;
+
+  /// Banner in the demo.
+  ///
+  /// In en, this message translates to:
+  /// **'This is the demo. You can try every choice, but nothing is sent.'**
+  String get alertsDemo;
+
+  /// When the server did not answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Your devices and connections could not be loaded.'**
+  String get alertsNotLoaded;
+
+  /// Heading of the channels.
+  ///
+  /// In en, this message translates to:
+  /// **'Where to tell you'**
+  String get alertWays;
+
+  /// A channel for notifications.
+  ///
+  /// In en, this message translates to:
+  /// **'In the app'**
+  String get alertInApp;
+
+  /// Under the channel "In the app".
+  ///
+  /// In en, this message translates to:
+  /// **'Always on. Everything stands in the list behind the bell.'**
+  String get alertInAppOn;
+
+  /// Under the channel "Email" when the address is not known.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account email'**
+  String get alertEmailYours;
+
+  /// A channel: notifications on the lock screen or in the browser.
+  ///
+  /// In en, this message translates to:
+  /// **'Push'**
+  String get alertPush;
+
+  /// Under the channel "Push".
+  ///
+  /// In en, this message translates to:
+  /// **'On for this device'**
+  String get alertPushOn;
+
+  /// Under the channel "Push".
+  ///
+  /// In en, this message translates to:
+  /// **'Off for this device'**
+  String get alertPushOff;
+
+  /// Under the channel "Push" when this device cannot show them.
+  ///
+  /// In en, this message translates to:
+  /// **'On for another device'**
+  String get alertPushOther;
+
+  /// Under the channel "Push".
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked in your browser. Allow notifications in the browser’s settings for this site, then come back.'**
+  String get alertPushBlocked;
+
+  /// Under the channel "Push".
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked in your device settings. Allow notifications for Tapish there, then come back.'**
+  String get alertPushBlockedPhone;
+
+  /// A button and the title of its dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on for this device'**
+  String get alertPushTurnOn;
+
+  /// Asked before the device asks for permission.
+  ///
+  /// In en, this message translates to:
+  /// **'Get told when a hot lead arrives or a client replies. On your lock screen, notifications never show client names or amounts unless you turn that on.'**
+  String get alertPushWhy;
+
+  /// A button.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get alertPushYes;
+
+  /// After it worked.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are on for this device.'**
+  String get alertPushDone;
+
+  /// After it did not work.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications could not be turned on.'**
+  String get alertPushFailed;
+
+  /// A device in a list.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (this device)'**
+  String alertThis(String name);
+
+  /// A switch for one device or chat.
+  ///
+  /// In en, this message translates to:
+  /// **'Show client names and amounts'**
+  String get alertDetails;
+
+  /// A button for one device.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off'**
+  String get alertTurnOff;
+
+  /// A button and a title. The name is Slack or Telegram.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect {name}'**
+  String alertConnect(String name);
+
+  /// After a chat was connected. The name is a channel.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected. Alerts will go to {name}.'**
+  String alertConnected(String name);
+
+  /// Under Slack or Telegram. The name is a channel.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts go to {name}'**
+  String alertGoesTo(String name);
+
+  /// Under Slack or Telegram.
+  ///
+  /// In en, this message translates to:
+  /// **'Takes no more alerts. Disconnect it, then connect it again.'**
+  String get alertBroken;
+
+  /// A button.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnect'**
+  String get alertDisconnect;
+
+  /// Under Slack before it is connected.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts in one channel, or in your own direct messages.'**
+  String get alertSlackText;
+
+  /// Before going to Slack.
+  ///
+  /// In en, this message translates to:
+  /// **'Tapish will post your alerts to one Slack channel, or to your own direct messages. It cannot read anything in Slack.'**
+  String get alertSlackAsk;
+
+  /// In the phone app.
+  ///
+  /// In en, this message translates to:
+  /// **'Slack is connected in the web app. Open {site} in a browser, then go to Settings, Notifications.'**
+  String alertSlackWeb(String site);
+
+  /// A button.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue to Slack'**
+  String get alertSlackGo;
+
+  /// Under Telegram before it is connected.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts in a chat with the Tapish bot.'**
+  String get alertTelegramText;
+
+  /// In the dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Telegram and press Start in the chat with the Tapish bot. This window closes by itself when that worked.'**
+  String get alertTelegramAsk;
+
+  /// A button.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Telegram'**
+  String get alertTelegramGo;
+
+  /// Over a code that can be copied. The bot is a name.
+  ///
+  /// In en, this message translates to:
+  /// **'Or send @{bot} this code, within 10 minutes'**
+  String alertTelegramCode(String bot);
+
+  /// A button.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a test notification'**
+  String get alertTest;
+
+  /// After the button was pressed.
+  ///
+  /// In en, this message translates to:
+  /// **'A test is on its way to every place that is on.'**
+  String get alertTestSent;
+
+  /// Under the heading of the choices.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything is in the app. Choose what else happens.'**
+  String get alertKindsText;
+
+  /// Spoken name of a chip. The kind is a kind of notification, the way is Push, Email or Slack.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind}: {way}'**
+  String alertBy(String kind, String way);
+
+  /// Under the choices.
+  ///
+  /// In en, this message translates to:
+  /// **'Security alerts, and emails about your plan and your account, are always sent.'**
+  String get alertAlways;
+
+  /// Heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiet hours'**
+  String get alertQuiet;
+
+  /// Under the heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Push, Slack and Telegram wait. When quiet hours end you get one summary. Emails to clients have hours of their own.'**
+  String get alertQuietText;
+
+  /// A switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep quiet hours'**
+  String get alertQuietOn;
+
+  /// The start of the quiet hours.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get alertFrom;
+
+  /// The end of the quiet hours.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get alertTo;
+
+  /// Before the days of the week.
+  ///
+  /// In en, this message translates to:
+  /// **'Nights that begin on'**
+  String get alertDays;
+
+  /// Before two kinds of notification.
+  ///
+  /// In en, this message translates to:
+  /// **'Still tell me about'**
+  String get alertStill;
+
+  /// Heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Emails that sum up'**
+  String get alertDigest;
+
+  /// Under the heading.
+  ///
+  /// In en, this message translates to:
+  /// **'The daily digest lists what needs you today. The weekly summary comes on Monday. Nothing to report means no email.'**
+  String get alertDigestText;
+
+  /// A switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily digest'**
+  String get alertDigestOn;
+
+  /// The time of the daily digest.
+  ///
+  /// In en, this message translates to:
+  /// **'Send at'**
+  String get alertDigestAt;
+
+  /// A switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekdays only'**
+  String get alertWeekdays;
+
+  /// A switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly summary'**
+  String get alertWeekly;
+
+  /// A button.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset to the starting settings'**
+  String get alertReset;
+
+  /// After the button was pressed.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings reset.'**
+  String get alertResetDone;
+
+  /// Under "Notifications" in the settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Push, email, chat, quiet hours'**
+  String get alertsLine;
+
+  /// A notification. The name is Slack or Telegram.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} takes no more alerts from Tapish'**
+  String noticeChatStopped(String name);
+
+  /// A button under the list of notifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification settings'**
+  String get noticeSettings;
+
+  /// A notification. The title is that of the lead.
+  ///
+  /// In en, this message translates to:
+  /// **'A hot lead arrived: {title}'**
+  String noticeHotLead(String title);
 }
 
 class _StringsDelegate extends LocalizationsDelegate<Strings> {

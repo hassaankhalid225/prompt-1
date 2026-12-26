@@ -151,6 +151,13 @@ export async function answer(
       }
       return json(await call("stop_link", { link, action }));
     }
+    case "choices": {
+      // Which emails a person of ours gets. A mail app sends a form to the address with the key.
+      const key = url.searchParams.get("key");
+      const { link, change } = key ? { link: key, change: { kind: false } } : read();
+      if (typeof link !== "string") return json({ error: "link" }, 400);
+      return json(await call("mail_choice", { link, change: change ?? null }));
+    }
     case "events": {
       if (!settings.resendSecret || !await isFromResend(request.headers, body, settings.resendSecret)) {
         return json({ error: "signature" }, 401);

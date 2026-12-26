@@ -208,8 +208,6 @@ class MemoryPapers implements PapersServer {
   }
 
   void _tell(Json paper, String words) {
-    final off = _rows.tables['accounts']?.firstOrNull?['notices_off'] as List?;
-    if (off?.contains('document') ?? false) return;
     _add(SyncTable.notices, paper['workspace_id'], {
       'kind': 'document',
       'words': words,

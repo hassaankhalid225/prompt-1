@@ -4,10 +4,13 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tapish/core/network/online.dart';
+import 'package:tapish/core/platform/push_state.dart';
 import 'package:tapish/core/server/memory_rows.dart';
 import 'package:tapish/core/sync/data/memory_database.dart';
 import 'package:tapish/core/sync/data/memory_sync.dart';
 import 'package:tapish/core/sync/domain/sync_server.dart';
+import 'package:tapish/features/alerts/data/memory_alerts.dart';
+import 'package:tapish/features/alerts/data/my_alerts.dart';
 import 'package:tapish/features/api/data/memory_api.dart';
 import 'package:tapish/features/api/data/my_api.dart';
 import 'package:tapish/features/arrivals/data/memory_ways.dart';
@@ -89,6 +92,7 @@ class DemoServer {
   late final ways = MemoryWays(backend, rows)..learn();
   late final boards = MemoryBoards(backend, rows)..learn();
   late final api = MemoryApi(rows)..learn();
+  late final alerts = MemoryAlerts()..learn();
   late final automation = MemoryAutomation(backend, rows, mail)..learn();
 
   static Future<DemoServer> load(AssetBundle files) async => DemoServer(
@@ -257,6 +261,8 @@ class DemoServer {
     waysServerProvider.overrideWithValue(ways),
     boardsServerProvider.overrideWithValue(boards),
     apiServerProvider.overrideWithValue(api),
+    alertServerProvider.overrideWithValue(alerts),
+    devicePushProvider.overrideWithValue(const NoPush()),
     papersServerProvider.overrideWithValue(papers),
     billingServerProvider.overrideWithValue(
       MemoryBilling(backend, rows, sells: false),

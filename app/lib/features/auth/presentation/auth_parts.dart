@@ -84,6 +84,7 @@ class OnlineButton extends ConsumerWidget {
     super.key,
     this.busy = false,
     this.kind = ButtonKind.primary,
+    this.compact = false,
   });
 
   final String label;
@@ -91,18 +92,23 @@ class OnlineButton extends ConsumerWidget {
   final bool busy;
   final ButtonKind kind;
 
+  /// As wide as its words, for a place among other things.
+  final bool compact;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final s = Strings.of(context);
     final online = ref.watch(onlineProvider).value ?? true;
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+      crossAxisAlignment: compact
+          ? CrossAxisAlignment.start
+          : CrossAxisAlignment.stretch,
       spacing: TapishSpace.s1,
       children: [
         TapishButton(
           label: label,
-          large: true,
-          expand: true,
+          large: !compact,
+          expand: !compact,
           kind: kind,
           loading: busy,
           loadingLabel: s.working,

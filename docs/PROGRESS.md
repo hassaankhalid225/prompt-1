@@ -209,8 +209,12 @@ Open: choose a daily exchange-rate feed in Phase 3 (a fixed table is used until 
   `supabase/e2e/program.js` on the local Supabase: a key, a lead and a client through the API, a
   signed event received over TLS, a failure sent again, a key revoked. Not run: an endpoint on the
   internet, Zapier or Make, and the timer on a hosted project.
-- 7d notifications (email, push, quiet hours,
-  weekly summary by email, Slack and Telegram); 7e calendars, sharing into the app, WhatsApp; 7f
+- 7d, notifications: done 2026-12-26 (decisions 238 to 246). Settings per kind and channel (push,
+  email, Slack or Telegram), quiet hours, daily digest, weekly summary, a page behind each optional
+  email. Migration 23, function `alerts`. Checked with `supabase/tests/alerts_test.sql`, the tests of
+  the function and `supabase/e2e/alerts.js` in a real browser. Not tried with a real push service,
+  Slack, Telegram or Firebase: those need the owner's accounts.
+- Next: 7e calendars, sharing into the app, WhatsApp; 7f
   search everywhere, commands and shortcuts, two-step sign-in, change of email, devices; 7g help
   articles, accessibility, performance, security. Then the gate.
 

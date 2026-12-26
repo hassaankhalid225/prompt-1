@@ -183,6 +183,12 @@ class SettingsHome extends ConsumerWidget {
                   ThemeMode.dark => s.themeDark,
                 },
               ),
+              row(
+                s.notifications,
+                TapishIcons.bell,
+                Routes.alerts,
+                s.alertsLine,
+              ),
               if (!demo) row(s.sync, TapishIcons.sync, Routes.sync),
               heading(s.settingsWork),
               row(

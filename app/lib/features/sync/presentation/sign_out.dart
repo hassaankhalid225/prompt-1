@@ -6,6 +6,8 @@ import 'package:tapish/core/design/components/surfaces.dart';
 import 'package:tapish/core/design/theme.dart';
 import 'package:tapish/core/network/online.dart';
 import 'package:tapish/core/router/router.dart';
+import 'package:tapish/core/sync/domain/sync_server.dart';
+import 'package:tapish/features/alerts/data/my_alerts.dart';
 import 'package:tapish/features/auth/presentation/auth_controller.dart';
 import 'package:tapish/features/billing/data/my_billing.dart';
 import 'package:tapish/features/demo/data/demo_providers.dart';
@@ -46,6 +48,17 @@ Future<void> clearAndSignOut(
   final account = container.read(accountProvider);
   final preferences = container.read(preferencesProvider);
   final auth = container.read(authServiceProvider);
+  // No push of this account on a device where nobody is signed in to it.
+  final push = container.read(devicePushProvider);
+  try {
+    if (await push.address() case final address?) {
+      await container.read(alertServerProvider)?.forget(address: address);
+      await push.turnOff();
+    }
+  } on SyncFailure {
+    await push.turnOff();
+  }
+  await preferences.remove(AlertsNotifier.kept);
   await container.read(deviceProvider)?.clear();
   if (account != null) await WorkspaceCopy(preferences, account.id).remove();
   await preferences.remove(BillingNotifier.kept);
