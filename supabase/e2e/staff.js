@@ -1,0 +1,81 @@
+// The staff panel on the running local Supabase: both steps of signing in, every page, and what a
+// customer sees of a change. Built and started like journey.js.
+const crypto = require('crypto');
+const walk = require('./walk');
+
+/** The code of an authenticator app (RFC 6238). */
+function totp(secret, at = Date.now()) {
+  const bits = [...secret.replace(/=+$/, '')].map((c) => 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'.indexOf(c).toString(2).padStart(5, '0')).join('');
+  const bytes = Buffer.from(bits.match(/.{8}/g).map((b) => parseInt(b, 2)));
+  const count = Buffer.alloc(8);
+  count.writeBigUInt64BE(BigInt(Math.floor(at / 30000)));
+  const mac = crypto.createHmac('sha1', bytes).update(count).digest();
+  const from = mac[19] & 15;
+  return String((mac.readUInt32BE(from) & 0x7fffffff) % 1e6).padStart(6, '0');
+}
+
+walk(async ({ page: app, workspace, me, site, sql, same, at, open, shot, another, code }) => {
+  const address = `dana${Date.now()}@staff.example`;
+  sql(`update workspaces set name = 'Northlight Studio' where id = '${workspace}'`);
+  // Only on this throwaway database: the panel wants to be opened by its first person.
+  sql(`delete from private.staff`);
+  sql(`select private.first_staff('${address}', 'Dana Cole')`);
+  const staff = await another();
+  const { page } = staff;
+  const press = async (name) => { at(`press ${name}`); await page.getByRole('button', { name, exact: true }).last().click({ timeout: 9000 }); await page.waitForTimeout(900); };
+  const visit = async (path, wait = 1200) => { at(`visit ${path}`); await page.goto(`${site}/admin${path}`); await page.waitForTimeout(wait); };
+
+  await visit('/workspaces');
+  await page.getByLabel('Email address').fill(address);
+  await staff.shot('staff-sign-in');
+  await press('Send me a code');
+  await page.getByLabel('6-digit code').fill(await code(address));
+  await press('Continue');
+  await page.getByText('Set up the second step').waitFor({ timeout: 9000 });
+  await staff.shot('staff-second-step');
+  same(await page.locator('img.qr').evaluate((i) => i.complete && i.naturalWidth > 0), true, 'the code to scan is drawn');
+  const secret = await page.locator('code').innerText();
+  await page.getByLabel(/6-digit code/).fill('000000');
+  await press('Continue');
+  same(await page.getByRole('alert').innerText(), "That didn't match. Try again.", 'a wrong code opens nothing');
+  await page.getByLabel(/6-digit code/).fill(totp(secret));
+  await press('Continue');
+  await page.waitForTimeout(1500);
+  same(await page.getByRole('heading', { level: 1 }).innerText(), 'Workspaces', 'after both steps the asked page opens');
+
+  for (const [path, title] of [['', 'Overview'], ['/workspaces', 'Workspaces'], ['/accounts', 'Accounts'], ['/subscriptions', 'Subscriptions'], ['/support', 'Support'], ['/errors', 'Errors'], ['/automation', 'Automation'],
+    ['/deliveries', 'Emails and work'], ['/blocked', 'Blocked addresses'], ['/features', 'Features'], ['/ai', 'AI'], ['/deletions', 'Deletions'], ['/staff', 'Staff'], ['/log', 'Log']]) {
+    await visit(path);
+    if (await page.getByText('This did not').count()) throw new Error(`${title} did not load`);
+    same(await page.getByRole('heading', { level: 1 }).innerText(), title, `${title} opens`);
+    await staff.shot(`staff-${title.toLowerCase().replaceAll(' ', '-')}`);
+  }
+
+  await visit('/workspaces');
+  await page.getByLabel(/^Name, ID/).fill(me);
+  await press('Search');
+  await page.getByRole('link', { name: 'Northlight Studio' }).click();
+  await page.waitForTimeout(1200);
+  await staff.shot('staff-workspace');
+  await press('Set a limit');
+  await page.getByLabel('A month').fill('90');
+  await page.getByLabel('Reason').fill('A busy month with many leads');
+  await staff.shot('staff-limit');
+  await press('Apply');
+  same(sql(`select most from private.overrides where workspace_id = '${workspace}'`), '90', 'staff give a higher limit');
+  same(sql(`select words from notices where workspace_id = '${workspace}' and kind = 'support'`).startsWith('did:Your monthly limit for AI proposal drafts is 90'), true, 'and the owner is told');
+  await press('Suspend the workspace');
+  await page.getByLabel('Reason').fill('Sends unwanted emails');
+  await press('Suspend');
+  same(sql(`select count(*) from private.suspensions where workspace_id = '${workspace}'`), '1', 'a workspace is suspended');
+  await press('Restore the workspace');
+  await page.getByLabel('Reason').fill('The list is clean now');
+  await press('Restore');
+  same(sql(`select count(*) from private.suspensions where workspace_id = '${workspace}'`), '0', 'and restored');
+
+  await visit('/');
+  await press('Sign out');
+  await visit('');
+  same(await page.getByLabel('Email address').count(), 1, 'after signing out the panel is closed');
+  console.log('the staff panel works');
+});

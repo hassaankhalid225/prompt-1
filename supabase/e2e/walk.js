@@ -19,7 +19,7 @@ const server = http.createServer((ask, answer) => {
   const at = decodeURIComponent(ask.url.split('?')[0]);
   let file = path.join(root, at);
   if (!file.startsWith(root) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
-    file = path.join(root, /^\/(p|c|i|portal)\//.test(at) ? 'paper.html' : 'index.html');
+    file = path.join(root, /^\/(p|c|i|portal)\//.test(at) ? 'paper.html' : /^\/admin(\/|$)/.test(at) ? 'admin.html' : 'index.html');
   }
   answer.writeHead(200, { 'content-type': types[path.extname(file)] || 'application/octet-stream' });
   fs.createReadStream(file).pipe(answer);
@@ -106,7 +106,7 @@ module.exports = async (steps) => {
     await click('Skip setup', 2500);
     const workspace = sql(`select m.workspace_id from memberships m join auth.users u on u.id = m.account_id where u.email = '${me}'`);
     const at = (name) => { step = name; };
-    await steps({ page, client, me, workspace, site, sql, open, click, fill, same, shot, button, at, join, another });
+    await steps({ page, client, me, workspace, site, sql, open, click, fill, same, shot, button, at, join, another, code });
     if (errors.length) throw new Error(errors.join('\n'));
   } catch (e) {
     console.log(`FAILED at "${step}": ${e.message.slice(0, 600)}`);
