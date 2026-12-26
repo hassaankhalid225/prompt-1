@@ -15,6 +15,7 @@ import 'package:tapish/features/automation/presentation/automation_words.dart';
 import 'package:tapish/features/crm/presentation/crm_words.dart';
 import 'package:tapish/features/papers/data/papers.dart';
 import 'package:tapish/features/papers/domain/paper.dart';
+import 'package:tapish/features/search/presentation/search_view.dart';
 import 'package:tapish/features/shell/presentation/screen_header.dart';
 import 'package:tapish/features/support/data/my_support.dart';
 import 'package:tapish/features/support/domain/support.dart';
@@ -208,6 +209,12 @@ class MoreScreen extends ConsumerWidget {
       ),
       children: [
         ScreenHeader(title: s.more),
+        MenuRow(
+          label: s.searchOpen,
+          detail: s.moreSearch,
+          icon: TapishIcons.search,
+          onPressed: () => openSearch(context),
+        ),
         for (final (name, line, icon, path) in [
           (s.clients, s.moreClients, TapishIcons.clients, Routes.clients),
           (

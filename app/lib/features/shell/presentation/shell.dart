@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:ui';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -9,13 +10,18 @@ import 'package:tapish/core/design/components/pressable.dart';
 import 'package:tapish/core/design/components/status.dart';
 import 'package:tapish/core/design/components/surfaces.dart';
 import 'package:tapish/core/design/theme.dart';
+import 'package:tapish/core/platform/app_keys.dart';
 import 'package:tapish/core/router/router.dart';
 import 'package:tapish/core/sync/data/sync_engine.dart';
 import 'package:tapish/core/sync/domain/sync_server.dart';
 import 'package:tapish/features/automation/data/automation.dart';
 import 'package:tapish/features/automation/presentation/notices_screen.dart';
 import 'package:tapish/features/demo/data/demo_providers.dart';
+import 'package:tapish/features/my_leads/presentation/add_lead.dart';
 import 'package:tapish/features/projects/presentation/time_parts.dart';
+import 'package:tapish/features/search/data/recent.dart';
+import 'package:tapish/features/search/presentation/keys_dialog.dart';
+import 'package:tapish/features/search/presentation/search_view.dart';
 import 'package:tapish/features/settings/presentation/keep_account.dart';
 import 'package:tapish/features/support/data/my_support.dart';
 import 'package:tapish/features/support/domain/support.dart';
@@ -73,6 +79,24 @@ class TapishShell extends ConsumerStatefulWidget {
 
 class _TapishShellState extends ConsumerState<TapishShell> {
   final _content = FocusNode(debugLabel: 'content', skipTraversal: true);
+
+  @override
+  void initState() {
+    super.initState();
+    ref.read(singleKeysProvider);
+    _remember();
+  }
+
+  @override
+  void didUpdateWidget(TapishShell old) {
+    super.didUpdateWidget(old);
+    if (old.location != widget.location) _remember();
+  }
+
+  /// The record that is open joins the ones opened last.
+  void _remember() => WidgetsBinding.instance.addPostFrameCallback((_) {
+    if (mounted) ref.read(recentProvider.notifier).opened(widget.location);
+  });
 
   @override
   void dispose() {
@@ -135,6 +159,8 @@ class _TapishShellState extends ConsumerState<TapishShell> {
     final current = places.indexWhere((p) => location.startsWith(p.path));
     final title = location == Routes.notices
         ? s.notifications
+        : location == Routes.search
+        ? s.searchTitle
         : current < 0
         ? s.notFoundWindow
         : places[current].name;
@@ -208,7 +234,11 @@ class _TapishShellState extends ConsumerState<TapishShell> {
         ],
       ),
     );
-    return Title(
+    void go(String path) => shell.goBranch(
+      places.indexWhere((p) => p.path == path),
+      initialLocation: true,
+    );
+    final app = Title(
       title: demo ? s.windowTitle(title) : s.accountWindow(title),
       color: context.colors.ink,
       child: Scaffold(
@@ -243,6 +273,18 @@ class _TapishShellState extends ConsumerState<TapishShell> {
           ),
         },
       ),
+    );
+    return PlaceKeys(
+      commands: {LogicalKeyboardKey.keyK: () => openSearch(context)},
+      signs: {
+        'c': () => showAddLead(context),
+        'g t': () => go(Routes.today),
+        'g l': () => go(Routes.myLeads),
+        'g p': () => go(Routes.pipeline),
+        'g m': () => go(Routes.money),
+        '?': () => showKeys(context),
+      },
+      child: app,
     );
   }
 }
@@ -378,6 +420,7 @@ class _Navigation extends StatelessWidget {
               spacing: TapishSpace.s2,
               children: [
                 Tooltip(message: workspace, child: switcher(initial)),
+                const SearchButton(),
                 const SizedBox(height: TapishSpace.s2),
                 ...items,
               ],
@@ -418,7 +461,9 @@ class _Navigation extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(height: TapishSpace.s3),
+              const SizedBox(height: TapishSpace.s2),
+              const SearchButton(wide: true),
+              const SizedBox(height: TapishSpace.s2),
               Expanded(
                 child: ListView(padding: EdgeInsets.zero, children: items),
               ),

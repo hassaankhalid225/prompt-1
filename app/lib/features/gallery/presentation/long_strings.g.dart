@@ -7868,4 +7868,80 @@ class LongStrings extends StringsEn {
       lengthen(super.noticeCalendarStopped(name));
   @override
   String get openWhatsApp => lengthen(super.openWhatsApp);
+  @override
+  String get commandsWord => lengthen(super.commandsWord);
+  @override
+  String goTo(String place) => lengthen(super.goTo(place));
+  @override
+  String get commandLead => lengthen(super.commandLead);
+  @override
+  String get commandInvoice => lengthen(super.commandInvoice);
+  @override
+  String get commandProposal => lengthen(super.commandProposal);
+  @override
+  String get commandProject => lengthen(super.commandProject);
+  @override
+  String get commandImport => lengthen(super.commandImport);
+  @override
+  String get commandTheme => lengthen(super.commandTheme);
+  @override
+  String get commandWorkspace => lengthen(super.commandWorkspace);
+  @override
+  String get searchTitle => lengthen(super.searchTitle);
+  @override
+  String get searchOpen => lengthen(super.searchOpen);
+  @override
+  String get searchHint => lengthen(super.searchHint);
+  @override
+  String get searchKeys => lengthen(super.searchKeys);
+  @override
+  String get searchMore => lengthen(super.searchMore);
+  @override
+  String searchNothing(String text) => lengthen(super.searchNothing(text));
+  @override
+  String get closeSearch => lengthen(super.closeSearch);
+  @override
+  String get recentWord => lengthen(super.recentWord);
+  @override
+  String get recentClear => lengthen(super.recentClear);
+  @override
+  String get recentNone => lengthen(super.recentNone);
+  @override
+  String get keysTitle => lengthen(super.keysTitle);
+  @override
+  String get keysEverywhere => lengthen(super.keysEverywhere);
+  @override
+  String get keysEditor => lengthen(super.keysEditor);
+  @override
+  String get keysThis => lengthen(super.keysThis);
+  @override
+  String get keysClose => lengthen(super.keysClose);
+  @override
+  String get keysNextLead => lengthen(super.keysNextLead);
+  @override
+  String get keysPreviousLead => lengthen(super.keysPreviousLead);
+  @override
+  String get keysDraft => lengthen(super.keysDraft);
+  @override
+  String get keysSnooze => lengthen(super.keysSnooze);
+  @override
+  String get keysToday => lengthen(super.keysToday);
+  @override
+  String get keysNextFlag => lengthen(super.keysNextFlag);
+  @override
+  String get keysPreviousFlag => lengthen(super.keysPreviousFlag);
+  @override
+  String get keyEnter => lengthen(super.keyEnter);
+  @override
+  String get keyPageUp => lengthen(super.keyPageUp);
+  @override
+  String get keyPageDown => lengthen(super.keyPageDown);
+  @override
+  String get keysAll => lengthen(super.keysAll);
+  @override
+  String get singleKeys => lengthen(super.singleKeys);
+  @override
+  String get singleKeysHelp => lengthen(super.singleKeysHelp);
+  @override
+  String get moreSearch => lengthen(super.moreSearch);
 }

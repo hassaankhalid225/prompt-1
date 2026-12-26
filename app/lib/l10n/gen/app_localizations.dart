@@ -23063,6 +23063,234 @@ abstract class Strings {
   /// In en, this message translates to:
   /// **'Open in WhatsApp'**
   String get openWhatsApp;
+
+  /// Group of search results that do or open something
+  ///
+  /// In en, this message translates to:
+  /// **'Commands'**
+  String get commandsWord;
+
+  /// Command in the search that opens a place
+  ///
+  /// In en, this message translates to:
+  /// **'Go to {place}'**
+  String goTo(String place);
+
+  /// Command: asks how to add a lead
+  ///
+  /// In en, this message translates to:
+  /// **'New lead'**
+  String get commandLead;
+
+  /// Command in the search
+  ///
+  /// In en, this message translates to:
+  /// **'New invoice'**
+  String get commandInvoice;
+
+  /// Command in the search
+  ///
+  /// In en, this message translates to:
+  /// **'New proposal'**
+  String get commandProposal;
+
+  /// Command in the search
+  ///
+  /// In en, this message translates to:
+  /// **'New project'**
+  String get commandProject;
+
+  /// Command in the search
+  ///
+  /// In en, this message translates to:
+  /// **'Import leads from a spreadsheet'**
+  String get commandImport;
+
+  /// Command in the search
+  ///
+  /// In en, this message translates to:
+  /// **'Switch between light and dark'**
+  String get commandTheme;
+
+  /// Command in the search
+  ///
+  /// In en, this message translates to:
+  /// **'Switch workspace'**
+  String get commandWorkspace;
+
+  /// Name of the search over everything
+  ///
+  /// In en, this message translates to:
+  /// **'Search and commands'**
+  String get searchTitle;
+
+  /// Button that opens the search over everything
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get searchOpen;
+
+  /// Hint in the search box
+  ///
+  /// In en, this message translates to:
+  /// **'Search or type a command'**
+  String get searchHint;
+
+  /// Line at the foot of the search
+  ///
+  /// In en, this message translates to:
+  /// **'Up and Down to move. Enter to open. Esc to close.'**
+  String get searchKeys;
+
+  /// Shown in a kind with nothing typed
+  ///
+  /// In en, this message translates to:
+  /// **'Type two letters or more to search.'**
+  String get searchMore;
+
+  /// No result
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing found for ‘{text}’. Check the spelling, or search with fewer words.'**
+  String searchNothing(String text);
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Close search'**
+  String get closeSearch;
+
+  /// Group with the records opened last
+  ///
+  /// In en, this message translates to:
+  /// **'Recent'**
+  String get recentWord;
+
+  /// Forgets the records opened last
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get recentClear;
+
+  /// Nothing opened yet
+  ///
+  /// In en, this message translates to:
+  /// **'Records you open will show here.'**
+  String get recentNone;
+
+  /// Title of the list of shortcuts
+  ///
+  /// In en, this message translates to:
+  /// **'Keyboard shortcuts'**
+  String get keysTitle;
+
+  /// Where a shortcut works
+  ///
+  /// In en, this message translates to:
+  /// **'Everywhere'**
+  String get keysEverywhere;
+
+  /// Where a shortcut works
+  ///
+  /// In en, this message translates to:
+  /// **'Proposal editor'**
+  String get keysEditor;
+
+  /// What a shortcut does
+  ///
+  /// In en, this message translates to:
+  /// **'Show this list'**
+  String get keysThis;
+
+  /// What a shortcut does
+  ///
+  /// In en, this message translates to:
+  /// **'Close what is on top'**
+  String get keysClose;
+
+  /// What a shortcut does
+  ///
+  /// In en, this message translates to:
+  /// **'Next lead'**
+  String get keysNextLead;
+
+  /// What a shortcut does
+  ///
+  /// In en, this message translates to:
+  /// **'Previous lead'**
+  String get keysPreviousLead;
+
+  /// What a shortcut does
+  ///
+  /// In en, this message translates to:
+  /// **'Write a proposal for the open lead'**
+  String get keysDraft;
+
+  /// What a shortcut does
+  ///
+  /// In en, this message translates to:
+  /// **'Snooze the open lead'**
+  String get keysSnooze;
+
+  /// What a shortcut does in the calendar
+  ///
+  /// In en, this message translates to:
+  /// **'Go to today'**
+  String get keysToday;
+
+  /// What a shortcut does in the editor
+  ///
+  /// In en, this message translates to:
+  /// **'Next flag'**
+  String get keysNextFlag;
+
+  /// What a shortcut does in the editor
+  ///
+  /// In en, this message translates to:
+  /// **'Previous flag'**
+  String get keysPreviousFlag;
+
+  /// Name of the key
+  ///
+  /// In en, this message translates to:
+  /// **'Enter'**
+  String get keyEnter;
+
+  /// Name of the key, without a space
+  ///
+  /// In en, this message translates to:
+  /// **'PageUp'**
+  String get keyPageUp;
+
+  /// Name of the key, without a space
+  ///
+  /// In en, this message translates to:
+  /// **'PageDown'**
+  String get keyPageDown;
+
+  /// Button in the settings
+  ///
+  /// In en, this message translates to:
+  /// **'See all shortcuts'**
+  String get keysAll;
+
+  /// Switch
+  ///
+  /// In en, this message translates to:
+  /// **'Single-key shortcuts'**
+  String get singleKeys;
+
+  /// Help of the switch
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off if you use speech input or a screen reader that uses single keys. The choice stays on this device.'**
+  String get singleKeysHelp;
+
+  /// Line under Search on the More screen
+  ///
+  /// In en, this message translates to:
+  /// **'Find any record, setting or command'**
+  String get moreSearch;
 }
 
 class _StringsDelegate extends LocalizationsDelegate<Strings> {

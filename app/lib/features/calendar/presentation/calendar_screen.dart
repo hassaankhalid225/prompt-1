@@ -13,6 +13,7 @@ import 'package:tapish/core/design/components/text.dart';
 import 'package:tapish/core/design/theme.dart';
 import 'package:tapish/core/format/formats.dart';
 import 'package:tapish/core/network/online.dart';
+import 'package:tapish/core/platform/app_keys.dart';
 import 'package:tapish/core/router/router.dart';
 import 'package:tapish/features/calendar/data/calendar.dart';
 import 'package:tapish/features/calendar/domain/booking.dart';
@@ -273,12 +274,12 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
             ),
           };
 
-    return CallbackShortcuts(
-      bindings: {
-        const SingleActivator(LogicalKeyboardKey.keyT): toToday,
-        const SingleActivator(LogicalKeyboardKey.pageUp): () => move(-1),
-        const SingleActivator(LogicalKeyboardKey.pageDown): () => move(1),
+    return PlaceKeys(
+      keys: {
+        LogicalKeyboardKey.pageUp: () => move(-1),
+        LogicalKeyboardKey.pageDown: () => move(1),
       },
+      signs: {'t': toToday},
       child: ListView(
         padding: EdgeInsets.only(
           bottom: MediaQuery.paddingOf(context).bottom + TapishSpace.s4,

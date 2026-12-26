@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:collection/collection.dart' show mergeSort;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -10,11 +12,13 @@ import 'package:tapish/core/design/components/surfaces.dart';
 import 'package:tapish/core/design/theme.dart';
 import 'package:tapish/core/format/formats.dart';
 import 'package:tapish/core/network/online.dart';
+import 'package:tapish/core/platform/app_keys.dart';
 import 'package:tapish/core/router/router.dart';
 import 'package:tapish/core/sync/data/sync_engine.dart';
 import 'package:tapish/features/arrivals/data/my_ways.dart';
 import 'package:tapish/features/boards/data/my_boards.dart';
 import 'package:tapish/features/crm/domain/pipeline.dart';
+import 'package:tapish/features/crm/presentation/snooze.dart';
 import 'package:tapish/features/my_leads/data/my_leads.dart';
 import 'package:tapish/features/my_leads/domain/my_lead.dart';
 import 'package:tapish/features/my_leads/presentation/add_lead.dart';
@@ -67,6 +71,9 @@ class _MyLeadsScreenState extends ConsumerState<MyLeadsScreen> {
   bool _newest = false;
   _Shelf _shelf = _Shelf.open;
 
+  /// The leads of the list, in its order.
+  List<String> _order = const [];
+
   @override
   void dispose() {
     _search.dispose();
@@ -74,7 +81,38 @@ class _MyLeadsScreenState extends ConsumerState<MyLeadsScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => PlaceKeys(
+    signs: {
+      if (widget.task == LeadTask.read) ...{
+        'j': () => _step(1),
+        'k': () => _step(-1),
+        if (widget.openId case final id?) ...{
+          'd': () => context.go(Routes.proposal(id)),
+          's': () => unawaited(_snooze(id)),
+        },
+      },
+    },
+    child: _screen(context),
+  );
+
+  void _step(int by) {
+    if (_order.isEmpty) return;
+    final at = _order.indexOf(widget.openId ?? '');
+    final next = at < 0 ? 0 : (at + by).clamp(0, _order.length - 1);
+    context.go(Routes.myLead(_order[next]));
+  }
+
+  Future<void> _snooze(String id) async {
+    final lead = (ref.read(myLeadsProvider).value ?? const <MyLead>[])
+        .where((l) => l.id == id)
+        .firstOrNull;
+    final sleeps = lead?.snoozedUntil?.isAfter(DateTime.now()) ?? false;
+    if (lead == null || sleeps || !lead.isNew && !lead.stage.isOpen) return;
+    if (ref.read(leadChangesProvider) == null) return;
+    await snoozeLead(context, ref, lead);
+  }
+
+  Widget _screen(BuildContext context) {
     final s = Strings.of(context);
     final leads = ref.watch(myLeadsProvider);
     ref.watch(leadsLoadedProvider);
@@ -196,6 +234,7 @@ class _MyLeadsScreenState extends ConsumerState<MyLeadsScreen> {
     ];
     // The list comes newest first, which decides between equal scores.
     if (!_newest) mergeSort(shown, compare: (a, b) => b.$2.score - a.$2.score);
+    _order = [for (final (lead, _) in shown) lead.id];
     // Until everything was here once, an empty list says nothing.
     final loaded = ref.watch(leadsLoadedProvider).value ?? false;
     final loading =

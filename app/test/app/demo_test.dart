@@ -190,7 +190,7 @@ void main() {
     '/settings/capture/feeds/new',
     '/settings/api',
     '/settings/notifications',
-    '/settings/calendar',
+    '/settings/calendar', '/search?q=app', '/search',
     '/settings/api/webhooks/demo-endpoint', '/settings/api/webhooks/new',
     '/analytics/leads', '/analytics/proposals', '/analytics/money',
     '/analytics/forecast', '/analytics/time', '/analytics/done',

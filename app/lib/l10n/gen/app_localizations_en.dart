@@ -14183,4 +14183,123 @@ class StringsEn extends Strings {
 
   @override
   String get openWhatsApp => 'Open in WhatsApp';
+
+  @override
+  String get commandsWord => 'Commands';
+
+  @override
+  String goTo(String place) {
+    return 'Go to $place';
+  }
+
+  @override
+  String get commandLead => 'New lead';
+
+  @override
+  String get commandInvoice => 'New invoice';
+
+  @override
+  String get commandProposal => 'New proposal';
+
+  @override
+  String get commandProject => 'New project';
+
+  @override
+  String get commandImport => 'Import leads from a spreadsheet';
+
+  @override
+  String get commandTheme => 'Switch between light and dark';
+
+  @override
+  String get commandWorkspace => 'Switch workspace';
+
+  @override
+  String get searchTitle => 'Search and commands';
+
+  @override
+  String get searchOpen => 'Search';
+
+  @override
+  String get searchHint => 'Search or type a command';
+
+  @override
+  String get searchKeys => 'Up and Down to move. Enter to open. Esc to close.';
+
+  @override
+  String get searchMore => 'Type two letters or more to search.';
+
+  @override
+  String searchNothing(String text) {
+    return 'Nothing found for ‘$text’. Check the spelling, or search with fewer words.';
+  }
+
+  @override
+  String get closeSearch => 'Close search';
+
+  @override
+  String get recentWord => 'Recent';
+
+  @override
+  String get recentClear => 'Clear';
+
+  @override
+  String get recentNone => 'Records you open will show here.';
+
+  @override
+  String get keysTitle => 'Keyboard shortcuts';
+
+  @override
+  String get keysEverywhere => 'Everywhere';
+
+  @override
+  String get keysEditor => 'Proposal editor';
+
+  @override
+  String get keysThis => 'Show this list';
+
+  @override
+  String get keysClose => 'Close what is on top';
+
+  @override
+  String get keysNextLead => 'Next lead';
+
+  @override
+  String get keysPreviousLead => 'Previous lead';
+
+  @override
+  String get keysDraft => 'Write a proposal for the open lead';
+
+  @override
+  String get keysSnooze => 'Snooze the open lead';
+
+  @override
+  String get keysToday => 'Go to today';
+
+  @override
+  String get keysNextFlag => 'Next flag';
+
+  @override
+  String get keysPreviousFlag => 'Previous flag';
+
+  @override
+  String get keyEnter => 'Enter';
+
+  @override
+  String get keyPageUp => 'PageUp';
+
+  @override
+  String get keyPageDown => 'PageDown';
+
+  @override
+  String get keysAll => 'See all shortcuts';
+
+  @override
+  String get singleKeys => 'Single-key shortcuts';
+
+  @override
+  String get singleKeysHelp =>
+      'Turn off if you use speech input or a screen reader that uses single keys. The choice stays on this device.';
+
+  @override
+  String get moreSearch => 'Find any record, setting or command';
 }

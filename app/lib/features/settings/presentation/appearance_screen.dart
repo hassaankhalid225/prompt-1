@@ -3,7 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tapish/core/design/components/controls.dart';
 import 'package:tapish/core/design/theme.dart';
+import 'package:tapish/core/platform/app_keys.dart';
 import 'package:tapish/features/demo/data/demo_providers.dart';
+import 'package:tapish/features/search/presentation/keys_dialog.dart';
 import 'package:tapish/features/settings/presentation/settings_page.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
 
@@ -50,6 +52,18 @@ class AppearanceScreen extends ConsumerWidget {
           text: s.motionText,
           children: const [],
         ),
+        if (hasKeyboard)
+          SettingsSection(
+            title: s.keysTitle,
+            children: [
+              const SingleKeysSwitch(),
+              TapishButton(
+                label: s.keysAll,
+                kind: ButtonKind.secondary,
+                onPressed: () => showKeys(context),
+              ),
+            ],
+          ),
       ],
     );
   }

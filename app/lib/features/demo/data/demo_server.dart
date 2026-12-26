@@ -303,6 +303,17 @@ class DemoPreferences implements SharedPreferences {
       _kept(key) ? _real.getBool(key) : _held[key] as bool?;
 
   @override
+  List<String>? getStringList(String key) =>
+      _kept(key) ? _real.getStringList(key) : _held[key] as List<String>?;
+
+  @override
+  Future<bool> setStringList(String key, List<String> value) async {
+    if (_kept(key)) return await _real.setStringList(key, value);
+    _held[key] = value;
+    return true;
+  }
+
+  @override
   Future<bool> setString(String key, String value) async {
     if (_kept(key)) return await _real.setString(key, value);
     _held[key] = value;

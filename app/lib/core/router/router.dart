@@ -68,6 +68,8 @@ import 'package:tapish/features/projects/presentation/project_form.dart';
 import 'package:tapish/features/projects/presentation/projects_screen.dart';
 import 'package:tapish/features/projects/presentation/time_screen.dart';
 import 'package:tapish/features/scoring/presentation/rules_screen.dart';
+import 'package:tapish/features/search/domain/search.dart';
+import 'package:tapish/features/search/presentation/search_view.dart';
 import 'package:tapish/features/settings/presentation/account_settings.dart';
 import 'package:tapish/features/settings/presentation/appearance_screen.dart';
 import 'package:tapish/features/settings/presentation/data_screen.dart';
@@ -238,6 +240,9 @@ abstract final class Routes {
   static const newSequence = '/automations/sequences/new';
   static const notices = '/notifications';
   static const more = '/more';
+  static const search = '/search';
+  static String searchFor(String text, String? kind) =>
+      _with(search, {'q': text.isEmpty ? null : text, 'type': kind});
   static const snippets = '/settings/templates/snippets';
   static const newTemplate = '/settings/templates/new';
   static const newSnippet = '/settings/templates/snippets/new';
@@ -276,6 +281,7 @@ abstract final class Routes {
       path.startsWith('$clients/') ||
       path.startsWith('$myLeads/') ||
       path == notices ||
+      path == search ||
       path == money ||
       path.startsWith('$money/') ||
       path == documents ||
@@ -917,6 +923,18 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           StatefulShellBranch(
             routes: [_plain(Routes.notices, (_) => const NoticesScreen())],
+          ),
+          StatefulShellBranch(
+            routes: [
+              _plain(
+                Routes.search,
+                (state) => SearchScreen(
+                  text: state.uri.queryParameters['q'] ?? '',
+                  kind: FoundKind.values
+                      .asNameMap()[state.uri.queryParameters['type']],
+                ),
+              ),
+            ],
           ),
         ],
       ),
