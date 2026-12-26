@@ -1,0 +1,125 @@
+import { ClaudeProvider } from "./claude.ts";
+import { NotSignedIn, RestDatabase } from "./database.ts";
+import { instructionsVersion } from "./rules/drafting.ts";
+import type { Brief } from "./rules/facts.ts";
+import { AiService, type Change, type Event } from "./service.ts";
+
+declare const EdgeRuntime: { waitUntil(work: Promise<unknown>): void } | undefined;
+
+const env = (name: string) => Deno.env.get(name) || undefined;
+const keyOf = (dictionary: string, single: string) => {
+  const keys = env(dictionary);
+  return (keys ? (JSON.parse(keys) as Record<string, string>).default : undefined) ?? env(single) ?? "";
+};
+type Effort = "low" | "medium" | "high";
+
+const key = env("ANTHROPIC_API_KEY");
+const provider = key
+  ? new ClaudeProvider({
+    key,
+    strongModel: env("AI_STRONG_MODEL") ?? "claude-opus-5-6",
+    strongFallback: env("AI_STRONG_MODEL_FALLBACK") ?? "claude-opus-5-5",
+    smallModel: env("AI_SMALL_MODEL") ?? "claude-haiku-5-5",
+    effort: {
+      strong: (env("AI_STRONG_EFFORT") ?? "medium") as Effort,
+      small: (env("AI_SMALL_EFFORT") ?? "low") as Effort,
+    },
+  })
+  : null;
+
+const cors = {
+  "access-control-allow-origin": "*",
+  "access-control-allow-headers": "authorization, apikey, content-type, x-client-info",
+  "access-control-allow-methods": "POST, OPTIONS",
+};
+const json = (body: unknown, status = 200) => Response.json(body, { status, headers: cors });
+const isId = (value: unknown): value is string =>
+  typeof value === "string" && /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(value);
+
+function changeOf(value: unknown): Change | null {
+  const c = value as Record<string, unknown>;
+  const paragraph = typeof c?.paragraph === "string" ? c.paragraph : undefined;
+  if (c?.kind === "paragraph" && paragraph) return { kind: "paragraph", paragraph };
+  if (c?.kind === "claim" && paragraph && typeof c.words === "string") {
+    return { kind: "claim", paragraph, words: c.words.slice(0, 500) };
+  }
+  if (c?.kind === "ask" && typeof c.text === "string" && c.text.trim()) {
+    return { kind: "ask", paragraph, text: c.text.slice(0, 500) };
+  }
+  if (c?.kind === "angle" && ["problem", "similar", "question", "plan"].includes(String(c.angle))) {
+    return { kind: "angle", angle: c.angle as "problem" };
+  }
+  return null;
+}
+
+/** Sends what happens while it happens. The work goes on when the app is closed. */
+function stream(work: (send: (event: Event) => void) => Promise<void>): Response {
+  const encoder = new TextEncoder();
+  const { readable, writable } = new TransformStream<Uint8Array, Uint8Array>();
+  const writer = writable.getWriter();
+  const put = (text: string) => void writer.write(encoder.encode(text)).catch(() => {});
+  const alive = setInterval(() => put(": alive\n\n"), 10_000);
+  const done = work((event) => put(`data: ${JSON.stringify(event)}\n\n`))
+    .catch((error) => {
+      if (error instanceof NotSignedIn) return put('data: {"event":"failed","reason":"not_signed_in"}\n\n');
+      console.error(error instanceof Error ? error.message : "error");
+      put('data: {"event":"failed","reason":"error"}\n\n');
+    })
+    .finally(() => {
+      clearInterval(alive);
+      writer.close().catch(() => {});
+    });
+  if (typeof EdgeRuntime !== "undefined") EdgeRuntime.waitUntil(done);
+  return new Response(readable, {
+    headers: { ...cors, "content-type": "text/event-stream", "cache-control": "no-store" },
+  });
+}
+
+Deno.serve(async (request) => {
+  if (request.method === "OPTIONS") return new Response(null, { headers: cors });
+  if (request.method !== "POST") return json({ error: "method" }, 405);
+  const authorization = request.headers.get("authorization");
+  if (!authorization) return json({ error: "not_signed_in" }, 401);
+  let body: Record<string, unknown>;
+  try {
+    const text = await request.text();
+    if (text.length > 100_000) return json({ error: "too_long" }, 413);
+    body = JSON.parse(text);
+  } catch {
+    return json({ error: "not_json" }, 400);
+  }
+  if (body.task === "about") return json({ sample: provider === null });
+  if (!isId(body.lead)) return json({ error: "lead" }, 400);
+  const lead = body.lead;
+  const database = new RestDatabase(
+    env("SUPABASE_URL") ?? "",
+    {
+      publishable: keyOf("SUPABASE_PUBLISHABLE_KEYS", "SUPABASE_ANON_KEY"),
+      secret: keyOf("SUPABASE_SECRET_KEYS", "SUPABASE_SERVICE_ROLE_KEY"),
+    },
+    authorization,
+    instructionsVersion,
+  );
+  const service = new AiService(database, provider);
+  try {
+    switch (body.task) {
+      case "read":
+        return json(await service.read(lead));
+      case "check":
+        return json(await service.check(lead));
+      case "draft":
+        return stream((send) => service.draft(lead, (body.brief ?? {}) as Brief, send));
+      case "change": {
+        const change = changeOf(body.change);
+        if (!change) return json({ error: "change" }, 400);
+        return stream((send) => service.change(lead, change, body.use_draft === true, send));
+      }
+      default:
+        return json({ error: "task" }, 400);
+    }
+  } catch (error) {
+    if (error instanceof NotSignedIn) return json({ error: "not_signed_in" }, 401);
+    console.error(error instanceof Error ? error.message : "error");
+    return json({ error: "server" }, 500);
+  }
+});

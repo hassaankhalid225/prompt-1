@@ -1,0 +1,143 @@
+import Anthropic from "@anthropic-ai/sdk";
+import type { AiProvider, Answer, Outcome, Question, Task } from "./provider.ts";
+
+/** US dollars for a million tokens: in, read from the cache, written to it, out. Checked 2026-12-25. */
+const prices: Record<string, [number, number, number, number]> = {
+  "claude-opus-5-6": [4, 0.2, 5, 20],
+  "claude-opus-5-5": [4, 0.2, 5, 20],
+  "claude-opus-5": [5, 0.5, 6.25, 25],
+  "claude-opus-4-8": [5, 0.5, 6.25, 25],
+  "claude-haiku-5-5": [0.1, 0.01, 0.125, 0.5],
+};
+
+export function costMicros(
+  model: string,
+  tokensIn: number,
+  read: number,
+  written: number,
+  out: number,
+): number {
+  // A model that is not in the list is counted at the highest price, so a budget is never passed unseen.
+  const [a, b, c, d] = prices[model] ?? prices["claude-opus-5"];
+  return Math.ceil(tokensIn * a + read * b + written * c + out * d);
+}
+
+export interface ClaudeSettings {
+  key: string;
+  strongModel: string;
+  /** Used when the provider no longer knows the strong model. */
+  strongFallback: string;
+  smallModel: string;
+  effort: { strong: "low" | "medium" | "high"; small: "low" | "medium" | "high" };
+}
+
+const strongTasks: Task[] = ["draft", "change"];
+const mostTokens: Record<Task, number> = { read: 8000, draft: 12000, change: 12000, check: 8000 };
+
+export class ClaudeProvider implements AiProvider {
+  constructor(private readonly settings: ClaudeSettings, fetcher?: typeof fetch) {
+    // The function has its own rule for trying again.
+    this.client = new Anthropic({ apiKey: settings.key, maxRetries: 0, fetch: fetcher });
+  }
+
+  private readonly client: Anthropic;
+
+  async ask(question: Question): Promise<Answer> {
+    const strong = strongTasks.includes(question.task);
+    const answer = await this.send(
+      question,
+      strong ? this.settings.strongModel : this.settings.smallModel,
+      strong,
+    );
+    return answer === "unknown_model"
+      ? await this.send(question, this.settings.strongFallback, strong) as Answer
+      : answer;
+  }
+
+  private async send(question: Question, model: string, strong: boolean): Promise<Answer | "unknown_model"> {
+    let soFar = "";
+    const ended = (outcome: Outcome, more: Partial<Answer> = {}): Answer => ({
+      outcome,
+      partial: soFar,
+      model,
+      tokensIn: 0,
+      cacheRead: 0,
+      cacheWritten: 0,
+      tokensOut: 0,
+      costMicros: 0,
+      ...more,
+    });
+    try {
+      const stream = this.client.beta.messages.stream({
+        model,
+        max_tokens: mostTokens[question.task],
+        thinking: { type: "adaptive" },
+        output_config: {
+          effort: strong ? this.settings.effort.strong : this.settings.effort.small,
+          format: { type: "json_schema", schema: question.schema },
+        },
+        // A request declined by mistake can be answered by another Claude model. The small model has no such thing.
+        ...(strong ? { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" as const } : {}),
+        system: [
+          { type: "text", text: question.instructions, cache_control: { type: "ephemeral" } },
+          ...(question.profile
+            ? [{
+              type: "text" as const,
+              text: question.profile,
+              cache_control: { type: "ephemeral" as const },
+            }]
+            : []),
+        ],
+        messages: [{ role: "user", content: question.content }],
+      }, { signal: question.signal });
+      for await (const event of stream) {
+        if (event.type === "content_block_start" && event.content_block.type === "text") soFar = "";
+        if (event.type === "content_block_delta" && event.delta.type === "text_delta") {
+          soFar += event.delta.text;
+          question.onText?.(soFar);
+        }
+      }
+      const message = await stream.finalMessage();
+      const usage = message.usage;
+      const read = usage.cache_read_input_tokens ?? 0;
+      const written = usage.cache_creation_input_tokens ?? 0;
+      const spent = {
+        model: message.model,
+        tokensIn: usage.input_tokens,
+        cacheRead: read,
+        cacheWritten: written,
+        tokensOut: usage.output_tokens,
+        costMicros: costMicros(message.model, usage.input_tokens, read, written, usage.output_tokens),
+      };
+      if (message.stop_reason === "refusal") {
+        const details = message.stop_details;
+        return ended("refused", {
+          ...spent,
+          detail: details && "category" in details ? details.category ?? undefined : undefined,
+        });
+      }
+      // Cut off, or not in the shape that was asked for: the whole answer is thrown away.
+      if (message.stop_reason !== "end_turn") {
+        return ended("shape", { ...spent, detail: message.stop_reason ?? undefined });
+      }
+      const text = message.content.filter((block) => block.type === "text").at(-1)?.text ?? "";
+      try {
+        return ended("ok", { ...spent, data: JSON.parse(text) });
+      } catch {
+        return ended("shape", { ...spent, detail: "not_json" });
+      }
+    } catch (error) {
+      if (question.signal.aborted) {
+        const reason = question.signal.reason === "stopped" ? "stopped" : "timed_out";
+        return ended(reason);
+      }
+      if (error instanceof Anthropic.NotFoundError && strong && model !== this.settings.strongFallback) {
+        return "unknown_model";
+      }
+      if (error instanceof Anthropic.APIError) {
+        return ended("provider_error", { detail: `${error.status ?? "connection"}` });
+      }
+      return ended("provider_error", { detail: error instanceof Error ? error.name : "unknown" });
+    }
+  }
+}

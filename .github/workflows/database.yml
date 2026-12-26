@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - "supabase/**"
+      - "ai_evals/**"
       - "app/lib/core/sync/**"
       - "app/test/sync/**"
       - "app/test_server/**"
@@ -24,3 +25,17 @@ jobs:
       - uses: ./.github/actions/flutter
       - name: The app's sync against the real database functions
         run: supabase/tests/run.sh flutter test test_server
+
+  ai:
+    name: AI function
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - run: npm install --global deno@2.9.10
+      - name: Format, lint, types and tests
+        working-directory: supabase/functions/ai
+        run: deno fmt --check && deno lint && deno check . && deno test --frozen
+      - name: Evaluation set with the written replies (no model is asked)
+        working-directory: ai_evals
+        run: python3 make_drafts.py && python3 make_readings.py && git diff --exit-code . && deno run --allow-read --allow-env run.ts

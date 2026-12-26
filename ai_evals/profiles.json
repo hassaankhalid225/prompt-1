@@ -1,0 +1,26 @@
+{
+  "developer": [
+    ["role", { "name": "Full-stack developer" }], ["experience", { "years": 6 }], ["skill", { "name": "Flutter" }], ["skill", { "name": "React" }],
+    ["skill", { "name": "PostgreSQL" }], ["skill", { "name": "Stripe" }], ["service", { "name": "Web and mobile apps" }],
+    ["result", { "title": "Rebuilt the booking app of a dental group", "text": "Missed appointments fell after reminders were added.", "numbers": [{ "label": "Missed appointments", "value": "-32%" }], "year": 2025 }],
+    ["client", { "name": "Harbour Foods", "description": "a food wholesaler", "permission": "name" }],
+    ["hourlyRate", { "minor": 6500, "currency": "USD" }, "ask"], ["sampleWork", { "title": "My work", "url": "https://example.com/work" }]
+  ],
+  "designer": [
+    ["role", { "name": "Brand and web designer" }], ["experience", { "years": 9 }], ["skill", { "name": "Figma" }], ["skill", { "name": "Webflow" }],
+    ["service", { "name": "Brand identity" }], ["service", { "name": "Landing pages" }],
+    ["result", { "title": "New landing page for a language school", "text": "Sign-ups doubled in 3 months.", "numbers": [{ "label": "Sign-ups", "value": "x2" }] }],
+    ["client", { "name": "Fernhill Dental", "description": "a dental practice in Leeds", "permission": "describe" }]
+  ],
+  "writer": [
+    ["role", { "name": "Writer for software companies" }], ["experience", { "years": 4 }], ["skill", { "name": "SEO writing" }], ["skill", { "name": "Case studies" }],
+    ["service", { "name": "Blog articles" }], ["result", { "title": "12 articles for a payroll product", "text": "Visits from search grew by 40% in half a year." }]
+  ],
+  "agency": [
+    ["role", { "name": "Small product agency" }], ["skill", { "name": "Shopify" }], ["skill", { "name": "Laravel" }], ["skill", { "name": "Klaviyo" }],
+    ["service", { "name": "Online shops" }], ["service", { "name": "Shop migrations" }],
+    ["result", { "title": "Moved a shoe shop from Magento to Shopify", "text": "14,000 products moved in 5 weeks with no day offline." }]
+  ],
+  "beginner": [["skill", { "name": "WordPress" }]],
+  "beginnerWriter": [["service", { "name": "Product descriptions" }]]
+}
