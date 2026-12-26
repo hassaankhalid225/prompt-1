@@ -89,7 +89,6 @@ class ClaimsPanel extends StatelessWidget {
       'offline' => s.checkOffline,
       'paused' => s.checkPaused,
       'unavailable' => s.checkUnavailable,
-      _ when data.sample && !data.demo => s.checkUnavailable,
       _ => null,
     };
     final small = Wrap(
@@ -129,9 +128,10 @@ class ClaimsPanel extends StatelessWidget {
           context,
           reason == null ? s.ownNotCheckedYet : s.ownNotChecked(reason),
         ),
-        if (!data.sample || data.demo) small,
+        small,
       ],
       if (data.demo) _quiet(context, s.demoCheck),
+      if (session.simple) _quiet(context, s.simpleCheck),
       if (draft.isChecked || claims.isNotEmpty)
         Row(
           spacing: TapishSpace.s2,

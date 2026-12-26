@@ -112,6 +112,13 @@ Run from `/app` (setup of a fresh machine: `tool/cloud_setup.sh`). Details: `app
   arrive at `http://127.0.0.1:54324`. Build the app with `SUPABASE_URL` and
   `SUPABASE_PUBLISHABLE_KEY` as dart-defines (`.env.example`).
 
+- The AI function is `supabase/functions/ai` (Deno 2.9.10, installed with npm). There:
+  `deno fmt --check && deno lint && deno check . && deno test --frozen --allow-read --allow-env`.
+  After a wanted change of the sample drafter: `UPDATE_CASES=1 deno test --allow-read
+  --allow-write --allow-env tests/sample_test.ts`; the app has the same drafter in
+  `features/studio/domain/sample_drafter.dart` and is tested with the same cases.
+- `ai_evals/`: the evaluation set of drafting and reading. Its README says how to run it with a key.
+
 Rules in the code, checked by tests:
 
 - Every word a user sees is in `lib/l10n/app_en.arb`, and every entry there is used.
@@ -120,4 +127,5 @@ Rules in the code, checked by tests:
 - Each new shared component joins `gallery_sections.dart` in every state.
 - The demo makes no network request. Its data is `assets/demo/workspace.json`; score parts
   must add up to the score.
+- A `SavingField` may store after its page is gone: its `save` and `check` use no `ref` or context.
 - A place joins the navigation in the phase that builds its first screen.

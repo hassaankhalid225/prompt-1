@@ -1682,6 +1682,8 @@
   "@checkOffline": {"description": "Why claims were not checked"},
   "checkPaused": "The check is paused for a few minutes.",
   "@checkPaused": {"description": "Why claims were not checked"},
+  "simpleCheck": "Simple check: it finds numbers and names that are not in your profile or the lead. Read the text yourself too.",
+  "@simpleCheck": {"description": "Above the claims when the server has no AI"},
   "checkUnavailable": "The check is not available right now.",
   "@checkUnavailable": {"description": "Why claims were not checked"},
   "checkNow": "Check now",

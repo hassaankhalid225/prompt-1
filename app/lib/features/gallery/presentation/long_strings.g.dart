@@ -1737,6 +1737,8 @@ class LongStrings extends StringsEn {
   @override
   String get checkPaused => lengthen(super.checkPaused);
   @override
+  String get simpleCheck => lengthen(super.simpleCheck);
+  @override
   String get checkUnavailable => lengthen(super.checkUnavailable);
   @override
   String get checkNow => lengthen(super.checkNow);

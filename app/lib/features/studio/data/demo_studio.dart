@@ -155,35 +155,11 @@ class DemoStudio extends Notifier<DemoStudioState> {
     if (lead == null || fields == null) return;
     final draft = Draft(fields);
     final text = draft.text;
-    final low = text.toLowerCase();
-    final claims = [
-      for (final fact in _facts)
-        if (switch (fact.kind) {
-              FactKind.skill || FactKind.service => fact.name,
-              FactKind.result => fact.told,
-              _ => '',
-            }
-            case final words
-            when words.isNotEmpty && low.contains(words.toLowerCase()))
-          {
-            'id': 'demo ${fact.id}',
-            'words': words,
-            'kind': fact.kind == FactKind.result ? 'result' : 'skill',
-            'state': draft.brief.isTicked(fact) ? 'traced' : 'notTicked',
-            'fact': fact.id,
-          },
-      for (final claim in sampleCheck(
-        text,
-        _facts,
-        '${lead.title} ${lead.text} ${lead.contact ?? ''}',
-      ))
-        {
-          'id': claim.id,
-          'words': claim.words,
-          'kind': claim.kind.name,
-          'state': claim.state.name,
-        },
-    ];
+    final claims = simpleClaims(
+      draft,
+      _facts,
+      '${lead.title} ${lead.text} ${lead.contact ?? ''}',
+    );
     save(leadId, {'claims': claims, 'checked_text': text});
   }
 }

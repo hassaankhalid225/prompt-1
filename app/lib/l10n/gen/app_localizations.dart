@@ -5136,6 +5136,12 @@ abstract class Strings {
   /// **'The check is paused for a few minutes.'**
   String get checkPaused;
 
+  /// Above the claims when the server has no AI
+  ///
+  /// In en, this message translates to:
+  /// **'Simple check: it finds numbers and names that are not in your profile or the lead. Read the text yourself too.'**
+  String get simpleCheck;
+
   /// Why claims were not checked
   ///
   /// In en, this message translates to:

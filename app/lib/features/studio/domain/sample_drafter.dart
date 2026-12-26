@@ -94,9 +94,9 @@ import 'package:tapish/features/workspace/domain/my_workspace.dart';
   );
 }
 
-/// Finds numbers and names in edited demo text that neither a fact nor the
-/// lead has. For the demo only: a signed-in workspace has the check of the
-/// server.
+/// Finds numbers and names in edited text that neither a fact nor the
+/// lead has. For the demo and for a server without an AI key. Otherwise the
+/// server checks.
 List<Claim> sampleCheck(String text, List<Fact> facts, String lead) {
   // A name in the greeting is no claim. A long first line is no greeting.
   final first = text.split('\n').first;
@@ -138,4 +138,39 @@ List<Claim> sampleCheck(String text, List<Fact> facts, String lead) {
     if (!has(match[0]!)) flag(match[0]!, ClaimKind.client);
   }
   return found;
+}
+
+/// The claims of a draft as the simple rules see them: the facts it names, and
+/// what [sampleCheck] finds. In the form that a draft stores.
+List<Map<String, Object?>> simpleClaims(
+  Draft draft,
+  List<Fact> facts,
+  String lead,
+) {
+  final text = draft.text;
+  final low = text.toLowerCase();
+  return [
+    for (final fact in facts)
+      if (switch (fact.kind) {
+            FactKind.skill || FactKind.service => fact.name,
+            FactKind.result => fact.told,
+            _ => '',
+          }
+          case final words
+          when words.isNotEmpty && low.contains(words.toLowerCase()))
+        {
+          'id': 'demo ${fact.id}',
+          'words': words,
+          'kind': fact.kind == FactKind.result ? 'result' : 'skill',
+          'state': draft.brief.isTicked(fact) ? 'traced' : 'notTicked',
+          'fact': fact.id,
+        },
+    for (final claim in sampleCheck(text, facts, lead))
+      {
+        'id': claim.id,
+        'words': claim.words,
+        'kind': claim.kind.name,
+        'state': claim.state.name,
+      },
+  ];
 }

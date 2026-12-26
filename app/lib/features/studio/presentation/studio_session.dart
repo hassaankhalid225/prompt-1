@@ -9,6 +9,7 @@ import 'package:tapish/features/studio/domain/ai_server.dart';
 import 'package:tapish/features/studio/domain/checklist.dart';
 import 'package:tapish/features/studio/domain/draft.dart';
 import 'package:tapish/features/studio/domain/fill_fields.dart';
+import 'package:tapish/features/studio/domain/sample_drafter.dart';
 import 'package:tapish/features/workspace/domain/my_workspace.dart';
 import 'package:uuid/uuid.dart';
 
@@ -125,10 +126,31 @@ class StudioSession extends ChangeNotifier {
   bool get running => stage != null;
 
   /// The draft with the text as it is in the field.
-  Draft get draft => Draft({
-    ...?_data.draft?.fields,
-    'paragraphs': [for (final p in _paragraphs) p.toJson()],
-  });
+  Draft get draft {
+    final now = Draft({
+      ...?_data.draft?.fields,
+      'paragraphs': [for (final p in _paragraphs) p.toJson()],
+    });
+    if (!simple || now.isEmpty) return now;
+    if (_simpleFor != (now.text, _data)) {
+      _simpleFor = (now.text, _data);
+      _simpleClaims = simpleClaims(
+        now,
+        _data.facts,
+        '${_data.lead.title} ${_data.lead.words} ${_data.lead.clientName ?? ''}',
+      );
+    }
+    return Draft({
+      ...now.fields,
+      'claims': _simpleClaims,
+      'checked_text': now.text,
+    });
+  }
+
+  /// The server has no AI key, so the app looks for numbers and names itself.
+  bool get simple => !_data.demo && (_data.ai?.sample ?? false);
+  (String, StudioData)? _simpleFor;
+  List<Map<String, Object?>> _simpleClaims = const [];
 
   Brief get brief {
     final stored = draft.brief;
@@ -253,7 +275,7 @@ class StudioSession extends ChangeNotifier {
   /// Checks the claims. It says why it did not when it was [asked] to.
   Future<void> check({bool asked = true}) async {
     _checking?.cancel();
-    if (_gone || running || checking) return;
+    if (_gone || running || checking || simple) return;
     final now = draft;
     if (now.isEmpty || (!asked && now.isChecked)) return;
     if (!canCheck) {

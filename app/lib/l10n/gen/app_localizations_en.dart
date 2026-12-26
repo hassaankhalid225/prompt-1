@@ -3111,6 +3111,10 @@ class StringsEn extends Strings {
   String get checkPaused => 'The check is paused for a few minutes.';
 
   @override
+  String get simpleCheck =>
+      'Simple check: it finds numbers and names that are not in your profile or the lead. Read the text yourself too.';
+
+  @override
   String get checkUnavailable => 'The check is not available right now.';
 
   @override

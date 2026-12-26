@@ -106,3 +106,23 @@ One line per decision, newest at the bottom. Format: date, decision, reason.
 | 100 | 2026-12-26 | A pasted text is kept as the original text and is not copied into the description | One text in one place; edits never change what the client wrote |
 | 101 | 2026-12-26 | Moved: the paste shortcut of the inbox to the other shortcuts (Phase 7); confirming a budget read from a stranger's form to web forms; sharing from other apps to the native integrations (Phase 7). The "Add a lead" menu shows only the ways that work | No dead choices |
 | 102 | 2026-12-26 | Beside each weight is a "Keep" chip instead of a lock icon | In the browser a closed lock beside a slider that moves read as "cannot be changed" |
+| 103 | 2026-12-26 | A draft has the id of its lead: one current draft for each lead | Two devices that start a draft offline meet in one row instead of making two |
+| 104 | 2026-12-26 | Versions of a draft are a table of their own that is only added to; the 50 newest and the kept ones stay | History never competes with the text in sync |
+| 105 | 2026-12-26 | When two people change one draft, the later text stays and the other becomes a version marked "kept" | No text is lost and nobody has to merge |
+| 106 | 2026-12-26 | Templates and snippets sync like leads and can be edited offline | They are needed where the text is written |
+| 107 | 2026-12-26 | The trial counts as the Pro plan for the AI limits | People judge what they would pay for |
+| 108 | 2026-12-26 | An opening that fails the claims check is left out, without a second try | Cheaper, and three good openings are not promised |
+| 109 | 2026-12-26 | Without an AI key the server, and always the demo, builds a "sample draft" from a template and the ticked facts, labelled as not written by AI. The app and the function share one list of cases | The whole journey works without keys and nothing pretends to be AI |
+| 110 | 2026-12-26 | Drafts written by themselves for hot leads move to Phase 4 | They are a part of Autopilot |
+| 111 | 2026-12-26 | The cost of AI is an estimate until a key exists | No measured number yet |
+| 112 | 2026-12-26 | One sentence may carry two claims, each traced alone | "Flutter and Firebase" is two skills |
+| 113 | 2026-12-26 | The AI function checks the sign-in through the database, not by itself | One place decides who may do what |
+| 114 | 2026-12-26 | Permission for AI is asked at its first use, not during setup | A question is understood where it matters |
+| 115 | 2026-12-26 | Flags in the text are an underline and a wash, with the words in the Claims list | An icon inside editable text breaks the cursor; the list keeps it from being colour alone |
+| 116 | 2026-12-26 | Reporting a draft needs a connection | A report that waits unseen is no report |
+| 117 | 2026-12-26 | The studio of the demo lives in memory and starts again with the demo | The demo makes no request and keeps nothing |
+| 118 | 2026-12-26 | "Create proposal" (the document with prices) is not shown until Phase 5; the template screen has replies and snippets only | No dead buttons |
+| 119 | 2026-12-26 | "Ask for changes" covers the whole draft | One paragraph can be changed by hand; add it when people ask |
+| 120 | 2026-12-26 | "Read with AI" is hidden when the server has no AI key | It could do nothing |
+| 121 | 2026-12-26 | A settings field also stores what was typed when its page closes | A tap on another button closed the page before the field heard of it, and the text was lost |
+| 122 | 2026-12-26 | A server without an AI key still gets a claims check: the app looks for numbers and names that neither the profile nor the lead has | A made-up number must not pass only because a key is missing |

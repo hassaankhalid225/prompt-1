@@ -27,13 +27,14 @@ class SpokenAi extends MemoryAi {
   AiEvent checked = const AiDone();
   AiEvent readAnswer = const AiDone();
   String? blocked;
+  bool sample = false;
   int used = 3;
   int reads = 0;
 
   @override
   Future<AiState> state(String workspaceId) async => AiState(
     plan: 'pro',
-    sample: false,
+    sample: sample,
     resets: DateTime.utc(2027),
     limits: const {'readings': 500, 'drafts': 40, 'messages': 80},
     used: {'drafts': used},
@@ -238,6 +239,25 @@ void main() {
       findsOne,
     );
     expect(draftOf(id)['checked_text'], isNull);
+  });
+
+  testWidgets('without an AI key a simple check still finds what is made up', (
+    tester,
+  ) async {
+    ai.sample = true;
+    final (app, id) = await open(tester, width: 1280);
+    await allow(tester, app);
+    await tap(tester, find.text('Write a draft'));
+    expect(button(tester, 'Copy text').onPressed, isNotNull);
+    final text = tester.widget<TextField>(editor).controller!.text;
+    await tester.enterText(editor, '$text I made an app 73% faster.');
+    await tester.pumpAndSettle(const Duration(seconds: 3));
+    expect(find.text('“73%”'), findsOne);
+    expect(button(tester, 'Copy text').onPressed, isNull);
+    await tap(tester, find.text('This is not about my experience'));
+    await tester.pumpAndSettle(const Duration(seconds: 2));
+    expect(button(tester, 'Copy text').onPressed, isNotNull);
+    expect((draftOf(id)['decisions']! as Map).keys, ['demo 73%']);
   });
 
   testWidgets('each reason of the server is explained', (tester) async {
