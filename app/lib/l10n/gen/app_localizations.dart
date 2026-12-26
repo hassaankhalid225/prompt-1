@@ -15617,6 +15617,1758 @@ abstract class Strings {
   /// In en, this message translates to:
   /// **'Good evening.'**
   String get greetingEveningPlain;
+
+  /// The place with the reports
+  ///
+  /// In en, this message translates to:
+  /// **'Analytics'**
+  String get analytics;
+
+  /// Line under Analytics in More
+  ///
+  /// In en, this message translates to:
+  /// **'What your leads, proposals and invoices came to'**
+  String get moreAnalytics;
+
+  /// A change that waits to be sent
+  ///
+  /// In en, this message translates to:
+  /// **'Cost of finding work'**
+  String get changeCost;
+
+  /// A report
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get tabOverview;
+
+  /// A report
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get tabTime;
+
+  /// A report about what the app did by itself
+  ///
+  /// In en, this message translates to:
+  /// **'Done for you'**
+  String get tabAutopilot;
+
+  /// A report about one week
+  ///
+  /// In en, this message translates to:
+  /// **'Your week'**
+  String get tabWeek;
+
+  /// A period
+  ///
+  /// In en, this message translates to:
+  /// **'Last 7 days'**
+  String get range7;
+
+  /// A period
+  ///
+  /// In en, this message translates to:
+  /// **'Last 30 days'**
+  String get range30;
+
+  /// A period
+  ///
+  /// In en, this message translates to:
+  /// **'Last 90 days'**
+  String get range90;
+
+  /// A period
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get rangeThisMonth;
+
+  /// A period
+  ///
+  /// In en, this message translates to:
+  /// **'Last month'**
+  String get rangeLastMonth;
+
+  /// A period
+  ///
+  /// In en, this message translates to:
+  /// **'This quarter'**
+  String get rangeQuarter;
+
+  /// A period
+  ///
+  /// In en, this message translates to:
+  /// **'This year'**
+  String get rangeYear;
+
+  /// A period
+  ///
+  /// In en, this message translates to:
+  /// **'Last 12 months'**
+  String get range12;
+
+  /// A period
+  ///
+  /// In en, this message translates to:
+  /// **'All time'**
+  String get rangeAll;
+
+  /// A period
+  ///
+  /// In en, this message translates to:
+  /// **'Choose dates'**
+  String get rangeCustom;
+
+  /// Two dates
+  ///
+  /// In en, this message translates to:
+  /// **'{from} to {to}'**
+  String rangeDates(String from, String to);
+
+  /// Title of a dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Period and filters'**
+  String get rangeTitle;
+
+  /// Label
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get rangeLabel;
+
+  /// Label of a date
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get rangeFrom;
+
+  /// Label of a date
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get rangeTo;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a period of 5 years or less.'**
+  String get rangeTooLong;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get rangeReset;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Show results'**
+  String get showResults;
+
+  /// Label
+  ///
+  /// In en, this message translates to:
+  /// **'Compare with'**
+  String get compareLabel;
+
+  /// Choice
+  ///
+  /// In en, this message translates to:
+  /// **'The period before'**
+  String get comparePrevious;
+
+  /// Choice
+  ///
+  /// In en, this message translates to:
+  /// **'The same dates last year'**
+  String get compareYear;
+
+  /// Choice
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing'**
+  String get compareNone;
+
+  /// Under the period
+  ///
+  /// In en, this message translates to:
+  /// **'Compared with {from} to {to}'**
+  String comparedWith(String from, String to);
+
+  /// Under the period
+  ///
+  /// In en, this message translates to:
+  /// **'Not compared'**
+  String get notCompared;
+
+  /// Help under the choice
+  ///
+  /// In en, this message translates to:
+  /// **'All time is not compared with anything.'**
+  String get allTimeAlone;
+
+  /// Under the period
+  ///
+  /// In en, this message translates to:
+  /// **'Days are counted in {zone} time.'**
+  String countedIn(String zone);
+
+  /// Label of a filter
+  ///
+  /// In en, this message translates to:
+  /// **'How it came in'**
+  String get filterSource;
+
+  /// Where a client is from
+  ///
+  /// In en, this message translates to:
+  /// **'Origin'**
+  String get filterOrigin;
+
+  /// Label
+  ///
+  /// In en, this message translates to:
+  /// **'Score band'**
+  String get filterBand;
+
+  /// Label
+  ///
+  /// In en, this message translates to:
+  /// **'Skill'**
+  String get filterSkill;
+
+  /// Label
+  ///
+  /// In en, this message translates to:
+  /// **'Client'**
+  String get filterClient;
+
+  /// Label
+  ///
+  /// In en, this message translates to:
+  /// **'Person'**
+  String get filterMember;
+
+  /// Choice of a filter
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get filterAll;
+
+  /// A filter in use
+  ///
+  /// In en, this message translates to:
+  /// **'{label}: {value}'**
+  String filterIs(String label, String value);
+
+  /// Spoken label
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the filter {name}'**
+  String removeFilter(String name);
+
+  /// How a lead came in
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get sourceEmail;
+
+  /// How a lead came in
+  ///
+  /// In en, this message translates to:
+  /// **'Web form'**
+  String get sourceForm;
+
+  /// How a lead came in
+  ///
+  /// In en, this message translates to:
+  /// **'CSV file'**
+  String get sourceImport;
+
+  /// How a lead came in
+  ///
+  /// In en, this message translates to:
+  /// **'Webhook'**
+  String get sourceWebhook;
+
+  /// How a lead came in
+  ///
+  /// In en, this message translates to:
+  /// **'API'**
+  String get sourceApi;
+
+  /// How a lead came in
+  ///
+  /// In en, this message translates to:
+  /// **'Job board'**
+  String get sourceBoard;
+
+  /// A lead without an origin
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get originNone;
+
+  /// A cost that belongs to no single origin
+  ///
+  /// In en, this message translates to:
+  /// **'General'**
+  String get originGeneral;
+
+  /// A group of leads
+  ///
+  /// In en, this message translates to:
+  /// **'No matching skill'**
+  String get skillNone;
+
+  /// A rate
+  ///
+  /// In en, this message translates to:
+  /// **'{n}%'**
+  String percentOf(int n);
+
+  /// A rate that is not zero
+  ///
+  /// In en, this message translates to:
+  /// **'under 1%'**
+  String get underOne;
+
+  /// How many of how many
+  ///
+  /// In en, this message translates to:
+  /// **'{part} of {whole}'**
+  String partOf(String part, String whole);
+
+  /// A length of time
+  ///
+  /// In en, this message translates to:
+  /// **'{n} min'**
+  String lengthMinutes(int n);
+
+  /// A length of time
+  ///
+  /// In en, this message translates to:
+  /// **'{n} h'**
+  String lengthHours(int n);
+
+  /// A length of time
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h {minutes} min'**
+  String lengthHoursMinutes(String hours, String minutes);
+
+  /// A length of time; number has one decimal
+  ///
+  /// In en, this message translates to:
+  /// **'{number} days'**
+  String lengthDays(String number);
+
+  /// An average number of days
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 day} other{{n} days}}'**
+  String wholeDays(int n);
+
+  /// In place of a rate
+  ///
+  /// In en, this message translates to:
+  /// **'A rate needs at least 10. So far there are {n}.'**
+  String rateTooFew(int n);
+
+  /// In place of an average
+  ///
+  /// In en, this message translates to:
+  /// **'An average needs at least 3. So far there are {n}.'**
+  String averageTooFew(int n);
+
+  /// In a cell in place of a rate
+  ///
+  /// In en, this message translates to:
+  /// **'Needs 10'**
+  String get needsTen;
+
+  /// In a cell in place of an average
+  ///
+  /// In en, this message translates to:
+  /// **'Needs 3'**
+  String get needsThree;
+
+  /// Against the period before
+  ///
+  /// In en, this message translates to:
+  /// **'up {by}'**
+  String changeUp(String by);
+
+  /// Against the period before
+  ///
+  /// In en, this message translates to:
+  /// **'down {by}'**
+  String changeDown(String by);
+
+  /// Against the period before
+  ///
+  /// In en, this message translates to:
+  /// **'no change'**
+  String get changeSame;
+
+  /// A difference between two rates
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 point} other{{n} points}}'**
+  String changePoints(int n);
+
+  /// A length of time became shorter
+  ///
+  /// In en, this message translates to:
+  /// **'{by} faster'**
+  String changeFaster(String by);
+
+  /// A length of time became longer
+  ///
+  /// In en, this message translates to:
+  /// **'{by} slower'**
+  String changeSlower(String by);
+
+  /// A change from nothing
+  ///
+  /// In en, this message translates to:
+  /// **'{by}, from 0'**
+  String changeFromZero(String by);
+
+  /// A change and its share, such as 4 (+25%)
+  ///
+  /// In en, this message translates to:
+  /// **'{by} ({share})'**
+  String changeWithShare(String by, String share);
+
+  /// Under a number
+  ///
+  /// In en, this message translates to:
+  /// **'No comparison: too little in the earlier period.'**
+  String get changeNoData;
+
+  /// Title and button
+  ///
+  /// In en, this message translates to:
+  /// **'How this is counted'**
+  String get howCounted;
+
+  /// Heading
+  ///
+  /// In en, this message translates to:
+  /// **'The records behind it'**
+  String get recordsBehind;
+
+  /// Under a list that is cut
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{And 1 more.} other{And {n} more.}}'**
+  String recordsMore(int n);
+
+  /// Under the definition
+  ///
+  /// In en, this message translates to:
+  /// **'No records in this period.'**
+  String get recordsNone;
+
+  /// A number
+  ///
+  /// In en, this message translates to:
+  /// **'Leads captured'**
+  String get mLeads;
+
+  /// What the number means
+  ///
+  /// In en, this message translates to:
+  /// **'Every lead that came in during the period, with those you dismissed or put to sleep.'**
+  String get mLeadsText;
+
+  /// A number
+  ///
+  /// In en, this message translates to:
+  /// **'Contacted'**
+  String get mContacted;
+
+  /// What the number means
+  ///
+  /// In en, this message translates to:
+  /// **'Leads that were moved on from New, or whose client you wrote to.'**
+  String get mContactedText;
+
+  /// A step
+  ///
+  /// In en, this message translates to:
+  /// **'Proposal sent'**
+  String get mProposalStep;
+
+  /// What the number means
+  ///
+  /// In en, this message translates to:
+  /// **'Of these leads, those that reached Proposal sent or a later stage. A won lead counts here too.'**
+  String get mProposalStepText;
+
+  /// A step
+  ///
+  /// In en, this message translates to:
+  /// **'Won'**
+  String get mWonStep;
+
+  /// What the number means
+  ///
+  /// In en, this message translates to:
+  /// **'Of these leads, those that are won now.'**
+  String get mWonStepText;
+
+  /// A number
+  ///
+  /// In en, this message translates to:
+  /// **'Still open'**
+  String get mOpen;
+
+  /// What the number means
+  ///
+  /// In en, this message translates to:
+  /// **'Of these leads, those that are not won, lost or dismissed.'**
+  String get mOpenText;
+
+  /// A number
+  ///
+  /// In en, this message translates to:
+  /// **'Leads won'**
+  String get mWon;
+
+  /// What the number means
+  ///
+  /// In en, this message translates to:
+  /// **'Leads that were marked as won in the period, whenever they came in. The amount is what they were won for.'**
+  String get mWonText;
+
+  /// A number
+  ///
+  /// In en, this message translates to:
+  /// **'Leads lost'**
+  String get mLost;
+
+  /// What the number means
+  ///
+  /// In en, this message translates to:
+  /// **'Leads that were marked as lost in the period.'**
+  String get mLostText;
+
+  /// A number
+  ///
+  /// In en, this message translates to:
+  /// **'Win rate'**
+  String get mWinRate;
+
+  /// What the number means
+  ///
+  /// In en, this message translates to:
+  /// **'Leads won, divided by leads won and lost in the period. Open and dismissed leads are left out.'**
+  String get mWinRateText;
+
+  /// A number
+  ///
+  /// In en, this message translates to:
+  /// **'Reply rate'**
+  String get mReplyRate;
+
+  /// What the number means
+  ///
+  /// In en, this message translates to:
+  /// **'Of the leads you first contacted in the period, those that answered. Leads of the last 7 days are left out, because they may still answer.'**
+  String get mReplyRateText;
+
+  /// A number
+  ///
+  /// In en, this message translates to:
+  /// **'Time to first contact'**
+  String get mResponse;
+
+  /// What the number means
+  ///
+  /// In en, this message translates to:
+  /// **'The middle value of the time from a lead coming in to your first contact, in clock time. Imported leads are left out, because the import time is not when the lead arrived.'**
+  String get mResponseText;
+
+  /// A number
+  ///
+  /// In en, this message translates to:
+  /// **'Answered within 1 hour'**
+  String get mWithinHour;
+
+  /// What the number means
+  ///
+  /// In en, this message translates to:
+  /// **'Leads you first contacted at most 1 hour after they came in.'**
+  String get mWithinHourText;
+
+  /// A number
+  ///
+  /// In en, this message translates to:
+  /// **'Answered within 24 hours'**
+  String get mWithinDay;
+
+  /// What the number means
+  ///
+  /// In en, this message translates to:
+  /// **'Leads you first contacted at most 24 hours after they came in.'**
+  String get mWithinDayText;
+
+  /// A number
+  ///
+  /// In en, this message translates to:
+  /// **'Average deal'**
+  String get mDeal;
+
+  /// What the number means
+  ///
+  /// In en, this message translates to:
+  /// **'The amounts of the leads won in the period, divided by their number, for each currency. It needs at least 3.'**
+  String get mDealText;
+
+  /// A number
+  ///
+  /// In en, this message translates to:
+  /// **'Cost per win'**
+  String get mCostPerWin;
+
+  /// What the number means
+  ///
+  /// In en, this message translates to:
+  /// **'What you entered as spent on finding work in the period, divided by the leads won in it. It does not count your time.'**
+  String get mCostPerWinText;
+
+  /// A number
+  ///
+  /// In en, this message translates to:
+  /// **'Spent on finding work'**
+  String get mSpent;
+
+  /// What the number means
+  ///
+  /// In en, this message translates to:
+  /// **'The costs you entered for the period.'**
+  String get mSpentText;
+
+  /// A number
+  ///
+  /// In en, this message translates to:
+  /// **'Proposals sent'**
+  String get mSent;
+
+  /// What the number means
+  ///
+  /// In en, this message translates to:
+  /// **'Proposals that went out for the first time in the period. Those you pasted into a marketplace are in the leads report, not here.'**
+  String get mSentText;
+
+  /// A number
+  ///
+  /// In en, this message translates to:
+  /// **'Viewed'**
+  String get mViewed;
+
+  /// What the number means
+  ///
+  /// In en, this message translates to:
+  /// **'Of these proposals, those whose link was opened at least once. It may have been opened by someone the client sent it to.'**
+  String get mViewedText;
+
+  /// A number
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted'**
+  String get mAccepted;
+
+  /// What the number means
+  ///
+  /// In en, this message translates to:
+  /// **'Of these proposals, those the client accepted.'**
+  String get mAcceptedText;
+
+  /// A number
+  ///
+  /// In en, this message translates to:
+  /// **'Declined'**
+  String get mDeclined;
+
+  /// What the number means
+  ///
+  /// In en, this message translates to:
+  /// **'Of these proposals, those the client declined.'**
+  String get mDeclinedText;
+
+  /// A number
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get mExpired;
+
+  /// What the number means
+  ///
+  /// In en, this message translates to:
+  /// **'Of these proposals, those whose date passed without an answer.'**
+  String get mExpiredText;
+
+  /// A number
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for an answer'**
+  String get mWaiting;
+
+  /// What the number means
+  ///
+  /// In en, this message translates to:
+  /// **'Of these proposals, those that were sent or viewed and not answered.'**
+  String get mWaitingText;
+
+  /// A number
+  ///
+  /// In en, this message translates to:
+  /// **'View rate'**
+  String get mViewRate;
+
+  /// What the number means
+  ///
+  /// In en, this message translates to:
+  /// **'Proposals viewed, divided by proposals sent in the period.'**
+  String get mViewRateText;
+
+  /// A number
+  ///
+  /// In en, this message translates to:
+  /// **'Acceptance rate'**
+  String get mAcceptRate;
+
+  /// What the number means
+  ///
+  /// In en, this message translates to:
+  /// **'Proposals accepted, divided by proposals sent in the period.'**
+  String get mAcceptRateText;
+
+  /// A number
+  ///
+  /// In en, this message translates to:
+  /// **'Time to first view'**
+  String get mToView;
+
+  /// What the number means
+  ///
+  /// In en, this message translates to:
+  /// **'The middle value of the time from sending a proposal to its first opening.'**
+  String get mToViewText;
+
+  /// A number
+  ///
+  /// In en, this message translates to:
+  /// **'Time to a yes'**
+  String get mToAccept;
+
+  /// What the number means
+  ///
+  /// In en, this message translates to:
+  /// **'The middle value of the time from sending a proposal to its acceptance.'**
+  String get mToAcceptText;
+
+  /// A number
+  ///
+  /// In en, this message translates to:
+  /// **'Invoiced'**
+  String get mInvoiced;
+
+  /// What the number means
+  ///
+  /// In en, this message translates to:
+  /// **'The totals of the invoices dated in the period, with tax. Drafts and voided invoices are left out.'**
+  String get mInvoicedText;
+
+  /// A number
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get mPaid;
+
+  /// What the number means
+  ///
+  /// In en, this message translates to:
+  /// **'Payments received in the period, less refunds. Amounts you wrote off are left out.'**
+  String get mPaidText;
+
+  /// A number
+  ///
+  /// In en, this message translates to:
+  /// **'Outstanding now'**
+  String get mOutstanding;
+
+  /// What the number means
+  ///
+  /// In en, this message translates to:
+  /// **'What is still to be paid on all sent invoices today, whatever the period.'**
+  String get mOutstandingText;
+
+  /// A number
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get mOverdue;
+
+  /// What the number means
+  ///
+  /// In en, this message translates to:
+  /// **'What is still to be paid on invoices whose due date has passed.'**
+  String get mOverdueText;
+
+  /// A number
+  ///
+  /// In en, this message translates to:
+  /// **'Not due yet'**
+  String get mNotDue;
+
+  /// What the number means
+  ///
+  /// In en, this message translates to:
+  /// **'What is still to be paid on invoices whose due date has not passed.'**
+  String get mNotDueText;
+
+  /// A number
+  ///
+  /// In en, this message translates to:
+  /// **'Average days to payment'**
+  String get mDaysToPay;
+
+  /// What the number means
+  ///
+  /// In en, this message translates to:
+  /// **'Days from the date of an invoice to the payment that settled it, on average, for the invoices settled in the period.'**
+  String get mDaysToPayText;
+
+  /// A number
+  ///
+  /// In en, this message translates to:
+  /// **'Paid late'**
+  String get mPaidLate;
+
+  /// What the number means
+  ///
+  /// In en, this message translates to:
+  /// **'Of the invoices settled in the period, those paid after their due date.'**
+  String get mPaidLateText;
+
+  /// A number
+  ///
+  /// In en, this message translates to:
+  /// **'Still unpaid'**
+  String get mUnpaid;
+
+  /// What the number means
+  ///
+  /// In en, this message translates to:
+  /// **'What is still to be paid today on the invoices of that month.'**
+  String get mUnpaidText;
+
+  /// A number
+  ///
+  /// In en, this message translates to:
+  /// **'Hours tracked'**
+  String get mHours;
+
+  /// What the number means
+  ///
+  /// In en, this message translates to:
+  /// **'The time entries of the period. A clock that runs counts up to now.'**
+  String get mHoursText;
+
+  /// A number
+  ///
+  /// In en, this message translates to:
+  /// **'Billable'**
+  String get mBillable;
+
+  /// What the number means
+  ///
+  /// In en, this message translates to:
+  /// **'The time entries of the period that are marked as billable.'**
+  String get mBillableText;
+
+  /// A number
+  ///
+  /// In en, this message translates to:
+  /// **'Not billable'**
+  String get mNotBillable;
+
+  /// What the number means
+  ///
+  /// In en, this message translates to:
+  /// **'The time entries of the period that are not marked as billable.'**
+  String get mNotBillableText;
+
+  /// A number
+  ///
+  /// In en, this message translates to:
+  /// **'Earned per hour'**
+  String get mHourly;
+
+  /// What the number means
+  ///
+  /// In en, this message translates to:
+  /// **'What was invoiced for a project before tax, divided by all hours tracked on it, billable or not. It uses the whole life of the project, so that work and billing line up.'**
+  String get mHourlyText;
+
+  /// A number
+  ///
+  /// In en, this message translates to:
+  /// **'Expected'**
+  String get mExpected;
+
+  /// What the number means
+  ///
+  /// In en, this message translates to:
+  /// **'Unpaid invoices, recurring invoices and milestones with a date up to the end of the time you chose. It is a sum of your own records, not a promise that a client pays on time.'**
+  String get mExpectedText;
+
+  /// A number
+  ///
+  /// In en, this message translates to:
+  /// **'Done for you'**
+  String get mDone;
+
+  /// What the number means
+  ///
+  /// In en, this message translates to:
+  /// **'What the app did by itself in the period. Each is listed under Automations, Activity.'**
+  String get mDoneText;
+
+  /// A number
+  ///
+  /// In en, this message translates to:
+  /// **'Undone'**
+  String get mUndone;
+
+  /// What the number means
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic actions that a person took back in the period. They still count where they were done.'**
+  String get mUndoneText;
+
+  /// A number
+  ///
+  /// In en, this message translates to:
+  /// **'Prepared'**
+  String get mPrepared;
+
+  /// What the number means
+  ///
+  /// In en, this message translates to:
+  /// **'Items the app prepared by itself and put up for your yes.'**
+  String get mPreparedText;
+
+  /// A number
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get mApproved;
+
+  /// What the number means
+  ///
+  /// In en, this message translates to:
+  /// **'Prepared items that somebody approved in the period.'**
+  String get mApprovedText;
+
+  /// A number
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped'**
+  String get mSkipped;
+
+  /// What the number means
+  ///
+  /// In en, this message translates to:
+  /// **'Prepared items that somebody skipped in the period.'**
+  String get mSkippedText;
+
+  /// A number
+  ///
+  /// In en, this message translates to:
+  /// **'No longer needed'**
+  String get mGone;
+
+  /// What the number means
+  ///
+  /// In en, this message translates to:
+  /// **'Prepared items that ended by themselves, because their reason or their time was over.'**
+  String get mGoneText;
+
+  /// A number
+  ///
+  /// In en, this message translates to:
+  /// **'Typical wait for a yes'**
+  String get mWait;
+
+  /// What the number means
+  ///
+  /// In en, this message translates to:
+  /// **'The middle value of the time an item waited until somebody approved or skipped it.'**
+  String get mWaitText;
+
+  /// A number
+  ///
+  /// In en, this message translates to:
+  /// **'Best lead source'**
+  String get bestSource;
+
+  /// What the number means
+  ///
+  /// In en, this message translates to:
+  /// **'The group with the highest win rate among those with at least 10 won and lost leads in the period.'**
+  String get bestSourceText;
+
+  /// The best group
+  ///
+  /// In en, this message translates to:
+  /// **'By origin: {name}, {rate} ({part} of {whole} won)'**
+  String bestOrigin(String name, String rate, String part, String whole);
+
+  /// The best group
+  ///
+  /// In en, this message translates to:
+  /// **'By how it came in: {name}, {rate} ({part} of {whole} won)'**
+  String bestWay(String name, String rate, String part, String whole);
+
+  /// No best group yet
+  ///
+  /// In en, this message translates to:
+  /// **'A source needs at least 10 won or lost leads to be named. The closest is {name}, with {n}.'**
+  String bestTooFew(String name, int n);
+
+  /// No best group yet
+  ///
+  /// In en, this message translates to:
+  /// **'A source needs at least 10 won or lost leads to be named.'**
+  String get bestNothing;
+
+  /// Every group has a rate of zero
+  ///
+  /// In en, this message translates to:
+  /// **'No source has a win in this period.'**
+  String get bestNoWin;
+
+  /// A number
+  ///
+  /// In en, this message translates to:
+  /// **'Expected in the next {n} days'**
+  String expectedDays(int n);
+
+  /// No forecast
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing expected in the next {n} days.'**
+  String nothingExpected(int n);
+
+  /// No forecast
+  ///
+  /// In en, this message translates to:
+  /// **'Send an invoice, give a milestone a date or start a recurring invoice, and it shows here.'**
+  String get nothingExpectedText;
+
+  /// Link
+  ///
+  /// In en, this message translates to:
+  /// **'See the forecast'**
+  String get seeForecast;
+
+  /// Link
+  ///
+  /// In en, this message translates to:
+  /// **'See what was done'**
+  String get seeDone;
+
+  /// Link
+  ///
+  /// In en, this message translates to:
+  /// **'See the leads report'**
+  String get seeLeads;
+
+  /// A sentence
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{Tapish did nothing by itself in this period.} =1{Tapish did 1 thing by itself in this period.} other{Tapish did {n} things by itself in this period.}}'**
+  String doneInPeriod(int n);
+
+  /// A sentence
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{Nothing waits for your yes.} =1{1 item waits for your yes.} other{{n} items wait for your yes.}}'**
+  String waitingForYou(int n);
+
+  /// A sentence
+  ///
+  /// In en, this message translates to:
+  /// **'The oldest has waited {time}.'**
+  String oldestWaits(String time);
+
+  /// Heading
+  ///
+  /// In en, this message translates to:
+  /// **'What became of the leads of this period'**
+  String get funnelTitle;
+
+  /// Between two steps
+  ///
+  /// In en, this message translates to:
+  /// **'{part} of {whole} moved on ({rate})'**
+  String funnelMoved(String part, String whole, String rate);
+
+  /// Between two steps with too few leads for a rate
+  ///
+  /// In en, this message translates to:
+  /// **'{part} of {whole} moved on'**
+  String funnelFew(String part, String whole);
+
+  /// Under the funnel
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{None of these leads is still open.} =1{1 of these leads is still open, so these numbers can still rise.} other{{n} of these leads are still open, so these numbers can still rise.}}'**
+  String funnelOpen(int n);
+
+  /// Heading
+  ///
+  /// In en, this message translates to:
+  /// **'Is the score helping?'**
+  String get scoreTitle;
+
+  /// A finding
+  ///
+  /// In en, this message translates to:
+  /// **'Higher scores won more often in this period.'**
+  String get scoreHelps;
+
+  /// A finding
+  ///
+  /// In en, this message translates to:
+  /// **'Higher scores did not win more often in this period. You may want to change your scoring rules.'**
+  String get scoreDoesNot;
+
+  /// Too little data
+  ///
+  /// In en, this message translates to:
+  /// **'Two bands need at least 10 won or lost leads each before this can be told.'**
+  String get scoreFew;
+
+  /// Choice
+  ///
+  /// In en, this message translates to:
+  /// **'When I decided'**
+  String get scoreThen;
+
+  /// Choice
+  ///
+  /// In en, this message translates to:
+  /// **'With the rules of today'**
+  String get scoreNow;
+
+  /// Link
+  ///
+  /// In en, this message translates to:
+  /// **'Open scoring rules'**
+  String get openRules;
+
+  /// Heading
+  ///
+  /// In en, this message translates to:
+  /// **'Results by group'**
+  String get groupTitle;
+
+  /// Choice
+  ///
+  /// In en, this message translates to:
+  /// **'How it came in'**
+  String get groupSource;
+
+  /// Choice
+  ///
+  /// In en, this message translates to:
+  /// **'Origin'**
+  String get groupOrigin;
+
+  /// Choice
+  ///
+  /// In en, this message translates to:
+  /// **'Skill'**
+  String get groupSkill;
+
+  /// Choice
+  ///
+  /// In en, this message translates to:
+  /// **'Score band'**
+  String get groupBand;
+
+  /// Under a table
+  ///
+  /// In en, this message translates to:
+  /// **'A lead can count under more than one skill, so the rows can add up to more than all leads.'**
+  String get groupSkillNote;
+
+  /// Column
+  ///
+  /// In en, this message translates to:
+  /// **'Won'**
+  String get colWon;
+
+  /// Column
+  ///
+  /// In en, this message translates to:
+  /// **'Lost'**
+  String get colLost;
+
+  /// Column
+  ///
+  /// In en, this message translates to:
+  /// **'Captured'**
+  String get colCaptured;
+
+  /// Column
+  ///
+  /// In en, this message translates to:
+  /// **'Hours in the period'**
+  String get colHours;
+
+  /// Column
+  ///
+  /// In en, this message translates to:
+  /// **'Hours in total'**
+  String get colAllHours;
+
+  /// Column
+  ///
+  /// In en, this message translates to:
+  /// **'Invoiced before tax'**
+  String get colInvoicedAll;
+
+  /// Column
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get colMonth;
+
+  /// A row for the groups that are not shown
+  ///
+  /// In en, this message translates to:
+  /// **'Other ({n})'**
+  String colOther(int n);
+
+  /// Column
+  ///
+  /// In en, this message translates to:
+  /// **'Dates'**
+  String get colWeek;
+
+  /// Column
+  ///
+  /// In en, this message translates to:
+  /// **'Agreed'**
+  String get colAgreed;
+
+  /// Column
+  ///
+  /// In en, this message translates to:
+  /// **'Invoices'**
+  String get colInvoices;
+
+  /// In place of a cost per win
+  ///
+  /// In en, this message translates to:
+  /// **'No win yet'**
+  String get costNoWin;
+
+  /// An origin without costs
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing entered'**
+  String get costNothing;
+
+  /// Heading
+  ///
+  /// In en, this message translates to:
+  /// **'Costs of finding work'**
+  String get costTitle;
+
+  /// No costs yet
+  ///
+  /// In en, this message translates to:
+  /// **'Add what you spend to find work, such as bidding credits, job board fees or ads, to see what a win costs.'**
+  String get costEmpty;
+
+  /// In place of a cost per win
+  ///
+  /// In en, this message translates to:
+  /// **'Your costs are in more than one currency, so there is no single cost per win.'**
+  String get costMixed;
+
+  /// In place of a cost per win
+  ///
+  /// In en, this message translates to:
+  /// **'An average needs at least 3 wins. So far there are {n}.'**
+  String costFewWins(int n);
+
+  /// Under the cost per win
+  ///
+  /// In en, this message translates to:
+  /// **'Only the money you entered counts, not your time.'**
+  String get costNote;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Add or change costs'**
+  String get costEdit;
+
+  /// Button and title
+  ///
+  /// In en, this message translates to:
+  /// **'Add a cost'**
+  String get costAdd;
+
+  /// Title
+  ///
+  /// In en, this message translates to:
+  /// **'Change this cost'**
+  String get costChange;
+
+  /// Label
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get costAmount;
+
+  /// Label
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get costDay;
+
+  /// Label
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get costNoteLabel;
+
+  /// Example in a field
+  ///
+  /// In en, this message translates to:
+  /// **'For example: bidding credits, December'**
+  String get costHint;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'Choose today or an earlier date.'**
+  String get costFuture;
+
+  /// Message
+  ///
+  /// In en, this message translates to:
+  /// **'Cost removed'**
+  String get costRemoved;
+
+  /// A line of a cost
+  ///
+  /// In en, this message translates to:
+  /// **'{origin} · {day}'**
+  String costOf(String origin, String day);
+
+  /// No invoices
+  ///
+  /// In en, this message translates to:
+  /// **'Your billing numbers show here once you send an invoice.'**
+  String get moneyEmpty;
+
+  /// No invoices, in the overview
+  ///
+  /// In en, this message translates to:
+  /// **'No invoices yet.'**
+  String get moneyEmptyOne;
+
+  /// Heading
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue by age'**
+  String get overdueByAge;
+
+  /// An age
+  ///
+  /// In en, this message translates to:
+  /// **'1 to 7 days'**
+  String get late7;
+
+  /// An age
+  ///
+  /// In en, this message translates to:
+  /// **'8 to 30 days'**
+  String get late30;
+
+  /// An age
+  ///
+  /// In en, this message translates to:
+  /// **'31 to 60 days'**
+  String get late60;
+
+  /// An age
+  ///
+  /// In en, this message translates to:
+  /// **'More than 60 days'**
+  String get lateMore;
+
+  /// Heading
+  ///
+  /// In en, this message translates to:
+  /// **'By month'**
+  String get byMonth;
+
+  /// Heading
+  ///
+  /// In en, this message translates to:
+  /// **'By client'**
+  String get byClient;
+
+  /// Heading
+  ///
+  /// In en, this message translates to:
+  /// **'By project'**
+  String get byProject;
+
+  /// Heading
+  ///
+  /// In en, this message translates to:
+  /// **'By week'**
+  String get byWeek;
+
+  /// Heading
+  ///
+  /// In en, this message translates to:
+  /// **'Tax on invoices'**
+  String get taxTitle;
+
+  /// Under the heading
+  ///
+  /// In en, this message translates to:
+  /// **'The tax lines of your invoices, added up. Tapish does not work out which tax applies or what you owe.'**
+  String get taxText;
+
+  /// A tax with its rate
+  ///
+  /// In en, this message translates to:
+  /// **'{label} {rate}'**
+  String taxLine(String label, String rate);
+
+  /// No times
+  ///
+  /// In en, this message translates to:
+  /// **'Track time on a project to see what you really earn per hour.'**
+  String get timeEmpty;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Open Time'**
+  String get openTime;
+
+  /// In place of an hourly rate
+  ///
+  /// In en, this message translates to:
+  /// **'No invoice yet'**
+  String get rateNoInvoice;
+
+  /// In place of an hourly rate
+  ///
+  /// In en, this message translates to:
+  /// **'Needs 1 hour'**
+  String get rateNoHours;
+
+  /// In place of an hourly rate
+  ///
+  /// In en, this message translates to:
+  /// **'More than one currency'**
+  String get rateMixed;
+
+  /// Choice
+  ///
+  /// In en, this message translates to:
+  /// **'Next 30 days'**
+  String get next30;
+
+  /// Choice
+  ///
+  /// In en, this message translates to:
+  /// **'Next 60 days'**
+  String get next60;
+
+  /// Choice
+  ///
+  /// In en, this message translates to:
+  /// **'Next 90 days'**
+  String get next90;
+
+  /// Heading
+  ///
+  /// In en, this message translates to:
+  /// **'Invoiced, not yet paid'**
+  String get invoicedOpen;
+
+  /// Row
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue now'**
+  String get lateNow;
+
+  /// Row
+  ///
+  /// In en, this message translates to:
+  /// **'Due in this time'**
+  String get dueInside;
+
+  /// Row
+  ///
+  /// In en, this message translates to:
+  /// **'Due later, not counted'**
+  String get dueLater;
+
+  /// Heading
+  ///
+  /// In en, this message translates to:
+  /// **'Agreed, not yet invoiced'**
+  String get agreedOpen;
+
+  /// Row
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring invoices'**
+  String get recurringRow;
+
+  /// Row
+  ///
+  /// In en, this message translates to:
+  /// **'Milestones'**
+  String get milestonesRow;
+
+  /// Row
+  ///
+  /// In en, this message translates to:
+  /// **'Milestones without a date, not counted'**
+  String get milestonesNoDate;
+
+  /// Under the forecast
+  ///
+  /// In en, this message translates to:
+  /// **'This is an estimate from your own records: unpaid invoices, recurring invoices and milestones. It is not a promise that a client pays on time. Open leads are never part of it.'**
+  String get estimateNote;
+
+  /// Link
+  ///
+  /// In en, this message translates to:
+  /// **'Open the pipeline forecast'**
+  String get openPipelineForecast;
+
+  /// A group of automatic actions
+  ///
+  /// In en, this message translates to:
+  /// **'Sorted: leads moved, tagged or dismissed'**
+  String get dgSorted;
+
+  /// A group of automatic actions
+  ///
+  /// In en, this message translates to:
+  /// **'Prepared: tasks, documents and questions'**
+  String get dgPrepared;
+
+  /// A group of automatic actions
+  ///
+  /// In en, this message translates to:
+  /// **'Sent: emails and documents'**
+  String get dgSent;
+
+  /// A group of automatic actions
+  ///
+  /// In en, this message translates to:
+  /// **'Follow-ups started, stopped and finished'**
+  String get dgFollowUps;
+
+  /// A group of automatic actions
+  ///
+  /// In en, this message translates to:
+  /// **'Told you about something'**
+  String get dgTold;
+
+  /// A group of automatic actions
+  ///
+  /// In en, this message translates to:
+  /// **'Could not be done'**
+  String get dgFailed;
+
+  /// Heading
+  ///
+  /// In en, this message translates to:
+  /// **'What was sent, by automation'**
+  String get sentByTitle;
+
+  /// Heading
+  ///
+  /// In en, this message translates to:
+  /// **'What waited for your yes'**
+  String get approvalsTitle;
+
+  /// Under the report
+  ///
+  /// In en, this message translates to:
+  /// **'This report counts what happened. It does not estimate time saved, because Tapish cannot know how long a task would have taken you.'**
+  String get noTimeSaved;
+
+  /// Link
+  ///
+  /// In en, this message translates to:
+  /// **'Open the activity'**
+  String get openActivity;
+
+  /// One person in the workspace
+  ///
+  /// In en, this message translates to:
+  /// **'Invite your team to compare numbers.'**
+  String get teamEmpty;
+
+  /// A member looks at the team report
+  ///
+  /// In en, this message translates to:
+  /// **'You see your own numbers. The owner and admins see everybody.'**
+  String get teamOwnOnly;
+
+  /// A person who is not in the team any more
+  ///
+  /// In en, this message translates to:
+  /// **'Someone who left'**
+  String get teamGone;
+
+  /// A line in the overview
+  ///
+  /// In en, this message translates to:
+  /// **'Reports by person are part of the Team plan.'**
+  String get teamPlanLine;
+
+  /// A week
+  ///
+  /// In en, this message translates to:
+  /// **'Week of {from} to {to}'**
+  String weekOf(String from, String to);
+
+  /// Label
+  ///
+  /// In en, this message translates to:
+  /// **'Week'**
+  String get weekLabel;
+
+  /// Nothing happened
+  ///
+  /// In en, this message translates to:
+  /// **'A quiet week. Nothing new and nothing waiting.'**
+  String get weekQuiet;
+
+  /// Under the running week
+  ///
+  /// In en, this message translates to:
+  /// **'This week has not ended yet.'**
+  String get weekEarlier;
+
+  /// Title
+  ///
+  /// In en, this message translates to:
+  /// **'Export to a CSV file'**
+  String get exportTitle;
+
+  /// Label
+  ///
+  /// In en, this message translates to:
+  /// **'What to export'**
+  String get exportWhat;
+
+  /// Choice
+  ///
+  /// In en, this message translates to:
+  /// **'One row for each record'**
+  String get exportRecords;
+
+  /// Size of a file
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{No rows} =1{1 row} other{{n} rows}}'**
+  String exportRows(int n);
+
+  /// Message
+  ///
+  /// In en, this message translates to:
+  /// **'The file is ready'**
+  String get exportDone;
+
+  /// Name of a table
+  ///
+  /// In en, this message translates to:
+  /// **'Steps from lead to win'**
+  String get funnelStepsTable;
+
+  /// In place of an amount when there is none
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get numberNone;
+
+  /// A tax the client keeps back
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, withheld'**
+  String taxKeptBack(String name);
+
+  /// Heading over numbers of today, not of the week
+  ///
+  /// In en, this message translates to:
+  /// **'As it is now'**
+  String get weekNow;
+
+  /// Title
+  ///
+  /// In en, this message translates to:
+  /// **'The reports could not be loaded'**
+  String get reportsFailed;
+
+  /// Text under it
+  ///
+  /// In en, this message translates to:
+  /// **'Your records are safe. Try again.'**
+  String get reportsFailedText;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get costDelete;
+
+  /// Column
+  ///
+  /// In en, this message translates to:
+  /// **'What'**
+  String get colWhat;
+
+  /// Column with a count
+  ///
+  /// In en, this message translates to:
+  /// **'Times'**
+  String get colTimes;
+
+  /// In a filter that has values
+  ///
+  /// In en, this message translates to:
+  /// **'Add another'**
+  String get filterMore;
 }
 
 class _StringsDelegate extends LocalizationsDelegate<Strings> {

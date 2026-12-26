@@ -60,6 +60,7 @@ class DemoServer {
       (SyncTable.paperEvents, 'paper_events'),
       (SyncTable.payments, 'payments'),
       (SyncTable.timeEntries, 'time_entries'),
+      (SyncTable.costs, 'costs'),
     ]) {
       for (final row in (file[name]! as List).cast<Map<String, Object?>>()) {
         backend.serverWrites(

@@ -165,7 +165,11 @@
       ],
       "relationship": "contactedMe",
       "deliverables_stated": true,
-      "timeline_stated": true
+      "timeline_stated": true,
+      "contacted_at": "@-4h",
+      "replied_at": "@-3h",
+      "furthest": "contacted",
+      "decided_score": 84
     },
     {
       "id": "lead-3",
@@ -192,7 +196,10 @@
         "applicants": 22
       },
       "relationship": "publicPost",
-      "deliverables_stated": true
+      "deliverables_stated": true,
+      "contacted_at": "@-4260m",
+      "furthest": "proposalSent",
+      "decided_score": 76
     },
     {
       "id": "lead-4",
@@ -215,7 +222,11 @@
       ],
       "relationship": "contactedMe",
       "deliverables_stated": true,
-      "timeline_stated": true
+      "timeline_stated": true,
+      "contacted_at": "@-8490m",
+      "replied_at": "@-7d",
+      "furthest": "negotiating",
+      "decided_score": 71
     },
     {
       "id": "lead-5",
@@ -236,7 +247,11 @@
         "Flutter"
       ],
       "relationship": "contactedMe",
-      "deliverables_stated": true
+      "deliverables_stated": true,
+      "contacted_at": "@-11400m",
+      "replied_at": "@-7d",
+      "furthest": "proposalSent",
+      "decided_score": 74
     },
     {
       "id": "lead-6",
@@ -275,7 +290,9 @@
       ],
       "cleared_flags": [
         "farBelowMinimum"
-      ]
+      ],
+      "furthest": "fresh",
+      "decided_score": 22
     },
     {
       "id": "lead-8",
@@ -321,7 +338,11 @@
       "closed_at": "@-41d",
       "won_minor": 820000,
       "won_currency": "EUR",
-      "close_note": "Could start next month."
+      "close_note": "Could start next month.",
+      "contacted_at": "@-69000m",
+      "replied_at": "@-47d",
+      "furthest": "won",
+      "decided_score": 86
     },
     {
       "id": "lead-10",
@@ -345,7 +366,11 @@
       "deliverables_stated": true,
       "timeline_stated": true,
       "client_id": "client-1",
-      "closed_at": "@-70d"
+      "closed_at": "@-70d",
+      "contacted_at": "@-74d",
+      "replied_at": "@-73d",
+      "furthest": "won",
+      "decided_score": 81
     },
     {
       "id": "lead-11",
@@ -391,7 +416,11 @@
       "deliverables_stated": true,
       "timeline_stated": true,
       "client_id": "client-2",
-      "closed_at": "@-12d"
+      "closed_at": "@-12d",
+      "contacted_at": "@-86310m",
+      "replied_at": "@-58d",
+      "furthest": "won",
+      "decided_score": 88
     },
     {
       "id": "lead-13",
@@ -406,7 +435,9 @@
       "budget_kind": "fixed",
       "skills": [
         "PostgreSQL"
-      ]
+      ],
+      "furthest": "fresh",
+      "decided_score": 18
     },
     {
       "id": "lead-14",
@@ -429,7 +460,323 @@
       "deliverables_stated": true,
       "lost_reason": "price",
       "close_note": "They wanted a template site.",
-      "closed_at": "@-20d"
+      "closed_at": "@-20d",
+      "contacted_at": "@-44400m",
+      "replied_at": "@-28d",
+      "furthest": "proposalSent",
+      "decided_score": 48
+    },
+    {
+      "id": "lead-15",
+      "title": "Offline mode for a field survey app",
+      "source": "shared",
+      "stage": "won",
+      "created_at": "@-37440m",
+      "stage_at": "@-11d",
+      "captured_text": "Our survey team works without a signal. The Flutter app must keep answers and send them later. Budget 3,800 USD.",
+      "client_name": "Ruth Adeyemi",
+      "client_country": "NG",
+      "marketplace": "Upwork",
+      "value_minor": 380000,
+      "value_currency": "USD",
+      "budget_kind": "fixed",
+      "skills": [
+        "Flutter",
+        "Firebase"
+      ],
+      "relationship": "publicPost",
+      "deliverables_stated": true,
+      "closed_at": "@-11d",
+      "contacted_at": "@-37345m",
+      "replied_at": "@-24d",
+      "furthest": "won",
+      "decided_score": 92,
+      "client_id": "client-4",
+      "won_minor": 380000,
+      "won_currency": "USD"
+    },
+    {
+      "id": "lead-16",
+      "title": "Admin panel for a tutoring marketplace",
+      "source": "shared",
+      "stage": "lost",
+      "created_at": "@-38880m",
+      "stage_at": "@-17d",
+      "captured_text": "We need an admin panel in React for tutors, bookings and payouts. Around 2,400 USD.",
+      "client_name": "Marek Novak",
+      "client_country": "CZ",
+      "marketplace": "Upwork",
+      "value_minor": 240000,
+      "value_currency": "USD",
+      "budget_kind": "fixed",
+      "skills": [
+        "React",
+        "Node.js"
+      ],
+      "relationship": "publicPost",
+      "deliverables_stated": true,
+      "closed_at": "@-17d",
+      "contacted_at": "@-38740m",
+      "replied_at": "@-25d",
+      "furthest": "proposalSent",
+      "decided_score": 68,
+      "lost_reason": "price"
+    },
+    {
+      "id": "lead-17",
+      "title": "Fix crashes in a Flutter fitness app",
+      "source": "shared",
+      "stage": "won",
+      "created_at": "@-34560m",
+      "stage_at": "@-18d",
+      "captured_text": "Our app crashes on some Android phones after the last update. Please find out why and fix it. 1,200 USD.",
+      "client_name": "Isabel Cruz",
+      "client_country": "ES",
+      "marketplace": "Upwork",
+      "value_minor": 120000,
+      "value_currency": "USD",
+      "budget_kind": "fixed",
+      "skills": [
+        "Flutter"
+      ],
+      "relationship": "publicPost",
+      "deliverables_stated": true,
+      "closed_at": "@-18d",
+      "contacted_at": "@-34525m",
+      "replied_at": "@-23d",
+      "furthest": "won",
+      "decided_score": 87,
+      "client_id": "client-1",
+      "won_minor": 120000,
+      "won_currency": "USD"
+    },
+    {
+      "id": "lead-18",
+      "title": "Move a PHP shop to a new server",
+      "source": "shared",
+      "stage": "lost",
+      "created_at": "@-36000m",
+      "stage_at": "@-21d",
+      "captured_text": "Our PHP shop must move to a new server without losing orders. 600 USD.",
+      "client_name": "Jonas Lind",
+      "client_country": "SE",
+      "marketplace": "Upwork",
+      "value_minor": 60000,
+      "value_currency": "USD",
+      "budget_kind": "fixed",
+      "skills": [],
+      "relationship": "publicPost",
+      "deliverables_stated": true,
+      "closed_at": "@-21d",
+      "contacted_at": "@-35600m",
+      "furthest": "contacted",
+      "decided_score": 41,
+      "lost_reason": "noReply"
+    },
+    {
+      "id": "lead-19",
+      "title": "Real-time map for a delivery fleet",
+      "source": "shared",
+      "stage": "lost",
+      "created_at": "@-33120m",
+      "stage_at": "@-9d",
+      "captured_text": "Dispatchers need a live map of 60 vans. React on the web, Node.js behind it. Up to 5,000 USD.",
+      "client_name": "Aisha Rahman",
+      "client_country": "AE",
+      "marketplace": "Upwork",
+      "value_minor": 500000,
+      "value_currency": "USD",
+      "budget_kind": "fixed",
+      "skills": [
+        "React",
+        "Node.js"
+      ],
+      "relationship": "publicPost",
+      "deliverables_stated": true,
+      "closed_at": "@-9d",
+      "contacted_at": "@-33065m",
+      "replied_at": "@-22d",
+      "furthest": "negotiating",
+      "decided_score": 79,
+      "lost_reason": "price"
+    },
+    {
+      "id": "lead-20",
+      "title": "Landing page for a yoga studio",
+      "source": "shared",
+      "stage": "lost",
+      "created_at": "@-31680m",
+      "stage_at": "@-15d",
+      "captured_text": "One page with our classes and a contact form. 400 USD.",
+      "client_name": "Clara Moreau",
+      "client_country": "FR",
+      "marketplace": "Upwork",
+      "value_minor": 40000,
+      "value_currency": "USD",
+      "budget_kind": "fixed",
+      "skills": [],
+      "relationship": "publicPost",
+      "deliverables_stated": true,
+      "closed_at": "@-15d",
+      "contacted_at": "@-31060m",
+      "furthest": "proposalSent",
+      "decided_score": 38,
+      "lost_reason": "noReply"
+    },
+    {
+      "id": "lead-21",
+      "title": "Chat feature for a Flutter community app",
+      "source": "shared",
+      "stage": "won",
+      "created_at": "@-30240m",
+      "stage_at": "@-6d",
+      "captured_text": "Members want to write to each other. The app is in Flutter with Firebase. 2,600 USD.",
+      "client_name": "Tom Whitlock",
+      "client_country": "GB",
+      "marketplace": "Upwork",
+      "value_minor": 260000,
+      "value_currency": "USD",
+      "budget_kind": "fixed",
+      "skills": [
+        "Flutter",
+        "Firebase"
+      ],
+      "relationship": "publicPost",
+      "deliverables_stated": true,
+      "closed_at": "@-6d",
+      "contacted_at": "@-30198m",
+      "replied_at": "@-20d",
+      "furthest": "won",
+      "decided_score": 90,
+      "client_id": "client-2",
+      "won_minor": 260000,
+      "won_currency": "USD"
+    },
+    {
+      "id": "lead-22",
+      "title": "Reporting API for a solar installer",
+      "source": "shared",
+      "stage": "lost",
+      "created_at": "@-28800m",
+      "stage_at": "@-10d",
+      "captured_text": "We need an API that gives daily output for each site. Node.js preferred. 2,100 USD.",
+      "client_name": "Yuki Tanaka",
+      "client_country": "JP",
+      "marketplace": "Upwork",
+      "value_minor": 210000,
+      "value_currency": "USD",
+      "budget_kind": "fixed",
+      "skills": [
+        "Node.js"
+      ],
+      "relationship": "publicPost",
+      "deliverables_stated": true,
+      "closed_at": "@-10d",
+      "contacted_at": "@-28620m",
+      "furthest": "proposalSent",
+      "decided_score": 66,
+      "lost_reason": "noReply"
+    },
+    {
+      "id": "lead-23",
+      "title": "Redesign of a recipe app",
+      "source": "shared",
+      "stage": "lost",
+      "created_at": "@-27360m",
+      "stage_at": "@-8d",
+      "captured_text": "The app works, but it looks dated. New screens in Flutter for about 1,500 USD.",
+      "client_name": "Paolo Ricci",
+      "client_country": "IT",
+      "marketplace": "Upwork",
+      "value_minor": 150000,
+      "value_currency": "USD",
+      "budget_kind": "fixed",
+      "skills": [
+        "Flutter"
+      ],
+      "relationship": "publicPost",
+      "deliverables_stated": true,
+      "closed_at": "@-8d",
+      "contacted_at": "@-27270m",
+      "replied_at": "@-18d",
+      "furthest": "proposalSent",
+      "decided_score": 59,
+      "lost_reason": "price"
+    },
+    {
+      "id": "lead-24",
+      "title": "Inventory sync between two shops",
+      "source": "shared",
+      "stage": "lost",
+      "created_at": "@-25920m",
+      "stage_at": "@-12d",
+      "captured_text": "Stock must stay the same in both shops. 900 USD.",
+      "client_name": "Hannah Berg",
+      "client_country": "DE",
+      "marketplace": "Upwork",
+      "value_minor": 90000,
+      "value_currency": "USD",
+      "budget_kind": "fixed",
+      "skills": [
+        "Node.js"
+      ],
+      "relationship": "publicPost",
+      "deliverables_stated": true,
+      "closed_at": "@-12d",
+      "contacted_at": "@-25660m",
+      "furthest": "contacted",
+      "decided_score": 52,
+      "lost_reason": "noReply"
+    },
+    {
+      "id": "lead-25",
+      "title": "Member portal for a sports club",
+      "source": "form",
+      "stage": "lost",
+      "created_at": "@-24480m",
+      "stage_at": "@-7d",
+      "captured_text": "Our club has 900 members. They should pay and change their details online. 3,400 USD.",
+      "client_name": "Peter Novotny",
+      "client_country": "CZ",
+      "value_minor": 340000,
+      "value_currency": "USD",
+      "budget_kind": "fixed",
+      "skills": [
+        "React"
+      ],
+      "relationship": "contactedMe",
+      "deliverables_stated": true,
+      "closed_at": "@-7d",
+      "contacted_at": "@-24405m",
+      "replied_at": "@-16d",
+      "furthest": "negotiating",
+      "decided_score": 73,
+      "lost_reason": "price"
+    },
+    {
+      "id": "lead-26",
+      "title": "Event app for a trade fair",
+      "source": "form",
+      "stage": "lost",
+      "created_at": "@-23040m",
+      "stage_at": "@-5d",
+      "captured_text": "A Flutter app with the plan of the halls and a list of talks. 4,200 USD.",
+      "client_name": "Leila Haddad",
+      "client_country": "FR",
+      "value_minor": 420000,
+      "value_currency": "USD",
+      "budget_kind": "fixed",
+      "skills": [
+        "Flutter"
+      ],
+      "relationship": "contactedMe",
+      "deliverables_stated": true,
+      "closed_at": "@-5d",
+      "contacted_at": "@-22990m",
+      "replied_at": "@-15d",
+      "furthest": "proposalSent",
+      "decided_score": 77,
+      "lost_reason": "timing"
     }
   ],
   "clients": [
@@ -2338,6 +2685,198 @@
       "billable": true,
       "paper_id": null,
       "created_at": "@-1d"
+    },
+    {
+      "id": "time-7",
+      "project_id": "project-1",
+      "note": "Sign-in and roles",
+      "started_at": "@d-36 09:00",
+      "ended_at": "@d-36 16:30",
+      "day": "@d-36",
+      "billable": true,
+      "paper_id": null,
+      "created_at": "@-36d"
+    },
+    {
+      "id": "time-8",
+      "project_id": "project-1",
+      "note": "Tour list",
+      "started_at": "@d-35 09:00",
+      "ended_at": "@d-35 16:30",
+      "day": "@d-35",
+      "billable": true,
+      "paper_id": null,
+      "created_at": "@-35d"
+    },
+    {
+      "id": "time-9",
+      "project_id": "project-1",
+      "note": "Tour list",
+      "started_at": "@d-34 09:00",
+      "ended_at": "@d-34 16:30",
+      "day": "@d-34",
+      "billable": true,
+      "paper_id": null,
+      "created_at": "@-34d"
+    },
+    {
+      "id": "time-10",
+      "project_id": "project-1",
+      "note": "Map view",
+      "started_at": "@d-33 09:00",
+      "ended_at": "@d-33 16:30",
+      "day": "@d-33",
+      "billable": true,
+      "paper_id": null,
+      "created_at": "@-33d"
+    },
+    {
+      "id": "time-11",
+      "project_id": "project-1",
+      "note": "Map view",
+      "started_at": "@d-32 09:00",
+      "ended_at": "@d-32 16:30",
+      "day": "@d-32",
+      "billable": true,
+      "paper_id": null,
+      "created_at": "@-32d"
+    },
+    {
+      "id": "time-12",
+      "project_id": "project-1",
+      "note": "Photos of deliveries",
+      "started_at": "@d-29 09:00",
+      "ended_at": "@d-29 16:30",
+      "day": "@d-29",
+      "billable": true,
+      "paper_id": null,
+      "created_at": "@-29d"
+    },
+    {
+      "id": "time-13",
+      "project_id": "project-1",
+      "note": "Photos of deliveries",
+      "started_at": "@d-28 09:00",
+      "ended_at": "@d-28 16:30",
+      "day": "@d-28",
+      "billable": true,
+      "paper_id": null,
+      "created_at": "@-28d"
+    },
+    {
+      "id": "time-14",
+      "project_id": "project-1",
+      "note": "Offline storage",
+      "started_at": "@d-27 09:00",
+      "ended_at": "@d-27 16:30",
+      "day": "@d-27",
+      "billable": true,
+      "paper_id": null,
+      "created_at": "@-27d"
+    },
+    {
+      "id": "time-15",
+      "project_id": "project-1",
+      "note": "Offline storage",
+      "started_at": "@d-26 09:00",
+      "ended_at": "@d-26 16:30",
+      "day": "@d-26",
+      "billable": true,
+      "paper_id": null,
+      "created_at": "@-26d"
+    },
+    {
+      "id": "time-16",
+      "project_id": "project-1",
+      "note": "Tests on older phones",
+      "started_at": "@d-22 09:00",
+      "ended_at": "@d-22 16:30",
+      "day": "@d-22",
+      "billable": true,
+      "paper_id": null,
+      "created_at": "@-22d"
+    },
+    {
+      "id": "time-17",
+      "project_id": "project-2",
+      "note": "Monthly update",
+      "started_at": "@d-58 09:00",
+      "ended_at": "@d-58 16:00",
+      "day": "@d-58",
+      "billable": true,
+      "paper_id": null,
+      "created_at": "@-58d"
+    },
+    {
+      "id": "time-18",
+      "project_id": "project-2",
+      "note": "Crash reports",
+      "started_at": "@d-57 09:00",
+      "ended_at": "@d-57 16:00",
+      "day": "@d-57",
+      "billable": true,
+      "paper_id": null,
+      "created_at": "@-57d"
+    },
+    {
+      "id": "time-19",
+      "project_id": "project-2",
+      "note": "Monthly update",
+      "started_at": "@d-31 09:00",
+      "ended_at": "@d-31 16:00",
+      "day": "@d-31",
+      "billable": true,
+      "paper_id": null,
+      "created_at": "@-31d"
+    },
+    {
+      "id": "time-20",
+      "project_id": "project-2",
+      "note": "New icons",
+      "started_at": "@d-30 09:00",
+      "ended_at": "@d-30 14:30",
+      "day": "@d-30",
+      "billable": true,
+      "paper_id": null,
+      "created_at": "@-30d"
+    }
+  ],
+  "costs": [
+    {
+      "id": "cost-1",
+      "minor": 4500,
+      "currency": "USD",
+      "spent_on": "@d-24",
+      "origin": "Upwork",
+      "note": "Bidding credits",
+      "created_at": "@-24d"
+    },
+    {
+      "id": "cost-2",
+      "minor": 3000,
+      "currency": "USD",
+      "spent_on": "@d-10",
+      "origin": "Upwork",
+      "note": "More bidding credits",
+      "created_at": "@-10d"
+    },
+    {
+      "id": "cost-3",
+      "minor": 1900,
+      "currency": "USD",
+      "spent_on": "@d-15",
+      "origin": null,
+      "note": "Portfolio website, one month",
+      "created_at": "@-15d"
+    },
+    {
+      "id": "cost-4",
+      "minor": 4500,
+      "currency": "USD",
+      "spent_on": "@d-52",
+      "origin": "Upwork",
+      "note": "Bidding credits",
+      "created_at": "@-52d"
     }
   ]
 }

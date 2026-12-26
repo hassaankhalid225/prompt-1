@@ -222,6 +222,12 @@ class MoreScreen extends StatelessWidget {
           ),
           (s.calendar, s.moreCalendar, TapishIcons.calendar, Routes.calendar),
           (
+            s.analytics,
+            s.moreAnalytics,
+            TapishIcons.analytics,
+            Routes.analytics,
+          ),
+          (
             s.automations,
             s.automationsLine,
             TapishIcons.automations,

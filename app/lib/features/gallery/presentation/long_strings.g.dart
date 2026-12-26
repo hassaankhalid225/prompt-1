@@ -5332,4 +5332,594 @@ class LongStrings extends StringsEn {
   String get greetingAfternoonPlain => lengthen(super.greetingAfternoonPlain);
   @override
   String get greetingEveningPlain => lengthen(super.greetingEveningPlain);
+  @override
+  String get analytics => lengthen(super.analytics);
+  @override
+  String get moreAnalytics => lengthen(super.moreAnalytics);
+  @override
+  String get changeCost => lengthen(super.changeCost);
+  @override
+  String get tabOverview => lengthen(super.tabOverview);
+  @override
+  String get tabTime => lengthen(super.tabTime);
+  @override
+  String get tabAutopilot => lengthen(super.tabAutopilot);
+  @override
+  String get tabWeek => lengthen(super.tabWeek);
+  @override
+  String get range7 => lengthen(super.range7);
+  @override
+  String get range30 => lengthen(super.range30);
+  @override
+  String get range90 => lengthen(super.range90);
+  @override
+  String get rangeThisMonth => lengthen(super.rangeThisMonth);
+  @override
+  String get rangeLastMonth => lengthen(super.rangeLastMonth);
+  @override
+  String get rangeQuarter => lengthen(super.rangeQuarter);
+  @override
+  String get rangeYear => lengthen(super.rangeYear);
+  @override
+  String get range12 => lengthen(super.range12);
+  @override
+  String get rangeAll => lengthen(super.rangeAll);
+  @override
+  String get rangeCustom => lengthen(super.rangeCustom);
+  @override
+  String rangeDates(String from, String to) =>
+      lengthen(super.rangeDates(from, to));
+  @override
+  String get rangeTitle => lengthen(super.rangeTitle);
+  @override
+  String get rangeLabel => lengthen(super.rangeLabel);
+  @override
+  String get rangeFrom => lengthen(super.rangeFrom);
+  @override
+  String get rangeTo => lengthen(super.rangeTo);
+  @override
+  String get rangeTooLong => lengthen(super.rangeTooLong);
+  @override
+  String get rangeReset => lengthen(super.rangeReset);
+  @override
+  String get showResults => lengthen(super.showResults);
+  @override
+  String get compareLabel => lengthen(super.compareLabel);
+  @override
+  String get comparePrevious => lengthen(super.comparePrevious);
+  @override
+  String get compareYear => lengthen(super.compareYear);
+  @override
+  String get compareNone => lengthen(super.compareNone);
+  @override
+  String comparedWith(String from, String to) =>
+      lengthen(super.comparedWith(from, to));
+  @override
+  String get notCompared => lengthen(super.notCompared);
+  @override
+  String get allTimeAlone => lengthen(super.allTimeAlone);
+  @override
+  String countedIn(String zone) => lengthen(super.countedIn(zone));
+  @override
+  String get filterSource => lengthen(super.filterSource);
+  @override
+  String get filterOrigin => lengthen(super.filterOrigin);
+  @override
+  String get filterBand => lengthen(super.filterBand);
+  @override
+  String get filterSkill => lengthen(super.filterSkill);
+  @override
+  String get filterClient => lengthen(super.filterClient);
+  @override
+  String get filterMember => lengthen(super.filterMember);
+  @override
+  String get filterAll => lengthen(super.filterAll);
+  @override
+  String filterIs(String label, String value) =>
+      lengthen(super.filterIs(label, value));
+  @override
+  String removeFilter(String name) => lengthen(super.removeFilter(name));
+  @override
+  String get sourceEmail => lengthen(super.sourceEmail);
+  @override
+  String get sourceForm => lengthen(super.sourceForm);
+  @override
+  String get sourceImport => lengthen(super.sourceImport);
+  @override
+  String get sourceWebhook => lengthen(super.sourceWebhook);
+  @override
+  String get sourceApi => lengthen(super.sourceApi);
+  @override
+  String get sourceBoard => lengthen(super.sourceBoard);
+  @override
+  String get originNone => lengthen(super.originNone);
+  @override
+  String get originGeneral => lengthen(super.originGeneral);
+  @override
+  String get skillNone => lengthen(super.skillNone);
+  @override
+  String percentOf(int n) => lengthen(super.percentOf(n));
+  @override
+  String get underOne => lengthen(super.underOne);
+  @override
+  String partOf(String part, String whole) =>
+      lengthen(super.partOf(part, whole));
+  @override
+  String lengthMinutes(int n) => lengthen(super.lengthMinutes(n));
+  @override
+  String lengthHours(int n) => lengthen(super.lengthHours(n));
+  @override
+  String lengthHoursMinutes(String hours, String minutes) =>
+      lengthen(super.lengthHoursMinutes(hours, minutes));
+  @override
+  String lengthDays(String number) => lengthen(super.lengthDays(number));
+  @override
+  String wholeDays(int n) => lengthen(super.wholeDays(n));
+  @override
+  String rateTooFew(int n) => lengthen(super.rateTooFew(n));
+  @override
+  String averageTooFew(int n) => lengthen(super.averageTooFew(n));
+  @override
+  String get needsTen => lengthen(super.needsTen);
+  @override
+  String get needsThree => lengthen(super.needsThree);
+  @override
+  String changeUp(String by) => lengthen(super.changeUp(by));
+  @override
+  String changeDown(String by) => lengthen(super.changeDown(by));
+  @override
+  String get changeSame => lengthen(super.changeSame);
+  @override
+  String changePoints(int n) => lengthen(super.changePoints(n));
+  @override
+  String changeFaster(String by) => lengthen(super.changeFaster(by));
+  @override
+  String changeSlower(String by) => lengthen(super.changeSlower(by));
+  @override
+  String changeFromZero(String by) => lengthen(super.changeFromZero(by));
+  @override
+  String changeWithShare(String by, String share) =>
+      lengthen(super.changeWithShare(by, share));
+  @override
+  String get changeNoData => lengthen(super.changeNoData);
+  @override
+  String get howCounted => lengthen(super.howCounted);
+  @override
+  String get recordsBehind => lengthen(super.recordsBehind);
+  @override
+  String recordsMore(int n) => lengthen(super.recordsMore(n));
+  @override
+  String get recordsNone => lengthen(super.recordsNone);
+  @override
+  String get mLeads => lengthen(super.mLeads);
+  @override
+  String get mLeadsText => lengthen(super.mLeadsText);
+  @override
+  String get mContacted => lengthen(super.mContacted);
+  @override
+  String get mContactedText => lengthen(super.mContactedText);
+  @override
+  String get mProposalStep => lengthen(super.mProposalStep);
+  @override
+  String get mProposalStepText => lengthen(super.mProposalStepText);
+  @override
+  String get mWonStep => lengthen(super.mWonStep);
+  @override
+  String get mWonStepText => lengthen(super.mWonStepText);
+  @override
+  String get mOpen => lengthen(super.mOpen);
+  @override
+  String get mOpenText => lengthen(super.mOpenText);
+  @override
+  String get mWon => lengthen(super.mWon);
+  @override
+  String get mWonText => lengthen(super.mWonText);
+  @override
+  String get mLost => lengthen(super.mLost);
+  @override
+  String get mLostText => lengthen(super.mLostText);
+  @override
+  String get mWinRate => lengthen(super.mWinRate);
+  @override
+  String get mWinRateText => lengthen(super.mWinRateText);
+  @override
+  String get mReplyRate => lengthen(super.mReplyRate);
+  @override
+  String get mReplyRateText => lengthen(super.mReplyRateText);
+  @override
+  String get mResponse => lengthen(super.mResponse);
+  @override
+  String get mResponseText => lengthen(super.mResponseText);
+  @override
+  String get mWithinHour => lengthen(super.mWithinHour);
+  @override
+  String get mWithinHourText => lengthen(super.mWithinHourText);
+  @override
+  String get mWithinDay => lengthen(super.mWithinDay);
+  @override
+  String get mWithinDayText => lengthen(super.mWithinDayText);
+  @override
+  String get mDeal => lengthen(super.mDeal);
+  @override
+  String get mDealText => lengthen(super.mDealText);
+  @override
+  String get mCostPerWin => lengthen(super.mCostPerWin);
+  @override
+  String get mCostPerWinText => lengthen(super.mCostPerWinText);
+  @override
+  String get mSpent => lengthen(super.mSpent);
+  @override
+  String get mSpentText => lengthen(super.mSpentText);
+  @override
+  String get mSent => lengthen(super.mSent);
+  @override
+  String get mSentText => lengthen(super.mSentText);
+  @override
+  String get mViewed => lengthen(super.mViewed);
+  @override
+  String get mViewedText => lengthen(super.mViewedText);
+  @override
+  String get mAccepted => lengthen(super.mAccepted);
+  @override
+  String get mAcceptedText => lengthen(super.mAcceptedText);
+  @override
+  String get mDeclined => lengthen(super.mDeclined);
+  @override
+  String get mDeclinedText => lengthen(super.mDeclinedText);
+  @override
+  String get mExpired => lengthen(super.mExpired);
+  @override
+  String get mExpiredText => lengthen(super.mExpiredText);
+  @override
+  String get mWaiting => lengthen(super.mWaiting);
+  @override
+  String get mWaitingText => lengthen(super.mWaitingText);
+  @override
+  String get mViewRate => lengthen(super.mViewRate);
+  @override
+  String get mViewRateText => lengthen(super.mViewRateText);
+  @override
+  String get mAcceptRate => lengthen(super.mAcceptRate);
+  @override
+  String get mAcceptRateText => lengthen(super.mAcceptRateText);
+  @override
+  String get mToView => lengthen(super.mToView);
+  @override
+  String get mToViewText => lengthen(super.mToViewText);
+  @override
+  String get mToAccept => lengthen(super.mToAccept);
+  @override
+  String get mToAcceptText => lengthen(super.mToAcceptText);
+  @override
+  String get mInvoiced => lengthen(super.mInvoiced);
+  @override
+  String get mInvoicedText => lengthen(super.mInvoicedText);
+  @override
+  String get mPaid => lengthen(super.mPaid);
+  @override
+  String get mPaidText => lengthen(super.mPaidText);
+  @override
+  String get mOutstanding => lengthen(super.mOutstanding);
+  @override
+  String get mOutstandingText => lengthen(super.mOutstandingText);
+  @override
+  String get mOverdue => lengthen(super.mOverdue);
+  @override
+  String get mOverdueText => lengthen(super.mOverdueText);
+  @override
+  String get mNotDue => lengthen(super.mNotDue);
+  @override
+  String get mNotDueText => lengthen(super.mNotDueText);
+  @override
+  String get mDaysToPay => lengthen(super.mDaysToPay);
+  @override
+  String get mDaysToPayText => lengthen(super.mDaysToPayText);
+  @override
+  String get mPaidLate => lengthen(super.mPaidLate);
+  @override
+  String get mPaidLateText => lengthen(super.mPaidLateText);
+  @override
+  String get mUnpaid => lengthen(super.mUnpaid);
+  @override
+  String get mUnpaidText => lengthen(super.mUnpaidText);
+  @override
+  String get mHours => lengthen(super.mHours);
+  @override
+  String get mHoursText => lengthen(super.mHoursText);
+  @override
+  String get mBillable => lengthen(super.mBillable);
+  @override
+  String get mBillableText => lengthen(super.mBillableText);
+  @override
+  String get mNotBillable => lengthen(super.mNotBillable);
+  @override
+  String get mNotBillableText => lengthen(super.mNotBillableText);
+  @override
+  String get mHourly => lengthen(super.mHourly);
+  @override
+  String get mHourlyText => lengthen(super.mHourlyText);
+  @override
+  String get mExpected => lengthen(super.mExpected);
+  @override
+  String get mExpectedText => lengthen(super.mExpectedText);
+  @override
+  String get mDone => lengthen(super.mDone);
+  @override
+  String get mDoneText => lengthen(super.mDoneText);
+  @override
+  String get mUndone => lengthen(super.mUndone);
+  @override
+  String get mUndoneText => lengthen(super.mUndoneText);
+  @override
+  String get mPrepared => lengthen(super.mPrepared);
+  @override
+  String get mPreparedText => lengthen(super.mPreparedText);
+  @override
+  String get mApproved => lengthen(super.mApproved);
+  @override
+  String get mApprovedText => lengthen(super.mApprovedText);
+  @override
+  String get mSkipped => lengthen(super.mSkipped);
+  @override
+  String get mSkippedText => lengthen(super.mSkippedText);
+  @override
+  String get mGone => lengthen(super.mGone);
+  @override
+  String get mGoneText => lengthen(super.mGoneText);
+  @override
+  String get mWait => lengthen(super.mWait);
+  @override
+  String get mWaitText => lengthen(super.mWaitText);
+  @override
+  String get bestSource => lengthen(super.bestSource);
+  @override
+  String get bestSourceText => lengthen(super.bestSourceText);
+  @override
+  String bestOrigin(String name, String rate, String part, String whole) =>
+      lengthen(super.bestOrigin(name, rate, part, whole));
+  @override
+  String bestWay(String name, String rate, String part, String whole) =>
+      lengthen(super.bestWay(name, rate, part, whole));
+  @override
+  String bestTooFew(String name, int n) => lengthen(super.bestTooFew(name, n));
+  @override
+  String get bestNothing => lengthen(super.bestNothing);
+  @override
+  String get bestNoWin => lengthen(super.bestNoWin);
+  @override
+  String expectedDays(int n) => lengthen(super.expectedDays(n));
+  @override
+  String nothingExpected(int n) => lengthen(super.nothingExpected(n));
+  @override
+  String get nothingExpectedText => lengthen(super.nothingExpectedText);
+  @override
+  String get seeForecast => lengthen(super.seeForecast);
+  @override
+  String get seeDone => lengthen(super.seeDone);
+  @override
+  String get seeLeads => lengthen(super.seeLeads);
+  @override
+  String doneInPeriod(int n) => lengthen(super.doneInPeriod(n));
+  @override
+  String waitingForYou(int n) => lengthen(super.waitingForYou(n));
+  @override
+  String oldestWaits(String time) => lengthen(super.oldestWaits(time));
+  @override
+  String get funnelTitle => lengthen(super.funnelTitle);
+  @override
+  String funnelMoved(String part, String whole, String rate) =>
+      lengthen(super.funnelMoved(part, whole, rate));
+  @override
+  String funnelFew(String part, String whole) =>
+      lengthen(super.funnelFew(part, whole));
+  @override
+  String funnelOpen(int n) => lengthen(super.funnelOpen(n));
+  @override
+  String get scoreTitle => lengthen(super.scoreTitle);
+  @override
+  String get scoreHelps => lengthen(super.scoreHelps);
+  @override
+  String get scoreDoesNot => lengthen(super.scoreDoesNot);
+  @override
+  String get scoreFew => lengthen(super.scoreFew);
+  @override
+  String get scoreThen => lengthen(super.scoreThen);
+  @override
+  String get scoreNow => lengthen(super.scoreNow);
+  @override
+  String get openRules => lengthen(super.openRules);
+  @override
+  String get groupTitle => lengthen(super.groupTitle);
+  @override
+  String get groupSource => lengthen(super.groupSource);
+  @override
+  String get groupOrigin => lengthen(super.groupOrigin);
+  @override
+  String get groupSkill => lengthen(super.groupSkill);
+  @override
+  String get groupBand => lengthen(super.groupBand);
+  @override
+  String get groupSkillNote => lengthen(super.groupSkillNote);
+  @override
+  String get colWon => lengthen(super.colWon);
+  @override
+  String get colLost => lengthen(super.colLost);
+  @override
+  String get colCaptured => lengthen(super.colCaptured);
+  @override
+  String get colHours => lengthen(super.colHours);
+  @override
+  String get colAllHours => lengthen(super.colAllHours);
+  @override
+  String get colInvoicedAll => lengthen(super.colInvoicedAll);
+  @override
+  String get colMonth => lengthen(super.colMonth);
+  @override
+  String colOther(int n) => lengthen(super.colOther(n));
+  @override
+  String get colWeek => lengthen(super.colWeek);
+  @override
+  String get colAgreed => lengthen(super.colAgreed);
+  @override
+  String get colInvoices => lengthen(super.colInvoices);
+  @override
+  String get costNoWin => lengthen(super.costNoWin);
+  @override
+  String get costNothing => lengthen(super.costNothing);
+  @override
+  String get costTitle => lengthen(super.costTitle);
+  @override
+  String get costEmpty => lengthen(super.costEmpty);
+  @override
+  String get costMixed => lengthen(super.costMixed);
+  @override
+  String costFewWins(int n) => lengthen(super.costFewWins(n));
+  @override
+  String get costNote => lengthen(super.costNote);
+  @override
+  String get costEdit => lengthen(super.costEdit);
+  @override
+  String get costAdd => lengthen(super.costAdd);
+  @override
+  String get costChange => lengthen(super.costChange);
+  @override
+  String get costAmount => lengthen(super.costAmount);
+  @override
+  String get costDay => lengthen(super.costDay);
+  @override
+  String get costNoteLabel => lengthen(super.costNoteLabel);
+  @override
+  String get costHint => lengthen(super.costHint);
+  @override
+  String get costFuture => lengthen(super.costFuture);
+  @override
+  String get costRemoved => lengthen(super.costRemoved);
+  @override
+  String costOf(String origin, String day) =>
+      lengthen(super.costOf(origin, day));
+  @override
+  String get moneyEmpty => lengthen(super.moneyEmpty);
+  @override
+  String get moneyEmptyOne => lengthen(super.moneyEmptyOne);
+  @override
+  String get overdueByAge => lengthen(super.overdueByAge);
+  @override
+  String get late7 => lengthen(super.late7);
+  @override
+  String get late30 => lengthen(super.late30);
+  @override
+  String get late60 => lengthen(super.late60);
+  @override
+  String get lateMore => lengthen(super.lateMore);
+  @override
+  String get byMonth => lengthen(super.byMonth);
+  @override
+  String get byClient => lengthen(super.byClient);
+  @override
+  String get byProject => lengthen(super.byProject);
+  @override
+  String get byWeek => lengthen(super.byWeek);
+  @override
+  String get taxTitle => lengthen(super.taxTitle);
+  @override
+  String get taxText => lengthen(super.taxText);
+  @override
+  String taxLine(String label, String rate) =>
+      lengthen(super.taxLine(label, rate));
+  @override
+  String get timeEmpty => lengthen(super.timeEmpty);
+  @override
+  String get openTime => lengthen(super.openTime);
+  @override
+  String get rateNoInvoice => lengthen(super.rateNoInvoice);
+  @override
+  String get rateNoHours => lengthen(super.rateNoHours);
+  @override
+  String get rateMixed => lengthen(super.rateMixed);
+  @override
+  String get next30 => lengthen(super.next30);
+  @override
+  String get next60 => lengthen(super.next60);
+  @override
+  String get next90 => lengthen(super.next90);
+  @override
+  String get invoicedOpen => lengthen(super.invoicedOpen);
+  @override
+  String get lateNow => lengthen(super.lateNow);
+  @override
+  String get dueInside => lengthen(super.dueInside);
+  @override
+  String get dueLater => lengthen(super.dueLater);
+  @override
+  String get agreedOpen => lengthen(super.agreedOpen);
+  @override
+  String get recurringRow => lengthen(super.recurringRow);
+  @override
+  String get milestonesRow => lengthen(super.milestonesRow);
+  @override
+  String get milestonesNoDate => lengthen(super.milestonesNoDate);
+  @override
+  String get estimateNote => lengthen(super.estimateNote);
+  @override
+  String get openPipelineForecast => lengthen(super.openPipelineForecast);
+  @override
+  String get dgSorted => lengthen(super.dgSorted);
+  @override
+  String get dgPrepared => lengthen(super.dgPrepared);
+  @override
+  String get dgSent => lengthen(super.dgSent);
+  @override
+  String get dgFollowUps => lengthen(super.dgFollowUps);
+  @override
+  String get dgTold => lengthen(super.dgTold);
+  @override
+  String get dgFailed => lengthen(super.dgFailed);
+  @override
+  String get sentByTitle => lengthen(super.sentByTitle);
+  @override
+  String get approvalsTitle => lengthen(super.approvalsTitle);
+  @override
+  String get noTimeSaved => lengthen(super.noTimeSaved);
+  @override
+  String get openActivity => lengthen(super.openActivity);
+  @override
+  String get teamEmpty => lengthen(super.teamEmpty);
+  @override
+  String get teamOwnOnly => lengthen(super.teamOwnOnly);
+  @override
+  String get teamGone => lengthen(super.teamGone);
+  @override
+  String get teamPlanLine => lengthen(super.teamPlanLine);
+  @override
+  String weekOf(String from, String to) => lengthen(super.weekOf(from, to));
+  @override
+  String get weekLabel => lengthen(super.weekLabel);
+  @override
+  String get weekQuiet => lengthen(super.weekQuiet);
+  @override
+  String get weekEarlier => lengthen(super.weekEarlier);
+  @override
+  String get exportTitle => lengthen(super.exportTitle);
+  @override
+  String get exportWhat => lengthen(super.exportWhat);
+  @override
+  String get exportRecords => lengthen(super.exportRecords);
+  @override
+  String exportRows(int n) => lengthen(super.exportRows(n));
+  @override
+  String get exportDone => lengthen(super.exportDone);
+  @override
+  String get funnelStepsTable => lengthen(super.funnelStepsTable);
+  @override
+  String get numberNone => lengthen(super.numberNone);
+  @override
+  String taxKeptBack(String name) => lengthen(super.taxKeptBack(name));
+  @override
+  String get weekNow => lengthen(super.weekNow);
+  @override
+  String get reportsFailed => lengthen(super.reportsFailed);
+  @override
+  String get reportsFailedText => lengthen(super.reportsFailedText);
+  @override
+  String get costDelete => lengthen(super.costDelete);
 }

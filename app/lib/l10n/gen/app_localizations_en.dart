@@ -9660,4 +9660,1061 @@ class StringsEn extends Strings {
 
   @override
   String get greetingEveningPlain => 'Good evening.';
+
+  @override
+  String get analytics => 'Analytics';
+
+  @override
+  String get moreAnalytics => 'What your leads, proposals and invoices came to';
+
+  @override
+  String get changeCost => 'Cost of finding work';
+
+  @override
+  String get tabOverview => 'Overview';
+
+  @override
+  String get tabTime => 'Time';
+
+  @override
+  String get tabAutopilot => 'Done for you';
+
+  @override
+  String get tabWeek => 'Your week';
+
+  @override
+  String get range7 => 'Last 7 days';
+
+  @override
+  String get range30 => 'Last 30 days';
+
+  @override
+  String get range90 => 'Last 90 days';
+
+  @override
+  String get rangeThisMonth => 'This month';
+
+  @override
+  String get rangeLastMonth => 'Last month';
+
+  @override
+  String get rangeQuarter => 'This quarter';
+
+  @override
+  String get rangeYear => 'This year';
+
+  @override
+  String get range12 => 'Last 12 months';
+
+  @override
+  String get rangeAll => 'All time';
+
+  @override
+  String get rangeCustom => 'Choose dates';
+
+  @override
+  String rangeDates(String from, String to) {
+    return '$from to $to';
+  }
+
+  @override
+  String get rangeTitle => 'Period and filters';
+
+  @override
+  String get rangeLabel => 'Period';
+
+  @override
+  String get rangeFrom => 'From';
+
+  @override
+  String get rangeTo => 'To';
+
+  @override
+  String get rangeTooLong => 'Choose a period of 5 years or less.';
+
+  @override
+  String get rangeReset => 'Reset';
+
+  @override
+  String get showResults => 'Show results';
+
+  @override
+  String get compareLabel => 'Compare with';
+
+  @override
+  String get comparePrevious => 'The period before';
+
+  @override
+  String get compareYear => 'The same dates last year';
+
+  @override
+  String get compareNone => 'Nothing';
+
+  @override
+  String comparedWith(String from, String to) {
+    return 'Compared with $from to $to';
+  }
+
+  @override
+  String get notCompared => 'Not compared';
+
+  @override
+  String get allTimeAlone => 'All time is not compared with anything.';
+
+  @override
+  String countedIn(String zone) {
+    return 'Days are counted in $zone time.';
+  }
+
+  @override
+  String get filterSource => 'How it came in';
+
+  @override
+  String get filterOrigin => 'Origin';
+
+  @override
+  String get filterBand => 'Score band';
+
+  @override
+  String get filterSkill => 'Skill';
+
+  @override
+  String get filterClient => 'Client';
+
+  @override
+  String get filterMember => 'Person';
+
+  @override
+  String get filterAll => 'All';
+
+  @override
+  String filterIs(String label, String value) {
+    return '$label: $value';
+  }
+
+  @override
+  String removeFilter(String name) {
+    return 'Remove the filter $name';
+  }
+
+  @override
+  String get sourceEmail => 'Email';
+
+  @override
+  String get sourceForm => 'Web form';
+
+  @override
+  String get sourceImport => 'CSV file';
+
+  @override
+  String get sourceWebhook => 'Webhook';
+
+  @override
+  String get sourceApi => 'API';
+
+  @override
+  String get sourceBoard => 'Job board';
+
+  @override
+  String get originNone => 'Not set';
+
+  @override
+  String get originGeneral => 'General';
+
+  @override
+  String get skillNone => 'No matching skill';
+
+  @override
+  String percentOf(int n) {
+    return '$n%';
+  }
+
+  @override
+  String get underOne => 'under 1%';
+
+  @override
+  String partOf(String part, String whole) {
+    return '$part of $whole';
+  }
+
+  @override
+  String lengthMinutes(int n) {
+    return '$n min';
+  }
+
+  @override
+  String lengthHours(int n) {
+    return '$n h';
+  }
+
+  @override
+  String lengthHoursMinutes(String hours, String minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String lengthDays(String number) {
+    return '$number days';
+  }
+
+  @override
+  String wholeDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rateTooFew(int n) {
+    return 'A rate needs at least 10. So far there are $n.';
+  }
+
+  @override
+  String averageTooFew(int n) {
+    return 'An average needs at least 3. So far there are $n.';
+  }
+
+  @override
+  String get needsTen => 'Needs 10';
+
+  @override
+  String get needsThree => 'Needs 3';
+
+  @override
+  String changeUp(String by) {
+    return 'up $by';
+  }
+
+  @override
+  String changeDown(String by) {
+    return 'down $by';
+  }
+
+  @override
+  String get changeSame => 'no change';
+
+  @override
+  String changePoints(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n points',
+      one: '1 point',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String changeFaster(String by) {
+    return '$by faster';
+  }
+
+  @override
+  String changeSlower(String by) {
+    return '$by slower';
+  }
+
+  @override
+  String changeFromZero(String by) {
+    return '$by, from 0';
+  }
+
+  @override
+  String changeWithShare(String by, String share) {
+    return '$by ($share)';
+  }
+
+  @override
+  String get changeNoData => 'No comparison: too little in the earlier period.';
+
+  @override
+  String get howCounted => 'How this is counted';
+
+  @override
+  String get recordsBehind => 'The records behind it';
+
+  @override
+  String recordsMore(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'And $n more.',
+      one: 'And 1 more.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recordsNone => 'No records in this period.';
+
+  @override
+  String get mLeads => 'Leads captured';
+
+  @override
+  String get mLeadsText =>
+      'Every lead that came in during the period, with those you dismissed or put to sleep.';
+
+  @override
+  String get mContacted => 'Contacted';
+
+  @override
+  String get mContactedText =>
+      'Leads that were moved on from New, or whose client you wrote to.';
+
+  @override
+  String get mProposalStep => 'Proposal sent';
+
+  @override
+  String get mProposalStepText =>
+      'Of these leads, those that reached Proposal sent or a later stage. A won lead counts here too.';
+
+  @override
+  String get mWonStep => 'Won';
+
+  @override
+  String get mWonStepText => 'Of these leads, those that are won now.';
+
+  @override
+  String get mOpen => 'Still open';
+
+  @override
+  String get mOpenText =>
+      'Of these leads, those that are not won, lost or dismissed.';
+
+  @override
+  String get mWon => 'Leads won';
+
+  @override
+  String get mWonText =>
+      'Leads that were marked as won in the period, whenever they came in. The amount is what they were won for.';
+
+  @override
+  String get mLost => 'Leads lost';
+
+  @override
+  String get mLostText => 'Leads that were marked as lost in the period.';
+
+  @override
+  String get mWinRate => 'Win rate';
+
+  @override
+  String get mWinRateText =>
+      'Leads won, divided by leads won and lost in the period. Open and dismissed leads are left out.';
+
+  @override
+  String get mReplyRate => 'Reply rate';
+
+  @override
+  String get mReplyRateText =>
+      'Of the leads you first contacted in the period, those that answered. Leads of the last 7 days are left out, because they may still answer.';
+
+  @override
+  String get mResponse => 'Time to first contact';
+
+  @override
+  String get mResponseText =>
+      'The middle value of the time from a lead coming in to your first contact, in clock time. Imported leads are left out, because the import time is not when the lead arrived.';
+
+  @override
+  String get mWithinHour => 'Answered within 1 hour';
+
+  @override
+  String get mWithinHourText =>
+      'Leads you first contacted at most 1 hour after they came in.';
+
+  @override
+  String get mWithinDay => 'Answered within 24 hours';
+
+  @override
+  String get mWithinDayText =>
+      'Leads you first contacted at most 24 hours after they came in.';
+
+  @override
+  String get mDeal => 'Average deal';
+
+  @override
+  String get mDealText =>
+      'The amounts of the leads won in the period, divided by their number, for each currency. It needs at least 3.';
+
+  @override
+  String get mCostPerWin => 'Cost per win';
+
+  @override
+  String get mCostPerWinText =>
+      'What you entered as spent on finding work in the period, divided by the leads won in it. It does not count your time.';
+
+  @override
+  String get mSpent => 'Spent on finding work';
+
+  @override
+  String get mSpentText => 'The costs you entered for the period.';
+
+  @override
+  String get mSent => 'Proposals sent';
+
+  @override
+  String get mSentText =>
+      'Proposals that went out for the first time in the period. Those you pasted into a marketplace are in the leads report, not here.';
+
+  @override
+  String get mViewed => 'Viewed';
+
+  @override
+  String get mViewedText =>
+      'Of these proposals, those whose link was opened at least once. It may have been opened by someone the client sent it to.';
+
+  @override
+  String get mAccepted => 'Accepted';
+
+  @override
+  String get mAcceptedText => 'Of these proposals, those the client accepted.';
+
+  @override
+  String get mDeclined => 'Declined';
+
+  @override
+  String get mDeclinedText => 'Of these proposals, those the client declined.';
+
+  @override
+  String get mExpired => 'Expired';
+
+  @override
+  String get mExpiredText =>
+      'Of these proposals, those whose date passed without an answer.';
+
+  @override
+  String get mWaiting => 'Waiting for an answer';
+
+  @override
+  String get mWaitingText =>
+      'Of these proposals, those that were sent or viewed and not answered.';
+
+  @override
+  String get mViewRate => 'View rate';
+
+  @override
+  String get mViewRateText =>
+      'Proposals viewed, divided by proposals sent in the period.';
+
+  @override
+  String get mAcceptRate => 'Acceptance rate';
+
+  @override
+  String get mAcceptRateText =>
+      'Proposals accepted, divided by proposals sent in the period.';
+
+  @override
+  String get mToView => 'Time to first view';
+
+  @override
+  String get mToViewText =>
+      'The middle value of the time from sending a proposal to its first opening.';
+
+  @override
+  String get mToAccept => 'Time to a yes';
+
+  @override
+  String get mToAcceptText =>
+      'The middle value of the time from sending a proposal to its acceptance.';
+
+  @override
+  String get mInvoiced => 'Invoiced';
+
+  @override
+  String get mInvoicedText =>
+      'The totals of the invoices dated in the period, with tax. Drafts and voided invoices are left out.';
+
+  @override
+  String get mPaid => 'Paid';
+
+  @override
+  String get mPaidText =>
+      'Payments received in the period, less refunds. Amounts you wrote off are left out.';
+
+  @override
+  String get mOutstanding => 'Outstanding now';
+
+  @override
+  String get mOutstandingText =>
+      'What is still to be paid on all sent invoices today, whatever the period.';
+
+  @override
+  String get mOverdue => 'Overdue';
+
+  @override
+  String get mOverdueText =>
+      'What is still to be paid on invoices whose due date has passed.';
+
+  @override
+  String get mNotDue => 'Not due yet';
+
+  @override
+  String get mNotDueText =>
+      'What is still to be paid on invoices whose due date has not passed.';
+
+  @override
+  String get mDaysToPay => 'Average days to payment';
+
+  @override
+  String get mDaysToPayText =>
+      'Days from the date of an invoice to the payment that settled it, on average, for the invoices settled in the period.';
+
+  @override
+  String get mPaidLate => 'Paid late';
+
+  @override
+  String get mPaidLateText =>
+      'Of the invoices settled in the period, those paid after their due date.';
+
+  @override
+  String get mUnpaid => 'Still unpaid';
+
+  @override
+  String get mUnpaidText =>
+      'What is still to be paid today on the invoices of that month.';
+
+  @override
+  String get mHours => 'Hours tracked';
+
+  @override
+  String get mHoursText =>
+      'The time entries of the period. A clock that runs counts up to now.';
+
+  @override
+  String get mBillable => 'Billable';
+
+  @override
+  String get mBillableText =>
+      'The time entries of the period that are marked as billable.';
+
+  @override
+  String get mNotBillable => 'Not billable';
+
+  @override
+  String get mNotBillableText =>
+      'The time entries of the period that are not marked as billable.';
+
+  @override
+  String get mHourly => 'Earned per hour';
+
+  @override
+  String get mHourlyText =>
+      'What was invoiced for a project before tax, divided by all hours tracked on it, billable or not. It uses the whole life of the project, so that work and billing line up.';
+
+  @override
+  String get mExpected => 'Expected';
+
+  @override
+  String get mExpectedText =>
+      'Unpaid invoices, recurring invoices and milestones with a date up to the end of the time you chose. It is a sum of your own records, not a promise that a client pays on time.';
+
+  @override
+  String get mDone => 'Done for you';
+
+  @override
+  String get mDoneText =>
+      'What the app did by itself in the period. Each is listed under Automations, Activity.';
+
+  @override
+  String get mUndone => 'Undone';
+
+  @override
+  String get mUndoneText =>
+      'Automatic actions that a person took back in the period. They still count where they were done.';
+
+  @override
+  String get mPrepared => 'Prepared';
+
+  @override
+  String get mPreparedText =>
+      'Items the app prepared by itself and put up for your yes.';
+
+  @override
+  String get mApproved => 'Approved';
+
+  @override
+  String get mApprovedText =>
+      'Prepared items that somebody approved in the period.';
+
+  @override
+  String get mSkipped => 'Skipped';
+
+  @override
+  String get mSkippedText =>
+      'Prepared items that somebody skipped in the period.';
+
+  @override
+  String get mGone => 'No longer needed';
+
+  @override
+  String get mGoneText =>
+      'Prepared items that ended by themselves, because their reason or their time was over.';
+
+  @override
+  String get mWait => 'Typical wait for a yes';
+
+  @override
+  String get mWaitText =>
+      'The middle value of the time an item waited until somebody approved or skipped it.';
+
+  @override
+  String get bestSource => 'Best lead source';
+
+  @override
+  String get bestSourceText =>
+      'The group with the highest win rate among those with at least 10 won and lost leads in the period.';
+
+  @override
+  String bestOrigin(String name, String rate, String part, String whole) {
+    return 'By origin: $name, $rate ($part of $whole won)';
+  }
+
+  @override
+  String bestWay(String name, String rate, String part, String whole) {
+    return 'By how it came in: $name, $rate ($part of $whole won)';
+  }
+
+  @override
+  String bestTooFew(String name, int n) {
+    return 'A source needs at least 10 won or lost leads to be named. The closest is $name, with $n.';
+  }
+
+  @override
+  String get bestNothing =>
+      'A source needs at least 10 won or lost leads to be named.';
+
+  @override
+  String get bestNoWin => 'No source has a win in this period.';
+
+  @override
+  String expectedDays(int n) {
+    return 'Expected in the next $n days';
+  }
+
+  @override
+  String nothingExpected(int n) {
+    return 'Nothing expected in the next $n days.';
+  }
+
+  @override
+  String get nothingExpectedText =>
+      'Send an invoice, give a milestone a date or start a recurring invoice, and it shows here.';
+
+  @override
+  String get seeForecast => 'See the forecast';
+
+  @override
+  String get seeDone => 'See what was done';
+
+  @override
+  String get seeLeads => 'See the leads report';
+
+  @override
+  String doneInPeriod(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Tapish did $n things by itself in this period.',
+      one: 'Tapish did 1 thing by itself in this period.',
+      zero: 'Tapish did nothing by itself in this period.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String waitingForYou(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n items wait for your yes.',
+      one: '1 item waits for your yes.',
+      zero: 'Nothing waits for your yes.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String oldestWaits(String time) {
+    return 'The oldest has waited $time.';
+  }
+
+  @override
+  String get funnelTitle => 'What became of the leads of this period';
+
+  @override
+  String funnelMoved(String part, String whole, String rate) {
+    return '$part of $whole moved on ($rate)';
+  }
+
+  @override
+  String funnelFew(String part, String whole) {
+    return '$part of $whole moved on';
+  }
+
+  @override
+  String funnelOpen(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other:
+          '$n of these leads are still open, so these numbers can still rise.',
+      one: '1 of these leads is still open, so these numbers can still rise.',
+      zero: 'None of these leads is still open.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get scoreTitle => 'Is the score helping?';
+
+  @override
+  String get scoreHelps => 'Higher scores won more often in this period.';
+
+  @override
+  String get scoreDoesNot =>
+      'Higher scores did not win more often in this period. You may want to change your scoring rules.';
+
+  @override
+  String get scoreFew =>
+      'Two bands need at least 10 won or lost leads each before this can be told.';
+
+  @override
+  String get scoreThen => 'When I decided';
+
+  @override
+  String get scoreNow => 'With the rules of today';
+
+  @override
+  String get openRules => 'Open scoring rules';
+
+  @override
+  String get groupTitle => 'Results by group';
+
+  @override
+  String get groupSource => 'How it came in';
+
+  @override
+  String get groupOrigin => 'Origin';
+
+  @override
+  String get groupSkill => 'Skill';
+
+  @override
+  String get groupBand => 'Score band';
+
+  @override
+  String get groupSkillNote =>
+      'A lead can count under more than one skill, so the rows can add up to more than all leads.';
+
+  @override
+  String get colWon => 'Won';
+
+  @override
+  String get colLost => 'Lost';
+
+  @override
+  String get colCaptured => 'Captured';
+
+  @override
+  String get colHours => 'Hours in the period';
+
+  @override
+  String get colAllHours => 'Hours in total';
+
+  @override
+  String get colInvoicedAll => 'Invoiced before tax';
+
+  @override
+  String get colMonth => 'Month';
+
+  @override
+  String colOther(int n) {
+    return 'Other ($n)';
+  }
+
+  @override
+  String get colWeek => 'Dates';
+
+  @override
+  String get colAgreed => 'Agreed';
+
+  @override
+  String get colInvoices => 'Invoices';
+
+  @override
+  String get costNoWin => 'No win yet';
+
+  @override
+  String get costNothing => 'Nothing entered';
+
+  @override
+  String get costTitle => 'Costs of finding work';
+
+  @override
+  String get costEmpty =>
+      'Add what you spend to find work, such as bidding credits, job board fees or ads, to see what a win costs.';
+
+  @override
+  String get costMixed =>
+      'Your costs are in more than one currency, so there is no single cost per win.';
+
+  @override
+  String costFewWins(int n) {
+    return 'An average needs at least 3 wins. So far there are $n.';
+  }
+
+  @override
+  String get costNote => 'Only the money you entered counts, not your time.';
+
+  @override
+  String get costEdit => 'Add or change costs';
+
+  @override
+  String get costAdd => 'Add a cost';
+
+  @override
+  String get costChange => 'Change this cost';
+
+  @override
+  String get costAmount => 'Amount';
+
+  @override
+  String get costDay => 'Date';
+
+  @override
+  String get costNoteLabel => 'Note';
+
+  @override
+  String get costHint => 'For example: bidding credits, December';
+
+  @override
+  String get costFuture => 'Choose today or an earlier date.';
+
+  @override
+  String get costRemoved => 'Cost removed';
+
+  @override
+  String costOf(String origin, String day) {
+    return '$origin · $day';
+  }
+
+  @override
+  String get moneyEmpty =>
+      'Your billing numbers show here once you send an invoice.';
+
+  @override
+  String get moneyEmptyOne => 'No invoices yet.';
+
+  @override
+  String get overdueByAge => 'Overdue by age';
+
+  @override
+  String get late7 => '1 to 7 days';
+
+  @override
+  String get late30 => '8 to 30 days';
+
+  @override
+  String get late60 => '31 to 60 days';
+
+  @override
+  String get lateMore => 'More than 60 days';
+
+  @override
+  String get byMonth => 'By month';
+
+  @override
+  String get byClient => 'By client';
+
+  @override
+  String get byProject => 'By project';
+
+  @override
+  String get byWeek => 'By week';
+
+  @override
+  String get taxTitle => 'Tax on invoices';
+
+  @override
+  String get taxText =>
+      'The tax lines of your invoices, added up. Tapish does not work out which tax applies or what you owe.';
+
+  @override
+  String taxLine(String label, String rate) {
+    return '$label $rate';
+  }
+
+  @override
+  String get timeEmpty =>
+      'Track time on a project to see what you really earn per hour.';
+
+  @override
+  String get openTime => 'Open Time';
+
+  @override
+  String get rateNoInvoice => 'No invoice yet';
+
+  @override
+  String get rateNoHours => 'Needs 1 hour';
+
+  @override
+  String get rateMixed => 'More than one currency';
+
+  @override
+  String get next30 => 'Next 30 days';
+
+  @override
+  String get next60 => 'Next 60 days';
+
+  @override
+  String get next90 => 'Next 90 days';
+
+  @override
+  String get invoicedOpen => 'Invoiced, not yet paid';
+
+  @override
+  String get lateNow => 'Overdue now';
+
+  @override
+  String get dueInside => 'Due in this time';
+
+  @override
+  String get dueLater => 'Due later, not counted';
+
+  @override
+  String get agreedOpen => 'Agreed, not yet invoiced';
+
+  @override
+  String get recurringRow => 'Recurring invoices';
+
+  @override
+  String get milestonesRow => 'Milestones';
+
+  @override
+  String get milestonesNoDate => 'Milestones without a date, not counted';
+
+  @override
+  String get estimateNote =>
+      'This is an estimate from your own records: unpaid invoices, recurring invoices and milestones. It is not a promise that a client pays on time. Open leads are never part of it.';
+
+  @override
+  String get openPipelineForecast => 'Open the pipeline forecast';
+
+  @override
+  String get dgSorted => 'Sorted: leads moved, tagged or dismissed';
+
+  @override
+  String get dgPrepared => 'Prepared: tasks, documents and questions';
+
+  @override
+  String get dgSent => 'Sent: emails and documents';
+
+  @override
+  String get dgFollowUps => 'Follow-ups started, stopped and finished';
+
+  @override
+  String get dgTold => 'Told you about something';
+
+  @override
+  String get dgFailed => 'Could not be done';
+
+  @override
+  String get sentByTitle => 'What was sent, by automation';
+
+  @override
+  String get approvalsTitle => 'What waited for your yes';
+
+  @override
+  String get noTimeSaved =>
+      'This report counts what happened. It does not estimate time saved, because Tapish cannot know how long a task would have taken you.';
+
+  @override
+  String get openActivity => 'Open the activity';
+
+  @override
+  String get teamEmpty => 'Invite your team to compare numbers.';
+
+  @override
+  String get teamOwnOnly =>
+      'You see your own numbers. The owner and admins see everybody.';
+
+  @override
+  String get teamGone => 'Someone who left';
+
+  @override
+  String get teamPlanLine => 'Reports by person are part of the Team plan.';
+
+  @override
+  String weekOf(String from, String to) {
+    return 'Week of $from to $to';
+  }
+
+  @override
+  String get weekLabel => 'Week';
+
+  @override
+  String get weekQuiet => 'A quiet week. Nothing new and nothing waiting.';
+
+  @override
+  String get weekEarlier => 'This week has not ended yet.';
+
+  @override
+  String get exportTitle => 'Export to a CSV file';
+
+  @override
+  String get exportWhat => 'What to export';
+
+  @override
+  String get exportRecords => 'One row for each record';
+
+  @override
+  String exportRows(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n rows',
+      one: '1 row',
+      zero: 'No rows',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get exportDone => 'The file is ready';
+
+  @override
+  String get funnelStepsTable => 'Steps from lead to win';
+
+  @override
+  String get numberNone => 'None';
+
+  @override
+  String taxKeptBack(String name) {
+    return '$name, withheld';
+  }
+
+  @override
+  String get weekNow => 'As it is now';
+
+  @override
+  String get reportsFailed => 'The reports could not be loaded';
+
+  @override
+  String get reportsFailedText => 'Your records are safe. Try again.';
+
+  @override
+  String get costDelete => 'Delete';
+
+  @override
+  String get colWhat => 'What';
+
+  @override
+  String get colTimes => 'Times';
+
+  @override
+  String get filterMore => 'Add another';
 }

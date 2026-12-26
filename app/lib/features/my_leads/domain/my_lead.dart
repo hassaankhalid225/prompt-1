@@ -49,6 +49,44 @@ class MyLead {
   /// When it came into its stage.
   DateTime get stageAt => _time('stage_at') ?? addedAt;
   DateTime? get closedAt => _time('closed_at');
+
+  /// When it first left New for the client. The server keeps this; a change it
+  /// has not seen yet says it by its stage.
+  DateTime? get contactedAt => isNew
+      ? null
+      : _time('contacted_at') ??
+            switch (stage) {
+              LeadStage.contacted ||
+              LeadStage.proposalSent ||
+              LeadStage.negotiating ||
+              LeadStage.won => stageAt,
+              _ => null,
+            };
+
+  /// When the client first answered.
+  DateTime? get repliedAt => isNew
+      ? null
+      : _time('replied_at') ??
+            (stage == LeadStage.negotiating || stage == LeadStage.won
+                ? stageAt
+                : null);
+
+  /// The furthest stage it ever reached.
+  LeadStage get furthest {
+    if (isNew) return stage;
+    const order = [
+      LeadStage.fresh, LeadStage.contacted, LeadStage.proposalSent, //
+      LeadStage.negotiating, LeadStage.won,
+    ];
+    final kept = order.indexWhere((s) => s.name == _fields['furthest']);
+    final now = stage == LeadStage.lost ? 1 : order.indexOf(stage);
+    final far = kept > now ? kept : now;
+    return order[far < 0 ? 0 : far];
+  }
+
+  /// The score it had when the person decided about it. Null while it is new.
+  int? get decidedScore =>
+      isNew ? null : (_fields['decided_score'] as num?)?.toInt() ?? notedScore;
   DateTime? get snoozedUntil => _time('snoozed_until');
   String? get clientId => _text('client_id');
 

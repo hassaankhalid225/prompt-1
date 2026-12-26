@@ -11,6 +11,7 @@ import 'package:tapish/core/design/components/surfaces.dart';
 import 'package:tapish/core/design/components/text.dart';
 import 'package:tapish/core/design/components/word_list.dart';
 import 'package:tapish/core/design/theme.dart';
+import 'package:tapish/core/format/formats.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
 
 const Map<String, PressState> _states = {
@@ -175,6 +176,10 @@ class GallerySections extends StatelessWidget {
               value: 1,
               onChanged: enabled ? (_) {} : null,
             ),
+        ]),
+        GallerySection('Meter', [
+          for (final share in [0.0, 0.6, 1.4])
+            TapishMeter(s.leads, Formats.of(context).integer(12), share),
         ]),
         GallerySection('Chip', [
           for (final MapEntry(:key, :value) in _states.entries)

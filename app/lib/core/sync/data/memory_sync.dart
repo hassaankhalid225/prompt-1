@@ -140,10 +140,63 @@ class MemoryBackend {
       },
       'sync_id': clock++,
     };
+    _keepFacts(table, held, tables[table]![id]!);
     for (final watch in serverWatchers) {
       watch(table, held, tables[table]![id]!);
     }
     _signs.add(workspaceId);
+  }
+
+  /// What the reports need to know of a lead, as the database keeps it:
+  /// "keep_facts" and "keep_reply" there.
+  void _keepFacts(
+    SyncTable table,
+    Map<String, Object?>? before,
+    Map<String, Object?> record,
+  ) {
+    if (table == SyncTable.messages) {
+      final lead = tables[SyncTable.leads]![record['lead_id']];
+      final at = record['happened_at'] as String?;
+      final held = lead?['replied_at'] as String?;
+      if (lead != null &&
+          at != null &&
+          const {'in', 'loggedIn'}.contains(record['direction']) &&
+          record['automatic_reply'] != true &&
+          record['junk'] != true &&
+          lead['stage'] != 'fresh' &&
+          (held == null || held.compareTo(at) > 0)) {
+        lead['replied_at'] = at;
+      }
+      return;
+    }
+    // A record that comes with its facts keeps them.
+    if (table != SyncTable.leads ||
+        (before == null && record['furthest'] != null) ||
+        (before != null && before['stage'] == record['stage'])) {
+      return;
+    }
+    final stage = record['stage'] as String? ?? 'fresh';
+    if (stage == 'fresh') {
+      record.addAll({
+        'contacted_at': null,
+        'replied_at': null,
+        'furthest': 'fresh',
+        'decided_score': null,
+      });
+      return;
+    }
+    const ranks = {
+      'contacted': 1, 'lost': 1, 'proposalSent': 2, 'negotiating': 3, //
+      'won': 4,
+    };
+    int rank(Object? of) => ranks[of] ?? 0;
+    final at = record['stage_at'] ?? DateTime.now().toUtc().toIso8601String();
+    record['decided_score'] ??= record['score'];
+    if (stage != 'lost' && rank(stage) > rank(record['furthest'])) {
+      record['furthest'] = stage;
+    }
+    if (stage != 'lost' && rank(stage) >= 1) record['contacted_at'] ??= at;
+    if (rank(stage) >= 3) record['replied_at'] ??= at;
   }
 
   /// The next number for a version of this draft.
@@ -309,6 +362,7 @@ class MemoryServer implements SyncServer {
       return refuse(RefusalReason.valueNotAllowed);
     }
     table[change.recordId] = record;
+    backend._keepFacts(change.table, present, record);
     if (isDraft) {
       if (conflicts.contains('paragraphs') &&
           (present!['paragraphs'] as List? ?? const []).isNotEmpty) {
@@ -330,7 +384,7 @@ class MemoryServer implements SyncServer {
       SyncTable.suppressions, SyncTable.sequences, SyncTable.automations, //
       SyncTable.approvals, SyncTable.notices, SyncTable.busyTimes, //
       SyncTable.payments, SyncTable.timeEntries, SyncTable.papers, //
-      SyncTable.projects, SyncTable.schedules, //
+      SyncTable.projects, SyncTable.schedules, SyncTable.costs, //
     }.contains(change.table)) {
       _noteConflicts(change, present, record, conflicts);
     }

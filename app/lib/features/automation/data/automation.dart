@@ -33,7 +33,7 @@ final StreamProvider<List<Automation>> automationsProvider = _all(
   SyncTable.automations,
   Automation.of,
 );
-final StreamProvider<List<Approval>> _approvalsProvider = _all(
+final StreamProvider<List<Approval>> allApprovalsProvider = _all(
   SyncTable.approvals,
   Approval.of,
 );
@@ -51,7 +51,7 @@ final Provider<List<Approval>> questionsProvider =
     Provider.autoDispose<List<Approval>>(
       (ref) => [
         for (final a
-            in ref.watch(_approvalsProvider).value ?? const <Approval>[])
+            in ref.watch(allApprovalsProvider).value ?? const <Approval>[])
           if (a.waits) a,
       ],
     );

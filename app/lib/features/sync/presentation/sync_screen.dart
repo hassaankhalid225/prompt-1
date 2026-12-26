@@ -170,6 +170,7 @@ String changeWords(Strings s, WaitingChange change) {
     SyncTable.schedules => s.changeSchedule(title),
     SyncTable.payments => s.changePayment,
     SyncTable.timeEntries => s.changeTime,
+    SyncTable.costs => s.changeCost,
     SyncTable.drafts || SyncTable.draftVersions => s.changeDraft(title),
     SyncTable.templates when isNew => s.changeNewText(title),
     SyncTable.templates when deletes => s.changeTextDeleted(title),

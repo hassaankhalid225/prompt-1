@@ -99,9 +99,9 @@ void main() {
     await tester.tap(find.text('Clear search and filter'));
     await tester.pumpAndSettle();
     expect(find.byType(LeadRow), findsNWidgets(8));
-    await tester.tap(find.text('Closed 6'));
+    await tester.tap(find.text('Closed 18'));
     await tester.pumpAndSettle();
-    expect(find.byType(LeadRow), findsNWidgets(6));
+    expect(find.byType(LeadRow), findsNWidgets(18));
     await tester.tap(find.text('Snoozed 0'));
     await tester.pumpAndSettle();
     expect(find.text(StringsEn().noSnoozed), findsOne);
@@ -181,7 +181,10 @@ void main() {
     '/today', '/today/tasks', '/leads', '/leads/lead-8', '/leads/lead-2', //
     '/leads/lead-9', '/pipeline', '/pipeline/forecast', '/clients',
     '/clients/client-1', '/clients/new', '/clients/client-1/edit',
-    '/settings/pipeline', '/nope',
+    '/settings/pipeline', '/nope', '/analytics',
+    '/analytics/leads', '/analytics/proposals', '/analytics/money',
+    '/analytics/forecast', '/analytics/time', '/analytics/done',
+    '/analytics/week', '/analytics/costs',
   ]) {
     testWidgets('$path fits every width and text size', (tester) async {
       for (final width in [320.0, 600.0, 840.0, 1200.0, 1600.0]) {
@@ -214,7 +217,7 @@ void main() {
       for (final c in all(app.read(clientsProvider).value)) c.id,
     };
     final ids = {for (final lead in leads) lead.id};
-    expect(leads, hasLength(14));
+    expect(leads, hasLength(26));
     expect(clients, hasLength(4));
     for (final lead in leads) {
       expect([null, ...clients], contains(lead.clientId), reason: lead.id);

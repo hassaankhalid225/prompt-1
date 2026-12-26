@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tapish/core/design/components/unsaved.dart';
 import 'package:tapish/core/design/theme.dart';
+import 'package:tapish/features/analytics/domain/view.dart';
+import 'package:tapish/features/analytics/presentation/analytics_screen.dart';
 import 'package:tapish/features/auth/domain/auth_rules.dart';
 import 'package:tapish/features/auth/presentation/auth_controller.dart';
 import 'package:tapish/features/auth/presentation/code_screen.dart';
@@ -172,6 +174,8 @@ abstract final class Routes {
   static const bookingHours = '/settings/booking/hours';
   static const newMeetingType = '/settings/booking/types/new';
   static String meetingType(String id) => '/settings/booking/types/$id';
+  static const analytics = '/analytics';
+  static const analyticsCosts = '/analytics/costs';
   static const automations = '/automations';
   static const newAutomation = '/automations/new';
   static const activity = '/automations/activity';
@@ -572,6 +576,27 @@ final routerProvider = Provider<GoRouter>((ref) {
               _plain(
                 Routes.booking(':id'),
                 (state) => BookingDetails(id: state.pathParameters['id']!),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              _plain(
+                Routes.analytics,
+                (state) => AnalyticsScreen(ReportView.of(null, state.uri)),
+              ),
+              _plain(
+                Routes.analyticsCosts,
+                (state) => const AnalyticsScreen(
+                  ReportView(report: Report.leads),
+                  showCosts: true,
+                ),
+              ),
+              _plain(
+                '${Routes.analytics}/:report',
+                (state) => AnalyticsScreen(
+                  ReportView.of(state.pathParameters['report'], state.uri),
+                ),
               ),
             ],
           ),

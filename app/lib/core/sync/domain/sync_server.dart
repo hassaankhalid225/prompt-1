@@ -51,7 +51,10 @@ enum SyncTable {
   /// The history of the papers. Only the server writes it.
   paperEvents('paper_events'),
   payments('payments'),
-  timeEntries('time_entries');
+  timeEntries('time_entries'),
+
+  /// What was spent to find work.
+  costs('costs');
 
   const SyncTable(this.onServer);
 

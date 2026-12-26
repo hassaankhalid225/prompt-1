@@ -87,6 +87,7 @@ class Paper {
   String? get toEmail => fields['to_email'] as String?;
   String get toName => fields['to_name'] as String? ?? '';
   DateTime? get sentAt => _time(fields['sent_at']);
+  DateTime? get firstSentAt => _time(fields['first_sent_at']);
   DateTime? get viewedAt => _time(fields['viewed_at']);
   DateTime? get answeredAt => _time(fields['answered_at']);
   int get views => (fields['views'] as num?)?.toInt() ?? 0;

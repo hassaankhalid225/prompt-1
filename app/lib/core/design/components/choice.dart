@@ -99,12 +99,13 @@ class ChoiceField<T extends Object> extends StatelessWidget {
     super.key,
     this.searchLabel,
     this.nothing,
+    this.unset,
     this.help,
   });
 
   final String label;
 
-  /// Null shows "Not set".
+  /// Null shows [unset], or "Not set".
   final T? value;
   final Map<T, String> options;
 
@@ -112,12 +113,13 @@ class ChoiceField<T extends Object> extends StatelessWidget {
   final ValueChanged<T>? onPicked;
   final String? searchLabel;
   final String? nothing;
+  final String? unset;
   final String? help;
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final shown = options[value] ?? Strings.of(context).notSet;
+    final shown = options[value] ?? unset ?? Strings.of(context).notSet;
     final picked = onPicked;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

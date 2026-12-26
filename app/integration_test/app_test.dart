@@ -19,7 +19,7 @@ void main() {
     await app.main();
     await waitFor(find.text('Try with sample data'));
     await tester.tap(find.text('Try with sample data'));
-    await waitFor(find.text('4 things need you today.'));
+    await waitFor(find.textContaining('things need you today'));
 
     await tester.tap(find.text('Leads').hitTestable());
     await waitFor(find.byType(LeadRow));

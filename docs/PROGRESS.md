@@ -110,7 +110,11 @@ by hand, not by CI.
      people in two browsers on the local Supabase (`supabase/e2e/team.js`): invited, joined from
      the link in the letter, a lead handed over, the notification, removed, own workspace after
      that. The invitation letter was read from the database, not from a real mailbox.
-   - Next: 6c analytics, 6d assistant, 6e admin.
+   - 6c, analytics: done (migration 16, `lib/features/analytics`, decisions 184 to 189). Nine
+     reports, period and filters in the address, "what this number means" with its records, costs
+     of finding work, CSV files. The sample data has 12 more closed leads and more hours, so that
+     rates show. Not looked at in a browser with a server and real records of many months.
+   - Next: 6d assistant, 6e admin.
 
 2. Phase 2, for reference:
    - Migration 1: accounts, workspaces, roles, trial, onboarding, goals, profile, history.

@@ -109,6 +109,7 @@ class _TapishShellState extends ConsumerState<TapishShell> {
           _Where.sidebar,
         ),
         (s.calendar, TapishIcons.calendar, Routes.calendar, _Where.sidebar),
+        (s.analytics, TapishIcons.analytics, Routes.analytics, _Where.sidebar),
         (
           s.automations,
           TapishIcons.automations,

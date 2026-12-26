@@ -106,7 +106,17 @@ class Approval {
   String? get subjectId => fields['subject_id'] as String?;
   String get title => fields['title'] as String? ?? '';
   String get madeBy => fields['made_by'] as String? ?? '';
-  bool get waits => fields['state'] == 'waiting';
+  String get state => fields['state'] as String? ?? 'waiting';
+  bool get waits => state == 'waiting';
+  DateTime get askedAt => DateTime.parse('${fields['created_at']}');
+
+  /// When somebody decided, or when it ended by itself.
+  DateTime? get answeredAt => waits
+      ? null
+      : switch (fields['updated_at']) {
+          final String at => DateTime.parse(at),
+          _ => null,
+        };
 }
 
 /// One thing the app did by itself.
@@ -127,6 +137,10 @@ class Done {
   String? get clientId => fields['client_id'] as String?;
   bool get canUndo => fields['undo'] != null && !undone;
   bool get undone => fields['undone_at'] != null;
+  DateTime? get undoneAt => switch (fields['undone_at']) {
+    final String at => DateTime.parse(at),
+    _ => null,
+  };
   DateTime get at => DateTime.parse('${fields['created_at']}').toLocal();
 }
 
