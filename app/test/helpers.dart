@@ -107,6 +107,7 @@ Future<ProviderContainer> openApp(
   Future<String?> Function()? version,
   Future<void> Function(String name, Uint8List bytes, String type)? saveFile,
   Future<bool> Function(Uri address)? openLink,
+  Uri? legalSite,
 }) async {
   // Each opening of the app has its own database.
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
@@ -126,6 +127,7 @@ Future<ProviderContainer> openApp(
     overrides: [
       demoSwitchProvider.overrideWithValue(TestDemoSwitch()),
       onWebProvider.overrideWithValue(onWeb),
+      legalSiteProvider.overrideWithValue(legalSite),
       if (demo == null) preferencesProvider.overrideWithValue(preferences),
       ...?demo?.overrides(preferences, assistant: assistant, ai: ai),
       if (demo == null) ...[

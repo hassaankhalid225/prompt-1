@@ -23891,6 +23891,24 @@ abstract class Strings {
   /// In en, this message translates to:
   /// **'The file could not be opened. Choose it again.'**
   String get sheetUnread;
+
+  /// Link to the terms of service on the website.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of service'**
+  String get legalTerms;
+
+  /// Link to the privacy policy on the website.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get legalPrivacy;
+
+  /// Note under the button that creates an account.
+  ///
+  /// In en, this message translates to:
+  /// **'By creating an account you agree to the terms of service. The privacy policy says what happens with your data.'**
+  String get legalAgree;
 }
 
 class _StringsDelegate extends LocalizationsDelegate<Strings> {

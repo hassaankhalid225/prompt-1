@@ -11,6 +11,7 @@ import 'package:tapish/features/auth/presentation/auth_controller.dart';
 import 'package:tapish/features/auth/presentation/auth_parts.dart';
 import 'package:tapish/features/auth/presentation/elsewhere.dart';
 import 'package:tapish/features/support/data/my_support.dart';
+import 'package:tapish/features/support/presentation/legal_links.dart';
 import 'package:tapish/features/sync/data/device_holder.dart';
 import 'package:tapish/features/sync/presentation/left_behind.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
@@ -231,6 +232,11 @@ class _EmailScreenState extends ConsumerState<EmailScreen> {
           busy: _busy,
           onPressed: submit,
         ),
+        if (_creating)
+          Padding(
+            padding: const EdgeInsets.only(top: TapishSpace.s4),
+            child: LegalLinks(note: s.legalAgree),
+          ),
         AuthLinks(switch (widget.task) {
           EmailTask.createAccount => {
             s.emailLinkInstead: () => _sendCode(password: false),

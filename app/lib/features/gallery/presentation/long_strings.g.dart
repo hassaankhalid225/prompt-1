@@ -8146,4 +8146,10 @@ class LongStrings extends StringsEn {
   String get unprovenSender => lengthen(super.unprovenSender);
   @override
   String get sheetUnread => lengthen(super.sheetUnread);
+  @override
+  String get legalTerms => lengthen(super.legalTerms);
+  @override
+  String get legalPrivacy => lengthen(super.legalPrivacy);
+  @override
+  String get legalAgree => lengthen(super.legalAgree);
 }

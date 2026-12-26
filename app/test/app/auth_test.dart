@@ -41,6 +41,31 @@ void main() {
   late SampleAuth auth;
   setUp(() => auth = SampleAuth());
 
+  testWidgets('the terms are named only when they are in force', (
+    tester,
+  ) async {
+    await openApp(tester, '/create-account', auth: auth);
+    expect(button('Terms of service'), findsNothing);
+    final opened = <String>[];
+    await openApp(
+      tester,
+      '/create-account',
+      auth: auth,
+      legalSite: Uri.parse('https://site.example'),
+      openLink: (address) async {
+        opened.add('$address');
+        return true;
+      },
+    );
+    expect(find.textContaining('you agree to the terms'), findsOne);
+    await press(tester, 'Terms of service');
+    await press(tester, 'Privacy policy');
+    expect(opened, [
+      'https://site.example/terms',
+      'https://site.example/privacy',
+    ]);
+  });
+
   testWidgets('a new person makes an account, signs out and in again', (
     tester,
   ) async {

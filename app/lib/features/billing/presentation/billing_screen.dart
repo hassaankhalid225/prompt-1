@@ -18,6 +18,7 @@ import 'package:tapish/features/billing/presentation/cancel_plan.dart';
 import 'package:tapish/features/settings/presentation/settings_page.dart';
 import 'package:tapish/features/support/data/my_support.dart';
 import 'package:tapish/features/support/domain/support.dart';
+import 'package:tapish/features/support/presentation/legal_links.dart';
 import 'package:tapish/features/workspace/presentation/workspace_controller.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
 
@@ -282,6 +283,7 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
                 onPressed: () => cancelPlan(context, ref, b),
               ),
             if (!b.manages) quiet(s.planOnlyManagers),
+            const LegalLinks(),
           ],
         ),
         SettingsSection(

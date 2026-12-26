@@ -7933,5 +7933,11 @@
   "unprovenSender": "Sender not confirmed",
   "@unprovenSender": {"description": "Tag on a received email whose sender address could not be checked"},
   "sheetUnread": "The file could not be opened. Choose it again.",
-  "@sheetUnread": {"description": "Problem while choosing a spreadsheet to import."}
+  "@sheetUnread": {"description": "Problem while choosing a spreadsheet to import."},
+  "legalTerms": "Terms of service",
+  "@legalTerms": {"description": "Link to the terms of service on the website."},
+  "legalPrivacy": "Privacy policy",
+  "@legalPrivacy": {"description": "Link to the privacy policy on the website."},
+  "legalAgree": "By creating an account you agree to the terms of service. The privacy policy says what happens with your data.",
+  "@legalAgree": {"description": "Note under the button that creates an account."}
 }

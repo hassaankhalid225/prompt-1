@@ -14,6 +14,7 @@ import 'package:tapish/features/settings/presentation/settings_page.dart';
 import 'package:tapish/features/support/data/my_support.dart';
 import 'package:tapish/features/support/domain/article.dart';
 import 'package:tapish/features/support/domain/articles.g.dart';
+import 'package:tapish/features/support/presentation/legal_links.dart';
 import 'package:tapish/features/workspace/presentation/workspace_controller.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
 
@@ -120,6 +121,7 @@ class _HelpScreenState extends ConsumerState<HelpScreen> {
               ),
             ],
           ),
+          const LegalLinks(),
           Text(
             s.versionLine(appVersion),
             style: TapishType.caption.copyWith(color: c.ink2),

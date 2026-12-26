@@ -14655,4 +14655,14 @@ class StringsEn extends Strings {
 
   @override
   String get sheetUnread => 'The file could not be opened. Choose it again.';
+
+  @override
+  String get legalTerms => 'Terms of service';
+
+  @override
+  String get legalPrivacy => 'Privacy policy';
+
+  @override
+  String get legalAgree =>
+      'By creating an account you agree to the terms of service. The privacy policy says what happens with your data.';
 }

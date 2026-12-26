@@ -126,6 +126,9 @@ footer p { margin: 0; font-size: .9375rem; color: var(--ink2); }
 .articles a:hover { text-decoration: underline; }
 .back a { display: inline-block; padding: .5rem 0; }
 .note { border-left: 4px solid var(--hot); padding: .25rem 0 .25rem .875rem; }
+code { font: .9em/1.5 ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+pre { max-width: 100%; overflow-x: auto; margin: 0 0 1rem; padding: .875rem 1rem; background: var(--bg2); border-radius: 8px; }
+pre code { overflow-wrap: normal; }
 .wide { overflow-x: auto; margin: 0 0 1rem; }
 table { border-collapse: collapse; min-width: 36rem; font-size: .9375rem; }
 th, td { text-align: left; vertical-align: top; padding: .5rem 1rem .5rem 0; border-bottom: 1px solid var(--rule); }
