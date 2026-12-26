@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:tapish/core/design/components/controls.dart';
 import 'package:tapish/core/design/theme.dart';
-import 'package:tapish/features/demo/presentation/demo_chip.dart';
 import 'package:tapish/features/shell/presentation/shell.dart';
+import 'package:tapish/features/sync/presentation/sync_mark.dart';
 
 /// The title of a screen. Under 1200 it also carries the shell's controls,
 /// which move to the sidebar on wider windows.
@@ -11,7 +11,7 @@ class ScreenHeader extends StatelessWidget {
     required this.title,
     super.key,
     this.subtitle,
-    this.mark = const DemoChip(),
+    this.mark = const SyncMark(),
     this.backLabel,
     this.onBack,
   });
@@ -19,7 +19,7 @@ class ScreenHeader extends StatelessWidget {
   final String title;
   final String? subtitle;
 
-  /// The demo's marker, or the state of sync in the signed-in app.
+  /// The state of sync, or the marker of the demo.
   final Widget mark;
 
   /// The way to the screen this one belongs to.

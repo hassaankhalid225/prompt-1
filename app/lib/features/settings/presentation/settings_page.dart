@@ -4,7 +4,6 @@ import 'package:tapish/core/design/theme.dart';
 import 'package:tapish/core/router/router.dart';
 import 'package:tapish/features/shell/presentation/screen_header.dart';
 import 'package:tapish/features/shell/presentation/shell.dart';
-import 'package:tapish/features/sync/presentation/sync_mark.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
 
 /// The page of every settings screen: a title, the way back and one column.
@@ -41,7 +40,6 @@ class SettingsPage extends StatelessWidget {
         ScreenHeader(
           title: title,
           subtitle: text,
-          mark: const SyncMark(),
           backLabel: backLabel ?? (home ? s.backToSettings : s.backToProfile),
           onBack: home && WindowSize.of(context).twoPane
               ? null

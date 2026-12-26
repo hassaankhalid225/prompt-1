@@ -12,33 +12,43 @@ import 'package:tapish/core/router/router.dart';
 import 'package:tapish/features/auth/presentation/auth_controller.dart';
 import 'package:tapish/features/demo/data/demo_providers.dart';
 import 'package:tapish/features/settings/presentation/account_settings.dart';
+import 'package:tapish/features/settings/presentation/profile_screen.dart';
 import 'package:tapish/features/shell/presentation/screen_header.dart';
 import 'package:tapish/features/shell/presentation/shell.dart';
 import 'package:tapish/features/sync/presentation/sign_out.dart';
-import 'package:tapish/features/sync/presentation/sync_mark.dart';
 import 'package:tapish/features/workspace/domain/my_workspace.dart';
 import 'package:tapish/features/workspace/presentation/workspace_controller.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
 
 /// Puts the list of settings beside the open screen on wide windows. Without
 /// a screen it shows the list, or the first screen beside it.
-class SettingsFrame extends StatelessWidget {
+class SettingsFrame extends ConsumerWidget {
   const SettingsFrame({required this.path, super.key, this.child});
 
   final String path;
   final Widget? child;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final demo = ref.watch(demoProvider);
     if (!WindowSize.of(context).twoPane) return child ?? const SettingsHome();
     return Row(
       children: [
         SizedBox(
           width: TapishLayout.thirdPaneWidth,
-          child: SettingsHome(open: child == null ? Routes.account : path),
+          child: SettingsHome(
+            open: child != null
+                ? path
+                : demo
+                ? Routes.profile
+                : Routes.account,
+          ),
         ),
         VerticalDivider(width: 1, color: context.colors.rule),
-        Expanded(child: child ?? const AccountSettings()),
+        Expanded(
+          child:
+              child ?? (demo ? const ProfileScreen() : const AccountSettings()),
+        ),
       ],
     );
   }
@@ -57,6 +67,8 @@ class SettingsHome extends ConsumerWidget {
     final f = Formats.of(context);
     final c = context.colors;
     final account = ref.watch(accountProvider);
+    // The demo has no account, no server and nothing to take away.
+    final demo = ref.watch(demoProvider);
     final workspace = ref.watch(myWorkspaceProvider).value;
     final theme = ref.watch(demoSettingsProvider.select((s) => s.theme));
 
@@ -96,8 +108,11 @@ class SettingsHome extends ConsumerWidget {
       children: [
         ScreenHeader(
           title: s.settings,
-          subtitle: account == null ? null : s.signedInAs(account.email),
-          mark: const SyncMark(),
+          subtitle: demo
+              ? s.demoSettings
+              : account == null
+              ? null
+              : s.signedInAs(account.email),
         ),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: TapishSpace.s1),
@@ -115,23 +130,25 @@ class SettingsHome extends ConsumerWidget {
                   ),
                 ),
               heading(s.settingsYou),
-              row(
-                s.account,
-                TapishIcons.user,
-                Routes.account,
-                [
-                  if (workspace?.accountName case final name?
-                      when name.isNotEmpty)
-                    name,
-                  ?account?.email,
-                ].join(' · '),
-              ),
-              row(
-                s.security,
-                TapishIcons.lock,
-                Routes.security,
-                s.securityLine,
-              ),
+              if (!demo)
+                row(
+                  s.account,
+                  TapishIcons.user,
+                  Routes.account,
+                  [
+                    if (workspace?.accountName case final name?
+                        when name.isNotEmpty)
+                      name,
+                    ?account?.email,
+                  ].join(' · '),
+                ),
+              if (!demo)
+                row(
+                  s.security,
+                  TapishIcons.lock,
+                  Routes.security,
+                  s.securityLine,
+                ),
               row(
                 s.regionFormats,
                 TapishIcons.globe,
@@ -154,7 +171,7 @@ class SettingsHome extends ConsumerWidget {
                   ThemeMode.dark => s.themeDark,
                 },
               ),
-              row(s.sync, TapishIcons.sync, Routes.sync),
+              if (!demo) row(s.sync, TapishIcons.sync, Routes.sync),
               heading(s.settingsWork),
               row(
                 s.profile,
@@ -172,6 +189,12 @@ class SettingsHome extends ConsumerWidget {
                 TapishIcons.leads,
                 Routes.scoring,
                 s.rulesLine,
+              ),
+              row(
+                s.pipelineSettings,
+                TapishIcons.pipeline,
+                Routes.pipelineSettings,
+                s.pipelineSettingsLine,
               ),
               row(
                 s.templates,
@@ -207,8 +230,9 @@ class SettingsHome extends ConsumerWidget {
                         workspace.currency,
                       ].join(' · '),
               ),
-              row(s.data, TapishIcons.download, Routes.data, s.dataLine),
-              if (workspace != null)
+              if (!demo)
+                row(s.data, TapishIcons.download, Routes.data, s.dataLine),
+              if (workspace != null && !demo)
                 Padding(
                   padding: const EdgeInsets.all(TapishSpace.s3),
                   child: Text(switch (workspace.trialDaysLeft(DateTime.now())) {
@@ -216,16 +240,17 @@ class SettingsHome extends ConsumerWidget {
                     final days => s.trialLeft(days),
                   }, style: TapishType.bodySm.copyWith(color: c.ink2)),
                 ),
-              Padding(
-                padding: const EdgeInsets.all(TapishSpace.s3),
-                child: TapishButton(
-                  label: s.signOut,
-                  kind: ButtonKind.secondary,
-                  large: true,
-                  expand: true,
-                  onPressed: () => signOutHere(context, ref),
+              if (!demo)
+                Padding(
+                  padding: const EdgeInsets.all(TapishSpace.s3),
+                  child: TapishButton(
+                    label: s.signOut,
+                    kind: ButtonKind.secondary,
+                    large: true,
+                    expand: true,
+                    onPressed: () => signOutHere(context, ref),
+                  ),
                 ),
-              ),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: TapishSpace.s3),
                 child: Text(

@@ -1,29 +1,45 @@
-import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:tapish/core/design/components/controls.dart';
+import 'package:tapish/core/design/components/status.dart';
+import 'package:tapish/core/sync/domain/sync_server.dart';
+import 'package:tapish/features/crm/data/crm.dart';
 import 'package:tapish/features/demo/data/demo_providers.dart';
-import 'package:tapish/features/demo/domain/workspace.dart';
-import 'package:tapish/features/leads/presentation/lead_row.dart';
-import 'package:tapish/features/leads/presentation/leads_screen.dart';
-import 'package:tapish/features/shell/presentation/side_pane.dart';
+import 'package:tapish/features/demo/data/demo_server.dart';
+import 'package:tapish/features/demo/presentation/app_root.dart';
+import 'package:tapish/features/my_leads/data/my_leads.dart';
+import 'package:tapish/features/my_leads/presentation/my_leads_screen.dart';
 import 'package:tapish/features/today/presentation/today_screen.dart';
 import 'package:tapish/l10n/gen/app_localizations_en.dart';
 
 import '../helpers.dart';
 
 void main() {
-  testWidgets('a new user goes from the welcome screen to a lead and back', (
+  testWidgets('into the demo, to a lead and back, and out again', (
     tester,
   ) async {
-    final app = await openApp(tester, '/welcome');
-    await tester.tap(find.text('Try with sample data'));
+    setWindow(tester, 390, 844);
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAllTestValues);
+    SharedPreferences.setMockInitialValues({});
+    final store = await SharedPreferences.getInstance();
+    await tester.pumpWidget(AppRoot(preferences: store));
     await tester.pumpAndSettle();
-    expect(pathOf(app), '/demo/today');
+    await tester.tap(find.text('Try with sample data'));
+    // Reading the file inside the app is real work.
+    for (var i = 0; i < 40 && find.text('Got it').evaluate().isEmpty; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 50)),
+      );
+      await tester.pumpAndSettle();
+    }
     expect(find.text('3 things need you today.'), findsOne);
+    expect(store.getBool(DemoSwitch.key), isTrue);
 
     await tester.tap(find.text('Got it'));
     await tester.pumpAndSettle();
@@ -34,59 +50,28 @@ void main() {
     await tester.enterText(find.byType(TextField), 'clinic');
     await tester.pumpAndSettle();
     expect(find.byType(LeadRow), findsOne);
-
     await tester.tap(find.byType(LeadRow));
     await tester.pumpAndSettle();
-    expect(pathOf(app), '/demo/leads/1');
-    expect(find.text('You submit this one yourself'), findsOne);
-    // A record takes the whole phone screen: no bottom bar.
-    expect(find.text('Pipeline'), findsNothing);
-
-    // The system back button returns to the list with its search kept.
+    expect(find.text('WHY 89'), findsOne);
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
-    expect(pathOf(app), '/demo/leads');
     expect(find.byType(LeadRow), findsOne);
+
+    await tester.tap(find.text('Demo').hitTestable());
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Leave the demo'));
+    await tester.pumpAndSettle();
+    expect(find.text('Try with sample data'), findsOne);
+    expect(store.getBool(DemoSwitch.key), isNull);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pumpAndSettle();
   });
 
-  testWidgets('band filter and the empty result', (tester) async {
-    await openApp(tester, '/demo/leads', height: 3000);
-    expect(find.byType(LeadRow), findsNWidgets(14));
-    await tester.tap(find.text('Mild'));
-    await tester.pumpAndSettle();
-    expect(find.byType(LeadRow), findsNWidgets(2));
-    await tester.enterText(find.byType(TextField), 'zzz');
-    await tester.pumpAndSettle();
-    expect(find.text('No lead matches.'), findsOne);
-    await tester.tap(find.text('Clear search and filter'));
-    await tester.pumpAndSettle();
-    expect(find.byType(LeadRow), findsNWidgets(14));
-  });
-
-  testWidgets('a phone reaches the last stage of the pipeline by scrolling', (
-    tester,
-  ) async {
-    // A Pixel 6: 411 by 914 with a status bar and camera hole of 52.
-    tester.view.padding = const FakeViewPadding(top: 52);
-    await openApp(tester, '/demo/pipeline', width: 411, height: 914);
-    final won = find.text('Marketplace MVP for a US startup');
-    expect(
-      find.text('React dashboard rebuild for an energy company'),
-      findsOne,
-    );
-    expect(won, findsNothing);
-    await tester.scrollUntilVisible(
-      won.hitTestable(),
-      200,
-      scrollable: find.byType(Scrollable).hitTestable().first,
-    );
-    expect(won.hitTestable(), findsOne);
-  });
-
-  testWidgets('the demo menu: theme, reset and leave', (tester) async {
+  testWidgets('the demo menu: theme and reset', (tester) async {
     final app = await openApp(
       tester,
-      '/demo/today',
+      '/today',
+      demo: readDemo(),
       stored: {'demo.introSeen': true},
     );
     await tester.tap(find.text('Demo'));
@@ -94,48 +79,47 @@ void main() {
     await tester.tap(find.text('Dark'));
     await tester.pumpAndSettle();
     expect(app.read(demoSettingsProvider).theme, ThemeMode.dark);
-
-    await tester.tap(find.text('Reset the demo'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Cancel'));
-    await tester.pumpAndSettle();
-    expect(app.read(demoSettingsProvider).introSeen, isTrue);
-
     await tester.tap(find.text('Reset the demo'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Reset the demo').last);
     await tester.pumpAndSettle();
-    expect(app.read(demoSettingsProvider).introSeen, isFalse);
-    expect(app.read(demoSettingsProvider).theme, ThemeMode.system);
-    expect(find.text('The demo was reset.'), findsOne);
-    final store = await SharedPreferences.getInstance();
-    expect(store.getKeys(), isEmpty);
+    final demo = app.read(demoSwitchProvider) as TestDemoSwitch;
+    expect((demo.entered, demo.left), (1, 0));
+  });
 
-    await tester.tap(find.text('Demo'));
+  testWidgets('band filter, shelves and the empty result', (tester) async {
+    await openApp(tester, '/leads', demo: readDemo(), height: 3000);
+    expect(find.byType(LeadRow), findsNWidgets(8));
+    await tester.tap(find.text('Hot').first);
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Leave the demo'));
+    expect(find.byType(LeadRow), findsNWidgets(2));
+    await tester.enterText(find.byType(TextField), 'zzz');
     await tester.pumpAndSettle();
-    expect(pathOf(app), '/welcome');
+    expect(find.text('No lead matches.'), findsOne);
+    await tester.tap(find.text('Clear search and filter'));
+    await tester.pumpAndSettle();
+    expect(find.byType(LeadRow), findsNWidgets(8));
+    await tester.tap(find.text('Closed 6'));
+    await tester.pumpAndSettle();
+    expect(find.byType(LeadRow), findsNWidgets(6));
+    await tester.tap(find.text('Snoozed 0'));
+    await tester.pumpAndSettle();
+    expect(find.text(StringsEn().noSnoozed), findsOne);
   });
 
   testWidgets('the shell at each window size', (tester) async {
-    for (final (width, detail, side) in [
-      (599.0, false, false),
-      (600.0, false, false),
-      (839.0, false, false),
-      (840.0, true, false),
-      (1200.0, true, false),
-      (1600.0, true, true),
+    for (final (width, detail) in [
+      (599.0, false),
+      (600.0, false),
+      (839.0, false),
+      (840.0, true),
+      (1200.0, true),
+      (1600.0, true),
     ]) {
-      await openApp(tester, '/demo/leads', width: width);
+      await openApp(tester, '/leads', demo: readDemo(), width: width);
       expect(
         find.text('Choose an item from the list.'),
         detail ? findsOne : findsNothing,
-        reason: '$width',
-      );
-      expect(
-        find.byType(SidePane),
-        side ? findsOne : findsNothing,
         reason: '$width',
       );
       expect(find.text('Demo'), findsOne, reason: '$width');
@@ -147,48 +131,41 @@ void main() {
     }
   });
 
-  testWidgets('the side pane closes, stays closed and opens', (tester) async {
-    final app = await openApp(tester, '/demo/leads/7', width: 1700);
-    expect(find.text('Nothing was done by itself for this lead.'), findsOne);
-    await tester.tap(byTooltip('Close the side pane'));
-    await tester.pumpAndSettle();
-    expect(find.text('Activity'), findsNothing);
-    expect(app.read(demoSettingsProvider).sidePaneOpen, isFalse);
-    await tester.tap(byTooltip('Open the side pane'));
-    await tester.pumpAndSettle();
-    expect(find.text('Activity'), findsOne);
-  });
-
   testWidgets('unknown addresses', (tester) async {
-    final app = await openApp(tester, '/demo/nope');
+    final app = await openApp(tester, '/nope', demo: readDemo());
     expect(find.text('This page does not exist.'), findsOne);
     await tester.tap(find.text('Go to Today'));
     await tester.pumpAndSettle();
-    expect(pathOf(app), '/demo/today');
-    await openApp(tester, '/demo/leads/99');
-    expect(
-      find.text('We could not find this. It may have been deleted.'),
-      findsOne,
-    );
-    await openApp(tester, '/nope');
-    expect(find.text('This page does not exist.'), findsOne);
+    expect(pathOf(app), '/today');
+    await openApp(tester, '/clients/none', demo: readDemo());
+    expect(find.text(StringsEn().clientGone), findsOne);
   });
 
-  testWidgets('the first Tab stop jumps over the navigation', (tester) async {
-    await openApp(tester, '/demo/leads', width: 1440);
-    await tester.sendKeyEvent(LogicalKeyboardKey.tab);
-    await tester.pumpAndSettle();
+  testWidgets('the skip link jumps from the navigation to the content', (
+    tester,
+  ) async {
+    await openApp(tester, '/leads', demo: readDemo(), width: 1440);
+    T? above<T extends Widget>() => FocusManager.instance.primaryFocus!.context!
+        .findAncestorWidgetOfExactType<T>();
+    for (
+      var i = 0;
+      i < 60 && above<TapishButton>()?.label != StringsEn().skipToContent;
+      i++
+    ) {
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pumpAndSettle();
+    }
+    expect(above<MyLeadsScreen>(), isNull);
     await tester.sendKeyEvent(LogicalKeyboardKey.enter);
     await tester.pumpAndSettle();
-    final focused = FocusManager.instance.primaryFocus!.context!;
-    expect(focused.findAncestorWidgetOfExactType<LeadsScreen>(), isNotNull);
+    expect(above<MyLeadsScreen>(), isNotNull);
   });
 
   testWidgets('keyboard only: Tab reaches a lead and Enter opens it', (
     tester,
   ) async {
-    final app = await openApp(tester, '/demo/leads', width: 1440);
-    for (var i = 0; i < 40 && pathOf(app) == '/demo/leads'; i++) {
+    final app = await openApp(tester, '/leads', demo: readDemo(), width: 1440);
+    for (var i = 0; i < 40 && pathOf(app) == '/leads'; i++) {
       await tester.sendKeyEvent(LogicalKeyboardKey.tab);
       await tester.pumpAndSettle();
       final focused = FocusManager.instance.primaryFocus!.context!;
@@ -197,17 +174,25 @@ void main() {
         await tester.pumpAndSettle();
       }
     }
-    expect(pathOf(app), '/demo/leads/12');
+    expect(pathOf(app), startsWith('/leads/lead-'));
   });
 
   for (final path in [
-    '/welcome', '/demo/today', '/demo/leads', '/demo/leads/8', //
-    '/demo/leads/11', '/demo/pipeline', '/demo/nope',
+    '/today', '/today/tasks', '/leads', '/leads/lead-8', '/leads/lead-2', //
+    '/leads/lead-9', '/pipeline', '/pipeline/forecast', '/clients',
+    '/clients/client-1', '/clients/new', '/clients/client-1/edit',
+    '/settings/pipeline', '/nope',
   ]) {
     testWidgets('$path fits every width and text size', (tester) async {
       for (final width in [320.0, 600.0, 840.0, 1200.0, 1600.0]) {
         for (final scale in [1.0, 2.0]) {
-          await openApp(tester, path, width: width, textScale: scale);
+          await openApp(
+            tester,
+            path,
+            demo: readDemo(),
+            width: width,
+            textScale: scale,
+          );
           expect(tester.takeException(), isNull, reason: '$width ×$scale');
           await tester.pumpWidget(const SizedBox());
         }
@@ -215,33 +200,42 @@ void main() {
     });
   }
 
-  testWidgets('a sample file that cannot be read, then a second try', (
-    tester,
-  ) async {
-    var tries = 0;
-    await openApp(
-      tester,
-      '/demo/leads',
-      load: () async =>
-          tries++ == 0 ? throw const FormatException() : readWorkspace(),
-    );
-    expect(find.text('The sample data could not be opened.'), findsOne);
-    await tester.tap(find.text('Try again'));
+  testWidgets('the sample data is whole', (tester) async {
+    final app = await openApp(tester, '/leads', demo: readDemo());
+    List<T> all<T>(List<T>? rows) => rows ?? const [];
+    final leads = app.read(myLeadsProvider).value!;
+    app
+      ..listen(clientsProvider, (_, _) {})
+      ..listen(contactsProvider, (_, _) {})
+      ..listen(tasksProvider, (_, _) {})
+      ..listen(notesProvider, (_, _) {});
     await tester.pumpAndSettle();
-    expect(find.byType(LeadRow), findsWidgets);
+    final clients = {
+      for (final c in all(app.read(clientsProvider).value)) c.id,
+    };
+    final ids = {for (final lead in leads) lead.id};
+    expect(leads, hasLength(14));
+    expect(clients, hasLength(4));
+    for (final lead in leads) {
+      expect([null, ...clients], contains(lead.clientId), reason: lead.id);
+      expect(LeadStage.values, contains(lead.stage));
+    }
+    for (final p in all(app.read(contactsProvider).value)) {
+      expect(clients, contains(p.clientId));
+      expect(p.email, anyOf(isNull, endsWith('.example')));
+    }
+    for (final task in all(app.read(tasksProvider).value)) {
+      expect([null, ...ids], contains(task.leadId));
+      expect([null, ...clients], contains(task.clientId));
+    }
   });
 
-  testWidgets('the shape of the list shows while the data loads', (
-    tester,
-  ) async {
-    final semantics = tester.ensureSemantics();
-    final wait = Completer<Workspace>();
-    await openApp(tester, '/demo/leads', load: () => wait.future);
-    expect(find.bySemanticsLabel('Getting the demo ready…'), findsOne);
-    wait.complete(readWorkspace());
-    await tester.pumpAndSettle();
-    expect(find.byType(LeadRow), findsWidgets);
-    semantics.dispose();
+  test('times in the sample are counted from its start', () {
+    final now = DateTime(2027, 1, 31, 15);
+    expect(DemoServer.at('@d+1', now), '2027-02-01');
+    expect(DemoServer.at('@-2d', now), startsWith('2027-01-29T'));
+    expect(DemoServer.at('plain', now), 'plain');
+    expect(SyncTable.values, hasLength(greaterThan(5)));
   });
 
   test('only the server files can reach the network', () {

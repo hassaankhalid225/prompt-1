@@ -11,8 +11,8 @@ Read this file and `CLAUDE.md` at the start of every session, then continue from
 | 0 | Ideas, market, users, PRD, integrations, design direction | Done; gate passed 2026-12-25 |
 | 1 | Repository, CI, architecture, design system, app shell, Demo Mode | Done; gate passed 2026-12-25 |
 | 2 | Auth, workspaces, onboarding, database, offline sync | Done; gate passed 2026-12-26 |
-| 3 | Lead capture, inbox, scoring, proposal studio | In progress |
-| 4 | CRM, follow-ups, automation, calendar, email | Not started |
+| 3 | Lead capture, inbox, scoring, proposal studio | Done; gate passed 2026-12-26 |
+| 4 | CRM, follow-ups, automation, calendar, email | In progress |
 | 5 | Contracts, projects, invoices, client portal | Not started |
 | 6 | Subscriptions, teams, analytics, assistant, admin | Not started |
 | 7 | Remaining integrations, accessibility, performance, security | Not started |
@@ -34,7 +34,7 @@ to 44. Every document is being brought into line with it.
   checked). `docs/01_IDEAS.md`, with a note on the change of direction.
 - Research for market, users, integrations, payments, stack, backend, hosting and design is
   finished and fact-checked. Raw output and fact-checks are in `docs/research/raw/`.
-- Decisions 1 to 92 recorded in `docs/DECISIONS.md`.
+- Decisions are recorded in `docs/DECISIONS.md`.
 - Technical spikes run in a scratch folder (not in the repository): the planned package set
   resolves, generates code, passes analysis, builds for web with WebAssembly and builds an
   Android debug APK; the web build ran with cross-origin isolation in headless Chromium; a
@@ -72,18 +72,21 @@ Phase 2 gate: CI run 51863401684 green for commit bfb80b5 (tests, web build, And
 run on an emulator), and the database run 51863401897 (access and sync tests). Not tested: a
 hosted Supabase project, iOS, a real phone, sign-in and sync on Android against a server.
 
-1. Phase 3. Done so far:
-   - `packages/lead_engine`: reads a post with simple rules, scores it, finds duplicates.
-     Tested alone and against a second calculation in Python.
-   - Migration 5: the fields of reading and scoring, saved rule versions, the notice's answer.
-   - In the app: CAP-01, CAP-02, CAP-03 in full, CAP-05, CAP-06, scores in the list and in the
-     lead with every reason, SCORE-02 (rules, preview, earlier versions). Checked in a browser
-     on the local Supabase: a pasted post, the notice, a duplicate, red flags, the rules;
-     phone and desktop size, light and dark.
-   - The reader knows English posts with common wording. What it misses is "not stated".
+Phase 3 gate: CI run 51874062272 green (tests, web build, Android build and run on an
+emulator). A pasted job becomes a scored lead and a draft; without an AI key the draft is a
+labelled sample. Not tested: real AI answers (no key), a hosted Supabase project, iOS, a real
+phone.
 
-   Next in Phase 3: reading by AI, then the proposal studio (`docs/prd/03_proposals_contracts.md`),
-   then a new demo and the gate. No AI key exists, so real AI answers cannot be tested yet.
+1. Phase 4, in four parts. Gate: "A sequence runs end to end and stops on reply".
+   - 4a CRM: built. Migration 7 (clients, contacts, tasks), Today, tasks with series and one
+     next step for each lead, the pipeline with forecast, won and lost with Undo, snooze,
+     clients with people, notes and history, pipeline settings. The demo is now the real app
+     with a server in memory (decision 123). Tested: rules, screens in the demo, sync on the
+     memory server and on the real database functions, access tests. Not tested: these
+     screens in a browser against a Supabase project.
+   - 4b Email and sequences: next (`docs/prd/`, module of follow-ups and inbox).
+   - 4c Approvals, Activity, Autopilot settings, drafts for hot leads, automations.
+   - 4d Calendar and booking page.
 
 2. Phase 2, for reference:
    - Migration 1: accounts, workspaces, roles, trial, onboarding, goals, profile, history.

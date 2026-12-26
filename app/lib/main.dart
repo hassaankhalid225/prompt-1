@@ -1,11 +1,9 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_web_plugins/url_strategy.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show Supabase;
-import 'package:tapish/app.dart';
 import 'package:tapish/core/errors/error_reporter.dart';
 import 'package:tapish/core/server/memory_rows.dart';
 import 'package:tapish/core/server/row_server.dart';
@@ -18,6 +16,8 @@ import 'package:tapish/features/auth/data/supabase_auth.dart';
 import 'package:tapish/features/auth/domain/auth_service.dart';
 import 'package:tapish/features/auth/presentation/auth_controller.dart';
 import 'package:tapish/features/demo/data/demo_providers.dart';
+import 'package:tapish/features/demo/data/demo_server.dart';
+import 'package:tapish/features/demo/presentation/app_root.dart';
 import 'package:tapish/features/studio/data/memory_ai.dart';
 import 'package:tapish/features/studio/data/my_studio.dart';
 import 'package:tapish/features/studio/data/supabase_ai.dart';
@@ -75,19 +75,17 @@ Future<void> main() async {
   });
   final preferences = await SharedPreferences.getInstance();
   final server = await _connect();
+  final inDemo = preferences.getBool(DemoSwitch.key) ?? false;
   runApp(
-    ProviderScope(
-      // A failed read is shown with a "Try again" button, not retried in the
-      // background.
-      retry: (_, _) => null,
+    AppRoot(
+      preferences: preferences,
+      demo: inDemo ? await DemoServer.load(rootBundle) : null,
       overrides: [
-        preferencesProvider.overrideWithValue(preferences),
         authServiceProvider.overrideWithValue(server?.$1),
         rowServerProvider.overrideWithValue(server?.$2),
         syncServerProvider.overrideWithValue(server?.$3),
         aiServerProvider.overrideWithValue(server?.$4),
       ],
-      child: const TapishApp(),
     ),
   );
 }

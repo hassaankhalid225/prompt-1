@@ -14,6 +14,13 @@ import 'package:tapish/core/format/regions.g.dart';
 import 'package:tapish/core/format/web_address.dart';
 import 'package:tapish/core/platform/open_link.dart';
 import 'package:tapish/core/router/router.dart';
+import 'package:tapish/features/crm/data/crm.dart';
+import 'package:tapish/features/crm/domain/client.dart';
+import 'package:tapish/features/crm/domain/pipeline.dart';
+import 'package:tapish/features/crm/presentation/close_lead.dart';
+import 'package:tapish/features/crm/presentation/crm_words.dart';
+import 'package:tapish/features/crm/presentation/snooze.dart';
+import 'package:tapish/features/crm/presentation/task_tile.dart';
 import 'package:tapish/features/my_leads/data/my_leads.dart';
 import 'package:tapish/features/my_leads/domain/my_lead.dart';
 import 'package:tapish/features/my_leads/presentation/lead_notes.dart';
@@ -59,51 +66,6 @@ class MyLeadDetail extends ConsumerWidget {
   final MyLead lead;
   final VoidCallback? onBack;
 
-  /// The stages that need nothing more than a tap. Won and Lost ask questions
-  /// that come with the pipeline.
-  static const List<LeadStage> _open = [
-    LeadStage.fresh,
-    LeadStage.contacted,
-    LeadStage.proposalSent,
-    LeadStage.negotiating,
-  ];
-
-  Future<void> _setStage(BuildContext context, LeadChanges changes) async {
-    final s = Strings.of(context);
-    final stage = await showTapishDialog<LeadStage>(
-      context,
-      (context) => TapishDialog(
-        title: s.setStage,
-        actions: [
-          TapishButton(
-            label: s.cancel,
-            kind: ButtonKind.ghost,
-            onPressed: () => Navigator.pop(context),
-          ),
-        ],
-        child: Column(
-          children: [
-            for (final stage in _open)
-              MenuRow(
-                label: stage.word(s),
-                icon: stage == lead.stage ? TapishIcons.check : stage.glyph,
-                onPressed: () => Navigator.pop(context, stage),
-              ),
-          ],
-        ),
-      ),
-    );
-    if (stage == null || stage == lead.stage) return;
-    await changes.setStage(lead.id, stage);
-    if (!context.mounted) return;
-    showTapishSnack(
-      context,
-      s.movedTo(stage.word(s)),
-      action: s.undo,
-      onAction: () => changes.setStage(lead.id, lead.stage),
-    );
-  }
-
   Future<void> _delete(BuildContext context, LeadChanges changes) async {
     final s = Strings.of(context);
     final router = GoRouter.of(context);
@@ -127,6 +89,19 @@ class MyLeadDetail extends ConsumerWidget {
     final s = Strings.of(context);
     final f = Formats.of(context);
     final changes = ref.watch(leadChangesProvider);
+    final crm = ref.watch(crmChangesProvider);
+    final now = DateTime.now();
+    final goesOn = lead.isNew || lead.stage.isOpen;
+    final asleep = goesOn && (lead.snoozedUntil?.isAfter(now) ?? false);
+    final client = (ref.watch(clientsProvider).value ?? const <Client>[])
+        .where((c) => c.id == lead.clientId)
+        .firstOrNull;
+    // Why it ended, or what it was won for.
+    final ending = [
+      if (lead.lostReason case final reason?) lostReasonWords(s, reason),
+      if (lead.wonValue case final value?) f.money(value),
+      ?lead.closeNote,
+    ].join(' · ');
     final age = f.age(s, DateTime.now().difference(lead.addedAt));
     final basis = ref.watch(scoreBasisProvider);
     final score =
@@ -134,7 +109,7 @@ class MyLeadDetail extends ConsumerWidget {
         basis.score(lead);
     final words = ScoreWords(s, f, lead.facts, score, basis.rules);
     final budget = lead.budget;
-    final client = lead.client;
+    final signals = lead.client;
     final large = MediaQuery.textScalerOf(context).scale(10) > 13;
     final holding = words.holdingBack;
     final site = Uri.tryParse(lead.link ?? '')?.host.replaceFirst('www.', '');
@@ -147,7 +122,7 @@ class MyLeadDetail extends ConsumerWidget {
           ],
         });
     // What is known of the client, in the words of the score.
-    final history = client.toJson().isEmpty
+    final history = signals.toJson().isEmpty
         ? null
         : words.full(score.parts[ScorePart.client.index]);
     final details = <(String, String?, String)>[
@@ -292,7 +267,40 @@ class MyLeadDetail extends ConsumerWidget {
                         ),
                         const SizedBox(height: TapishSpace.s5),
                       ],
+                      if (asleep) ...[
+                        TapishBanner(
+                          icon: TapishIcons.snooze,
+                          title: s.snoozedUntil(
+                            momentWords(
+                              s,
+                              f,
+                              lead.snoozedUntil!.toLocal(),
+                              now,
+                            ),
+                          ),
+                          action: TapishButton(
+                            label: s.wakeUp,
+                            kind: ButtonKind.secondary,
+                            onPressed: crm == null
+                                ? null
+                                : () => crm.snooze(lead.id, null),
+                          ),
+                        ),
+                        const SizedBox(height: TapishSpace.s5),
+                      ],
                       StageStepper(lead.stage),
+                      if (ending.isNotEmpty)
+                        Text(
+                          ending,
+                          style: TapishType.bodySm.copyWith(color: c.ink2),
+                        ),
+                      if (client != null)
+                        MenuRow(
+                          label: client.name,
+                          detail: s.client,
+                          icon: TapishIcons.clients,
+                          onPressed: () => context.go(Routes.client(client.id)),
+                        ),
                       const SizedBox(height: TapishSpace.s3),
                       Wrap(
                         spacing: TapishSpace.s2,
@@ -301,19 +309,29 @@ class MyLeadDetail extends ConsumerWidget {
                           TapishButton(
                             label: s.writeProposal,
                             icon: TapishIcons.nib,
-                            onPressed: () => context.go(
-                              Routes.proposal((lead: lead.id, demo: false)),
-                            ),
+                            onPressed: () =>
+                                context.go(Routes.proposal(lead.id)),
                           ),
                           TapishButton(
-                            label: s.setStage,
+                            label: s.moveTo,
                             kind: ButtonKind.secondary,
                             onPressed: changes == null
                                 ? null
-                                : () => _setStage(context, changes),
+                                : () => chooseStage(context, ref, lead),
                           ),
+                          if (goesOn && !asleep)
+                            TapishButton(
+                              label: s.snooze,
+                              icon: TapishIcons.snooze,
+                              kind: ButtonKind.ghost,
+                              onPressed: changes == null
+                                  ? null
+                                  : () => snoozeLead(context, ref, lead),
+                            ),
                         ],
                       ),
+                      const SizedBox(height: TapishSpace.s6),
+                      TasksPanel(lead: lead),
                       const SizedBox(height: TapishSpace.s6),
                       Ledger(
                         score: score.score,

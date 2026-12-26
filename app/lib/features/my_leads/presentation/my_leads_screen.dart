@@ -12,10 +12,11 @@ import 'package:tapish/core/format/formats.dart';
 import 'package:tapish/core/network/online.dart';
 import 'package:tapish/core/router/router.dart';
 import 'package:tapish/core/sync/data/sync_engine.dart';
-import 'package:tapish/features/leads/presentation/lead_row.dart';
+import 'package:tapish/features/crm/domain/pipeline.dart';
 import 'package:tapish/features/my_leads/data/my_leads.dart';
 import 'package:tapish/features/my_leads/domain/my_lead.dart';
 import 'package:tapish/features/my_leads/presentation/add_lead.dart';
+import 'package:tapish/features/my_leads/presentation/lead_card.dart';
 import 'package:tapish/features/my_leads/presentation/lead_form.dart';
 import 'package:tapish/features/my_leads/presentation/lead_words.dart';
 import 'package:tapish/features/my_leads/presentation/my_lead_detail.dart';
@@ -26,7 +27,6 @@ import 'package:tapish/features/shell/presentation/screen_header.dart';
 import 'package:tapish/features/shell/presentation/shell.dart';
 import 'package:tapish/features/sync/presentation/conflicts.dart';
 import 'package:tapish/features/sync/presentation/device.dart';
-import 'package:tapish/features/sync/presentation/sync_mark.dart';
 import 'package:tapish/features/workspace/presentation/workspace_controller.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
 
@@ -44,11 +44,15 @@ class MyLeadsScreen extends ConsumerStatefulWidget {
   ConsumerState<MyLeadsScreen> createState() => _MyLeadsScreenState();
 }
 
+/// Leads that go on, that sleep, and that ended.
+enum _Shelf { open, snoozed, closed }
+
 class _MyLeadsScreenState extends ConsumerState<MyLeadsScreen> {
   final _search = TextEditingController();
   final GlobalKey _listKey = GlobalKey();
   HeatBand? _band;
   bool _newest = false;
+  _Shelf _shelf = _Shelf.open;
 
   @override
   void dispose() {
@@ -148,9 +152,21 @@ class _MyLeadsScreenState extends ConsumerState<MyLeadsScreen> {
     final basis = ref.watch(scoreBasisProvider);
     final scores = ref.watch(scoresProvider);
     LeadScore of(MyLead lead) => scores[lead.id] ?? basis.score(lead);
+    final now = DateTime.now();
+    _Shelf shelf(MyLead lead) => !lead.isNew && !lead.stage.isOpen
+        ? _Shelf.closed
+        : lead.snoozedUntil?.isAfter(now) ?? false
+        ? _Shelf.snoozed
+        : _Shelf.open;
+    final sizes = {
+      for (final at in _Shelf.values) at: all.where((l) => shelf(l) == at),
+    };
+    // A search looks everywhere.
+    final typed = _search.text.trim();
     final found = [
       for (final lead in all)
-        if (lead.matches(_search.text.trim())) (lead, of(lead)),
+        if (typed.isEmpty ? shelf(lead) == _shelf : lead.matches(typed))
+          (lead, of(lead)),
     ];
     final counts = {
       for (final band in HeatBand.values)
@@ -178,8 +194,9 @@ class _MyLeadsScreenState extends ConsumerState<MyLeadsScreen> {
         SliverToBoxAdapter(
           child: ScreenHeader(
             title: s.leads,
-            subtitle: all.isEmpty ? null : s.leadCount(all.length),
-            mark: const SyncMark(),
+            subtitle: all.isEmpty
+                ? null
+                : s.leadCount(sizes[_Shelf.open]!.length),
           ),
         ),
         SliverPadding(
@@ -215,6 +232,22 @@ class _MyLeadsScreenState extends ConsumerState<MyLeadsScreen> {
                     controller: _search,
                     onChanged: (_) => setState(() {}),
                   ),
+                  if (typed.isEmpty &&
+                      (sizes[_Shelf.snoozed]!.isNotEmpty ||
+                          sizes[_Shelf.closed]!.isNotEmpty))
+                    TapishSegmented<_Shelf>(
+                      options: {
+                        _Shelf.open: s.shelfOpen(sizes[_Shelf.open]!.length),
+                        _Shelf.snoozed: s.shelfSnoozed(
+                          sizes[_Shelf.snoozed]!.length,
+                        ),
+                        _Shelf.closed: s.shelfClosed(
+                          sizes[_Shelf.closed]!.length,
+                        ),
+                      },
+                      value: _shelf,
+                      onChanged: (shelf) => setState(() => _shelf = shelf),
+                    ),
                   BandFilter(
                     counts: counts,
                     value: _band,
@@ -243,6 +276,16 @@ class _MyLeadsScreenState extends ConsumerState<MyLeadsScreen> {
               onAction: add,
             ),
           )
+        else if (found.isEmpty && typed.isEmpty)
+          SliverToBoxAdapter(
+            child: StateMessage(
+              title: switch (_shelf) {
+                _Shelf.open => s.noOpenLeads,
+                _Shelf.snoozed => s.noSnoozed,
+                _Shelf.closed => s.noClosed,
+              },
+            ),
+          )
         else if (shown.isEmpty)
           SliverToBoxAdapter(
             child: StateMessage(
@@ -259,7 +302,7 @@ class _MyLeadsScreenState extends ConsumerState<MyLeadsScreen> {
             padding: const EdgeInsets.only(top: TapishSpace.s3),
             sliver: SliverList.builder(
               itemCount: shown.length,
-              itemBuilder: (context, i) => _Row(
+              itemBuilder: (context, i) => LeadRow(
                 lead: shown[i].$1,
                 score: shown[i].$2,
                 rules: basis.rules,
@@ -277,12 +320,14 @@ class _MyLeadsScreenState extends ConsumerState<MyLeadsScreen> {
   }
 }
 
-class _Row extends StatelessWidget {
-  const _Row({
+/// One lead in a list, with its score and the top reason for it.
+class LeadRow extends StatelessWidget {
+  const LeadRow({
     required this.lead,
     required this.score,
     required this.rules,
     required this.selected,
+    super.key,
   });
 
   final MyLead lead;

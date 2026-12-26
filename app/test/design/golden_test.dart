@@ -30,15 +30,16 @@ void main() {
     });
 
     for (final (screen, path, width, height) in [
-      ('leads_phone', '/demo/leads', 390.0, 844.0),
-      ('lead_phone', '/demo/leads/8', 390.0, 1500.0),
-      ('leads_desktop', '/demo/leads/1', 1440.0, 900.0),
-      ('pipeline_desktop', '/demo/pipeline', 1440.0, 900.0),
+      ('leads_phone', '/leads', 390.0, 844.0),
+      ('lead_phone', '/leads/lead-8', 390.0, 1500.0),
+      ('leads_desktop', '/leads/lead-1', 1440.0, 900.0),
+      ('pipeline_desktop', '/pipeline', 1440.0, 900.0),
     ]) {
       testWidgets('$screen, $name', (tester) async {
         await openApp(
           tester,
           path,
+          demo: readDemo(),
           width: width,
           height: height,
           stored: {'demo.theme': dark ? 'dark' : 'light'},

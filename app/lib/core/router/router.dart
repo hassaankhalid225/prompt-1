@@ -9,14 +9,19 @@ import 'package:tapish/features/auth/presentation/auth_controller.dart';
 import 'package:tapish/features/auth/presentation/code_screen.dart';
 import 'package:tapish/features/auth/presentation/email_screens.dart';
 import 'package:tapish/features/auth/presentation/link_screens.dart';
+import 'package:tapish/features/crm/presentation/clients_screen.dart';
+import 'package:tapish/features/crm/presentation/forecast_screen.dart';
+import 'package:tapish/features/crm/presentation/pipeline_screen.dart';
+import 'package:tapish/features/crm/presentation/pipeline_settings.dart';
+import 'package:tapish/features/crm/presentation/tasks_screen.dart';
+import 'package:tapish/features/demo/data/demo_providers.dart';
+import 'package:tapish/features/demo/presentation/enter_demo.dart';
 import 'package:tapish/features/gallery/presentation/gallery_screen.dart';
 import 'package:tapish/features/gallery/presentation/text_page.dart';
-import 'package:tapish/features/leads/presentation/leads_screen.dart';
 import 'package:tapish/features/my_leads/presentation/my_leads_screen.dart';
 import 'package:tapish/features/onboarding/presentation/about_you_screen.dart';
 import 'package:tapish/features/onboarding/presentation/origins_screen.dart';
 import 'package:tapish/features/onboarding/presentation/rates_screen.dart';
-import 'package:tapish/features/pipeline/presentation/pipeline_screen.dart';
 import 'package:tapish/features/scoring/presentation/rules_screen.dart';
 import 'package:tapish/features/settings/presentation/account_settings.dart';
 import 'package:tapish/features/settings/presentation/appearance_screen.dart';
@@ -29,7 +34,6 @@ import 'package:tapish/features/settings/presentation/work_screen.dart';
 import 'package:tapish/features/settings/presentation/workspace_screen.dart';
 import 'package:tapish/features/shell/presentation/not_found_screen.dart';
 import 'package:tapish/features/shell/presentation/shell.dart';
-import 'package:tapish/features/studio/data/studio.dart';
 import 'package:tapish/features/studio/presentation/ai_help.dart';
 import 'package:tapish/features/studio/presentation/studio_screen.dart';
 import 'package:tapish/features/studio/presentation/templates_screen.dart';
@@ -46,9 +50,14 @@ const bool galleryEnabled = kDebugMode || bool.fromEnvironment('GALLERY');
 
 abstract final class Routes {
   static const welcome = '/welcome';
-  static const today = '/demo/today';
-  static const leads = '/demo/leads';
-  static const pipeline = '/demo/pipeline';
+  static const today = '/today';
+  static const pipeline = '/pipeline';
+  static const clients = '/clients';
+  static const demo = '/demo';
+  static const tasks = '/today/tasks';
+  static const forecast = '/pipeline/forecast';
+  static const newClient = '/clients/new';
+  static const pipelineSettings = '/settings/pipeline';
   static const gallery = '/gallery';
   static const galleryText = '/gallery/text';
 
@@ -102,6 +111,12 @@ abstract final class Routes {
       path == home ||
       path == otherChanges ||
       path == myLeads ||
+      path == today ||
+      path.startsWith('$today/') ||
+      path == pipeline ||
+      path.startsWith('$pipeline/') ||
+      path == clients ||
+      path.startsWith('$clients/') ||
       path.startsWith('$myLeads/') ||
       path == settings ||
       path.startsWith('$settings/') ||
@@ -116,11 +131,11 @@ abstract final class Routes {
   };
 
   static String profilePart(String part) => '$profile/$part';
-  static String lead(String id) => '$leads/$id';
   static String myLead(String id) => '$myLeads/$id';
-  static String proposal(StudioId id, [String? panel]) =>
-      '${id.demo ? leads : myLeads}/${id.lead}/proposal'
-      '${panel == null ? '' : '?panel=$panel'}';
+  static String proposal(String id, [String? panel]) =>
+      '$myLeads/$id/proposal${panel == null ? '' : '?panel=$panel'}';
+  static String client(String id) => '$clients/$id';
+  static String editClient(String id) => '$clients/$id/edit';
   static String reusableText(String id) => '$templates/text/$id';
   static String workEntry(String kind, String id) =>
       '${profilePart('work')}/$kind/$id';
@@ -181,8 +196,10 @@ final routerProvider = Provider<GoRouter>((ref) {
   // Someone who was signed out has nothing left to be asked about.
   Future<bool> mayLeave(BuildContext context, GoRouterState _) async =>
       ref.read(accountProvider) == null || await mayLeaveForm(context);
+  final start = ref.watch(startProvider);
   final router = GoRouter(
-    initialLocation: '/',
+    initialLocation: start ?? '/',
+    overridePlatformDefaultLocation: start != null,
     refreshListenable: accountChanged,
     redirect: (_, state) => _guard(ref, state.uri),
     routes: [
@@ -270,7 +287,13 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: Routes.welcome,
         pageBuilder: (_, state) => _page(state.pageKey, const WelcomeScreen()),
       ),
-      GoRoute(path: '/demo', redirect: (_, _) => Routes.today),
+      for (final path in [Routes.demo, '${Routes.demo}/:rest(.*)'])
+        GoRoute(
+          path: path,
+          redirect: (_, _) => ref.read(demoProvider) ? Routes.today : null,
+          pageBuilder: (_, state) =>
+              _page(const ValueKey('demo'), const EnterDemo()),
+        ),
       if (galleryEnabled) ...[
         GoRoute(
           path: Routes.gallery,
@@ -286,6 +309,20 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, state, shell) =>
             TapishShell(location: state.uri.path, shell: shell),
         branches: [
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: Routes.today,
+                pageBuilder: (_, state) =>
+                    _page(state.pageKey, const TodayScreen()),
+              ),
+              GoRoute(
+                path: Routes.tasks,
+                pageBuilder: (_, state) =>
+                    _page(state.pageKey, const TasksScreen()),
+              ),
+            ],
+          ),
           StatefulShellBranch(
             routes: [
               _myLeads(Routes.myLeads, (_) => const MyLeadsScreen()),
@@ -308,7 +345,37 @@ final routerProvider = Provider<GoRouter>((ref) {
                 (id) => MyLeadsScreen(openId: id, task: LeadTask.edit),
                 onExit: mayLeave,
               ),
-              _studio('${Routes.myLeads}/:id/proposal', demo: false),
+              _studio('${Routes.myLeads}/:id/proposal'),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: Routes.pipeline,
+                pageBuilder: (_, state) =>
+                    _page(state.pageKey, const PipelineScreen()),
+              ),
+              GoRoute(
+                path: Routes.forecast,
+                pageBuilder: (_, state) =>
+                    _page(state.pageKey, const ForecastScreen()),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              _clients(Routes.clients, (_) => const ClientsScreen()),
+              _clients(
+                Routes.newClient,
+                (_) => const ClientsScreen(task: ClientTask.add),
+                onExit: mayLeave,
+              ),
+              _clients(Routes.client(':id'), (id) => ClientsScreen(openId: id)),
+              _clients(
+                Routes.editClient(':id'),
+                (id) => ClientsScreen(openId: id, task: ClientTask.edit),
+                onExit: mayLeave,
+              ),
             ],
           ),
           StatefulShellBranch(
@@ -368,61 +435,9 @@ final routerProvider = Provider<GoRouter>((ref) {
                 onExit: mayLeave,
               ),
               _settings(Routes.scoring, const RulesScreen(), onExit: mayLeave),
+              _settings(Routes.pipelineSettings, const PipelineSettings()),
               _settings(Routes.workspace, const WorkspaceScreen()),
               _settings(Routes.data, const DataScreen()),
-            ],
-          ),
-        ],
-      ),
-      StatefulShellRoute.indexedStack(
-        builder: (_, state, shell) =>
-            TapishShell(location: state.uri.path, shell: shell, demo: true),
-        branches: [
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: Routes.today,
-                pageBuilder: (_, state) =>
-                    _page(state.pageKey, const TodayScreen()),
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            // The list and an open lead are one page with one key, so the
-            // list keeps its place, search and filter when a lead opens.
-            routes: [
-              GoRoute(
-                path: Routes.leads,
-                pageBuilder: (_, _) =>
-                    _page(const ValueKey('leads'), const LeadsScreen()),
-              ),
-              GoRoute(
-                path: '${Routes.leads}/:id',
-                pageBuilder: (_, state) => _page(
-                  const ValueKey('leads'),
-                  LeadsScreen(openId: state.pathParameters['id']),
-                ),
-              ),
-              _studio('${Routes.leads}/:id/proposal', demo: true),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: Routes.pipeline,
-                pageBuilder: (_, state) =>
-                    _page(state.pageKey, const PipelineScreen()),
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            initialLocation: '/demo/not-found',
-            routes: [
-              GoRoute(
-                path: '/demo/:rest(.*)',
-                pageBuilder: (_, state) =>
-                    _page(state.pageKey, const NotFoundScreen()),
-              ),
             ],
           ),
         ],
@@ -437,7 +452,7 @@ final routerProvider = Provider<GoRouter>((ref) {
   return router;
 });
 
-/// The list, an open lead and its form are one page, as in the demo.
+/// The list, an open lead and its form are one page.
 GoRoute _myLeads(
   String path,
   Widget Function(String? id) screen, {
@@ -447,6 +462,17 @@ GoRoute _myLeads(
   onExit: onExit,
   pageBuilder: (_, state) =>
       _page(const ValueKey('my leads'), screen(state.pathParameters['id'])),
+);
+
+GoRoute _clients(
+  String path,
+  Widget Function(String? id) screen, {
+  ExitCallback? onExit,
+}) => GoRoute(
+  path: path,
+  onExit: onExit,
+  pageBuilder: (_, state) =>
+      _page(const ValueKey('clients'), screen(state.pathParameters['id'])),
 );
 
 /// The list of settings and the open screen are one page, as with leads.
@@ -465,12 +491,12 @@ GoRoute _settings(
 );
 
 /// The studio is a page of its own. Its panels are the same page.
-GoRoute _studio(String path, {required bool demo}) => GoRoute(
+GoRoute _studio(String path) => GoRoute(
   path: path,
   pageBuilder: (_, state) => _page(
     ValueKey('studio ${state.pathParameters['id']}'),
     StudioScreen(
-      id: (lead: state.pathParameters['id']!, demo: demo),
+      id: state.pathParameters['id']!,
       panel: StudioPanel.values.asNameMap()[state.uri.queryParameters['panel']],
     ),
   ),

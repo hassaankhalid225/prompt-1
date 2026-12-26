@@ -9,9 +9,12 @@ import 'package:tapish/features/workspace/domain/my_workspace.dart';
 import 'package:uuid/uuid.dart';
 
 /// A server without an AI key, in memory: for tests and for a build with
-/// sample accounts. It builds drafts from a pattern and checks nothing.
+/// sample accounts. It builds drafts from a pattern. In the demo it also has a
+/// simple check for numbers and names that the profile lacks.
 class MemoryAi implements AiServer {
-  MemoryAi(this._backend, this._rows);
+  MemoryAi(this._backend, this._rows, {this.checks = false});
+
+  final bool checks;
 
   final MemoryBackend _backend;
 
@@ -86,6 +89,7 @@ class MemoryAi implements AiServer {
         'pinned': false,
         'made_at': now,
       });
+    if (checks) await check(leadId);
     yield const AiDone();
   }
 
@@ -102,7 +106,31 @@ class MemoryAi implements AiServer {
   Future<void> stop(String leadId) async {}
 
   @override
-  Future<AiEvent> check(String leadId) async => _notHere;
+  Future<AiEvent> check(String leadId) async {
+    final lead = _backend.tables[SyncTable.leads]![leadId];
+    final fields = _backend.tables[SyncTable.drafts]![leadId];
+    if (!checks || lead == null || fields == null) return _notHere;
+    final draft = Draft(fields);
+    _backend.serverWrites(
+      SyncTable.drafts,
+      leadId,
+      lead['workspace_id']! as String,
+      {
+        'claims': simpleClaims(
+          draft,
+          _facts,
+          [
+            for (final field in const [
+              'title', 'captured_text', 'description', 'client_name', //
+            ])
+              ?lead[field],
+          ].join(' '),
+        ),
+        'checked_text': draft.text,
+      },
+    );
+    return const AiDone();
+  }
 
   @override
   Future<AiEvent> read(String leadId) async => _notHere;

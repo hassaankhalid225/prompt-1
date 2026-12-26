@@ -15,7 +15,6 @@ import 'package:tapish/core/format/formats.dart';
 import 'package:tapish/core/format/web_address.dart';
 import 'package:tapish/core/platform/open_link.dart';
 import 'package:tapish/core/router/router.dart';
-import 'package:tapish/features/demo/presentation/demo_chip.dart';
 import 'package:tapish/features/my_leads/presentation/my_lead_detail.dart';
 import 'package:tapish/features/scoring/presentation/score_words.dart';
 import 'package:tapish/features/studio/data/my_studio.dart';
@@ -74,7 +73,7 @@ enum StudioPanel {
 class StudioScreen extends ConsumerWidget {
   const StudioScreen({required this.id, super.key, this.panel});
 
-  final StudioId id;
+  final String id;
   final StudioPanel? panel;
 
   @override
@@ -108,7 +107,7 @@ class _Studio extends ConsumerStatefulWidget {
     super.key,
   });
 
-  final StudioId id;
+  final String id;
   final StudioData data;
   final StudioActions actions;
   final StudioPanel? panel;
@@ -289,9 +288,7 @@ class _StudioState extends ConsumerState<_Studio> implements StudioHost {
   @override
   Future<void> addToProfile(Claim claim) async {
     final s = Strings.of(context);
-    final currency = _data.demo
-        ? 'USD'
-        : ref.read(myWorkspaceProvider).value?.currency ?? 'USD';
+    final currency = ref.read(myWorkspaceProvider).value?.currency ?? 'USD';
     final added = await showTapishDialog<bool>(
       context,
       (_) => AddToProfile(session: session, claim: claim, currency: currency),
@@ -309,7 +306,7 @@ class _StudioState extends ConsumerState<_Studio> implements StudioHost {
 
   @override
   VoidCallback? get newSnippet =>
-      _data.demo ? null : () => context.go(Routes.newSnippet);
+      () => context.go(Routes.newSnippet);
 
   // Copying -------------------------------------------------------------------
 
@@ -601,11 +598,7 @@ class _StudioState extends ConsumerState<_Studio> implements StudioHost {
     );
   }
 
-  void _leave() => context.go(
-    widget.id.demo
-        ? Routes.lead(widget.id.lead)
-        : Routes.myLead(widget.id.lead),
-  );
+  void _leave() => context.go(Routes.myLead(widget.id));
 
   Widget _header(BuildContext context) {
     final s = Strings.of(context);
@@ -633,7 +626,7 @@ class _StudioState extends ConsumerState<_Studio> implements StudioHost {
               ),
             ),
           ),
-          if (_data.demo) const DemoChip() else const SyncMark(),
+          const SyncMark(),
           TapishIconButton(
             icon: TapishIcons.more,
             label: s.more,
@@ -927,13 +920,10 @@ class _StudioState extends ConsumerState<_Studio> implements StudioHost {
     }
 
     final (label, act) = switch (problem.reason) {
-      'profile' when !_data.demo => (
-        s.openProfile,
-        () => context.go(Routes.profile),
-      ),
-      'lead_short' when !_data.demo => (
+      'profile' => (s.openProfile, () => context.go(Routes.profile)),
+      'lead_short' => (
         s.editLead,
-        () => context.go(Routes.editLead(widget.id.lead)),
+        () => context.go(Routes.editLead(widget.id)),
       ),
       'points' => (s.openBrief, openBrief),
       'failed' ||

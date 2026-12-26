@@ -180,12 +180,6 @@ abstract class Strings {
   /// **'This puts the sample data and your demo settings back as they were at the start.'**
   String get demoResetText;
 
-  /// Snackbar after a reset.
-  ///
-  /// In en, this message translates to:
-  /// **'The demo was reset.'**
-  String get demoResetDone;
-
   /// Demo menu row.
   ///
   /// In en, this message translates to:
@@ -276,29 +270,11 @@ abstract class Strings {
   /// **'Good evening, {name}.'**
   String greetingEvening(String name);
 
-  /// Today, under the greeting.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =0{Nothing is urgent today.} =1{1 thing needs you today.} other{{count} things need you today.}}'**
-  String needsYou(int count);
-
   /// Group on Today.
   ///
   /// In en, this message translates to:
   /// **'Hot leads'**
   String get hotLeads;
-
-  /// Group on Today.
-  ///
-  /// In en, this message translates to:
-  /// **'Follow-ups due'**
-  String get followUpsDue;
-
-  /// What the app did by itself.
-  ///
-  /// In en, this message translates to:
-  /// **'Done for you'**
-  String get doneForYou;
 
   /// Label on simulated entries.
   ///
@@ -389,18 +365,6 @@ abstract class Strings {
   /// In en, this message translates to:
   /// **'Budget not stated'**
   String get valueUnknown;
-
-  /// A monthly amount.
-  ///
-  /// In en, this message translates to:
-  /// **'{amount} a month'**
-  String perMonth(String amount);
-
-  /// A lead with no country.
-  ///
-  /// In en, this message translates to:
-  /// **'Country not given'**
-  String get countryUnknown;
 
   /// Heading of the score explanation.
   ///
@@ -510,18 +474,6 @@ abstract class Strings {
   /// **'The same sender as \"{title}\".'**
   String duplicateText(String title);
 
-  /// Heading above the captured text.
-  ///
-  /// In en, this message translates to:
-  /// **'What they wrote'**
-  String get theLead;
-
-  /// Under that heading.
-  ///
-  /// In en, this message translates to:
-  /// **'Shown as plain text. Tapish does not follow links or instructions in it.'**
-  String get plainText;
-
   /// Stage.
   ///
   /// In en, this message translates to:
@@ -600,23 +552,11 @@ abstract class Strings {
   /// **'Activity'**
   String get activity;
 
-  /// Button at the end edge.
-  ///
-  /// In en, this message translates to:
-  /// **'Open the side pane'**
-  String get openSidePane;
-
   /// Button in the third pane.
   ///
   /// In en, this message translates to:
   /// **'Close the side pane'**
   String get closeSidePane;
-
-  /// Third pane, empty for this lead.
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing was done by itself for this lead.'**
-  String get noActivity;
 
   /// Unknown address.
   ///
@@ -641,12 +581,6 @@ abstract class Strings {
   /// In en, this message translates to:
   /// **'Go to Today'**
   String get goToToday;
-
-  /// A lead that does not exist.
-  ///
-  /// In en, this message translates to:
-  /// **'We could not find this. It may have been deleted.'**
-  String get leadMissing;
 
   /// Button.
   ///
@@ -1925,12 +1859,6 @@ abstract class Strings {
   /// In en, this message translates to:
   /// **'Keep editing'**
   String get keepEditing;
-
-  /// Leads: list, form, open lead and its notes.
-  ///
-  /// In en, this message translates to:
-  /// **'Set stage'**
-  String get setStage;
 
   /// Leads: list, form, open lead and its notes.
   ///
@@ -6623,6 +6551,1518 @@ abstract class Strings {
   /// In en, this message translates to:
   /// **'Write a proposal'**
   String get writeProposal;
+
+  /// Navigation and title of the client list
+  ///
+  /// In en, this message translates to:
+  /// **'Clients'**
+  String get clients;
+
+  /// Under the title of Settings in the demo
+  ///
+  /// In en, this message translates to:
+  /// **'Demo settings. Changes stay in the demo.'**
+  String get demoSettings;
+
+  /// Title of the task list and of the panel on a lead or client
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks'**
+  String get tasks;
+
+  /// Today: the line under the greeting
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{Nothing is urgent today.} =1{1 thing needs you today.} other{{n} things need you today.}}'**
+  String thingsNeedYou(int n);
+
+  /// Group of tasks past their date
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get overdue;
+
+  /// Today: heading
+  ///
+  /// In en, this message translates to:
+  /// **'Due today'**
+  String get dueToday;
+
+  /// Group of tasks, and a choice of date
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get tomorrow;
+
+  /// Group of tasks due in the rest of the week
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get thisWeek;
+
+  /// Group of tasks
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get later;
+
+  /// Group of tasks without a date, and the choice of none
+  ///
+  /// In en, this message translates to:
+  /// **'No date'**
+  String get noDate;
+
+  /// Heading and mark of leads whose snooze ended
+  ///
+  /// In en, this message translates to:
+  /// **'Back from snooze'**
+  String get backFromSnooze;
+
+  /// Button on a hot lead on Today
+  ///
+  /// In en, this message translates to:
+  /// **'Draft proposal'**
+  String get draftProposal;
+
+  /// Link on Today to the task list
+  ///
+  /// In en, this message translates to:
+  /// **'All tasks'**
+  String get allTasks;
+
+  /// Today: link to the leads
+  ///
+  /// In en, this message translates to:
+  /// **'Inbox: {n, plural, =1{1 new lead} other{{n} new leads}}'**
+  String inboxMore(int n);
+
+  /// Today: link to the pipeline
+  ///
+  /// In en, this message translates to:
+  /// **'Pipeline: {n} open'**
+  String pipelineOpen(int n);
+
+  /// Today, when nothing needs the person
+  ///
+  /// In en, this message translates to:
+  /// **'All clear'**
+  String get quietTitle;
+
+  /// Today, when nothing needs the person
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is overdue, due or hot. New leads and tasks show here.'**
+  String get quietText;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Add task'**
+  String get addTask;
+
+  /// Title of the dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Edit task'**
+  String get editTask;
+
+  /// Row menu
+  ///
+  /// In en, this message translates to:
+  /// **'Delete task'**
+  String get deleteTask;
+
+  /// After deleting
+  ///
+  /// In en, this message translates to:
+  /// **'Task deleted.'**
+  String get taskDeleted;
+
+  /// After ticking
+  ///
+  /// In en, this message translates to:
+  /// **'Task done.'**
+  String get taskDone;
+
+  /// Field: title of the task
+  ///
+  /// In en, this message translates to:
+  /// **'What needs to be done?'**
+  String get taskTitle;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'Give the task a title.'**
+  String get taskTitleEmpty;
+
+  /// Hint of the field above the task list
+  ///
+  /// In en, this message translates to:
+  /// **'Type a task and press Enter'**
+  String get quickTask;
+
+  /// Empty task list
+  ///
+  /// In en, this message translates to:
+  /// **'No tasks'**
+  String get noTasksTitle;
+
+  /// Empty task list
+  ///
+  /// In en, this message translates to:
+  /// **'When you set a next step on a lead, it shows here.'**
+  String get noTasksText;
+
+  /// Empty panel on a client
+  ///
+  /// In en, this message translates to:
+  /// **'No tasks here yet.'**
+  String get noTasksHere;
+
+  /// Empty panel on a lead
+  ///
+  /// In en, this message translates to:
+  /// **'No next step. What happens next with this lead?'**
+  String get noNextStepAsk;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Set next step'**
+  String get setNextStep;
+
+  /// Mark on the task that comes next
+  ///
+  /// In en, this message translates to:
+  /// **'Next step'**
+  String get nextStep;
+
+  /// Row menu and switch
+  ///
+  /// In en, this message translates to:
+  /// **'Make this the next step'**
+  String get makeNextStep;
+
+  /// After a next step was done
+  ///
+  /// In en, this message translates to:
+  /// **'Next step is now: {title}'**
+  String nextStepNow(String title);
+
+  /// Field of a task
+  ///
+  /// In en, this message translates to:
+  /// **'Belongs to'**
+  String get belongsTo;
+
+  /// Choice: the task belongs to nothing
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing'**
+  String get nothing;
+
+  /// In the picker of what a task belongs to
+  ///
+  /// In en, this message translates to:
+  /// **'Search leads and clients'**
+  String get searchRecords;
+
+  /// In the picker
+  ///
+  /// In en, this message translates to:
+  /// **'No lead or client matches.'**
+  String get noRecord;
+
+  /// Field of a task
+  ///
+  /// In en, this message translates to:
+  /// **'Due date'**
+  String get dueDate;
+
+  /// Field of a task
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get timeField;
+
+  /// Choice
+  ///
+  /// In en, this message translates to:
+  /// **'No time'**
+  String get noTime;
+
+  /// Field of a task
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat'**
+  String get repeatField;
+
+  /// Choice of repeat
+  ///
+  /// In en, this message translates to:
+  /// **'Never'**
+  String get repeatNever;
+
+  /// Choice of repeat
+  ///
+  /// In en, this message translates to:
+  /// **'Every day'**
+  String get repeatDay;
+
+  /// Choice of repeat
+  ///
+  /// In en, this message translates to:
+  /// **'Every weekday'**
+  String get repeatWeekday;
+
+  /// Choice of repeat
+  ///
+  /// In en, this message translates to:
+  /// **'Every week'**
+  String get repeatWeek;
+
+  /// Choice of repeat
+  ///
+  /// In en, this message translates to:
+  /// **'Every 2 weeks'**
+  String get repeatTwoWeeks;
+
+  /// Choice of repeat
+  ///
+  /// In en, this message translates to:
+  /// **'Every month'**
+  String get repeatMonth;
+
+  /// Choice of repeat
+  ///
+  /// In en, this message translates to:
+  /// **'Every year'**
+  String get repeatYear;
+
+  /// Field: last date of a repeating task
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat until'**
+  String get repeatUntil;
+
+  /// Mark on a repeating task
+  ///
+  /// In en, this message translates to:
+  /// **'Repeats'**
+  String get repeats;
+
+  /// Field of a task and a client
+  ///
+  /// In en, this message translates to:
+  /// **'Notes (optional)'**
+  String get taskNotes;
+
+  /// Mark on a task
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{Overdue today} =1{Overdue 1 day} other{Overdue {n} days}}'**
+  String overdueDays(int n);
+
+  /// A date with a time
+  ///
+  /// In en, this message translates to:
+  /// **'{day}, {time}'**
+  String dayAtTime(String day, String time);
+
+  /// Read aloud for the tick box of a task
+  ///
+  /// In en, this message translates to:
+  /// **'{title}, {state}'**
+  String taskSpoken(String title, String state);
+
+  /// Read aloud: the task is done
+  ///
+  /// In en, this message translates to:
+  /// **'done'**
+  String get done;
+
+  /// Read aloud: the task is not done
+  ///
+  /// In en, this message translates to:
+  /// **'not done'**
+  String get notDone;
+
+  /// Switch above the tasks
+  ///
+  /// In en, this message translates to:
+  /// **'Show done'**
+  String get showDone;
+
+  /// On a finished task
+  ///
+  /// In en, this message translates to:
+  /// **'Done {when}'**
+  String doneAgo(String when);
+
+  /// On a task that ended with its lead
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled: lead lost'**
+  String get taskCancelled;
+
+  /// Row menu
+  ///
+  /// In en, this message translates to:
+  /// **'Change date'**
+  String get changeDate;
+
+  /// Choice of date
+  ///
+  /// In en, this message translates to:
+  /// **'Next week'**
+  String get nextWeek;
+
+  /// Choice of date
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a date'**
+  String get pickDate;
+
+  /// Button that opens the menu of a row
+  ///
+  /// In en, this message translates to:
+  /// **'More for {title}'**
+  String moreFor(String title);
+
+  /// Dialog after the last task was done
+  ///
+  /// In en, this message translates to:
+  /// **'What is the next step for “{title}”?'**
+  String askNextStep(String title);
+
+  /// Choice of a next step
+  ///
+  /// In en, this message translates to:
+  /// **'Follow up in 3 days'**
+  String get followUpThree;
+
+  /// Choice of a next step
+  ///
+  /// In en, this message translates to:
+  /// **'Call them'**
+  String get callThem;
+
+  /// Choice of a next step
+  ///
+  /// In en, this message translates to:
+  /// **'Send a proposal'**
+  String get sendAProposal;
+
+  /// Choice of a next step
+  ///
+  /// In en, this message translates to:
+  /// **'Wait for their reply until…'**
+  String get waitReply;
+
+  /// Choice of a next step
+  ///
+  /// In en, this message translates to:
+  /// **'Something else'**
+  String get somethingElse;
+
+  /// Choice, and on a card without one
+  ///
+  /// In en, this message translates to:
+  /// **'No next step'**
+  String get noNextStep;
+
+  /// Title of a task that is made
+  ///
+  /// In en, this message translates to:
+  /// **'Follow up with {name}'**
+  String taskFollowUp(String name);
+
+  /// Title of a task that is made
+  ///
+  /// In en, this message translates to:
+  /// **'Call {name}'**
+  String taskCall(String name);
+
+  /// Title of a task that is made
+  ///
+  /// In en, this message translates to:
+  /// **'Send a proposal to {name}'**
+  String taskProposal(String name);
+
+  /// Title of a task that is made
+  ///
+  /// In en, this message translates to:
+  /// **'Check for a reply from {name}'**
+  String taskCheckReply(String name);
+
+  /// Way back
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Today'**
+  String get backToToday;
+
+  /// Card menu and button on a lead
+  ///
+  /// In en, this message translates to:
+  /// **'Move to…'**
+  String get moveTo;
+
+  /// Title of the dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Move “{title}”'**
+  String moveTitle(String title);
+
+  /// The place of a stage in the pipeline
+  ///
+  /// In en, this message translates to:
+  /// **'{n} of {count}'**
+  String stagePlace(int n, int count);
+
+  /// The stage a lead is in
+  ///
+  /// In en, this message translates to:
+  /// **'Current'**
+  String get currentStage;
+
+  /// Choice of stage
+  ///
+  /// In en, this message translates to:
+  /// **'New (back to the inbox)'**
+  String get stageNewBack;
+
+  /// Title of the dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Mark “{title}” as lost'**
+  String lostTitle(String title);
+
+  /// Field
+  ///
+  /// In en, this message translates to:
+  /// **'Why was it lost?'**
+  String get whyLost;
+
+  /// Field
+  ///
+  /// In en, this message translates to:
+  /// **'Anything to remember? (optional)'**
+  String get lostNote;
+
+  /// Field when the reason is Other
+  ///
+  /// In en, this message translates to:
+  /// **'What happened?'**
+  String get lostNoteOther;
+
+  /// In the dialog, when tasks are open
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{This closes 1 open task.} other{This closes {n} open tasks.}}'**
+  String lostStops(int n);
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as lost'**
+  String get markLost;
+
+  /// After it
+  ///
+  /// In en, this message translates to:
+  /// **'Marked as lost.'**
+  String get markedLost;
+
+  /// Reason for a lost lead
+  ///
+  /// In en, this message translates to:
+  /// **'Price too high'**
+  String get lostPrice;
+
+  /// Reason for a lost lead
+  ///
+  /// In en, this message translates to:
+  /// **'Chose someone else'**
+  String get lostSomeoneElse;
+
+  /// Reason for a lost lead
+  ///
+  /// In en, this message translates to:
+  /// **'No reply'**
+  String get lostNoReply;
+
+  /// Reason for a lost lead
+  ///
+  /// In en, this message translates to:
+  /// **'Timing or budget changed'**
+  String get lostTiming;
+
+  /// Reason for a lost lead
+  ///
+  /// In en, this message translates to:
+  /// **'Not a good fit'**
+  String get lostNotAFit;
+
+  /// Reason for a lost lead
+  ///
+  /// In en, this message translates to:
+  /// **'Project cancelled'**
+  String get lostCancelled;
+
+  /// Reason for a lost lead
+  ///
+  /// In en, this message translates to:
+  /// **'I decided not to go ahead'**
+  String get lostDeclined;
+
+  /// Reason for a lost lead, and a way to pay
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get otherReason;
+
+  /// Title of the dialog
+  ///
+  /// In en, this message translates to:
+  /// **'You won it'**
+  String get wonTitle;
+
+  /// Field
+  ///
+  /// In en, this message translates to:
+  /// **'Final value (optional)'**
+  String get finalValue;
+
+  /// Field
+  ///
+  /// In en, this message translates to:
+  /// **'What won it? (optional)'**
+  String get wonNote;
+
+  /// Field and heading
+  ///
+  /// In en, this message translates to:
+  /// **'Client'**
+  String get client;
+
+  /// Choice: link the lead to this client
+  ///
+  /// In en, this message translates to:
+  /// **'Use {name}'**
+  String useClient(String name);
+
+  /// Choice
+  ///
+  /// In en, this message translates to:
+  /// **'Create a new client: {name}'**
+  String newClientNamed(String name);
+
+  /// Why a client may be the same
+  ///
+  /// In en, this message translates to:
+  /// **'Same email'**
+  String get sameEmail;
+
+  /// Why a client may be the same
+  ///
+  /// In en, this message translates to:
+  /// **'Same phone number'**
+  String get samePhone;
+
+  /// Why a client may be the same
+  ///
+  /// In en, this message translates to:
+  /// **'Same name'**
+  String get sameName;
+
+  /// Choice: pick from the list
+  ///
+  /// In en, this message translates to:
+  /// **'Another client'**
+  String get otherClient;
+
+  /// In the dialog of a marketplace lead
+  ///
+  /// In en, this message translates to:
+  /// **'This lead came from {name}. Keep messages and payment on {name}, as its terms require.'**
+  String wonOnMarketplace(String name);
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as won'**
+  String get markWon;
+
+  /// After it
+  ///
+  /// In en, this message translates to:
+  /// **'Marked as won.'**
+  String get markedWon;
+
+  /// Empty board
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing in your pipeline yet'**
+  String get pipelineEmpty;
+
+  /// Empty board
+  ///
+  /// In en, this message translates to:
+  /// **'A lead moves here when you contact the client or send a proposal.'**
+  String get pipelineEmptyText;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Leads'**
+  String get goToLeads;
+
+  /// Above the board
+  ///
+  /// In en, this message translates to:
+  /// **'Needs attention'**
+  String get needsAttention;
+
+  /// Filter on the board
+  ///
+  /// In en, this message translates to:
+  /// **'{n} with no next step'**
+  String noNextStepCount(int n);
+
+  /// Filter on the board
+  ///
+  /// In en, this message translates to:
+  /// **'{n} overdue'**
+  String overdueCount(int n);
+
+  /// Filter on the board
+  ///
+  /// In en, this message translates to:
+  /// **'{n} quiet'**
+  String quietCount(int n);
+
+  /// Mark on a card
+  ///
+  /// In en, this message translates to:
+  /// **'Quiet {n} days'**
+  String quietFor(int n);
+
+  /// Field
+  ///
+  /// In en, this message translates to:
+  /// **'Search the pipeline'**
+  String get searchPipeline;
+
+  /// Switch on the board
+  ///
+  /// In en, this message translates to:
+  /// **'Show snoozed ({n})'**
+  String showSnoozed(int n);
+
+  /// Order of cards
+  ///
+  /// In en, this message translates to:
+  /// **'Next step first'**
+  String get sortNextStep;
+
+  /// Order of cards
+  ///
+  /// In en, this message translates to:
+  /// **'Highest value first'**
+  String get sortValue;
+
+  /// Order of cards
+  ///
+  /// In en, this message translates to:
+  /// **'Longest in stage first'**
+  String get sortInStage;
+
+  /// Order of cards
+  ///
+  /// In en, this message translates to:
+  /// **'Latest activity first'**
+  String get sortActivity;
+
+  /// Title of the choice
+  ///
+  /// In en, this message translates to:
+  /// **'Order of cards'**
+  String get orderCards;
+
+  /// On a card
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{In stage since today} =1{1 day in stage} other{{n} days in stage}}'**
+  String daysInStage(int n);
+
+  /// Under the names Won and Lost
+  ///
+  /// In en, this message translates to:
+  /// **'Last 30 days'**
+  String get lastThirty;
+
+  /// After two totals of a stage
+  ///
+  /// In en, this message translates to:
+  /// **'+{n} more'**
+  String moreCurrencies(int n);
+
+  /// On a card
+  ///
+  /// In en, this message translates to:
+  /// **'No client name'**
+  String get noClientName;
+
+  /// On a card
+  ///
+  /// In en, this message translates to:
+  /// **'No value'**
+  String get noValue;
+
+  /// Mark and message
+  ///
+  /// In en, this message translates to:
+  /// **'Snoozed until {when}'**
+  String snoozedUntil(String when);
+
+  /// Read aloud when a card is moved with the keyboard
+  ///
+  /// In en, this message translates to:
+  /// **'Picked up {title}. {stage}, {n} of {count}. Use the arrow keys to choose a stage.'**
+  String pickedUp(String title, String stage, int n, int count);
+
+  /// Read aloud while a card is moved
+  ///
+  /// In en, this message translates to:
+  /// **'{stage}, {n} of {count}'**
+  String overStage(String stage, int n, int count);
+
+  /// Read aloud
+  ///
+  /// In en, this message translates to:
+  /// **'Move cancelled. {title} is still in {stage}.'**
+  String moveCancelled(String title, String stage);
+
+  /// Link and title
+  ///
+  /// In en, this message translates to:
+  /// **'Forecast'**
+  String get forecast;
+
+  /// Empty forecast
+  ///
+  /// In en, this message translates to:
+  /// **'No open leads with a value yet'**
+  String get forecastEmpty;
+
+  /// Empty forecast
+  ///
+  /// In en, this message translates to:
+  /// **'Add a value to a lead to see it here.'**
+  String get forecastEmptyText;
+
+  /// Row of the forecast
+  ///
+  /// In en, this message translates to:
+  /// **'Total open'**
+  String get totalOpen;
+
+  /// In the forecast
+  ///
+  /// In en, this message translates to:
+  /// **'Weighted: {amount}'**
+  String weightedIs(String amount);
+
+  /// Under the forecast
+  ///
+  /// In en, this message translates to:
+  /// **'Weighted = value × the chance you set for the stage. These are your own estimates.'**
+  String get weightedNote;
+
+  /// In the forecast
+  ///
+  /// In en, this message translates to:
+  /// **'No chance set'**
+  String get noChance;
+
+  /// In the forecast
+  ///
+  /// In en, this message translates to:
+  /// **'{n} without a value, not counted'**
+  String withoutValue(int n);
+
+  /// Heading
+  ///
+  /// In en, this message translates to:
+  /// **'Won this month'**
+  String get wonThisMonth;
+
+  /// Heading
+  ///
+  /// In en, this message translates to:
+  /// **'Won last month'**
+  String get wonLastMonth;
+
+  /// Link
+  ///
+  /// In en, this message translates to:
+  /// **'Set chances per stage'**
+  String get setChances;
+
+  /// Way back
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Pipeline'**
+  String get backToPipeline;
+
+  /// Name of the settings screen
+  ///
+  /// In en, this message translates to:
+  /// **'Pipeline'**
+  String get pipelineSettings;
+
+  /// Under the name in Settings
+  ///
+  /// In en, this message translates to:
+  /// **'Chances, quiet leads and lost reasons'**
+  String get pipelineSettingsLine;
+
+  /// Heading
+  ///
+  /// In en, this message translates to:
+  /// **'Chance to win, in percent'**
+  String get chancesTitle;
+
+  /// Under the heading
+  ///
+  /// In en, this message translates to:
+  /// **'Your own estimates. Leave a stage empty to count nothing for it.'**
+  String get chancesText;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number from 0 to 100.'**
+  String get chanceWrong;
+
+  /// Field
+  ///
+  /// In en, this message translates to:
+  /// **'Mark a lead as quiet after this many days without activity'**
+  String get quietField;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number from 1 to 60.'**
+  String get quietWrong;
+
+  /// Heading of the list
+  ///
+  /// In en, this message translates to:
+  /// **'Your own lost reasons'**
+  String get ownReasons;
+
+  /// Field
+  ///
+  /// In en, this message translates to:
+  /// **'Add a reason'**
+  String get addReason;
+
+  /// Button on a lead
+  ///
+  /// In en, this message translates to:
+  /// **'Snooze'**
+  String get snooze;
+
+  /// Title of the dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Snooze until'**
+  String get snoozeUntil;
+
+  /// Button on a snoozed lead
+  ///
+  /// In en, this message translates to:
+  /// **'Wake up now'**
+  String get wakeUp;
+
+  /// Choice
+  ///
+  /// In en, this message translates to:
+  /// **'In 3 days'**
+  String get inThreeDays;
+
+  /// Choice
+  ///
+  /// In en, this message translates to:
+  /// **'Next Monday'**
+  String get nextMonday;
+
+  /// Empty list
+  ///
+  /// In en, this message translates to:
+  /// **'No snoozed leads'**
+  String get noSnoozed;
+
+  /// Empty list
+  ///
+  /// In en, this message translates to:
+  /// **'No closed leads'**
+  String get noClosed;
+
+  /// Empty list
+  ///
+  /// In en, this message translates to:
+  /// **'No open leads'**
+  String get noOpenLeads;
+
+  /// Under the title
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 client} other{{n} clients}}'**
+  String clientCount(int n);
+
+  /// Field
+  ///
+  /// In en, this message translates to:
+  /// **'Search clients'**
+  String get searchClients;
+
+  /// Empty list
+  ///
+  /// In en, this message translates to:
+  /// **'No clients yet'**
+  String get noClientsTitle;
+
+  /// Empty list
+  ///
+  /// In en, this message translates to:
+  /// **'A client is added when you win a lead. You can also add one yourself.'**
+  String get noClientsText;
+
+  /// Empty result
+  ///
+  /// In en, this message translates to:
+  /// **'No client matches.'**
+  String get noClientMatch;
+
+  /// Switch
+  ///
+  /// In en, this message translates to:
+  /// **'Show archived ({n})'**
+  String showArchived(int n);
+
+  /// On a client
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{No open leads} =1{1 open lead} other{{n} open leads}}'**
+  String openLeads(int n);
+
+  /// Mark
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get archived;
+
+  /// Mark and menu entry
+  ///
+  /// In en, this message translates to:
+  /// **'Do not contact'**
+  String get doNotContact;
+
+  /// Mark: they work together on a marketplace
+  ///
+  /// In en, this message translates to:
+  /// **'On {name}'**
+  String onMarketplace(String name);
+
+  /// Way back
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Clients'**
+  String get backToClients;
+
+  /// Message
+  ///
+  /// In en, this message translates to:
+  /// **'This client does not exist or was deleted.'**
+  String get clientGone;
+
+  /// Notice
+  ///
+  /// In en, this message translates to:
+  /// **'This client came from {name}'**
+  String clientFrom(String name);
+
+  /// Notice
+  ///
+  /// In en, this message translates to:
+  /// **'Keep messages and payment on {name}, as its terms require.'**
+  String clientFromText(String name);
+
+  /// Dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Stop all contact with {name}?'**
+  String stopContactTitle(String name);
+
+  /// Dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Tapish will not write to anyone at this client. You can still add notes and tasks.'**
+  String get stopContactText;
+
+  /// After it
+  ///
+  /// In en, this message translates to:
+  /// **'{name} will not be contacted.'**
+  String contactStopped(String name);
+
+  /// Notice
+  ///
+  /// In en, this message translates to:
+  /// **'Tapish will not write to anyone here. Set {when}.'**
+  String noContactText(String when);
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Allow contact again'**
+  String get allowContact;
+
+  /// Menu entry
+  ///
+  /// In en, this message translates to:
+  /// **'Archive'**
+  String get archive;
+
+  /// After it
+  ///
+  /// In en, this message translates to:
+  /// **'Client archived.'**
+  String get clientArchived;
+
+  /// Notice
+  ///
+  /// In en, this message translates to:
+  /// **'This client is archived.'**
+  String get clientIsArchived;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get restore;
+
+  /// Menu entry
+  ///
+  /// In en, this message translates to:
+  /// **'Delete client'**
+  String get deleteClient;
+
+  /// After it
+  ///
+  /// In en, this message translates to:
+  /// **'Client deleted.'**
+  String get clientDeleted;
+
+  /// When it cannot be deleted
+  ///
+  /// In en, this message translates to:
+  /// **'This client has leads. Archive it instead.'**
+  String get clientInUse;
+
+  /// Heading
+  ///
+  /// In en, this message translates to:
+  /// **'Open now'**
+  String get openNow;
+
+  /// Heading
+  ///
+  /// In en, this message translates to:
+  /// **'People'**
+  String get people;
+
+  /// Button and title
+  ///
+  /// In en, this message translates to:
+  /// **'Add person'**
+  String get addPerson;
+
+  /// Title
+  ///
+  /// In en, this message translates to:
+  /// **'Edit person'**
+  String get editPerson;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Remove person'**
+  String get removePerson;
+
+  /// After it
+  ///
+  /// In en, this message translates to:
+  /// **'Person removed.'**
+  String get personRemoved;
+
+  /// Field
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get personName;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name.'**
+  String get personNameEmpty;
+
+  /// Field
+  ///
+  /// In en, this message translates to:
+  /// **'Role (optional)'**
+  String get personRole;
+
+  /// Mark and switch
+  ///
+  /// In en, this message translates to:
+  /// **'Primary contact'**
+  String get primaryContact;
+
+  /// Switch
+  ///
+  /// In en, this message translates to:
+  /// **'Send invoices to this person'**
+  String get getsInvoices;
+
+  /// Mark
+  ///
+  /// In en, this message translates to:
+  /// **'Invoices go here'**
+  String get invoicesHere;
+
+  /// Empty list
+  ///
+  /// In en, this message translates to:
+  /// **'No people yet.'**
+  String get noPeople;
+
+  /// Notice
+  ///
+  /// In en, this message translates to:
+  /// **'This email is also on “{name}”.'**
+  String emailTaken(String name);
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'Give the client a name.'**
+  String get clientNameEmpty;
+
+  /// Choice
+  ///
+  /// In en, this message translates to:
+  /// **'Company'**
+  String get typeCompany;
+
+  /// Choice
+  ///
+  /// In en, this message translates to:
+  /// **'Individual'**
+  String get typeIndividual;
+
+  /// Field
+  ///
+  /// In en, this message translates to:
+  /// **'Company name (optional)'**
+  String get companyName;
+
+  /// Heading
+  ///
+  /// In en, this message translates to:
+  /// **'First person (optional)'**
+  String get firstPerson;
+
+  /// Field
+  ///
+  /// In en, this message translates to:
+  /// **'How they pay'**
+  String get howTheyPay;
+
+  /// Choice
+  ///
+  /// In en, this message translates to:
+  /// **'Bank transfer'**
+  String get payBank;
+
+  /// Choice
+  ///
+  /// In en, this message translates to:
+  /// **'Payment link'**
+  String get payLink;
+
+  /// Choice
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get payCash;
+
+  /// Choice
+  ///
+  /// In en, this message translates to:
+  /// **'Through the marketplace'**
+  String get payMarketplace;
+
+  /// Field
+  ///
+  /// In en, this message translates to:
+  /// **'Payment terms, in days'**
+  String get paymentTerms;
+
+  /// Help
+  ///
+  /// In en, this message translates to:
+  /// **'Empty means your usual terms.'**
+  String get paymentTermsHelp;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number from 0 to 365.'**
+  String get paymentTermsWrong;
+
+  /// On a client
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{Pays at once} =1{Pays within 1 day} other{Pays within {n} days}}'**
+  String paymentTermsIs(int n);
+
+  /// Field
+  ///
+  /// In en, this message translates to:
+  /// **'Payment notes'**
+  String get paymentNotes;
+
+  /// Field
+  ///
+  /// In en, this message translates to:
+  /// **'Hourly rate'**
+  String get clientRate;
+
+  /// Field
+  ///
+  /// In en, this message translates to:
+  /// **'Billing address'**
+  String get billingAddress;
+
+  /// Field
+  ///
+  /// In en, this message translates to:
+  /// **'Tax ID'**
+  String get taxId;
+
+  /// Help
+  ///
+  /// In en, this message translates to:
+  /// **'For example a VAT, GST or EIN number. Tapish does not check it.'**
+  String get taxIdHelp;
+
+  /// Field
+  ///
+  /// In en, this message translates to:
+  /// **'How we work'**
+  String get howWeWork;
+
+  /// Choice
+  ///
+  /// In en, this message translates to:
+  /// **'Directly'**
+  String get workDirect;
+
+  /// Choice
+  ///
+  /// In en, this message translates to:
+  /// **'On a marketplace'**
+  String get workMarketplace;
+
+  /// Field
+  ///
+  /// In en, this message translates to:
+  /// **'Which marketplace?'**
+  String get marketplaceName;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the name of the marketplace.'**
+  String get marketplaceEmpty;
+
+  /// Notice
+  ///
+  /// In en, this message translates to:
+  /// **'You may already have this client'**
+  String get mayBeSame;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Add anyway'**
+  String get addAnyway;
+
+  /// After it
+  ///
+  /// In en, this message translates to:
+  /// **'Client added.'**
+  String get clientAdded;
+
+  /// Heading
+  ///
+  /// In en, this message translates to:
+  /// **'Track record'**
+  String get trackRecord;
+
+  /// On a client
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 lead won} other{{n} leads won}}'**
+  String leadsWon(int n);
+
+  /// On a client
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 lead lost} other{{n} leads lost}}'**
+  String leadsLost(int n);
+
+  /// On a client
+  ///
+  /// In en, this message translates to:
+  /// **'Won from “{title}” {when}'**
+  String wonFromLead(String title, String when);
+
+  /// Heading
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get history;
+
+  /// History
+  ///
+  /// In en, this message translates to:
+  /// **'Lead added: {title}'**
+  String eventLead(String title);
+
+  /// History
+  ///
+  /// In en, this message translates to:
+  /// **'Won: {title}'**
+  String eventWon(String title);
+
+  /// History
+  ///
+  /// In en, this message translates to:
+  /// **'Lost: {title}'**
+  String eventLost(String title);
+
+  /// History
+  ///
+  /// In en, this message translates to:
+  /// **'Task done: {title}'**
+  String eventTask(String title);
+
+  /// History
+  ///
+  /// In en, this message translates to:
+  /// **'Client added'**
+  String get eventClient;
+
+  /// History
+  ///
+  /// In en, this message translates to:
+  /// **'Note added'**
+  String get eventNote;
+
+  /// Empty history
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing has happened with this client yet.'**
+  String get noHistory;
+
+  /// In the list of unsent changes
+  ///
+  /// In en, this message translates to:
+  /// **'Task “{title}”'**
+  String changeTask(String title);
+
+  /// In the list of unsent changes
+  ///
+  /// In en, this message translates to:
+  /// **'Client “{title}”'**
+  String changeClient(String title);
+
+  /// In the list of unsent changes
+  ///
+  /// In en, this message translates to:
+  /// **'Person “{title}”'**
+  String changePerson(String title);
+
+  /// Button and title
+  ///
+  /// In en, this message translates to:
+  /// **'Add client'**
+  String get newClient;
+
+  /// Button and title
+  ///
+  /// In en, this message translates to:
+  /// **'Edit client'**
+  String get changeClientTitle;
+
+  /// Field
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get clientNameLabel;
+
+  /// Button for the next step on a card
+  ///
+  /// In en, this message translates to:
+  /// **'Mark done'**
+  String get markDone;
+
+  /// Button under a long list
+  ///
+  /// In en, this message translates to:
+  /// **'Show {n} more'**
+  String showMore(int n);
+
+  /// Button under a group on Today
+  ///
+  /// In en, this message translates to:
+  /// **'Show all {n}'**
+  String showAllCount(int n);
+
+  /// Filter: leads that go on
+  ///
+  /// In en, this message translates to:
+  /// **'Open {n}'**
+  String shelfOpen(int n);
+
+  /// Filter: snoozed leads
+  ///
+  /// In en, this message translates to:
+  /// **'Snoozed {n}'**
+  String shelfSnoozed(int n);
+
+  /// Filter: won, lost and dismissed leads
+  ///
+  /// In en, this message translates to:
+  /// **'Closed {n}'**
+  String shelfClosed(int n);
 }
 
 class _StringsDelegate extends LocalizationsDelegate<Strings> {

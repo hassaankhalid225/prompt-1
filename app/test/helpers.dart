@@ -22,7 +22,7 @@ import 'package:tapish/core/sync/domain/sync_server.dart';
 import 'package:tapish/features/auth/domain/auth_service.dart';
 import 'package:tapish/features/auth/presentation/auth_controller.dart';
 import 'package:tapish/features/demo/data/demo_providers.dart';
-import 'package:tapish/features/demo/domain/workspace.dart';
+import 'package:tapish/features/demo/data/demo_server.dart';
 import 'package:tapish/features/settings/presentation/data_screen.dart';
 import 'package:tapish/features/studio/data/memory_ai.dart';
 import 'package:tapish/features/studio/data/my_studio.dart';
@@ -32,9 +32,11 @@ import 'package:tapish/features/sync/presentation/web_notices.dart';
 import 'package:tapish/features/workspace/presentation/workspace_controller.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
 
-Workspace readWorkspace() => Workspace.fromJson(
+/// The demo as it is in the app, filled at [now].
+DemoServer readDemo({DateTime? now}) => DemoServer(
   jsonDecode(File('assets/demo/workspace.json').readAsStringSync())
       as Map<String, Object?>,
+  now: now,
 );
 
 void setWindow(WidgetTester tester, double width, [double height = 900]) {
@@ -52,7 +54,7 @@ Future<ProviderContainer> openApp(
   double height = 844,
   double textScale = 1,
   Map<String, Object> stored = const {},
-  FutureOr<Workspace> Function()? load,
+  DemoServer? demo,
   AuthService? auth,
   Stream<bool>? online,
   RowServer? rows,
@@ -76,35 +78,39 @@ Future<ProviderContainer> openApp(
   SharedPreferences.setMockInitialValues(stored);
   final memory = rows ?? MemoryRows(() => auth?.account?.id);
   final backend = MemoryBackend();
+  final preferences = await SharedPreferences.getInstance();
   final container = ProviderContainer(
     retry: (_, _) => null,
     overrides: [
-      preferencesProvider.overrideWithValue(
-        await SharedPreferences.getInstance(),
-      ),
-      workspaceProvider.overrideWith((ref) => (load ?? readWorkspace)()),
-      authServiceProvider.overrideWithValue(auth),
-      rowServerProvider.overrideWithValue(memory),
-      aiServerProvider.overrideWithValue(
-        ai ??
-            (memory is MemoryRows && sync == null
-                ? MemoryAi(backend, memory)
-                : null),
-      ),
+      demoSwitchProvider.overrideWithValue(TestDemoSwitch()),
+      if (demo == null) preferencesProvider.overrideWithValue(preferences),
+      ...?demo?.overrides(preferences),
+      if (demo == null) ...[
+        authServiceProvider.overrideWithValue(auth),
+        rowServerProvider.overrideWithValue(memory),
+        aiServerProvider.overrideWithValue(
+          ai ??
+              (memory is MemoryRows && sync == null
+                  ? MemoryAi(backend, memory)
+                  : null),
+        ),
+        syncServerProvider.overrideWithValue(sync ?? backend.signIn('sample')),
+        openDatabaseProvider.overrideWithValue(
+          (name) => DatabaseConnection(
+            databases?.call(name) ?? database ?? NativeDatabase.memory(),
+            closeStreamsSynchronously: true,
+          ),
+        ),
+      ],
       if (openLink != null) openLinkProvider.overrideWithValue(openLink),
       if (saveFile != null) saveFileProvider.overrideWithValue(saveFile),
-      devicePlaceProvider.overrideWith(
-        (ref) => (timeZone: 'Asia/Karachi', country: 'PK'),
-      ),
-      syncServerProvider.overrideWithValue(sync ?? backend.signIn('sample')),
-      openDatabaseProvider.overrideWithValue(
-        (name) => DatabaseConnection(
-          databases?.call(name) ?? database ?? NativeDatabase.memory(),
-          closeStreamsSynchronously: true,
+      if (demo == null)
+        devicePlaceProvider.overrideWith(
+          (ref) => (timeZone: 'Asia/Karachi', country: 'PK'),
         ),
-      ),
       servedVersionProvider.overrideWithValue(version ?? () async => null),
-      onlineProvider.overrideWith((ref) => online ?? Stream.value(true)),
+      if (demo == null)
+        onlineProvider.overrideWith((ref) => online ?? Stream.value(true)),
     ],
   );
   addTearDown(container.dispose);
@@ -114,6 +120,19 @@ Future<ProviderContainer> openApp(
   );
   await tester.pumpAndSettle();
   return container;
+}
+
+/// Counts what the demo menu asks for. The switch itself is tested with
+/// AppRoot.
+class TestDemoSwitch implements DemoSwitch {
+  int entered = 0;
+  int left = 0;
+
+  @override
+  Future<void> enter() async => entered++;
+
+  @override
+  Future<void> leave() async => left++;
 }
 
 String pathOf(ProviderContainer container) =>

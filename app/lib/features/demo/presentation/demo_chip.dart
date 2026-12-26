@@ -1,13 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tapish/core/design/components/controls.dart';
 import 'package:tapish/core/design/components/status.dart';
 import 'package:tapish/core/design/components/surfaces.dart';
 import 'package:tapish/core/design/theme.dart';
-import 'package:tapish/core/router/router.dart';
 import 'package:tapish/features/demo/data/demo_providers.dart';
-import 'package:tapish/features/studio/data/demo_studio.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
 
 /// DEMO-02: always on screen in the demo, always with its word.
@@ -64,9 +63,8 @@ class _DemoMenu extends ConsumerWidget {
             label: s.demoLeave,
             icon: TapishIcons.arrowStart,
             onPressed: () {
-              final router = GoRouter.of(context);
               Navigator.pop(context);
-              router.go(Routes.welcome);
+              unawaited(ref.read(demoSwitchProvider).leave());
             },
           ),
         ],
@@ -101,9 +99,6 @@ class _DemoMenu extends ConsumerWidget {
     );
     if (!(yes ?? false)) return;
     await settings.reset();
-    ref.read(demoStudioProvider.notifier).reset();
-    if (!context.mounted) return;
-    showTapishSnack(context, s.demoResetDone);
-    Navigator.pop(context);
+    await ref.read(demoSwitchProvider).enter();
   }
 }

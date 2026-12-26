@@ -191,6 +191,18 @@ class MyWorkspace {
   List<String> get origins =>
       (workspace['lead_origins']! as List<Object?>).cast<String>();
 
+  /// A lead is quiet after so many days without activity.
+  int get quietDays => workspace['quiet_days'] as int? ?? 7;
+
+  /// The chance to win for each stage, in percent, where one was set.
+  Map<String, int> get stageChances =>
+      (workspace['stage_chances'] as Map<String, Object?>? ?? const {})
+          .cast<String, int>();
+
+  /// Reasons for a lost lead in the workspace's own words.
+  List<String> get lostReasons =>
+      (workspace['lost_reasons'] as List<Object?>? ?? const []).cast<String>();
+
   /// Null until the person was asked.
   bool? get aiHelpMine => person['ai_help'] as bool?;
   bool get aiHelpHere => workspace['ai_help'] as bool? ?? false;

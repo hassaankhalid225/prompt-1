@@ -48,6 +48,7 @@ class Pressable extends StatefulWidget {
     this.excludeChild = false,
     this.minTarget = true,
     this.insetRing = false,
+    this.onKey,
   });
 
   final Widget Function(BuildContext context, PressState state) builder;
@@ -65,6 +66,9 @@ class Pressable extends StatefulWidget {
   /// Draws the ring inside, for a full-width row whose edges are clipped.
   final bool insetRing;
 
+  /// Sees a key before Enter and Space press the control.
+  final KeyEventResult Function(KeyEvent event)? onKey;
+
   @override
   State<Pressable> createState() => _PressableState();
 }
@@ -73,6 +77,16 @@ class _PressableState extends State<Pressable> {
   bool _hover = false;
   bool _focus = false;
   bool _pressed = false;
+  late final _node = FocusNode(
+    onKeyEvent: (_, event) =>
+        widget.onKey?.call(event) ?? KeyEventResult.ignored,
+  );
+
+  @override
+  void dispose() {
+    _node.dispose();
+    super.dispose();
+  }
 
   void _activate() {
     widget.onPressed?.call();
@@ -138,6 +152,7 @@ class _PressableState extends State<Pressable> {
       checked: widget.checked,
       label: widget.label,
       child: FocusableActionDetector(
+        focusNode: _node,
         enabled: enabled,
         mouseCursor: enabled
             ? SystemMouseCursors.click

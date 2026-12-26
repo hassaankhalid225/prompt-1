@@ -9,9 +9,7 @@ import 'package:tapish/core/design/theme.dart';
 import 'package:tapish/core/router/router.dart';
 import 'package:tapish/core/sync/domain/sync_server.dart';
 import 'package:tapish/features/demo/data/demo_providers.dart';
-import 'package:tapish/features/demo/presentation/demo_chip.dart';
 import 'package:tapish/features/settings/presentation/keep_account.dart';
-import 'package:tapish/features/shell/presentation/side_pane.dart';
 import 'package:tapish/features/sync/presentation/device.dart';
 import 'package:tapish/features/sync/presentation/sync_mark.dart';
 import 'package:tapish/features/sync/presentation/web_notices.dart';
@@ -41,20 +39,13 @@ enum WindowSize {
 
 typedef _Place = ({String name, TapishIconData icon, String path});
 
-/// SHELL-01 and SHELL-03: the frame around every screen of the demo and of the
-/// signed-in app. A place joins the navigation in the phase that builds its
-/// first screen.
+/// SHELL-01 and SHELL-03: the frame around every screen of the app. A place
+/// joins the navigation in the phase that builds its first screen.
 class TapishShell extends ConsumerStatefulWidget {
-  const TapishShell({
-    required this.location,
-    required this.shell,
-    super.key,
-    this.demo = false,
-  });
+  const TapishShell({required this.location, required this.shell, super.key});
 
   final String location;
   final StatefulNavigationShell shell;
-  final bool demo;
 
   @override
   ConsumerState<TapishShell> createState() => _TapishShellState();
@@ -71,42 +62,32 @@ class _TapishShellState extends ConsumerState<TapishShell> {
 
   @override
   Widget build(BuildContext context) {
-    final TapishShell(:location, :shell, :demo) = widget;
+    final TapishShell(:location, :shell) = widget;
+    final demo = ref.watch(demoProvider);
     final s = Strings.of(context);
     final size = WindowSize.of(context);
-    if (!demo) {
-      if (ref.watch(myWorkspaceProvider).error case DeletionAsked(:final on)) {
-        return KeepAccount(on);
-      }
+    if (ref.watch(myWorkspaceProvider).error case DeletionAsked(:final on)) {
+      return KeepAccount(on);
     }
     // Keeps the database open and in sync while the signed-in app is shown.
-    if (!demo) ref.watch(deviceProvider);
-    final leads = demo ? Routes.leads : Routes.myLeads;
-    final places = demo
-        ? <_Place>[
-            (name: s.today, icon: TapishIcons.today, path: Routes.today),
-            (name: s.leads, icon: TapishIcons.leads, path: leads),
-            (
-              name: s.pipeline,
-              icon: TapishIcons.pipeline,
-              path: Routes.pipeline,
-            ),
-          ]
-        : <_Place>[
-            (name: s.leads, icon: TapishIcons.leads, path: leads),
-            (
-              name: s.settings,
-              icon: TapishIcons.settings,
-              path: Routes.settings,
-            ),
-          ];
+    ref.watch(deviceProvider);
+    final places = <_Place>[
+      (name: s.today, icon: TapishIcons.today, path: Routes.today),
+      (name: s.leads, icon: TapishIcons.leads, path: Routes.myLeads),
+      (name: s.pipeline, icon: TapishIcons.pipeline, path: Routes.pipeline),
+      (name: s.clients, icon: TapishIcons.clients, path: Routes.clients),
+      (name: s.settings, icon: TapishIcons.settings, path: Routes.settings),
+    ];
     final current = places.indexWhere((p) => location.startsWith(p.path));
     final title = current < 0 ? s.notFoundWindow : places[current].name;
 
     // Opening the current place again goes back to its first screen.
     void open(int i) => shell.goBranch(i, initialLocation: i == current);
 
-    final onRecord = size == WindowSize.phone && location.startsWith('$leads/');
+    final onRecord =
+        size == WindowSize.phone &&
+        (location.startsWith('${Routes.myLeads}/') ||
+            location.startsWith('${Routes.clients}/'));
     final content = Semantics(
       container: true,
       explicitChildNodes: true,
@@ -127,12 +108,8 @@ class _TapishShellState extends ConsumerState<TapishShell> {
       current: current,
       onOpen: open,
       size: size,
-      workspace:
-          (demo
-              ? ref.watch(workspaceProvider).value?.name
-              : ref.watch(myWorkspaceProvider).value?.name) ??
-          '',
-      mark: demo ? const DemoChip() : const SyncMark(word: true),
+      workspace: ref.watch(myWorkspaceProvider).value?.name ?? '',
+      mark: const SyncMark(word: true),
     );
     return Title(
       title: demo ? s.windowTitle(title) : s.accountWindow(title),
@@ -157,15 +134,6 @@ class _TapishShellState extends ConsumerState<TapishShell> {
                   children: [
                     nav,
                     Expanded(child: content),
-                    // The studio fills the third pane itself.
-                    if (demo &&
-                        size == WindowSize.sidebarThreePane &&
-                        !location.endsWith('/proposal'))
-                      SidePane(
-                        leadId: location.startsWith('$leads/')
-                            ? location.split('/').last
-                            : null,
-                      ),
                   ],
                 ),
                 _SkipLink(

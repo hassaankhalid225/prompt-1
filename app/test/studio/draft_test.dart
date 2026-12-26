@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -7,8 +8,6 @@ import 'package:tapish/features/studio/domain/draft.dart';
 import 'package:tapish/features/studio/domain/fill_fields.dart';
 import 'package:tapish/features/studio/domain/sample_drafter.dart';
 import 'package:tapish/features/workspace/domain/my_workspace.dart';
-
-import '../helpers.dart';
 
 void main() {
   var next = 0;
@@ -90,9 +89,23 @@ void main() {
   });
 
   test('no sample draft of the demo claims what the profile lacks', () {
-    final workspace = readWorkspace();
-    final profile = workspace.facts;
-    for (final lead in workspace.leads) {
+    final file = jsonDecode(
+      File('assets/demo/workspace.json').readAsStringSync(),
+    ) as Map<String, Object?>;
+    List<Map<String, Object?>> rows(String name) =>
+        (file[name]! as List).cast<Map<String, Object?>>();
+    final profile = [
+      for (final (i, fact) in rows('profile').indexed)
+        Fact('$i', FactKind.values.byName(fact['kind']! as String), fact),
+    ];
+    for (final lead in [
+      for (final row in rows('leads'))
+        (
+          title: row['title']! as String,
+          text: row['captured_text']! as String,
+          contact: row['client_name'] as String?,
+        ),
+    ]) {
       for (final length in DraftLength.values) {
         for (final angle in Angle.values) {
           final draft = sampleDraft(

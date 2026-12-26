@@ -1,19 +1,11 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_riverpod/misc.dart';
 import 'package:lead_engine/lead_engine.dart';
 import 'package:tapish/core/design/components/status.dart';
-import 'package:tapish/features/studio/data/demo_studio.dart';
-import 'package:tapish/features/studio/data/my_studio.dart';
 import 'package:tapish/features/studio/domain/ai_server.dart';
 import 'package:tapish/features/studio/domain/draft.dart';
 import 'package:tapish/features/workspace/domain/my_workspace.dart';
 
-/// Which studio: of a lead of the signed-in person or of the demo.
-typedef StudioId = ({String lead, bool demo});
-
-/// What the studio needs to know of a lead, whichever part of the app it is
-/// from.
+/// What the studio needs to know of a lead.
 @immutable
 class StudioLead {
   const StudioLead({
@@ -120,7 +112,7 @@ class StudioData {
       facts.any((f) => f.kind == FactKind.skill || f.kind == FactKind.service);
 }
 
-/// What can be done in the studio. The demo does it in memory.
+/// What can be done in the studio.
 abstract interface class StudioActions {
   /// Stores fields of the draft, and makes the draft when there is none.
   Future<void> save(Map<String, Object?> fields);
@@ -156,21 +148,3 @@ abstract interface class StudioActions {
     Map<String, Object?>? texts,
   });
 }
-
-/// Null while it loads or when the lead is not there.
-final ProviderFamily<StudioData?, StudioId> studioProvider = Provider
-    .autoDispose
-    .family<StudioData?, StudioId>(
-      (ref, id) => id.demo
-          ? ref.watch(demoStudioDataProvider(id.lead))
-          : ref.watch(myStudioProvider(id.lead)),
-    );
-
-/// Null until the workspace is open.
-final ProviderFamily<StudioActions?, StudioId> studioActionsProvider = Provider
-    .autoDispose
-    .family<StudioActions?, StudioId>(
-      (ref, id) => id.demo
-          ? DemoStudioActions(ref.watch(demoStudioProvider.notifier), id.lead)
-          : ref.watch(myStudioActionsProvider(id.lead)),
-    );

@@ -1,76 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:tapish/core/design/components/lead_parts.dart';
 import 'package:tapish/core/design/components/pressable.dart';
-import 'package:tapish/core/design/components/status.dart';
 import 'package:tapish/core/design/components/text.dart';
 import 'package:tapish/core/design/theme.dart';
-import 'package:tapish/core/format/formats.dart';
-import 'package:tapish/features/leads/domain/lead.dart';
-import 'package:tapish/l10n/gen/app_localizations.dart';
 
-String leadValue(BuildContext context, Lead lead) => switch (lead.value) {
-  null => Strings.of(context).valueUnknown,
-  final v when lead.monthly => Strings.of(
-    context,
-  ).perMonth(Formats.of(context).money(v)),
-  final v => Formats.of(context).money(v),
-};
-
-TapishIconData sourceIcon(String source) => switch (source) {
-  'Email' => TapishIcons.mail,
-  'Web form' || 'Webhook' => TapishIcons.form,
-  'Job board' => TapishIcons.briefcase,
-  'Booking' => TapishIcons.calendar,
-  'Shared' => TapishIcons.share,
-  'Typed' => TapishIcons.edit,
-  _ => TapishIcons.copy,
-};
-
-/// A lead in a list. The line under it is its score.
-class LeadRow extends StatelessWidget {
-  const LeadRow({
-    required this.lead,
-    required this.onPressed,
-    super.key,
-    this.selected = false,
-    this.note,
-    this.showReasons = true,
-  });
-
-  final Lead lead;
-  final VoidCallback onPressed;
-  final bool selected;
-
-  /// Shown in place of the source, for example what is due today.
-  final String? note;
-  final bool showReasons;
-
-  @override
-  Widget build(BuildContext context) => LeadCard(
-    title: lead.title,
-    icon: note == null ? sourceIcon(lead.source) : TapishIcons.calendar,
-    line:
-        note ??
-        '${lead.origin} · '
-            '${Formats.of(context).age(Strings.of(context), lead.age)}',
-    value: leadValue(context, lead),
-    valueKnown: lead.value != null,
-    score: lead.score,
-    quiet: lead.stage == LeadStage.dismissed,
-    selected: selected,
-    onPressed: onPressed,
-    tags: [
-      StageTag(lead.stage),
-      if (showReasons)
-        if (lead.flags.where((f) => f.points > 0).firstOrNull case final flag?)
-          ReasonTag(flag.name, sign: ReasonSign.flag)
-        else
-          ReasonTag(lead.topReason.text),
-    ],
-  );
-}
-
-/// How every lead looks in a list, in the demo and in the real app.
+/// How every lead looks in a list.
 class LeadCard extends StatelessWidget {
   const LeadCard({
     required this.title,

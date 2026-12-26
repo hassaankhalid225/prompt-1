@@ -62,9 +62,6 @@ class StringsEn extends Strings {
       'This puts the sample data and your demo settings back as they were at the start.';
 
   @override
-  String get demoResetDone => 'The demo was reset.';
-
-  @override
   String get demoLeave => 'Leave the demo';
 
   @override
@@ -117,25 +114,7 @@ class StringsEn extends Strings {
   }
 
   @override
-  String needsYou(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count things need you today.',
-      one: '1 thing needs you today.',
-      zero: 'Nothing is urgent today.',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get hotLeads => 'Hot leads';
-
-  @override
-  String get followUpsDue => 'Follow-ups due';
-
-  @override
-  String get doneForYou => 'Done for you';
 
   @override
   String get sample => 'Sample';
@@ -201,14 +180,6 @@ class StringsEn extends Strings {
   String get valueUnknown => 'Budget not stated';
 
   @override
-  String perMonth(String amount) {
-    return '$amount a month';
-  }
-
-  @override
-  String get countryUnknown => 'Country not given';
-
-  @override
   String why(int score) {
     return 'Why $score';
   }
@@ -267,13 +238,6 @@ class StringsEn extends Strings {
   String duplicateText(String title) {
     return 'The same sender as \"$title\".';
   }
-
-  @override
-  String get theLead => 'What they wrote';
-
-  @override
-  String get plainText =>
-      'Shown as plain text. Tapish does not follow links or instructions in it.';
 
   @override
   String get stageNew => 'New';
@@ -335,13 +299,7 @@ class StringsEn extends Strings {
   String get activity => 'Activity';
 
   @override
-  String get openSidePane => 'Open the side pane';
-
-  @override
   String get closeSidePane => 'Close the side pane';
-
-  @override
-  String get noActivity => 'Nothing was done by itself for this lead.';
 
   @override
   String get notFoundTitle => 'This page does not exist.';
@@ -355,9 +313,6 @@ class StringsEn extends Strings {
 
   @override
   String get goToToday => 'Go to Today';
-
-  @override
-  String get leadMissing => 'We could not find this. It may have been deleted.';
 
   @override
   String get goBack => 'Go back';
@@ -1148,9 +1103,6 @@ class StringsEn extends Strings {
 
   @override
   String get keepEditing => 'Keep editing';
-
-  @override
-  String get setStage => 'Set stage';
 
   @override
   String movedTo(String stage) {
@@ -4067,4 +4019,954 @@ class StringsEn extends Strings {
 
   @override
   String get writeProposal => 'Write a proposal';
+
+  @override
+  String get clients => 'Clients';
+
+  @override
+  String get demoSettings => 'Demo settings. Changes stay in the demo.';
+
+  @override
+  String get tasks => 'Tasks';
+
+  @override
+  String thingsNeedYou(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n things need you today.',
+      one: '1 thing needs you today.',
+      zero: 'Nothing is urgent today.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get overdue => 'Overdue';
+
+  @override
+  String get dueToday => 'Due today';
+
+  @override
+  String get tomorrow => 'Tomorrow';
+
+  @override
+  String get thisWeek => 'This week';
+
+  @override
+  String get later => 'Later';
+
+  @override
+  String get noDate => 'No date';
+
+  @override
+  String get backFromSnooze => 'Back from snooze';
+
+  @override
+  String get draftProposal => 'Draft proposal';
+
+  @override
+  String get allTasks => 'All tasks';
+
+  @override
+  String inboxMore(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n new leads',
+      one: '1 new lead',
+    );
+    return 'Inbox: $_temp0';
+  }
+
+  @override
+  String pipelineOpen(int n) {
+    return 'Pipeline: $n open';
+  }
+
+  @override
+  String get quietTitle => 'All clear';
+
+  @override
+  String get quietText =>
+      'Nothing is overdue, due or hot. New leads and tasks show here.';
+
+  @override
+  String get addTask => 'Add task';
+
+  @override
+  String get editTask => 'Edit task';
+
+  @override
+  String get deleteTask => 'Delete task';
+
+  @override
+  String get taskDeleted => 'Task deleted.';
+
+  @override
+  String get taskDone => 'Task done.';
+
+  @override
+  String get taskTitle => 'What needs to be done?';
+
+  @override
+  String get taskTitleEmpty => 'Give the task a title.';
+
+  @override
+  String get quickTask => 'Type a task and press Enter';
+
+  @override
+  String get noTasksTitle => 'No tasks';
+
+  @override
+  String get noTasksText =>
+      'When you set a next step on a lead, it shows here.';
+
+  @override
+  String get noTasksHere => 'No tasks here yet.';
+
+  @override
+  String get noNextStepAsk => 'No next step. What happens next with this lead?';
+
+  @override
+  String get setNextStep => 'Set next step';
+
+  @override
+  String get nextStep => 'Next step';
+
+  @override
+  String get makeNextStep => 'Make this the next step';
+
+  @override
+  String nextStepNow(String title) {
+    return 'Next step is now: $title';
+  }
+
+  @override
+  String get belongsTo => 'Belongs to';
+
+  @override
+  String get nothing => 'Nothing';
+
+  @override
+  String get searchRecords => 'Search leads and clients';
+
+  @override
+  String get noRecord => 'No lead or client matches.';
+
+  @override
+  String get dueDate => 'Due date';
+
+  @override
+  String get timeField => 'Time';
+
+  @override
+  String get noTime => 'No time';
+
+  @override
+  String get repeatField => 'Repeat';
+
+  @override
+  String get repeatNever => 'Never';
+
+  @override
+  String get repeatDay => 'Every day';
+
+  @override
+  String get repeatWeekday => 'Every weekday';
+
+  @override
+  String get repeatWeek => 'Every week';
+
+  @override
+  String get repeatTwoWeeks => 'Every 2 weeks';
+
+  @override
+  String get repeatMonth => 'Every month';
+
+  @override
+  String get repeatYear => 'Every year';
+
+  @override
+  String get repeatUntil => 'Repeat until';
+
+  @override
+  String get repeats => 'Repeats';
+
+  @override
+  String get taskNotes => 'Notes (optional)';
+
+  @override
+  String overdueDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Overdue $n days',
+      one: 'Overdue 1 day',
+      zero: 'Overdue today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dayAtTime(String day, String time) {
+    return '$day, $time';
+  }
+
+  @override
+  String taskSpoken(String title, String state) {
+    return '$title, $state';
+  }
+
+  @override
+  String get done => 'done';
+
+  @override
+  String get notDone => 'not done';
+
+  @override
+  String get showDone => 'Show done';
+
+  @override
+  String doneAgo(String when) {
+    return 'Done $when';
+  }
+
+  @override
+  String get taskCancelled => 'Cancelled: lead lost';
+
+  @override
+  String get changeDate => 'Change date';
+
+  @override
+  String get nextWeek => 'Next week';
+
+  @override
+  String get pickDate => 'Pick a date';
+
+  @override
+  String moreFor(String title) {
+    return 'More for $title';
+  }
+
+  @override
+  String askNextStep(String title) {
+    return 'What is the next step for “$title”?';
+  }
+
+  @override
+  String get followUpThree => 'Follow up in 3 days';
+
+  @override
+  String get callThem => 'Call them';
+
+  @override
+  String get sendAProposal => 'Send a proposal';
+
+  @override
+  String get waitReply => 'Wait for their reply until…';
+
+  @override
+  String get somethingElse => 'Something else';
+
+  @override
+  String get noNextStep => 'No next step';
+
+  @override
+  String taskFollowUp(String name) {
+    return 'Follow up with $name';
+  }
+
+  @override
+  String taskCall(String name) {
+    return 'Call $name';
+  }
+
+  @override
+  String taskProposal(String name) {
+    return 'Send a proposal to $name';
+  }
+
+  @override
+  String taskCheckReply(String name) {
+    return 'Check for a reply from $name';
+  }
+
+  @override
+  String get backToToday => 'Back to Today';
+
+  @override
+  String get moveTo => 'Move to…';
+
+  @override
+  String moveTitle(String title) {
+    return 'Move “$title”';
+  }
+
+  @override
+  String stagePlace(int n, int count) {
+    return '$n of $count';
+  }
+
+  @override
+  String get currentStage => 'Current';
+
+  @override
+  String get stageNewBack => 'New (back to the inbox)';
+
+  @override
+  String lostTitle(String title) {
+    return 'Mark “$title” as lost';
+  }
+
+  @override
+  String get whyLost => 'Why was it lost?';
+
+  @override
+  String get lostNote => 'Anything to remember? (optional)';
+
+  @override
+  String get lostNoteOther => 'What happened?';
+
+  @override
+  String lostStops(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'This closes $n open tasks.',
+      one: 'This closes 1 open task.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get markLost => 'Mark as lost';
+
+  @override
+  String get markedLost => 'Marked as lost.';
+
+  @override
+  String get lostPrice => 'Price too high';
+
+  @override
+  String get lostSomeoneElse => 'Chose someone else';
+
+  @override
+  String get lostNoReply => 'No reply';
+
+  @override
+  String get lostTiming => 'Timing or budget changed';
+
+  @override
+  String get lostNotAFit => 'Not a good fit';
+
+  @override
+  String get lostCancelled => 'Project cancelled';
+
+  @override
+  String get lostDeclined => 'I decided not to go ahead';
+
+  @override
+  String get otherReason => 'Other';
+
+  @override
+  String get wonTitle => 'You won it';
+
+  @override
+  String get finalValue => 'Final value (optional)';
+
+  @override
+  String get wonNote => 'What won it? (optional)';
+
+  @override
+  String get client => 'Client';
+
+  @override
+  String useClient(String name) {
+    return 'Use $name';
+  }
+
+  @override
+  String newClientNamed(String name) {
+    return 'Create a new client: $name';
+  }
+
+  @override
+  String get sameEmail => 'Same email';
+
+  @override
+  String get samePhone => 'Same phone number';
+
+  @override
+  String get sameName => 'Same name';
+
+  @override
+  String get otherClient => 'Another client';
+
+  @override
+  String wonOnMarketplace(String name) {
+    return 'This lead came from $name. Keep messages and payment on $name, as its terms require.';
+  }
+
+  @override
+  String get markWon => 'Mark as won';
+
+  @override
+  String get markedWon => 'Marked as won.';
+
+  @override
+  String get pipelineEmpty => 'Nothing in your pipeline yet';
+
+  @override
+  String get pipelineEmptyText =>
+      'A lead moves here when you contact the client or send a proposal.';
+
+  @override
+  String get goToLeads => 'Go to Leads';
+
+  @override
+  String get needsAttention => 'Needs attention';
+
+  @override
+  String noNextStepCount(int n) {
+    return '$n with no next step';
+  }
+
+  @override
+  String overdueCount(int n) {
+    return '$n overdue';
+  }
+
+  @override
+  String quietCount(int n) {
+    return '$n quiet';
+  }
+
+  @override
+  String quietFor(int n) {
+    return 'Quiet $n days';
+  }
+
+  @override
+  String get searchPipeline => 'Search the pipeline';
+
+  @override
+  String showSnoozed(int n) {
+    return 'Show snoozed ($n)';
+  }
+
+  @override
+  String get sortNextStep => 'Next step first';
+
+  @override
+  String get sortValue => 'Highest value first';
+
+  @override
+  String get sortInStage => 'Longest in stage first';
+
+  @override
+  String get sortActivity => 'Latest activity first';
+
+  @override
+  String get orderCards => 'Order of cards';
+
+  @override
+  String daysInStage(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days in stage',
+      one: '1 day in stage',
+      zero: 'In stage since today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get lastThirty => 'Last 30 days';
+
+  @override
+  String moreCurrencies(int n) {
+    return '+$n more';
+  }
+
+  @override
+  String get noClientName => 'No client name';
+
+  @override
+  String get noValue => 'No value';
+
+  @override
+  String snoozedUntil(String when) {
+    return 'Snoozed until $when';
+  }
+
+  @override
+  String pickedUp(String title, String stage, int n, int count) {
+    return 'Picked up $title. $stage, $n of $count. Use the arrow keys to choose a stage.';
+  }
+
+  @override
+  String overStage(String stage, int n, int count) {
+    return '$stage, $n of $count';
+  }
+
+  @override
+  String moveCancelled(String title, String stage) {
+    return 'Move cancelled. $title is still in $stage.';
+  }
+
+  @override
+  String get forecast => 'Forecast';
+
+  @override
+  String get forecastEmpty => 'No open leads with a value yet';
+
+  @override
+  String get forecastEmptyText => 'Add a value to a lead to see it here.';
+
+  @override
+  String get totalOpen => 'Total open';
+
+  @override
+  String weightedIs(String amount) {
+    return 'Weighted: $amount';
+  }
+
+  @override
+  String get weightedNote =>
+      'Weighted = value × the chance you set for the stage. These are your own estimates.';
+
+  @override
+  String get noChance => 'No chance set';
+
+  @override
+  String withoutValue(int n) {
+    return '$n without a value, not counted';
+  }
+
+  @override
+  String get wonThisMonth => 'Won this month';
+
+  @override
+  String get wonLastMonth => 'Won last month';
+
+  @override
+  String get setChances => 'Set chances per stage';
+
+  @override
+  String get backToPipeline => 'Back to Pipeline';
+
+  @override
+  String get pipelineSettings => 'Pipeline';
+
+  @override
+  String get pipelineSettingsLine => 'Chances, quiet leads and lost reasons';
+
+  @override
+  String get chancesTitle => 'Chance to win, in percent';
+
+  @override
+  String get chancesText =>
+      'Your own estimates. Leave a stage empty to count nothing for it.';
+
+  @override
+  String get chanceWrong => 'Enter a whole number from 0 to 100.';
+
+  @override
+  String get quietField =>
+      'Mark a lead as quiet after this many days without activity';
+
+  @override
+  String get quietWrong => 'Enter a whole number from 1 to 60.';
+
+  @override
+  String get ownReasons => 'Your own lost reasons';
+
+  @override
+  String get addReason => 'Add a reason';
+
+  @override
+  String get snooze => 'Snooze';
+
+  @override
+  String get snoozeUntil => 'Snooze until';
+
+  @override
+  String get wakeUp => 'Wake up now';
+
+  @override
+  String get inThreeDays => 'In 3 days';
+
+  @override
+  String get nextMonday => 'Next Monday';
+
+  @override
+  String get noSnoozed => 'No snoozed leads';
+
+  @override
+  String get noClosed => 'No closed leads';
+
+  @override
+  String get noOpenLeads => 'No open leads';
+
+  @override
+  String clientCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n clients',
+      one: '1 client',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get searchClients => 'Search clients';
+
+  @override
+  String get noClientsTitle => 'No clients yet';
+
+  @override
+  String get noClientsText =>
+      'A client is added when you win a lead. You can also add one yourself.';
+
+  @override
+  String get noClientMatch => 'No client matches.';
+
+  @override
+  String showArchived(int n) {
+    return 'Show archived ($n)';
+  }
+
+  @override
+  String openLeads(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n open leads',
+      one: '1 open lead',
+      zero: 'No open leads',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get archived => 'Archived';
+
+  @override
+  String get doNotContact => 'Do not contact';
+
+  @override
+  String onMarketplace(String name) {
+    return 'On $name';
+  }
+
+  @override
+  String get backToClients => 'Back to Clients';
+
+  @override
+  String get clientGone => 'This client does not exist or was deleted.';
+
+  @override
+  String clientFrom(String name) {
+    return 'This client came from $name';
+  }
+
+  @override
+  String clientFromText(String name) {
+    return 'Keep messages and payment on $name, as its terms require.';
+  }
+
+  @override
+  String stopContactTitle(String name) {
+    return 'Stop all contact with $name?';
+  }
+
+  @override
+  String get stopContactText =>
+      'Tapish will not write to anyone at this client. You can still add notes and tasks.';
+
+  @override
+  String contactStopped(String name) {
+    return '$name will not be contacted.';
+  }
+
+  @override
+  String noContactText(String when) {
+    return 'Tapish will not write to anyone here. Set $when.';
+  }
+
+  @override
+  String get allowContact => 'Allow contact again';
+
+  @override
+  String get archive => 'Archive';
+
+  @override
+  String get clientArchived => 'Client archived.';
+
+  @override
+  String get clientIsArchived => 'This client is archived.';
+
+  @override
+  String get restore => 'Restore';
+
+  @override
+  String get deleteClient => 'Delete client';
+
+  @override
+  String get clientDeleted => 'Client deleted.';
+
+  @override
+  String get clientInUse => 'This client has leads. Archive it instead.';
+
+  @override
+  String get openNow => 'Open now';
+
+  @override
+  String get people => 'People';
+
+  @override
+  String get addPerson => 'Add person';
+
+  @override
+  String get editPerson => 'Edit person';
+
+  @override
+  String get removePerson => 'Remove person';
+
+  @override
+  String get personRemoved => 'Person removed.';
+
+  @override
+  String get personName => 'Name';
+
+  @override
+  String get personNameEmpty => 'Enter a name.';
+
+  @override
+  String get personRole => 'Role (optional)';
+
+  @override
+  String get primaryContact => 'Primary contact';
+
+  @override
+  String get getsInvoices => 'Send invoices to this person';
+
+  @override
+  String get invoicesHere => 'Invoices go here';
+
+  @override
+  String get noPeople => 'No people yet.';
+
+  @override
+  String emailTaken(String name) {
+    return 'This email is also on “$name”.';
+  }
+
+  @override
+  String get clientNameEmpty => 'Give the client a name.';
+
+  @override
+  String get typeCompany => 'Company';
+
+  @override
+  String get typeIndividual => 'Individual';
+
+  @override
+  String get companyName => 'Company name (optional)';
+
+  @override
+  String get firstPerson => 'First person (optional)';
+
+  @override
+  String get howTheyPay => 'How they pay';
+
+  @override
+  String get payBank => 'Bank transfer';
+
+  @override
+  String get payLink => 'Payment link';
+
+  @override
+  String get payCash => 'Cash';
+
+  @override
+  String get payMarketplace => 'Through the marketplace';
+
+  @override
+  String get paymentTerms => 'Payment terms, in days';
+
+  @override
+  String get paymentTermsHelp => 'Empty means your usual terms.';
+
+  @override
+  String get paymentTermsWrong => 'Enter a whole number from 0 to 365.';
+
+  @override
+  String paymentTermsIs(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Pays within $n days',
+      one: 'Pays within 1 day',
+      zero: 'Pays at once',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get paymentNotes => 'Payment notes';
+
+  @override
+  String get clientRate => 'Hourly rate';
+
+  @override
+  String get billingAddress => 'Billing address';
+
+  @override
+  String get taxId => 'Tax ID';
+
+  @override
+  String get taxIdHelp =>
+      'For example a VAT, GST or EIN number. Tapish does not check it.';
+
+  @override
+  String get howWeWork => 'How we work';
+
+  @override
+  String get workDirect => 'Directly';
+
+  @override
+  String get workMarketplace => 'On a marketplace';
+
+  @override
+  String get marketplaceName => 'Which marketplace?';
+
+  @override
+  String get marketplaceEmpty => 'Enter the name of the marketplace.';
+
+  @override
+  String get mayBeSame => 'You may already have this client';
+
+  @override
+  String get addAnyway => 'Add anyway';
+
+  @override
+  String get clientAdded => 'Client added.';
+
+  @override
+  String get trackRecord => 'Track record';
+
+  @override
+  String leadsWon(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n leads won',
+      one: '1 lead won',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String leadsLost(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n leads lost',
+      one: '1 lead lost',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String wonFromLead(String title, String when) {
+    return 'Won from “$title” $when';
+  }
+
+  @override
+  String get history => 'History';
+
+  @override
+  String eventLead(String title) {
+    return 'Lead added: $title';
+  }
+
+  @override
+  String eventWon(String title) {
+    return 'Won: $title';
+  }
+
+  @override
+  String eventLost(String title) {
+    return 'Lost: $title';
+  }
+
+  @override
+  String eventTask(String title) {
+    return 'Task done: $title';
+  }
+
+  @override
+  String get eventClient => 'Client added';
+
+  @override
+  String get eventNote => 'Note added';
+
+  @override
+  String get noHistory => 'Nothing has happened with this client yet.';
+
+  @override
+  String changeTask(String title) {
+    return 'Task “$title”';
+  }
+
+  @override
+  String changeClient(String title) {
+    return 'Client “$title”';
+  }
+
+  @override
+  String changePerson(String title) {
+    return 'Person “$title”';
+  }
+
+  @override
+  String get newClient => 'Add client';
+
+  @override
+  String get changeClientTitle => 'Edit client';
+
+  @override
+  String get clientNameLabel => 'Name';
+
+  @override
+  String get markDone => 'Mark done';
+
+  @override
+  String showMore(int n) {
+    return 'Show $n more';
+  }
+
+  @override
+  String showAllCount(int n) {
+    return 'Show all $n';
+  }
+
+  @override
+  String shelfOpen(int n) {
+    return 'Open $n';
+  }
+
+  @override
+  String shelfSnoozed(int n) {
+    return 'Snoozed $n';
+  }
+
+  @override
+  String shelfClosed(int n) {
+    return 'Closed $n';
+  }
 }

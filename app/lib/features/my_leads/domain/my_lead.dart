@@ -36,6 +36,46 @@ class MyLead {
       LeadStage.values.asNameMap()[_fields['stage']] ?? LeadStage.fresh;
   DateTime get addedAt => DateTime.parse(_fields['created_at']! as String);
 
+  DateTime? _time(String field) => switch (_text(field)) {
+    final time? => DateTime.parse(time),
+    null => null,
+  };
+
+  bool get isNew => stage == LeadStage.fresh;
+
+  /// When it came into its stage.
+  DateTime get stageAt => _time('stage_at') ?? addedAt;
+  DateTime? get closedAt => _time('closed_at');
+  DateTime? get snoozedUntil => _time('snoozed_until');
+  String? get clientId => _text('client_id');
+
+  /// What it was won for, when that is not its value.
+  Money? get wonValue => switch (_fields['won_minor']) {
+    final int minor => Money(minor, _fields['won_currency']! as String),
+    _ => null,
+  };
+  String? get lostReason => _text('lost_reason');
+
+  /// What was said about how it ended.
+  String? get closeNote => _text('close_note');
+
+  /// When its title, value or contact was last changed by a person.
+  DateTime? get editedAt {
+    DateTime? last;
+    for (final field in const [
+      'title', 'value_minor', 'client_name', 'client_email', 'client_phone', //
+    ]) {
+      if (_map('versions')[field] case {
+        'at': final String time,
+        'by': String(),
+      }) {
+        final at = DateTime.parse(time);
+        if (last == null || at.isAfter(last)) last = at;
+      }
+    }
+    return last;
+  }
+
   /// From the link when the tag was not stored: leads from before there were
   /// tags.
   String? get marketplace => _text('marketplace') ?? Marketplaces.ofLink(link);
@@ -161,7 +201,7 @@ class MyLead {
   }
 }
 
-/// A note on a lead.
+/// A note on a lead or a client.
 @immutable
 class LeadNote {
   const LeadNote._(this._record);
@@ -172,7 +212,8 @@ class LeadNote {
 
   String get id => _record.id;
   bool get waiting => _record.waiting;
-  String get leadId => _record.fields['lead_id']! as String;
+  String? get leadId => _record.fields['lead_id'] as String?;
+  String? get clientId => _record.fields['client_id'] as String?;
   String get body => _record.fields['body']! as String;
   DateTime get addedAt =>
       DateTime.parse(_record.fields['created_at']! as String);

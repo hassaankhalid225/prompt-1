@@ -10,7 +10,12 @@ enum SyncTable {
   draftVersions('draft_versions'),
 
   /// Reply templates and snippets.
-  templates('templates');
+  templates('templates'),
+  clients('clients'),
+
+  /// The people at the clients.
+  contacts('contacts'),
+  tasks('tasks');
 
   const SyncTable(this.onServer);
 

@@ -48,6 +48,12 @@ select test.is((select count(*) from public.change_history where before ->> 'won
 select test.push('update', 'leads', :lead, '{"stage":"lost","lost_reason":"noReply"}') \g /dev/null
 select test.is((select lost_reason from public.leads), 'noReply', 'a lost lead keeps its reason');
 
+select test.push('update', 'leads', :lead, '{"stage_at":"2020-01-01T00:00:00Z"}') \g /dev/null
+select test.is((select stage_at > now() - interval '1 hour' from public.leads), true, 'the time of a stage changes with the stage only');
+select test.push('update', 'leads', :lead, '{"stage":"contacted","stage_at":"2026-12-01T00:00:00Z"}') \g /dev/null
+select test.is((select stage_at from public.leads), '2026-12-01T00:00:00Z'::timestamptz, 'and can be the time it changed offline');
+select test.is(test.push('update', 'clients', :client, '{"deleted_at":"2027-01-01T00:00:00Z"}') ->> 'status', 'refused', 'a client with leads is not deleted');
+
 -- Tasks.
 select test.push('insert', 'tasks', '55555555-0000-0000-0000-000000000001', format('{"title":"Call","lead_id":%s,"next_step":true,"due_on":"2027-01-04","due_at":"15:00","time_zone":"Europe/London"}', to_json(:lead::text))::jsonb) \g /dev/null
 select test.push('insert', 'tasks', '55555555-0000-0000-0000-000000000002', format('{"title":"Write","lead_id":%s,"next_step":true}', to_json(:lead::text))::jsonb) \g /dev/null
@@ -60,6 +66,7 @@ select test.is(test.push('insert', 'notes', gen_random_uuid(), format('{"client_
 select test.is(test.push('insert', 'notes', gen_random_uuid(), '{"body":"Nowhere"}') ->> 'reason', 'value_not_allowed', 'but not on nothing');
 
 -- Roles.
+update public.leads set client_id = null;
 select test.sign_in(:mia);
 select test.is(test.push('update', 'clients', :client, '{"name":"Clinic Ltd"}') ->> 'status', 'applied', 'a member changes a client');
 select test.is(test.push('update', 'clients', :client, '{"deleted_at":"2027-01-01T00:00:00Z"}') ->> 'reason', 'no_permission', 'and does not delete one of somebody else');

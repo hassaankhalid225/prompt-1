@@ -6,6 +6,7 @@ import 'package:tapish/core/network/online.dart';
 import 'package:tapish/core/server/row_server.dart';
 import 'package:tapish/core/sync/domain/sync_server.dart';
 import 'package:tapish/features/auth/presentation/auth_controller.dart';
+import 'package:tapish/features/demo/data/demo_providers.dart';
 import 'package:tapish/features/my_leads/data/my_leads.dart';
 import 'package:tapish/features/scoring/data/scores.dart';
 import 'package:tapish/features/studio/data/studio.dart';
@@ -92,8 +93,8 @@ List<ReusableText> sortTexts(List<ReusableText> texts) => texts
         : a.name.toLowerCase().compareTo(b.name.toLowerCase());
   });
 
-final ProviderFamily<StudioData?, String> myStudioProvider = Provider
-    .autoDispose
+/// Null while it loads or when the lead is not there.
+final ProviderFamily<StudioData?, String> studioProvider = Provider.autoDispose
     .family<StudioData?, String>((ref, id) {
       final lead = ref
           .watch(myLeadsProvider)
@@ -145,7 +146,7 @@ final ProviderFamily<StudioData?, String> myStudioProvider = Provider
           'lead.title': lead.title,
           'today': formats.day(DateTime.now()),
         },
-        demo: false,
+        demo: ref.watch(demoProvider),
         hasSample: workspace.sample != null,
         online: ref.watch(onlineProvider).value ?? true,
         ai: ref.watch(aiStateProvider).value,
@@ -154,7 +155,8 @@ final ProviderFamily<StudioData?, String> myStudioProvider = Provider
       );
     });
 
-final ProviderFamily<StudioActions?, String> myStudioActionsProvider = Provider
+/// Null until the workspace is open.
+final ProviderFamily<StudioActions?, String> studioActionsProvider = Provider
     .autoDispose
     .family<StudioActions?, String>((ref, id) {
       final device = ref.watch(deviceProvider);
@@ -230,7 +232,10 @@ class _MyStudioActions implements StudioActions {
     await save({
       'submitted_at': on ? DateTime.now().toUtc().toIso8601String() : null,
     });
-    await _lead({'stage': stage.name});
+    await _lead({
+      'stage': stage.name,
+      'stage_at': DateTime.now().toUtc().toIso8601String(),
+    });
   }
 
   /// The server works with the draft and the lead that it has, so what was

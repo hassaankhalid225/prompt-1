@@ -24,16 +24,18 @@ create table public.clients (
   workspace_id uuid not null references public.workspaces on delete cascade,
   name text not null check (char_length(btrim(name)) between 1 and 120),
   kind text not null default 'company' check (kind in ('company', 'individual')),
+  company text not null default '' check (char_length(company) <= 120),
   country public.country_code,
   time_zone text check (time_zone is null or private.is_time_zone(time_zone)),
   currency public.currency_code,
   -- Defaults for new documents.
-  payment_days smallint check (payment_days between 0 and 180),
+  payment_days smallint check (payment_days between 0 and 365),
+  pay_method text check (pay_method in ('bank', 'paypal', 'wise', 'payoneer', 'link', 'cash', 'marketplace', 'other')),
   payment_notes text not null default '' check (char_length(payment_notes) <= 500),
-  hourly_minor bigint check (hourly_minor > 0),
+  hourly_minor bigint check (hourly_minor >= 0),
   hourly_currency public.currency_code,
-  address text not null default '' check (char_length(address) <= 400),
-  tax_id text check (char_length(tax_id) <= 60),
+  address text not null default '' check (char_length(address) <= 500),
+  tax_id text check (char_length(tax_id) <= 40),
   tags text[] not null default '{}' check (cardinality(tags) <= 20),
   -- Null: they work together directly.
   marketplace text check (char_length(marketplace) between 1 and 60),
@@ -61,7 +63,7 @@ create table public.contacts (
   workspace_id uuid not null references public.workspaces on delete cascade,
   client_id uuid not null,
   name text not null check (char_length(btrim(name)) between 1 and 120),
-  role text not null default '' check (char_length(role) <= 80),
+  role text not null default '' check (char_length(role) <= 60),
   email text check (char_length(email) <= 254 and email = lower(btrim(email)) and email like '%_@_%'),
   phone text check (char_length(phone) <= 40),
   -- The one whom an email or a document goes to first.
@@ -100,18 +102,23 @@ alter table public.leads
 create index leads_client on public.leads (workspace_id, client_id);
 update public.leads set stage_at = created_at;
 grant insert (client_id) on public.leads to authenticated;
-grant update (client_id, snoozed_until, won_minor, won_currency, lost_reason, close_note) on public.leads to authenticated;
+grant update (stage_at, closed_at, client_id, snoozed_until, won_minor, won_currency, lost_reason, close_note) on public.leads to authenticated;
 
--- The server says when a lead came into its stage and when it was closed.
+-- A device says when a lead came into its stage: it may have been offline then.
+-- It cannot say so without changing the stage, and not for a time to come.
 -- What a lost or won lead said about its end goes when it is opened again;
 -- the history keeps it.
 create function private.follow_stage() returns trigger
 language plpgsql set search_path = ''
 as $$
 begin
-  if new.stage is not distinct from old.stage then return new; end if;
-  new.stage_at := now();
-  new.closed_at := case when new.stage in ('won', 'lost', 'dismissed') then now() end;
+  if new.stage is not distinct from old.stage then
+    new.stage_at := old.stage_at;
+    new.closed_at := old.closed_at;
+    return new;
+  end if;
+  new.stage_at := case when new.stage_at is distinct from old.stage_at then least(new.stage_at, now()) else now() end;
+  new.closed_at := case when new.stage in ('won', 'lost', 'dismissed') then new.stage_at end;
   if new.stage <> 'won' then
     new.won_minor := null;
     new.won_currency := null;
@@ -121,7 +128,7 @@ begin
   return new;
 end $$;
 -- Before "stamp" and "versions", which note what changed.
-create trigger follow_stage before update of stage on public.leads
+create trigger follow_stage before update of stage, stage_at, closed_at on public.leads
   for each row execute function private.follow_stage();
 
 -- A note is on a lead or on a client.
@@ -146,7 +153,7 @@ create table public.tasks (
   due_on date,
   due_at time,
   time_zone text check (time_zone is null or private.is_time_zone(time_zone)),
-  repeats text check (repeats in ('day', 'weekday', 'week', 'month')),
+  repeats text check (repeats in ('day', 'weekday', 'week', 'twoWeeks', 'month', 'year')),
   repeat_until date,
   -- The first day of a series. The later ones are counted from it.
   series_start date,
@@ -219,9 +226,9 @@ begin
   end loop;
 end $$;
 
-grant insert (id, workspace_id, name, kind, country, time_zone, currency, payment_days, payment_notes, hourly_minor,
+grant insert (id, workspace_id, name, kind, company, country, time_zone, currency, payment_days, pay_method, payment_notes, hourly_minor,
   hourly_currency, address, tax_id, tags, marketplace, won_from) on public.clients to authenticated;
-grant update (name, kind, country, time_zone, currency, payment_days, payment_notes, hourly_minor, hourly_currency,
+grant update (name, kind, company, country, time_zone, currency, payment_days, pay_method, payment_notes, hourly_minor, hourly_currency,
   address, tax_id, tags, marketplace, do_not_contact_at, archived_at, deleted_at) on public.clients to authenticated;
 grant insert (id, workspace_id, client_id, name, role, email, phone, is_primary, gets_invoices) on public.contacts to authenticated;
 grant update (name, role, email, phone, is_primary, gets_invoices, deleted_at) on public.contacts to authenticated;
@@ -245,6 +252,10 @@ begin
   end if;
   if new.marketplace is distinct from old.marketplace and old.won_from is not null and old.marketplace is not null then
     raise exception 'marketplace_fixed' using errcode = 'check_violation';
+  end if;
+  if new.deleted_at is not null and old.deleted_at is null and exists (
+    select from public.leads l where l.workspace_id = new.workspace_id and l.client_id = new.id and l.deleted_at is null) then
+    raise exception 'client_in_use' using errcode = 'check_violation';
   end if;
   if current_user = 'authenticated' and not private.can_manage(new.workspace_id) and (
     (new.deleted_at is not null and old.deleted_at is null and old.created_by is distinct from auth.uid())
@@ -281,7 +292,7 @@ begin
   if lost_by is null or record_table in ('draft_versions', 'templates')
     or field in ('field_sources', 'doubts', 'needs_details', 'cleared_flags', 'timeline_stated',
     'deliverables_stated', 'marketplace_from', 'client_signals', 'budget_kind', 'budget_max_minor', 'posted_at', 'no_ai',
-    'snoozed_until', 'client_id', 'close_note', 'won_minor', 'won_currency', 'lost_reason', 'next_step', 'series_start',
+    'stage_at', 'closed_at', 'snoozed_until', 'client_id', 'close_note', 'won_minor', 'won_currency', 'lost_reason', 'next_step', 'series_start',
     'time_zone', 'is_primary', 'gets_invoices', 'done_at', 'cancelled', 'archived_at', 'do_not_contact_at',
     'hourly_minor', 'hourly_currency') then
     return;

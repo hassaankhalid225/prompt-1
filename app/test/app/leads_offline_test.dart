@@ -206,7 +206,7 @@ void main() {
     await press(tester, 'Save');
     expect(stored(SyncTable.leads).single['title'], 'Logo and cards');
 
-    await press(tester, 'Set stage');
+    await press(tester, 'Move to…');
     await tap(tester, find.widgetWithText(MenuRow, 'Contacted'));
     expect(stored(SyncTable.leads).single['stage'], 'contacted');
     expect(find.text('Moved to Contacted.'), findsOne);

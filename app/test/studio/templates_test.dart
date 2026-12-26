@@ -141,7 +141,7 @@ void main() {
   ) async {
     final app = await open(tester, Routes.profilePart('rates'));
     await tester.enterText(field('Your hourly rate'), '85');
-    app.read(routerProvider).go(Routes.leads);
+    app.read(routerProvider).go(Routes.myLeads);
     await tester.pumpAndSettle(const Duration(seconds: 1));
     final rate = app.read(myWorkspaceProvider).value!.fact(FactKind.hourlyRate);
     expect(rate?.fields['minor'], 8500);

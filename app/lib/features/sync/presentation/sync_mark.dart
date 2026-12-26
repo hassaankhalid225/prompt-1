@@ -9,6 +9,8 @@ import 'package:tapish/core/design/theme.dart';
 import 'package:tapish/core/router/router.dart';
 import 'package:tapish/core/sync/data/local_store.dart';
 import 'package:tapish/core/sync/data/sync_engine.dart';
+import 'package:tapish/features/demo/data/demo_providers.dart';
+import 'package:tapish/features/demo/presentation/demo_chip.dart';
 import 'package:tapish/features/sync/presentation/device.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
 
@@ -33,17 +35,27 @@ final Provider<SyncMarkState> syncMarkProvider =
     });
 
 /// SYNC-01: always on screen in the signed-in app. With [word] the state is
-/// written beside the icon.
-class SyncMark extends ConsumerStatefulWidget {
+/// written beside the icon. The demo has its own marker in this place.
+class SyncMark extends ConsumerWidget {
   const SyncMark({super.key, this.word = false});
 
   final bool word;
 
   @override
-  ConsumerState<SyncMark> createState() => _SyncMarkState();
+  Widget build(BuildContext context, WidgetRef ref) =>
+      ref.watch(demoProvider) ? const DemoChip() : _SyncMark(word: word);
 }
 
-class _SyncMarkState extends ConsumerState<SyncMark> {
+class _SyncMark extends ConsumerStatefulWidget {
+  const _SyncMark({required this.word});
+
+  final bool word;
+
+  @override
+  ConsumerState<_SyncMark> createState() => _SyncMarkState();
+}
+
+class _SyncMarkState extends ConsumerState<_SyncMark> {
   late SyncMarkState _shown = ref.read(syncMarkProvider);
   Timer? _hold;
 

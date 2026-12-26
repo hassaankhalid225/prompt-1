@@ -124,6 +124,14 @@ class MyWorkspaceNotifier extends AsyncNotifier<MyWorkspace> {
         return (now.copyWith(workspace: fields), null);
       });
 
+  /// The chance to win of one stage. The other stages keep theirs.
+  Future<void> setChance(String stage, int? percent) => _change((now) async {
+    final chances = {...now.stageChances};
+    percent == null ? chances.remove(stage) : chances[stage] = percent;
+    await _repository.saveWorkspace(now.id, {'stage_chances': chances});
+    return (now.copyWith(workspace: {'stage_chances': chances}), null);
+  });
+
   /// Saves new scoring rules as the next version. When somebody saved one in
   /// the meantime it throws [ValueRefused] and takes theirs over.
   Future<void> setRules(ScoringRules rules) => _change((now) async {

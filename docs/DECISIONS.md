@@ -126,3 +126,12 @@ One line per decision, newest at the bottom. Format: date, decision, reason.
 | 120 | 2026-12-26 | "Read with AI" is hidden when the server has no AI key | It could do nothing |
 | 121 | 2026-12-26 | A settings field also stores what was typed when its page closes | A tap on another button closed the page before the field heard of it, and the text was lost |
 | 122 | 2026-12-26 | A server without an AI key still gets a claims check: the app looks for numbers and names that neither the profile nor the lead has | A made-up number must not pass only because a key is missing |
+| 123 | 2026-12-26 | The demo is the real app with a server in memory that is filled from a file. Entering and leaving starts the app anew; a reload stays in the demo with fresh data | Two apps in one drift apart. Now everything can be tried in the demo, and nothing of it reaches a real account |
+| 124 | 2026-12-26 | Tasks, clients and people sync like leads and can be edited offline. A client is changed in a form with a Save button | They are needed on the road; a half-typed client must not reach the team |
+| 125 | 2026-12-26 | The table of people at clients is called `contacts` | `people` was taken by the accounts |
+| 126 | 2026-12-26 | A won lead makes its client on the device, together with the move, and Undo takes both back | It works offline, and a won lead always has a client (Rule P7) |
+| 127 | 2026-12-26 | What last happened on a lead, and the history of a client, are worked out on the device from what is there | No second record that could disagree |
+| 128 | 2026-12-26 | On a phone the pipeline shows one stage at a time and a card moves through its menu. Dragging is for wide screens; the keyboard moves cards with Space and the arrows | Dragging between columns that are not on the screen does not work |
+| 129 | 2026-12-26 | Days in a stage are whole periods of 24 hours | A lead moved last night is not one day old in the morning |
+| 130 | 2026-12-26 | Not built in the CRM, and not visible: own stages, list view of the pipeline, saved views, bulk actions, merging doubles, files, custom repeat intervals, reminders of tasks (they come with notifications) | Each needs more than it gives a person who works alone; the warning about a double is there |
+| 131 | 2026-12-26 | A workspace adds up to 15 lost reasons of its own to the 8 built-in ones | Enough to learn from, short enough to choose from |

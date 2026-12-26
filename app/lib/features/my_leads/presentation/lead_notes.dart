@@ -7,6 +7,7 @@ import 'package:tapish/core/design/components/text.dart';
 import 'package:tapish/core/design/theme.dart';
 import 'package:tapish/core/format/formats.dart';
 import 'package:tapish/features/auth/presentation/auth_controller.dart';
+import 'package:tapish/features/crm/data/crm.dart';
 import 'package:tapish/features/my_leads/data/my_leads.dart';
 import 'package:tapish/features/my_leads/domain/my_lead.dart';
 import 'package:tapish/features/my_leads/presentation/my_lead_detail.dart';
@@ -14,11 +15,12 @@ import 'package:tapish/l10n/gen/app_localizations.dart';
 
 const _longest = 5000;
 
-/// The notes of a lead, with a field for a new one.
+/// The notes of a lead or a client, with a field for a new one.
 class LeadNotes extends ConsumerStatefulWidget {
-  const LeadNotes({required this.leadId, super.key});
+  const LeadNotes({super.key, this.leadId, this.clientId});
 
-  final String leadId;
+  final String? leadId;
+  final String? clientId;
 
   @override
   ConsumerState<LeadNotes> createState() => _LeadNotesState();
@@ -36,7 +38,7 @@ class _LeadNotesState extends ConsumerState<LeadNotes> {
   Future<void> _add(LeadChanges changes) async {
     final body = _typed.text.trim();
     setState(_typed.clear);
-    await changes.addNote(widget.leadId, body);
+    await changes.addNote(body, lead: widget.leadId, client: widget.clientId);
   }
 
   Future<void> _edit(LeadChanges changes, LeadNote note) async {
@@ -67,7 +69,13 @@ class _LeadNotesState extends ConsumerState<LeadNotes> {
     final c = context.colors;
     final changes = ref.watch(leadChangesProvider);
     final me = ref.watch(accountProvider)?.id;
-    final notes = ref.watch(leadNotesProvider(widget.leadId)).value ?? const [];
+    final notes = [
+      for (final note in ref.watch(notesProvider).value ?? const <LeadNote>[])
+        if (widget.leadId == null
+            ? note.clientId == widget.clientId
+            : note.leadId == widget.leadId)
+          note,
+    ]..sort((a, b) => b.addedAt.compareTo(a.addedAt));
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [

@@ -149,7 +149,7 @@ class MemoryServer implements SyncServer {
         ChangeAnswer(key: change.key, refusal: reason, record: record);
     final table = backend.tables[change.table]!;
     final present = table[change.recordId];
-    if (change.fields['title'] == '') {
+    if (change.fields['title'] == '' || change.fields['name'] == '') {
       return refuse(RefusalReason.valueNotAllowed);
     }
     if (change.kind == ChangeKind.update) {
@@ -245,6 +245,10 @@ class MemoryServer implements SyncServer {
     'field_sources', 'doubts', 'needs_details', 'cleared_flags', //
     'timeline_stated', 'deliverables_stated', 'marketplace_from',
     'client_signals', 'budget_kind', 'budget_max_minor', 'posted_at', 'no_ai',
+    'stage_at', 'closed_at', 'snoozed_until', 'client_id', 'close_note',
+    'won_minor', 'won_currency', 'lost_reason', 'next_step', 'series_start',
+    'time_zone', 'is_primary', 'gets_invoices', 'done_at', 'cancelled',
+    'archived_at', 'do_not_contact_at', 'hourly_minor', 'hourly_currency',
   };
 
   void _noteConflicts(

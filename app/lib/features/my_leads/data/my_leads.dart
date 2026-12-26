@@ -1,7 +1,5 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_riverpod/misc.dart';
-import 'package:tapish/core/design/components/status.dart';
 import 'package:tapish/core/sync/domain/sync_server.dart';
 import 'package:tapish/features/my_leads/domain/my_lead.dart';
 import 'package:tapish/features/sync/presentation/device.dart';
@@ -29,21 +27,6 @@ final StreamProvider<bool> leadsLoadedProvider =
           : device.store.watchLoaded(device.workspaceId, SyncTable.leads);
     });
 
-/// The notes of one lead, newest first.
-final StreamProviderFamily<List<LeadNote>, String> leadNotesProvider =
-    StreamProvider.autoDispose.family<List<LeadNote>, String>((ref, leadId) {
-      final device = ref.watch(deviceProvider);
-      if (device == null) return const Stream.empty();
-      return device.store
-          .watch(device.workspaceId, SyncTable.notes)
-          .map(
-            (records) => [
-              for (final note in records.map(LeadNote.of))
-                if (note.leadId == leadId) note,
-            ]..sort((a, b) => b.addedAt.compareTo(a.addedAt)),
-          );
-    });
-
 /// Changes to leads and notes. Each is stored on the device first, so all of
 /// them work without a connection.
 @immutable
@@ -60,20 +43,19 @@ class LeadChanges {
     (store) => store.updateRecord(SyncTable.leads, id, fields),
   );
 
-  Future<void> setStage(String id, LeadStage stage) =>
-      edit(id, {'stage': stage.name});
-
   Future<void> remove(String id) =>
       _device.change((store) => store.deleteRecord(SyncTable.leads, id));
 
   Future<void> bringBack(String id) => edit(id, {'deleted_at': null});
 
-  Future<void> addNote(String leadId, String body) => _device.change(
-    (store) => store.insertRecord(_device.workspaceId, SyncTable.notes, {
-      'lead_id': leadId,
-      'body': body,
-    }),
-  );
+  Future<void> addNote(String body, {String? lead, String? client}) =>
+      _device.change(
+        (store) => store.insertRecord(_device.workspaceId, SyncTable.notes, {
+          'lead_id': ?lead,
+          'client_id': ?client,
+          'body': body,
+        }),
+      );
 
   Future<void> editNote(String id, String body) => _device.change(
     (store) => store.updateRecord(SyncTable.notes, id, {'body': body}),

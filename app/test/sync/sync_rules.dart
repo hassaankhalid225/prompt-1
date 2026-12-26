@@ -53,6 +53,59 @@ void syncRules(Future<Device> Function({bool second}) connect) {
     );
   });
 
+  test(
+    'a client, its person and a task made offline reach the other',
+    () async {
+      final ana = await connect();
+      final mia = await connect(second: true);
+      final id = await ana.addLead('Bakery site');
+      final client = await ana.store.insertRecord(
+        ana.workspace,
+        SyncTable.clients,
+        {
+          'name': 'Rosa Bakery',
+          'won_from': id,
+          'tags': <String>['food'],
+        },
+      );
+      await ana.store.insertRecord(ana.workspace, SyncTable.contacts, {
+        'client_id': client,
+        'name': 'Rosa',
+        'email': 'rosa@bakery.example',
+        'is_primary': true,
+      });
+      await ana.store.insertRecord(ana.workspace, SyncTable.tasks, {
+        'title': 'Send the plan',
+        'lead_id': id,
+        'due_on': '2027-01-20',
+        'due_at': '10:00',
+        'next_step': true,
+      });
+      await ana.edit(id, {
+        'stage': 'won',
+        'stage_at': DateTime.now().toUtc().toIso8601String(),
+        'won_minor': 90000,
+        'won_currency': 'EUR',
+        'client_id': client,
+      });
+      await ana.engine.sync();
+      expect(await ana.outbox(), isEmpty);
+      await mia.engine.sync();
+      expect(await mia.field('client_id'), client);
+      expect(await mia.field('won_minor'), 90000);
+      final got = (await mia.records(SyncTable.clients)).single.fields;
+      expect((got['name'], got['tags']), ('Rosa Bakery', ['food']));
+      expect(
+        (await mia.records(SyncTable.contacts)).single.fields['email'],
+        'rosa@bakery.example',
+      );
+      expect(
+        (await mia.records(SyncTable.tasks)).single.fields['due_on'],
+        '2027-01-20',
+      );
+    },
+  );
+
   test('edits to different fields are both kept', () async {
     final ana = await connect();
     final mia = await connect(second: true);

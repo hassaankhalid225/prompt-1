@@ -2,7 +2,7 @@
 import 'package:flutter/widgets.dart' show Scrollable;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:tapish/features/leads/presentation/lead_row.dart';
+import 'package:tapish/features/my_leads/presentation/my_leads_screen.dart';
 import 'package:tapish/main.dart' as app;
 
 void main() {
@@ -25,7 +25,7 @@ void main() {
     await tester.tap(find.text('Leads').hitTestable());
     await waitFor(find.byType(LeadRow));
     await tester.tap(find.byType(LeadRow).hitTestable().first);
-    await waitFor(find.text('WHY 91'));
+    await waitFor(find.text('WHY 89'));
     await tester.binding.handlePopRoute();
     await waitFor(find.byType(LeadRow));
 

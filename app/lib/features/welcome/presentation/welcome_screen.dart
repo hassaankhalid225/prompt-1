@@ -65,7 +65,7 @@ class WelcomeScreen extends ConsumerWidget {
                     label: s.trySample,
                     large: true,
                     expand: true,
-                    onPressed: () => context.go(Routes.today),
+                    onPressed: () => context.go(Routes.demo),
                   ),
                   const SizedBox(height: TapishSpace.s2),
                   Text(

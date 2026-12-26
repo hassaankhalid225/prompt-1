@@ -46,9 +46,9 @@ void main() {
     tester,
   ) async {
     final copied = watchClipboard(tester);
-    final app = await openApp(tester, '/demo/leads/1');
+    final app = await openApp(tester, demo: readDemo(), '/leads/lead-1');
     await tap(tester, find.text('Write a proposal'));
-    expect(pathOf(app), '/demo/leads/1/proposal');
+    expect(pathOf(app), '/leads/lead-1/proposal');
     expect(find.text('No draft yet'), findsOne);
     expect(button(tester, 'Copy proposal').onPressed, isNull);
 
@@ -71,7 +71,8 @@ void main() {
   ) async {
     final app = await openApp(
       tester,
-      '/demo/leads/4/proposal',
+      demo: readDemo(),
+      '/leads/lead-4/proposal',
       width: 1280,
       height: 1400,
     );
@@ -104,12 +105,12 @@ void main() {
     await tap(tester, find.text('Add to profile'));
     await tester.pumpAndSettle(const Duration(seconds: 3));
     expect(button(tester, 'Copy text').onPressed, isNotNull);
-    expect(pathOf(app), '/demo/leads/4/proposal');
+    expect(pathOf(app), '/leads/lead-4/proposal');
   });
 
   testWidgets('a blank is asked about before the copy', (tester) async {
     final copied = watchClipboard(tester);
-    await openApp(tester, '/demo/leads/2/proposal');
+    await openApp(tester, demo: readDemo(), '/leads/lead-2/proposal');
     await tap(tester, find.text('Start from a template'));
     await tap(tester, find.text('Short reply').last);
     await tester.pumpAndSettle(const Duration(seconds: 3));
@@ -127,7 +128,11 @@ void main() {
   testWidgets('another opening, and the text before it comes back', (
     tester,
   ) async {
-    final app = await openApp(tester, '/demo/leads/2/proposal');
+    final app = await openApp(
+      tester,
+      demo: readDemo(),
+      '/leads/lead-2/proposal',
+    );
     await tap(tester, find.text('Write a draft'));
     await tester.pumpAndSettle(const Duration(seconds: 3));
     final before = tester.widget<TextField>(editor).controller!.text;
@@ -137,7 +142,7 @@ void main() {
     expect(after, isNot(before));
     expect(after.split('\n\n').skip(1), before.split('\n\n').skip(1));
 
-    app.read(routerProvider).go('/demo/leads/2/proposal?panel=versions');
+    app.read(routerProvider).go('/leads/lead-2/proposal?panel=versions');
     await tester.pumpAndSettle();
     await tap(tester, find.text('Version 1 · Sample draft'));
     await tap(tester, find.text('Restore'));
@@ -147,7 +152,7 @@ void main() {
   testWidgets('AI is off for a lead whose client asked for none', (
     tester,
   ) async {
-    await openApp(tester, '/demo/leads/2/proposal');
+    await openApp(tester, demo: readDemo(), '/leads/lead-2/proposal');
     await tap(tester, byTooltip('More'));
     await tap(tester, find.text('The client asked for no AI'));
     expect(find.text('AI drafting is off for this lead'), findsOne);
@@ -157,7 +162,7 @@ void main() {
   });
 
   testWidgets('what needs an account says so in the demo', (tester) async {
-    await openApp(tester, '/demo/leads/2/proposal');
+    await openApp(tester, demo: readDemo(), '/leads/lead-2/proposal');
     await tap(tester, find.text('Write a draft'));
     await tester.pumpAndSettle(const Duration(seconds: 3));
     await tap(tester, find.text('Ask for changes'));
@@ -167,7 +172,8 @@ void main() {
   testWidgets('the brief shapes the next draft', (tester) async {
     await openApp(
       tester,
-      '/demo/leads/2/proposal?panel=brief',
+      demo: readDemo(),
+      '/leads/lead-2/proposal?panel=brief',
       width: 1280,
       height: 3000,
     );
@@ -207,7 +213,8 @@ void main() {
     ]) {
       final app = await openApp(
         tester,
-        '/demo/leads/1/proposal',
+        demo: readDemo(),
+        '/leads/lead-1/proposal',
         width: width,
         textScale: scale,
       );
@@ -216,7 +223,7 @@ void main() {
       for (final panel in [
         'claims', 'checklist', 'angles', 'snippets', 'versions', 'brief', //
       ]) {
-        app.read(routerProvider).go('/demo/leads/1/proposal?panel=$panel');
+        app.read(routerProvider).go('/leads/lead-1/proposal?panel=$panel');
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull, reason: '$panel $width $scale');
       }

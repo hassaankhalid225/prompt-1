@@ -1,0 +1,221 @@
+import 'dart:convert';
+
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/misc.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:tapish/core/network/online.dart';
+import 'package:tapish/core/server/memory_rows.dart';
+import 'package:tapish/core/sync/data/memory_database.dart';
+import 'package:tapish/core/sync/data/memory_sync.dart';
+import 'package:tapish/core/sync/domain/sync_server.dart';
+import 'package:tapish/features/auth/data/sample_auth.dart';
+import 'package:tapish/features/auth/domain/auth_service.dart';
+import 'package:tapish/features/auth/presentation/auth_controller.dart';
+import 'package:tapish/features/demo/data/demo_providers.dart';
+import 'package:tapish/features/studio/data/memory_ai.dart';
+import 'package:tapish/features/studio/data/my_studio.dart';
+import 'package:tapish/features/sync/presentation/device.dart';
+import 'package:tapish/features/workspace/presentation/workspace_controller.dart';
+
+/// The demo is the real app with a server in memory that is filled from a
+/// file inside the app. It makes no network request and needs no account.
+class DemoServer {
+  DemoServer(Map<String, Object?> file, {DateTime? now})
+    : this._(file, now ?? DateTime.now());
+
+  DemoServer._(Map<String, Object?> file, this._now) {
+    final account = file['account']! as Map<String, Object?>;
+    auth.account = Account(id: person, email: account['email']! as String);
+    backend.names[person] = account['name']! as String;
+    _fillRows(account, file);
+    for (final (table, name) in const [
+      (SyncTable.leads, 'leads'),
+      (SyncTable.clients, 'clients'),
+      (SyncTable.contacts, 'contacts'),
+      (SyncTable.tasks, 'tasks'),
+      (SyncTable.notes, 'notes'),
+    ]) {
+      for (final row in (file[name]! as List).cast<Map<String, Object?>>()) {
+        backend.serverWrites(
+          table,
+          row['id']! as String,
+          workspace,
+          _dated(row),
+        );
+      }
+    }
+  }
+
+  static Future<DemoServer> load(AssetBundle files) async => DemoServer(
+    jsonDecode(await files.loadString('assets/demo/workspace.json'))
+        as Map<String, Object?>,
+  );
+
+  static const person = 'demo-person';
+  static const workspace = 'demo-workspace';
+
+  final DateTime _now;
+  final auth = SampleAuth();
+  final backend = MemoryBackend();
+  late final rows = MemoryRows(() => auth.account?.id);
+
+  /// Times in the file are counted from the start of the demo: "@-3d" is
+  /// three days ago, and "@d+3" is the day after the day after tomorrow.
+  static Object? at(Object? value, DateTime now) {
+    if (value is! String || !value.startsWith('@')) return value;
+    if (value.startsWith('@d')) {
+      final day = DateTime(
+        now.year,
+        now.month,
+        now.day + int.parse(value.substring(2)),
+      );
+      String two(int n) => '$n'.padLeft(2, '0');
+      return '${day.year}-${two(day.month)}-${two(day.day)}';
+    }
+    final count = int.parse(value.substring(1, value.length - 1));
+    return now
+        .add(switch (value[value.length - 1]) {
+          'd' => Duration(days: count),
+          'h' => Duration(hours: count),
+          _ => Duration(minutes: count),
+        })
+        .toUtc()
+        .toIso8601String();
+  }
+
+  Map<String, Object?> _dated(Map<String, Object?> row) => {
+    for (final MapEntry(:key, :value) in row.entries) key: at(value, _now),
+  };
+
+  void _fillRows(Map<String, Object?> account, Map<String, Object?> file) {
+    final joined = _now.subtract(const Duration(days: 330)).toUtc();
+    rows.tables.addAll({
+      'accounts': [
+        {'id': person, 'name': account['name'], 'ai_help': true},
+      ],
+      'workspaces': [
+        {
+          'id': workspace,
+          'works_with_team': false,
+          'lead_origins': <String>[],
+          'date_style': 'dayMonthName',
+          'number_style': 'commaPoint',
+          'paper_size': 'a4',
+          'ai_help': true,
+          ...file['workspace']! as Map<String, Object?>,
+        },
+      ],
+      'memberships': [
+        {
+          'workspace_id': workspace,
+          'account_id': person,
+          'role': 'owner',
+          'state': 'active',
+          'joined_at': joined.toIso8601String(),
+        },
+      ],
+      'entitlements': [
+        {
+          'workspace_id': workspace,
+          'trial_ends_at': _now
+              .add(const Duration(days: 21))
+              .toUtc()
+              .toIso8601String(),
+          'paid_plan': 'pro',
+          'access_until': null,
+        },
+      ],
+      'onboarding': [
+        {
+          'workspace_id': workspace,
+          'about_you': 'done',
+          'rates': 'done',
+          'origins': 'done',
+          'setup_skipped_at': null,
+          'finished_at': joined.toIso8601String(),
+        },
+      ],
+      'goals': [
+        {
+          'workspace_id': workspace,
+          'income_minor': null,
+          'income_currency': null,
+          'projects_per_month': null,
+        },
+      ],
+      'profile_facts': [
+        for (final (i, fact)
+            in (file['profile']! as List).cast<Map<String, Object?>>().indexed)
+          {
+            'id': 'fact-$i',
+            'workspace_id': workspace,
+            'kind': fact['kind'],
+            'fields': {...fact}..remove('kind'),
+            'position': i,
+            'state': 'confirmed',
+            'deleted_at': null,
+          },
+      ],
+    });
+  }
+
+  /// What the demo puts in the place of the real services.
+  List<Override> overrides(SharedPreferences preferences) => [
+    demoProvider.overrideWithValue(true),
+    preferencesProvider.overrideWithValue(DemoPreferences(preferences)),
+    // Its server is in the app, so it is always within reach.
+    onlineProvider.overrideWith((ref) => Stream.value(true)),
+    devicePlaceProvider.overrideWith(
+      (ref) => (timeZone: 'America/Chicago', country: 'US'),
+    ),
+    authServiceProvider.overrideWithValue(auth),
+    rowServerProvider.overrideWithValue(rows),
+    syncServerProvider.overrideWithValue(backend.signIn(person)),
+    aiServerProvider.overrideWithValue(MemoryAi(backend, rows, checks: true)),
+    openDatabaseProvider.overrideWithValue((_) => memoryDatabase()),
+  ];
+}
+
+/// Keeps what the demo stores apart from what a real account left on this
+/// device. Only the choices of the demo itself are kept.
+class DemoPreferences implements SharedPreferences {
+  DemoPreferences(this._real);
+
+  final SharedPreferences _real;
+  final Map<String, Object> _held = {};
+
+  static bool _kept(String key) => key.startsWith('demo.');
+
+  @override
+  String? getString(String key) =>
+      _kept(key) ? _real.getString(key) : _held[key] as String?;
+
+  @override
+  bool? getBool(String key) =>
+      _kept(key) ? _real.getBool(key) : _held[key] as bool?;
+
+  @override
+  Future<bool> setString(String key, String value) async {
+    if (_kept(key)) return await _real.setString(key, value);
+    _held[key] = value;
+    return true;
+  }
+
+  @override
+  Future<bool> setBool(String key, bool value) async {
+    if (_kept(key)) return await _real.setBool(key, value);
+    _held[key] = value;
+    return true;
+  }
+
+  @override
+  Future<bool> remove(String key) async {
+    if (_kept(key)) return await _real.remove(key);
+    _held.remove(key);
+    return true;
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) =>
+      throw UnsupportedError('Not used in the demo');
+}

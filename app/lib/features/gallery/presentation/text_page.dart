@@ -7,8 +7,7 @@ import 'package:tapish/core/design/theme.dart';
 import 'package:tapish/core/format/formats.dart';
 import 'package:tapish/features/gallery/presentation/gallery_sections.dart';
 import 'package:tapish/features/gallery/presentation/long_strings.g.dart';
-import 'package:tapish/features/leads/domain/lead.dart';
-import 'package:tapish/features/leads/presentation/lead_row.dart';
+import 'package:tapish/features/my_leads/presentation/lead_card.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
 
 /// L10N-03: every component with English or "long text", at three text sizes
@@ -145,24 +144,16 @@ class _UserText extends StatelessWidget {
   @override
   Widget build(BuildContext context) => GallerySection('Text from people', [
     for (final title in _titles)
-      LeadRow(
-        lead: Lead(
-          id: title,
-          title: title,
-          source: 'Email',
-          origin: 'Own website',
-          score: 68,
-          stage: LeadStage.proposalSent,
-          age: const Duration(hours: 3),
-          value: const Money(1234567890, 'EUR'),
-          monthly: true,
-          parts: const [
-            ScoreReason(ScorePart.budget, 25, 'Budget at or above your target'),
-          ],
-          flags: const [],
-          text: title,
-        ),
+      LeadCard(
+        title: title,
+        icon: TapishIcons.mail,
+        line: title,
+        value: Formats.of(context).money(const Money(1234567890, 'EUR')),
+        valueKnown: true,
+        score: 68,
+        selected: false,
         onPressed: () {},
+        tags: [const StageTag(LeadStage.proposalSent), ReasonTag(title)],
       ),
   ]);
 }
