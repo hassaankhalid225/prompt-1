@@ -32,6 +32,17 @@ class MyLead {
   String? get company => _text('client_company');
   String? get email => _text('client_email');
   String? get phone => _text('client_phone');
+
+  /// The form, the file or the program it came through.
+  String? get via => _text('via');
+
+  /// Nobody proved that the address is the client's: it was typed into a form
+  /// or read from the text of an email.
+  bool get addressUnproven =>
+      const {'typed', 'read'}.contains(_fields['address_state']);
+
+  /// A lead that this one looks like.
+  String? get looksLike => _text('looks_like');
   LeadStage get stage =>
       LeadStage.values.asNameMap()[_fields['stage']] ?? LeadStage.fresh;
   DateTime get addedAt => DateTime.parse(_fields['created_at']! as String);

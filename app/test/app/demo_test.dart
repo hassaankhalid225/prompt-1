@@ -181,7 +181,10 @@ void main() {
     '/today', '/today/tasks', '/leads', '/leads/lead-8', '/leads/lead-2', //
     '/leads/lead-9', '/pipeline', '/pipeline/forecast', '/clients',
     '/clients/client-1', '/clients/new', '/clients/client-1/edit',
-    '/settings/pipeline', '/nope', '/analytics',
+    '/settings/pipeline', '/nope', '/analytics', '/settings/capture', //
+    '/settings/capture/forms', '/settings/capture/forms/demo-form',
+    '/settings/capture/webhook', '/settings/capture/email', '/leads/held',
+    '/settings/capture/assignment', '/leads/import',
     '/analytics/leads', '/analytics/proposals', '/analytics/money',
     '/analytics/forecast', '/analytics/time', '/analytics/done',
     '/analytics/week', '/analytics/costs', '/assistant',
@@ -259,6 +262,7 @@ void main() {
       'lib/features/billing/data/supabase_billing.dart',
       'lib/features/team/data/supabase_team.dart',
       'lib/features/support/data/supabase_support.dart',
+      'lib/features/arrivals/data/supabase_ways.dart',
       // Asks nothing in the demo: it has no shop.
       'lib/features/billing/data/stores.dart',
       'lib/features/calendar/data/supabase_booking.dart',

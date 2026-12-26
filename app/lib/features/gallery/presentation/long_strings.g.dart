@@ -6547,4 +6547,624 @@ class LongStrings extends StringsEn {
   String get didRestore => lengthen(super.didRestore);
   @override
   String get didFeature => lengthen(super.didFeature);
+  @override
+  String get waysTitle => lengthen(super.waysTitle);
+  @override
+  String get waysLine => lengthen(super.waysLine);
+  @override
+  String get waysMenu => lengthen(super.waysMenu);
+  @override
+  String get waysText => lengthen(super.waysText);
+  @override
+  String get waysForms => lengthen(super.waysForms);
+  @override
+  String get waysFormsLine => lengthen(super.waysFormsLine);
+  @override
+  String formsLive(int count) => lengthen(super.formsLive(count));
+  @override
+  String get waysMail => lengthen(super.waysMail);
+  @override
+  String get waysMailLine => lengthen(super.waysMailLine);
+  @override
+  String get waysHook => lengthen(super.waysHook);
+  @override
+  String get waysHookLine => lengthen(super.waysHookLine);
+  @override
+  String hookCount(int count) => lengthen(super.hookCount(count));
+  @override
+  String get waysImport => lengthen(super.waysImport);
+  @override
+  String get waysImportLine => lengthen(super.waysImportLine);
+  @override
+  String get waysHeld => lengthen(super.waysHeld);
+  @override
+  String heldCount(int count) => lengthen(super.heldCount(count));
+  @override
+  String heldToCheck(int count) => lengthen(super.heldToCheck(count));
+  @override
+  String get waysHandout => lengthen(super.waysHandout);
+  @override
+  String get waysPromise => lengthen(super.waysPromise);
+  @override
+  String get wayBack => lengthen(super.wayBack);
+  @override
+  String get wayPlan => lengthen(super.wayPlan);
+  @override
+  String get wayMost => lengthen(super.wayMost);
+  @override
+  String get wayOffline => lengthen(super.wayOffline);
+  @override
+  String get wayDemo => lengthen(super.wayDemo);
+  @override
+  String get canBeEmpty => lengthen(super.canBeEmpty);
+  @override
+  String get cannotBeEmpty => lengthen(super.cannotBeEmpty);
+  @override
+  String copyValue(String name) => lengthen(super.copyValue(name));
+  @override
+  String optionalField(String name) => lengthen(super.optionalField(name));
+  @override
+  String lastAt(String when) => lengthen(super.lastAt(when));
+  @override
+  String get senderAgain => lengthen(super.senderAgain);
+  @override
+  String get askPhone => lengthen(super.askPhone);
+  @override
+  String get askWebsite => lengthen(super.askWebsite);
+  @override
+  String get askService => lengthen(super.askService);
+  @override
+  String get askBudget => lengthen(super.askBudget);
+  @override
+  String get askTimeline => lengthen(super.askTimeline);
+  @override
+  String get askMessage => lengthen(super.askMessage);
+  @override
+  String get askShort => lengthen(super.askShort);
+  @override
+  String get askLong => lengthen(super.askLong);
+  @override
+  String get askChoice => lengthen(super.askChoice);
+  @override
+  String get askChoices => lengthen(super.askChoices);
+  @override
+  String get askNumber => lengthen(super.askNumber);
+  @override
+  String get askDate => lengthen(super.askDate);
+  @override
+  String get askTick => lengthen(super.askTick);
+  @override
+  String get timelineSoon => lengthen(super.timelineSoon);
+  @override
+  String get timelineMonth => lengthen(super.timelineMonth);
+  @override
+  String get timelineLater => lengthen(super.timelineLater);
+  @override
+  String get formDraft => lengthen(super.formDraft);
+  @override
+  String get formLive => lengthen(super.formLive);
+  @override
+  String get formPaused => lengthen(super.formPaused);
+  @override
+  String get formsText => lengthen(super.formsText);
+  @override
+  String get formsNone => lengthen(super.formsNone);
+  @override
+  String get formsPlan => lengthen(super.formsPlan);
+  @override
+  String get formNew => lengthen(super.formNew);
+  @override
+  String get formNameNew => lengthen(super.formNameNew);
+  @override
+  String formHeadingNew(String name) => lengthen(super.formHeadingNew(name));
+  @override
+  String get formButtonNew => lengthen(super.formButtonNew);
+  @override
+  String get formThanksNew => lengthen(super.formThanksNew);
+  @override
+  String get formThanksTextNew => lengthen(super.formThanksTextNew);
+  @override
+  String formEntries(int count) => lengthen(super.formEntries(count));
+  @override
+  String get formLink => lengthen(super.formLink);
+  @override
+  String get formOpen => lengthen(super.formOpen);
+  @override
+  String get formPause => lengthen(super.formPause);
+  @override
+  String get formResume => lengthen(super.formResume);
+  @override
+  String get formEdit => lengthen(super.formEdit);
+  @override
+  String get formBack => lengthen(super.formBack);
+  @override
+  String get formGone => lengthen(super.formGone);
+  @override
+  String get formNotSaved => lengthen(super.formNotSaved);
+  @override
+  String get formUnpublished => lengthen(super.formUnpublished);
+  @override
+  String get formName => lengthen(super.formName);
+  @override
+  String get formFields => lengthen(super.formFields);
+  @override
+  String get formFieldsText => lengthen(super.formFieldsText);
+  @override
+  String get fieldAdd => lengthen(super.fieldAdd);
+  @override
+  String get fieldsFull => lengthen(super.fieldsFull);
+  @override
+  String get fieldLabel => lengthen(super.fieldLabel);
+  @override
+  String get fieldHelp => lengthen(super.fieldHelp);
+  @override
+  String get fieldRequired => lengthen(super.fieldRequired);
+  @override
+  String get fieldOptions => lengthen(super.fieldOptions);
+  @override
+  String get fieldOptionAdd => lengthen(super.fieldOptionAdd);
+  @override
+  String get fieldRemove => lengthen(super.fieldRemove);
+  @override
+  String get fieldNoName => lengthen(super.fieldNoName);
+  @override
+  String get fieldTwoChoices => lengthen(super.fieldTwoChoices);
+  @override
+  String editNamed(String name) => lengthen(super.editNamed(name));
+  @override
+  String get rangeAdd => lengthen(super.rangeAdd);
+  @override
+  String rangeHelp(String currency) => lengthen(super.rangeHelp(currency));
+  @override
+  String get rangeBad => lengthen(super.rangeBad);
+  @override
+  String rangeUpTo(String amount) => lengthen(super.rangeUpTo(amount));
+  @override
+  String rangeOrMore(String amount) => lengthen(super.rangeOrMore(amount));
+  @override
+  String get formWords => lengthen(super.formWords);
+  @override
+  String get formHeading => lengthen(super.formHeading);
+  @override
+  String get formIntro => lengthen(super.formIntro);
+  @override
+  String get formButton => lengthen(super.formButton);
+  @override
+  String get formNote => lengthen(super.formNote);
+  @override
+  String get formNoteHelp => lengthen(super.formNoteHelp);
+  @override
+  String get formPrivacy => lengthen(super.formPrivacy);
+  @override
+  String get formNews => lengthen(super.formNews);
+  @override
+  String get formNewsHelp => lengthen(super.formNewsHelp);
+  @override
+  String get formAfter => lengthen(super.formAfter);
+  @override
+  String get formThanksTitle => lengthen(super.formThanksTitle);
+  @override
+  String get formThanksText => lengthen(super.formThanksText);
+  @override
+  String get formLinkTo => lengthen(super.formLinkTo);
+  @override
+  String get formLinkToHelp => lengthen(super.formLinkToHelp);
+  @override
+  String get formLinkLabel => lengthen(super.formLinkLabel);
+  @override
+  String get formShare => lengthen(super.formShare);
+  @override
+  String get formEmbed => lengthen(super.formEmbed);
+  @override
+  String get formEmbedHelp => lengthen(super.formEmbedHelp);
+  @override
+  String get formEntry => lengthen(super.formEntry);
+  @override
+  String formTell(String name) => lengthen(super.formTell(name));
+  @override
+  String get formByEmail => lengthen(super.formByEmail);
+  @override
+  String get formTags => lengthen(super.formTags);
+  @override
+  String get formTagAdd => lengthen(super.formTagAdd);
+  @override
+  String get formPreview => lengthen(super.formPreview);
+  @override
+  String previewOf(String names) => lengthen(super.previewOf(names));
+  @override
+  String formNotice(String name) => lengthen(super.formNotice(name));
+  @override
+  String get formNoticeAi => lengthen(super.formNoticeAi);
+  @override
+  String get formPublish => lengthen(super.formPublish);
+  @override
+  String get formSaveDraft => lengthen(super.formSaveDraft);
+  @override
+  String get formDraftSaved => lengthen(super.formDraftSaved);
+  @override
+  String get formPublished => lengthen(super.formPublished);
+  @override
+  String get formFix => lengthen(super.formFix);
+  @override
+  String get formNeedsBoth => lengthen(super.formNeedsBoth);
+  @override
+  String get formFieldBad => lengthen(super.formFieldBad);
+  @override
+  String get formTextBad => lengthen(super.formTextBad);
+  @override
+  String get formDiscard => lengthen(super.formDiscard);
+  @override
+  String get formCopy => lengthen(super.formCopy);
+  @override
+  String get formDelete => lengthen(super.formDelete);
+  @override
+  String get formDeleted => lengthen(super.formDeleted);
+  @override
+  String get hookText => lengthen(super.hookText);
+  @override
+  String get hookPlan => lengthen(super.hookPlan);
+  @override
+  String get hookNone => lengthen(super.hookNone);
+  @override
+  String get hookNew => lengthen(super.hookNew);
+  @override
+  String get hookMake => lengthen(super.hookMake);
+  @override
+  String get hookFull => lengthen(super.hookFull);
+  @override
+  String get hookLabel => lengthen(super.hookLabel);
+  @override
+  String get hookLabelHelp => lengthen(super.hookLabelHelp);
+  @override
+  String get hookOnce => lengthen(super.hookOnce);
+  @override
+  String get hookOnceText => lengthen(super.hookOnceText);
+  @override
+  String get hookKept => lengthen(super.hookKept);
+  @override
+  String get hookAddress => lengthen(super.hookAddress);
+  @override
+  String get hookToken => lengthen(super.hookToken);
+  @override
+  String get hookSecret => lengthen(super.hookSecret);
+  @override
+  String get hookQuiet => lengthen(super.hookQuiet);
+  @override
+  String get hookOn => lengthen(super.hookOn);
+  @override
+  String get hookSigned => lengthen(super.hookSigned);
+  @override
+  String get hookUnsignTitle => lengthen(super.hookUnsignTitle);
+  @override
+  String get hookUnsignText => lengthen(super.hookUnsignText);
+  @override
+  String get hookUnsign => lengthen(super.hookUnsign);
+  @override
+  String get hookUnsignedLine => lengthen(super.hookUnsignedLine);
+  @override
+  String get hookRenew => lengthen(super.hookRenew);
+  @override
+  String get hookRenewTitle => lengthen(super.hookRenewTitle);
+  @override
+  String get hookRenewText => lengthen(super.hookRenewText);
+  @override
+  String get hookDelete => lengthen(super.hookDelete);
+  @override
+  String get hookDeleteTitle => lengthen(super.hookDeleteTitle);
+  @override
+  String get hookDeleteText => lengthen(super.hookDeleteText);
+  @override
+  String get hookRecent => lengthen(super.hookRecent);
+  @override
+  String get hookWhat => lengthen(super.hookWhat);
+  @override
+  String get hookWhatText => lengthen(super.hookWhatText);
+  @override
+  String get hookSignText => lengthen(super.hookSignText);
+  @override
+  String get hookCopyExample => lengthen(super.hookCopyExample);
+  @override
+  String get hookTwice => lengthen(super.hookTwice);
+  @override
+  String get hookTest => lengthen(super.hookTest);
+  @override
+  String get hookUnsignedRefused => lengthen(super.hookUnsignedRefused);
+  @override
+  String get hookReused => lengthen(super.hookReused);
+  @override
+  String get hookInvalid => lengthen(super.hookInvalid);
+  @override
+  String get hookWasOff => lengthen(super.hookWasOff);
+  @override
+  String get hookNoPlan => lengthen(super.hookNoPlan);
+  @override
+  String get hookLarge => lengthen(super.hookLarge);
+  @override
+  String get hookBadJson => lengthen(super.hookBadJson);
+  @override
+  String get openLead => lengthen(super.openLead);
+  @override
+  String get mailInText => lengthen(super.mailInText);
+  @override
+  String get mailInAddress => lengthen(super.mailInAddress);
+  @override
+  String get mailInOff => lengthen(super.mailInOff);
+  @override
+  String get mailInOnlyYours => lengthen(super.mailInOnlyYours);
+  @override
+  String get mailInRisk => lengthen(super.mailInRisk);
+  @override
+  String get mailInBySelf => lengthen(super.mailInBySelf);
+  @override
+  String get boxGmail => lengthen(super.boxGmail);
+  @override
+  String get boxOutlook => lengthen(super.boxOutlook);
+  @override
+  String get boxOther => lengthen(super.boxOther);
+  @override
+  String numberedStep(int n, String text) =>
+      lengthen(super.numberedStep(n, text));
+  @override
+  String get stepsGmail => lengthen(super.stepsGmail);
+  @override
+  String get stepsOutlook => lengthen(super.stepsOutlook);
+  @override
+  String get stepsOther => lengthen(super.stepsOther);
+  @override
+  String get mailInGood => lengthen(super.mailInGood);
+  @override
+  String get mailInWho => lengthen(super.mailInWho);
+  @override
+  String get mailInWhoText => lengthen(super.mailInWhoText);
+  @override
+  String get mailInOpen => lengthen(super.mailInOpen);
+  @override
+  String get senderAddress => lengthen(super.senderAddress);
+  @override
+  String get senderAdd => lengthen(super.senderAdd);
+  @override
+  String senderForget(String name) => lengthen(super.senderForget(name));
+  @override
+  String get mailInRecent => lengthen(super.mailInRecent);
+  @override
+  String get mailInNone => lengthen(super.mailInNone);
+  @override
+  String get mailNoSubject => lengthen(super.mailNoSubject);
+  @override
+  String get mailInRenew => lengthen(super.mailInRenew);
+  @override
+  String get mailInRenewTitle => lengthen(super.mailInRenewTitle);
+  @override
+  String get mailInRenewText => lengthen(super.mailInRenewText);
+  @override
+  String get mailAdded => lengthen(super.mailAdded);
+  @override
+  String get mailHeld => lengthen(super.mailHeld);
+  @override
+  String get mailAutomatic => lengthen(super.mailAutomatic);
+  @override
+  String get mailEmpty => lengthen(super.mailEmpty);
+  @override
+  String get mailSpam => lengthen(super.mailSpam);
+  @override
+  String get mailFull => lengthen(super.mailFull);
+  @override
+  String get mailDeleted => lengthen(super.mailDeleted);
+  @override
+  String get heldText => lengthen(super.heldText);
+  @override
+  String get heldNone => lengthen(super.heldNone);
+  @override
+  String get heldSender => lengthen(super.heldSender);
+  @override
+  String heldMarketplace(String name) => lengthen(super.heldMarketplace(name));
+  @override
+  String get heldGmail => lengthen(super.heldGmail);
+  @override
+  String get heldSpam => lengthen(super.heldSpam);
+  @override
+  String get heldBusy => lengthen(super.heldBusy);
+  @override
+  String heldForm(String name) => lengthen(super.heldForm(name));
+  @override
+  String heldDays(int count) => lengthen(super.heldDays(count));
+  @override
+  String get heldRead => lengthen(super.heldRead);
+  @override
+  String get heldHide => lengthen(super.heldHide);
+  @override
+  String get heldAdd => lengthen(super.heldAdd);
+  @override
+  String get heldAllow => lengthen(super.heldAllow);
+  @override
+  String get heldDelete => lengthen(super.heldDelete);
+  @override
+  String get heldDeleted => lengthen(super.heldDeleted);
+  @override
+  String get heldAdded => lengthen(super.heldAdded);
+  @override
+  String get heldClear => lengthen(super.heldClear);
+  @override
+  String get heldClearTitle => lengthen(super.heldClearTitle);
+  @override
+  String get heldClearText => lengthen(super.heldClearText);
+  @override
+  String get handoutText => lengthen(super.handoutText);
+  @override
+  String get handoutPlan => lengthen(super.handoutPlan);
+  @override
+  String get handoutAlone => lengthen(super.handoutAlone);
+  @override
+  String get handoutNobody => lengthen(super.handoutNobody);
+  @override
+  String get handoutOne => lengthen(super.handoutOne);
+  @override
+  String get handoutTurns => lengthen(super.handoutTurns);
+  @override
+  String get handoutWho => lengthen(super.handoutWho);
+  @override
+  String get importText => lengthen(super.importText);
+  @override
+  String get importChoose => lengthen(super.importChoose);
+  @override
+  String get importLimits => lengthen(super.importLimits);
+  @override
+  String get importExample => lengthen(super.importExample);
+  @override
+  String get importPast => lengthen(super.importPast);
+  @override
+  String importCounts(int added, int skipped) =>
+      lengthen(super.importCounts(added, skipped));
+  @override
+  String importTagged(String tag) => lengthen(super.importTagged(tag));
+  @override
+  String get importUndo => lengthen(super.importUndo);
+  @override
+  String importUndone(int removed, int kept) =>
+      lengthen(super.importUndone(removed, kept));
+  @override
+  String get importDay => lengthen(super.importDay);
+  @override
+  String get importLate => lengthen(super.importLate);
+  @override
+  String get importMatch => lengthen(super.importMatch);
+  @override
+  String importMatchText(int count) => lengthen(super.importMatchText(count));
+  @override
+  String columnNamed(int n) => lengthen(super.columnNamed(n));
+  @override
+  String get columnSkip => lengthen(super.columnSkip);
+  @override
+  String get columnTitle => lengthen(super.columnTitle);
+  @override
+  String get columnDescription => lengthen(super.columnDescription);
+  @override
+  String get columnClient => lengthen(super.columnClient);
+  @override
+  String get columnSkills => lengthen(super.columnSkills);
+  @override
+  String get columnDeadline => lengthen(super.columnDeadline);
+  @override
+  String get importCurrency => lengthen(super.importCurrency);
+  @override
+  String get importDates => lengthen(super.importDates);
+  @override
+  String get importDayFirst => lengthen(super.importDayFirst);
+  @override
+  String get importMonthFirst => lengthen(super.importMonthFirst);
+  @override
+  String get importStage => lengthen(super.importStage);
+  @override
+  String get importStageNew => lengthen(super.importStageNew);
+  @override
+  String get importStageContacted => lengthen(super.importStageContacted);
+  @override
+  String get importTag => lengthen(super.importTag);
+  @override
+  String importTagNew(String day) => lengthen(super.importTagNew(day));
+  @override
+  String get importNext => lengthen(super.importNext);
+  @override
+  String get importNeedsTitle => lengthen(super.importNeedsTitle);
+  @override
+  String get importNeedsTag => lengthen(super.importNeedsTag);
+  @override
+  String importWill(int count) => lengthen(super.importWill(count));
+  @override
+  String importHave(int count) => lengthen(super.importHave(count));
+  @override
+  String importWrong(int count) => lengthen(super.importWrong(count));
+  @override
+  String get importFirst => lengthen(super.importFirst);
+  @override
+  String get importProblems => lengthen(super.importProblems);
+  @override
+  String rowNumbered(int n, String text) =>
+      lengthen(super.rowNumbered(n, text));
+  @override
+  String get rowNoTitle => lengthen(super.rowNoTitle);
+  @override
+  String get rowEmail => lengthen(super.rowEmail);
+  @override
+  String get rowBudget => lengthen(super.rowBudget);
+  @override
+  String get rowDeadline => lengthen(super.rowDeadline);
+  @override
+  String get rowRepeated => lengthen(super.rowRepeated);
+  @override
+  String get rowHave => lengthen(super.rowHave);
+  @override
+  String get importAddHave => lengthen(super.importAddHave);
+  @override
+  String get importDeclare => lengthen(super.importDeclare);
+  @override
+  String get importNothing => lengthen(super.importNothing);
+  @override
+  String importGo(int count) => lengthen(super.importGo(count));
+  @override
+  String get importRunning => lengthen(super.importRunning);
+  @override
+  String importDone(int done, int total) =>
+      lengthen(super.importDone(done, total));
+  @override
+  String importStopped(int n) => lengthen(super.importStopped(n));
+  @override
+  String get importContinue => lengthen(super.importContinue);
+  @override
+  String get importSee => lengthen(super.importSee);
+  @override
+  String get importSeePipeline => lengthen(super.importSeePipeline);
+  @override
+  String get importSkippedFile => lengthen(super.importSkippedFile);
+  @override
+  String get skippedWhy => lengthen(super.skippedWhy);
+  @override
+  String get sheetEmpty => lengthen(super.sheetEmpty);
+  @override
+  String get sheetNoRows => lengthen(super.sheetNoRows);
+  @override
+  String get sheetTooMany => lengthen(super.sheetTooMany);
+  @override
+  String get sheetTooLarge => lengthen(super.sheetTooLarge);
+  @override
+  String get sheetNotText => lengthen(super.sheetNotText);
+  @override
+  String get cameForm => lengthen(super.cameForm);
+  @override
+  String get cameHook => lengthen(super.cameHook);
+  @override
+  String get cameMail => lengthen(super.cameMail);
+  @override
+  String get cameImport => lengthen(super.cameImport);
+  @override
+  String get cameApi => lengthen(super.cameApi);
+  @override
+  String get cameBoard => lengthen(super.cameBoard);
+  @override
+  String get looksLike => lengthen(super.looksLike);
+  @override
+  String get looksNotSame => lengthen(super.looksNotSame);
+  @override
+  String addressUnproven(String email) =>
+      lengthen(super.addressUnproven(email));
+  @override
+  String get addressUnprovenText => lengthen(super.addressUnprovenText);
+  @override
+  String get addressRight => lengthen(super.addressRight);
+  @override
+  String noticeNewLead(String title) => lengthen(super.noticeNewLead(title));
+  @override
+  String noticeHeld(String title) => lengthen(super.noticeHeld(title));
+  @override
+  String get noticeMails => lengthen(super.noticeMails);
+  @override
+  String get noticeForms => lengthen(super.noticeForms);
+  @override
+  String get kindLead => lengthen(super.kindLead);
+  @override
+  String get auditForm => lengthen(super.auditForm);
+  @override
+  String get auditHook => lengthen(super.auditHook);
+  @override
+  String moveDown(String item) => lengthen(super.moveDown(item));
 }

@@ -160,7 +160,11 @@ class MyLeadDetail extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          [s.addedAgo(lead.source.word(s), age), ?lead.clientName].join(' · '),
+          [
+            s.addedAgo(lead.source.word(s), age),
+            ?lead.via,
+            ?lead.clientName,
+          ].join(' · '),
           style: TapishType.bodySm.copyWith(color: c.ink2),
         ),
         Semantics(
@@ -263,6 +267,46 @@ class MyLeadDetail extends ConsumerWidget {
                           icon: TapishIcons.lock,
                           title: s.marketplaceTitle,
                           text: s.marketplaceText(name),
+                        ),
+                        const SizedBox(height: TapishSpace.s5),
+                      ],
+                      if (lead.looksLike case final other?) ...[
+                        TapishBanner(
+                          icon: TapishIcons.copy,
+                          title: s.looksLike,
+                          action: Wrap(
+                            spacing: TapishSpace.s2,
+                            runSpacing: TapishSpace.s2,
+                            children: [
+                              TapishButton(
+                                label: s.openExisting,
+                                kind: ButtonKind.secondary,
+                                onPressed: () =>
+                                    context.go(Routes.myLead(other)),
+                              ),
+                              TapishButton(
+                                label: s.looksNotSame,
+                                kind: ButtonKind.ghost,
+                                onPressed: () => changes?.edit(lead.id, {
+                                  'looks_like': null,
+                                }),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: TapishSpace.s5),
+                      ],
+                      if (lead.addressUnproven && lead.email != null) ...[
+                        TapishBanner(
+                          icon: TapishIcons.mail,
+                          title: s.addressUnproven(lead.email!),
+                          text: s.addressUnprovenText,
+                          action: TapishButton(
+                            label: s.addressRight,
+                            kind: ButtonKind.secondary,
+                            onPressed: () =>
+                                changes?.edit(lead.id, {'address_state': null}),
+                          ),
                         ),
                         const SizedBox(height: TapishSpace.s5),
                       ],

@@ -19,6 +19,9 @@ import 'package:tapish/core/server/memory_rows.dart';
 import 'package:tapish/core/server/row_server.dart';
 import 'package:tapish/core/sync/data/memory_sync.dart';
 import 'package:tapish/core/sync/domain/sync_server.dart';
+import 'package:tapish/features/arrivals/data/memory_ways.dart';
+import 'package:tapish/features/arrivals/data/my_ways.dart';
+import 'package:tapish/features/arrivals/domain/ways.dart';
 import 'package:tapish/features/assistant/data/chats.dart';
 import 'package:tapish/features/assistant/domain/assistant_server.dart';
 import 'package:tapish/features/auth/domain/auth_service.dart';
@@ -75,6 +78,8 @@ Future<ProviderContainer> openApp(
   MemoryBackend? records,
   MemoryTeam? team,
   MemorySupport? support,
+  WaysServer? ways,
+  Future<PickedFile?> Function()? pickSheet,
   AiServer? ai,
   AssistantServer? assistant,
   MailServer? mail,
@@ -135,6 +140,9 @@ Future<ProviderContainer> openApp(
                   ? MemoryTeam(backend, memory, () => auth?.account?.email)
                   : null),
         ),
+        waysServerProvider.overrideWithValue(
+          ways ?? (memory is MemoryRows ? MemoryWays(backend, memory) : null),
+        ),
         supportServerProvider.overrideWithValue(
           support ?? (memory is MemoryRows ? MemorySupport(memory) : null),
         ),
@@ -147,6 +155,7 @@ Future<ProviderContainer> openApp(
         ),
       ],
       if (openLink != null) openLinkProvider.overrideWithValue(openLink),
+      if (pickSheet != null) pickSheetProvider.overrideWithValue(pickSheet),
       if (saveFile != null) saveFileProvider.overrideWithValue(saveFile),
       if (demo == null)
         devicePlaceProvider.overrideWith(

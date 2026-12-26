@@ -11821,4 +11821,1122 @@ class StringsEn extends Strings {
 
   @override
   String get didFeature => 'Changed a feature for this workspace';
+
+  @override
+  String get waysTitle => 'Ways leads arrive';
+
+  @override
+  String get waysLine => 'Forms, email, webhooks and spreadsheets';
+
+  @override
+  String get waysMenu => 'Let leads come in by themselves';
+
+  @override
+  String get waysText =>
+      'Set these up once. Every lead lands in your inbox with a score.';
+
+  @override
+  String get waysForms => 'Lead forms';
+
+  @override
+  String get waysFormsLine => 'A contact form for your website';
+
+  @override
+  String formsLive(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count live forms',
+      one: '1 live form',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get waysMail => 'Email forwarding';
+
+  @override
+  String get waysMailLine => 'Send an email on and it becomes a lead';
+
+  @override
+  String get waysHook => 'Webhook';
+
+  @override
+  String get waysHookLine => 'Another program sends leads to an address';
+
+  @override
+  String hookCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count endpoints',
+      one: '1 endpoint',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get waysImport => 'Import a spreadsheet';
+
+  @override
+  String get waysImportLine => 'Bring in leads from a CSV file';
+
+  @override
+  String get waysHeld => 'Held items';
+
+  @override
+  String heldCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items to check',
+      one: '1 item to check',
+      zero: 'Nothing is waiting',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String heldToCheck(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count held items to check',
+      one: '1 held item to check',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get waysHandout => 'Who gets new leads';
+
+  @override
+  String get waysPromise =>
+      'Tapish never signs in to your mailbox or to a marketplace, and never reads their pages.';
+
+  @override
+  String get wayBack => 'Back to ways leads arrive';
+
+  @override
+  String get wayPlan => 'Your plan does not include this.';
+
+  @override
+  String get wayMost => 'You have reached the most you can have.';
+
+  @override
+  String get wayOffline =>
+      'This needs a connection. Try again when you are online.';
+
+  @override
+  String get wayDemo =>
+      'This is the demo. Try everything here; nothing can arrive from outside.';
+
+  @override
+  String get canBeEmpty => 'You can leave this empty.';
+
+  @override
+  String get cannotBeEmpty => 'This cannot be empty.';
+
+  @override
+  String copyValue(String name) {
+    return 'Copy: $name';
+  }
+
+  @override
+  String optionalField(String name) {
+    return '$name (optional)';
+  }
+
+  @override
+  String lastAt(String when) {
+    return 'Last: $when';
+  }
+
+  @override
+  String get senderAgain => 'This address is already on the list.';
+
+  @override
+  String get askPhone => 'Phone or WhatsApp';
+
+  @override
+  String get askWebsite => 'Website';
+
+  @override
+  String get askService => 'Service';
+
+  @override
+  String get askBudget => 'Budget';
+
+  @override
+  String get askTimeline => 'Timeline';
+
+  @override
+  String get askMessage => 'Message';
+
+  @override
+  String get askShort => 'Short text';
+
+  @override
+  String get askLong => 'Long text';
+
+  @override
+  String get askChoice => 'One choice';
+
+  @override
+  String get askChoices => 'Several choices';
+
+  @override
+  String get askNumber => 'Number';
+
+  @override
+  String get askDate => 'Date';
+
+  @override
+  String get askTick => 'Tick box';
+
+  @override
+  String get timelineSoon => 'As soon as possible';
+
+  @override
+  String get timelineMonth => 'Within a month';
+
+  @override
+  String get timelineLater => 'Later';
+
+  @override
+  String get formDraft => 'Draft';
+
+  @override
+  String get formLive => 'Live';
+
+  @override
+  String get formPaused => 'Paused';
+
+  @override
+  String get formsText =>
+      'People contact you from your website. Each entry arrives in your inbox as a scored lead.';
+
+  @override
+  String get formsNone => 'There is no form yet.';
+
+  @override
+  String get formsPlan =>
+      'The Free plan includes 1 lead form. Pro and Team include as many as you need.';
+
+  @override
+  String get formNew => 'New form';
+
+  @override
+  String get formNameNew => 'Contact form';
+
+  @override
+  String formHeadingNew(String name) {
+    return 'Contact $name';
+  }
+
+  @override
+  String get formButtonNew => 'Send';
+
+  @override
+  String get formThanksNew => 'Thank you';
+
+  @override
+  String get formThanksTextNew => 'Your message was sent. We will reply soon.';
+
+  @override
+  String formEntries(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count entries in 30 days',
+      one: '1 entry in 30 days',
+      zero: 'no entries in 30 days',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get formLink => 'Public link';
+
+  @override
+  String get formOpen => 'Edit form';
+
+  @override
+  String get formPause => 'Pause';
+
+  @override
+  String get formResume => 'Resume';
+
+  @override
+  String get formEdit => 'Edit form';
+
+  @override
+  String get formBack => 'Back to lead forms';
+
+  @override
+  String get formGone => 'This form is not here any more.';
+
+  @override
+  String get formNotSaved => 'Not saved yet';
+
+  @override
+  String get formUnpublished => 'Changes that visitors do not see yet';
+
+  @override
+  String get formName => 'Form name';
+
+  @override
+  String get formFields => 'Questions';
+
+  @override
+  String get formFieldsText => 'Name and email are always asked.';
+
+  @override
+  String get fieldAdd => 'Add a question';
+
+  @override
+  String get fieldsFull => 'A form can have 15 questions.';
+
+  @override
+  String get fieldLabel => 'Question';
+
+  @override
+  String get fieldHelp => 'Help under the question';
+
+  @override
+  String get fieldRequired => 'Must be answered';
+
+  @override
+  String get fieldOptions => 'Choices';
+
+  @override
+  String get fieldOptionAdd => 'Add a choice';
+
+  @override
+  String get fieldRemove => 'Remove this question';
+
+  @override
+  String get fieldNoName => 'A question needs words.';
+
+  @override
+  String get fieldTwoChoices => 'Add at least two choices.';
+
+  @override
+  String editNamed(String name) {
+    return 'Edit “$name”';
+  }
+
+  @override
+  String get rangeAdd => 'Add a range';
+
+  @override
+  String rangeHelp(String currency) {
+    return 'Amounts in $currency. Leave one empty for “up to” or “or more”.';
+  }
+
+  @override
+  String get rangeBad =>
+      'Check the amounts. The second cannot be below the first.';
+
+  @override
+  String rangeUpTo(String amount) {
+    return 'Up to $amount';
+  }
+
+  @override
+  String rangeOrMore(String amount) {
+    return '$amount or more';
+  }
+
+  @override
+  String get formWords => 'Words on the form';
+
+  @override
+  String get formHeading => 'Heading';
+
+  @override
+  String get formIntro => 'Introduction';
+
+  @override
+  String get formButton => 'Send button';
+
+  @override
+  String get formNote => 'Your own note';
+
+  @override
+  String get formNoteHelp => 'One line under the fixed notice.';
+
+  @override
+  String get formPrivacy => 'Link to your privacy policy';
+
+  @override
+  String get formNews => 'Tick box for news and offers';
+
+  @override
+  String get formNewsHelp =>
+      'Write the words people agree to. It is never ticked for them. Leave empty for no box.';
+
+  @override
+  String get formAfter => 'After sending';
+
+  @override
+  String get formThanksTitle => 'Thank-you heading';
+
+  @override
+  String get formThanksText => 'Thank-you text';
+
+  @override
+  String get formLinkTo => 'Link of a button after sending';
+
+  @override
+  String get formLinkToHelp =>
+      'For example your booking page. Leave empty for no button.';
+
+  @override
+  String get formLinkLabel => 'Words on that button';
+
+  @override
+  String get formShare => 'Share';
+
+  @override
+  String get formEmbed => 'Code for your website';
+
+  @override
+  String get formEmbedHelp =>
+      'Paste the code where the form should appear. Its height adjusts by itself.';
+
+  @override
+  String get formEntry => 'When someone sends the form';
+
+  @override
+  String formTell(String name) {
+    return 'Tell $name';
+  }
+
+  @override
+  String get formByEmail => 'Also send an email';
+
+  @override
+  String get formTags => 'Tags for these leads';
+
+  @override
+  String get formTagAdd => 'Add a tag';
+
+  @override
+  String get formPreview => 'Preview';
+
+  @override
+  String previewOf(String names) {
+    return 'Preview of the form. Questions: $names';
+  }
+
+  @override
+  String formNotice(String name) {
+    return 'Your details go to $name. Tapish stores them for $name.';
+  }
+
+  @override
+  String get formNoticeAi =>
+      'They may be read by an AI service to sort this request.';
+
+  @override
+  String get formPublish => 'Publish';
+
+  @override
+  String get formSaveDraft => 'Save draft';
+
+  @override
+  String get formDraftSaved => 'Draft saved';
+
+  @override
+  String get formPublished => 'Published. Your form is live.';
+
+  @override
+  String get formFix => 'Fix what is marked before publishing.';
+
+  @override
+  String get formNeedsBoth => 'A form needs a name and an email question.';
+
+  @override
+  String get formFieldBad => 'Check the questions and their choices.';
+
+  @override
+  String get formTextBad =>
+      'Check the words on the form. One is missing or too long.';
+
+  @override
+  String get formDiscard => 'Discard changes';
+
+  @override
+  String get formCopy => 'Duplicate';
+
+  @override
+  String get formDelete => 'Delete form';
+
+  @override
+  String get formDeleted => 'Form deleted. Its leads stay.';
+
+  @override
+  String get hookText =>
+      'Another program can send leads straight into your inbox.';
+
+  @override
+  String get hookPlan => 'Webhooks are included in Pro and Team.';
+
+  @override
+  String get hookNone =>
+      'No endpoints yet. Create one to send leads from your own site or from another tool.';
+
+  @override
+  String get hookNew => 'New endpoint';
+
+  @override
+  String get hookMake => 'Create endpoint';
+
+  @override
+  String get hookFull =>
+      'A workspace can have 5 endpoints. Delete one to add another.';
+
+  @override
+  String get hookLabel => 'Name';
+
+  @override
+  String get hookLabelHelp => 'For example “Website chat”.';
+
+  @override
+  String get hookOnce => 'Copy these now';
+
+  @override
+  String get hookOnceText => 'They will not be shown again.';
+
+  @override
+  String get hookKept => 'I have copied them';
+
+  @override
+  String get hookAddress => 'Address';
+
+  @override
+  String get hookToken => 'Token';
+
+  @override
+  String get hookSecret => 'Signing secret';
+
+  @override
+  String get hookQuiet => 'Nothing received yet';
+
+  @override
+  String get hookOn => 'On';
+
+  @override
+  String get hookSigned => 'Require a signature';
+
+  @override
+  String get hookUnsignTitle => 'Accept requests without a signature?';
+
+  @override
+  String get hookUnsignText =>
+      'Anyone who learns the token could then send leads.';
+
+  @override
+  String get hookUnsign => 'Accept unsigned requests';
+
+  @override
+  String get hookUnsignedLine =>
+      'Unsigned. Tapish prepares and sends nothing by itself for these leads.';
+
+  @override
+  String get hookRenew => 'Create new token and secret';
+
+  @override
+  String get hookRenewTitle => 'Create a new token and secret?';
+
+  @override
+  String get hookRenewText => 'The old ones stop working at once.';
+
+  @override
+  String get hookDelete => 'Delete endpoint';
+
+  @override
+  String get hookDeleteTitle => 'Delete this endpoint?';
+
+  @override
+  String get hookDeleteText =>
+      'Tools that send to it will get an error. Leads already added stay.';
+
+  @override
+  String get hookRecent => 'Recent requests';
+
+  @override
+  String get hookWhat => 'What to send';
+
+  @override
+  String get hookWhatText =>
+      'A JSON text with a title or a description. Everything else is optional. This example works in a terminal once TOKEN and SECRET are filled in.';
+
+  @override
+  String get hookSignText =>
+      'The signature is HMAC-SHA256 of the time, the idempotency key and the body, joined by dots. Take away the X-Tapish-Test line to add a real lead.';
+
+  @override
+  String get hookCopyExample => 'Copy example';
+
+  @override
+  String get hookTwice => 'Same request as before';
+
+  @override
+  String get hookTest => 'Test accepted';
+
+  @override
+  String get hookUnsignedRefused => 'Refused: wrong token or signature';
+
+  @override
+  String get hookReused => 'Refused: signature already used';
+
+  @override
+  String get hookInvalid => 'Refused: a field is not right';
+
+  @override
+  String get hookWasOff => 'Refused: endpoint is off';
+
+  @override
+  String get hookNoPlan => 'Refused: not in your plan';
+
+  @override
+  String get hookLarge => 'Refused: too large';
+
+  @override
+  String get hookBadJson => 'Refused: not readable';
+
+  @override
+  String get openLead => 'Open lead';
+
+  @override
+  String get mailInText =>
+      'Each email that arrives at your address becomes a lead and is scored.';
+
+  @override
+  String get mailInAddress => 'Your Tapish address';
+
+  @override
+  String get mailInOff => 'This server has no address for incoming email yet.';
+
+  @override
+  String get mailInOnlyYours => 'Forward only email that was sent to you.';
+
+  @override
+  String get mailInRisk =>
+      'Marketplace terms do not expressly allow forwarding their alert emails to another tool. If you forward them, the risk is on your account with that marketplace.';
+
+  @override
+  String get mailInBySelf => 'Let email arrive by itself';
+
+  @override
+  String get boxGmail => 'Gmail';
+
+  @override
+  String get boxOutlook => 'Outlook';
+
+  @override
+  String get boxOther => 'Other';
+
+  @override
+  String numberedStep(int n, String text) {
+    return '$n. $text';
+  }
+
+  @override
+  String get stepsGmail =>
+      'Copy your Tapish address above.\nOpen Gmail on a computer. Open Settings, then “See all settings”, then the tab “Forwarding and POP/IMAP”.\nClick “Add a forwarding address”, paste your Tapish address and confirm.\nGmail sends a confirmation email to that address. It shows in Held items within a minute. Copy its code or link from there.\nBack in Gmail, leave “Disable forwarding” chosen. Otherwise every email comes to Tapish.\nIn the search box, click “Show search options”, describe the emails to forward and click “Create filter”. Tick “Forward it” and choose your Tapish address.';
+
+  @override
+  String get stepsOutlook =>
+      'Copy your Tapish address above.\nOpen Settings, then “Mail”, then “Rules”, and select “Add rule”.\nChoose a condition that describes the emails to forward. “Apply to all messages” would send every email to Tapish.\nFor the action choose “Redirect to” and paste your Tapish address. It keeps the first sender, so Tapish can tell who wrote to you.\nSelect “Save”.';
+
+  @override
+  String get stepsOther =>
+      'Copy your Tapish address above.\nIn your mailbox’s settings, look for “Forwarding”, “Rules” or “Filters”.\nMake a rule that forwards or redirects the emails you choose to your Tapish address. A confirmation email shows in Held items.';
+
+  @override
+  String get mailInGood =>
+      'Good emails to forward: enquiries sent to your business address and messages from your website’s contact page.';
+
+  @override
+  String get mailInWho => 'Whose email is taken in';
+
+  @override
+  String get mailInWhoText =>
+      'Email from your team and from these senders becomes a lead at once. Email from anyone else waits in Held items.';
+
+  @override
+  String get mailInOpen => 'Take in email from everyone';
+
+  @override
+  String get senderAddress => 'Email address of a sender';
+
+  @override
+  String get senderAdd => 'Allow this sender';
+
+  @override
+  String senderForget(String name) {
+    return 'Remove $name';
+  }
+
+  @override
+  String get mailInRecent => 'Recent email';
+
+  @override
+  String get mailInNone =>
+      'No email has arrived yet. Forward a client enquiry to the address above and it shows here within a minute.';
+
+  @override
+  String get mailNoSubject => 'No subject';
+
+  @override
+  String get mailInRenew => 'Create a new address';
+
+  @override
+  String get mailInRenewTitle => 'Create a new address?';
+
+  @override
+  String get mailInRenewText =>
+      'Email sent to the old address will stop arriving. You will need to update your forwarding rules.';
+
+  @override
+  String get mailAdded => 'Added as a lead';
+
+  @override
+  String get mailHeld => 'Waits in Held items';
+
+  @override
+  String get mailAutomatic => 'Not added: an automatic reply';
+
+  @override
+  String get mailEmpty => 'Not added: no text';
+
+  @override
+  String get mailSpam => 'Not added: marked as spam';
+
+  @override
+  String get mailFull => 'Not added: too many today';
+
+  @override
+  String get mailDeleted => 'Deleted';
+
+  @override
+  String get heldText =>
+      'These arrived, but Tapish was not sure they are leads. Nothing is prepared or sent for them. They are deleted after 14 days.';
+
+  @override
+  String get heldNone => 'Nothing is held.';
+
+  @override
+  String get heldSender => 'The sender is not on your list.';
+
+  @override
+  String heldMarketplace(String name) {
+    return 'An alert from $name.';
+  }
+
+  @override
+  String get heldGmail => 'A confirmation from Gmail.';
+
+  @override
+  String get heldSpam => 'It looks like spam.';
+
+  @override
+  String get heldBusy => 'The form was unusually busy.';
+
+  @override
+  String heldForm(String name) {
+    return 'Form: $name';
+  }
+
+  @override
+  String heldDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Deleted in $count days.',
+      one: 'Deleted in 1 day.',
+      zero: 'Deleted today.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get heldRead => 'Read';
+
+  @override
+  String get heldHide => 'Hide';
+
+  @override
+  String get heldAdd => 'Add to inbox';
+
+  @override
+  String get heldAllow => 'Always allow this sender';
+
+  @override
+  String get heldDelete => 'Delete';
+
+  @override
+  String get heldDeleted => 'Deleted';
+
+  @override
+  String get heldAdded => 'Added to your inbox';
+
+  @override
+  String get heldClear => 'Delete all';
+
+  @override
+  String get heldClearTitle => 'Delete all held items?';
+
+  @override
+  String get heldClearText => 'They cannot be brought back.';
+
+  @override
+  String get handoutText =>
+      'Leads that arrive by themselves can go to someone at once.';
+
+  @override
+  String get handoutPlan => 'Giving leads to people is part of the Team plan.';
+
+  @override
+  String get handoutAlone => 'Invite someone to your team first.';
+
+  @override
+  String get handoutNobody => 'Nobody; anyone can take them';
+
+  @override
+  String get handoutOne => 'Always one person';
+
+  @override
+  String get handoutTurns => 'In turns';
+
+  @override
+  String get handoutWho => 'Who';
+
+  @override
+  String get importText =>
+      'Match the columns and see a preview before anything is added.';
+
+  @override
+  String get importChoose => 'Choose a CSV file';
+
+  @override
+  String get importLimits =>
+      'Every spreadsheet program can save a CSV file. Up to 2,000 rows and 5 MB.';
+
+  @override
+  String get importExample => 'Download an example file';
+
+  @override
+  String get importPast => 'Past imports';
+
+  @override
+  String importCounts(int added, int skipped) {
+    String _temp0 = intl.Intl.pluralLogic(
+      added,
+      locale: localeName,
+      other: '$added leads added',
+      one: '1 lead added',
+    );
+    return '$_temp0, $skipped skipped';
+  }
+
+  @override
+  String importTagged(String tag) {
+    return 'Tag: $tag';
+  }
+
+  @override
+  String get importUndo => 'Undo import';
+
+  @override
+  String importUndone(int removed, int kept) {
+    return 'Import undone. $removed removed, $kept kept because work has started on them.';
+  }
+
+  @override
+  String get importDay =>
+      'You can import 10,000 rows in a day. Try again tomorrow.';
+
+  @override
+  String get importLate => 'This can no longer be undone.';
+
+  @override
+  String get importMatch => 'Match columns';
+
+  @override
+  String importMatchText(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rows found.',
+      one: '1 row found.',
+    );
+    return '$_temp0 Choose where each column goes.';
+  }
+
+  @override
+  String columnNamed(int n) {
+    return 'Column $n';
+  }
+
+  @override
+  String get columnSkip => 'Do not import';
+
+  @override
+  String get columnTitle => 'Title of the lead';
+
+  @override
+  String get columnDescription => 'Description';
+
+  @override
+  String get columnClient => 'Client name';
+
+  @override
+  String get columnSkills => 'Skills';
+
+  @override
+  String get columnDeadline => 'Deadline';
+
+  @override
+  String get importCurrency => 'Currency for amounts without one';
+
+  @override
+  String get importDates => 'Dates such as 03/04/2027';
+
+  @override
+  String get importDayFirst => 'Day first';
+
+  @override
+  String get importMonthFirst => 'Month first';
+
+  @override
+  String get importStage => 'Start these leads in';
+
+  @override
+  String get importStageNew => 'Inbox (New)';
+
+  @override
+  String get importStageContacted => 'Pipeline (Contacted)';
+
+  @override
+  String get importTag => 'Tag for every lead';
+
+  @override
+  String importTagNew(String day) {
+    return 'Imported $day';
+  }
+
+  @override
+  String get importNext => 'Check the rows';
+
+  @override
+  String get importNeedsTitle =>
+      'Choose a column for the title or for the client name.';
+
+  @override
+  String get importNeedsTag =>
+      'Write a tag. It lets you find these leads again.';
+
+  @override
+  String importWill(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count leads will be added.',
+      one: '1 lead will be added.',
+      zero: 'No leads will be added.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importHave(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count look like leads you already have.',
+      one: '1 looks like a lead you already have.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importWrong(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rows have problems.',
+      one: '1 row has a problem.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get importFirst => 'The first rows';
+
+  @override
+  String get importProblems => 'Rows with problems';
+
+  @override
+  String rowNumbered(int n, String text) {
+    return 'Row $n: $text';
+  }
+
+  @override
+  String get rowNoTitle => 'No title and no client name. It is skipped.';
+
+  @override
+  String get rowEmail =>
+      'The email address does not look right. It is left empty.';
+
+  @override
+  String get rowBudget => 'The amount is not a number. It is left empty.';
+
+  @override
+  String get rowDeadline => 'The date could not be read. It is left empty.';
+
+  @override
+  String get rowRepeated => 'The same as a row above. It is skipped.';
+
+  @override
+  String get rowHave => 'You already have this lead.';
+
+  @override
+  String get importAddHave => 'Add the ones I already have again';
+
+  @override
+  String get importDeclare =>
+      'I have the right to contact the people in this file. They are my own contacts or they asked to hear from me. This is not a bought or scraped list.';
+
+  @override
+  String get importNothing =>
+      'No rows can be imported. Go back and check the columns.';
+
+  @override
+  String importGo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Import $count leads',
+      one: 'Import 1 lead',
+      zero: 'Import',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get importRunning => 'Adding leads';
+
+  @override
+  String importDone(int done, int total) {
+    return '$done of $total';
+  }
+
+  @override
+  String importStopped(int n) {
+    return 'The import stopped at row $n. Leads already added are safe.';
+  }
+
+  @override
+  String get importContinue => 'Continue';
+
+  @override
+  String get importSee => 'See these leads';
+
+  @override
+  String get importSeePipeline => 'Open the pipeline';
+
+  @override
+  String get importSkippedFile => 'Download skipped rows';
+
+  @override
+  String get skippedWhy => 'Why it was skipped';
+
+  @override
+  String get sheetEmpty => 'This file is empty.';
+
+  @override
+  String get sheetNoRows => 'This file has only headings.';
+
+  @override
+  String get sheetTooMany =>
+      'This file has more than 2,000 rows. Split it into smaller files.';
+
+  @override
+  String get sheetTooLarge =>
+      'This file is larger than 5 MB. Split it into smaller files.';
+
+  @override
+  String get sheetNotText =>
+      'This is not a CSV file. Export your sheet as CSV and try again.';
+
+  @override
+  String get cameForm => 'From a form';
+
+  @override
+  String get cameHook => 'From a webhook';
+
+  @override
+  String get cameMail => 'From an email';
+
+  @override
+  String get cameImport => 'Imported';
+
+  @override
+  String get cameApi => 'From another program';
+
+  @override
+  String get cameBoard => 'From a job board';
+
+  @override
+  String get looksLike => 'This looks like a lead you already have.';
+
+  @override
+  String get looksNotSame => 'Not the same';
+
+  @override
+  String addressUnproven(String email) {
+    return 'Check the address $email';
+  }
+
+  @override
+  String get addressUnprovenText =>
+      'It was typed into a form or read from an email, so nobody has proved it. Tapish sends nothing there by itself until you say it is right.';
+
+  @override
+  String get addressRight => 'This address is right';
+
+  @override
+  String noticeNewLead(String title) {
+    return 'New lead: $title';
+  }
+
+  @override
+  String noticeHeld(String title) {
+    return 'Waits for you to check: $title';
+  }
+
+  @override
+  String get noticeMails =>
+      'Many emails arrived today. The rest were not taken in.';
+
+  @override
+  String get noticeForms => 'Your plan ended, so some lead forms were paused.';
+
+  @override
+  String get kindLead => 'New leads that arrive';
+
+  @override
+  String get auditForm => 'Lead form';
+
+  @override
+  String get auditHook => 'Webhook endpoint';
+
+  @override
+  String moveDown(String item) {
+    return 'Move “$item” down';
+  }
 }

@@ -7,6 +7,14 @@ import 'package:tapish/core/design/theme.dart';
 import 'package:tapish/core/errors/error_reporter.dart';
 import 'package:tapish/features/analytics/domain/view.dart';
 import 'package:tapish/features/analytics/presentation/analytics_screen.dart';
+import 'package:tapish/features/arrivals/presentation/form_editor.dart';
+import 'package:tapish/features/arrivals/presentation/forms_screen.dart';
+import 'package:tapish/features/arrivals/presentation/handout_screen.dart';
+import 'package:tapish/features/arrivals/presentation/held_screen.dart';
+import 'package:tapish/features/arrivals/presentation/hooks_screen.dart';
+import 'package:tapish/features/arrivals/presentation/import_screen.dart';
+import 'package:tapish/features/arrivals/presentation/mail_in_screen.dart';
+import 'package:tapish/features/arrivals/presentation/ways_screen.dart';
 import 'package:tapish/features/assistant/presentation/assistant_screen.dart';
 import 'package:tapish/features/assistant/presentation/chats_screen.dart';
 import 'package:tapish/features/auth/domain/auth_rules.dart';
@@ -108,6 +116,14 @@ abstract final class Routes {
   static const setPassword = '/set-password';
   static const link = '/auth/link';
   static const deleting = '/sign-in?deleting=1';
+  static const capture = '/settings/capture';
+  static const leadForms = '/settings/capture/forms';
+  static String leadForm(String id) => '$leadForms/$id';
+  static const leadHooks = '/settings/capture/webhook';
+  static const mailIn = '/settings/capture/email';
+  static const handout = '/settings/capture/assignment';
+  static const heldItems = '/leads/held';
+  static const importLeads = '/leads/import';
   static const settings = '/settings';
   static const help = '/settings/help';
   static String helpMessage(String id) => '$help/$id';
@@ -528,6 +544,8 @@ final routerProvider = Provider<GoRouter>((ref) {
                 (_) => const MyLeadsScreen(task: LeadTask.add),
                 onExit: mayLeave,
               ),
+              _plain(Routes.heldItems, (_) => const HeldScreen()),
+              _plain(Routes.importLeads, (_) => const ImportScreen()),
               _myLeads(
                 '${Routes.myLeads}/:id',
                 (id) => MyLeadsScreen(openId: id),
@@ -809,6 +827,21 @@ final routerProvider = Provider<GoRouter>((ref) {
                   state.pathParameters['id']!,
                   key: ValueKey(state.uri),
                 ),
+              ),
+              _settings(Routes.capture, const WaysScreen()),
+              _settings(Routes.leadForms, const FormsScreen()),
+              _settings(Routes.leadHooks, const HooksScreen()),
+              _settings(Routes.mailIn, const MailInScreen()),
+              _settings(Routes.handout, const HandoutScreen()),
+              _plain(
+                Routes.leadForm(':id'),
+                (state) => ManagersOnly(
+                  FormEditor(
+                    state.pathParameters['id']!,
+                    key: ValueKey(state.uri.path),
+                  ),
+                ),
+                onExit: mayLeave,
               ),
               _settings(Routes.supportAccess, const SupportAccessScreen()),
               _settings(Routes.auditLog, const ManagersOnly(AuditScreen())),

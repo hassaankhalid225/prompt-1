@@ -79,6 +79,12 @@ class NoticesScreen extends ConsumerWidget {
       context.go(
         paper != null && const {'document', 'paid'}.contains(notice.kind)
             ? Routes.paper(paper)
+            : notice.kind == 'lead' && notice.leadId == null
+            ? switch (notice.words.split(':').first) {
+                'held' || 'mails' => Routes.heldItems,
+                'forms' => Routes.leadForms,
+                _ => Routes.myLeads,
+              }
             : notice.kind == 'plan'
             ? Routes.billing
             : notice.kind == 'support'
@@ -146,6 +152,7 @@ class NoticesScreen extends ConsumerWidget {
                           icon: switch (n.kind) {
                             'replied' || 'bounced' => TapishIcons.mail,
                             'booked' => TapishIcons.calendar,
+                            'lead' => TapishIcons.leads,
                             'approval' => TapishIcons.check,
                             'document' => TapishIcons.contracts,
                             'paid' || 'plan' => TapishIcons.money,
@@ -167,6 +174,7 @@ class NoticesScreen extends ConsumerWidget {
                       text: s.noticeKindsText,
                       children: [
                         for (final (kind, words) in [
+                          ('lead', s.kindLead),
                           ('replied', s.kindReplied),
                           ('booked', s.kindBooked),
                           ('approval', s.kindApproval),

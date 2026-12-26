@@ -14,11 +14,16 @@ extension RelationshipWords on Relationship {
 }
 
 extension SourceWords on LeadSource {
-  /// Only the ways in that exist so far have their own words.
   String word(Strings s) => switch (this) {
     LeadSource.pasted => s.capturedPasted,
     LeadSource.shared => s.capturedShared,
     LeadSource.booking => s.originBooking,
+    LeadSource.form => s.cameForm,
+    LeadSource.webhook => s.cameHook,
+    LeadSource.email => s.cameMail,
+    LeadSource.import => s.cameImport,
+    LeadSource.api => s.cameApi,
+    LeadSource.jobBoard => s.cameBoard,
     _ => s.capturedTyped,
   };
 
@@ -26,6 +31,11 @@ extension SourceWords on LeadSource {
     LeadSource.pasted => TapishIcons.copy,
     LeadSource.shared => TapishIcons.share,
     LeadSource.booking => TapishIcons.calendar,
+    LeadSource.form => TapishIcons.form,
+    LeadSource.webhook || LeadSource.api => TapishIcons.link,
+    LeadSource.email => TapishIcons.mail,
+    LeadSource.import => TapishIcons.download,
+    LeadSource.jobBoard => TapishIcons.search,
     _ => TapishIcons.edit,
   };
 }

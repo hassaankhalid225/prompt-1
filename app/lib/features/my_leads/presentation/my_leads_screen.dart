@@ -12,6 +12,7 @@ import 'package:tapish/core/format/formats.dart';
 import 'package:tapish/core/network/online.dart';
 import 'package:tapish/core/router/router.dart';
 import 'package:tapish/core/sync/data/sync_engine.dart';
+import 'package:tapish/features/arrivals/data/my_ways.dart';
 import 'package:tapish/features/crm/domain/pipeline.dart';
 import 'package:tapish/features/my_leads/data/my_leads.dart';
 import 'package:tapish/features/my_leads/domain/my_lead.dart';
@@ -225,6 +226,13 @@ class _MyLeadsScreenState extends ConsumerState<MyLeadsScreen> {
                     kind: BannerKind.offline,
                     title: s.offlineNow,
                     text: s.offlineText,
+                  ),
+                if (ref.watch(waysProvider).value?.held.length ?? 0
+                    case final held when held > 0)
+                  MenuRow(
+                    label: s.heldToCheck(held),
+                    icon: TapishIcons.hourglass,
+                    onPressed: () => context.go(Routes.heldItems),
                   ),
                 if (ref.watch(teammatesProvider).isNotEmpty) const MineSwitch(),
                 if (all.isNotEmpty) ...[

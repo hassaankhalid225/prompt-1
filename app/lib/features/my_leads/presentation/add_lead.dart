@@ -51,6 +51,18 @@ Future<void> showAddLead(BuildContext context) async {
             icon: TapishIcons.edit,
             onPressed: () => Navigator.pop(context, Routes.newLead),
           ),
+          MenuRow(
+            label: s.waysImport,
+            detail: s.waysImportLine,
+            icon: TapishIcons.download,
+            onPressed: () => Navigator.pop(context, Routes.importLeads),
+          ),
+          MenuRow(
+            label: s.waysMenu,
+            detail: s.waysLine,
+            icon: TapishIcons.capture,
+            onPressed: () => Navigator.pop(context, Routes.capture),
+          ),
         ],
       ),
     ),

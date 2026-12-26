@@ -56,6 +56,8 @@ String auditKind(Strings s, String kind) => switch (kind) {
   'booking_pages' => s.auditBooking,
   'goals' => s.auditGoal,
   'audit' => s.auditLog,
+  'lead_forms' => s.auditForm,
+  'lead_hooks' => s.auditHook,
   _ => kind.replaceAll('_', ' '),
 };
 

@@ -210,6 +210,7 @@ class SettingsHome extends ConsumerWidget {
                   Routes.pipelineSettings,
                   s.pipelineSettingsLine,
                 ),
+              row(s.waysTitle, TapishIcons.capture, Routes.capture, s.waysLine),
               row(
                 s.mailSettings,
                 TapishIcons.mail,

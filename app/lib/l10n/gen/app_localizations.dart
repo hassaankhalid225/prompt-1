@@ -15738,13 +15738,13 @@ abstract class Strings {
   /// **'Period'**
   String get rangeLabel;
 
-  /// Label of a date
+  /// Label of a date or of a lower amount
   ///
   /// In en, this message translates to:
   /// **'From'**
   String get rangeFrom;
 
-  /// Label of a date
+  /// Label of a date or of an upper amount
   ///
   /// In en, this message translates to:
   /// **'To'**
@@ -19163,6 +19163,1848 @@ abstract class Strings {
   /// In en, this message translates to:
   /// **'Changed a feature for this workspace'**
   String get didFeature;
+
+  /// Title of the screen with the ways in which leads come by themselves
+  ///
+  /// In en, this message translates to:
+  /// **'Ways leads arrive'**
+  String get waysTitle;
+
+  /// Line under the settings row for the ways leads arrive
+  ///
+  /// In en, this message translates to:
+  /// **'Forms, email, webhooks and spreadsheets'**
+  String get waysLine;
+
+  /// Row in the menu for adding a lead
+  ///
+  /// In en, this message translates to:
+  /// **'Let leads come in by themselves'**
+  String get waysMenu;
+
+  /// Under the title of the ways screen
+  ///
+  /// In en, this message translates to:
+  /// **'Set these up once. Every lead lands in your inbox with a score.'**
+  String get waysText;
+
+  /// Title of the screen with contact forms
+  ///
+  /// In en, this message translates to:
+  /// **'Lead forms'**
+  String get waysForms;
+
+  /// Line under lead forms before any is live
+  ///
+  /// In en, this message translates to:
+  /// **'A contact form for your website'**
+  String get waysFormsLine;
+
+  /// How many forms are live
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 live form} other{{count} live forms}}'**
+  String formsLive(int count);
+
+  /// Title of the screen for email that becomes leads
+  ///
+  /// In en, this message translates to:
+  /// **'Email forwarding'**
+  String get waysMail;
+
+  /// Line under email forwarding
+  ///
+  /// In en, this message translates to:
+  /// **'Send an email on and it becomes a lead'**
+  String get waysMailLine;
+
+  /// Title of the screen for requests of other programs
+  ///
+  /// In en, this message translates to:
+  /// **'Webhook'**
+  String get waysHook;
+
+  /// Line under webhook
+  ///
+  /// In en, this message translates to:
+  /// **'Another program sends leads to an address'**
+  String get waysHookLine;
+
+  /// How many webhook endpoints there are
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 endpoint} other{{count} endpoints}}'**
+  String hookCount(int count);
+
+  /// Title of the import screen
+  ///
+  /// In en, this message translates to:
+  /// **'Import a spreadsheet'**
+  String get waysImport;
+
+  /// Line under import
+  ///
+  /// In en, this message translates to:
+  /// **'Bring in leads from a CSV file'**
+  String get waysImportLine;
+
+  /// Title of the screen with things that wait for a look
+  ///
+  /// In en, this message translates to:
+  /// **'Held items'**
+  String get waysHeld;
+
+  /// How many held items wait
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Nothing is waiting} =1{1 item to check} other{{count} items to check}}'**
+  String heldCount(int count);
+
+  /// Link above the list of leads
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 held item to check} other{{count} held items to check}}'**
+  String heldToCheck(int count);
+
+  /// Title of the screen that assigns arriving leads
+  ///
+  /// In en, this message translates to:
+  /// **'Who gets new leads'**
+  String get waysHandout;
+
+  /// Promise on the ways screen
+  ///
+  /// In en, this message translates to:
+  /// **'Tapish never signs in to your mailbox or to a marketplace, and never reads their pages.'**
+  String get waysPromise;
+
+  /// Label of the way back
+  ///
+  /// In en, this message translates to:
+  /// **'Back to ways leads arrive'**
+  String get wayBack;
+
+  /// The plan refuses a change
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan does not include this.'**
+  String get wayPlan;
+
+  /// A fixed limit was reached
+  ///
+  /// In en, this message translates to:
+  /// **'You have reached the most you can have.'**
+  String get wayMost;
+
+  /// A change without a connection
+  ///
+  /// In en, this message translates to:
+  /// **'This needs a connection. Try again when you are online.'**
+  String get wayOffline;
+
+  /// Banner on the ways in the demo
+  ///
+  /// In en, this message translates to:
+  /// **'This is the demo. Try everything here; nothing can arrive from outside.'**
+  String get wayDemo;
+
+  /// Help of a field that is optional
+  ///
+  /// In en, this message translates to:
+  /// **'You can leave this empty.'**
+  String get canBeEmpty;
+
+  /// A text that is needed is missing
+  ///
+  /// In en, this message translates to:
+  /// **'This cannot be empty.'**
+  String get cannotBeEmpty;
+
+  /// Label of a copy button
+  ///
+  /// In en, this message translates to:
+  /// **'Copy: {name}'**
+  String copyValue(String name);
+
+  /// A form field that visitors may leave empty
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (optional)'**
+  String optionalField(String name);
+
+  /// When something last arrived
+  ///
+  /// In en, this message translates to:
+  /// **'Last: {when}'**
+  String lastAt(String when);
+
+  /// The sender is allowed already
+  ///
+  /// In en, this message translates to:
+  /// **'This address is already on the list.'**
+  String get senderAgain;
+
+  /// Kind of form field
+  ///
+  /// In en, this message translates to:
+  /// **'Phone or WhatsApp'**
+  String get askPhone;
+
+  /// Kind of form field
+  ///
+  /// In en, this message translates to:
+  /// **'Website'**
+  String get askWebsite;
+
+  /// Kind of form field
+  ///
+  /// In en, this message translates to:
+  /// **'Service'**
+  String get askService;
+
+  /// Kind of form field
+  ///
+  /// In en, this message translates to:
+  /// **'Budget'**
+  String get askBudget;
+
+  /// Kind of form field
+  ///
+  /// In en, this message translates to:
+  /// **'Timeline'**
+  String get askTimeline;
+
+  /// Kind of form field
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get askMessage;
+
+  /// Kind of form field
+  ///
+  /// In en, this message translates to:
+  /// **'Short text'**
+  String get askShort;
+
+  /// Kind of form field
+  ///
+  /// In en, this message translates to:
+  /// **'Long text'**
+  String get askLong;
+
+  /// Kind of form field
+  ///
+  /// In en, this message translates to:
+  /// **'One choice'**
+  String get askChoice;
+
+  /// Kind of form field
+  ///
+  /// In en, this message translates to:
+  /// **'Several choices'**
+  String get askChoices;
+
+  /// Kind of form field
+  ///
+  /// In en, this message translates to:
+  /// **'Number'**
+  String get askNumber;
+
+  /// Kind of form field
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get askDate;
+
+  /// Kind of form field
+  ///
+  /// In en, this message translates to:
+  /// **'Tick box'**
+  String get askTick;
+
+  /// Choice in a new timeline field
+  ///
+  /// In en, this message translates to:
+  /// **'As soon as possible'**
+  String get timelineSoon;
+
+  /// Choice in a new timeline field
+  ///
+  /// In en, this message translates to:
+  /// **'Within a month'**
+  String get timelineMonth;
+
+  /// Choice in a new timeline field
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get timelineLater;
+
+  /// State of a form
+  ///
+  /// In en, this message translates to:
+  /// **'Draft'**
+  String get formDraft;
+
+  /// State of a form
+  ///
+  /// In en, this message translates to:
+  /// **'Live'**
+  String get formLive;
+
+  /// State of a form
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get formPaused;
+
+  /// Under the title of lead forms
+  ///
+  /// In en, this message translates to:
+  /// **'People contact you from your website. Each entry arrives in your inbox as a scored lead.'**
+  String get formsText;
+
+  /// A member sees no forms
+  ///
+  /// In en, this message translates to:
+  /// **'There is no form yet.'**
+  String get formsNone;
+
+  /// The plan has no room for another form
+  ///
+  /// In en, this message translates to:
+  /// **'The Free plan includes 1 lead form. Pro and Team include as many as you need.'**
+  String get formsPlan;
+
+  /// Button that makes a form
+  ///
+  /// In en, this message translates to:
+  /// **'New form'**
+  String get formNew;
+
+  /// Name of a new form
+  ///
+  /// In en, this message translates to:
+  /// **'Contact form'**
+  String get formNameNew;
+
+  /// Heading of a new form, with the business
+  ///
+  /// In en, this message translates to:
+  /// **'Contact {name}'**
+  String formHeadingNew(String name);
+
+  /// Button of a new form
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get formButtonNew;
+
+  /// Heading after sending, in a new form
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you'**
+  String get formThanksNew;
+
+  /// Text after sending, in a new form
+  ///
+  /// In en, this message translates to:
+  /// **'Your message was sent. We will reply soon.'**
+  String get formThanksTextNew;
+
+  /// Entries of a form in the last 30 days
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{no entries in 30 days} =1{1 entry in 30 days} other{{count} entries in 30 days}}'**
+  String formEntries(int count);
+
+  /// The address of a form
+  ///
+  /// In en, this message translates to:
+  /// **'Public link'**
+  String get formLink;
+
+  /// Button that opens a form for editing
+  ///
+  /// In en, this message translates to:
+  /// **'Edit form'**
+  String get formOpen;
+
+  /// Button that stops a form
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get formPause;
+
+  /// Button that starts a form again
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get formResume;
+
+  /// Title of the form editor
+  ///
+  /// In en, this message translates to:
+  /// **'Edit form'**
+  String get formEdit;
+
+  /// Label of the way back
+  ///
+  /// In en, this message translates to:
+  /// **'Back to lead forms'**
+  String get formBack;
+
+  /// The form was deleted
+  ///
+  /// In en, this message translates to:
+  /// **'This form is not here any more.'**
+  String get formGone;
+
+  /// The editor holds changes
+  ///
+  /// In en, this message translates to:
+  /// **'Not saved yet'**
+  String get formNotSaved;
+
+  /// The draft differs from the live form
+  ///
+  /// In en, this message translates to:
+  /// **'Changes that visitors do not see yet'**
+  String get formUnpublished;
+
+  /// Field in the form editor
+  ///
+  /// In en, this message translates to:
+  /// **'Form name'**
+  String get formName;
+
+  /// Section of the form editor
+  ///
+  /// In en, this message translates to:
+  /// **'Questions'**
+  String get formFields;
+
+  /// Under the questions
+  ///
+  /// In en, this message translates to:
+  /// **'Name and email are always asked.'**
+  String get formFieldsText;
+
+  /// Button in the form editor
+  ///
+  /// In en, this message translates to:
+  /// **'Add a question'**
+  String get fieldAdd;
+
+  /// No more questions fit
+  ///
+  /// In en, this message translates to:
+  /// **'A form can have 15 questions.'**
+  String get fieldsFull;
+
+  /// The label of a form field
+  ///
+  /// In en, this message translates to:
+  /// **'Question'**
+  String get fieldLabel;
+
+  /// The help text of a form field
+  ///
+  /// In en, this message translates to:
+  /// **'Help under the question'**
+  String get fieldHelp;
+
+  /// Switch and mark of a form field
+  ///
+  /// In en, this message translates to:
+  /// **'Must be answered'**
+  String get fieldRequired;
+
+  /// The choices of a form field
+  ///
+  /// In en, this message translates to:
+  /// **'Choices'**
+  String get fieldOptions;
+
+  /// Button that adds a choice
+  ///
+  /// In en, this message translates to:
+  /// **'Add a choice'**
+  String get fieldOptionAdd;
+
+  /// Button that removes a form field
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this question'**
+  String get fieldRemove;
+
+  /// A form field has no label
+  ///
+  /// In en, this message translates to:
+  /// **'A question needs words.'**
+  String get fieldNoName;
+
+  /// A form field has too few choices
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least two choices.'**
+  String get fieldTwoChoices;
+
+  /// Label of a button that opens a form field
+  ///
+  /// In en, this message translates to:
+  /// **'Edit “{name}”'**
+  String editNamed(String name);
+
+  /// Button and title for a budget range
+  ///
+  /// In en, this message translates to:
+  /// **'Add a range'**
+  String get rangeAdd;
+
+  /// How to fill in a budget range
+  ///
+  /// In en, this message translates to:
+  /// **'Amounts in {currency}. Leave one empty for “up to” or “or more”.'**
+  String rangeHelp(String currency);
+
+  /// A range that makes no sense
+  ///
+  /// In en, this message translates to:
+  /// **'Check the amounts. The second cannot be below the first.'**
+  String get rangeBad;
+
+  /// A budget range without a lower amount
+  ///
+  /// In en, this message translates to:
+  /// **'Up to {amount}'**
+  String rangeUpTo(String amount);
+
+  /// A budget range without an upper amount
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} or more'**
+  String rangeOrMore(String amount);
+
+  /// Section of the form editor
+  ///
+  /// In en, this message translates to:
+  /// **'Words on the form'**
+  String get formWords;
+
+  /// Text of a form
+  ///
+  /// In en, this message translates to:
+  /// **'Heading'**
+  String get formHeading;
+
+  /// Text of a form
+  ///
+  /// In en, this message translates to:
+  /// **'Introduction'**
+  String get formIntro;
+
+  /// Text of a form
+  ///
+  /// In en, this message translates to:
+  /// **'Send button'**
+  String get formButton;
+
+  /// Text of a form
+  ///
+  /// In en, this message translates to:
+  /// **'Your own note'**
+  String get formNote;
+
+  /// Help of the note
+  ///
+  /// In en, this message translates to:
+  /// **'One line under the fixed notice.'**
+  String get formNoteHelp;
+
+  /// Address on a form
+  ///
+  /// In en, this message translates to:
+  /// **'Link to your privacy policy'**
+  String get formPrivacy;
+
+  /// Text of a form
+  ///
+  /// In en, this message translates to:
+  /// **'Tick box for news and offers'**
+  String get formNews;
+
+  /// Help of the news tick box
+  ///
+  /// In en, this message translates to:
+  /// **'Write the words people agree to. It is never ticked for them. Leave empty for no box.'**
+  String get formNewsHelp;
+
+  /// Section of the form editor
+  ///
+  /// In en, this message translates to:
+  /// **'After sending'**
+  String get formAfter;
+
+  /// Text of a form
+  ///
+  /// In en, this message translates to:
+  /// **'Thank-you heading'**
+  String get formThanksTitle;
+
+  /// Text of a form
+  ///
+  /// In en, this message translates to:
+  /// **'Thank-you text'**
+  String get formThanksText;
+
+  /// Address on a form
+  ///
+  /// In en, this message translates to:
+  /// **'Link of a button after sending'**
+  String get formLinkTo;
+
+  /// Help of the link after sending
+  ///
+  /// In en, this message translates to:
+  /// **'For example your booking page. Leave empty for no button.'**
+  String get formLinkToHelp;
+
+  /// Text of a form
+  ///
+  /// In en, this message translates to:
+  /// **'Words on that button'**
+  String get formLinkLabel;
+
+  /// Section of the form editor
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get formShare;
+
+  /// The code that puts the form in a page
+  ///
+  /// In en, this message translates to:
+  /// **'Code for your website'**
+  String get formEmbed;
+
+  /// How to use the code
+  ///
+  /// In en, this message translates to:
+  /// **'Paste the code where the form should appear. Its height adjusts by itself.'**
+  String get formEmbedHelp;
+
+  /// Section about notices and tags
+  ///
+  /// In en, this message translates to:
+  /// **'When someone sends the form'**
+  String get formEntry;
+
+  /// Tick box: who hears about an entry
+  ///
+  /// In en, this message translates to:
+  /// **'Tell {name}'**
+  String formTell(String name);
+
+  /// Switch in the form editor
+  ///
+  /// In en, this message translates to:
+  /// **'Also send an email'**
+  String get formByEmail;
+
+  /// List in the form editor
+  ///
+  /// In en, this message translates to:
+  /// **'Tags for these leads'**
+  String get formTags;
+
+  /// Button in the form editor
+  ///
+  /// In en, this message translates to:
+  /// **'Add a tag'**
+  String get formTagAdd;
+
+  /// Heading of the preview
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get formPreview;
+
+  /// What a screen reader hears for the preview
+  ///
+  /// In en, this message translates to:
+  /// **'Preview of the form. Questions: {names}'**
+  String previewOf(String names);
+
+  /// Fixed notice on every form
+  ///
+  /// In en, this message translates to:
+  /// **'Your details go to {name}. Tapish stores them for {name}.'**
+  String formNotice(String name);
+
+  /// Fixed notice while AI help is on
+  ///
+  /// In en, this message translates to:
+  /// **'They may be read by an AI service to sort this request.'**
+  String get formNoticeAi;
+
+  /// Button that makes the draft live
+  ///
+  /// In en, this message translates to:
+  /// **'Publish'**
+  String get formPublish;
+
+  /// Button in the form editor
+  ///
+  /// In en, this message translates to:
+  /// **'Save draft'**
+  String get formSaveDraft;
+
+  /// The draft was stored
+  ///
+  /// In en, this message translates to:
+  /// **'Draft saved'**
+  String get formDraftSaved;
+
+  /// The form is live
+  ///
+  /// In en, this message translates to:
+  /// **'Published. Your form is live.'**
+  String get formPublished;
+
+  /// The form cannot be published
+  ///
+  /// In en, this message translates to:
+  /// **'Fix what is marked before publishing.'**
+  String get formFix;
+
+  /// Refused by the server
+  ///
+  /// In en, this message translates to:
+  /// **'A form needs a name and an email question.'**
+  String get formNeedsBoth;
+
+  /// Refused by the server
+  ///
+  /// In en, this message translates to:
+  /// **'Check the questions and their choices.'**
+  String get formFieldBad;
+
+  /// Refused by the server
+  ///
+  /// In en, this message translates to:
+  /// **'Check the words on the form. One is missing or too long.'**
+  String get formTextBad;
+
+  /// Goes back to the live form
+  ///
+  /// In en, this message translates to:
+  /// **'Discard changes'**
+  String get formDiscard;
+
+  /// Makes a copy of the form
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate'**
+  String get formCopy;
+
+  /// Deletes the form
+  ///
+  /// In en, this message translates to:
+  /// **'Delete form'**
+  String get formDelete;
+
+  /// The form was deleted
+  ///
+  /// In en, this message translates to:
+  /// **'Form deleted. Its leads stay.'**
+  String get formDeleted;
+
+  /// Under the title of webhook
+  ///
+  /// In en, this message translates to:
+  /// **'Another program can send leads straight into your inbox.'**
+  String get hookText;
+
+  /// The plan has no webhooks
+  ///
+  /// In en, this message translates to:
+  /// **'Webhooks are included in Pro and Team.'**
+  String get hookPlan;
+
+  /// There are no endpoints
+  ///
+  /// In en, this message translates to:
+  /// **'No endpoints yet. Create one to send leads from your own site or from another tool.'**
+  String get hookNone;
+
+  /// Button and title
+  ///
+  /// In en, this message translates to:
+  /// **'New endpoint'**
+  String get hookNew;
+
+  /// Button in the dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Create endpoint'**
+  String get hookMake;
+
+  /// No more endpoints fit
+  ///
+  /// In en, this message translates to:
+  /// **'A workspace can have 5 endpoints. Delete one to add another.'**
+  String get hookFull;
+
+  /// Name of an endpoint
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get hookLabel;
+
+  /// Help of the name of an endpoint
+  ///
+  /// In en, this message translates to:
+  /// **'For example “Website chat”.'**
+  String get hookLabelHelp;
+
+  /// Title of the dialog with the keys
+  ///
+  /// In en, this message translates to:
+  /// **'Copy these now'**
+  String get hookOnce;
+
+  /// Text of the dialog with the keys
+  ///
+  /// In en, this message translates to:
+  /// **'They will not be shown again.'**
+  String get hookOnceText;
+
+  /// Closes the dialog with the keys
+  ///
+  /// In en, this message translates to:
+  /// **'I have copied them'**
+  String get hookKept;
+
+  /// The address of an endpoint
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get hookAddress;
+
+  /// A key of an endpoint
+  ///
+  /// In en, this message translates to:
+  /// **'Token'**
+  String get hookToken;
+
+  /// A key of an endpoint
+  ///
+  /// In en, this message translates to:
+  /// **'Signing secret'**
+  String get hookSecret;
+
+  /// An endpoint without requests
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing received yet'**
+  String get hookQuiet;
+
+  /// Switch of an endpoint
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get hookOn;
+
+  /// Switch of an endpoint
+  ///
+  /// In en, this message translates to:
+  /// **'Require a signature'**
+  String get hookSigned;
+
+  /// Confirmation title
+  ///
+  /// In en, this message translates to:
+  /// **'Accept requests without a signature?'**
+  String get hookUnsignTitle;
+
+  /// Confirmation text
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone who learns the token could then send leads.'**
+  String get hookUnsignText;
+
+  /// Confirmation button
+  ///
+  /// In en, this message translates to:
+  /// **'Accept unsigned requests'**
+  String get hookUnsign;
+
+  /// Under an unsigned endpoint
+  ///
+  /// In en, this message translates to:
+  /// **'Unsigned. Tapish prepares and sends nothing by itself for these leads.'**
+  String get hookUnsignedLine;
+
+  /// Button of an endpoint
+  ///
+  /// In en, this message translates to:
+  /// **'Create new token and secret'**
+  String get hookRenew;
+
+  /// Confirmation title
+  ///
+  /// In en, this message translates to:
+  /// **'Create a new token and secret?'**
+  String get hookRenewTitle;
+
+  /// Confirmation text
+  ///
+  /// In en, this message translates to:
+  /// **'The old ones stop working at once.'**
+  String get hookRenewText;
+
+  /// Button of an endpoint
+  ///
+  /// In en, this message translates to:
+  /// **'Delete endpoint'**
+  String get hookDelete;
+
+  /// Confirmation title
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this endpoint?'**
+  String get hookDeleteTitle;
+
+  /// Confirmation text
+  ///
+  /// In en, this message translates to:
+  /// **'Tools that send to it will get an error. Leads already added stay.'**
+  String get hookDeleteText;
+
+  /// Heading of the request list
+  ///
+  /// In en, this message translates to:
+  /// **'Recent requests'**
+  String get hookRecent;
+
+  /// Section of the webhook screen
+  ///
+  /// In en, this message translates to:
+  /// **'What to send'**
+  String get hookWhat;
+
+  /// How to use the webhook
+  ///
+  /// In en, this message translates to:
+  /// **'A JSON text with a title or a description. Everything else is optional. This example works in a terminal once TOKEN and SECRET are filled in.'**
+  String get hookWhatText;
+
+  /// How to sign a request
+  ///
+  /// In en, this message translates to:
+  /// **'The signature is HMAC-SHA256 of the time, the idempotency key and the body, joined by dots. Take away the X-Tapish-Test line to add a real lead.'**
+  String get hookSignText;
+
+  /// Button under the example
+  ///
+  /// In en, this message translates to:
+  /// **'Copy example'**
+  String get hookCopyExample;
+
+  /// Result of a request
+  ///
+  /// In en, this message translates to:
+  /// **'Same request as before'**
+  String get hookTwice;
+
+  /// Result of a request
+  ///
+  /// In en, this message translates to:
+  /// **'Test accepted'**
+  String get hookTest;
+
+  /// Result of a request
+  ///
+  /// In en, this message translates to:
+  /// **'Refused: wrong token or signature'**
+  String get hookUnsignedRefused;
+
+  /// Result of a request
+  ///
+  /// In en, this message translates to:
+  /// **'Refused: signature already used'**
+  String get hookReused;
+
+  /// Result of a request
+  ///
+  /// In en, this message translates to:
+  /// **'Refused: a field is not right'**
+  String get hookInvalid;
+
+  /// Result of a request
+  ///
+  /// In en, this message translates to:
+  /// **'Refused: endpoint is off'**
+  String get hookWasOff;
+
+  /// Result of a request
+  ///
+  /// In en, this message translates to:
+  /// **'Refused: not in your plan'**
+  String get hookNoPlan;
+
+  /// Result of a request
+  ///
+  /// In en, this message translates to:
+  /// **'Refused: too large'**
+  String get hookLarge;
+
+  /// Result of a request
+  ///
+  /// In en, this message translates to:
+  /// **'Refused: not readable'**
+  String get hookBadJson;
+
+  /// Button that opens the lead
+  ///
+  /// In en, this message translates to:
+  /// **'Open lead'**
+  String get openLead;
+
+  /// Under the title of email forwarding
+  ///
+  /// In en, this message translates to:
+  /// **'Each email that arrives at your address becomes a lead and is scored.'**
+  String get mailInText;
+
+  /// Label of the address
+  ///
+  /// In en, this message translates to:
+  /// **'Your Tapish address'**
+  String get mailInAddress;
+
+  /// Email forwarding is not set up on the server
+  ///
+  /// In en, this message translates to:
+  /// **'This server has no address for incoming email yet.'**
+  String get mailInOff;
+
+  /// Notice title
+  ///
+  /// In en, this message translates to:
+  /// **'Forward only email that was sent to you.'**
+  String get mailInOnlyYours;
+
+  /// Notice text
+  ///
+  /// In en, this message translates to:
+  /// **'Marketplace terms do not expressly allow forwarding their alert emails to another tool. If you forward them, the risk is on your account with that marketplace.'**
+  String get mailInRisk;
+
+  /// Section with the steps
+  ///
+  /// In en, this message translates to:
+  /// **'Let email arrive by itself'**
+  String get mailInBySelf;
+
+  /// A mailbox provider
+  ///
+  /// In en, this message translates to:
+  /// **'Gmail'**
+  String get boxGmail;
+
+  /// A mailbox provider
+  ///
+  /// In en, this message translates to:
+  /// **'Outlook'**
+  String get boxOutlook;
+
+  /// Another mailbox provider
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get boxOther;
+
+  /// A step in a list
+  ///
+  /// In en, this message translates to:
+  /// **'{n}. {text}'**
+  String numberedStep(int n, String text);
+
+  /// Steps for Gmail, one on each line
+  ///
+  /// In en, this message translates to:
+  /// **'Copy your Tapish address above.\nOpen Gmail on a computer. Open Settings, then “See all settings”, then the tab “Forwarding and POP/IMAP”.\nClick “Add a forwarding address”, paste your Tapish address and confirm.\nGmail sends a confirmation email to that address. It shows in Held items within a minute. Copy its code or link from there.\nBack in Gmail, leave “Disable forwarding” chosen. Otherwise every email comes to Tapish.\nIn the search box, click “Show search options”, describe the emails to forward and click “Create filter”. Tick “Forward it” and choose your Tapish address.'**
+  String get stepsGmail;
+
+  /// Steps for Outlook, one on each line
+  ///
+  /// In en, this message translates to:
+  /// **'Copy your Tapish address above.\nOpen Settings, then “Mail”, then “Rules”, and select “Add rule”.\nChoose a condition that describes the emails to forward. “Apply to all messages” would send every email to Tapish.\nFor the action choose “Redirect to” and paste your Tapish address. It keeps the first sender, so Tapish can tell who wrote to you.\nSelect “Save”.'**
+  String get stepsOutlook;
+
+  /// Steps for another mailbox, one on each line
+  ///
+  /// In en, this message translates to:
+  /// **'Copy your Tapish address above.\nIn your mailbox’s settings, look for “Forwarding”, “Rules” or “Filters”.\nMake a rule that forwards or redirects the emails you choose to your Tapish address. A confirmation email shows in Held items.'**
+  String get stepsOther;
+
+  /// Under the steps
+  ///
+  /// In en, this message translates to:
+  /// **'Good emails to forward: enquiries sent to your business address and messages from your website’s contact page.'**
+  String get mailInGood;
+
+  /// Section about senders
+  ///
+  /// In en, this message translates to:
+  /// **'Whose email is taken in'**
+  String get mailInWho;
+
+  /// Under the section about senders
+  ///
+  /// In en, this message translates to:
+  /// **'Email from your team and from these senders becomes a lead at once. Email from anyone else waits in Held items.'**
+  String get mailInWhoText;
+
+  /// Switch: every sender is allowed
+  ///
+  /// In en, this message translates to:
+  /// **'Take in email from everyone'**
+  String get mailInOpen;
+
+  /// Field for an allowed sender
+  ///
+  /// In en, this message translates to:
+  /// **'Email address of a sender'**
+  String get senderAddress;
+
+  /// Button for an allowed sender
+  ///
+  /// In en, this message translates to:
+  /// **'Allow this sender'**
+  String get senderAdd;
+
+  /// Removes an allowed sender
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}'**
+  String senderForget(String name);
+
+  /// Section with the emails that arrived
+  ///
+  /// In en, this message translates to:
+  /// **'Recent email'**
+  String get mailInRecent;
+
+  /// No email has arrived
+  ///
+  /// In en, this message translates to:
+  /// **'No email has arrived yet. Forward a client enquiry to the address above and it shows here within a minute.'**
+  String get mailInNone;
+
+  /// An email without a subject
+  ///
+  /// In en, this message translates to:
+  /// **'No subject'**
+  String get mailNoSubject;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Create a new address'**
+  String get mailInRenew;
+
+  /// Confirmation title
+  ///
+  /// In en, this message translates to:
+  /// **'Create a new address?'**
+  String get mailInRenewTitle;
+
+  /// Confirmation text
+  ///
+  /// In en, this message translates to:
+  /// **'Email sent to the old address will stop arriving. You will need to update your forwarding rules.'**
+  String get mailInRenewText;
+
+  /// What became of an email or a request
+  ///
+  /// In en, this message translates to:
+  /// **'Added as a lead'**
+  String get mailAdded;
+
+  /// What became of an email
+  ///
+  /// In en, this message translates to:
+  /// **'Waits in Held items'**
+  String get mailHeld;
+
+  /// What became of an email
+  ///
+  /// In en, this message translates to:
+  /// **'Not added: an automatic reply'**
+  String get mailAutomatic;
+
+  /// What became of an email
+  ///
+  /// In en, this message translates to:
+  /// **'Not added: no text'**
+  String get mailEmpty;
+
+  /// What became of an email
+  ///
+  /// In en, this message translates to:
+  /// **'Not added: marked as spam'**
+  String get mailSpam;
+
+  /// What became of an email
+  ///
+  /// In en, this message translates to:
+  /// **'Not added: too many today'**
+  String get mailFull;
+
+  /// What became of an email
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted'**
+  String get mailDeleted;
+
+  /// Under the title of held items
+  ///
+  /// In en, this message translates to:
+  /// **'These arrived, but Tapish was not sure they are leads. Nothing is prepared or sent for them. They are deleted after 14 days.'**
+  String get heldText;
+
+  /// No held items
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is held.'**
+  String get heldNone;
+
+  /// Why something is held
+  ///
+  /// In en, this message translates to:
+  /// **'The sender is not on your list.'**
+  String get heldSender;
+
+  /// Why something is held
+  ///
+  /// In en, this message translates to:
+  /// **'An alert from {name}.'**
+  String heldMarketplace(String name);
+
+  /// Why something is held
+  ///
+  /// In en, this message translates to:
+  /// **'A confirmation from Gmail.'**
+  String get heldGmail;
+
+  /// Why something is held
+  ///
+  /// In en, this message translates to:
+  /// **'It looks like spam.'**
+  String get heldSpam;
+
+  /// Why something is held
+  ///
+  /// In en, this message translates to:
+  /// **'The form was unusually busy.'**
+  String get heldBusy;
+
+  /// Where a held item came from
+  ///
+  /// In en, this message translates to:
+  /// **'Form: {name}'**
+  String heldForm(String name);
+
+  /// When a held item is deleted
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Deleted today.} =1{Deleted in 1 day.} other{Deleted in {count} days.}}'**
+  String heldDays(int count);
+
+  /// Opens the text of a held item
+  ///
+  /// In en, this message translates to:
+  /// **'Read'**
+  String get heldRead;
+
+  /// Closes the text of a held item
+  ///
+  /// In en, this message translates to:
+  /// **'Hide'**
+  String get heldHide;
+
+  /// Makes a lead of a held item
+  ///
+  /// In en, this message translates to:
+  /// **'Add to inbox'**
+  String get heldAdd;
+
+  /// Allows the sender and makes a lead
+  ///
+  /// In en, this message translates to:
+  /// **'Always allow this sender'**
+  String get heldAllow;
+
+  /// Deletes a held item
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get heldDelete;
+
+  /// A held item was deleted
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted'**
+  String get heldDeleted;
+
+  /// A held item became a lead
+  ///
+  /// In en, this message translates to:
+  /// **'Added to your inbox'**
+  String get heldAdded;
+
+  /// Deletes all held items
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all'**
+  String get heldClear;
+
+  /// Confirmation title
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all held items?'**
+  String get heldClearTitle;
+
+  /// Confirmation text
+  ///
+  /// In en, this message translates to:
+  /// **'They cannot be brought back.'**
+  String get heldClearText;
+
+  /// Under the title of the assignment screen
+  ///
+  /// In en, this message translates to:
+  /// **'Leads that arrive by themselves can go to someone at once.'**
+  String get handoutText;
+
+  /// The plan has no assignment
+  ///
+  /// In en, this message translates to:
+  /// **'Giving leads to people is part of the Team plan.'**
+  String get handoutPlan;
+
+  /// There is nobody to give leads to
+  ///
+  /// In en, this message translates to:
+  /// **'Invite someone to your team first.'**
+  String get handoutAlone;
+
+  /// Way of assigning
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody; anyone can take them'**
+  String get handoutNobody;
+
+  /// Way of assigning
+  ///
+  /// In en, this message translates to:
+  /// **'Always one person'**
+  String get handoutOne;
+
+  /// Way of assigning
+  ///
+  /// In en, this message translates to:
+  /// **'In turns'**
+  String get handoutTurns;
+
+  /// Section with the people
+  ///
+  /// In en, this message translates to:
+  /// **'Who'**
+  String get handoutWho;
+
+  /// Under the title of import
+  ///
+  /// In en, this message translates to:
+  /// **'Match the columns and see a preview before anything is added.'**
+  String get importText;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a CSV file'**
+  String get importChoose;
+
+  /// Under the button
+  ///
+  /// In en, this message translates to:
+  /// **'Every spreadsheet program can save a CSV file. Up to 2,000 rows and 5 MB.'**
+  String get importLimits;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Download an example file'**
+  String get importExample;
+
+  /// Section
+  ///
+  /// In en, this message translates to:
+  /// **'Past imports'**
+  String get importPast;
+
+  /// What an import did
+  ///
+  /// In en, this message translates to:
+  /// **'{added, plural, =1{1 lead added} other{{added} leads added}}, {skipped} skipped'**
+  String importCounts(int added, int skipped);
+
+  /// The tag of an import
+  ///
+  /// In en, this message translates to:
+  /// **'Tag: {tag}'**
+  String importTagged(String tag);
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Undo import'**
+  String get importUndo;
+
+  /// An import was taken back
+  ///
+  /// In en, this message translates to:
+  /// **'Import undone. {removed} removed, {kept} kept because work has started on them.'**
+  String importUndone(int removed, int kept);
+
+  /// Too many rows in a day
+  ///
+  /// In en, this message translates to:
+  /// **'You can import 10,000 rows in a day. Try again tomorrow.'**
+  String get importDay;
+
+  /// Too late to undo
+  ///
+  /// In en, this message translates to:
+  /// **'This can no longer be undone.'**
+  String get importLate;
+
+  /// Section
+  ///
+  /// In en, this message translates to:
+  /// **'Match columns'**
+  String get importMatch;
+
+  /// Under match columns
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 row found.} other{{count} rows found.}} Choose where each column goes.'**
+  String importMatchText(int count);
+
+  /// A column without a name
+  ///
+  /// In en, this message translates to:
+  /// **'Column {n}'**
+  String columnNamed(int n);
+
+  /// Choice for a column
+  ///
+  /// In en, this message translates to:
+  /// **'Do not import'**
+  String get columnSkip;
+
+  /// Choice for a column
+  ///
+  /// In en, this message translates to:
+  /// **'Title of the lead'**
+  String get columnTitle;
+
+  /// Choice for a column
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get columnDescription;
+
+  /// Choice for a column
+  ///
+  /// In en, this message translates to:
+  /// **'Client name'**
+  String get columnClient;
+
+  /// Choice for a column
+  ///
+  /// In en, this message translates to:
+  /// **'Skills'**
+  String get columnSkills;
+
+  /// Choice for a column
+  ///
+  /// In en, this message translates to:
+  /// **'Deadline'**
+  String get columnDeadline;
+
+  /// Field
+  ///
+  /// In en, this message translates to:
+  /// **'Currency for amounts without one'**
+  String get importCurrency;
+
+  /// Field
+  ///
+  /// In en, this message translates to:
+  /// **'Dates such as 03/04/2027'**
+  String get importDates;
+
+  /// Choice
+  ///
+  /// In en, this message translates to:
+  /// **'Day first'**
+  String get importDayFirst;
+
+  /// Choice
+  ///
+  /// In en, this message translates to:
+  /// **'Month first'**
+  String get importMonthFirst;
+
+  /// Field
+  ///
+  /// In en, this message translates to:
+  /// **'Start these leads in'**
+  String get importStage;
+
+  /// Choice
+  ///
+  /// In en, this message translates to:
+  /// **'Inbox (New)'**
+  String get importStageNew;
+
+  /// Choice
+  ///
+  /// In en, this message translates to:
+  /// **'Pipeline (Contacted)'**
+  String get importStageContacted;
+
+  /// Field
+  ///
+  /// In en, this message translates to:
+  /// **'Tag for every lead'**
+  String get importTag;
+
+  /// The tag of a new import
+  ///
+  /// In en, this message translates to:
+  /// **'Imported {day}'**
+  String importTagNew(String day);
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Check the rows'**
+  String get importNext;
+
+  /// A column is missing
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a column for the title or for the client name.'**
+  String get importNeedsTitle;
+
+  /// The tag is missing
+  ///
+  /// In en, this message translates to:
+  /// **'Write a tag. It lets you find these leads again.'**
+  String get importNeedsTag;
+
+  /// Total of the preview
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No leads will be added.} =1{1 lead will be added.} other{{count} leads will be added.}}'**
+  String importWill(int count);
+
+  /// Total of the preview
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 looks like a lead you already have.} other{{count} look like leads you already have.}}'**
+  String importHave(int count);
+
+  /// Total of the preview
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 row has a problem.} other{{count} rows have problems.}}'**
+  String importWrong(int count);
+
+  /// Section of the preview
+  ///
+  /// In en, this message translates to:
+  /// **'The first rows'**
+  String get importFirst;
+
+  /// Section of the preview
+  ///
+  /// In en, this message translates to:
+  /// **'Rows with problems'**
+  String get importProblems;
+
+  /// A row with a problem
+  ///
+  /// In en, this message translates to:
+  /// **'Row {n}: {text}'**
+  String rowNumbered(int n, String text);
+
+  /// A problem of a row
+  ///
+  /// In en, this message translates to:
+  /// **'No title and no client name. It is skipped.'**
+  String get rowNoTitle;
+
+  /// A problem of a row
+  ///
+  /// In en, this message translates to:
+  /// **'The email address does not look right. It is left empty.'**
+  String get rowEmail;
+
+  /// A problem of a row
+  ///
+  /// In en, this message translates to:
+  /// **'The amount is not a number. It is left empty.'**
+  String get rowBudget;
+
+  /// A problem of a row
+  ///
+  /// In en, this message translates to:
+  /// **'The date could not be read. It is left empty.'**
+  String get rowDeadline;
+
+  /// A problem of a row
+  ///
+  /// In en, this message translates to:
+  /// **'The same as a row above. It is skipped.'**
+  String get rowRepeated;
+
+  /// A problem of a row
+  ///
+  /// In en, this message translates to:
+  /// **'You already have this lead.'**
+  String get rowHave;
+
+  /// Tick box
+  ///
+  /// In en, this message translates to:
+  /// **'Add the ones I already have again'**
+  String get importAddHave;
+
+  /// Declaration before an import
+  ///
+  /// In en, this message translates to:
+  /// **'I have the right to contact the people in this file. They are my own contacts or they asked to hear from me. This is not a bought or scraped list.'**
+  String get importDeclare;
+
+  /// Every row is skipped
+  ///
+  /// In en, this message translates to:
+  /// **'No rows can be imported. Go back and check the columns.'**
+  String get importNothing;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Import} =1{Import 1 lead} other{Import {count} leads}}'**
+  String importGo(int count);
+
+  /// While an import runs
+  ///
+  /// In en, this message translates to:
+  /// **'Adding leads'**
+  String get importRunning;
+
+  /// Progress of an import
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total}'**
+  String importDone(int done, int total);
+
+  /// An import stopped
+  ///
+  /// In en, this message translates to:
+  /// **'The import stopped at row {n}. Leads already added are safe.'**
+  String importStopped(int n);
+
+  /// Goes on with an import
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get importContinue;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'See these leads'**
+  String get importSee;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Open the pipeline'**
+  String get importSeePipeline;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Download skipped rows'**
+  String get importSkippedFile;
+
+  /// Column in the file of skipped rows
+  ///
+  /// In en, this message translates to:
+  /// **'Why it was skipped'**
+  String get skippedWhy;
+
+  /// The file cannot be used
+  ///
+  /// In en, this message translates to:
+  /// **'This file is empty.'**
+  String get sheetEmpty;
+
+  /// The file cannot be used
+  ///
+  /// In en, this message translates to:
+  /// **'This file has only headings.'**
+  String get sheetNoRows;
+
+  /// The file cannot be used
+  ///
+  /// In en, this message translates to:
+  /// **'This file has more than 2,000 rows. Split it into smaller files.'**
+  String get sheetTooMany;
+
+  /// The file cannot be used
+  ///
+  /// In en, this message translates to:
+  /// **'This file is larger than 5 MB. Split it into smaller files.'**
+  String get sheetTooLarge;
+
+  /// The file cannot be used
+  ///
+  /// In en, this message translates to:
+  /// **'This is not a CSV file. Export your sheet as CSV and try again.'**
+  String get sheetNotText;
+
+  /// How a lead came
+  ///
+  /// In en, this message translates to:
+  /// **'From a form'**
+  String get cameForm;
+
+  /// How a lead came
+  ///
+  /// In en, this message translates to:
+  /// **'From a webhook'**
+  String get cameHook;
+
+  /// How a lead came
+  ///
+  /// In en, this message translates to:
+  /// **'From an email'**
+  String get cameMail;
+
+  /// How a lead came
+  ///
+  /// In en, this message translates to:
+  /// **'Imported'**
+  String get cameImport;
+
+  /// How a lead came
+  ///
+  /// In en, this message translates to:
+  /// **'From another program'**
+  String get cameApi;
+
+  /// How a lead came
+  ///
+  /// In en, this message translates to:
+  /// **'From a job board'**
+  String get cameBoard;
+
+  /// Banner on a lead
+  ///
+  /// In en, this message translates to:
+  /// **'This looks like a lead you already have.'**
+  String get looksLike;
+
+  /// Says that two leads differ
+  ///
+  /// In en, this message translates to:
+  /// **'Not the same'**
+  String get looksNotSame;
+
+  /// Banner on a lead
+  ///
+  /// In en, this message translates to:
+  /// **'Check the address {email}'**
+  String addressUnproven(String email);
+
+  /// Banner on a lead
+  ///
+  /// In en, this message translates to:
+  /// **'It was typed into a form or read from an email, so nobody has proved it. Tapish sends nothing there by itself until you say it is right.'**
+  String get addressUnprovenText;
+
+  /// Button on the banner
+  ///
+  /// In en, this message translates to:
+  /// **'This address is right'**
+  String get addressRight;
+
+  /// A notice
+  ///
+  /// In en, this message translates to:
+  /// **'New lead: {title}'**
+  String noticeNewLead(String title);
+
+  /// A notice
+  ///
+  /// In en, this message translates to:
+  /// **'Waits for you to check: {title}'**
+  String noticeHeld(String title);
+
+  /// A notice
+  ///
+  /// In en, this message translates to:
+  /// **'Many emails arrived today. The rest were not taken in.'**
+  String get noticeMails;
+
+  /// A notice
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan ended, so some lead forms were paused.'**
+  String get noticeForms;
+
+  /// Kind of notice in settings
+  ///
+  /// In en, this message translates to:
+  /// **'New leads that arrive'**
+  String get kindLead;
+
+  /// Kind of record in the audit log
+  ///
+  /// In en, this message translates to:
+  /// **'Lead form'**
+  String get auditForm;
+
+  /// Kind of record in the audit log
+  ///
+  /// In en, this message translates to:
+  /// **'Webhook endpoint'**
+  String get auditHook;
+
+  /// Label of a button that changes an order
+  ///
+  /// In en, this message translates to:
+  /// **'Move “{item}” down'**
+  String moveDown(String item);
 }
 
 class _StringsDelegate extends LocalizationsDelegate<Strings> {
