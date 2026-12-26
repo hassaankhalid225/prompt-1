@@ -11,8 +11,8 @@ import 'package:tapish/features/auth/presentation/auth_controller.dart';
 import 'package:tapish/features/auth/presentation/auth_parts.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
 
-/// AUTH-09: asks for a code from the person's email before a sensitive
-/// action. The code starts a new sign-in, whose time the server checks.
+/// AUTH-09: asks for a code from the authenticator app, or from the person's
+/// email when there is none, before a sensitive action. The code starts a new sign-in, whose time the server checks.
 Future<bool> confirmIdentity(BuildContext context, String action) async =>
     await showTapishDialog<bool>(context, (_) => _ConfirmDialog(action)) ??
     false;
@@ -32,17 +32,18 @@ class _ConfirmDialogState extends ConsumerState<_ConfirmDialog> {
   String? _codeError;
   String? _error;
   bool _busy = false;
-  bool _sent = false;
+  late bool _sent = _app;
   int _wrong = 0;
 
   // Kept, because the dialog may still fade out when the account is gone.
   late final AuthService _auth = ref.read(authServiceProvider)!;
+  late final bool _app = _auth.twoStep;
   late final String _email = ref.read(accountProvider)!.email;
 
   @override
   void initState() {
     super.initState();
-    unawaited(_send());
+    if (!_app) unawaited(_send());
   }
 
   @override
@@ -79,7 +80,11 @@ class _ConfirmDialogState extends ConsumerState<_ConfirmDialog> {
       _error = null;
     });
     try {
-      await _auth.signInWithCode(_email, code);
+      if (_app) {
+        await _auth.enterAppCode(code);
+      } else {
+        await _auth.signInWithCode(_email, code);
+      }
       if (mounted) Navigator.pop(context, true);
     } on AuthFailure catch (failure) {
       if (!mounted) return;
@@ -87,7 +92,11 @@ class _ConfirmDialogState extends ConsumerState<_ConfirmDialog> {
       setState(() {
         if (failure.problem == AuthProblem.codeRefused) {
           _wrong++;
-          _codeError = _spent ? s.codeCancelled : s.codeWrong;
+          _codeError = _app
+              ? (_spent ? s.stepClosed : s.stepWrong)
+              : _spent
+              ? s.codeCancelled
+              : s.codeWrong;
         } else {
           _error = problemText(s, failure.problem);
         }
@@ -106,7 +115,11 @@ class _ConfirmDialogState extends ConsumerState<_ConfirmDialog> {
     return TapishDialog(
       title: s.confirmTitle,
       text:
-          '${_sent ? '${s.confirmSent(_email)} ' : ''}'
+          '${_app
+              ? '${s.confirmApp} '
+              : _sent
+              ? '${s.confirmSent(_email)} '
+              : ''}'
           '${s.confirmWhy(widget.action)}',
       actions: [
         TapishButton(
@@ -128,24 +141,22 @@ class _ConfirmDialogState extends ConsumerState<_ConfirmDialog> {
           if (sample != null) TapishBanner(title: s.sampleMail(sample)),
           if (_error != null)
             TapishBanner(title: _error!, kind: BannerKind.error),
-          TapishField(
+          CodeField(
             label: s.code,
             controller: _code,
             error: _codeError,
             enabled: _sent && !_busy && !_spent,
-            keyboard: TextInputType.number,
-            autofill: const [AutofillHints.oneTimeCode],
-            style: TapishType.numeralMd,
-            onSubmitted: (_) => _enter(),
+            onDone: _enter,
           ),
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: TapishButton(
-              label: s.sendAgain,
-              kind: ButtonKind.ghost,
-              onPressed: _busy ? null : _send,
+          if (!_app)
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TapishButton(
+                label: s.sendAgain,
+                kind: ButtonKind.ghost,
+                onPressed: _busy ? null : _send,
+              ),
             ),
-          ),
         ],
       ),
     );

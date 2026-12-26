@@ -305,8 +305,62 @@ String problemText(Strings s, AuthProblem problem) => switch (problem) {
   AuthProblem.linkRefused => s.linkExpired,
   AuthProblem.passwordShort => s.passwordShort,
   AuthProblem.passwordLeaked => s.passwordLeaked,
+  AuthProblem.secondStepNeeded => s.stepNeeded,
+  AuthProblem.recoveryRefused => s.recoveryWrong,
+  AuthProblem.recoveryClosed => s.recoveryClosed,
+  AuthProblem.confirmAgain => s.confirmAgain,
+  AuthProblem.emailTaken => s.accountEmailTaken,
+  AuthProblem.emailSame => s.emailSame,
 };
 
 bool isPasswordProblem(AuthProblem problem) =>
     problem == AuthProblem.passwordShort ||
     problem == AuthProblem.passwordLeaked;
+
+/// The field for a code of six digits.
+class CodeField extends StatelessWidget {
+  const CodeField({
+    required this.label,
+    required this.controller,
+    required this.onDone,
+    super.key,
+    this.error,
+    this.focusNode,
+    this.enabled = true,
+    this.help,
+  });
+
+  final String label;
+  final TextEditingController controller;
+  final VoidCallback onDone;
+  final String? error;
+  final String? help;
+  final FocusNode? focusNode;
+  final bool enabled;
+
+  @override
+  Widget build(BuildContext context) => TapishField(
+    label: label,
+    controller: controller,
+    focusNode: focusNode,
+    error: error,
+    help: help,
+    enabled: enabled,
+    keyboard: TextInputType.number,
+    autofill: const [AutofillHints.oneTimeCode],
+    style: TapishType.numeralMd,
+    inputFormatters: [
+      TextInputFormatter.withFunction((_, typed) {
+        final digits = AuthRules.cleanCode(typed.text);
+        final code = digits.length > AuthRules.codeLength
+            ? digits.substring(0, AuthRules.codeLength)
+            : digits;
+        return TextEditingValue(
+          text: code,
+          selection: TextSelection.collapsed(offset: code.length),
+        );
+      }),
+    ],
+    onSubmitted: (_) => onDone(),
+  );
+}

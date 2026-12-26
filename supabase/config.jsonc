@@ -49,7 +49,8 @@
       "template": {
         "confirmation": { "subject": "Your Tapish sign-in code: {{ .Token }}", "content_path": "./supabase/templates/sign_in.html" },
         "magic_link": { "subject": "Your Tapish sign-in code: {{ .Token }}", "content_path": "./supabase/templates/sign_in.html" },
-        "recovery": { "subject": "Set a new Tapish password", "content_path": "./supabase/templates/reset.html" }
+        "recovery": { "subject": "Set a new Tapish password", "content_path": "./supabase/templates/reset.html" },
+        "email_change": { "subject": "Your Tapish code to change the email: {{ .Token }}", "content_path": "./supabase/templates/change_email.html" }
       }
     },
     "mfa": { "max_enrolled_factors": 10, "totp": { "enroll_enabled": true, "verify_enabled": true } }

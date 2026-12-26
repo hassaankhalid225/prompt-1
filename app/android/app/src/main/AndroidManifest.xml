@@ -27,6 +27,13 @@
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
+            <!-- Google and Apple hand the person back here after signing in. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="app.tapish" android:host="auth"/>
+            </intent-filter>
         </activity>
         <!-- "Share" in another app: a text becomes a new lead. It hands the text to the activity
              above, so there is never a second app over the same files. -->

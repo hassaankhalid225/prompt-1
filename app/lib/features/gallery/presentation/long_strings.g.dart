@@ -7944,4 +7944,156 @@ class LongStrings extends StringsEn {
   String get singleKeysHelp => lengthen(super.singleKeysHelp);
   @override
   String get moreSearch => lengthen(super.moreSearch);
+  @override
+  String get stepTitle => lengthen(super.stepTitle);
+  @override
+  String get stepText => lengthen(super.stepText);
+  @override
+  String get stepWrong => lengthen(super.stepWrong);
+  @override
+  String get stepClock => lengthen(super.stepClock);
+  @override
+  String get stepClosed => lengthen(super.stepClosed);
+  @override
+  String get stepRecovery => lengthen(super.stepRecovery);
+  @override
+  String get stepNeeded => lengthen(super.stepNeeded);
+  @override
+  String get resetCancelled => lengthen(super.resetCancelled);
+  @override
+  String get recoveryText => lengthen(super.recoveryText);
+  @override
+  String get recoveryCode => lengthen(super.recoveryCode);
+  @override
+  String get recoveryWrong => lengthen(super.recoveryWrong);
+  @override
+  String get recoveryClosed => lengthen(super.recoveryClosed);
+  @override
+  String get recoveryNone => lengthen(super.recoveryNone);
+  @override
+  String get recoveryUsed => lengthen(super.recoveryUsed);
+  @override
+  String lostText(String email) => lengthen(super.lostText(email));
+  @override
+  String get lostStart => lengthen(super.lostStart);
+  @override
+  String lostRuns(String when) => lengthen(super.lostRuns(when));
+  @override
+  String get lostCancel => lengthen(super.lostCancel);
+  @override
+  String get twoStep => lengthen(super.twoStep);
+  @override
+  String get twoStepText => lengthen(super.twoStepText);
+  @override
+  String get twoStepTurnOn => lengthen(super.twoStepTurnOn);
+  @override
+  String get twoStepTurnOff => lengthen(super.twoStepTurnOff);
+  @override
+  String get twoStepIsOn => lengthen(super.twoStepIsOn);
+  @override
+  String twoStepSince(String day) => lengthen(super.twoStepSince(day));
+  @override
+  String get twoStepIsOff => lengthen(super.twoStepIsOff);
+  @override
+  String get twoStepNotSaved => lengthen(super.twoStepNotSaved);
+  @override
+  String twoStepCodesLeft(int n) => lengthen(super.twoStepCodesLeft(n));
+  @override
+  String get twoStepNewCodes => lengthen(super.twoStepNewCodes);
+  @override
+  String twoStepWasReset(String day) => lengthen(super.twoStepWasReset(day));
+  @override
+  String get twoStepOffAsk => lengthen(super.twoStepOffAsk);
+  @override
+  String get twoStepOffText => lengthen(super.twoStepOffText);
+  @override
+  String get toTwoStepOn => lengthen(super.toTwoStepOn);
+  @override
+  String get toTwoStepOff => lengthen(super.toTwoStepOff);
+  @override
+  String get toNewCodes => lengthen(super.toNewCodes);
+  @override
+  String get toChangeEmail => lengthen(super.toChangeEmail);
+  @override
+  String get confirmApp => lengthen(super.confirmApp);
+  @override
+  String get setAppTitle => lengthen(super.setAppTitle);
+  @override
+  String get setAppText => lengthen(super.setAppText);
+  @override
+  String get setAddTitle => lengthen(super.setAddTitle);
+  @override
+  String get setAddText => lengthen(super.setAddText);
+  @override
+  String get setQr => lengthen(super.setQr);
+  @override
+  String get setKey => lengthen(super.setKey);
+  @override
+  String get setOpenApp => lengthen(super.setOpenApp);
+  @override
+  String get setCode => lengthen(super.setCode);
+  @override
+  String get setSaveTitle => lengthen(super.setSaveTitle);
+  @override
+  String get setSaveText => lengthen(super.setSaveText);
+  @override
+  String get setCopyAll => lengthen(super.setCopyAll);
+  @override
+  String get setDownload => lengthen(super.setDownload);
+  @override
+  String get setSaved => lengthen(super.setSaved);
+  @override
+  String get setDone => lengthen(super.setDone);
+  @override
+  String get setFile => lengthen(super.setFile);
+  @override
+  String get visitHere => lengthen(super.visitHere);
+  @override
+  String visitSeen(String day, String when) =>
+      lengthen(super.visitSeen(day, when));
+  @override
+  String get visitEnd => lengthen(super.visitEnd);
+  @override
+  String get visitEnded => lengthen(super.visitEnded);
+  @override
+  String get visitUnknown => lengthen(super.visitUnknown);
+  @override
+  String visitOn(String program, String system) =>
+      lengthen(super.visitOn(program, system));
+  @override
+  String get changeEmail => lengthen(super.changeEmail);
+  @override
+  String get changeEmailText => lengthen(super.changeEmailText);
+  @override
+  String get newEmail => lengthen(super.newEmail);
+  @override
+  String get sendCodes => lengthen(super.sendCodes);
+  @override
+  String codeFrom(String email) => lengthen(super.codeFrom(email));
+  @override
+  String get emailSame => lengthen(super.emailSame);
+  @override
+  String emailChanged(String email) => lengthen(super.emailChanged(email));
+  @override
+  String get emailCodesWrong => lengthen(super.emailCodesWrong);
+  @override
+  String get confirmAgain => lengthen(super.confirmAgain);
+  @override
+  String get withGoogle => lengthen(super.withGoogle);
+  @override
+  String get withApple => lengthen(super.withApple);
+  @override
+  String get orEmail => lengthen(super.orEmail);
+  @override
+  String get returnWait => lengthen(super.returnWait);
+  @override
+  String get returnFailed => lengthen(super.returnFailed);
+  @override
+  String get noCodeTitle => lengthen(super.noCodeTitle);
+  @override
+  String get resetStopped => lengthen(super.resetStopped);
+  @override
+  String get goNext => lengthen(super.goNext);
+  @override
+  String get accountEmailTaken => lengthen(super.accountEmailTaken);
 }

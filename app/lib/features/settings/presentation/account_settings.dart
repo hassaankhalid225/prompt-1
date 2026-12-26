@@ -45,6 +45,14 @@ class AccountSettings extends ConsumerWidget {
               ref.watch(accountProvider)?.email ?? '',
               style: TapishType.body.copyWith(color: c.ink),
             ),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TapishButton(
+                label: s.changeEmail,
+                kind: ButtonKind.secondary,
+                onPressed: () => context.go(Routes.changeEmail),
+              ),
+            ),
           ],
         ),
         Align(

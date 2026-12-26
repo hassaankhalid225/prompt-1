@@ -7,6 +7,9 @@ abstract final class AuthRules {
   static const sendWait = Duration(seconds: 60);
   static const wrongCodes = 5;
 
+  /// How long the code field of the second step stays closed.
+  static const closed = Duration(minutes: 5);
+
   static final _email = RegExp(r'^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$');
 
   static String cleanEmail(String typed) => typed.trim().toLowerCase();
@@ -31,4 +34,45 @@ abstract final class AuthRules {
     if (uri == null || uri.hasScheme || uri.hasAuthority) return null;
     return next;
   }
+
+  /// What a browser or this app calls itself, as a program and a system. Null
+  /// where it is not known.
+  static (String, String)? device(String agent) {
+    final app = RegExp(r'^Tapish \((\w+)\)').firstMatch(agent)?.group(1);
+    if (app != null) {
+      return (
+        'Tapish',
+        switch (app) {
+          'iOS' => 'iPhone',
+          'macOS' => 'Mac',
+          _ => '${app[0].toUpperCase()}${app.substring(1)}',
+        },
+      );
+    }
+    // The order matters: most browsers also name the ones they are like.
+    final program = {
+      'Edg': 'Edge',
+      'OPR/': 'Opera',
+      'SamsungBrowser': 'Samsung Internet',
+      'Firefox': 'Firefox',
+      'FxiOS': 'Firefox',
+      'CriOS': 'Chrome',
+      'Chrome': 'Chrome',
+      'Safari': 'Safari',
+    }.entries.where((e) => agent.contains(e.key)).firstOrNull?.value;
+    final system = {
+      'iPhone': 'iPhone',
+      'iPad': 'iPad',
+      'Android': 'Android',
+      'Windows': 'Windows',
+      'CrOS': 'ChromeOS',
+      'Mac OS X': 'Mac',
+      'Linux': 'Linux',
+    }.entries.where((e) => agent.contains(e.key)).firstOrNull?.value;
+    return program == null || system == null ? null : (program, system);
+  }
+
+  /// A key in groups of four, to type by hand.
+  static String inGroups(String key) =>
+      RegExp('.{1,4}').allMatches(key).map((m) => m.group(0)).join(' ');
 }

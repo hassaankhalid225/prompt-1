@@ -7,9 +7,9 @@ select test.is((select count(*) from pg_class c where relnamespace = 'public'::r
   and relkind in ('r', 'p') and not relrowsecurity), 0::bigint, 'every table has row-level security');
 select test.is((select count(*) from pg_class c where relnamespace = 'public'::regnamespace and relkind in ('r', 'v', 'p')
   and has_any_column_privilege('anon', c.oid, 'select, insert, update')), 0::bigint, 'signed out reads and writes nothing');
--- A visitor of a booking page has no account. These four are all they may call.
+-- A visitor of a booking page has no account. These are all they may call, with the gate in front of every request.
 select test.is((select string_agg(p.proname, ' ' order by p.proname) from pg_proc p where pronamespace in ('public'::regnamespace, 'private'::regnamespace)
-  and has_function_privilege('anon', p.oid, 'execute')), 'answer_paper ask_support booking_link booking_page booking_times make_booking open_paper open_portal paper_total report_abuse report_problem see_invitation stop_invitations', 'signed out calls only the public pages');
+  and has_function_privilege('anon', p.oid, 'execute')), 'answer_paper ask_support booking_link booking_page booking_times check_request make_booking open_paper open_portal paper_total report_abuse report_problem see_invitation stop_invitations', 'signed out calls only the public pages');
 select test.is((select count(*) from pg_proc p where pronamespace in ('public'::regnamespace, 'private'::regnamespace)
   and not coalesce(proconfig::text like '%search_path=%', false)), 0::bigint, 'every function fixes its search path');
 select test.is((select count(*) from pg_class c where relnamespace = 'public'::regnamespace and relkind = 'r'

@@ -14,6 +14,7 @@ class TapishButton extends StatelessWidget {
     super.key,
     this.kind = ButtonKind.primary,
     this.icon,
+    this.mark,
     this.large = false,
     this.expand = false,
     this.loading = false,
@@ -24,6 +25,9 @@ class TapishButton extends StatelessWidget {
   final VoidCallback? onPressed;
   final ButtonKind kind;
   final TapishIconData? icon;
+
+  /// The sign of another company, in its own colours.
+  final Widget? mark;
   final bool large;
   final bool expand;
   final bool loading;
@@ -97,7 +101,9 @@ class TapishButton extends StatelessWidget {
                 if (loading)
                   TapishSpinner(color: text)
                 else if (icon != null)
-                  TapishIcon(icon!),
+                  TapishIcon(icon!)
+                else
+                  ?mark,
                 Flexible(child: Text(label)),
               ],
             ),

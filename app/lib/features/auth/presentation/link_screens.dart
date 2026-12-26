@@ -103,7 +103,12 @@ class PasswordScreen extends ConsumerStatefulWidget {
 
 class _PasswordScreenState extends ConsumerState<PasswordScreen> {
   final _password = TextEditingController();
+  final _code = TextEditingController();
   final _focus = FocusNode();
+  String? _codeError;
+
+  /// The account has two-step verification, so its code is needed too.
+  bool _needsCode = false;
   String? _passwordError;
   String? _error;
   bool _expired = false;
@@ -112,6 +117,7 @@ class _PasswordScreenState extends ConsumerState<PasswordScreen> {
   @override
   void dispose() {
     _password.dispose();
+    _code.dispose();
     _focus.dispose();
     super.dispose();
   }
@@ -121,6 +127,7 @@ class _PasswordScreenState extends ConsumerState<PasswordScreen> {
     final s = Strings.of(context);
     setState(() {
       _error = null;
+      _codeError = null;
       _passwordError = PasswordField.checkNew(s, _password.text);
       _busy = _passwordError == null;
     });
@@ -130,6 +137,10 @@ class _PasswordScreenState extends ConsumerState<PasswordScreen> {
       if (token == null) {
         await ref.read(authServiceProvider)!.setPassword(_password.text);
       } else {
+        if (_needsCode) {
+          await ref.read(authServiceProvider)!.enterAppCode(_code.text);
+          _needsCode = false;
+        }
         await ref
             .read(signInFlowProvider.notifier)
             .resetPassword(token, _password.text);
@@ -143,6 +154,10 @@ class _PasswordScreenState extends ConsumerState<PasswordScreen> {
           _passwordError = problemText(s, failure.problem);
         } else if (failure.problem == AuthProblem.linkRefused) {
           _expired = true;
+        } else if (failure.problem == AuthProblem.secondStepNeeded) {
+          _needsCode = true;
+        } else if (failure.problem == AuthProblem.codeRefused) {
+          _codeError = s.stepWrong;
         } else {
           _error = problemText(s, failure.problem);
         }
@@ -182,6 +197,17 @@ class _PasswordScreenState extends ConsumerState<PasswordScreen> {
           enabled: !_busy,
           onSubmitted: _save,
         ),
+        if (_needsCode) ...[
+          const SizedBox(height: TapishSpace.s4),
+          CodeField(
+            label: s.setCode,
+            controller: _code,
+            help: s.stepNeeded,
+            error: _codeError,
+            enabled: !_busy,
+            onDone: _save,
+          ),
+        ],
         const SizedBox(height: TapishSpace.s6),
         OnlineButton(
           label: first ? s.savePassword : s.saveAndSignIn,

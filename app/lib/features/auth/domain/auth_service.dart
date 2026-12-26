@@ -38,6 +38,90 @@ enum AuthProblem {
   linkRefused,
   passwordShort,
   passwordLeaked,
+
+  /// The account has two-step verification; this needs a code of the app.
+  secondStepNeeded,
+  recoveryRefused,
+
+  /// Too many wrong recovery codes. Wait 15 minutes.
+  recoveryClosed,
+
+  /// The person has to prove again who they are.
+  confirmAgain,
+  emailTaken,
+  emailSame,
+}
+
+/// The address of the phone app, where a browser hands the person back.
+const appScheme = 'app.tapish';
+
+/// A way to sign in with an account elsewhere.
+enum Elsewhere { google, apple }
+
+/// A place where the account is signed in.
+class Visit {
+  const Visit({
+    required this.id,
+    required this.agent,
+    required this.at,
+    required this.seen,
+    required this.here,
+  });
+
+  final String id;
+
+  /// What the browser or the app calls itself.
+  final String agent;
+  final DateTime at;
+  final DateTime seen;
+  final bool here;
+}
+
+/// How the account is protected.
+class Security {
+  const Security({
+    required this.twoStep,
+    required this.visits,
+    this.since,
+    this.codesSaved = false,
+    this.codesLeft = 0,
+    this.wasResetAt,
+  });
+
+  final bool twoStep;
+  final DateTime? since;
+
+  /// The person said that they kept the recovery codes.
+  final bool codesSaved;
+  final int codesLeft;
+
+  /// When the slow way turned two-step verification off, until it is on again.
+  final DateTime? wasResetAt;
+
+  /// This device first.
+  final List<Visit> visits;
+}
+
+/// What a person sees who lost the second step.
+class LostAccess {
+  const LostAccess({required this.email, this.resetAt});
+
+  /// Mostly hidden.
+  final String email;
+  final DateTime? resetAt;
+}
+
+/// An authenticator app that is about to be added.
+class NewApp {
+  const NewApp({required this.id, required this.key, required this.address});
+
+  final String id;
+
+  /// To type by hand.
+  final String key;
+
+  /// What the QR code holds.
+  final String address;
 }
 
 class AuthFailure implements Exception {
@@ -49,7 +133,7 @@ class AuthFailure implements Exception {
 /// Accounts and sign-in. Every call throws an [AuthFailure] when it fails, and
 /// none tells whether an address has an account.
 abstract interface class AuthService {
-  /// The signed-in account, or null.
+  /// The signed-in account, or null. Null too while [secondStep] is needed.
   Account? get account;
 
   /// Each change of [account].
@@ -80,4 +164,48 @@ abstract interface class AuthService {
 
   /// Ends every session except the one on this device.
   Future<void> signOutOthers();
+
+  /// The first step of signing in is done, and a code of the authenticator
+  /// app is needed.
+  bool get secondStep;
+
+  /// The signed-in account has two-step verification.
+  bool get twoStep;
+
+  /// Finishes signing in, or proves again who is there. True when it
+  /// cancelled a reset that was running.
+  Future<bool> enterAppCode(String code);
+
+  /// Uses a recovery code up. Two-step verification is off afterwards.
+  Future<void> recover(String code);
+  Future<LostAccess> lostAccess();
+  Future<LostAccess> startReset();
+  Future<LostAccess> cancelReset();
+
+  Future<Security> security();
+  Future<NewApp> startTwoStep();
+
+  /// Turns two-step verification on and gives the recovery codes.
+  Future<List<String>> finishTwoStep(NewApp app, String code);
+  Future<List<String>> makeRecoveryCodes();
+  Future<void> keepRecoveryCodes();
+  Future<void> stopTwoStep();
+  Future<void> endVisit(String id);
+
+  /// Sends a code to the address of the account and one to the new address.
+  Future<void> startEmailChange(String email);
+
+  /// The change happens with the second of the two codes.
+  Future<void> confirmEmailChange({
+    required String email,
+    required String oldCode,
+    required String newCode,
+  });
+
+  /// The accounts elsewhere that this project accepts.
+  Future<Set<Elsewhere>> providers();
+
+  /// Leaves for the page of the provider. It comes back to `/auth/return`.
+  Future<void> openProvider(Elsewhere provider);
+  Future<SignedIn> returnFromProvider(String code);
 }

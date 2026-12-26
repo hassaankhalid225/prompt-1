@@ -22,10 +22,12 @@ import 'package:tapish/features/arrivals/presentation/ways_screen.dart';
 import 'package:tapish/features/assistant/presentation/assistant_screen.dart';
 import 'package:tapish/features/assistant/presentation/chats_screen.dart';
 import 'package:tapish/features/auth/domain/auth_rules.dart';
+import 'package:tapish/features/auth/domain/auth_service.dart';
 import 'package:tapish/features/auth/presentation/auth_controller.dart';
 import 'package:tapish/features/auth/presentation/code_screen.dart';
 import 'package:tapish/features/auth/presentation/email_screens.dart';
 import 'package:tapish/features/auth/presentation/link_screens.dart';
+import 'package:tapish/features/auth/presentation/second_step_screens.dart';
 import 'package:tapish/features/automation/presentation/automation_editor.dart';
 import 'package:tapish/features/automation/presentation/automations_screen.dart';
 import 'package:tapish/features/automation/presentation/notices_screen.dart';
@@ -72,11 +74,13 @@ import 'package:tapish/features/search/domain/search.dart';
 import 'package:tapish/features/search/presentation/search_view.dart';
 import 'package:tapish/features/settings/presentation/account_settings.dart';
 import 'package:tapish/features/settings/presentation/appearance_screen.dart';
+import 'package:tapish/features/settings/presentation/change_email_screen.dart';
 import 'package:tapish/features/settings/presentation/data_screen.dart';
 import 'package:tapish/features/settings/presentation/profile_screen.dart';
 import 'package:tapish/features/settings/presentation/region_screen.dart';
 import 'package:tapish/features/settings/presentation/security_screen.dart';
 import 'package:tapish/features/settings/presentation/settings_home.dart';
+import 'package:tapish/features/settings/presentation/two_step_setup.dart';
 import 'package:tapish/features/settings/presentation/work_screen.dart';
 import 'package:tapish/features/settings/presentation/workspace_screen.dart';
 import 'package:tapish/features/shell/presentation/not_found_screen.dart';
@@ -126,6 +130,14 @@ abstract final class Routes {
   static const setPassword = '/set-password';
   static const link = '/auth/link';
   static const deleting = '/sign-in?deleting=1';
+  static const secondStep = '/two-step';
+  static const recovery = '/two-step/recovery';
+
+  /// Google and Apple send people back here.
+  static const providerReturn = '/auth/return';
+  static const recovered = '/settings/security?recovered=1';
+  static const setTwoStep = '/settings/security/two-step';
+  static const changeEmail = '/settings/account/email';
   static const capture = '/settings/capture';
   static const leadForms = '/settings/capture/forms';
   static String leadForm(String id) => '$leadForms/$id';
@@ -261,6 +273,7 @@ abstract final class Routes {
     checkEmail,
     forgotPassword,
     link,
+    providerReturn,
   };
 
   static String setup(SetupStep step) => switch (step) {
@@ -326,6 +339,13 @@ abstract final class Routes {
 /// Where a request really goes, by whether there is a server and who is signed
 /// in. Null leaves it as it is.
 String? _guard(Ref ref, Uri uri) {
+  // The app's own scheme: what stands before the path counts as a host.
+  if (uri.scheme == appScheme) {
+    return Uri(
+      path: '/${uri.host}${uri.path}',
+      queryParameters: uri.queryParameters.isEmpty ? null : uri.queryParameters,
+    ).toString();
+  }
   final path = uri.path;
   final withAccounts = ref.read(authServiceProvider) != null;
   final signedIn = ref.read(accountProvider) != null;
@@ -334,6 +354,8 @@ String? _guard(Ref ref, Uri uri) {
   final forAccounts =
       Routes._signedOutOnly.contains(path) ||
       path == Routes.setPassword ||
+      path == Routes.secondStep ||
+      path == Routes.recovery ||
       Routes._needsAccount(path);
   if (!withAccounts) {
     return path == '/' ||
@@ -342,6 +364,21 @@ String? _guard(Ref ref, Uri uri) {
             path == Routes.helpMessages
         ? Routes.welcome
         : null;
+  }
+  final onStep = path == Routes.secondStep || path == Routes.recovery;
+  // The first step is done. A reset link asks for the second one itself.
+  if (ref.read(authServiceProvider)!.secondStep &&
+      !onStep &&
+      path != Routes.setPassword &&
+      (path == '/' || forAccounts)) {
+    return Routes.withNext(
+      Routes.secondStep,
+      next ??
+          (Routes._needsAccount(path) && path != Routes.home ? '$uri' : null),
+    );
+  }
+  if (onStep && !ref.read(authServiceProvider)!.secondStep) {
+    return signedIn ? next ?? Routes.home : Routes.signIn;
   }
   if (path == '/') {
     if (signedIn) return Routes.home;
@@ -465,6 +502,23 @@ final routerProvider = Provider<GoRouter>((ref) {
               state.uri.queryParameters['email'] ?? '',
             ),
           ),
+        ),
+      ),
+      GoRoute(
+        path: Routes.secondStep,
+        pageBuilder: (_, state) =>
+            _page(state.pageKey, SecondStepScreen(next: _next(state))),
+      ),
+      GoRoute(
+        path: Routes.recovery,
+        pageBuilder: (_, state) =>
+            _page(state.pageKey, RecoveryScreen(next: _next(state))),
+      ),
+      GoRoute(
+        path: Routes.providerReturn,
+        pageBuilder: (_, state) => _page(
+          state.pageKey,
+          ReturnScreen(code: state.uri.queryParameters['code']),
         ),
       ),
       GoRoute(
@@ -761,7 +815,9 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               _settings(Routes.settings, null),
               _settings(Routes.account, const AccountSettings()),
+              _settings(Routes.changeEmail, const ChangeEmailScreen()),
               _settings(Routes.security, const SecurityScreen()),
+              _settings(Routes.setTwoStep, const TwoStepSetup()),
               _settings(Routes.region, const RegionScreen()),
               _settings(Routes.appearance, const AppearanceScreen()),
               _settings(Routes.sync, const SyncScreen()),

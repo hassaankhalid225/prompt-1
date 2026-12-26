@@ -113,6 +113,11 @@ class SignInFlow extends Notifier<SentCode?> {
     await _forget();
   }
 
+  Future<void> returnFromProvider(String code) async {
+    await _service.returnFromProvider(code);
+    await _forget();
+  }
+
   Future<AfterSignIn> _finish(SignedIn result) async {
     final password = _password;
     final wanted =
@@ -161,4 +166,17 @@ class SignInFlow extends Notifier<SentCode?> {
 
 final signInFlowProvider = NotifierProvider<SignInFlow, SentCode?>(
   SignInFlow.new,
+);
+
+/// How the signed-in account is protected.
+final FutureProvider<Security?> securityProvider =
+    FutureProvider.autoDispose<Security?>((ref) async {
+      final service = ref.watch(authServiceProvider);
+      if (service == null || ref.watch(accountProvider) == null) return null;
+      return await service.security();
+    });
+
+/// The accounts elsewhere that people can sign in with.
+final elsewhereProvider = FutureProvider<Set<Elsewhere>>(
+  (ref) async => await ref.watch(authServiceProvider)?.providers() ?? const {},
 );

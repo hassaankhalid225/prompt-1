@@ -94,7 +94,9 @@ List<Entry> settingEntries(Strings s, Rights may) {
   return [
     if (!may.demo) ...[
       page(s.account, Routes.account, 'name email address delete'),
-      page(s.security, Routes.security, 'password devices sign out two-step'),
+      page(s.changeEmail, Routes.changeEmail, 'email address new'),
+      page(s.security, Routes.security, 'password devices sign out sessions'),
+      page(s.twoStep, Routes.security, 'two-step 2fa authenticator recovery'),
       page(s.sync, Routes.sync, 'offline changes'),
     ],
     page(s.regionFormats, Routes.region, 'date time number currency zone week'),

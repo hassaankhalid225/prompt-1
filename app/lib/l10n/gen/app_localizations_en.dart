@@ -1532,8 +1532,7 @@ class StringsEn extends Strings {
   String get signOutOthers => 'Sign out on all other devices';
 
   @override
-  String get othersSignedOut =>
-      'Every other device is signed out within 15 minutes.';
+  String get othersSignedOut => 'Every other device is signed out.';
 
   @override
   String get textSize => 'Text size';
@@ -14302,4 +14301,270 @@ class StringsEn extends Strings {
 
   @override
   String get moreSearch => 'Find any record, setting or command';
+
+  @override
+  String get stepTitle => 'Enter your code';
+
+  @override
+  String get stepText =>
+      'Open your authenticator app and enter the 6-digit code for Tapish.';
+
+  @override
+  String get stepWrong =>
+      'That code is not right. Codes change every 30 seconds, so use the newest one.';
+
+  @override
+  String get stepClock =>
+      'If codes keep failing, check that your phone sets its clock automatically.';
+
+  @override
+  String get stepClosed => 'Too many tries. Wait 5 minutes and try again.';
+
+  @override
+  String get stepRecovery => 'Use a recovery code';
+
+  @override
+  String get stepNeeded =>
+      'This account has two-step verification. Enter the code from your authenticator app too.';
+
+  @override
+  String get resetCancelled => 'The reset was cancelled because you signed in.';
+
+  @override
+  String get recoveryText =>
+      'Enter one of the recovery codes you saved when you turned on two-step verification. It lets you in and turns two-step verification off, so set it up again right after.';
+
+  @override
+  String get recoveryCode => 'Recovery code';
+
+  @override
+  String get recoveryWrong =>
+      'That recovery code is not right, or it was already used.';
+
+  @override
+  String get recoveryClosed => 'Too many tries. Wait 15 minutes and try again.';
+
+  @override
+  String get recoveryNone => 'I do not have my codes';
+
+  @override
+  String get recoveryUsed =>
+      'You used a recovery code, so two-step verification is off. Set it up again to keep your account safe.';
+
+  @override
+  String lostText(String email) {
+    return 'We can turn off two-step verification for your account. To keep it safe this takes 72 hours. We will email $email now, one day before, and when it is done. Signing in with your authenticator app cancels it.';
+  }
+
+  @override
+  String get lostStart => 'Start the 72-hour reset';
+
+  @override
+  String lostRuns(String when) {
+    return 'Two-step verification will be turned off on $when. Check your email. You can close this screen.';
+  }
+
+  @override
+  String get lostCancel => 'Cancel the reset';
+
+  @override
+  String get twoStep => 'Two-step verification';
+
+  @override
+  String get twoStepText =>
+      'A code from an app on your phone, asked after the first step of signing in. It protects your clients’ data even when someone reads your email or knows your password.';
+
+  @override
+  String get twoStepTurnOn => 'Turn on';
+
+  @override
+  String get twoStepTurnOff => 'Turn off';
+
+  @override
+  String get twoStepIsOn => 'Two-step verification is on.';
+
+  @override
+  String twoStepSince(String day) {
+    return 'On since $day';
+  }
+
+  @override
+  String get twoStepIsOff => 'Two-step verification is off.';
+
+  @override
+  String get twoStepNotSaved =>
+      'You have not confirmed that you saved your recovery codes.';
+
+  @override
+  String twoStepCodesLeft(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n recovery codes left',
+      one: '1 recovery code left',
+      zero: 'No recovery codes left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get twoStepNewCodes => 'Make new codes';
+
+  @override
+  String twoStepWasReset(String day) {
+    return 'Two-step verification was turned off by a reset on $day. Turn it on again.';
+  }
+
+  @override
+  String get twoStepOffAsk => 'Turn off two-step verification?';
+
+  @override
+  String get twoStepOffText =>
+      'Signing in will need only your email or your password. Your recovery codes stop working.';
+
+  @override
+  String get toTwoStepOn => 'set up two-step verification';
+
+  @override
+  String get toTwoStepOff => 'turn off two-step verification';
+
+  @override
+  String get toNewCodes => 'make new recovery codes';
+
+  @override
+  String get toChangeEmail => 'change your email';
+
+  @override
+  String get confirmApp =>
+      'Enter the 6-digit code from your authenticator app.';
+
+  @override
+  String get setAppTitle => 'Get an authenticator app';
+
+  @override
+  String get setAppText =>
+      'You need an authenticator app on your phone, such as Google Authenticator, Microsoft Authenticator or 1Password.';
+
+  @override
+  String get setAddTitle => 'Add Tapish to the app';
+
+  @override
+  String get setAddText => 'Scan this code with the app.';
+
+  @override
+  String get setQr => 'QR code. Use the key below if you cannot scan.';
+
+  @override
+  String get setKey => 'Cannot scan? Enter this key by hand';
+
+  @override
+  String get setOpenApp => 'Open in my authenticator app';
+
+  @override
+  String get setCode => '6-digit code from the app';
+
+  @override
+  String get setSaveTitle => 'Save your recovery codes';
+
+  @override
+  String get setSaveText =>
+      'Each code works once. Keep them somewhere safe that is not this phone. Without your phone and without these codes you will be locked out for 72 hours.';
+
+  @override
+  String get setCopyAll => 'Copy all';
+
+  @override
+  String get setDownload => 'Download as a text file';
+
+  @override
+  String get setSaved => 'I have saved these codes';
+
+  @override
+  String get setDone => 'Done';
+
+  @override
+  String get setFile => 'Recovery codes for your Tapish account';
+
+  @override
+  String get visitHere => 'This device';
+
+  @override
+  String visitSeen(String day, String when) {
+    return 'Signed in on $day · Last used $when';
+  }
+
+  @override
+  String get visitEnd => 'Sign out this device';
+
+  @override
+  String get visitEnded => 'That device is signed out.';
+
+  @override
+  String get visitUnknown => 'An unknown device';
+
+  @override
+  String visitOn(String program, String system) {
+    return '$program on $system';
+  }
+
+  @override
+  String get changeEmail => 'Change email';
+
+  @override
+  String get changeEmailText =>
+      'We send a code to your old address and one to the new address. The email changes when both are entered. Until then you sign in with the old one.';
+
+  @override
+  String get newEmail => 'New email';
+
+  @override
+  String get sendCodes => 'Send the codes';
+
+  @override
+  String codeFrom(String email) {
+    return 'Code sent to $email';
+  }
+
+  @override
+  String get emailSame => 'That is already your email.';
+
+  @override
+  String emailChanged(String email) {
+    return 'Your email is now $email.';
+  }
+
+  @override
+  String get emailCodesWrong =>
+      'One of the codes is not right, or it has expired. Check both, or send new ones.';
+
+  @override
+  String get confirmAgain => 'Confirm again that it is you.';
+
+  @override
+  String get withGoogle => 'Continue with Google';
+
+  @override
+  String get withApple => 'Continue with Apple';
+
+  @override
+  String get orEmail => 'or with your email';
+
+  @override
+  String get returnWait => 'Signing you in';
+
+  @override
+  String get returnFailed => 'Signing in did not finish. Try again.';
+
+  @override
+  String get noCodeTitle => 'Get back in without a code';
+
+  @override
+  String get resetStopped => 'The reset is cancelled.';
+
+  @override
+  String get goNext => 'Next';
+
+  @override
+  String get accountEmailTaken =>
+      'That email is already used by another Tapish account.';
 }

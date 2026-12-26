@@ -35,6 +35,7 @@ dependencies:
     path: ../packages/paper
   path_parsing: 1.1.0
   purchases_flutter: ^12.6.1
+  qr: 3.0.3
   share_plus: 13.3.1
   shared_preferences: 2.5.6
   sqlite3: 3.9.4

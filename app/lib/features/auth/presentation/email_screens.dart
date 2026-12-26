@@ -9,6 +9,7 @@ import 'package:tapish/features/auth/domain/auth_rules.dart';
 import 'package:tapish/features/auth/domain/auth_service.dart';
 import 'package:tapish/features/auth/presentation/auth_controller.dart';
 import 'package:tapish/features/auth/presentation/auth_parts.dart';
+import 'package:tapish/features/auth/presentation/elsewhere.dart';
 import 'package:tapish/features/support/data/my_support.dart';
 import 'package:tapish/features/sync/data/device_holder.dart';
 import 'package:tapish/features/sync/presentation/left_behind.dart';
@@ -200,6 +201,7 @@ class _EmailScreenState extends ConsumerState<EmailScreen> {
             child: TapishBanner(title: notice),
           ),
         AuthError(_error),
+        if (!_resetting) const ElsewhereButtons(),
         EmailField(
           controller: _email,
           focusNode: _emailFocus,

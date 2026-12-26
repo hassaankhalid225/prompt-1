@@ -2547,7 +2547,7 @@ abstract class Strings {
   /// Short message.
   ///
   /// In en, this message translates to:
-  /// **'Every other device is signed out within 15 minutes.'**
+  /// **'Every other device is signed out.'**
   String get othersSignedOut;
 
   /// Heading.
@@ -23291,6 +23291,456 @@ abstract class Strings {
   /// In en, this message translates to:
   /// **'Find any record, setting or command'**
   String get moreSearch;
+
+  /// Title of the second step of signing in
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your code'**
+  String get stepTitle;
+
+  /// Under stepTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Open your authenticator app and enter the 6-digit code for Tapish.'**
+  String get stepText;
+
+  /// A wrong code of the authenticator app
+  ///
+  /// In en, this message translates to:
+  /// **'That code is not right. Codes change every 30 seconds, so use the newest one.'**
+  String get stepWrong;
+
+  /// Added after the third wrong code
+  ///
+  /// In en, this message translates to:
+  /// **'If codes keep failing, check that your phone sets its clock automatically.'**
+  String get stepClock;
+
+  /// After five wrong codes of the authenticator app
+  ///
+  /// In en, this message translates to:
+  /// **'Too many tries. Wait 5 minutes and try again.'**
+  String get stepClosed;
+
+  /// Link and title of the screen for a recovery code
+  ///
+  /// In en, this message translates to:
+  /// **'Use a recovery code'**
+  String get stepRecovery;
+
+  /// When a new password also needs the second step
+  ///
+  /// In en, this message translates to:
+  /// **'This account has two-step verification. Enter the code from your authenticator app too.'**
+  String get stepNeeded;
+
+  /// A short message
+  ///
+  /// In en, this message translates to:
+  /// **'The reset was cancelled because you signed in.'**
+  String get resetCancelled;
+
+  /// Under the title stepRecovery
+  ///
+  /// In en, this message translates to:
+  /// **'Enter one of the recovery codes you saved when you turned on two-step verification. It lets you in and turns two-step verification off, so set it up again right after.'**
+  String get recoveryText;
+
+  /// Label of a field
+  ///
+  /// In en, this message translates to:
+  /// **'Recovery code'**
+  String get recoveryCode;
+
+  /// Error of a field
+  ///
+  /// In en, this message translates to:
+  /// **'That recovery code is not right, or it was already used.'**
+  String get recoveryWrong;
+
+  /// After five wrong recovery codes
+  ///
+  /// In en, this message translates to:
+  /// **'Too many tries. Wait 15 minutes and try again.'**
+  String get recoveryClosed;
+
+  /// Link
+  ///
+  /// In en, this message translates to:
+  /// **'I do not have my codes'**
+  String get recoveryNone;
+
+  /// A notice on the security page
+  ///
+  /// In en, this message translates to:
+  /// **'You used a recovery code, so two-step verification is off. Set it up again to keep your account safe.'**
+  String get recoveryUsed;
+
+  /// Explains the slow way back
+  ///
+  /// In en, this message translates to:
+  /// **'We can turn off two-step verification for your account. To keep it safe this takes 72 hours. We will email {email} now, one day before, and when it is done. Signing in with your authenticator app cancels it.'**
+  String lostText(String email);
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Start the 72-hour reset'**
+  String get lostStart;
+
+  /// When is a day and a time
+  ///
+  /// In en, this message translates to:
+  /// **'Two-step verification will be turned off on {when}. Check your email. You can close this screen.'**
+  String lostRuns(String when);
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel the reset'**
+  String get lostCancel;
+
+  /// Title and name of the setting
+  ///
+  /// In en, this message translates to:
+  /// **'Two-step verification'**
+  String get twoStep;
+
+  /// Under twoStep
+  ///
+  /// In en, this message translates to:
+  /// **'A code from an app on your phone, asked after the first step of signing in. It protects your clients’ data even when someone reads your email or knows your password.'**
+  String get twoStepText;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get twoStepTurnOn;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off'**
+  String get twoStepTurnOff;
+
+  /// State and short message
+  ///
+  /// In en, this message translates to:
+  /// **'Two-step verification is on.'**
+  String get twoStepIsOn;
+
+  /// State
+  ///
+  /// In en, this message translates to:
+  /// **'On since {day}'**
+  String twoStepSince(String day);
+
+  /// Short message
+  ///
+  /// In en, this message translates to:
+  /// **'Two-step verification is off.'**
+  String get twoStepIsOff;
+
+  /// A notice
+  ///
+  /// In en, this message translates to:
+  /// **'You have not confirmed that you saved your recovery codes.'**
+  String get twoStepNotSaved;
+
+  /// State
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{No recovery codes left} =1{1 recovery code left} other{{n} recovery codes left}}'**
+  String twoStepCodesLeft(int n);
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Make new codes'**
+  String get twoStepNewCodes;
+
+  /// A notice
+  ///
+  /// In en, this message translates to:
+  /// **'Two-step verification was turned off by a reset on {day}. Turn it on again.'**
+  String twoStepWasReset(String day);
+
+  /// Title of a question
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off two-step verification?'**
+  String get twoStepOffAsk;
+
+  /// Text of the question
+  ///
+  /// In en, this message translates to:
+  /// **'Signing in will need only your email or your password. Your recovery codes stop working.'**
+  String get twoStepOffText;
+
+  /// End of the sentence "This is needed to …"
+  ///
+  /// In en, this message translates to:
+  /// **'set up two-step verification'**
+  String get toTwoStepOn;
+
+  /// End of the sentence "This is needed to …"
+  ///
+  /// In en, this message translates to:
+  /// **'turn off two-step verification'**
+  String get toTwoStepOff;
+
+  /// End of the sentence "This is needed to …"
+  ///
+  /// In en, this message translates to:
+  /// **'make new recovery codes'**
+  String get toNewCodes;
+
+  /// End of the sentence "This is needed to …"
+  ///
+  /// In en, this message translates to:
+  /// **'change your email'**
+  String get toChangeEmail;
+
+  /// In the dialog that asks who is there
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6-digit code from your authenticator app.'**
+  String get confirmApp;
+
+  /// Step 1
+  ///
+  /// In en, this message translates to:
+  /// **'Get an authenticator app'**
+  String get setAppTitle;
+
+  /// Step 1
+  ///
+  /// In en, this message translates to:
+  /// **'You need an authenticator app on your phone, such as Google Authenticator, Microsoft Authenticator or 1Password.'**
+  String get setAppText;
+
+  /// Step 2
+  ///
+  /// In en, this message translates to:
+  /// **'Add Tapish to the app'**
+  String get setAddTitle;
+
+  /// Step 2
+  ///
+  /// In en, this message translates to:
+  /// **'Scan this code with the app.'**
+  String get setAddText;
+
+  /// What a screen reader says for the QR code
+  ///
+  /// In en, this message translates to:
+  /// **'QR code. Use the key below if you cannot scan.'**
+  String get setQr;
+
+  /// Label above the key
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot scan? Enter this key by hand'**
+  String get setKey;
+
+  /// Button on a phone
+  ///
+  /// In en, this message translates to:
+  /// **'Open in my authenticator app'**
+  String get setOpenApp;
+
+  /// Label of a field
+  ///
+  /// In en, this message translates to:
+  /// **'6-digit code from the app'**
+  String get setCode;
+
+  /// Step 3
+  ///
+  /// In en, this message translates to:
+  /// **'Save your recovery codes'**
+  String get setSaveTitle;
+
+  /// Step 3
+  ///
+  /// In en, this message translates to:
+  /// **'Each code works once. Keep them somewhere safe that is not this phone. Without your phone and without these codes you will be locked out for 72 hours.'**
+  String get setSaveText;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Copy all'**
+  String get setCopyAll;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Download as a text file'**
+  String get setDownload;
+
+  /// Checkbox
+  ///
+  /// In en, this message translates to:
+  /// **'I have saved these codes'**
+  String get setSaved;
+
+  /// Button that ends the set-up
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get setDone;
+
+  /// First line of the text file
+  ///
+  /// In en, this message translates to:
+  /// **'Recovery codes for your Tapish account'**
+  String get setFile;
+
+  /// Mark on the session in use
+  ///
+  /// In en, this message translates to:
+  /// **'This device'**
+  String get visitHere;
+
+  /// Line of a session
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in on {day} · Last used {when}'**
+  String visitSeen(String day, String when);
+
+  /// Label of a button; followed by the name of the device for a screen reader
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out this device'**
+  String get visitEnd;
+
+  /// A short message
+  ///
+  /// In en, this message translates to:
+  /// **'That device is signed out.'**
+  String get visitEnded;
+
+  /// A session whose program is not known
+  ///
+  /// In en, this message translates to:
+  /// **'An unknown device'**
+  String get visitUnknown;
+
+  /// A browser or the app on a system, for example Chrome on Windows
+  ///
+  /// In en, this message translates to:
+  /// **'{program} on {system}'**
+  String visitOn(String program, String system);
+
+  /// Button and title
+  ///
+  /// In en, this message translates to:
+  /// **'Change email'**
+  String get changeEmail;
+
+  /// Under changeEmail
+  ///
+  /// In en, this message translates to:
+  /// **'We send a code to your old address and one to the new address. The email changes when both are entered. Until then you sign in with the old one.'**
+  String get changeEmailText;
+
+  /// Label of a field
+  ///
+  /// In en, this message translates to:
+  /// **'New email'**
+  String get newEmail;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Send the codes'**
+  String get sendCodes;
+
+  /// Label of a field
+  ///
+  /// In en, this message translates to:
+  /// **'Code sent to {email}'**
+  String codeFrom(String email);
+
+  /// Error of a field
+  ///
+  /// In en, this message translates to:
+  /// **'That is already your email.'**
+  String get emailSame;
+
+  /// A short message
+  ///
+  /// In en, this message translates to:
+  /// **'Your email is now {email}.'**
+  String emailChanged(String email);
+
+  /// An error
+  ///
+  /// In en, this message translates to:
+  /// **'One of the codes is not right, or it has expired. Check both, or send new ones.'**
+  String get emailCodesWrong;
+
+  /// An error
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm again that it is you.'**
+  String get confirmAgain;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Google'**
+  String get withGoogle;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Apple'**
+  String get withApple;
+
+  /// Between the buttons of other accounts and the email field
+  ///
+  /// In en, this message translates to:
+  /// **'or with your email'**
+  String get orEmail;
+
+  /// Title while a sign-in with another account finishes
+  ///
+  /// In en, this message translates to:
+  /// **'Signing you in'**
+  String get returnWait;
+
+  /// An error
+  ///
+  /// In en, this message translates to:
+  /// **'Signing in did not finish. Try again.'**
+  String get returnFailed;
+
+  /// Title
+  ///
+  /// In en, this message translates to:
+  /// **'Get back in without a code'**
+  String get noCodeTitle;
+
+  /// A short message
+  ///
+  /// In en, this message translates to:
+  /// **'The reset is cancelled.'**
+  String get resetStopped;
+
+  /// Button that opens the next step
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get goNext;
+
+  /// Error of a field
+  ///
+  /// In en, this message translates to:
+  /// **'That email is already used by another Tapish account.'**
+  String get accountEmailTaken;
 }
 
 class _StringsDelegate extends LocalizationsDelegate<Strings> {
