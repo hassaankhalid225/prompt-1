@@ -1,7 +1,15 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
+}
+
+// The key for Google Play. tool/build_android.sh writes the file; without it a release build is signed
+// with the key for tests, so it can be installed but not published.
+val storeKey = Properties().apply {
+    rootProject.file("key.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) }
 }
 
 android {
@@ -34,11 +42,20 @@ android {
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        if (storeKey.isNotEmpty()) {
+            create("release") {
+                storeFile = file(storeKey.getProperty("storeFile"))
+                storePassword = storeKey.getProperty("storePassword")
+                keyAlias = storeKey.getProperty("keyAlias")
+                keyPassword = storeKey.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // Signed with the debug key until the store key exists (Phase 8), so a
-            // release build can be installed for tests but not published.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName(if (storeKey.isEmpty()) "debug" else "release")
         }
     }
 }

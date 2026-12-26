@@ -1,0 +1,59 @@
+name: iOS
+
+# Builds the app for iPhone and iPad without signing and uses it on a simulator. By itself only while
+# the repository is public, because minutes of a Mac cost ten times as much in a private one; by hand
+# always. The signed build for the App Store is made by Codemagic (codemagic.yaml).
+on:
+  push:
+    paths: [app/ios/**, app/pubspec.lock, app/integration_test/**, .github/workflows/ios.yml, .github/actions/**]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: app
+
+jobs:
+  ios:
+    name: iOS build and run
+    if: github.event_name == 'workflow_dispatch' || !github.event.repository.private
+    runs-on: macos-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: ./.github/actions/flutter
+      - run: xcodebuild -version && flutter build ios --release --no-codesign
+      - name: What the store looks for is in the app
+        run: |
+          app=build/ios/iphoneos/Runner.app
+          plutil -lint "$app/PrivacyInfo.xcprivacy"
+          plutil -extract ITSAppUsesNonExemptEncryption raw "$app/Info.plist" | grep -x false
+          plutil -extract CFBundleIdentifier raw "$app/Info.plist" | grep -x app.tapish
+          du -sh "$app"
+      - name: Start a simulator
+        run: |
+          phone="$(xcrun simctl list devices available -j | jq -r '[.devices | to_entries[] | select(.key | test("iOS")) | .value[] | select(.name | test("^iPhone"))] | last | .udid')"
+          xcrun simctl boot "$phone"
+          xcrun simctl bootstatus "$phone" -b
+          echo "PHONE=$phone" >> "$GITHUB_ENV"
+      - name: Use the app on the simulator
+        run: flutter test integration_test -d "$PHONE"
+      - name: Picture of the app
+        run: |
+          flutter build ios --simulator --debug
+          xcrun simctl install "$PHONE" build/ios/iphonesimulator/Runner.app
+          xcrun simctl launch "$PHONE" app.tapish
+          sleep 25
+          xcrun simctl io "$PHONE" screenshot ios.png
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: always()
+        with:
+          name: ios
+          path: app/ios.png
+          if-no-files-found: ignore

@@ -1,0 +1,35 @@
+name: Android release
+
+# Builds the signed bundle for Google Play: Actions, Android release, Run workflow. Secrets:
+# PRODUCTION_ENV, ANDROID_KEYSTORE (the key file in base64) and ANDROID_KEYSTORE_PASSWORD
+# (tool/make_android_key.sh makes both).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bundle:
+    name: Signed bundle
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: ./.github/actions/flutter
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Build
+        env:
+          SERVER_ENV: ${{ secrets.PRODUCTION_ENV }}
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          BUILD_NUMBER: ${{ github.run_number }}
+        run: tool/build_android.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: tapish-${{ github.run_number }}
+          path: app/build/app/outputs/bundle/release/app-release.aab
+          if-no-files-found: error

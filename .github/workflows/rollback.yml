@@ -1,0 +1,31 @@
+name: Roll back
+
+# Goes back to the version before: Actions, Roll back, Run workflow.
+on:
+  workflow_dispatch:
+    inputs:
+      server:
+        description: Which server
+        type: choice
+        options: [production, staging]
+        default: production
+
+permissions:
+  contents: read
+
+concurrency:
+  group: online-${{ inputs.server }}
+  cancel-in-progress: false
+
+jobs:
+  rollback:
+    name: ${{ inputs.server }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - env:
+          SERVER_ENV: ${{ (inputs.server == 'production') && secrets.PRODUCTION_ENV || (inputs.server != 'production') && secrets.STAGING_ENV || '' }}
+        run: node tool/rollback.js "${{ inputs.server }}"

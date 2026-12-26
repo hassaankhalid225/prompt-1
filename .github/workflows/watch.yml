@@ -1,0 +1,28 @@
+name: Watch
+
+# Looks from outside whether production answers. When it does not, the run fails and GitHub writes an
+# email. The addresses are repository variables, not secrets: WATCH_SITE, WATCH_SERVER, WATCH_KEY and
+# WATCH_WEBSITE. Once an hour, because a private repository has a limited number of free minutes.
+on:
+  schedule:
+    - cron: "7 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  watch:
+    name: Production answers
+    if: vars.WATCH_SITE != '' || vars.WATCH_SERVER != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - env:
+          WATCH_SITE: ${{ vars.WATCH_SITE }}
+          WATCH_SERVER: ${{ vars.WATCH_SERVER }}
+          WATCH_KEY: ${{ vars.WATCH_KEY }}
+          WATCH_WEBSITE: ${{ vars.WATCH_WEBSITE }}
+          WATCH_WAIT: "90"
+        run: node tool/watch.js

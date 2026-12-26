@@ -1,0 +1,20 @@
+name: Website and tools
+
+on:
+  push:
+    paths: [site/**, tool/**, app/help/**, .env.example, supabase/config.jsonc, .github/workflows/**]
+
+permissions:
+  contents: read
+
+jobs:
+  site:
+    name: Website and tools
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: The website builds and no link in it is dead, with and without the legal drafts
+        run: node site/build.js && DRAFTS=1 node site/build.js
+      - run: node --test tool/server/env.test.js
+      - run: shellcheck tool/*.sh app/tool/*.sh supabase/tests/run.sh

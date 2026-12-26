@@ -1,0 +1,40 @@
+# The signed build for iPhone and iPad, made on a Mac in the cloud: codemagic.io, start "iOS release"
+# by hand. What has to be set there once is in SETUP_FOR_OWNER.md: the integration "tapish" with App
+# Store Connect, and the group "production" with SERVER_ENV (the settings), APP_STORE_APPLE_ID.
+workflows:
+  ios-release:
+    name: iOS release
+    working_directory: app
+    instance_type: mac_mini_m2
+    max_build_duration: 90
+    integrations:
+      app_store_connect: tapish
+    environment:
+      flutter: 3.50.4
+      groups:
+        - production
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: app.tapish
+    scripts:
+      - name: Signing
+        script: xcode-project use-profiles
+      - name: Packages
+        script: |
+          flutter pub get --enforce-lockfile
+          find . -name "Podfile" -execdir pod install \;
+      - name: Build
+        script: |
+          defines=()
+          while IFS= read -r line; do defines+=("$line"); done < <(node ../tool/defines.js)
+          [ ${#defines[@]} -ge 3 ] || { echo "SERVER_ENV is not complete."; exit 1; }
+          last="$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" || echo 0)"
+          flutter build ipa --release --build-number=$((last + 1)) \
+            --export-options-plist=/Users/builder/export_options.plist "${defines[@]}"
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true

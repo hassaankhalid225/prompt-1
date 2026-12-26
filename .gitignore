@@ -4,3 +4,4 @@ supabase/.branches/
 backups/
 .env.*
 !.env.example
+keys/
