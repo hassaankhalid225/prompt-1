@@ -9,6 +9,7 @@ import 'package:tapish/features/papers/presentation/paper_words.dart';
 import 'package:tapish/features/projects/domain/project.dart';
 import 'package:tapish/features/projects/presentation/projects_screen.dart';
 import 'package:tapish/features/search/domain/search.dart';
+import 'package:tapish/features/support/domain/articles.g.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
 
 /// Commands that are not an address.
@@ -37,6 +38,7 @@ String foundWord(Strings s, FoundKind kind) => switch (kind) {
   FoundKind.invoice => s.invoicesTab,
   FoundKind.project => s.projectsPlace,
   FoundKind.note => s.notes,
+  FoundKind.article => s.foundArticles,
   FoundKind.setting => s.settings,
 };
 
@@ -49,6 +51,7 @@ TapishIconData foundIcon(FoundKind kind) => switch (kind) {
   FoundKind.invoice => TapishIcons.receipt,
   FoundKind.project => TapishIcons.projects,
   FoundKind.note => TapishIcons.edit,
+  FoundKind.article => TapishIcons.help,
   FoundKind.setting => TapishIcons.settings,
 };
 
@@ -121,7 +124,15 @@ List<Entry> settingEntries(Strings s, Rights may) {
       page(s.billing, Routes.billing, 'billing upgrade subscription price'),
       page(s.data, Routes.data, 'export download delete account'),
     ],
-    if (may.helped) page(s.helpTitle, Routes.help, 'support contact message'),
+    page(s.helpTitle, Routes.help, 'support how questions articles guide'),
+    if (may.helped)
+      page(s.messagePerson, Routes.helpWrite, 'support contact message help'),
+    for (final article in helpArticles)
+      Entry(
+        kind: FoundKind.article,
+        title: article.title,
+        path: Routes.article(article.id),
+      ),
   ];
 }
 

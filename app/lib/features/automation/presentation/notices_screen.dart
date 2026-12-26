@@ -85,7 +85,7 @@ class NoticesScreen extends ConsumerWidget {
             ? Routes.billing
             : notice.kind == 'support'
             ? switch (notice.words.split(':').first) {
-                'answered' => Routes.help,
+                'answered' => Routes.helpWrite,
                 'asked' || 'ended' => Routes.supportAccess,
                 'exported' => Routes.auditLog,
                 _ => Routes.settings,

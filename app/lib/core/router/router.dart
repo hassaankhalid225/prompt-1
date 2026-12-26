@@ -90,6 +90,7 @@ import 'package:tapish/features/studio/presentation/studio_screen.dart';
 import 'package:tapish/features/studio/presentation/templates_screen.dart';
 import 'package:tapish/features/support/data/my_support.dart';
 import 'package:tapish/features/support/domain/support.dart';
+import 'package:tapish/features/support/presentation/articles_screen.dart';
 import 'package:tapish/features/support/presentation/audit_screen.dart';
 import 'package:tapish/features/support/presentation/contact_form.dart';
 import 'package:tapish/features/support/presentation/help_screen.dart';
@@ -154,7 +155,11 @@ abstract final class Routes {
   static String endpoint(String id) => '$api/webhooks/$id';
   static const settings = '/settings';
   static const help = '/settings/help';
-  static String helpMessage(String id) => '$help/$id';
+
+  /// A message to a person, with the earlier ones.
+  static const helpWrite = '/settings/help/write';
+  static String helpMessage(String id) => '$helpWrite/$id';
+  static String article(String id) => '$help/articles/$id';
   static const contact = '/help/contact';
   static const helpMessages = '/help/messages';
   static const supportAccess = '/settings/support-access';
@@ -388,14 +393,14 @@ String? _guard(Ref ref, Uri uri) {
   final helped = ref.read(supportServerProvider) != null;
   if (path == Routes.contact || path == Routes.helpMessages) {
     if (!helped) return Routes.home;
-    if (signedIn) return Routes.help;
+    if (signedIn) return Routes.helpWrite;
     return path == Routes.contact
         ? null
-        : Routes.withNext(Routes.signIn, Routes.help);
+        : Routes.withNext(Routes.signIn, Routes.helpWrite);
   }
   if (!helped &&
-      (path == Routes.supportAccess || path.startsWith(Routes.help))) {
-    return Routes.settings;
+      (path == Routes.supportAccess || path.startsWith(Routes.helpWrite))) {
+    return path == Routes.supportAccess ? Routes.settings : Routes.help;
   }
   if (path.startsWith(Routes.assistant) &&
       !ref.read(featureProvider(Feature.assistant))) {
@@ -909,6 +914,20 @@ final routerProvider = Provider<GoRouter>((ref) {
               _settings(Routes.team, const TeamScreen()),
               _settings(Routes.billing, const BillingScreen()),
               _settings(Routes.help, const HelpScreen()),
+              _settings(
+                Routes.article(':id'),
+                null,
+                screenOf: (state) => ArticleScreen(
+                  state.pathParameters['id']!,
+                  key: ValueKey(state.uri),
+                ),
+              ),
+              _settings(
+                Routes.helpWrite,
+                null,
+                screenOf: (state) =>
+                    HelpWriteScreen(about: state.uri.queryParameters['about']),
+              ),
               _settings(
                 Routes.helpMessage(':id'),
                 null,

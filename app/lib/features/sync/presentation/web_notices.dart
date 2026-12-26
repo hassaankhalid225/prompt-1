@@ -79,7 +79,7 @@ class WebNotices extends ConsumerWidget {
         action: TapishButton(
           label: s.suspendedHelp,
           kind: ButtonKind.secondary,
-          onPressed: () => GoRouter.of(context).go(Routes.help),
+          onPressed: () => GoRouter.of(context).go(Routes.helpWrite),
         ),
       );
     } else if (storage != null) {

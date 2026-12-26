@@ -66,7 +66,7 @@ walk(async ({ page: app, click, fill, workspace, me, site, sql, same, at, open, 
   same(sql(`select words from notices where workspace_id = '${workspace}' and kind = 'support'`).startsWith('did:Your monthly limit for AI proposal drafts is 90'), true, 'and the owner is told');
 
   // The owner writes to us, and lets us look.
-  await open('/settings/help');
+  await open('/settings/help/write');
   await fill('Your message', 'The total of my last invoice looks wrong to me');
   await click('Send message', 1500);
   await shot('help-sent');
@@ -74,6 +74,15 @@ walk(async ({ page: app, click, fill, workspace, me, site, sql, same, at, open, 
   await visit('/support?state=new');
   await page.getByRole('link', { name: number }).click();
   await page.waitForTimeout(1200);
+  await press('Suggest an answer');
+  same(await page.getByText('AI is not set up on this server.').or(page.getByText('no suggestion is written')).count(), 1, 'without a key or without the sender allowing it, nothing is written');
+  // What the AI writes lands here. This text stands in for it: no AI is asked in this walk.
+  sql(`select public.suggest_done((select id from private.tickets where workspace_id = '${workspace}'), '{"text":"Open the invoice and look at the tax of each line. The total is the lines, less the discount, plus the tax.","articles":["tax-lines"]}', '{}')`);
+  await page.reload();
+  await page.waitForTimeout(1500);
+  await staff.shot('staff-suggestion');
+  await press('Put it into my answer');
+  same((await page.getByLabel('Your answer').inputValue()).startsWith('Open the invoice'), true, 'a suggestion only fills the box');
   await page.getByLabel('Your answer').fill('Can we look at the invoice with you?');
   await press('Read again and send');
   await staff.shot('staff-answer');
@@ -86,7 +95,7 @@ walk(async ({ page: app, click, fill, workspace, me, site, sql, same, at, open, 
   await press('Ask for support access');
   await page.getByLabel('Reason').fill(`To find the wrong total (${number})`);
   await press('Ask');
-  await open(`/settings/help/${id}`);
+  await open(`/settings/help/write/${id}`);
   await shot('help-answer');
   await open('/settings/support-access');
   await shot('access-asked');

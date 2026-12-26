@@ -2,6 +2,7 @@ import type { Answer } from "./provider.ts";
 import type { Brief, Fact } from "./rules/facts.ts";
 import type { Claim, Paragraph } from "./rules/claims.ts";
 import type { Lead } from "./rules/drafting.ts";
+import type { SupportDatabase } from "./support.ts";
 import type { About, AssistantDatabase, Finished, Opened, Work } from "./assistant.ts";
 
 /** What public.ai_start answers when the task may run. */
@@ -62,7 +63,7 @@ export interface Database {
 export class NotSignedIn extends Error {}
 
 /** Starts as the person, so that the database checks who they are. Everything after that as the server. */
-export class RestDatabase implements Database, AssistantDatabase {
+export class RestDatabase implements Database, AssistantDatabase, SupportDatabase {
   constructor(
     private readonly url: string,
     private readonly keys: { publishable: string; secret: string },
@@ -137,6 +138,15 @@ export class RestDatabase implements Database, AssistantDatabase {
   }
   async saveReading(task: string, result: { groups: unknown; flags: unknown }) {
     return await this.call("ai_save_reading", { task_id: task, result });
+  }
+
+  // Suggested answers of support: supabase/migrations/20270116000026_suggested_answers.sql.
+
+  async suggestStart(ticket: string) {
+    return await this.call("suggest_start", { ticket }, true) as { topic: string; words: string } | Refused;
+  }
+  async suggestDone(ticket: string, result: object, entry: object) {
+    await this.call("suggest_done", { ticket, result, entry });
   }
 
   // The assistant: supabase/migrations/20270108000017_assistant.sql.

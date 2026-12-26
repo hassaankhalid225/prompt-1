@@ -11,6 +11,7 @@ enum FoundKind {
   project,
   note,
   setting,
+  article,
 }
 
 /// Something that can be found.

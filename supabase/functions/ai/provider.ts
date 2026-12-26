@@ -5,7 +5,7 @@ export interface AiProvider {
   converse(talk: Talk): Promise<Reply>;
 }
 
-export type Task = "read" | "draft" | "change" | "check" | "assist_draft";
+export type Task = "read" | "draft" | "change" | "check" | "assist_draft" | "support";
 
 export interface Tool {
   name: string;

@@ -54,7 +54,7 @@ void main() {
     tester,
   ) async {
     final app = await open(tester, '/help/messages');
-    expect(pathOf(app), Routes.help);
+    expect(pathOf(app), Routes.helpWrite);
     await press(tester, 'Send message');
     expect(find.text('Write at least 10 characters.'), findsOneWidget);
     await type(tester, 'Your message', 'The total of an invoice is wrong');
@@ -121,7 +121,7 @@ void main() {
     final app = await open(tester, '/today');
     expect(find.text('Reason: Unwanted emails'), findsOneWidget);
     await press(tester, 'Write to us');
-    expect(pathOf(app), Routes.help);
+    expect(pathOf(app), Routes.helpWrite);
   });
 
   testWidgets('the audit log is for the Team plan', (tester) async {

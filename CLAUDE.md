@@ -91,7 +91,9 @@ Run from `/app` (setup of a fresh machine: `tool/cloud_setup.sh`). Details: `app
 - Generated, never edited by hand: `tokens.g.dart` and `icons.g.dart`
   (`dart run tool/generate_design.dart`), `lib/l10n/gen` (`flutter gen-l10n`),
   `currencies.g.dart` and `regions.g.dart` (`npm install && npm run build` in `tool/regions`),
-  `long_strings.g.dart` (`dart run tool/generate_long_text.dart`), `zone_links.g.dart`
+  `long_strings.g.dart` (`dart run tool/generate_long_text.dart`), `articles.g.dart` with
+  `supabase/functions/ai/articles.json` (`dart run tool/generate_help.dart`, from `app/help/*.md`),
+  `zone_links.g.dart`
   (`dart run tool/generate_zone_links.dart`), `local_store.g.dart`
   (`dart run build_runner build`), launcher icons
   (`node tool/render_icons.js`). CI fails when the Dart ones are out of date.
@@ -120,6 +122,9 @@ Run from `/app` (setup of a fresh machine: `tool/cloud_setup.sh`). Details: `app
   `features/studio/domain/sample_drafter.dart` and is tested with the same cases.
 - The mail function is `supabase/functions/mail` (same Deno commands). `deno run -A
   supabase/e2e/sequence.ts` proves a sequence from start to reply on the running local Supabase.
+- The articles of the help centre are Markdown in `app/help` (`[[key]]` puts in the words of a button from
+  the ARB file). The staff's suggested answers are written from the same articles.
+- `node supabase/e2e/security.js` walks two-step verification, devices and a change of email, like journey.js.
 - Public pages without Flutter: `app/web/book.html`, `stop.html` and `app/web/public/`.
 - `packages/paper` works out amounts, draws documents and makes PDFs, for the app and the server.
   After a change: `dart test` there, then `packages/paper/tool/build_server.sh` (it writes

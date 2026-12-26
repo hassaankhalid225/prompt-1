@@ -8096,4 +8096,48 @@ class LongStrings extends StringsEn {
   String get goNext => lengthen(super.goNext);
   @override
   String get accountEmailTaken => lengthen(super.accountEmailTaken);
+  @override
+  String get helpSearch => lengthen(super.helpSearch);
+  @override
+  String get helpGroupStart => lengthen(super.helpGroupStart);
+  @override
+  String get helpGroupLeads => lengthen(super.helpGroupLeads);
+  @override
+  String get helpGroupProposals => lengthen(super.helpGroupProposals);
+  @override
+  String get helpGroupFollowups => lengthen(super.helpGroupFollowups);
+  @override
+  String get helpGroupMoney => lengthen(super.helpGroupMoney);
+  @override
+  String get helpGroupAccount => lengthen(super.helpGroupAccount);
+  @override
+  String helpNoArticle(String words) => lengthen(super.helpNoArticle(words));
+  @override
+  String get helpNoArticleText => lengthen(super.helpNoArticleText);
+  @override
+  String get helpNoArticleDemo => lengthen(super.helpNoArticleDemo);
+  @override
+  String get helpStuck => lengthen(super.helpStuck);
+  @override
+  String get messagePerson => lengthen(super.messagePerson);
+  @override
+  String articleUpdated(String day) => lengthen(super.articleUpdated(day));
+  @override
+  String get articleRelated => lengthen(super.articleRelated);
+  @override
+  String get articleHelped => lengthen(super.articleHelped);
+  @override
+  String get articleNo => lengthen(super.articleNo);
+  @override
+  String get articleGood => lengthen(super.articleGood);
+  @override
+  String get articleGone => lengthen(super.articleGone);
+  @override
+  String get backToHelp => lengthen(super.backToHelp);
+  @override
+  String helpFound(int count) => lengthen(super.helpFound(count));
+  @override
+  String get licences => lengthen(super.licences);
+  @override
+  String get foundArticles => lengthen(super.foundArticles);
 }

@@ -18507,7 +18507,7 @@ abstract class Strings {
   /// Under the settings row
   ///
   /// In en, this message translates to:
-  /// **'Write to us and read our answers'**
+  /// **'Articles, and a message to us'**
   String get helpLine;
 
   /// Choice in the form
@@ -23741,6 +23741,138 @@ abstract class Strings {
   /// In en, this message translates to:
   /// **'That email is already used by another Tapish account.'**
   String get accountEmailTaken;
+
+  /// Label of the search field over the help articles
+  ///
+  /// In en, this message translates to:
+  /// **'Search help'**
+  String get helpSearch;
+
+  /// Group of help articles
+  ///
+  /// In en, this message translates to:
+  /// **'Start here'**
+  String get helpGroupStart;
+
+  /// Group of help articles
+  ///
+  /// In en, this message translates to:
+  /// **'Leads and scoring'**
+  String get helpGroupLeads;
+
+  /// Group of help articles
+  ///
+  /// In en, this message translates to:
+  /// **'Proposals and contracts'**
+  String get helpGroupProposals;
+
+  /// Group of help articles
+  ///
+  /// In en, this message translates to:
+  /// **'Follow-ups and email'**
+  String get helpGroupFollowups;
+
+  /// Group of help articles
+  ///
+  /// In en, this message translates to:
+  /// **'Getting paid'**
+  String get helpGroupMoney;
+
+  /// Group of help articles
+  ///
+  /// In en, this message translates to:
+  /// **'Your account and data'**
+  String get helpGroupAccount;
+
+  /// When the search in help finds nothing
+  ///
+  /// In en, this message translates to:
+  /// **'No article matches “{words}”.'**
+  String helpNoArticle(String words);
+
+  /// Below: no article matches
+  ///
+  /// In en, this message translates to:
+  /// **'Try other words, or message a person.'**
+  String get helpNoArticleText;
+
+  /// Below: no article matches, where nobody can be written to
+  ///
+  /// In en, this message translates to:
+  /// **'Try other words.'**
+  String get helpNoArticleDemo;
+
+  /// Heading above the button to write to a person
+  ///
+  /// In en, this message translates to:
+  /// **'Still stuck?'**
+  String get helpStuck;
+
+  /// Button and title: write to support
+  ///
+  /// In en, this message translates to:
+  /// **'Message a person'**
+  String get messagePerson;
+
+  /// Under the title of a help article
+  ///
+  /// In en, this message translates to:
+  /// **'Updated {day}'**
+  String articleUpdated(String day);
+
+  /// Heading
+  ///
+  /// In en, this message translates to:
+  /// **'Related articles'**
+  String get articleRelated;
+
+  /// At the end of a help article
+  ///
+  /// In en, this message translates to:
+  /// **'Did this answer your question?'**
+  String get articleHelped;
+
+  /// Answer to: did this answer your question
+  ///
+  /// In en, this message translates to:
+  /// **'No, message a person'**
+  String get articleNo;
+
+  /// After yes to: did this answer your question
+  ///
+  /// In en, this message translates to:
+  /// **'Good to hear.'**
+  String get articleGood;
+
+  /// When a link names an article that does not exist
+  ///
+  /// In en, this message translates to:
+  /// **'We could not find this article.'**
+  String get articleGone;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Back to help'**
+  String get backToHelp;
+
+  /// How many articles the search found, for a screen reader and above the list
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 article} other{{count} articles}}'**
+  String helpFound(int count);
+
+  /// Row that opens the list of open-source licences
+  ///
+  /// In en, this message translates to:
+  /// **'Licences'**
+  String get licences;
+
+  /// Heading of a group of search results
+  ///
+  /// In en, this message translates to:
+  /// **'Help articles'**
+  String get foundArticles;
 }
 
 class _StringsDelegate extends LocalizationsDelegate<Strings> {

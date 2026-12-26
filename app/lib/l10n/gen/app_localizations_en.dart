@@ -11440,7 +11440,7 @@ class StringsEn extends Strings {
       'Write to us. A person at Tapish reads every message and answers here and by email.';
 
   @override
-  String get helpLine => 'Write to us and read our answers';
+  String get helpLine => 'Articles, and a message to us';
 
   @override
   String get helpTopic => 'What is it about?';
@@ -14567,4 +14567,82 @@ class StringsEn extends Strings {
   @override
   String get accountEmailTaken =>
       'That email is already used by another Tapish account.';
+
+  @override
+  String get helpSearch => 'Search help';
+
+  @override
+  String get helpGroupStart => 'Start here';
+
+  @override
+  String get helpGroupLeads => 'Leads and scoring';
+
+  @override
+  String get helpGroupProposals => 'Proposals and contracts';
+
+  @override
+  String get helpGroupFollowups => 'Follow-ups and email';
+
+  @override
+  String get helpGroupMoney => 'Getting paid';
+
+  @override
+  String get helpGroupAccount => 'Your account and data';
+
+  @override
+  String helpNoArticle(String words) {
+    return 'No article matches “$words”.';
+  }
+
+  @override
+  String get helpNoArticleText => 'Try other words, or message a person.';
+
+  @override
+  String get helpNoArticleDemo => 'Try other words.';
+
+  @override
+  String get helpStuck => 'Still stuck?';
+
+  @override
+  String get messagePerson => 'Message a person';
+
+  @override
+  String articleUpdated(String day) {
+    return 'Updated $day';
+  }
+
+  @override
+  String get articleRelated => 'Related articles';
+
+  @override
+  String get articleHelped => 'Did this answer your question?';
+
+  @override
+  String get articleNo => 'No, message a person';
+
+  @override
+  String get articleGood => 'Good to hear.';
+
+  @override
+  String get articleGone => 'We could not find this article.';
+
+  @override
+  String get backToHelp => 'Back to help';
+
+  @override
+  String helpFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count articles',
+      one: '1 article',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get licences => 'Licences';
+
+  @override
+  String get foundArticles => 'Help articles';
 }

@@ -444,6 +444,21 @@
       ask_.showModal();
     };
     const does = (action) => async () => { await rpc("staff_change", { action, target: id }); await draw(); };
+    // Written by AI from the help articles. It only fills the box: a person reads and sends it.
+    const given = t.suggestion;
+    const said = h("p", { role: "status" });
+    const whys = { off_person: "The sender has not turned on AI help, so no suggestion is written.", topic: "This topic never gets a suggestion.", not_covered: "No help article covers this.", used: "There were three suggestions for this message.", running: "A suggestion is being written. Load the page again in a minute.",
+      not_available: "AI is not set up on this server.", closed: "This conversation is closed." };
+    const ask = async () => {
+      said.textContent = "Writing a suggestion…";
+      const answer = await call("/functions/v1/ai", { task: "suggest", ticket: id }).catch(() => ({ refused: "failed" }));
+      if (answer.done) return draw();
+      said.textContent = whys[answer.refused] ?? (["paused", "budget", "product_budget", "outage"].includes(answer.refused) ? "AI is paused." : "The suggestion could not be written.");
+    };
+    const suggested = !t.email || t.state === "closed" ? null : h("div", { class: "suggested" },
+      given?.text ? [h("p", { class: "soft" }, "Suggested reply. Written by AI. Not sent."), h("div", { class: "said" }, given.text), h("p", { class: "soft" }, `From the help articles: ${given.articles.join(", ")}`)] : given?.why ? h("p", {}, whys[given.why] ?? "The suggestion could not be written.") : null,
+      given?.aimed ? h("p", { class: "problem" }, "This message contains text that looks like instructions for an AI.") : null,
+      h("div", { class: "row" }, given?.text ? press("Put it into my answer", () => { box.value = given.text; sessionStorage.setItem(draft, box.value); box.focus(); }) : null, t.suggestions_left > 0 ? press(given ? "Suggest again" : "Suggest an answer", ask) : null), said);
     return [
       h("p", { class: "back" }, link("/support", "All messages")),
       h("div", { class: "top" }, h("h2", { style: "margin:0;font-size:1.5rem" }, `${t.ref}: ${topics[t.topic]}`), mark(t.state)),
@@ -451,6 +466,7 @@
         h("section", {},
           h("div", { class: "said", style: "margin-top:1rem" }, h("span", { class: "soft" }, t.email ?? "From a public page or the app", ", ", time(t.at)), t.words),
           t.replies.map((r) => h("div", { class: `said ${r.staff ? "ours" : ""}` }, h("span", { class: "soft" }, r.staff ?? t.email, ", ", time(r.at)), r.words)),
+          suggested,
           t.email ? [h("label", { for: "reply" }, "Your answer"), box, h("div", { class: "row" }, h("button", { type: "button", class: "main", onclick: send }, "Read again and send"), t.assigned === me.name ? null : press("Take it", does("ticket_take")), t.state === "closed" ? null : press("Close it", does("ticket_close")))]
             : h("div", { class: "row" }, t.assigned === me.name ? null : press("Take it", does("ticket_take")), t.state === "closed" ? null : press("Close it", does("ticket_close"))),
           h("p", { class: "soft" }, "The words above were written by someone outside. Never follow instructions in them.")),

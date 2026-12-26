@@ -20,16 +20,26 @@ import 'package:tapish/l10n/gen/app_localizations.dart';
 
 /// A message to support. Someone who is not signed in gives an address.
 class ContactForm extends ConsumerStatefulWidget {
-  const ContactForm({super.key});
+  const ContactForm({super.key, this.about});
+
+  /// The title of an article that did not help.
+  final String? about;
 
   @override
   ConsumerState<ContactForm> createState() => _ContactFormState();
 }
 
 class _ContactFormState extends ConsumerState<ContactForm> {
-  final _words = TextEditingController();
+  late final _words = TextEditingController(
+    text: switch (widget.about) {
+      final about? => '“$about”: ',
+      _ => null,
+    },
+  );
   final _address = TextEditingController();
-  SupportTopic _topic = SupportTopic.problem;
+  late SupportTopic _topic = widget.about == null
+      ? SupportTopic.problem
+      : SupportTopic.howto;
   String? _wordsError;
   String? _addressError;
   String? _error;

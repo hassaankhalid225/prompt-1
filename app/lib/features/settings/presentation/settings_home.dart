@@ -315,8 +315,7 @@ class SettingsHome extends ConsumerWidget {
                       ? s.accessLine
                       : s.accessUntil(f.day(supportUntil.toLocal())),
                 ),
-              if (helped)
-                row(s.helpTitle, TapishIcons.help, Routes.help, s.helpLine),
+              row(s.helpTitle, TapishIcons.help, Routes.help, s.helpLine),
               if (!demo)
                 row(s.data, TapishIcons.download, Routes.data, s.dataLine),
               if (!demo)

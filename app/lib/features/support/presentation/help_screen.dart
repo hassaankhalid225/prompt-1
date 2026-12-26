@@ -17,8 +17,11 @@ import 'package:tapish/features/support/presentation/support_words.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
 
 /// Help from a person: a new message and the earlier ones.
-class HelpScreen extends ConsumerWidget {
-  const HelpScreen({super.key});
+class HelpWriteScreen extends ConsumerWidget {
+  const HelpWriteScreen({super.key, this.about});
+
+  /// The article that did not help.
+  final String? about;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -28,10 +31,12 @@ class HelpScreen extends ConsumerWidget {
     final found = ref.watch(ticketsProvider);
     final all = found.value;
     return SettingsPage(
-      title: s.helpTitle,
+      title: s.messagePerson,
       text: s.helpText,
+      backTo: Routes.help,
+      backLabel: s.helpTitle,
       children: [
-        const ContactForm(),
+        ContactForm(about: about),
         if (all == null || all.isNotEmpty)
           SettingsSection(
             title: s.helpMine,
@@ -145,8 +150,8 @@ class _HelpMessageScreenState extends ConsumerState<HelpMessageScreen> {
     return SettingsPage(
       title: ticket?.ref ?? s.helpTitle,
       text: ticket == null ? null : topicWord(s, ticket.topic),
-      backTo: Routes.help,
-      backLabel: s.helpTitle,
+      backTo: Routes.helpWrite,
+      backLabel: s.messagePerson,
       children: [
         if (ticket == null)
           if (found.isLoading)

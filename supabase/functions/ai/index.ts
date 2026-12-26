@@ -4,6 +4,7 @@ import { ClaudeProvider } from "./claude.ts";
 import { NotSignedIn, RestDatabase } from "./database.ts";
 import { instructionsVersion } from "./rules/drafting.ts";
 import type { Brief } from "./rules/facts.ts";
+import { suggest } from "./support.ts";
 import { AiService, type Change, type Event } from "./service.ts";
 
 declare const EdgeRuntime: { waitUntil(work: Promise<unknown>): void } | undefined;
@@ -123,6 +124,16 @@ Deno.serve(async (request) => {
     return stream((send) =>
       assistant.ask({ workspace, chat, message, words, about: aboutOf(body.about) }, send)
     );
+  }
+  if (body.task === "suggest") {
+    if (!isId(body.ticket)) return json({ error: "ticket" }, 400);
+    try {
+      return json(await suggest(database, provider, body.ticket));
+    } catch (error) {
+      if (error instanceof NotSignedIn) return json({ error: "not_signed_in" }, 401);
+      await note(error, "ai", tell);
+      return json({ error: "server" }, 500);
+    }
   }
   if (!isId(body.lead)) return json({ error: "lead" }, 400);
   const lead = body.lead;

@@ -189,6 +189,8 @@ void main() {
     '/settings/capture/feeds', '/settings/capture/feeds/demo-search',
     '/settings/capture/feeds/new',
     '/settings/api',
+    '/settings/help',
+    '/settings/help/articles/how-to-use-the-api',
     '/settings/notifications',
     '/settings/calendar', '/search?q=app', '/search',
     '/settings/api/webhooks/demo-endpoint', '/settings/api/webhooks/new',

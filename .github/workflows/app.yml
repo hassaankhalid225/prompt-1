@@ -49,6 +49,8 @@ jobs:
           dart run tool/generate_design.dart
           flutter gen-l10n
           dart run tool/generate_long_text.dart
+          dart run tool/generate_help.dart
+          git diff --exit-code ../supabase/functions/ai/articles.json
           dart run tool/generate_zone_links.dart
           dart run build_runner build
           git diff --exit-code

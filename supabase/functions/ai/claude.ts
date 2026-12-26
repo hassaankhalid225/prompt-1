@@ -31,13 +31,14 @@ export interface ClaudeSettings {
   effort: { strong: "low" | "medium" | "high"; small: "low" | "medium" | "high" };
 }
 
-const strongTasks: Task[] = ["draft", "change", "assist_draft"];
+const strongTasks: Task[] = ["draft", "change", "assist_draft", "support"];
 const mostTokens: Record<Task, number> = {
   read: 8000,
   draft: 12000,
   change: 12000,
   check: 8000,
   assist_draft: 8000,
+  support: 8000,
 };
 const mostForStep = 8000;
 

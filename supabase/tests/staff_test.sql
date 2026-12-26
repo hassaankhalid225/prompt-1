@@ -153,6 +153,26 @@ select test.staff(:omar);
 select test.is((public.staff_read('tickets', '{"state":"new"}') ->> 'count')::integer, 2, 'staff see it');
 select set_config('test.ticket', public.staff_read('tickets', '{"topic":"problem"}') #>> '{rows,0,id}', false) \g /dev/null
 select test.is(public.staff_read('ticket', jsonb_build_object('id', current_setting('test.ticket'))) -> 'about', '{"version": "1.0.0"}'::jsonb, 'only the known details are kept');
+-- A suggested answer.
+select test.is(public.suggest_start(current_setting('test.ticket')::uuid) ->> 'refused', 'off_person', 'no suggestion for who has not turned on AI help');
+reset role;
+update public.accounts set ai_help = true where id = :ana;
+update public.workspaces set ai_help = true where id = :a;
+set role authenticated;
+select test.staff(:omar);
+select test.is(public.suggest_start(current_setting('test.ticket')::uuid), '{"topic": "problem", "words": "My invoice shows the wrong total."}'::jsonb, 'the AI sees the topic and the words only');
+select test.is(public.suggest_start(current_setting('test.ticket')::uuid) ->> 'refused', 'running', 'one at a time');
+select test.refused(format($$select public.suggest_done(%L, '{"text":"x"}', '{}')$$, current_setting('test.ticket')), array['42501'], 'staff cannot write a suggestion themselves');
+reset role;
+select public.suggest_done(current_setting('test.ticket')::uuid, '{"text":"Look at the lines.","articles":["tax-lines"]}', '{"model":"m","cost_micros":700,"outcome":"ok"}') \g /dev/null
+select test.is((select micros from private.ai_spend where workspace_id is null and month = private.this_month()) >= 700 and not exists (select 1 from private.ai_spend where workspace_id = :a and micros = 700), true, 'its cost is ours, not theirs');
+set role authenticated;
+select test.staff(:omar);
+select test.is(public.staff_read('ticket', jsonb_build_object('id', current_setting('test.ticket'))) #>> '{suggestion,text}', 'Look at the lines.', 'staff read the suggestion');
+select test.sign_in(:ana);
+select test.is(public.my_tickets()::text like '%Look at the lines%', false, 'the person does not');
+select test.refused(format('select public.suggest_start(%L)', current_setting('test.ticket')), array['42501'], 'and cannot ask for one');
+select test.staff(:omar);
 select test.refused(format($$select public.staff_change('ticket_reply', %L, '{"words":"Hello Ana","seen":3}')$$, current_setting('test.ticket')), array['23514'], 'a reply to a changed conversation is stopped');
 select public.staff_change('ticket_reply', current_setting('test.ticket'), '{"words":"Hello Ana, please load the page again.","seen":0}') \g /dev/null
 select test.is(test.letters('Re: your message to Tapish (T-1001)'), 1::bigint, 'the reply goes by email');
@@ -285,7 +305,7 @@ select test.refused($$update private.staff_log set reason = 'nothing happened'$$
 select test.refused($$delete from private.staff_log$$, array['42501'], 'or deletes from it');
 
 -- Alerts ----------------------------------------------------------------------------------------------------------------------
-insert into private.ai_spend (month, workspace_id, micros) values (private.this_month(), null, 250000000) \g /dev/null
+delete from private.ai_spend where workspace_id is null; insert into private.ai_spend (month, workspace_id, micros) values (private.this_month(), null, 250000000) \g /dev/null
 select private.run_staff() \g /dev/null
 select private.run_staff() \g /dev/null
 select test.is((select count(*) from private.letters where subject = 'Urgent: AI has used 83% of the monthly budget of $300.'), 1::bigint, 'an alert goes out once a day');
