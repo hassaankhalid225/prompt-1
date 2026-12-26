@@ -212,6 +212,59 @@ class TaskTile extends ConsumerWidget {
     final person = ref.watch(teammatesProvider).isEmpty
         ? null
         : assignedName(s, ref.watch(teamProvider).value, task.assignedTo);
+    final open = !showRecord || record == null
+        ? null
+        : () => context.go(
+            lead != null ? Routes.myLead(lead.id) : Routes.client(client!.id),
+          );
+    final words = Padding(
+      padding: const EdgeInsets.symmetric(vertical: TapishSpace.s3),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: TapishSpace.s1,
+        children: [
+          Text(
+            task.title,
+            style: TapishType.body.copyWith(color: task.open ? c.ink : c.ink3),
+          ),
+          if (showRecord && record != null)
+            Text(
+              record,
+              style: TapishType.bodySm.copyWith(
+                color: c.ink2,
+                decoration: open == null ? null : TextDecoration.underline,
+                decorationColor: c.ruleStrong,
+              ),
+            ),
+          Wrap(
+            spacing: TapishSpace.s2,
+            runSpacing: TapishSpace.s1,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              if (!task.open)
+                Text(
+                  task.cancelled
+                      ? (task.fields['cancelled'] == 'booking'
+                            ? s.taskMeetingOff
+                            : s.taskCancelled)
+                      : s.doneAgo(f.age(s, now.difference(task.doneAt!))),
+                  style: TapishType.bodySm.copyWith(color: c.ink3),
+                )
+              else if (due != null)
+                TabularText(
+                  due,
+                  style: TapishType.bodySm.copyWith(color: c.ink2),
+                ),
+              if (overdue) OverdueFlag(overdueWords(s, task, now)),
+              if (task.open && task.marked) _Mark(TapishIcons.flag, s.nextStep),
+              if (task.repeat != null) _Mark(TapishIcons.sync, s.repeats),
+              if (person != null) _Mark(TapishIcons.user, person),
+              if (task.waiting) const WaitingTag(),
+            ],
+          ),
+        ],
+      ),
+    );
     return Container(
       decoration: BoxDecoration(
         border: Border(bottom: BorderSide(color: c.rule)),
@@ -251,60 +304,16 @@ class TaskTile extends ConsumerWidget {
             ),
           ),
           Expanded(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: TapishSpace.s3),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: TapishSpace.s1,
-                children: [
-                  Text(
-                    task.title,
-                    style: TapishType.body.copyWith(
-                      color: task.open ? c.ink : c.ink3,
-                    ),
+            // The whole text opens the record: the line with its name alone
+            // would be too small to press.
+            child: open == null
+                ? words
+                : Pressable(
+                    onPressed: open,
+                    minTarget: false,
+                    radius: TapishRadius.sm,
+                    builder: (context, state) => words,
                   ),
-                  if (showRecord && record != null)
-                    InkLine(
-                      text: record,
-                      onPressed: () => context.go(
-                        lead != null
-                            ? Routes.myLead(lead.id)
-                            : Routes.client(client!.id),
-                      ),
-                    ),
-                  Wrap(
-                    spacing: TapishSpace.s2,
-                    runSpacing: TapishSpace.s1,
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    children: [
-                      if (!task.open)
-                        Text(
-                          task.cancelled
-                              ? (task.fields['cancelled'] == 'booking'
-                                    ? s.taskMeetingOff
-                                    : s.taskCancelled)
-                              : s.doneAgo(
-                                  f.age(s, now.difference(task.doneAt!)),
-                                ),
-                          style: TapishType.bodySm.copyWith(color: c.ink3),
-                        )
-                      else if (due != null)
-                        TabularText(
-                          due,
-                          style: TapishType.bodySm.copyWith(color: c.ink2),
-                        ),
-                      if (overdue) OverdueFlag(overdueWords(s, task, now)),
-                      if (task.open && task.marked)
-                        _Mark(TapishIcons.flag, s.nextStep),
-                      if (task.repeat != null)
-                        _Mark(TapishIcons.sync, s.repeats),
-                      if (person != null) _Mark(TapishIcons.user, person),
-                      if (task.waiting) const WaitingTag(),
-                    ],
-                  ),
-                ],
-              ),
-            ),
           ),
           TapishIconButton(
             icon: TapishIcons.more,
@@ -312,32 +321,6 @@ class TaskTile extends ConsumerWidget {
             onPressed: () => _menu(context, ref, lead),
           ),
         ],
-      ),
-    );
-  }
-}
-
-/// A quiet link in a line of text.
-class InkLine extends StatelessWidget {
-  const InkLine({required this.text, required this.onPressed, super.key});
-
-  final String text;
-  final VoidCallback onPressed;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.colors;
-    return Pressable(
-      onPressed: onPressed,
-      minTarget: false,
-      radius: TapishRadius.xs,
-      builder: (context, state) => Text(
-        text,
-        style: TapishType.bodySm.copyWith(
-          color: c.ink2,
-          decoration: TextDecoration.underline,
-          decorationColor: state.hover ? c.ink2 : c.ruleStrong,
-        ),
       ),
     );
   }

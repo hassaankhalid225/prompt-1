@@ -17,6 +17,7 @@ import 'package:tapish/features/today/presentation/today_screen.dart';
 import 'package:tapish/l10n/gen/app_localizations_en.dart';
 
 import '../helpers.dart';
+import 'screens_test.dart' show paths;
 
 void main() {
   testWidgets('into the demo, to a lead and back, and out again', (
@@ -177,29 +178,7 @@ void main() {
     expect(pathOf(app), startsWith('/leads/lead-'));
   });
 
-  for (final path in [
-    '/today', '/today/tasks', '/leads', '/leads/lead-8', '/leads/lead-2', //
-    '/leads/lead-9', '/pipeline', '/pipeline/forecast', '/clients',
-    '/clients/client-1', '/clients/new', '/clients/client-1/edit',
-    '/settings/pipeline', '/nope', '/analytics', '/settings/capture', //
-    '/settings/capture/forms', '/settings/capture/forms/demo-form',
-    '/settings/capture/webhook', '/settings/capture/email', '/leads/held',
-    '/settings/capture/assignment', '/leads/import',
-    '/leads/suggestions', '/leads/suggestions/demo-1', //
-    '/settings/capture/feeds', '/settings/capture/feeds/demo-search',
-    '/settings/capture/feeds/new',
-    '/settings/api',
-    '/settings/help',
-    '/settings/help/articles/how-to-use-the-api',
-    '/settings/notifications',
-    '/settings/calendar', '/search?q=app', '/search',
-    '/settings/api/webhooks/demo-endpoint', '/settings/api/webhooks/new',
-    '/analytics/leads', '/analytics/proposals', '/analytics/money',
-    '/analytics/forecast', '/analytics/time', '/analytics/done',
-    '/analytics/week', '/analytics/costs', '/assistant',
-    '/assistant?about=lead&id=lead-1', '/assistant/history',
-    '/settings/audit-log',
-  ]) {
+  for (final path in paths) {
     testWidgets('$path fits every width and text size', (tester) async {
       for (final width in [320.0, 600.0, 840.0, 1200.0, 1600.0]) {
         for (final scale in [1.0, 2.0]) {

@@ -395,18 +395,20 @@ class ReportTableView extends StatelessWidget {
       );
       return open == null
           ? Container(
-              constraints: BoxConstraints(minHeight: card ? 32 : 0),
+              constraints: BoxConstraints(
+                minHeight: card ? TapishSize.touch : 0,
+              ),
               alignment: card ? AlignmentDirectional.centerEnd : null,
               child: Semantics(label: '$column, ', child: text),
             )
           : Pressable(
               label: '$column, ${cell.text}',
               excludeChild: true,
-              // The rows of a card stand close; each is still 32 high.
-              minTarget: !card,
               onPressed: open,
               builder: (context, state) => Container(
-                constraints: const BoxConstraints(minHeight: 32),
+                constraints: BoxConstraints(
+                  minHeight: card ? TapishSize.touch : 32,
+                ),
                 alignment: end
                     ? AlignmentDirectional.centerEnd
                     : AlignmentDirectional.centerStart,

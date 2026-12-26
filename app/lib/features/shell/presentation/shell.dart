@@ -23,6 +23,7 @@ import 'package:tapish/features/search/data/recent.dart';
 import 'package:tapish/features/search/presentation/keys_dialog.dart';
 import 'package:tapish/features/search/presentation/search_view.dart';
 import 'package:tapish/features/settings/presentation/keep_account.dart';
+import 'package:tapish/features/shell/presentation/focus_in_view.dart';
 import 'package:tapish/features/support/data/my_support.dart';
 import 'package:tapish/features/support/domain/support.dart';
 import 'package:tapish/features/sync/presentation/device.dart';
@@ -503,6 +504,7 @@ class _Dock extends StatelessWidget {
       top: false,
       minimum: const EdgeInsets.only(bottom: TapishSpace.s4),
       child: Padding(
+        key: dockKey,
         padding: const EdgeInsets.symmetric(
           horizontal: TapishLayout.navBarInset,
         ),

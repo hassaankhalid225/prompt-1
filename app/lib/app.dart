@@ -6,6 +6,7 @@ import 'package:tapish/core/platform/shared_text.dart';
 import 'package:tapish/core/router/router.dart';
 import 'package:tapish/features/alerts/data/my_alerts.dart';
 import 'package:tapish/features/demo/data/demo_providers.dart';
+import 'package:tapish/features/shell/presentation/focus_in_view.dart';
 import 'package:tapish/features/workspace/presentation/workspace_controller.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
 
@@ -37,8 +38,12 @@ class TapishApp extends ConsumerWidget {
       theme: TapishTheme.paper,
       darkTheme: TapishTheme.coal,
       themeMode: ref.watch(demoSettingsProvider.select((s) => s.theme)),
-      builder: (context, child) =>
-          FormatsScope(formats: ref.watch(myFormatsProvider), child: child!),
+      builder: (context, child) => FocusInView(
+        child: FormatsScope(
+          formats: ref.watch(myFormatsProvider),
+          child: child!,
+        ),
+      ),
       routerConfig: ref.watch(routerProvider),
       localizationsDelegates: Strings.localizationsDelegates,
       supportedLocales: Strings.supportedLocales,
