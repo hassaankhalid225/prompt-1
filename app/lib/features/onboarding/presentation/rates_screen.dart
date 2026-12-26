@@ -31,8 +31,17 @@ class _RatesScreenState extends ConsumerState<RatesScreen> {
   final _projects = GlobalKey<SavingFieldState>();
   bool _notConverted = false;
 
-  MyWorkspaceNotifier get _change => ref.read(myWorkspaceProvider.notifier);
-  String get _currency => ref.read(myWorkspaceProvider).requireValue.currency;
+  // The fields can still store when the page is gone, and `ref` cannot.
+  late final ProviderContainer _app;
+
+  @override
+  void initState() {
+    super.initState();
+    _app = ProviderScope.containerOf(context, listen: false);
+  }
+
+  MyWorkspaceNotifier get _change => _app.read(myWorkspaceProvider.notifier);
+  String get _currency => _app.read(myWorkspaceProvider).requireValue.currency;
 
   Future<void> _setCurrency(MyWorkspace workspace, String currency) async {
     if (currency == workspace.currency) return;
@@ -57,16 +66,17 @@ class _RatesScreenState extends ConsumerState<RatesScreen> {
     required bool enabled,
     required Future<void> Function(Money? amount) save,
   }) {
+    final s = Strings.of(context);
     final f = Formats.of(context);
     return SavingField(
       key: key,
       label: label,
-      help: Strings.of(context).forExample(f.integer(example)),
+      help: s.forExample(f.integer(example)),
       initial: stored == null ? '' : f.editable(stored),
       enabled: enabled,
       longest: 20,
       keyboard: const TextInputType.numberWithOptions(decimal: true),
-      check: (text) => amountError(context, text, _currency),
+      check: (text) => amountError(s, f, text, _currency),
       save: (text) => save(text.isEmpty ? null : f.parseMoney(text, _currency)),
     );
   }

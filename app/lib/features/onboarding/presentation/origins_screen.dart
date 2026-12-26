@@ -63,7 +63,16 @@ class _OriginsScreenState extends ConsumerState<OriginsScreen> {
   static String? _named(MyWorkspace workspace) =>
       workspace.origins.where((held) => !_keys.contains(held)).firstOrNull;
 
-  Future<void> _store(Set<String> origins) => ref
+  // The fields can still store when the page is gone, and `ref` cannot.
+  late final ProviderContainer _app;
+
+  @override
+  void initState() {
+    super.initState();
+    _app = ProviderScope.containerOf(context, listen: false);
+  }
+
+  Future<void> _store(Set<String> origins) => _app
       .read(myWorkspaceProvider.notifier)
       .setWorkspace({'lead_origins': origins.toList()});
 
@@ -114,7 +123,11 @@ class _OriginsScreenState extends ConsumerState<OriginsScreen> {
               enabled: enabled,
               longest: 40,
               save: (text) {
-                final now = ref.read(myWorkspaceProvider).requireValue;
+                final now = _app.read(myWorkspaceProvider).requireValue;
+                // "Other" was taken away, and its name with it.
+                if (!now.origins.contains(LeadOrigin.other.key)) {
+                  return Future.value();
+                }
                 return _store({
                   ...now.origins.where(_keys.contains),
                   if (text.isNotEmpty) text,

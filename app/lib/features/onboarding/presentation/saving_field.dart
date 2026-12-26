@@ -37,10 +37,12 @@ class SavingField extends StatefulWidget {
   /// The stored value, as it is shown.
   final String initial;
 
-  /// Stores the trimmed text. Empty takes the value away.
+  /// Stores the trimmed text. Empty takes the value away. Can be called after
+  /// the page is gone, so it must not use its `ref` or context.
   final Future<void> Function(String text) save;
 
   /// The message for text that is not allowed. Not asked about empty text.
+  /// Like [save], it must not use a `ref` or context.
   final String? Function(String text)? check;
   final String? help;
   final int longest;
@@ -75,6 +77,15 @@ class SavingFieldState extends State<SavingField> implements Saves {
 
   @override
   void dispose() {
+    // A page can close before the field hears that it lost the focus. What was
+    // typed is stored then too, unless it is not allowed.
+    final text = _text.text.trim();
+    final save = widget.save;
+    if (text != _stored && (text.isEmpty || widget.check?.call(text) == null)) {
+      unawaited(
+        Future.microtask(() => save(text)).onError<SyncFailure>((_, _) {}),
+      );
+    }
     if (widget.controller == null) _text.dispose();
     _focus.dispose();
     super.dispose();

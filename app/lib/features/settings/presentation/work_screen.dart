@@ -100,6 +100,7 @@ class WorkScreen extends ConsumerWidget {
       );
     }
 
+    final change = ref.read(myWorkspaceProvider.notifier);
     final years = workspace.fact(FactKind.experience)?.fields['years'];
     return SettingsPage(
       title: s.workProof,
@@ -117,12 +118,10 @@ class WorkScreen extends ConsumerWidget {
                 ? s.yearsWrong
                 : null;
           },
-          save: (text) => ref
-              .read(myWorkspaceProvider.notifier)
-              .setFact(
-                FactKind.experience,
-                text.isEmpty ? null : {'years': int.parse(text)},
-              ),
+          save: (text) => change.setFact(
+            FactKind.experience,
+            text.isEmpty ? null : {'years': int.parse(text)},
+          ),
         ),
         SettingsSection(
           title: s.pastResults,

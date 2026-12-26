@@ -143,7 +143,12 @@ class _RulesFormState extends ConsumerState<_RulesForm> {
   String? _targetError(TextEditingController text, int? minimum) {
     final typed = text.text.trim();
     if (typed.isEmpty) return null;
-    final wrong = amountError(context, typed, _rules.currency);
+    final wrong = amountError(
+      Strings.of(context),
+      Formats.of(context),
+      typed,
+      _rules.currency,
+    );
     if (wrong != null) return wrong;
     final target = Formats.of(context).parseMoney(typed, _rules.currency);
     return minimum != null && target.minor <= minimum

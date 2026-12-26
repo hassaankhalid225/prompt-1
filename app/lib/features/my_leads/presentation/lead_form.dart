@@ -197,10 +197,26 @@ class _LeadFormState extends ConsumerState<LeadForm> {
     final errors = {
       if (_of(_Field.title).isEmpty) _Field.title: s.leadTitleEmpty,
       if (budget.isNotEmpty)
-        _Field.budget: ?amountError(context, budget, _currency),
-      if (upTo.isNotEmpty) _Field.upTo: ?amountError(context, upTo, _currency),
+        _Field.budget: ?amountError(
+          Strings.of(context),
+          Formats.of(context),
+          budget,
+          _currency,
+        ),
+      if (upTo.isNotEmpty)
+        _Field.upTo: ?amountError(
+          Strings.of(context),
+          Formats.of(context),
+          upTo,
+          _currency,
+        ),
       if (spent.isNotEmpty)
-        _Field.spent: ?amountError(context, spent, _currency),
+        _Field.spent: ?amountError(
+          Strings.of(context),
+          Formats.of(context),
+          spent,
+          _currency,
+        ),
       for (final field in [_Field.hires, _Field.applicants])
         if (wrongNumber(field)) field: s.wholeNumber,
       if (_of(_Field.rating).isNotEmpty && _rating() == null)

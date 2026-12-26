@@ -5,9 +5,7 @@ import 'package:tapish/core/format/formats.dart';
 import 'package:tapish/l10n/gen/app_localizations.dart';
 
 /// What is wrong with a typed amount, or null.
-String? amountError(BuildContext context, String text, String currency) {
-  final s = Strings.of(context);
-  final f = Formats.of(context);
+String? amountError(Strings s, Formats f, String text, String currency) {
   try {
     f.parseMoney(text, currency);
     return null;
