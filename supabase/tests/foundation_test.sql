@@ -7,8 +7,9 @@ select test.is((select count(*) from pg_class c where relnamespace = 'public'::r
   and relkind in ('r', 'p') and not relrowsecurity), 0::bigint, 'every table has row-level security');
 select test.is((select count(*) from pg_class c where relnamespace = 'public'::regnamespace and relkind in ('r', 'v', 'p')
   and has_any_column_privilege('anon', c.oid, 'select, insert, update')), 0::bigint, 'signed out reads and writes nothing');
-select test.is((select count(*) from pg_proc p where pronamespace in ('public'::regnamespace, 'private'::regnamespace)
-  and has_function_privilege('anon', p.oid, 'execute')), 0::bigint, 'signed out calls nothing');
+-- A visitor of a booking page has no account. These four are all they may call.
+select test.is((select string_agg(p.proname, ' ' order by p.proname) from pg_proc p where pronamespace in ('public'::regnamespace, 'private'::regnamespace)
+  and has_function_privilege('anon', p.oid, 'execute')), 'booking_link booking_page booking_times make_booking', 'signed out calls only the booking page');
 select test.is((select count(*) from pg_proc p where pronamespace in ('public'::regnamespace, 'private'::regnamespace)
   and not coalesce(proconfig::text like '%search_path=%', false)), 0::bigint, 'every function fixes its search path');
 select test.is((select count(*) from pg_class c where relnamespace = 'public'::regnamespace and relkind = 'r'

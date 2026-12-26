@@ -122,7 +122,7 @@ Deno.test("Resend gets the key against sending twice", async () => {
 });
 
 Deno.test("only the scheduler starts the sending", async () => {
-  const { call } = recorder({ mail_work: [] });
+  const { call } = recorder({ mail_work: [], booking_mail_work: [] });
   assertEquals((await answer(post("mail", "{}"), call, new NoSender(), settings)).status, 401);
   assertEquals(
     (await answer(post("mail", "{}", { "x-worker-secret": "x" }), call, new NoSender(), settings)).status,
@@ -158,7 +158,10 @@ Deno.test("a notice of the mail service needs its signature", async () => {
     (await answer(post("mail/events", body, headers), call, new NoSender(), settings)).status,
     200,
   );
-  assertEquals(calls, [["mail_event", { event: "e1", provider: "p1", kind: "bounced" }]]);
+  assertEquals(calls, [
+    ["mail_event", { event: "e1", provider: "p1", kind: "bounced" }],
+    ["booking_mail_event", { provider: "p1", kind: "bounced" }],
+  ]);
 });
 
 Deno.test("a reply is stored, and its copy goes to the person", async () => {

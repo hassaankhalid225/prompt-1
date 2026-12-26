@@ -26,11 +26,12 @@ export class ResendSender implements MailSender {
       body: JSON.stringify({
         from: email.from,
         to: [email.to],
-        reply_to: email.replyTo,
+        ...(email.replyTo ? { reply_to: email.replyTo } : {}),
         subject: email.subject,
         text: email.text,
         html: email.html,
         headers: email.headers,
+        ...(email.attachments ? { attachments: email.attachments } : {}),
       }),
     });
     // An answer can repeat the address, so only its code is kept.

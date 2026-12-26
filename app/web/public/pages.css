@@ -1,0 +1,61 @@
+/* The pages for people without an account. Colours are those of design/tokens. */
+@font-face { font-family: Fraunces; src: url(/assets/assets/fonts/Fraunces-VF.ttf); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Schibsted; src: url(/assets/assets/fonts/SchibstedGrotesk-VF.ttf); font-weight: 400 900; font-display: swap; }
+:root {
+  color-scheme: light dark;
+  --canvas: #f7f5ef; --raised: #fdfcf9; --pressed: #ece9e1; --ink: #14181f; --ink2: #4d5158; --on-ink: #f7f5ef;
+  --rule: #dcd8ce; --strong: #808388; --crimson: #9b1b30;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --canvas: #121110; --raised: #1b1a18; --pressed: #252320; --ink: #edeae3; --ink2: #b5b0a6; --on-ink: #14181f;
+    --rule: #2f2d29; --strong: #7a766e; --crimson: #f2707f;
+  }
+}
+* { box-sizing: border-box; }
+html { background: var(--canvas); color: var(--ink); font: 1rem/1.5 Schibsted, system-ui, sans-serif; }
+body { margin: 0; }
+main { max-width: 38rem; margin: 0 auto; padding: 2rem 1rem 3rem; }
+h1 { font: 500 1.875rem/1.2 Fraunces, Georgia, serif; margin: 0 0 .5rem; overflow-wrap: anywhere; }
+h2 { font-size: 1.125rem; margin: 2rem 0 .75rem; }
+h1:focus, h2:focus { outline: none; }
+p { margin: 0 0 .75rem; overflow-wrap: anywhere; }
+.soft { color: var(--ink2); font-size: .9375rem; }
+.problem { color: var(--crimson); font-weight: 600; }
+a { color: inherit; text-underline-offset: .2em; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button, .button {
+  display: inline-block; min-height: 2.75rem; padding: .5rem 1rem; border: 1px solid var(--strong); border-radius: 10px;
+  background: var(--raised); font-weight: 600; cursor: pointer; text-decoration: none;
+}
+button:hover { background: var(--pressed); }
+button.main { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+button.plain { border: 0; background: none; padding: .5rem 0; text-decoration: underline; text-underline-offset: .2em; font-weight: 400; }
+button:disabled { cursor: default; opacity: .55; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: 1rem 0; }
+.card { border: 1px solid var(--rule); border-radius: 12px; background: var(--raised); padding: 1rem; margin: 0 0 .75rem; }
+a.card { display: block; text-decoration: none; }
+a.card:hover { background: var(--pressed); }
+.card p:last-child { margin: 0; }
+label, legend { display: block; font-weight: 600; margin: 1rem 0 .25rem; padding: 0; }
+fieldset { border: 0; margin: 0; padding: 0; }
+input, textarea, select {
+  width: 100%; min-height: 2.75rem; padding: .5rem .75rem; border: 1px solid var(--strong); border-radius: 10px; background: var(--raised);
+}
+[aria-invalid="true"] { border: 2px solid var(--crimson); }
+.month { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.month strong { font-size: 1.0625rem; }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+th { font-size: .8125rem; font-weight: 600; color: var(--ink2); padding: .5rem 0; }
+td { padding: 1px; text-align: center; }
+td button { width: 100%; min-height: 2.75rem; padding: 0; border-color: transparent; background: none; }
+td button:not(:disabled) { border-color: var(--strong); background: var(--raised); }
+td button:disabled { font-weight: 400; }
+button[aria-pressed="true"], td button[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+.times { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); gap: .5rem; padding: 0; margin: 0; list-style: none; }
+.times button { width: 100%; white-space: nowrap; padding: .5rem .25rem; }
+details { margin: 1rem 0; }
+summary { cursor: pointer; min-height: 1.75rem; }
+/* Not for people. */
+.extra { position: absolute; left: -200vw; }

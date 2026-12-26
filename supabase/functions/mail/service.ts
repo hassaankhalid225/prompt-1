@@ -1,4 +1,5 @@
 import { compose, type Places, type Work } from "./compose.ts";
+import { type BookingWork, composeBooking } from "./booking.ts";
 import type { MailSender } from "./sender.ts";
 import { isFromResend, isFromWorker, same } from "./signature.ts";
 
@@ -44,6 +45,23 @@ export async function sendDue(call: Call, sender: MailSender, places: Places): P
       });
     }
     if (work.length < 20) break;
+  }
+  return sent;
+}
+
+/** The emails to visitors of a booking page (Rule B6). */
+export async function sendBookings(call: Call, sender: MailSender, places: Places): Promise<number> {
+  let sent = 0;
+  for (const item of await call("booking_mail_work", { most: 20 }) as BookingWork[]) {
+    let provider: string | null = null;
+    let problem: string | null = null;
+    try {
+      provider = await sender.send(composeBooking(item, places));
+      sent++;
+    } catch (error) {
+      problem = error instanceof Error ? error.message : "error";
+    }
+    await call("booking_mail_done", { mail: item.id, provider, problem });
   }
   return sent;
 }
@@ -103,6 +121,7 @@ export async function answer(
           provider: event.data.email_id,
           kind,
         });
+        await call("booking_mail_event", { provider: event.data.email_id, kind });
       }
       return json({ ok: true });
     }
@@ -149,7 +168,8 @@ export async function answer(
       if (!settings.workerSecret || !secret || !same(secret, settings.workerSecret)) {
         return json({ error: "secret" }, 401);
       }
-      return json({ sent: await sendDue(call, sender, settings.places) });
+      const sent = await sendDue(call, sender, settings.places);
+      return json({ sent: sent + await sendBookings(call, sender, settings.places) });
     }
   }
   return json({ error: "path" }, 404);

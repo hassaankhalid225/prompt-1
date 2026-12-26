@@ -43,15 +43,16 @@ export interface Email {
   text: string;
   html: string;
   headers: Record<string, string>;
+  attachments?: { filename: string; content: string; content_type: string }[];
 }
 
-const oneLine = (text: string) => text.replace(/\s*[\r\n]+\s*/g, " ").trim();
+export const oneLine = (text: string) => text.replace(/\s*[\r\n]+\s*/g, " ").trim();
 /** A display name in quotes cannot end early or carry a second address. */
-const named = (name: string, address: string) => {
+export const named = (name: string, address: string) => {
   const plain = oneLine(name).replace(/["\\<>]/g, "").trim();
   return plain ? `"${plain}" <${address}>` : address;
 };
-const escaped = (text: string) =>
+export const escaped = (text: string) =>
   text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 const stopWords = { followUps: "Unsubscribe from follow-up emails", all: "Do not email me again" };
