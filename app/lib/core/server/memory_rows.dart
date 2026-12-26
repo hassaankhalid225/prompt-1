@@ -125,11 +125,34 @@ class MemoryRows implements RowServer {
         )) {
       throw const ValueRefused();
     }
+    if (table == 'booking_pages') {
+      _nameFree(row['slug'], null);
+      _table(table).add({
+        'id': 'page-${_table(table).length + 1}',
+        'is_on': false,
+        'hours': {
+          for (var day = 1; day <= 5; day++)
+            '$day': [
+              ['10:00', '17:00'],
+            ],
+        },
+        'days_off': <Object?>[],
+        ...row,
+      });
+      return;
+    }
     _table(table).add({
       'deleted_at': null,
       'created_at': _now().toUtc().toIso8601String(),
       ...row,
     });
+  }
+
+  /// No two booking pages have the same address.
+  void _nameFree(Object? slug, Map<String, Object?>? own) {
+    if (_table('booking_pages').any((p) => p != own && p['slug'] == slug)) {
+      throw const ValueRefused();
+    }
   }
 
   @override
@@ -141,6 +164,7 @@ class MemoryRows implements RowServer {
     _start();
     final row = _table(table).where((row) => _matches(row, where)).firstOrNull;
     if (row == null) throw const AccessEnded();
+    if (table == 'booking_pages') _nameFree(fields['slug'], row);
     row.addAll(fields);
   }
 }

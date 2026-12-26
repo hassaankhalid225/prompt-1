@@ -96,6 +96,8 @@ Future<bool> showTaskForm(
   String? leadId,
   String? clientId,
   bool nextStep = false,
+  DateTime? day,
+  int? minutes,
 }) async =>
     await showTapishDialog<bool>(
       context,
@@ -104,6 +106,8 @@ Future<bool> showTaskForm(
         leadId: leadId,
         clientId: clientId,
         nextStep: nextStep,
+        day: day,
+        minutes: minutes,
       ),
     ) ??
     false;
@@ -115,6 +119,8 @@ class TaskForm extends ConsumerStatefulWidget {
     this.leadId,
     this.clientId,
     this.nextStep = false,
+    this.day,
+    this.minutes,
   });
 
   final Task? task;
@@ -123,6 +129,10 @@ class TaskForm extends ConsumerStatefulWidget {
   final String? leadId;
   final String? clientId;
   final bool nextStep;
+
+  /// When a new task is due.
+  final DateTime? day;
+  final int? minutes;
 
   @override
   ConsumerState<TaskForm> createState() => _TaskFormState();
@@ -134,8 +144,8 @@ class _TaskFormState extends ConsumerState<TaskForm> {
   late final _notes = TextEditingController(text: _task?.notes);
   late String? _lead = _task == null ? widget.leadId : _task.leadId;
   late String? _client = _task == null ? widget.clientId : _task.clientId;
-  late DateTime? _day = _task?.day;
-  late int? _minutes = _task?.minutes;
+  late DateTime? _day = _task == null ? widget.day : _task.day;
+  late int? _minutes = _task == null ? widget.minutes : _task.minutes;
   late Repeat? _repeat = _task?.repeat;
   late DateTime? _until = _task?.repeatUntil;
   late bool _next = _task?.marked ?? widget.nextStep;

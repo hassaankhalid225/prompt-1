@@ -13,6 +13,8 @@ import 'package:tapish/features/auth/domain/auth_service.dart';
 import 'package:tapish/features/auth/presentation/auth_controller.dart';
 import 'package:tapish/features/automation/data/automation.dart';
 import 'package:tapish/features/automation/data/memory_automation.dart';
+import 'package:tapish/features/calendar/data/calendar.dart';
+import 'package:tapish/features/calendar/data/memory_booking.dart';
 import 'package:tapish/features/demo/data/demo_providers.dart';
 import 'package:tapish/features/mail/data/mail.dart';
 import 'package:tapish/features/mail/data/memory_mail.dart';
@@ -44,6 +46,8 @@ class DemoServer {
       (SyncTable.activity, 'activity'),
       (SyncTable.notices, 'notices'),
       (SyncTable.approvals, 'approvals'),
+      (SyncTable.busyTimes, 'busy_times'),
+      (SyncTable.bookings, 'bookings'),
     ]) {
       for (final row in (file[name]! as List).cast<Map<String, Object?>>()) {
         backend.serverWrites(
@@ -57,6 +61,7 @@ class DemoServer {
   }
 
   late final mail = MemoryMail(backend, rows)..learn();
+  late final booking = MemoryBooking(backend, rows);
   late final automation = MemoryAutomation(backend, rows, mail)..learn();
 
   static Future<DemoServer> load(AssetBundle files) async => DemoServer(
@@ -73,10 +78,21 @@ class DemoServer {
   late final rows = MemoryRows(() => auth.account?.id);
 
   /// Times in the file are counted from the start of the demo: "@-3d" is
-  /// three days ago, and "@d+3" is the day after the day after tomorrow.
+  /// three days ago, "@d+3" is the day after the day after tomorrow, and
+  /// "@d+3 15:00" is a moment on that day.
   static Object? at(Object? value, DateTime now) {
     if (value is! String || !value.startsWith('@')) return value;
     if (value.startsWith('@d')) {
+      if (value.split(' ') case [final day, final clock]) {
+        final [h, m] = clock.split(':').map(int.parse).toList();
+        return DateTime(
+          now.year,
+          now.month,
+          now.day + int.parse(day.substring(2)),
+          h,
+          m,
+        ).toUtc().toIso8601String();
+      }
       final day = DateTime(
         now.year,
         now.month,
@@ -97,7 +113,10 @@ class DemoServer {
   }
 
   Map<String, Object?> _dated(Map<String, Object?> row) => {
-    for (final MapEntry(:key, :value) in row.entries) key: at(value, _now),
+    for (final MapEntry(:key, :value) in row.entries)
+      key: value is List && key == 'history'
+          ? [for (final item in value) _dated(item as Map<String, Object?>)]
+          : at(value, _now),
   };
 
   void _fillRows(Map<String, Object?> account, Map<String, Object?> file) {
@@ -148,6 +167,14 @@ class DemoServer {
           'finished_at': joined.toIso8601String(),
         },
       ],
+      'booking_pages': [
+        {
+          'workspace_id': workspace,
+          'account_id': person,
+          'emails_seen_at': joined.toIso8601String(),
+          ...file['booking_page']! as Map<String, Object?>,
+        },
+      ],
       'autopilot': [
         {'workspace_id': workspace},
       ],
@@ -189,6 +216,7 @@ class DemoServer {
     syncServerProvider.overrideWithValue(backend.signIn(person)),
     mailServerProvider.overrideWithValue(mail),
     automationServerProvider.overrideWithValue(automation),
+    bookingServerProvider.overrideWithValue(booking),
     aiServerProvider.overrideWithValue(MemoryAi(backend, rows, checks: true)),
     openDatabaseProvider.overrideWithValue((_) => memoryDatabase()),
   ];

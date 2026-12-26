@@ -19,14 +19,23 @@ import 'package:tapish/features/workspace/domain/my_workspace.dart';
 /// Null in a build without a server. Set in main().
 final rowServerProvider = Provider<RowServer?>((ref) => null);
 
+/// The name of the time zone of this device.
+Future<String> deviceZone() async {
+  try {
+    return (await FlutterTimezone.getLocalTimezone()).identifier;
+  } on PlatformException {
+    return 'UTC';
+  } on MissingPluginException {
+    return 'UTC';
+  }
+}
+
+/// The zone in which this device shows times.
+final deviceZoneProvider = FutureProvider<String>((ref) => deviceZone());
+
 final devicePlaceProvider = FutureProvider<DevicePlace>((ref) async {
   final country = PlatformDispatcher.instance.locale.countryCode;
-  String zone;
-  try {
-    zone = (await FlutterTimezone.getLocalTimezone()).identifier;
-  } on PlatformException {
-    zone = 'UTC';
-  }
+  final zone = await deviceZone();
   return (
     timeZone: zone,
     country: country != null && RegExp(r'^[A-Z]{2}$').hasMatch(country)

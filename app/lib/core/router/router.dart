@@ -12,6 +12,11 @@ import 'package:tapish/features/auth/presentation/link_screens.dart';
 import 'package:tapish/features/automation/presentation/automation_editor.dart';
 import 'package:tapish/features/automation/presentation/automations_screen.dart';
 import 'package:tapish/features/automation/presentation/notices_screen.dart';
+import 'package:tapish/features/calendar/presentation/booking_details.dart';
+import 'package:tapish/features/calendar/presentation/booking_hours.dart';
+import 'package:tapish/features/calendar/presentation/booking_settings.dart';
+import 'package:tapish/features/calendar/presentation/calendar_screen.dart';
+import 'package:tapish/features/calendar/presentation/meeting_type.dart';
 import 'package:tapish/features/crm/presentation/clients_screen.dart';
 import 'package:tapish/features/crm/presentation/forecast_screen.dart';
 import 'package:tapish/features/crm/presentation/pipeline_screen.dart';
@@ -89,6 +94,12 @@ abstract final class Routes {
   static const emailTemplates = '/settings/templates/emails';
   static const newEmailTemplate = '/settings/templates/emails/new';
   static const mail = '/settings/email';
+  static const calendar = '/calendar';
+  static String booking(String id) => '/calendar/booking/$id';
+  static const bookingPage = '/settings/booking';
+  static const bookingHours = '/settings/booking/hours';
+  static const newMeetingType = '/settings/booking/types/new';
+  static String meetingType(String id) => '/settings/booking/types/$id';
   static const automations = '/automations';
   static const newAutomation = '/automations/new';
   static const activity = '/automations/activity';
@@ -135,6 +146,8 @@ abstract final class Routes {
       path.startsWith('$myLeads/') ||
       path == notices ||
       path == more ||
+      path == calendar ||
+      path.startsWith('$calendar/') ||
       path == automations ||
       path.startsWith('$automations/') ||
       path == settings ||
@@ -401,6 +414,15 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           StatefulShellBranch(
             routes: [
+              _plain(Routes.calendar, (_) => const CalendarScreen()),
+              _plain(
+                Routes.booking(':id'),
+                (state) => BookingDetails(id: state.pathParameters['id']!),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
               _plain(Routes.automations, (_) => const AutomationsScreen()),
               _plain(Routes.activity, (_) => const ActivityScreen()),
               _plain(
@@ -490,6 +512,22 @@ final routerProvider = Provider<GoRouter>((ref) {
                 onExit: mayLeave,
               ),
               _settings(Routes.mail, const MailSettings()),
+              _settings(Routes.bookingPage, const BookingSettings()),
+              _settings(Routes.bookingHours, const BookingHours()),
+              _settings(
+                Routes.newMeetingType,
+                const MeetingTypeEditor(),
+                onExit: mayLeave,
+              ),
+              _settings(
+                Routes.meetingType(':id'),
+                null,
+                screenOf: (state) => MeetingTypeEditor(
+                  key: ValueKey(state.uri.path),
+                  id: state.pathParameters['id'],
+                ),
+                onExit: mayLeave,
+              ),
               _settings(Routes.scoring, const RulesScreen(), onExit: mayLeave),
               _settings(Routes.pipelineSettings, const PipelineSettings()),
               _settings(Routes.workspace, const WorkspaceScreen()),

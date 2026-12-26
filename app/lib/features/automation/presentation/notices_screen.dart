@@ -117,6 +117,7 @@ class NoticesScreen extends ConsumerWidget {
                           label: noticeWords(s, n),
                           icon: switch (n.kind) {
                             'replied' || 'bounced' => TapishIcons.mail,
+                            'booked' => TapishIcons.calendar,
                             'approval' => TapishIcons.check,
                             'automation' => TapishIcons.automations,
                             _ => TapishIcons.bell,
@@ -136,6 +137,7 @@ class NoticesScreen extends ConsumerWidget {
                       children: [
                         for (final (kind, words) in [
                           ('replied', s.kindReplied),
+                          ('booked', s.kindBooked),
                           ('approval', s.kindApproval),
                           ('words', s.kindWords),
                           ('bounced', s.kindBounced),
@@ -181,6 +183,7 @@ class MoreScreen extends StatelessWidget {
         ScreenHeader(title: s.more),
         for (final (name, line, icon, path) in [
           (s.clients, s.moreClients, TapishIcons.clients, Routes.clients),
+          (s.calendar, s.moreCalendar, TapishIcons.calendar, Routes.calendar),
           (
             s.automations,
             s.automationsLine,

@@ -11,6 +11,7 @@ enum StartKind {
   stageChanged,
   noReply,
   replied,
+  booked,
   taskOverdue;
 
   bool get hasDays => this == noReply || this == taskOverdue;

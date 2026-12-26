@@ -34,6 +34,9 @@ class Export {
     'automations': 'workspace_id',
     'approvals': 'workspace_id',
     'activity': 'workspace_id',
+    'busy_times': 'workspace_id',
+    'bookings': 'workspace_id',
+    'booking_pages': 'workspace_id',
     'notices': 'workspace_id',
     'senders': 'workspace_id',
     'autopilot': 'workspace_id',
@@ -47,6 +50,7 @@ class Export {
     'drafts', 'draft_versions', 'templates', 'clients', 'contacts', 'tasks',
     'messages', 'suppressions', 'sequences', 'enrolments',
     'automations', 'approvals', 'activity', 'notices',
+    'busy_times', 'bookings',
   };
   static const _asCsv = {
     'leads',

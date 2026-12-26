@@ -17,6 +17,7 @@ extension StartWords on StartKind {
     StartKind.stageChanged => s.startStageChanged,
     StartKind.noReply => s.startNoReply,
     StartKind.replied => s.startReplied,
+    StartKind.booked => s.startBooked,
     StartKind.taskOverdue => s.startTaskOverdue,
   };
 }

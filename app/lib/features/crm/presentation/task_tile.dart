@@ -275,7 +275,9 @@ class TaskTile extends ConsumerWidget {
                       if (!task.open)
                         Text(
                           task.cancelled
-                              ? s.taskCancelled
+                              ? (task.fields['cancelled'] == 'booking'
+                                    ? s.taskMeetingOff
+                                    : s.taskCancelled)
                               : s.doneAgo(
                                   f.age(s, now.difference(task.doneAt!)),
                                 ),

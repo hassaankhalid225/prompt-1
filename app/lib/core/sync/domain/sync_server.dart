@@ -33,7 +33,13 @@ enum SyncTable {
 
   /// What the app did by itself. Only the server writes it.
   activity('activity'),
-  notices('notices');
+  notices('notices'),
+
+  /// Times a person blocked. Only that person has them.
+  busyTimes('busy_times'),
+
+  /// Meetings that visitors booked. Only the server writes them.
+  bookings('bookings');
 
   const SyncTable(this.onServer);
 

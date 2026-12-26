@@ -6228,4 +6228,751 @@ class StringsEn extends Strings {
 
   @override
   String get autoRules => 'Rules';
+
+  @override
+  String get calendar => 'Calendar';
+
+  @override
+  String get moreCalendar => 'Bookings, tasks and follow-ups by day';
+
+  @override
+  String get viewAgenda => 'Agenda';
+
+  @override
+  String get viewWeek => 'Week';
+
+  @override
+  String get viewMonth => 'Month';
+
+  @override
+  String get earlier => 'Earlier';
+
+  @override
+  String get laterPeriod => 'Next';
+
+  @override
+  String timesIn(String zone) {
+    return 'Times in $zone';
+  }
+
+  @override
+  String get kindTask => 'Task';
+
+  @override
+  String get kindFollowUp => 'Follow-up';
+
+  @override
+  String get kindEmail => 'Scheduled email';
+
+  @override
+  String get kindBooking => 'Booking';
+
+  @override
+  String get kindBusy => 'Busy';
+
+  @override
+  String kindShown(String kind) {
+    return '$kind, shown';
+  }
+
+  @override
+  String kindHidden(String kind) {
+    return '$kind, hidden';
+  }
+
+  @override
+  String get blockTime => 'Block time';
+
+  @override
+  String get addTaskHere => 'Add task here';
+
+  @override
+  String get blockThis => 'Block this time';
+
+  @override
+  String get nothingToday => 'Nothing planned today.';
+
+  @override
+  String get nothingDay => 'Nothing on this day.';
+
+  @override
+  String get calendarEmpty => 'Nothing coming up';
+
+  @override
+  String get calendarEmptyText =>
+      'Tasks, follow-ups and bookings with a date show here.';
+
+  @override
+  String get calendarHidden => 'Nothing matches these filters';
+
+  @override
+  String get showEverything => 'Show everything';
+
+  @override
+  String get calendarError => 'The calendar could not be loaded';
+
+  @override
+  String get calendarOffline => 'Offline. Showing what is on this device.';
+
+  @override
+  String get allDay => 'All day';
+
+  @override
+  String moreItems(int n) {
+    return '$n more';
+  }
+
+  @override
+  String itemsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n items',
+      one: '1 item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String timeFor(String time, String name) {
+    return '$time for $name';
+  }
+
+  @override
+  String timeRange(String from, String until) {
+    return '$from to $until';
+  }
+
+  @override
+  String itemSpoken(String kind, String title, String when) {
+    return '$kind, $title, $when';
+  }
+
+  @override
+  String get itemDone => 'Done';
+
+  @override
+  String get itemPast => 'Past';
+
+  @override
+  String get busyStarts => 'Starts';
+
+  @override
+  String get busyEnds => 'Ends';
+
+  @override
+  String get busyFrom => 'First day';
+
+  @override
+  String get busyUntil => 'Last day';
+
+  @override
+  String get busyLabel => 'Private label';
+
+  @override
+  String get busyLabelHelp => 'Only you see this. Others see \"Busy\".';
+
+  @override
+  String get busyOrder => 'The end must be after the start.';
+
+  @override
+  String get busyPast => 'This time is already over.';
+
+  @override
+  String get busyLong => 'A busy time is at most 31 days long.';
+
+  @override
+  String busyMeets(String title) {
+    return 'You have a booking in this time: $title. The booking stays.';
+  }
+
+  @override
+  String get busyRemoved => 'Busy time removed';
+
+  @override
+  String get busyEdit => 'Change busy time';
+
+  @override
+  String get busyRemove => 'Remove';
+
+  @override
+  String get busyOffline =>
+      'You are offline. Blocking time needs a connection, so that nobody books it in the meantime.';
+
+  @override
+  String get changeBusy => 'Busy time';
+
+  @override
+  String get bookingGone => 'This booking does not exist or was deleted';
+
+  @override
+  String bookingYour(String when) {
+    return '$when your time';
+  }
+
+  @override
+  String bookingTheirs(String when, String name, String zone) {
+    return '$when for $name ($zone)';
+  }
+
+  @override
+  String get bookingAnswers => 'Answers';
+
+  @override
+  String get bookingHistory => 'History';
+
+  @override
+  String get placeVideo => 'Video call';
+
+  @override
+  String get placePhone => 'Phone call';
+
+  @override
+  String get placePerson => 'In person';
+
+  @override
+  String get placeLater => 'I will send the details';
+
+  @override
+  String get bookingConfirmed => 'Confirmed';
+
+  @override
+  String bookingCancelledBy(String name, String day) {
+    return 'Cancelled by $name on $day';
+  }
+
+  @override
+  String bookingNotTheirs(String day, String email) {
+    return 'Cancelled on $day: the owner of $email says they did not book it';
+  }
+
+  @override
+  String bookingReason(String reason) {
+    return 'Reason: $reason';
+  }
+
+  @override
+  String get howLink => 'Confirmed by the visitor\'s email link';
+
+  @override
+  String get howKnown => 'The visitor had written to you before';
+
+  @override
+  String howScreen(String email) {
+    return 'Confirmed on screen only: no email was sent to $email';
+  }
+
+  @override
+  String bookedOn(String day) {
+    return 'Booked on $day';
+  }
+
+  @override
+  String movedOn(String from, String to) {
+    return 'Moved from $from to $to';
+  }
+
+  @override
+  String get moveBooking => 'Move to another time';
+
+  @override
+  String moveTell(String name) {
+    return 'Tell $name about the new time?';
+  }
+
+  @override
+  String moveTellText(String when) {
+    return '$when. They get an email with the new time.';
+  }
+
+  @override
+  String moveNoMail(String when, String name) {
+    return '$when. Emails are not switched on here, so $name gets no message. Tell them yourself.';
+  }
+
+  @override
+  String get moveSend => 'Move and send';
+
+  @override
+  String get moveOnly => 'Move';
+
+  @override
+  String get bookingMoved => 'Booking moved';
+
+  @override
+  String get bookingTaken => 'That time was just taken. Pick another.';
+
+  @override
+  String get cancelBooking => 'Cancel booking';
+
+  @override
+  String get cancelAsk => 'Cancel this booking?';
+
+  @override
+  String cancelTell(String name) {
+    return '$name gets an email saying it is cancelled.';
+  }
+
+  @override
+  String cancelNoMail(String name) {
+    return 'Emails are not switched on here, so $name gets no message. Tell them yourself.';
+  }
+
+  @override
+  String get cancelReason => 'Reason (optional)';
+
+  @override
+  String get keepBooking => 'Keep it';
+
+  @override
+  String get bookingCancelled => 'Booking cancelled';
+
+  @override
+  String get bookingOffline =>
+      'You are offline. Moving or cancelling needs a connection.';
+
+  @override
+  String get calendarFile => 'Download calendar file';
+
+  @override
+  String get noFreeTimes => 'No times are free in these two weeks.';
+
+  @override
+  String get pickTime => 'Pick a time';
+
+  @override
+  String get laterDays => 'Later days';
+
+  @override
+  String get earlierDays => 'Earlier days';
+
+  @override
+  String get openLeadOf => 'Open lead';
+
+  @override
+  String get openClientOf => 'Open client';
+
+  @override
+  String get bookingSettings => 'Booking page';
+
+  @override
+  String get bookingIntroTitle => 'Let clients book a call with you';
+
+  @override
+  String get bookingIntroText =>
+      'They pick a time that suits you both, and it arrives in Tapish as a lead with a task.';
+
+  @override
+  String get bookingStart => 'Set up my booking page';
+
+  @override
+  String get firstType => 'Intro call';
+
+  @override
+  String get bookingOffline2 =>
+      'You are offline. The booking page needs a connection.';
+
+  @override
+  String get bookingNoSite =>
+      'This is a sample. Its page has no address on the internet, so nobody can book.';
+
+  @override
+  String get bookingNoMail =>
+      'Emails are not switched on for this server. Visitors see the details on the screen only, and unknown people do not have to confirm by email.';
+
+  @override
+  String bookingScreenOnly(String day) {
+    return 'Until $day your page confirms bookings on screen only. People who have not written to you before get no email, because two or more booking emails were reported or not delivered in 7 days.';
+  }
+
+  @override
+  String get pageOn => 'The page is on';
+
+  @override
+  String get pageBefore => 'Before the page can go on:';
+
+  @override
+  String get needType => 'One meeting type must be on';
+
+  @override
+  String get needHours => 'Your hours need at least one time';
+
+  @override
+  String get needEmails => 'Look once at the emails your visitors get';
+
+  @override
+  String get copyLink => 'Copy link';
+
+  @override
+  String get linkCopied => 'Link copied';
+
+  @override
+  String get openPage => 'Open page';
+
+  @override
+  String get pageDetails => 'Page details';
+
+  @override
+  String get pageName => 'Address name';
+
+  @override
+  String pageNameHelp(String address) {
+    return 'Your page is at $address';
+  }
+
+  @override
+  String get pageNameBad =>
+      'Use 3 to 40 letters, digits or hyphens. The first is a letter.';
+
+  @override
+  String get pageNameTaken => 'That name is taken. Try another.';
+
+  @override
+  String get pageIntro => 'Intro';
+
+  @override
+  String get pagePrivacy => 'Link to your privacy policy';
+
+  @override
+  String get httpsBad => 'Type a web address that starts with https://.';
+
+  @override
+  String get pageCutoff => 'Visitors can change or cancel until';
+
+  @override
+  String hoursBefore(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n hours before',
+      one: '1 hour before',
+      zero: 'the start',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get meetingTypes => 'Meeting types';
+
+  @override
+  String typeLine(int n, String place) {
+    return '$n minutes, $place';
+  }
+
+  @override
+  String get typeOff => 'Off';
+
+  @override
+  String get addType => 'Add meeting type';
+
+  @override
+  String get typePlan => 'The Free plan has one meeting type.';
+
+  @override
+  String get hoursTitle => 'Hours and days off';
+
+  @override
+  String get hoursNone => 'You have no hours set, so nobody can book.';
+
+  @override
+  String daysOffCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days off coming up',
+      one: '1 day off coming up',
+      zero: 'No days off coming up',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get seeEmails => 'See the emails your visitors get';
+
+  @override
+  String get seeEmailsText =>
+      'A person who has not written to you before confirms by email first. Until they do, the time is held for 30 minutes and nothing reaches your calendar.';
+
+  @override
+  String get mailConfirm => 'Confirm your booking';
+
+  @override
+  String get mailConfirmText =>
+      'Please confirm this meeting. The time is held for you for 30 minutes. If you do nothing, it is given up and you get no more email about it.';
+
+  @override
+  String get mailBooked => 'Booked';
+
+  @override
+  String get mailBookedText =>
+      'Your meeting is booked. With the time, the place, your note, a calendar file and a link to change or cancel.';
+
+  @override
+  String get mailMoved => 'New time';
+
+  @override
+  String get mailMovedText =>
+      'Your meeting has a new time. With the new and the earlier time, a calendar file and a link to change or cancel.';
+
+  @override
+  String get mailReminder => 'Reminder';
+
+  @override
+  String get mailReminderText =>
+      'A reminder of your meeting. With the time, the place and a link to change or cancel.';
+
+  @override
+  String get mailAlways =>
+      'Every one also has your business name and postal address, and a link for people who did not book.';
+
+  @override
+  String get typeName => 'Name';
+
+  @override
+  String get typeNameMissing => 'Give the meeting type a name.';
+
+  @override
+  String get typeAbout => 'Description';
+
+  @override
+  String get typeLength => 'Length';
+
+  @override
+  String minutesLong(int n) {
+    return '$n minutes';
+  }
+
+  @override
+  String get typeBeforeGap => 'Gap before';
+
+  @override
+  String get typeAfterGap => 'Gap after';
+
+  @override
+  String get typeNotice => 'Notice needed';
+
+  @override
+  String hoursLong(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n hours',
+      one: '1 hour',
+      zero: 'None',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String daysLong(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get typeAhead => 'How far ahead';
+
+  @override
+  String get typeMost => 'Most per day';
+
+  @override
+  String get typeEvery => 'Times start every';
+
+  @override
+  String get typeNever =>
+      'With these two settings no times can be offered. Shorten the notice or look further ahead.';
+
+  @override
+  String get typeWhere => 'Where';
+
+  @override
+  String get typeVideo => 'Link to your video call';
+
+  @override
+  String get typeAddress => 'Address';
+
+  @override
+  String get typeAddressMissing => 'Type the address.';
+
+  @override
+  String get typePhoneHelp => 'The visitor is asked for a phone number.';
+
+  @override
+  String get typeQuestions => 'Questions';
+
+  @override
+  String get typeQuestionsText =>
+      'Name, email and \"What do you need?\" are always asked.';
+
+  @override
+  String get addQuestion => 'Add question';
+
+  @override
+  String get question => 'Question';
+
+  @override
+  String get questionKind => 'Kind of answer';
+
+  @override
+  String get kindShort => 'Short answer';
+
+  @override
+  String get kindLong => 'Long answer';
+
+  @override
+  String get kindChoice => 'One from a list';
+
+  @override
+  String get kindPhone => 'Phone number';
+
+  @override
+  String get questionOptions => 'Choices, one on each line';
+
+  @override
+  String get questionRequired => 'Must be answered';
+
+  @override
+  String get questionMissing =>
+      'Each question needs its words, and a list needs 2 to 20 choices.';
+
+  @override
+  String removeQuestion(int n) {
+    return 'Remove question $n';
+  }
+
+  @override
+  String get typeRemind => 'Reminder to the visitor';
+
+  @override
+  String get remindDay => '24 hours before';
+
+  @override
+  String get remindHour => '1 hour before';
+
+  @override
+  String get remindNone => 'None';
+
+  @override
+  String get typeNote => 'Extra note in the confirmation';
+
+  @override
+  String get typeOn => 'This meeting type can be booked';
+
+  @override
+  String get deleteType => 'Delete meeting type';
+
+  @override
+  String get deleteTypeAsk => 'Delete this meeting type?';
+
+  @override
+  String deleteTypeText(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n bookings stay in your calendar.',
+      one: '1 booking stays in your calendar.',
+      zero: 'Nobody has booked it for a time to come.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get typeGone => 'This meeting type does not exist or was deleted';
+
+  @override
+  String get backToBooking => 'Back to the booking page settings';
+
+  @override
+  String hoursIn(String zone) {
+    return 'These hours are in $zone. Bookings already made keep their times.';
+  }
+
+  @override
+  String get hoursZone => 'Time zone of your hours';
+
+  @override
+  String addHours(String day) {
+    return 'Add a time on $day';
+  }
+
+  @override
+  String removeHours(String from, String until, String day) {
+    return 'Remove $from to $until on $day';
+  }
+
+  @override
+  String get copyHours => 'Copy Monday to the weekdays';
+
+  @override
+  String get hoursOverlap => 'These times overlap. Change one of them.';
+
+  @override
+  String dayFrom(String day) {
+    return '$day, from';
+  }
+
+  @override
+  String dayUntil(String day) {
+    return '$day, until';
+  }
+
+  @override
+  String get daysOff => 'Days off';
+
+  @override
+  String get addDaysOff => 'Add days off';
+
+  @override
+  String dayOffRemove(String day) {
+    return 'Remove $day';
+  }
+
+  @override
+  String get dayOffRemoved => 'Day off removed';
+
+  @override
+  String dayOffBookings(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other:
+          'You have $n bookings on these days. They stay unless you cancel them.',
+      one: 'You have 1 booking on these days. It stays unless you cancel it.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get visitorsSee => 'What visitors see';
+
+  @override
+  String get visitorsSeeText =>
+      'Free times in the next 14 days, on your own clock.';
+
+  @override
+  String get startBooked => 'A meeting is booked';
+
+  @override
+  String get kindBooked => 'Someone books, moves or cancels a meeting';
+
+  @override
+  String get originBooking => 'Booked';
+
+  @override
+  String get mailOffSubject => 'Cancelled';
+
+  @override
+  String get mailOffText =>
+      'This meeting is cancelled. With the reason, if there is one, and a link to book another time.';
+
+  @override
+  String get taskMeetingOff => 'Cancelled: booking';
+
+  @override
+  String get moreBooking => 'Let people book a call with you';
 }

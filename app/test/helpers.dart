@@ -21,6 +21,8 @@ import 'package:tapish/core/sync/data/memory_sync.dart';
 import 'package:tapish/core/sync/domain/sync_server.dart';
 import 'package:tapish/features/auth/domain/auth_service.dart';
 import 'package:tapish/features/auth/presentation/auth_controller.dart';
+import 'package:tapish/features/calendar/data/calendar.dart';
+import 'package:tapish/features/calendar/data/memory_booking.dart';
 import 'package:tapish/features/demo/data/demo_providers.dart';
 import 'package:tapish/features/demo/data/demo_server.dart';
 import 'package:tapish/features/mail/data/mail.dart';
@@ -103,6 +105,11 @@ Future<ProviderContainer> openApp(
               (memory is MemoryRows && sync == null
                   ? MemoryMail(backend, memory)
                   : null),
+        ),
+        bookingServerProvider.overrideWithValue(
+          memory is MemoryRows && sync == null
+              ? MemoryBooking(backend, memory)
+              : null,
         ),
         syncServerProvider.overrideWithValue(sync ?? backend.signIn('sample')),
         openDatabaseProvider.overrideWithValue(

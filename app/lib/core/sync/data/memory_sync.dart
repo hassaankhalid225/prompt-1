@@ -309,7 +309,7 @@ class MemoryServer implements SyncServer {
     } else if (!const {
       SyncTable.draftVersions, SyncTable.templates, SyncTable.messages, //
       SyncTable.suppressions, SyncTable.sequences, SyncTable.automations, //
-      SyncTable.approvals, SyncTable.notices,
+      SyncTable.approvals, SyncTable.notices, SyncTable.busyTimes, //
     }.contains(change.table)) {
       _noteConflicts(change, present, record, conflicts);
     }
@@ -354,7 +354,11 @@ class MemoryServer implements SyncServer {
             !const {
               'draft', 'review', 'notSent', 'logged', //
             }.contains(record['status']),
-      SyncTable.enrolments || SyncTable.activity => true,
+      SyncTable.enrolments || SyncTable.activity || SyncTable.bookings => true,
+      SyncTable.busyTimes =>
+        !has('deleted_at') &&
+            !DateTime.parse('${record['ends_at']}')
+                .isAfter(DateTime.parse('${record['starts_at']}')),
       SyncTable.approvals => !const {
         'done',
         'skipped',

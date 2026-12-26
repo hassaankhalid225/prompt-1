@@ -19,6 +19,10 @@ import 'package:tapish/features/automation/data/automation.dart';
 import 'package:tapish/features/automation/data/memory_automation.dart';
 import 'package:tapish/features/automation/data/supabase_automation.dart';
 import 'package:tapish/features/automation/domain/automation.dart';
+import 'package:tapish/features/calendar/data/calendar.dart';
+import 'package:tapish/features/calendar/data/memory_booking.dart';
+import 'package:tapish/features/calendar/data/supabase_booking.dart';
+import 'package:tapish/features/calendar/domain/booking.dart';
 import 'package:tapish/features/demo/data/demo_providers.dart';
 import 'package:tapish/features/demo/data/demo_server.dart';
 import 'package:tapish/features/demo/presentation/app_root.dart';
@@ -44,7 +48,15 @@ const _sample = bool.fromEnvironment('SAMPLE_ACCOUNTS');
 
 /// Sign-in and the rows behind it, or nothing in a build without a server.
 Future<
-  (AuthService, RowServer, SyncServer, AiServer, MailServer, AutomationServer)?
+  (
+    AuthService,
+    RowServer,
+    SyncServer,
+    AiServer,
+    MailServer,
+    AutomationServer,
+    BookingServer,
+  )?
 >
 _connect() async {
   if (_url.isNotEmpty && _key.isNotEmpty) {
@@ -57,6 +69,7 @@ _connect() async {
       SupabaseAi(client),
       SupabaseMail(client),
       SupabaseAutomation(client),
+      SupabaseBooking(client),
     );
   }
   if (!_sample) return null;
@@ -71,6 +84,7 @@ _connect() async {
     MemoryAi(backend, rows),
     mail,
     MemoryAutomation(backend, rows, mail),
+    MemoryBooking(backend, rows),
   );
 }
 
@@ -108,6 +122,7 @@ Future<void> main() async {
         aiServerProvider.overrideWithValue(server?.$4),
         mailServerProvider.overrideWithValue(server?.$5),
         automationServerProvider.overrideWithValue(server?.$6),
+        bookingServerProvider.overrideWithValue(server?.$7),
       ],
     ),
   );

@@ -232,8 +232,17 @@
     const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Tapish//Booking//EN", "METHOD:PUBLISH", "BEGIN:VEVENT", `UID:${b.uid}@tapish`, `SEQUENCE:${b.moves}`,
       `DTSTAMP:${icsTime(Date.now())}`, `DTSTART:${icsTime(b.starts)}`, `DTEND:${icsTime(b.ends)}`, `SUMMARY:${icsText(`${b.title} with ${b.person}`)}`,
       `LOCATION:${icsText(whereWords(b))}`, "END:VEVENT", "END:VCALENDAR", ""];
-    // A line holds at most 75 bytes; letters of any script fit in three each.
-    const text = lines.map((line) => [...line].reduce((all, letter, i) => all + (i && i % 24 === 0 ? "\r\n " : "") + letter, "")).join("\r\n");
+    // A line holds at most 75 bytes. The next one starts with a space.
+    const size = (letter) => new TextEncoder().encode(letter).length;
+    const text = lines.map((line) => {
+      let out = "", length = 0;
+      for (const letter of line) {
+        if (length + size(letter) > 74) [out, length] = [`${out}\r\n `, 0];
+        out += letter;
+        length += size(letter);
+      }
+      return out;
+    }).join("\r\n");
     const url = URL.createObjectURL(new Blob([text], { type: "text/calendar" }));
     h("a", { href: url, download: "meeting.ics" }).click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);

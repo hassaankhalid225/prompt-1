@@ -38,6 +38,7 @@ jobs:
           dart run tool/generate_design.dart
           flutter gen-l10n
           dart run tool/generate_long_text.dart
+          dart run tool/generate_zone_links.dart
           dart run build_runner build
           git diff --exit-code
       - run: dart format --output none --set-exit-if-changed lib test test_server tool integration_test

@@ -10169,6 +10169,1212 @@ abstract class Strings {
   /// In en, this message translates to:
   /// **'Rules'**
   String get autoRules;
+
+  /// The place with everything that has a date
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get calendar;
+
+  /// Line under Calendar on the screen More
+  ///
+  /// In en, this message translates to:
+  /// **'Bookings, tasks and follow-ups by day'**
+  String get moreCalendar;
+
+  /// A view of the calendar: a list of days
+  ///
+  /// In en, this message translates to:
+  /// **'Agenda'**
+  String get viewAgenda;
+
+  /// A view of the calendar
+  ///
+  /// In en, this message translates to:
+  /// **'Week'**
+  String get viewWeek;
+
+  /// A view of the calendar
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get viewMonth;
+
+  /// Button to the period before
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier'**
+  String get earlier;
+
+  /// Button to the next period of the calendar
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get laterPeriod;
+
+  /// The time zone in which times are shown
+  ///
+  /// In en, this message translates to:
+  /// **'Times in {zone}'**
+  String timesIn(String zone);
+
+  /// A kind of item in the calendar
+  ///
+  /// In en, this message translates to:
+  /// **'Task'**
+  String get kindTask;
+
+  /// A kind of item in the calendar
+  ///
+  /// In en, this message translates to:
+  /// **'Follow-up'**
+  String get kindFollowUp;
+
+  /// A kind of item in the calendar
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled email'**
+  String get kindEmail;
+
+  /// A kind of item in the calendar
+  ///
+  /// In en, this message translates to:
+  /// **'Booking'**
+  String get kindBooking;
+
+  /// A kind of item in the calendar, also its title without a label
+  ///
+  /// In en, this message translates to:
+  /// **'Busy'**
+  String get kindBusy;
+
+  /// Spoken name of a chip that is on
+  ///
+  /// In en, this message translates to:
+  /// **'{kind}, shown'**
+  String kindShown(String kind);
+
+  /// Spoken name of a chip that is off
+  ///
+  /// In en, this message translates to:
+  /// **'{kind}, hidden'**
+  String kindHidden(String kind);
+
+  /// Button and title: mark a time as not free
+  ///
+  /// In en, this message translates to:
+  /// **'Block time'**
+  String get blockTime;
+
+  /// Choice after an empty time was pressed
+  ///
+  /// In en, this message translates to:
+  /// **'Add task here'**
+  String get addTaskHere;
+
+  /// Choice after an empty time was pressed
+  ///
+  /// In en, this message translates to:
+  /// **'Block this time'**
+  String get blockThis;
+
+  /// Agenda, under today
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing planned today.'**
+  String get nothingToday;
+
+  /// Month, under an empty day
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing on this day.'**
+  String get nothingDay;
+
+  /// Title of an empty calendar
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing coming up'**
+  String get calendarEmpty;
+
+  /// Text of an empty calendar
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks, follow-ups and bookings with a date show here.'**
+  String get calendarEmptyText;
+
+  /// All kinds of items are switched off
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing matches these filters'**
+  String get calendarHidden;
+
+  /// Button that switches all kinds on
+  ///
+  /// In en, this message translates to:
+  /// **'Show everything'**
+  String get showEverything;
+
+  /// Error title
+  ///
+  /// In en, this message translates to:
+  /// **'The calendar could not be loaded'**
+  String get calendarError;
+
+  /// Banner of the calendar
+  ///
+  /// In en, this message translates to:
+  /// **'Offline. Showing what is on this device.'**
+  String get calendarOffline;
+
+  /// Label of the row for items without a time, and of a switch
+  ///
+  /// In en, this message translates to:
+  /// **'All day'**
+  String get allDay;
+
+  /// Button that lists items without room
+  ///
+  /// In en, this message translates to:
+  /// **'{n} more'**
+  String moreItems(int n);
+
+  /// How many items a day has
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 item} other{{n} items}}'**
+  String itemsCount(int n);
+
+  /// The time of a booking on the clock of the visitor
+  ///
+  /// In en, this message translates to:
+  /// **'{time} for {name}'**
+  String timeFor(String time, String name);
+
+  /// A start and an end time
+  ///
+  /// In en, this message translates to:
+  /// **'{from} to {until}'**
+  String timeRange(String from, String until);
+
+  /// Spoken name of an item in the calendar
+  ///
+  /// In en, this message translates to:
+  /// **'{kind}, {title}, {when}'**
+  String itemSpoken(String kind, String title, String when);
+
+  /// Word on a finished item
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get itemDone;
+
+  /// Word on an item that is over
+  ///
+  /// In en, this message translates to:
+  /// **'Past'**
+  String get itemPast;
+
+  /// Label of a start time
+  ///
+  /// In en, this message translates to:
+  /// **'Starts'**
+  String get busyStarts;
+
+  /// Label of an end time
+  ///
+  /// In en, this message translates to:
+  /// **'Ends'**
+  String get busyEnds;
+
+  /// Label of the first day of a blocked time
+  ///
+  /// In en, this message translates to:
+  /// **'First day'**
+  String get busyFrom;
+
+  /// Label of the last day of a blocked time
+  ///
+  /// In en, this message translates to:
+  /// **'Last day'**
+  String get busyUntil;
+
+  /// Label of a field: only the person sees it
+  ///
+  /// In en, this message translates to:
+  /// **'Private label'**
+  String get busyLabel;
+
+  /// Help under the private label
+  ///
+  /// In en, this message translates to:
+  /// **'Only you see this. Others see \"Busy\".'**
+  String get busyLabelHelp;
+
+  /// Error in a pair of times
+  ///
+  /// In en, this message translates to:
+  /// **'The end must be after the start.'**
+  String get busyOrder;
+
+  /// Error of a blocked time in the past
+  ///
+  /// In en, this message translates to:
+  /// **'This time is already over.'**
+  String get busyPast;
+
+  /// Error of a blocked time
+  ///
+  /// In en, this message translates to:
+  /// **'A busy time is at most 31 days long.'**
+  String get busyLong;
+
+  /// Notice while a time is blocked
+  ///
+  /// In en, this message translates to:
+  /// **'You have a booking in this time: {title}. The booking stays.'**
+  String busyMeets(String title);
+
+  /// Message with Undo
+  ///
+  /// In en, this message translates to:
+  /// **'Busy time removed'**
+  String get busyRemoved;
+
+  /// Title of the dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Change busy time'**
+  String get busyEdit;
+
+  /// Button that takes a blocked time away
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get busyRemove;
+
+  /// Reason why the form is closed
+  ///
+  /// In en, this message translates to:
+  /// **'You are offline. Blocking time needs a connection, so that nobody books it in the meantime.'**
+  String get busyOffline;
+
+  /// A change that waits to be sent
+  ///
+  /// In en, this message translates to:
+  /// **'Busy time'**
+  String get changeBusy;
+
+  /// Title of an unknown booking
+  ///
+  /// In en, this message translates to:
+  /// **'This booking does not exist or was deleted'**
+  String get bookingGone;
+
+  /// The time of a booking on the clock of the member
+  ///
+  /// In en, this message translates to:
+  /// **'{when} your time'**
+  String bookingYour(String when);
+
+  /// The time of a booking on the clock of the visitor
+  ///
+  /// In en, this message translates to:
+  /// **'{when} for {name} ({zone})'**
+  String bookingTheirs(String when, String name, String zone);
+
+  /// Title of a part of a booking
+  ///
+  /// In en, this message translates to:
+  /// **'Answers'**
+  String get bookingAnswers;
+
+  /// Title of a part of a booking
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get bookingHistory;
+
+  /// Where a meeting takes place
+  ///
+  /// In en, this message translates to:
+  /// **'Video call'**
+  String get placeVideo;
+
+  /// Where a meeting takes place
+  ///
+  /// In en, this message translates to:
+  /// **'Phone call'**
+  String get placePhone;
+
+  /// Where a meeting takes place
+  ///
+  /// In en, this message translates to:
+  /// **'In person'**
+  String get placePerson;
+
+  /// Where a meeting takes place
+  ///
+  /// In en, this message translates to:
+  /// **'I will send the details'**
+  String get placeLater;
+
+  /// State of a booking
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed'**
+  String get bookingConfirmed;
+
+  /// State of a booking
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled by {name} on {day}'**
+  String bookingCancelledBy(String name, String day);
+
+  /// State of a booking
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled on {day}: the owner of {email} says they did not book it'**
+  String bookingNotTheirs(String day, String email);
+
+  /// The reason of a cancelled booking
+  ///
+  /// In en, this message translates to:
+  /// **'Reason: {reason}'**
+  String bookingReason(String reason);
+
+  /// How a booking was confirmed
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed by the visitor\'s email link'**
+  String get howLink;
+
+  /// How a booking was confirmed
+  ///
+  /// In en, this message translates to:
+  /// **'The visitor had written to you before'**
+  String get howKnown;
+
+  /// How a booking was confirmed
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed on screen only: no email was sent to {email}'**
+  String howScreen(String email);
+
+  /// Entry in the history of a booking
+  ///
+  /// In en, this message translates to:
+  /// **'Booked on {day}'**
+  String bookedOn(String day);
+
+  /// Entry in the history of a booking
+  ///
+  /// In en, this message translates to:
+  /// **'Moved from {from} to {to}'**
+  String movedOn(String from, String to);
+
+  /// Button of a booking
+  ///
+  /// In en, this message translates to:
+  /// **'Move to another time'**
+  String get moveBooking;
+
+  /// Title before a booking is moved
+  ///
+  /// In en, this message translates to:
+  /// **'Tell {name} about the new time?'**
+  String moveTell(String name);
+
+  /// Text before a booking is moved
+  ///
+  /// In en, this message translates to:
+  /// **'{when}. They get an email with the new time.'**
+  String moveTellText(String when);
+
+  /// Text before a booking is moved
+  ///
+  /// In en, this message translates to:
+  /// **'{when}. Emails are not switched on here, so {name} gets no message. Tell them yourself.'**
+  String moveNoMail(String when, String name);
+
+  /// Button that moves a booking
+  ///
+  /// In en, this message translates to:
+  /// **'Move and send'**
+  String get moveSend;
+
+  /// Button that moves a booking when no email goes out
+  ///
+  /// In en, this message translates to:
+  /// **'Move'**
+  String get moveOnly;
+
+  /// Message
+  ///
+  /// In en, this message translates to:
+  /// **'Booking moved'**
+  String get bookingMoved;
+
+  /// Message after a booking could not be moved
+  ///
+  /// In en, this message translates to:
+  /// **'That time was just taken. Pick another.'**
+  String get bookingTaken;
+
+  /// Button and title
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel booking'**
+  String get cancelBooking;
+
+  /// Title of a question
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this booking?'**
+  String get cancelAsk;
+
+  /// Text of a question
+  ///
+  /// In en, this message translates to:
+  /// **'{name} gets an email saying it is cancelled.'**
+  String cancelTell(String name);
+
+  /// Text of a question
+  ///
+  /// In en, this message translates to:
+  /// **'Emails are not switched on here, so {name} gets no message. Tell them yourself.'**
+  String cancelNoMail(String name);
+
+  /// Label of a field
+  ///
+  /// In en, this message translates to:
+  /// **'Reason (optional)'**
+  String get cancelReason;
+
+  /// Button that leaves a booking as it is
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it'**
+  String get keepBooking;
+
+  /// Message
+  ///
+  /// In en, this message translates to:
+  /// **'Booking cancelled'**
+  String get bookingCancelled;
+
+  /// Banner of a booking
+  ///
+  /// In en, this message translates to:
+  /// **'You are offline. Moving or cancelling needs a connection.'**
+  String get bookingOffline;
+
+  /// Button that saves a file for other calendar apps
+  ///
+  /// In en, this message translates to:
+  /// **'Download calendar file'**
+  String get calendarFile;
+
+  /// Under the choice of a time
+  ///
+  /// In en, this message translates to:
+  /// **'No times are free in these two weeks.'**
+  String get noFreeTimes;
+
+  /// Title of the choice of a time
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a time'**
+  String get pickTime;
+
+  /// Button to the next two weeks
+  ///
+  /// In en, this message translates to:
+  /// **'Later days'**
+  String get laterDays;
+
+  /// Button to the two weeks before
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier days'**
+  String get earlierDays;
+
+  /// Button of a booking
+  ///
+  /// In en, this message translates to:
+  /// **'Open lead'**
+  String get openLeadOf;
+
+  /// Button of a booking
+  ///
+  /// In en, this message translates to:
+  /// **'Open client'**
+  String get openClientOf;
+
+  /// Title of the settings of the booking page
+  ///
+  /// In en, this message translates to:
+  /// **'Booking page'**
+  String get bookingSettings;
+
+  /// Title before the page is set up
+  ///
+  /// In en, this message translates to:
+  /// **'Let clients book a call with you'**
+  String get bookingIntroTitle;
+
+  /// Text before the page is set up
+  ///
+  /// In en, this message translates to:
+  /// **'They pick a time that suits you both, and it arrives in Tapish as a lead with a task.'**
+  String get bookingIntroText;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Set up my booking page'**
+  String get bookingStart;
+
+  /// Name of the first meeting type
+  ///
+  /// In en, this message translates to:
+  /// **'Intro call'**
+  String get firstType;
+
+  /// Banner of the settings of the booking page
+  ///
+  /// In en, this message translates to:
+  /// **'You are offline. The booking page needs a connection.'**
+  String get bookingOffline2;
+
+  /// Banner in the demo
+  ///
+  /// In en, this message translates to:
+  /// **'This is a sample. Its page has no address on the internet, so nobody can book.'**
+  String get bookingNoSite;
+
+  /// Banner of the booking page
+  ///
+  /// In en, this message translates to:
+  /// **'Emails are not switched on for this server. Visitors see the details on the screen only, and unknown people do not have to confirm by email.'**
+  String get bookingNoMail;
+
+  /// Banner of the booking page
+  ///
+  /// In en, this message translates to:
+  /// **'Until {day} your page confirms bookings on screen only. People who have not written to you before get no email, because two or more booking emails were reported or not delivered in 7 days.'**
+  String bookingScreenOnly(String day);
+
+  /// Switch
+  ///
+  /// In en, this message translates to:
+  /// **'The page is on'**
+  String get pageOn;
+
+  /// Heading of a list
+  ///
+  /// In en, this message translates to:
+  /// **'Before the page can go on:'**
+  String get pageBefore;
+
+  /// What is missing
+  ///
+  /// In en, this message translates to:
+  /// **'One meeting type must be on'**
+  String get needType;
+
+  /// What is missing
+  ///
+  /// In en, this message translates to:
+  /// **'Your hours need at least one time'**
+  String get needHours;
+
+  /// What is missing
+  ///
+  /// In en, this message translates to:
+  /// **'Look once at the emails your visitors get'**
+  String get needEmails;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Copy link'**
+  String get copyLink;
+
+  /// Message
+  ///
+  /// In en, this message translates to:
+  /// **'Link copied'**
+  String get linkCopied;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Open page'**
+  String get openPage;
+
+  /// Title of a part
+  ///
+  /// In en, this message translates to:
+  /// **'Page details'**
+  String get pageDetails;
+
+  /// Label of a field
+  ///
+  /// In en, this message translates to:
+  /// **'Address name'**
+  String get pageName;
+
+  /// Help under the name of the page
+  ///
+  /// In en, this message translates to:
+  /// **'Your page is at {address}'**
+  String pageNameHelp(String address);
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'Use 3 to 40 letters, digits or hyphens. The first is a letter.'**
+  String get pageNameBad;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'That name is taken. Try another.'**
+  String get pageNameTaken;
+
+  /// Label of a field
+  ///
+  /// In en, this message translates to:
+  /// **'Intro'**
+  String get pageIntro;
+
+  /// Label of a field
+  ///
+  /// In en, this message translates to:
+  /// **'Link to your privacy policy'**
+  String get pagePrivacy;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'Type a web address that starts with https://.'**
+  String get httpsBad;
+
+  /// Label of a choice
+  ///
+  /// In en, this message translates to:
+  /// **'Visitors can change or cancel until'**
+  String get pageCutoff;
+
+  /// A choice of time before a meeting
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{the start} =1{1 hour before} other{{n} hours before}}'**
+  String hoursBefore(int n);
+
+  /// Title of a part
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting types'**
+  String get meetingTypes;
+
+  /// Line under a meeting type
+  ///
+  /// In en, this message translates to:
+  /// **'{n} minutes, {place}'**
+  String typeLine(int n, String place);
+
+  /// Word on a meeting type that is off
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get typeOff;
+
+  /// Button and title
+  ///
+  /// In en, this message translates to:
+  /// **'Add meeting type'**
+  String get addType;
+
+  /// Reason why no second one can be added
+  ///
+  /// In en, this message translates to:
+  /// **'The Free plan has one meeting type.'**
+  String get typePlan;
+
+  /// Title of a part and a screen
+  ///
+  /// In en, this message translates to:
+  /// **'Hours and days off'**
+  String get hoursTitle;
+
+  /// Notice
+  ///
+  /// In en, this message translates to:
+  /// **'You have no hours set, so nobody can book.'**
+  String get hoursNone;
+
+  /// Line under the hours
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{No days off coming up} =1{1 day off coming up} other{{n} days off coming up}}'**
+  String daysOffCount(int n);
+
+  /// Button and title
+  ///
+  /// In en, this message translates to:
+  /// **'See the emails your visitors get'**
+  String get seeEmails;
+
+  /// Text above the emails
+  ///
+  /// In en, this message translates to:
+  /// **'A person who has not written to you before confirms by email first. Until they do, the time is held for 30 minutes and nothing reaches your calendar.'**
+  String get seeEmailsText;
+
+  /// Subject of an email
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm your booking'**
+  String get mailConfirm;
+
+  /// Words of an email
+  ///
+  /// In en, this message translates to:
+  /// **'Please confirm this meeting. The time is held for you for 30 minutes. If you do nothing, it is given up and you get no more email about it.'**
+  String get mailConfirmText;
+
+  /// Subject of an email
+  ///
+  /// In en, this message translates to:
+  /// **'Booked'**
+  String get mailBooked;
+
+  /// Words of an email
+  ///
+  /// In en, this message translates to:
+  /// **'Your meeting is booked. With the time, the place, your note, a calendar file and a link to change or cancel.'**
+  String get mailBookedText;
+
+  /// Subject of an email
+  ///
+  /// In en, this message translates to:
+  /// **'New time'**
+  String get mailMoved;
+
+  /// Words of an email
+  ///
+  /// In en, this message translates to:
+  /// **'Your meeting has a new time. With the new and the earlier time, a calendar file and a link to change or cancel.'**
+  String get mailMovedText;
+
+  /// Subject of an email
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder'**
+  String get mailReminder;
+
+  /// Words of an email
+  ///
+  /// In en, this message translates to:
+  /// **'A reminder of your meeting. With the time, the place and a link to change or cancel.'**
+  String get mailReminderText;
+
+  /// Under the emails
+  ///
+  /// In en, this message translates to:
+  /// **'Every one also has your business name and postal address, and a link for people who did not book.'**
+  String get mailAlways;
+
+  /// Label of a field
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get typeName;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'Give the meeting type a name.'**
+  String get typeNameMissing;
+
+  /// Label of a field
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get typeAbout;
+
+  /// Label of a choice
+  ///
+  /// In en, this message translates to:
+  /// **'Length'**
+  String get typeLength;
+
+  /// A length of time
+  ///
+  /// In en, this message translates to:
+  /// **'{n} minutes'**
+  String minutesLong(int n);
+
+  /// Label of a choice
+  ///
+  /// In en, this message translates to:
+  /// **'Gap before'**
+  String get typeBeforeGap;
+
+  /// Label of a choice
+  ///
+  /// In en, this message translates to:
+  /// **'Gap after'**
+  String get typeAfterGap;
+
+  /// Label of a choice
+  ///
+  /// In en, this message translates to:
+  /// **'Notice needed'**
+  String get typeNotice;
+
+  /// A length of time
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{None} =1{1 hour} other{{n} hours}}'**
+  String hoursLong(int n);
+
+  /// A length of time
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 day} other{{n} days}}'**
+  String daysLong(int n);
+
+  /// Label of a choice
+  ///
+  /// In en, this message translates to:
+  /// **'How far ahead'**
+  String get typeAhead;
+
+  /// Label of a choice
+  ///
+  /// In en, this message translates to:
+  /// **'Most per day'**
+  String get typeMost;
+
+  /// Label of a choice
+  ///
+  /// In en, this message translates to:
+  /// **'Times start every'**
+  String get typeEvery;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'With these two settings no times can be offered. Shorten the notice or look further ahead.'**
+  String get typeNever;
+
+  /// Label of a choice
+  ///
+  /// In en, this message translates to:
+  /// **'Where'**
+  String get typeWhere;
+
+  /// Label of a field
+  ///
+  /// In en, this message translates to:
+  /// **'Link to your video call'**
+  String get typeVideo;
+
+  /// Label of a field
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get typeAddress;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'Type the address.'**
+  String get typeAddressMissing;
+
+  /// Help
+  ///
+  /// In en, this message translates to:
+  /// **'The visitor is asked for a phone number.'**
+  String get typePhoneHelp;
+
+  /// Title of a part
+  ///
+  /// In en, this message translates to:
+  /// **'Questions'**
+  String get typeQuestions;
+
+  /// Text of a part
+  ///
+  /// In en, this message translates to:
+  /// **'Name, email and \"What do you need?\" are always asked.'**
+  String get typeQuestionsText;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Add question'**
+  String get addQuestion;
+
+  /// Label of a field
+  ///
+  /// In en, this message translates to:
+  /// **'Question'**
+  String get question;
+
+  /// Label of a choice
+  ///
+  /// In en, this message translates to:
+  /// **'Kind of answer'**
+  String get questionKind;
+
+  /// A kind of answer
+  ///
+  /// In en, this message translates to:
+  /// **'Short answer'**
+  String get kindShort;
+
+  /// A kind of answer
+  ///
+  /// In en, this message translates to:
+  /// **'Long answer'**
+  String get kindLong;
+
+  /// A kind of answer
+  ///
+  /// In en, this message translates to:
+  /// **'One from a list'**
+  String get kindChoice;
+
+  /// A kind of answer
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number'**
+  String get kindPhone;
+
+  /// Label of a field
+  ///
+  /// In en, this message translates to:
+  /// **'Choices, one on each line'**
+  String get questionOptions;
+
+  /// Switch
+  ///
+  /// In en, this message translates to:
+  /// **'Must be answered'**
+  String get questionRequired;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'Each question needs its words, and a list needs 2 to 20 choices.'**
+  String get questionMissing;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Remove question {n}'**
+  String removeQuestion(int n);
+
+  /// Label of a choice
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder to the visitor'**
+  String get typeRemind;
+
+  /// A time of a reminder
+  ///
+  /// In en, this message translates to:
+  /// **'24 hours before'**
+  String get remindDay;
+
+  /// A time of a reminder
+  ///
+  /// In en, this message translates to:
+  /// **'1 hour before'**
+  String get remindHour;
+
+  /// No reminder
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get remindNone;
+
+  /// Label of a field
+  ///
+  /// In en, this message translates to:
+  /// **'Extra note in the confirmation'**
+  String get typeNote;
+
+  /// Switch
+  ///
+  /// In en, this message translates to:
+  /// **'This meeting type can be booked'**
+  String get typeOn;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Delete meeting type'**
+  String get deleteType;
+
+  /// Title of a question
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this meeting type?'**
+  String get deleteTypeAsk;
+
+  /// Text of a question
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{Nobody has booked it for a time to come.} =1{1 booking stays in your calendar.} other{{n} bookings stay in your calendar.}}'**
+  String deleteTypeText(int n);
+
+  /// Title
+  ///
+  /// In en, this message translates to:
+  /// **'This meeting type does not exist or was deleted'**
+  String get typeGone;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the booking page settings'**
+  String get backToBooking;
+
+  /// Text above the hours
+  ///
+  /// In en, this message translates to:
+  /// **'These hours are in {zone}. Bookings already made keep their times.'**
+  String hoursIn(String zone);
+
+  /// Label of a choice
+  ///
+  /// In en, this message translates to:
+  /// **'Time zone of your hours'**
+  String get hoursZone;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Add a time on {day}'**
+  String addHours(String day);
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {from} to {until} on {day}'**
+  String removeHours(String from, String until, String day);
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Copy Monday to the weekdays'**
+  String get copyHours;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'These times overlap. Change one of them.'**
+  String get hoursOverlap;
+
+  /// Label of a start time
+  ///
+  /// In en, this message translates to:
+  /// **'{day}, from'**
+  String dayFrom(String day);
+
+  /// Label of an end time
+  ///
+  /// In en, this message translates to:
+  /// **'{day}, until'**
+  String dayUntil(String day);
+
+  /// Title of a part
+  ///
+  /// In en, this message translates to:
+  /// **'Days off'**
+  String get daysOff;
+
+  /// Button and title
+  ///
+  /// In en, this message translates to:
+  /// **'Add days off'**
+  String get addDaysOff;
+
+  /// Button
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {day}'**
+  String dayOffRemove(String day);
+
+  /// Message with Undo
+  ///
+  /// In en, this message translates to:
+  /// **'Day off removed'**
+  String get dayOffRemoved;
+
+  /// Notice
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{You have 1 booking on these days. It stays unless you cancel it.} other{You have {n} bookings on these days. They stay unless you cancel them.}}'**
+  String dayOffBookings(int n);
+
+  /// Title of a part
+  ///
+  /// In en, this message translates to:
+  /// **'What visitors see'**
+  String get visitorsSee;
+
+  /// Text of a part
+  ///
+  /// In en, this message translates to:
+  /// **'Free times in the next 14 days, on your own clock.'**
+  String get visitorsSeeText;
+
+  /// What starts an automation
+  ///
+  /// In en, this message translates to:
+  /// **'A meeting is booked'**
+  String get startBooked;
+
+  /// A kind of notification
+  ///
+  /// In en, this message translates to:
+  /// **'Someone books, moves or cancels a meeting'**
+  String get kindBooked;
+
+  /// Where a lead comes from
+  ///
+  /// In en, this message translates to:
+  /// **'Booked'**
+  String get originBooking;
+
+  /// Subject of an email
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get mailOffSubject;
+
+  /// Words of an email
+  ///
+  /// In en, this message translates to:
+  /// **'This meeting is cancelled. With the reason, if there is one, and a link to book another time.'**
+  String get mailOffText;
+
+  /// On a task that ended with its booking
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled: booking'**
+  String get taskMeetingOff;
+
+  /// Line under Booking page in the settings
+  ///
+  /// In en, this message translates to:
+  /// **'Let people book a call with you'**
+  String get moreBooking;
 }
 
 class _StringsDelegate extends LocalizationsDelegate<Strings> {

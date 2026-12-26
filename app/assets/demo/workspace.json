@@ -900,5 +900,225 @@
       "created_at": "@-1d"
     }
   ],
-  "approvals": []
+  "approvals": [],
+  "booking_page": {
+    "id": "demo-page",
+    "slug": "lena-fischer",
+    "is_on": true,
+    "intro": "I build apps, dashboards and the systems behind them. Pick a time and tell me what you need.",
+    "privacy_url": "",
+    "cutoff_hours": 2,
+    "time_zone": "America/Chicago",
+    "hours": {
+      "1": [
+        [
+          "09:00",
+          "12:00"
+        ],
+        [
+          "13:00",
+          "17:00"
+        ]
+      ],
+      "2": [
+        [
+          "09:00",
+          "12:00"
+        ],
+        [
+          "13:00",
+          "17:00"
+        ]
+      ],
+      "3": [
+        [
+          "09:00",
+          "12:00"
+        ],
+        [
+          "13:00",
+          "17:00"
+        ]
+      ],
+      "4": [
+        [
+          "09:00",
+          "12:00"
+        ],
+        [
+          "13:00",
+          "17:00"
+        ]
+      ],
+      "5": [
+        [
+          "09:00",
+          "12:00"
+        ],
+        [
+          "13:00",
+          "17:00"
+        ]
+      ]
+    },
+    "days_off": [
+      {
+        "from": "2099-12-24",
+        "to": "2099-12-26",
+        "label": "Holidays"
+      }
+    ],
+    "types": [
+      {
+        "id": "intro",
+        "slug": "intro-call",
+        "name": "Intro call",
+        "about": "Half an hour to see if I can help.",
+        "minutes": 30,
+        "before": 0,
+        "after": 15,
+        "notice": 12,
+        "ahead": 30,
+        "most": 4,
+        "every": 30,
+        "place": "video",
+        "where": "https://meet.example/northlight",
+        "questions": [
+          {
+            "kind": "choice",
+            "label": "What is your budget?",
+            "options": [
+              "Under $2,000",
+              "$2,000 to $10,000",
+              "More than $10,000"
+            ],
+            "required": false
+          }
+        ],
+        "remind": 24,
+        "note": "Bring one example of an app you like.",
+        "on": true
+      },
+      {
+        "id": "review",
+        "slug": "project-review",
+        "name": "Project review",
+        "about": "For clients: we look at what is done and what comes next.",
+        "minutes": 60,
+        "before": 15,
+        "after": 15,
+        "notice": 24,
+        "ahead": 60,
+        "most": 2,
+        "every": 60,
+        "place": "phone",
+        "where": "",
+        "questions": [],
+        "remind": 24,
+        "note": "",
+        "on": true
+      }
+    ]
+  },
+  "bookings": [
+    {
+      "id": "booking-1",
+      "account_id": "demo-person",
+      "page_id": "demo-page",
+      "type_id": "intro",
+      "title": "Intro call",
+      "place": "video",
+      "place_words": "https://meet.example/northlight",
+      "starts_at": "@d+1 15:00",
+      "ends_at": "@d+1 15:30",
+      "state": "confirmed",
+      "how": "known",
+      "visitor_name": "Sanne de Wit",
+      "visitor_email": "sanne@windveld.example",
+      "visitor_phone": "",
+      "visitor_zone": "Europe/Amsterdam",
+      "answers": [
+        {
+          "label": "What do you need?",
+          "answer": "A rebuild of our energy dashboard. The current one takes a minute to load."
+        },
+        {
+          "label": "What is your budget?",
+          "answer": "More than $10,000"
+        }
+      ],
+      "lead_id": "lead-2",
+      "client_id": null,
+      "moves": 1,
+      "history": [
+        {
+          "at": "@-1d",
+          "what": "booked",
+          "to": "@d+0 11:00"
+        },
+        {
+          "at": "@-5h",
+          "what": "moved",
+          "from": "@d+0 11:00",
+          "to": "@d+1 15:00",
+          "by": "visitor"
+        }
+      ],
+      "created_at": "@-1d"
+    },
+    {
+      "id": "booking-2",
+      "account_id": "demo-person",
+      "page_id": "demo-page",
+      "type_id": "review",
+      "title": "Project review",
+      "place": "phone",
+      "place_words": "",
+      "starts_at": "@d+3 10:00",
+      "ends_at": "@d+3 11:00",
+      "state": "confirmed",
+      "how": "known",
+      "visitor_name": "Oliver Finch",
+      "visitor_email": "oliver@harbourfinch.example",
+      "visitor_phone": "+44 20 7946 0102",
+      "visitor_zone": "Europe/London",
+      "answers": [
+        {
+          "label": "What do you need?",
+          "answer": "The plan for the next three months."
+        }
+      ],
+      "lead_id": null,
+      "client_id": "client-1",
+      "moves": 0,
+      "history": [
+        {
+          "at": "@-2d",
+          "what": "booked",
+          "to": "@d+3 10:00"
+        }
+      ],
+      "created_at": "@-2d"
+    }
+  ],
+  "busy_times": [
+    {
+      "id": "busy-1",
+      "account_id": "demo-person",
+      "starts_at": "@d+1 12:00",
+      "ends_at": "@d+1 13:30",
+      "all_day": false,
+      "label": "Dentist",
+      "created_at": "@-3d"
+    },
+    {
+      "id": "busy-2",
+      "account_id": "demo-person",
+      "starts_at": "@d+6 00:00",
+      "ends_at": "@d+7 00:00",
+      "all_day": true,
+      "label": "Conference",
+      "created_at": "@-9d"
+    }
+  ]
 }

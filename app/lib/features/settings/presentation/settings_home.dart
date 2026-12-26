@@ -203,6 +203,12 @@ class SettingsHome extends ConsumerWidget {
                 s.mailSettingsLine,
               ),
               row(
+                s.bookingSettings,
+                TapishIcons.calendar,
+                Routes.bookingPage,
+                s.moreBooking,
+              ),
+              row(
                 s.templates,
                 TapishIcons.proposals,
                 Routes.templates,

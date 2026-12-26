@@ -3449,4 +3449,415 @@ class LongStrings extends StringsEn {
   String get changeNotice => lengthen(super.changeNotice);
   @override
   String get autoRules => lengthen(super.autoRules);
+  @override
+  String get calendar => lengthen(super.calendar);
+  @override
+  String get moreCalendar => lengthen(super.moreCalendar);
+  @override
+  String get viewAgenda => lengthen(super.viewAgenda);
+  @override
+  String get viewWeek => lengthen(super.viewWeek);
+  @override
+  String get viewMonth => lengthen(super.viewMonth);
+  @override
+  String get earlier => lengthen(super.earlier);
+  @override
+  String get laterPeriod => lengthen(super.laterPeriod);
+  @override
+  String timesIn(String zone) => lengthen(super.timesIn(zone));
+  @override
+  String get kindTask => lengthen(super.kindTask);
+  @override
+  String get kindFollowUp => lengthen(super.kindFollowUp);
+  @override
+  String get kindEmail => lengthen(super.kindEmail);
+  @override
+  String get kindBooking => lengthen(super.kindBooking);
+  @override
+  String get kindBusy => lengthen(super.kindBusy);
+  @override
+  String kindShown(String kind) => lengthen(super.kindShown(kind));
+  @override
+  String kindHidden(String kind) => lengthen(super.kindHidden(kind));
+  @override
+  String get blockTime => lengthen(super.blockTime);
+  @override
+  String get addTaskHere => lengthen(super.addTaskHere);
+  @override
+  String get blockThis => lengthen(super.blockThis);
+  @override
+  String get nothingToday => lengthen(super.nothingToday);
+  @override
+  String get nothingDay => lengthen(super.nothingDay);
+  @override
+  String get calendarEmpty => lengthen(super.calendarEmpty);
+  @override
+  String get calendarEmptyText => lengthen(super.calendarEmptyText);
+  @override
+  String get calendarHidden => lengthen(super.calendarHidden);
+  @override
+  String get showEverything => lengthen(super.showEverything);
+  @override
+  String get calendarError => lengthen(super.calendarError);
+  @override
+  String get calendarOffline => lengthen(super.calendarOffline);
+  @override
+  String get allDay => lengthen(super.allDay);
+  @override
+  String moreItems(int n) => lengthen(super.moreItems(n));
+  @override
+  String itemsCount(int n) => lengthen(super.itemsCount(n));
+  @override
+  String timeFor(String time, String name) =>
+      lengthen(super.timeFor(time, name));
+  @override
+  String timeRange(String from, String until) =>
+      lengthen(super.timeRange(from, until));
+  @override
+  String itemSpoken(String kind, String title, String when) =>
+      lengthen(super.itemSpoken(kind, title, when));
+  @override
+  String get itemDone => lengthen(super.itemDone);
+  @override
+  String get itemPast => lengthen(super.itemPast);
+  @override
+  String get busyStarts => lengthen(super.busyStarts);
+  @override
+  String get busyEnds => lengthen(super.busyEnds);
+  @override
+  String get busyFrom => lengthen(super.busyFrom);
+  @override
+  String get busyUntil => lengthen(super.busyUntil);
+  @override
+  String get busyLabel => lengthen(super.busyLabel);
+  @override
+  String get busyLabelHelp => lengthen(super.busyLabelHelp);
+  @override
+  String get busyOrder => lengthen(super.busyOrder);
+  @override
+  String get busyPast => lengthen(super.busyPast);
+  @override
+  String get busyLong => lengthen(super.busyLong);
+  @override
+  String busyMeets(String title) => lengthen(super.busyMeets(title));
+  @override
+  String get busyRemoved => lengthen(super.busyRemoved);
+  @override
+  String get busyEdit => lengthen(super.busyEdit);
+  @override
+  String get busyRemove => lengthen(super.busyRemove);
+  @override
+  String get busyOffline => lengthen(super.busyOffline);
+  @override
+  String get changeBusy => lengthen(super.changeBusy);
+  @override
+  String get bookingGone => lengthen(super.bookingGone);
+  @override
+  String bookingYour(String when) => lengthen(super.bookingYour(when));
+  @override
+  String bookingTheirs(String when, String name, String zone) =>
+      lengthen(super.bookingTheirs(when, name, zone));
+  @override
+  String get bookingAnswers => lengthen(super.bookingAnswers);
+  @override
+  String get bookingHistory => lengthen(super.bookingHistory);
+  @override
+  String get placeVideo => lengthen(super.placeVideo);
+  @override
+  String get placePhone => lengthen(super.placePhone);
+  @override
+  String get placePerson => lengthen(super.placePerson);
+  @override
+  String get placeLater => lengthen(super.placeLater);
+  @override
+  String get bookingConfirmed => lengthen(super.bookingConfirmed);
+  @override
+  String bookingCancelledBy(String name, String day) =>
+      lengthen(super.bookingCancelledBy(name, day));
+  @override
+  String bookingNotTheirs(String day, String email) =>
+      lengthen(super.bookingNotTheirs(day, email));
+  @override
+  String bookingReason(String reason) => lengthen(super.bookingReason(reason));
+  @override
+  String get howLink => lengthen(super.howLink);
+  @override
+  String get howKnown => lengthen(super.howKnown);
+  @override
+  String howScreen(String email) => lengthen(super.howScreen(email));
+  @override
+  String bookedOn(String day) => lengthen(super.bookedOn(day));
+  @override
+  String movedOn(String from, String to) => lengthen(super.movedOn(from, to));
+  @override
+  String get moveBooking => lengthen(super.moveBooking);
+  @override
+  String moveTell(String name) => lengthen(super.moveTell(name));
+  @override
+  String moveTellText(String when) => lengthen(super.moveTellText(when));
+  @override
+  String moveNoMail(String when, String name) =>
+      lengthen(super.moveNoMail(when, name));
+  @override
+  String get moveSend => lengthen(super.moveSend);
+  @override
+  String get moveOnly => lengthen(super.moveOnly);
+  @override
+  String get bookingMoved => lengthen(super.bookingMoved);
+  @override
+  String get bookingTaken => lengthen(super.bookingTaken);
+  @override
+  String get cancelBooking => lengthen(super.cancelBooking);
+  @override
+  String get cancelAsk => lengthen(super.cancelAsk);
+  @override
+  String cancelTell(String name) => lengthen(super.cancelTell(name));
+  @override
+  String cancelNoMail(String name) => lengthen(super.cancelNoMail(name));
+  @override
+  String get cancelReason => lengthen(super.cancelReason);
+  @override
+  String get keepBooking => lengthen(super.keepBooking);
+  @override
+  String get bookingCancelled => lengthen(super.bookingCancelled);
+  @override
+  String get bookingOffline => lengthen(super.bookingOffline);
+  @override
+  String get calendarFile => lengthen(super.calendarFile);
+  @override
+  String get noFreeTimes => lengthen(super.noFreeTimes);
+  @override
+  String get pickTime => lengthen(super.pickTime);
+  @override
+  String get laterDays => lengthen(super.laterDays);
+  @override
+  String get earlierDays => lengthen(super.earlierDays);
+  @override
+  String get openLeadOf => lengthen(super.openLeadOf);
+  @override
+  String get openClientOf => lengthen(super.openClientOf);
+  @override
+  String get bookingSettings => lengthen(super.bookingSettings);
+  @override
+  String get bookingIntroTitle => lengthen(super.bookingIntroTitle);
+  @override
+  String get bookingIntroText => lengthen(super.bookingIntroText);
+  @override
+  String get bookingStart => lengthen(super.bookingStart);
+  @override
+  String get firstType => lengthen(super.firstType);
+  @override
+  String get bookingOffline2 => lengthen(super.bookingOffline2);
+  @override
+  String get bookingNoSite => lengthen(super.bookingNoSite);
+  @override
+  String get bookingNoMail => lengthen(super.bookingNoMail);
+  @override
+  String bookingScreenOnly(String day) =>
+      lengthen(super.bookingScreenOnly(day));
+  @override
+  String get pageOn => lengthen(super.pageOn);
+  @override
+  String get pageBefore => lengthen(super.pageBefore);
+  @override
+  String get needType => lengthen(super.needType);
+  @override
+  String get needHours => lengthen(super.needHours);
+  @override
+  String get needEmails => lengthen(super.needEmails);
+  @override
+  String get copyLink => lengthen(super.copyLink);
+  @override
+  String get linkCopied => lengthen(super.linkCopied);
+  @override
+  String get openPage => lengthen(super.openPage);
+  @override
+  String get pageDetails => lengthen(super.pageDetails);
+  @override
+  String get pageName => lengthen(super.pageName);
+  @override
+  String pageNameHelp(String address) => lengthen(super.pageNameHelp(address));
+  @override
+  String get pageNameBad => lengthen(super.pageNameBad);
+  @override
+  String get pageNameTaken => lengthen(super.pageNameTaken);
+  @override
+  String get pageIntro => lengthen(super.pageIntro);
+  @override
+  String get pagePrivacy => lengthen(super.pagePrivacy);
+  @override
+  String get httpsBad => lengthen(super.httpsBad);
+  @override
+  String get pageCutoff => lengthen(super.pageCutoff);
+  @override
+  String hoursBefore(int n) => lengthen(super.hoursBefore(n));
+  @override
+  String get meetingTypes => lengthen(super.meetingTypes);
+  @override
+  String typeLine(int n, String place) => lengthen(super.typeLine(n, place));
+  @override
+  String get typeOff => lengthen(super.typeOff);
+  @override
+  String get addType => lengthen(super.addType);
+  @override
+  String get typePlan => lengthen(super.typePlan);
+  @override
+  String get hoursTitle => lengthen(super.hoursTitle);
+  @override
+  String get hoursNone => lengthen(super.hoursNone);
+  @override
+  String daysOffCount(int n) => lengthen(super.daysOffCount(n));
+  @override
+  String get seeEmails => lengthen(super.seeEmails);
+  @override
+  String get seeEmailsText => lengthen(super.seeEmailsText);
+  @override
+  String get mailConfirm => lengthen(super.mailConfirm);
+  @override
+  String get mailConfirmText => lengthen(super.mailConfirmText);
+  @override
+  String get mailBooked => lengthen(super.mailBooked);
+  @override
+  String get mailBookedText => lengthen(super.mailBookedText);
+  @override
+  String get mailMoved => lengthen(super.mailMoved);
+  @override
+  String get mailMovedText => lengthen(super.mailMovedText);
+  @override
+  String get mailReminder => lengthen(super.mailReminder);
+  @override
+  String get mailReminderText => lengthen(super.mailReminderText);
+  @override
+  String get mailAlways => lengthen(super.mailAlways);
+  @override
+  String get typeName => lengthen(super.typeName);
+  @override
+  String get typeNameMissing => lengthen(super.typeNameMissing);
+  @override
+  String get typeAbout => lengthen(super.typeAbout);
+  @override
+  String get typeLength => lengthen(super.typeLength);
+  @override
+  String minutesLong(int n) => lengthen(super.minutesLong(n));
+  @override
+  String get typeBeforeGap => lengthen(super.typeBeforeGap);
+  @override
+  String get typeAfterGap => lengthen(super.typeAfterGap);
+  @override
+  String get typeNotice => lengthen(super.typeNotice);
+  @override
+  String hoursLong(int n) => lengthen(super.hoursLong(n));
+  @override
+  String daysLong(int n) => lengthen(super.daysLong(n));
+  @override
+  String get typeAhead => lengthen(super.typeAhead);
+  @override
+  String get typeMost => lengthen(super.typeMost);
+  @override
+  String get typeEvery => lengthen(super.typeEvery);
+  @override
+  String get typeNever => lengthen(super.typeNever);
+  @override
+  String get typeWhere => lengthen(super.typeWhere);
+  @override
+  String get typeVideo => lengthen(super.typeVideo);
+  @override
+  String get typeAddress => lengthen(super.typeAddress);
+  @override
+  String get typeAddressMissing => lengthen(super.typeAddressMissing);
+  @override
+  String get typePhoneHelp => lengthen(super.typePhoneHelp);
+  @override
+  String get typeQuestions => lengthen(super.typeQuestions);
+  @override
+  String get typeQuestionsText => lengthen(super.typeQuestionsText);
+  @override
+  String get addQuestion => lengthen(super.addQuestion);
+  @override
+  String get question => lengthen(super.question);
+  @override
+  String get questionKind => lengthen(super.questionKind);
+  @override
+  String get kindShort => lengthen(super.kindShort);
+  @override
+  String get kindLong => lengthen(super.kindLong);
+  @override
+  String get kindChoice => lengthen(super.kindChoice);
+  @override
+  String get kindPhone => lengthen(super.kindPhone);
+  @override
+  String get questionOptions => lengthen(super.questionOptions);
+  @override
+  String get questionRequired => lengthen(super.questionRequired);
+  @override
+  String get questionMissing => lengthen(super.questionMissing);
+  @override
+  String removeQuestion(int n) => lengthen(super.removeQuestion(n));
+  @override
+  String get typeRemind => lengthen(super.typeRemind);
+  @override
+  String get remindDay => lengthen(super.remindDay);
+  @override
+  String get remindHour => lengthen(super.remindHour);
+  @override
+  String get remindNone => lengthen(super.remindNone);
+  @override
+  String get typeNote => lengthen(super.typeNote);
+  @override
+  String get typeOn => lengthen(super.typeOn);
+  @override
+  String get deleteType => lengthen(super.deleteType);
+  @override
+  String get deleteTypeAsk => lengthen(super.deleteTypeAsk);
+  @override
+  String deleteTypeText(int n) => lengthen(super.deleteTypeText(n));
+  @override
+  String get typeGone => lengthen(super.typeGone);
+  @override
+  String get backToBooking => lengthen(super.backToBooking);
+  @override
+  String hoursIn(String zone) => lengthen(super.hoursIn(zone));
+  @override
+  String get hoursZone => lengthen(super.hoursZone);
+  @override
+  String addHours(String day) => lengthen(super.addHours(day));
+  @override
+  String removeHours(String from, String until, String day) =>
+      lengthen(super.removeHours(from, until, day));
+  @override
+  String get copyHours => lengthen(super.copyHours);
+  @override
+  String get hoursOverlap => lengthen(super.hoursOverlap);
+  @override
+  String dayFrom(String day) => lengthen(super.dayFrom(day));
+  @override
+  String dayUntil(String day) => lengthen(super.dayUntil(day));
+  @override
+  String get daysOff => lengthen(super.daysOff);
+  @override
+  String get addDaysOff => lengthen(super.addDaysOff);
+  @override
+  String dayOffRemove(String day) => lengthen(super.dayOffRemove(day));
+  @override
+  String get dayOffRemoved => lengthen(super.dayOffRemoved);
+  @override
+  String dayOffBookings(int n) => lengthen(super.dayOffBookings(n));
+  @override
+  String get visitorsSee => lengthen(super.visitorsSee);
+  @override
+  String get visitorsSeeText => lengthen(super.visitorsSeeText);
+  @override
+  String get startBooked => lengthen(super.startBooked);
+  @override
+  String get kindBooked => lengthen(super.kindBooked);
+  @override
+  String get originBooking => lengthen(super.originBooking);
+  @override
+  String get mailOffSubject => lengthen(super.mailOffSubject);
+  @override
+  String get mailOffText => lengthen(super.mailOffText);
+  @override
+  String get taskMeetingOff => lengthen(super.taskMeetingOff);
+  @override
+  String get moreBooking => lengthen(super.moreBooking);
 }

@@ -18,12 +18,14 @@ extension SourceWords on LeadSource {
   String word(Strings s) => switch (this) {
     LeadSource.pasted => s.capturedPasted,
     LeadSource.shared => s.capturedShared,
+    LeadSource.booking => s.originBooking,
     _ => s.capturedTyped,
   };
 
   TapishIconData get icon => switch (this) {
     LeadSource.pasted => TapishIcons.copy,
     LeadSource.shared => TapishIcons.share,
+    LeadSource.booking => TapishIcons.calendar,
     _ => TapishIcons.edit,
   };
 }

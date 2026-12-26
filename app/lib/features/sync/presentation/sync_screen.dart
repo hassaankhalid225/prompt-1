@@ -159,8 +159,9 @@ String changeWords(Strings s, WaitingChange change) {
     SyncTable.automations => s.changeAutomation,
     SyncTable.approvals => s.changeApproval,
     SyncTable.notices => s.changeNotice,
+    SyncTable.busyTimes => s.changeBusy,
     // Written by the server only.
-    SyncTable.enrolments || SyncTable.activity => '',
+    SyncTable.enrolments || SyncTable.activity || SyncTable.bookings => '',
     SyncTable.drafts || SyncTable.draftVersions => s.changeDraft(title),
     SyncTable.templates when isNew => s.changeNewText(title),
     SyncTable.templates when deletes => s.changeTextDeleted(title),

@@ -90,6 +90,7 @@ class _TapishShellState extends ConsumerState<TapishShell> {
         (s.leads, TapishIcons.leads, Routes.myLeads, _Where.all),
         (s.pipeline, TapishIcons.pipeline, Routes.pipeline, _Where.all),
         (s.clients, TapishIcons.clients, Routes.clients, _Where.sidebar),
+        (s.calendar, TapishIcons.calendar, Routes.calendar, _Where.sidebar),
         (
           s.automations,
           TapishIcons.automations,
@@ -116,6 +117,7 @@ class _TapishShellState extends ConsumerState<TapishShell> {
         size == WindowSize.phone &&
         (location.startsWith('${Routes.myLeads}/') ||
             location.startsWith('${Routes.clients}/') ||
+            location.startsWith('${Routes.calendar}/') ||
             location.startsWith('${Routes.automations}/rule') ||
             location == Routes.newAutomation);
     final content = Semantics(
