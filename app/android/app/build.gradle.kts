@@ -14,6 +14,12 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
+    lint {
+        // Lint itself crashes on the source of firebase_core (NoSuchMethodError in JavaDocParser),
+        // and a release build looks at every package. There is little native code of our own.
+        checkReleaseBuilds = false
+    }
+
     defaultConfig {
         applicationId = "app.tapish"
         // You can update the following values to match your application needs.
