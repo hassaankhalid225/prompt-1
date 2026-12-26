@@ -66,6 +66,13 @@ export function sampleDraft(
         : "I would first write a short plan with you, then build the most important part and show it to you early.",
     },
   ];
+  if (long) {
+    paragraphs.push({
+      part: "approach",
+      text:
+        "Before the first step I would like to see what you have already: texts, designs, access and anything that was tried before. That way we use what works and only build what is missing.",
+    });
+  }
   if (brief.length === "detailed") {
     paragraphs.push({
       part: "approach",

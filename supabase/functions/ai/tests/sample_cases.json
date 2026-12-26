@@ -177,6 +177,10 @@
           "text": "This is how I would do it:\n1. We write down what must work first. You get a short plan with the order of the work.\n2. I build that part and show it to you. You try it and say what to change.\n3. I finish the rest, hand everything over and explain how to use it."
         },
         {
+          "part": "approach",
+          "text": "Before the first step I would like to see what you have already: texts, designs, access and anything that was tried before. That way we use what works and only build what is missing."
+        },
+        {
           "part": "proof",
           "text": "I work with Flutter and Firebase. A result from before: Built a booking app. Patients book by phone. Missed visits: -32%."
         },
@@ -275,6 +279,10 @@
         {
           "part": "approach",
           "text": "This is how I would do it:\n1. We write down what must work first. You get a short plan with the order of the work.\n2. I build that part and show it to you. You try it and say what to change.\n3. I finish the rest, hand everything over and explain how to use it."
+        },
+        {
+          "part": "approach",
+          "text": "Before the first step I would like to see what you have already: texts, designs, access and anything that was tried before. That way we use what works and only build what is missing."
         },
         {
           "part": "approach",
@@ -583,6 +591,10 @@
           "text": "This is how I would do it:\n1. We write down what must work first. You get a short plan with the order of the work.\n2. I build that part and show it to you. You try it and say what to change.\n3. I finish the rest, hand everything over and explain how to use it."
         },
         {
+          "part": "approach",
+          "text": "Before the first step I would like to see what you have already: texts, designs, access and anything that was tried before. That way we use what works and only build what is missing."
+        },
+        {
           "part": "proof",
           "text": "I work with Firebase."
         },
@@ -618,6 +630,10 @@
         {
           "part": "approach",
           "text": "This is how I would do it:\n1. We write down what must work first. You get a short plan with the order of the work.\n2. I build that part and show it to you. You try it and say what to change.\n3. I finish the rest, hand everything over and explain how to use it."
+        },
+        {
+          "part": "approach",
+          "text": "Before the first step I would like to see what you have already: texts, designs, access and anything that was tried before. That way we use what works and only build what is missing."
         },
         {
           "part": "next",

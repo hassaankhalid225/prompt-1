@@ -2,6 +2,7 @@ import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tapish/core/sync/data/local_store.dart';
 import 'package:tapish/core/sync/data/sync_engine.dart';
+import 'package:tapish/core/sync/domain/starter_texts.dart';
 import 'package:tapish/core/sync/domain/sync_server.dart';
 
 /// One device: its database and its engine.
@@ -211,6 +212,114 @@ void syncRules(Future<Device> Function({bool second}) connect) {
           (await phone.store.watchConflicts(phone.workspace).first).single;
       expect(notice.fields['field'], 'value');
       expect(notice.fields['lost_value'], {'minor': 100, 'currency': 'USD'});
+    },
+  );
+
+  Map<String, Object?> paragraph(String id, String text) => {
+    'id': id,
+    'part': 'other',
+    'text': text,
+    'ai': true,
+    'checked': true,
+  };
+  String words(LocalRecord draft) => [
+    for (final p in draft.fields['paragraphs']! as List<Object?>)
+      (p! as Map<String, Object?>)['text'],
+  ].join('|');
+
+  test('a draft and its versions reach the other person', () async {
+    final ana = await connect();
+    final mia = await connect(second: true);
+    final lead = await ana.addLead('Bakery site');
+    await ana.store.putRecord(ana.workspace, SyncTable.drafts, lead, {
+      'paragraphs': [paragraph('a', 'Hello')],
+      'made': 'person',
+    });
+    for (final text in ['Hello', 'Hello again']) {
+      await ana.store.insertRecord(ana.workspace, SyncTable.draftVersions, {
+        'draft_id': lead,
+        'made': 'person',
+        'paragraphs': [paragraph('a', text)],
+        'brief': const <String, Object?>{},
+        'made_at': '2026-12-26T10:00:00Z',
+      });
+    }
+    await ana.engine.sync();
+    expect(await ana.outbox(), isEmpty);
+    await mia.engine.sync();
+    final draft = (await mia.records(SyncTable.drafts)).single;
+    expect(draft.id, lead);
+    expect(words(draft), 'Hello');
+    final first =
+        (draft.fields['paragraphs']! as List<Object?>).single!
+            as Map<String, Object?>;
+    // A device cannot say that the AI wrote a text or that it was checked.
+    expect((first['ai'], first['checked']), (false, false));
+    expect([
+      for (final version in await mia.records(SyncTable.draftVersions))
+        version.fields['number'],
+    ], unorderedEquals([1, 2]));
+  });
+
+  test('two texts of one draft are both kept', () async {
+    final ana = await connect();
+    final mia = await connect(second: true);
+    final lead = await ana.addLead('Bakery site');
+    Future<void> writes(Device device, String text) =>
+        device.store.putRecord(device.workspace, SyncTable.drafts, lead, {
+          'paragraphs': [paragraph('a', text)],
+          'made': 'person',
+        });
+    await writes(ana, 'First');
+    await ana.engine.sync();
+    await mia.engine.sync();
+    await writes(ana, 'From Ana');
+    await writes(mia, 'From Mia');
+    await mia.engine.sync();
+    await ana.engine.sync();
+    await mia.engine.sync();
+    for (final device in [ana, mia]) {
+      expect(
+        words((await device.records(SyncTable.drafts)).single),
+        'From Ana',
+      );
+      final kept = (await device.records(SyncTable.draftVersions)).single;
+      expect(kept.fields['made'], 'kept');
+      expect(words(kept), 'From Mia');
+    }
+  });
+
+  test(
+    'a workspace starts with the starter texts, and may change them',
+    () async {
+      final ana = await connect();
+      final mia = await connect(second: true);
+      await ana.engine.sync();
+      final starters = await ana.records(SyncTable.templates);
+      expect(
+        {for (final text in starters) text.fields['name']: text.fields['body']},
+        {for (final text in starterTexts) text.name: text.body},
+      );
+      await ana.store.updateRecord(SyncTable.templates, starters.first.id, {
+        'name': 'Mine',
+      });
+      await ana.store.deleteRecord(SyncTable.templates, starters.last.id);
+      await ana.store.insertRecord(ana.workspace, SyncTable.templates, {
+        'kind': 'snippet',
+        'name': 'Hours',
+        'body': 'I answer within a day.',
+        'tags': ['hours'],
+        'shared': true,
+      });
+      await ana.engine.sync();
+      expect(await ana.outbox(), isEmpty);
+      await mia.engine.sync();
+      final names = [
+        for (final text in await mia.records(SyncTable.templates))
+          text.fields['name'],
+      ];
+      expect(names, containsAll(['Mine', 'Hours']));
+      expect(names, hasLength(starterTexts.length));
     },
   );
 }

@@ -64,6 +64,11 @@ import 'package:tapish/features/workspace/domain/my_workspace.dart';
                   '3. I finish the rest, hand everything over and explain how to use it.'
             : 'I would first write a short plan with you, then build the most important part and show it to you early.',
       ),
+      if (long)
+        (
+          'approach',
+          'Before the first step I would like to see what you have already: texts, designs, access and anything that was tried before. That way we use what works and only build what is missing.',
+        ),
       if (length == DraftLength.detailed)
         (
           'approach',
