@@ -64,6 +64,14 @@ to 44. Every document is being brought into line with it.
 
 ## Next
 
+0. Test server, begun 2026-12-28: the free Supabase project `tapish-staging-db` (`tqnybnfvuyhhjnzogaka`) exists
+   and is **empty**: no migration, function or setting is on it. It is connected to the Vercel project
+   `tapish-staging`, whose environment variables hold its keys (`vercel env pull`). Missing: a Supabase
+   access token of the owner (they said they will give it later). With it:
+   `tool/deploy.js staging`. A cloud session reaches databases over HTTPS only, not on port 5432, so
+   `db push` may have to run from the workflow `deploy.yml`. Supabase's own mail sends 2 emails an hour and only to
+   members of the project's team, so other people cannot sign up before Resend is there.
+   Until then https://tapish-staging.vercel.app runs with accounts in memory (decision 295).
 Phase 1 gate: CI run 51712992508 green (67 tests, web build, Android release build, and the
 journey from Welcome to a lead, back and to the last pipeline stage on an Android 16
 emulator). Not tested: iOS, a real phone.
