@@ -177,7 +177,7 @@ Run from `/app` (setup of a fresh machine: `tool/cloud_setup.sh`). Details: `app
 - Deployment, rollback, backup, restore, watch: `docs/OPERATIONS.md`. The settings of a server are one
   file (`.env.example`); `tool/server/env.js` knows what follows from it (`node --test
   tool/server/env.test.js`). A new setting goes into both. In a cloud session set `NODE_USE_ENV_PROXY=1`
-  for the tools that ask services.
+  for the tools that ask services, and deploy with `--https` (no database port there).
 - Migrations only add, and all run in one session (`create or replace` for helpers in `pg_temp`).
 - iOS: `.github/workflows/ios.yml` builds and walks it on a simulator; `codemagic.yaml` signs.
 

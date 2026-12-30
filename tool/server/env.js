@@ -84,7 +84,13 @@ function hosted(config, env) {
   c.auth.additional_redirect_urls = [`${env.SITE_URL}/auth/return`, 'app.tapish://auth/return'];
   if (env.RESEND_API_KEY && env.MAIL_DOMAIN) {
     c.auth.email.smtp = { enabled: true, host: 'smtp.resend.com', port: 465, user: 'resend', pass: 'env(RESEND_API_KEY)', admin_email: `hello@${env.MAIL_DOMAIN}`, sender_name: 'Tapish' };
+  } else {
+    // Supabase sends its own plain emails then, and refuses other texts or a higher limit.
+    delete c.auth.email.template;
+    delete c.auth.rate_limit.email_sent;
   }
+  // Only Supabase Pro ends sessions that nobody uses.
+  if (env.SUPABASE_PLAN === 'free') delete c.auth.sessions;
   for (const name of ['google', 'apple']) {
     const up = name.toUpperCase();
     if (env[`${up}_CLIENT_ID`] && env[`${up}_CLIENT_SECRET`]) {

@@ -2,8 +2,9 @@
 
 How to put Tapish online, go back, back up, restore, and what to do when something breaks. Tried here:
 the restore, the key check, the watch, the signed Android bundle, and deployment and rollback of the web
-app on the demo. **Not tried yet, because no hosted project exists: everything on a hosted Supabase,
-also the rollback of functions.** Try it on staging first.
+app on the demo. The deployment to a hosted Supabase was done on staging on 2026-12-30 (with `--https`).
+**Not tried yet: `db push` over the database port, the workflow on GitHub with real keys, backup, restore and the
+rollback of functions on a hosted Supabase.** Try them on staging first.
 
 ## Servers
 

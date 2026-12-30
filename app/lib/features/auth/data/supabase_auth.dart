@@ -167,9 +167,17 @@ class SupabaseAuth implements AuthService {
     };
   }
 
+  /// Where a link from outside comes back to: [returnFromProvider] ends it.
+  static String get _back => kIsWeb
+      ? '${Uri.base.resolve('/auth/return')}'
+      : '$appScheme://auth/return';
+
   @override
-  Future<void> sendCode(String email) =>
-      _call(() => _auth.signInWithOtp(email: email));
+  Future<void> sendCode(String email) => _call(
+    // Our own email leads to a page that asks first. The address here is for
+    // the plain email of a server that cannot send ours yet.
+    () => _auth.signInWithOtp(email: email, emailRedirectTo: _back),
+  );
 
   @override
   Future<SignedIn> signInWithCode(String email, String code) async {
@@ -468,16 +476,13 @@ class SupabaseAuth implements AuthService {
 
   @override
   Future<void> openProvider(Elsewhere provider) async {
-    final back = kIsWeb
-        ? Uri.base.resolve('/auth/return')
-        : Uri.parse('$appScheme://auth/return');
     await _call(
       () => _auth.signInWithOAuth(
         switch (provider) {
           Elsewhere.google => OAuthProvider.google,
           Elsewhere.apple => OAuthProvider.apple,
         },
-        redirectTo: '$back',
+        redirectTo: _back,
         authScreenLaunchMode: LaunchMode.externalApplication,
       ),
     );

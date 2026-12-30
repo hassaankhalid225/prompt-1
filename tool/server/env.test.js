@@ -35,7 +35,7 @@ test('every name in .env.example is used, and every name the server asks for is 
   const example = fs.readFileSync(path.join(root, '.env.example'), 'utf8');
   const named = new Set([...example.matchAll(/^([A-Z][A-Z0-9_]*)=/gm)].map((m) => m[1]));
   const tests = ['BILLING_SIMULATED', 'STORE_SIMULATED']; // never on a server
-  const tools = ['OWN_SECRET', 'SUPABASE_ACCESS_TOKEN', 'VERCEL_TOKEN', 'VERCEL_PROJECT', 'BACKUP_PASSWORD', 'GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET', 'APPLE_CLIENT_ID', 'APPLE_CLIENT_SECRET'];
+  const tools = ['OWN_SECRET', 'SUPABASE_ACCESS_TOKEN', 'SUPABASE_PLAN', 'VERCEL_TOKEN', 'VERCEL_PROJECT', 'BACKUP_PASSWORD', 'GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET', 'APPLE_CLIENT_ID', 'APPLE_CLIENT_SECRET'];
   assert.deepEqual([...named].sort(), [...new Set([...e.forFunctions, ...e.forPhones, ...tests, ...tools])].sort());
 });
 
@@ -56,4 +56,16 @@ test('the sign-in of a hosted project gets the real addresses and no secret in t
   assert.equal(c.auth.external.apple, undefined);
   assert.doesNotMatch(JSON.stringify(c), /re_secret|hidden/);
   assert.equal(config.auth.site_url, 'http://localhost:8123');
+  assert.ok(c.auth.email.template);
+  assert.ok(c.auth.sessions);
+  assert.equal(e.hosted(config, { SUPABASE_PLAN: 'free' }).auth.sessions, undefined);
+  assert.equal(e.hosted(config, { SITE_URL: 'https://app.example' }).auth.email.template, undefined);
+});
+
+test('migrations through the web API: only what is missing, in order, and no gaps', () => {
+  const { waiting } = require('./push');
+  const files = ['2_b.sql', '1_a.sql', '3_c.sql', 'notes.md'];
+  assert.deepEqual(waiting(files, ['1']).map((m) => m.file), ['2_b.sql', '3_c.sql']);
+  assert.throws(() => waiting(files, ['1', '3']), /older/);
+  assert.throws(() => waiting(files, ['9']), /not here/);
 });

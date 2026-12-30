@@ -3,6 +3,7 @@
 //   node tool/deploy.js staging|production <file with the settings> [--dry-run]
 //   --only=database,functions,settings,web   to do a part
 //   --no-backup                              for a server without data
+//   --https                                  database through the web API, where its port cannot be reached
 //
 // The file is described in .env.example; the variable SERVER_ENV can hold its text instead.
 // Order: check the keys, back up, database, functions, settings, web app, look if it runs. It stops at
@@ -52,13 +53,19 @@ const say = (words) => console.log(`\n== ${words}`);
   }
   if (does('database')) {
     say('The database');
-    onServer(['db', 'push', to, '--yes']);
-    onServer(['db', 'query', to, '--yes', '--file', temp('rows.sql', e.rowsSql(env))]);
+    if (flags.includes('--https')) {
+      const { push, query } = require('./server/push')({ ref, token: env.SUPABASE_ACCESS_TOKEN, dry });
+      await push();
+      if (!dry) await query(e.rowsSql(env));
+    } else {
+      onServer(['db', 'push', to, '--yes']);
+      onServer(['db', 'query', to, '--yes', '--file', temp('rows.sql', e.rowsSql(env))]);
+    }
   }
   if (does('functions')) {
     say('The functions');
     const secrets = Object.entries(e.pick(env, e.forFunctions)).map(([k, v]) => `${k}=${/^[\w./:@,+=-]*$/.test(v) ? v : `'${v}'`}`).join('\n');
-    onServer(['secrets', 'set', to, '--env-file', temp('functions.env', `${secrets}\n`)]);
+    onServer(['secrets', 'set', to, '--env-file', temp('functions.env', `${secrets}\n`), '--yes']);
     onServer(['functions', 'deploy', to, '--use-api', '--yes']);
     if (env.TELEGRAM_BOT_TOKEN && !dry) {
       const a = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/setWebhook`, { method: 'POST', body: new URLSearchParams({ url: `${env.SUPABASE_URL}/functions/v1/alerts/telegram`, secret_token: env.TELEGRAM_WEBHOOK_SECRET }) });
