@@ -76,6 +76,9 @@ to 44. Every document is being brought into line with it.
      Other people can be added in the Supabase dashboard (Authentication, Users, with a password).
    - No AI key: sample drafts. No payments. Not walked there: documents, portal, booking, plans, team.
    - A free project sleeps after a week without use.
+   - The first sign-in of a new person asks the server six times one after the other: 7 to over 14 seconds from
+     this cloud session, far from Mumbai (about 1 second a request). Not measured from Pakistan. To do before
+     customers far from the server come: ask together what does not depend on each other.
 1. The owner does items 1 to 6 of `SETUP_FOR_OWNER.md`. Then: `tool/check_keys.js`, staging, production.
 2. Publish the website after the owner's yes: `site/deploy.sh`.
 3. With an AI key: `ai_evals`, then set the allowances of the plans.
