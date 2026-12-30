@@ -47,6 +47,7 @@ class BookingDetails extends ConsumerWidget {
           pageId: b.pageId!,
           typeId: b.typeId,
           bookingId: b.id,
+          from: b.starts,
           onPick: (at) => Navigator.pop(context, at),
         ),
       ),

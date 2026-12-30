@@ -20,6 +20,7 @@ class FreeTimes extends ConsumerStatefulWidget {
     required this.typeId,
     super.key,
     this.bookingId,
+    this.from,
     this.onPick,
   });
 
@@ -28,6 +29,9 @@ class FreeTimes extends ConsumerStatefulWidget {
 
   /// The booking that is moved. Its own time counts as free.
   final String? bookingId;
+
+  /// When that booking is now. Moving it there would change nothing.
+  final DateTime? from;
 
   /// Without it the times are only shown.
   final ValueChanged<DateTime>? onPick;
@@ -79,6 +83,7 @@ class _FreeTimesState extends ConsumerState<FreeTimes> {
       for (final at in times) {
         final local = at.toLocal();
         if (local.isBefore(first) || !local.isBefore(until)) continue;
+        if (widget.from?.isAtSameMomentAs(at) ?? false) continue;
         days.putIfAbsent(dayOf(local), () => []).add(local);
       }
       setState(() => _days = days);
