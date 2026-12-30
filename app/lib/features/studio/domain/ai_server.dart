@@ -75,23 +75,31 @@ class AiState {
     required this.limits,
     required this.used,
     this.blocked,
+    this.byGrok = false,
   });
 
-  factory AiState.fromJson(Map<String, Object?> json, {required bool sample}) =>
-      AiState(
-        plan: json['plan']! as String,
-        sample: sample,
-        resets: DateTime.parse(json['resets']! as String),
-        limits: (json['limits']! as Map<String, Object?>).cast<String, int>(),
-        used: (json['used'] as Map<String, Object?>? ?? const {})
-            .cast<String, int>(),
-        blocked: json['blocked'] as String?,
-      );
+  factory AiState.fromJson(
+    Map<String, Object?> json, {
+    required bool sample,
+    bool byGrok = false,
+  }) => AiState(
+    byGrok: byGrok,
+    plan: json['plan']! as String,
+    sample: sample,
+    resets: DateTime.parse(json['resets']! as String),
+    limits: (json['limits']! as Map<String, Object?>).cast<String, int>(),
+    used: (json['used'] as Map<String, Object?>? ?? const {})
+        .cast<String, int>(),
+    blocked: json['blocked'] as String?,
+  );
 
   final String plan;
 
   /// The server has no key for the AI: drafts are built from a pattern.
   final bool sample;
+
+  /// A test server that asks Grok by xAI instead of Claude.
+  final bool byGrok;
   final DateTime resets;
   final Map<String, int> limits;
   final Map<String, int> used;

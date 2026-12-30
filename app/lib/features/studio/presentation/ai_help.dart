@@ -24,12 +24,20 @@ Future<bool> askForAi(BuildContext context, WidgetRef ref) async {
   final workspace = ref.read(myWorkspaceProvider).value;
   if (workspace == null) return false;
   if (workspace.aiHelp) return true;
+  // The words name the company that gets the text, so the server says which.
+  var byGrok = false;
+  try {
+    byGrok = (await ref.read(aiStateProvider.future))?.byGrok ?? false;
+  } on SyncFailure {
+    // Without the server nothing is sent either.
+  }
+  if (!context.mounted) return false;
   final s = Strings.of(context);
   final yes = await showTapishDialog<bool>(
     context,
     (context) => TapishDialog(
       title: s.aiAskTitle,
-      text: s.aiAskText,
+      text: byGrok ? s.aiAskTextGrok : s.aiAskText,
       actions: [
         TapishButton(
           label: s.aiSeeWhat,
@@ -184,7 +192,10 @@ class AiSettings extends ConsumerWidget {
           s.aiNeverPayment,
         ]),
         Text(s.aiMissed, style: TapishType.bodySm.copyWith(color: c.ink2)),
-        Text(s.aiMaker, style: TapishType.bodySm.copyWith(color: c.ink2)),
+        Text(
+          ai?.byGrok ?? false ? s.aiMakerGrok : s.aiMaker,
+          style: TapishType.bodySm.copyWith(color: c.ink2),
+        ),
       ],
     );
   }

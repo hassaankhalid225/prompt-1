@@ -30,6 +30,7 @@ class SpokenAi extends MemoryAi {
   bool sample = false;
   int used = 3;
   int reads = 0;
+  bool byGrok = false;
 
   @override
   Future<AiState> state(String workspaceId) async => AiState(
@@ -39,6 +40,7 @@ class SpokenAi extends MemoryAi {
     limits: const {'readings': 500, 'drafts': 40, 'messages': 80},
     used: {'drafts': used},
     blocked: blocked,
+    byGrok: byGrok,
   );
 
   @override
@@ -180,6 +182,16 @@ void main() {
     expect(app.read(myWorkspaceProvider).value!.aiHelp, isTrue);
     await tester.pumpAndSettle();
   }
+
+  testWidgets('a test server names the company that really gets the text', (
+    tester,
+  ) async {
+    ai.byGrok = true;
+    await open(tester);
+    await tap(tester, find.text('Turn on AI help'));
+    expect(find.textContaining('to xAI, the company'), findsOne);
+    expect(find.textContaining('Anthropic'), findsNothing);
+  });
 
   testWidgets('a draft arrives, and its flag stops the copy until decided', (
     tester,

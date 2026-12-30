@@ -2780,6 +2780,10 @@ class StringsEn extends Strings {
       'Tapish can read leads and draft proposals using AI. To do that, the text involved is sent from our server to Anthropic, the company that makes the AI model. It is not used to train AI models. Anthropic keeps it for up to 30 days, then deletes it. Email addresses, phone numbers and street addresses that we can recognise are taken out before the text is sent. Payment details, passwords and signatures are never sent. Nothing AI writes is sent to a client until you have approved that exact text.';
 
   @override
+  String get aiAskTextGrok =>
+      'This is a test version of Tapish. It can read leads and draft proposals using AI. To do that, the text involved is sent from our server to xAI, the company that makes the AI model Grok. xAI may keep it under its own terms, so use made-up leads only. Email addresses, phone numbers and street addresses that we can recognise are taken out before the text is sent. Payment details, passwords and signatures are never sent. Nothing AI writes is sent to a client until you have approved that exact text.';
+
+  @override
   String get aiSeeWhat => 'See exactly what is sent';
 
   @override
@@ -2868,6 +2872,9 @@ class StringsEn extends Strings {
 
   @override
   String get aiMaker => 'AI by Anthropic (Claude)';
+
+  @override
+  String get aiMakerGrok => 'AI by xAI (Grok), for tests';
 
   @override
   String get askChanges => 'Ask for changes';

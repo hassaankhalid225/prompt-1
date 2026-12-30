@@ -1549,6 +1549,8 @@ class LongStrings extends StringsEn {
   @override
   String get aiAskText => lengthen(super.aiAskText);
   @override
+  String get aiAskTextGrok => lengthen(super.aiAskTextGrok);
+  @override
   String get aiSeeWhat => lengthen(super.aiSeeWhat);
   @override
   String get notNow => lengthen(super.notNow);
@@ -1600,6 +1602,8 @@ class LongStrings extends StringsEn {
   String get aiMissed => lengthen(super.aiMissed);
   @override
   String get aiMaker => lengthen(super.aiMaker);
+  @override
+  String get aiMakerGrok => lengthen(super.aiMakerGrok);
   @override
   String get askChanges => lengthen(super.askChanges);
   @override

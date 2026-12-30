@@ -18,6 +18,7 @@ class SupabaseAi implements AiServer {
   static const _patience = Duration(seconds: 120);
 
   bool? _sample;
+  bool _byGrok = false;
 
   Future<Object?> _ask(Map<String, Object?> body) =>
       callSupabase(patience: _patience, () async {
@@ -33,8 +34,11 @@ class SupabaseAi implements AiServer {
 
   @override
   Future<AiState> state(String workspaceId) async {
-    _sample ??=
-        (await _ask({'task': 'about'}) as Map?)?['sample'] as bool? ?? true;
+    if (_sample == null) {
+      final about = await _ask({'task': 'about'}) as Map?;
+      _byGrok = about?['maker'] == 'xai';
+      _sample = about?['sample'] as bool? ?? true;
+    }
     return AiState.fromJson(
       await callSupabase(
         () => _client.rpc<Map<String, Object?>>(
@@ -43,6 +47,7 @@ class SupabaseAi implements AiServer {
         ),
       ),
       sample: _sample!,
+      byGrok: _byGrok,
     );
   }
 

@@ -8,3 +8,4 @@
 - `ANTHROPIC_API_KEY=... deno run --allow-read --allow-env --allow-net run.ts --live` asks the real models, costs
   money and prints the cost of each task. **It has never been run**: there is no key yet. Run it before the first real
   user, and after every change of a model or of the instructions.
+- With `GROK_API_KEY` instead it asks Grok, the AI for tests (decision 298). Its results say nothing about Claude.

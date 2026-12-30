@@ -82,6 +82,9 @@ with each function.
 - Tools give each program only the keys it needs, write them to files only the user may read, and
   delete those afterwards.
 
+- With `GROK_API_KEY` and no key for Claude the text of leads goes to xAI. The legal drafts name Anthropic only, so
+  this is for test servers with made-up leads.
+
 ## Accepted risks
 
 - **The local database on a phone is not encrypted by us.** Android and iOS encrypt the storage of

@@ -74,7 +74,9 @@ to 44. Every document is being brought into line with it.
    - No Resend: Supabase sends plain emails with a link (no code), 2 an hour, only to members of the project's team.
      That link signs in (tried on the local Supabase with the same plain email, not with a real mailbox).
      Other people can be added in the Supabase dashboard (Authentication, Users, with a password).
-   - No AI key: sample drafts. No payments. Not walked there: documents, portal, booking, plans, team.
+   - No AI key yet: sample drafts. The owner may set `GROK_API_KEY` first (decision 298). `grok.ts` was written from
+     the documentation and tested with made-up answers only; **xAI was never asked**. Before customers: only the
+     key for Claude, ask for the AI permission again (it named xAI), and remove the key for Grok. No payments. Not walked there: documents, portal, booking, plans, team.
    - A free project sleeps after a week without use.
    - The first sign-in of a new person asks the server six times one after the other: 7 to over 14 seconds from
      this cloud session, far from Mumbai (about 1 second a request). Not measured from Pakistan. To do before

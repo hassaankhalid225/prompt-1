@@ -2,6 +2,7 @@ import { textOf } from "../_shared/read.ts";
 import { caller, note } from "../_shared/problem.ts";
 import { type About, Assistant, type AssistantEvent } from "./assistant.ts";
 import { ClaudeProvider } from "./claude.ts";
+import { GrokProvider } from "./grok.ts";
 import { NotSignedIn, RestDatabase } from "./database.ts";
 import { instructionsVersion } from "./rules/drafting.ts";
 import type { Brief } from "./rules/facts.ts";
@@ -19,6 +20,8 @@ const tell = caller(env("SUPABASE_URL") ?? "", keyOf("SUPABASE_SECRET_KEYS", "SU
 type Effort = "low" | "medium" | "high";
 
 const key = env("ANTHROPIC_API_KEY");
+const grok = env("GROK_API_KEY");
+// Claude whenever its key is there. Grok is for tests before that.
 const provider = key
   ? new ClaudeProvider({
     key,
@@ -30,7 +33,11 @@ const provider = key
       small: (env("AI_SMALL_EFFORT") ?? "low") as Effort,
     },
   })
+  : grok
+  ? new GrokProvider({ key: grok, strongModel: "grok-4.7", smallModel: "grok-4.3" })
   : null;
+// The app names the company that gets the text.
+const maker = key ? "anthropic" : grok ? "xai" : null;
 
 const cors = {
   "access-control-allow-origin": "*",
@@ -100,7 +107,7 @@ Deno.serve(async (request) => {
   } catch {
     return json({ error: "not_json" }, 400);
   }
-  if (body.task === "about") return json({ sample: provider === null });
+  if (body.task === "about") return json({ sample: provider === null, maker });
   const database = new RestDatabase(
     env("SUPABASE_URL") ?? "",
     {

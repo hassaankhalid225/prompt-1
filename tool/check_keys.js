@@ -59,6 +59,10 @@ const checks = [
     const a = await get('https://api.anthropic.com/v1/models?limit=1', { 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' });
     return a.status === 200 ? ok('credit is not shown here; see the console') : wrong(`Anthropic answers ${a.status}`);
   }],
+  ['AI for tests (Grok)', ['GROK_API_KEY'], 'not needed: Claude is the AI of the product', false, async () => {
+    const a = await get('https://api.x.ai/v1/models', bearer(env.GROK_API_KEY));
+    return a.status !== 200 ? wrong(`xAI answers ${a.status}`) : ok(env.ANTHROPIC_API_KEY ? 'not used, because the key for Claude is there' : 'for tests only: the legal drafts name Anthropic');
+  }],
   ['Payments on the web (Paddle)', ['PADDLE_API_KEY', 'PADDLE_WEBHOOK_SECRET', 'PADDLE_CLIENT_TOKEN', 'PADDLE_PRICE_PRO_MONTH', 'PADDLE_PRICE_PRO_YEAR', 'PADDLE_PRICE_TEAM_MONTH', 'PADDLE_PRICE_TEAM_YEAR'], 'nobody can buy on the web', false, async () => {
     const test = env.PADDLE_API_KEY.includes('_sdbx_');
     const expected = { PADDLE_PRICE_PRO_MONTH: ['1500', 'month'], PADDLE_PRICE_PRO_YEAR: ['14400', 'year'], PADDLE_PRICE_TEAM_MONTH: ['3900', 'month'], PADDLE_PRICE_TEAM_YEAR: ['37200', 'year'] };

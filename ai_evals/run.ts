@@ -5,6 +5,7 @@
  *   ANTHROPIC_API_KEY=... deno run --allow-read --allow-env --allow-net run.ts --live [--only name]
  */
 import { ClaudeProvider } from "../supabase/functions/ai/claude.ts";
+import { GrokProvider } from "../supabase/functions/ai/grok.ts";
 import type { Database, SavedDraft, Started } from "../supabase/functions/ai/database.ts";
 import type { AiProvider, Answer, Question } from "../supabase/functions/ai/provider.ts";
 import { sentences } from "../supabase/functions/ai/rules/contact.ts";
@@ -19,7 +20,10 @@ const load = async (name: string) => JSON.parse(await Deno.readTextFile(new URL(
 const live = Deno.args.includes("--live");
 const only = Deno.args.includes("--only") ? Deno.args[Deno.args.indexOf("--only") + 1] : null;
 
-const claude = live
+const grok = live && !Deno.env.get("ANTHROPIC_API_KEY") ? Deno.env.get("GROK_API_KEY") : null;
+const claude = grok
+  ? new GrokProvider({ key: grok, strongModel: "grok-4.7", smallModel: "grok-4.3" })
+  : live
   ? new ClaudeProvider({
     key: Deno.env.get("ANTHROPIC_API_KEY") ?? "",
     strongModel: Deno.env.get("AI_STRONG_MODEL") ?? "claude-opus-5-6",
@@ -32,6 +36,7 @@ const claude = live
 /** Answers with what a case says, in order. */
 class Written implements AiProvider {
   constructor(private readonly replies: Record<string, unknown[]>) {}
+  converse = () => Promise.reject(new Error("The evaluation has no conversations."));
   // deno-lint-ignore require-await
   async ask(question: Question): Promise<Answer> {
     const mine = this.replies[question.task];
