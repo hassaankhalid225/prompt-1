@@ -65,6 +65,10 @@ Deno.test("an answer that is cut, declined, wrong or stopped is not used", async
   assertEquals((await grok(says(end("content_filter"))).ask(question())).outcome, "refused");
   const down = await grok(() => Promise.resolve(new Response("secret", { status: 429 }))).ask(question());
   assertEquals([down.outcome, down.detail, down.costMicros], ["provider_error", "429", 0]);
+  const wrong = await grok(() =>
+    Promise.resolve(Response.json({ error: "Incorrect API key provided." }, { status: 400 }))
+  ).ask(question());
+  assertEquals(wrong.detail, "400 key");
   const stop = new AbortController();
   stop.abort("stopped");
   const stopped = await grok(() => Promise.reject(new DOMException("x", "AbortError")))

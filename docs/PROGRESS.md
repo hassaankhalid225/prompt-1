@@ -75,7 +75,8 @@ to 44. Every document is being brought into line with it.
      That link signs in (tried on the local Supabase with the same plain email, not with a real mailbox).
      Other people can be added in the Supabase dashboard (Authentication, Users, with a password).
    - No AI key yet: sample drafts. The owner may set `GROK_API_KEY` first (decision 298). `grok.ts` was written from
-     the documentation and tested with made-up answers only; **xAI was never asked**. Before customers: only the
+     the documentation. On 2026-12-31 the server asked xAI with the owner's first key and xAI refused the key
+     (`400 key` in `private.ai_log`), so **no real answer of Grok was seen yet**. Before customers: only the
      key for Claude, ask for the AI permission again (it named xAI), and remove the key for Grok. No payments. Not walked there: documents, portal, booking, plans, team.
    - A free project sleeps after a week without use.
    - The first sign-in of a new person asks the server six times one after the other: 7 to over 14 seconds from

@@ -74,6 +74,16 @@ export function messagesOf(messages: unknown[]): Record<string, unknown>[] {
   });
 }
 
+/** Only the kind of error is kept: the words may repeat what was asked. Grok says 400 to a wrong key too. */
+function kindOf(words: string): string {
+  if (/api key/i.test(words)) return "key";
+  if (/credit|spending limit|billing/i.test(words)) return "credit";
+  if (/model/i.test(words)) return "model";
+  if (/schema|response_format|tool|function/i.test(words)) return "shape";
+  if (/reasoning|max_completion_tokens|stream_options/i.test(words)) return "option";
+  return "";
+}
+
 export class GrokProvider implements AiProvider {
   constructor(private readonly settings: GrokSettings, private readonly fetcher: typeof fetch = fetch) {}
 
@@ -212,9 +222,10 @@ export class GrokProvider implements AiProvider {
         signal,
       });
       if (!answer.ok || !answer.body) {
-        // Only the kind of error is kept: the answer may repeat what was asked.
-        await answer.body?.cancel();
-        return ended("provider_error", `${answer.status}`);
+        return ended(
+          "provider_error",
+          `${answer.status} ${kindOf(await answer.text().catch(() => ""))}`.trim(),
+        );
       }
       answered = true;
       let rest = "";
